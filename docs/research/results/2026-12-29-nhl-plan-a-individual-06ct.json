@@ -1,0 +1,2461 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "slot_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T12:01:13.062Z",
+  "type": "Individual NHL Plan A December 28–29 close. A3.12 chronology and common-sample test. Earlier work counted once.",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "ahead_before": 110,
+  "verified_head_before": "5a417adb016cc09b719fdb1161e673b375eb1421",
+  "reference_heads": {
+    "PR80": "d538dc134ca60173bb4de2625a013f67006c75c6",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345",
+    "PR80_updated": "c9b607f5ad87938d0ea27e682c630eba1d56f165"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-phase2-feature-chronology.json",
+      "commit": "5a417adb016cc09b719fdb1161e673b375eb1421",
+      "sha256": "aa91072217cb12df0d2ed3d14c92b14efdffa5595adfef43fbbfe8293f12207a"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "5a417adb016cc09b719fdb1161e673b375eb1421",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "5a417adb016cc09b719fdb1161e673b375eb1421",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "5a417adb016cc09b719fdb1161e673b375eb1421",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "5a417adb016cc09b719fdb1161e673b375eb1421",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "5a417adb016cc09b719fdb1161e673b375eb1421",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "5a417adb016cc09b719fdb1161e673b375eb1421",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_pairs.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v3_strength_reports.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "ca87997b7ee71a5e192916ee1379aeb70b369d51821096326113d19831645547"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/wayback_v1_previous_game_end_times.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "79e46508a9d72986a7a466801c2e6fde889c38296039b6b2d6ca312adfc1e13e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v3_strength_timing.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "08a5c9312ad89d0b690b9508377cd9f8b862e58da7f4831d1f6b638361730466"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v3_strength_transition.py",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "b743a19e9641cebc1133843367f3148c7b6dd9d4ceb2cb96e91f6250dfc49434"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/integer_totals_fits.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "baab9442ff6451a8d93dea6db233e027e5c87a7dbbdeedfd27be82814961f9c8"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-integer-totals-protocol.md",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "159847d530eefff28dd521e9ba42d9f8e02b37ec9123f4c53a474e3ac54a24bb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-integer-totals-results.md",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "12512c1df7bd77cf9baa43512899412e788b5ee34f304e27c2e02962322ec553"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-original-training-sources.md",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "40c557bb41b0455ac4eb1a297cb3d13cd23f43e86773f39d796bbd202782a7fb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "4be6e3e63c21ab59c643f06646d86ebda387cae0d8b403029a09ef70d7d2d926"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "5243ff6bca070d0982b9e7105460724e869068f3ee2ad404b8b4863b7dfd5dd6"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T113532Z.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "c0de0b1a894fc3e3310305b13a52a1d5a6a7d4b38381cb49c12e6a9a1f1a3055"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/integer_totals_predictions.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "b338a4ed46af240218b232349fd7cdfa5295d8acb6542abc520804baa2c25565"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/integer_totals_metrics.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "e7d708fd5d4a07e218c9e49379f5f9e4dd10a36a5e18bfb6e9a2d077184ac452"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/integer_totals.py",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "d390ae38009033c5fb442cb01e21fa17be2f516a376a2ee22d9fd5ed63eb0d8c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-nov22-parity.md",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "c27367b40f94a9dfcdd628ed8c5bcab3e9b7074cce5539a4025afabd26006947"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "6ca183f8270b3a8ef6395dd198e92edfe6fe60d6746b49ce17c4d8bf1230bca3"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "631363fd28d166230ed05071060da00214ee96e19ed2fc77b3247f72edbaead7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T114824Z.csv",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "9ab3030f023a9ea169491379469efa1975b6eb43c13b9512b69256e6dd960a5b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/pre2023_official_club_schedules.zip",
+      "commit": "fc6702fec78077ff1dc61c4006f2ea0132eb5d8a",
+      "sha256": "d362a780894535c140f45b887e6218824c3a2978fa1d371934a3ab9d0afd813b"
+    },
+    {
+      "path": "NHL_PHASE2_RESEARCH_2026_10_28.zip",
+      "sha256": "87363677b59c57355d2763c5fda5cb7c156840374ec3ffbc1d8aba4da0687a42",
+      "members": {
+        "phase2_research.py": "5ac3dadbd23aace431291999204e669dbc89a90de9d346e6994e8fdc81059bed",
+        "seasonality_stress.py": "78de87bac3426f16104e84ed6aab2c1c7d410e4032bd67d38174240d1e7c713b",
+        "UNIFIED_NHL_GAME_MASTER.csv": "dba15b68bfaaf36e8dfc4738e5d64ce00663e148b42f96d9ddb6ce628621054b",
+        "HISTORICAL_WALK_FORWARD_RESEARCH.csv": "c7cf89895ad3dc02d7a3f3734833ef5b6b3d98b944413b53e8d61b60b32f4b43",
+        "GAME_LEVEL_RESEARCH_PREDICTIONS_2025.csv": "acf56dd42bf09c118543c2e5d5ed02f5e0bdc9c2237aa46938113b4d0cb18b20",
+        "SEASONALITY_2025_RESEARCH.csv": "6a90778231d80fb1fafa46dd2b79575a1ec3a1360ee981a43097876d99fe417c",
+        "FITTED_PARAMETERS_RESEARCH.json": "8be20b9c854cf8875435135127431c04189823a3f9569f8b5ce71629cf95f0ba",
+        "SEASONAL_SHADOW_PARAMETERS.json": "601c44f7ade66e0d3c6514594cd111ae0472c0c8df72f27007ad515667d264a0"
+      }
+    }
+  ],
+  "question": "Do the historical Day-0 and expanding count loss rankings in the new PR80 replay persist on the regular-season games also clearing the Phase 2 league input clock? Can outstanding date dependencies be verified?",
+  "plan_change": "Exploratory common-population sensitivity after reading the new PR80 results. No change to prospective enrollment, model definitions or eligibility rules. No Phase 2 predictions assigned to archived quotes.",
+  "timing": {
+    "basis": "Read the prior 204-row audit. For each previously missing dependency prefer the pinned NHL final report end minute in v3_strength_reports and supplement with the official reports below. Convert local to UTC and require end minute plus 60 seconds <= quote. Retain prior same-season earlier-date 24-hour risk window and older-start assumption. A confirmed late always overrides missing. Unknown if missing without confirmed late. A clock pass is insufficient to prove issuance.",
+    "new_NHL_extracts": [
+      {
+        "id": "2023020683",
+        "url": "https://www.nhl.com/scores/htmlreports/20232024/RO020683.HTM",
+        "day": "2024-01-16",
+        "start": "7:08",
+        "end": "9:29",
+        "zone": "EST",
+        "start_utc": "2024-01-17T00:08:00.000Z",
+        "end_minute_utc": "2024-01-17T02:29:00.000Z"
+      },
+      {
+        "id": "2023020686",
+        "url": "https://www.nhl.com/scores/htmlreports/20232024/RO020686.HTM",
+        "day": "2024-01-16",
+        "start": "7:38",
+        "end": "10:23",
+        "zone": "CST",
+        "start_utc": "2024-01-17T01:38:00.000Z",
+        "end_minute_utc": "2024-01-17T04:23:00.000Z"
+      },
+      {
+        "id": "2022020067",
+        "url": "https://www.nhl.com/scores/htmlreports/20222023/RO020067.HTM",
+        "day": "2022-10-20",
+        "start": "7:08",
+        "end": "9:37",
+        "zone": "CDT",
+        "start_utc": "2022-10-21T00:08:00.000Z",
+        "end_minute_utc": "2022-10-21T02:37:00.000Z"
+      },
+      {
+        "id": "2022020065",
+        "url": "https://www.nhl.com/scores/htmlreports/20222023/SS020065.HTM",
+        "day": "2022-10-20",
+        "start": "7:14",
+        "end": "9:43",
+        "zone": "EDT",
+        "start_utc": "2022-10-20T23:14:00.000Z",
+        "end_minute_utc": "2022-10-21T01:43:00.000Z"
+      },
+      {
+        "id": "2023020684",
+        "url": "https://www.nhl.com/scores/htmlreports/20232024/FC020684.HTM",
+        "day": "2024-01-16",
+        "start": "7:08",
+        "end": "9:31",
+        "zone": "CST",
+        "start_utc": "2024-01-17T01:08:00.000Z",
+        "end_minute_utc": "2024-01-17T03:31:00.000Z"
+      }
+    ],
+    "normalized_extracts_sha256": "e59b6d177a1599e68abd42098639f55317eebd53d0a1041227316da3237c1a73",
+    "checksum_scope": "Compact JSON.stringify of the five normalized NHL roster, shot and faceoff report transcriptions in stored order. Raw web HTML hashes unavailable.",
+    "clock_crosschecks": "42 unique V3 strength report receipts with status 200 and SHA-256. 37 agree with earlier transcriptions. Five restore the 2022 gaps. Two end times also verified via official RO and SS headers. All five January gaps resolved from wayback_v1_previous_game_end_times by previous_game_id. Independent NHL report headers agree on three. For the remaining two IDs, each team's prior-game record agrees on report digest, local start, local end, UTC conversion and capture. Club references to the same report count once. 10 distinct previously missing end clocks restored.",
+    "status_delta": "2022020058 ended 04:49 UTC Oct 20 2022, minute elapsed 04:50. Both Oct 21 01:05:30 UTC captures for 2022020068 and 2022020070 clear by 72,930 s. Game 2022020071 remains late with 12 pending inputs. Targets 2023020689 and 2023020690 at Jan 17 2024 23:31:25 UTC clear with 2023020681 and 2023020688 completed. All four newly cleared timing rows are regular 6.5 development games. No change to the inspected 2024-25 population or enrollment.",
+    "before": {
+      "n": 204,
+      "team_pass": 192,
+      "pass": 150,
+      "late": 50,
+      "unknown": 4,
+      "changed": 32,
+      "unmeasured": 15,
+      "by_team_only": 0
+    },
+    "after": {
+      "n": 204,
+      "team_pass": 192,
+      "league_pass": 154,
+      "late": 50,
+      "unknown": 0,
+      "numeric_shifts_evaluated": 204,
+      "nonzero_shifts": 43
+    },
+    "by_line": {
+      "5.5": {
+        "n": 37,
+        "team_pass": 34,
+        "league_pass": 27,
+        "late": 10,
+        "unknown": 0,
+        "numeric_shifts_evaluated": 37,
+        "nonzero_shifts": 10
+      },
+      "6.0": {
+        "n": 78,
+        "team_pass": 74,
+        "league_pass": 64,
+        "late": 14,
+        "unknown": 0,
+        "numeric_shifts_evaluated": 78,
+        "nonzero_shifts": 11
+      },
+      "6.5": {
+        "n": 82,
+        "team_pass": 77,
+        "league_pass": 58,
+        "late": 24,
+        "unknown": 0,
+        "numeric_shifts_evaluated": 82,
+        "nonzero_shifts": 20
+      },
+      "7.0": {
+        "n": 7,
+        "team_pass": 7,
+        "league_pass": 5,
+        "late": 2,
+        "unknown": 0,
+        "numeric_shifts_evaluated": 7,
+        "nonzero_shifts": 2
+      }
+    },
+    "patch": [
+      {
+        "id": "2022020068",
+        "was": "unknown",
+        "status": "passes_24h_screen",
+        "unverified": [],
+        "late": [],
+        "delta": 0
+      },
+      {
+        "id": "2022020070",
+        "was": "unknown",
+        "status": "passes_24h_screen",
+        "unverified": [],
+        "late": [],
+        "delta": 0
+      },
+      {
+        "id": "2022020071",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2022020059",
+          "2022020060",
+          "2022020061",
+          "2022020062",
+          "2022020063",
+          "2022020064",
+          "2022020065",
+          "2022020066",
+          "2022020067",
+          "2022020068",
+          "2022020069",
+          "2022020070"
+        ],
+        "delta": 0.04069180025147656
+      },
+      {
+        "id": "2023020689",
+        "was": "unknown",
+        "status": "passes_24h_screen",
+        "unverified": [],
+        "late": [],
+        "delta": 0
+      },
+      {
+        "id": "2023020690",
+        "was": "unknown",
+        "status": "passes_24h_screen",
+        "unverified": [],
+        "late": [],
+        "delta": 0
+      },
+      {
+        "id": "2023020692",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": -0.0009071627206447275
+      },
+      {
+        "id": "2023020693",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": 0.03198586612980436
+      },
+      {
+        "id": "2023020694",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": 0.00026982779867246176
+      },
+      {
+        "id": "2023020695",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": -0.00019650256413003206
+      },
+      {
+        "id": "2023020696",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": 0.0013407236838082204
+      },
+      {
+        "id": "2023020697",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": 0.0007482331356476746
+      },
+      {
+        "id": "2023020698",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": 0.0007621723067008229
+      },
+      {
+        "id": "2023020699",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": -0.00026409703451524963
+      },
+      {
+        "id": "2023020700",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": 0.0012353132501698866
+      },
+      {
+        "id": "2023020701",
+        "was": "late",
+        "status": "late",
+        "unverified": [],
+        "late": [
+          "2023020689",
+          "2023020690"
+        ],
+        "delta": 0.00020014440743659767
+      }
+    ],
+    "patch_key": "Apply by ID to immutable prior 204-row ledger. Delta is home-minus-away strength change using only completed results versus the full date. Earlier executor outage resolved. Recomputed all 204 ridge-5 shifts, matching the prior 189 computed values to 1e-10. 31 of the 43 nonzero changes pass team checks alone. Independent date-window rebuild agrees on every late set and timing classification.",
+    "control": "On 42 shared game and capture IDs, the prior-season-regime reference checks agree on every pending set and pass flag. 20 include OU among the reference matches. This cross-check uses schedule timing only. No forecast transfer. 27 pass, four with empty 24-hour windows. Requiring an additional two hours for the same checked inputs preserves all 27. Minimum nonempty passing slack 10,133 s. Lags are diagnostic only. The 24-hour input window remains fixed.",
+    "slack_by_capture_game": [
+      {
+        "id": "2022020068",
+        "v3_includes_ou": true,
+        "seconds_clear": 72930,
+        "n_checked": 1,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2022020070",
+        "v3_includes_ou": true,
+        "seconds_clear": 72930,
+        "n_checked": 1,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2022020071",
+        "v3_includes_ou": true,
+        "seconds_clear": -12150,
+        "n_checked": 13,
+        "n_pending": 12,
+        "coefficient": 0.011877007119,
+        "shift": 0.04069180025147656
+      },
+      {
+        "id": "2024020001",
+        "v3_includes_ou": true,
+        "seconds_clear": null,
+        "n_checked": 0,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020003",
+        "v3_includes_ou": false,
+        "seconds_clear": null,
+        "n_checked": 0,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020004",
+        "v3_includes_ou": false,
+        "seconds_clear": null,
+        "n_checked": 0,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020005",
+        "v3_includes_ou": false,
+        "seconds_clear": null,
+        "n_checked": 0,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020006",
+        "v3_includes_ou": true,
+        "seconds_clear": 47896,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020007",
+        "v3_includes_ou": false,
+        "seconds_clear": 47896,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020008",
+        "v3_includes_ou": false,
+        "seconds_clear": 47896,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020009",
+        "v3_includes_ou": true,
+        "seconds_clear": 47896,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020010",
+        "v3_includes_ou": true,
+        "seconds_clear": 47896,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020011",
+        "v3_includes_ou": false,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0.142857142857,
+        "shift": 0.29858988795586205
+      },
+      {
+        "id": "2024020012",
+        "v3_includes_ou": true,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020013",
+        "v3_includes_ou": true,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020015",
+        "v3_includes_ou": true,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0.142857142857,
+        "shift": -0.29858988795586205
+      },
+      {
+        "id": "2024020016",
+        "v3_includes_ou": false,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020014",
+        "v3_includes_ou": true,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0.142857142857,
+        "shift": -0.7764000949216897
+      },
+      {
+        "id": "2024020017",
+        "v3_includes_ou": false,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020018",
+        "v3_includes_ou": true,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020019",
+        "v3_includes_ou": false,
+        "seconds_clear": -39044,
+        "n_checked": 8,
+        "n_pending": 5,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020020",
+        "v3_includes_ou": true,
+        "seconds_clear": -126044,
+        "n_checked": 17,
+        "n_pending": 14,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020021",
+        "v3_includes_ou": false,
+        "seconds_clear": -126044,
+        "n_checked": 17,
+        "n_pending": 14,
+        "coefficient": 0.142857142857,
+        "shift": -0.8367210056859548
+      },
+      {
+        "id": "2024020022",
+        "v3_includes_ou": false,
+        "seconds_clear": -126044,
+        "n_checked": 17,
+        "n_pending": 14,
+        "coefficient": 0.142857142857,
+        "shift": 0.2632627514272594
+      },
+      {
+        "id": "2024020023",
+        "v3_includes_ou": false,
+        "seconds_clear": -126044,
+        "n_checked": 17,
+        "n_pending": 14,
+        "coefficient": 0.142857142857,
+        "shift": -0.7160282142293288
+      },
+      {
+        "id": "2024020037",
+        "v3_includes_ou": false,
+        "seconds_clear": -211724,
+        "n_checked": 21,
+        "n_pending": 18,
+        "coefficient": 0.148198198198,
+        "shift": -0.10962587038285387
+      },
+      {
+        "id": "2024020239",
+        "v3_includes_ou": true,
+        "seconds_clear": 26170,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020240",
+        "v3_includes_ou": false,
+        "seconds_clear": 26170,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020241",
+        "v3_includes_ou": true,
+        "seconds_clear": 26170,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020242",
+        "v3_includes_ou": false,
+        "seconds_clear": 26170,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020243",
+        "v3_includes_ou": true,
+        "seconds_clear": 26170,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020244",
+        "v3_includes_ou": true,
+        "seconds_clear": 26170,
+        "n_checked": 3,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020258",
+        "v3_includes_ou": false,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020259",
+        "v3_includes_ou": false,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020260",
+        "v3_includes_ou": false,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020261",
+        "v3_includes_ou": true,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020257",
+        "v3_includes_ou": false,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020262",
+        "v3_includes_ou": false,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020263",
+        "v3_includes_ou": true,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020264",
+        "v3_includes_ou": true,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020265",
+        "v3_includes_ou": false,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      },
+      {
+        "id": "2024020266",
+        "v3_includes_ou": false,
+        "seconds_clear": 10133,
+        "n_checked": 5,
+        "n_pending": 0,
+        "coefficient": 0,
+        "shift": 0
+      }
+    ],
+    "slack_key": "Seconds from latest entire reported end minute to capture. Null means no checks in window. Coefficient from PR80 v3_strength_timing is maximum absolute ridge-5 sensitivity per pending result, not the realized shift. Shift is from PR99 Phase 2.",
+    "passing_at_extra_minutes_fixed_window": {
+      "0": 27,
+      "5": 27,
+      "15": 27,
+      "30": 27,
+      "60": 27,
+      "120": 27,
+      "360": 17,
+      "720": 11,
+      "1440": 4
+    },
+    "extra_january": [
+      {
+        "id": "2023020681",
+        "url": "https://www.nhl.com/scores/htmlreports/20232024/GS020681.HTM",
+        "sha256": "5d25afa49d49407f0d764ffba2e2165e24e79fdf9f87fa9e43af33795d147b52",
+        "day": "2024-01-16",
+        "start": "7:08 EST",
+        "end": "9:27 EST",
+        "zone": "EST",
+        "start_utc": "2024-01-17T00:08:00.000Z",
+        "end_minute_utc": "2024-01-17T02:27:00.000Z",
+        "slack_seconds": 75805,
+        "clubs": "NYR SEA"
+      },
+      {
+        "id": "2023020688",
+        "url": "https://www.nhl.com/scores/htmlreports/20232024/GS020688.HTM",
+        "sha256": "d0aae4aba06bb1a0f99b0b609569a0eb5ded02a258f6ef60d2d77e2a897d262c",
+        "day": "2024-01-16",
+        "start": "7:10 MST",
+        "end": "9:35 MST",
+        "zone": "MST",
+        "start_utc": "2024-01-17T02:10:00.000Z",
+        "end_minute_utc": "2024-01-17T04:35:00.000Z",
+        "slack_seconds": 68125,
+        "clubs": "EDM TOR"
+      }
+    ]
+  },
+  "comparison": {
+    "identity": "NHL-DAY0-OU-PRIOR-SEASONS-v1 (K=200), EXP expanding structural count, TIE_EXP same mean adjusted for tied regulation. Research refits only. Preserve all release columns from the pinned integer_totals_predictions. No native release identities substituted.",
+    "chronology": "175 selected historical Bovada OU rows matched to a single edition by game ID, date, exact line and UTC capture. For overlaps also require identical response digest in the Phase 2 clock ledger. Only screening and loss recomputation, no new fits. Earlier source receipt checked capture before cutoff, scheduled and book start. Quote time does not date model issuance. All 175 issuance flags UNVERIFIED. Day-0 prior-season fits for season ends 2024 and 2025 used 1563 through 2022-11-27 and 1576 through 2024-03-02 respectively. Historical test was already inspected.",
+    "population": "175 archived eligible game totals verified against unique selected snapshots. 12 season-end 2023 games descriptive only. Of 163 primary rows remove 12 playoff IDs outside regular-season coverage then 7 with known late league inputs to obtain 144. This tests sample sensitivity only. All 154 clock passes across three seasons overlap the PR80 eligible set. No pooling.",
+    "range": [
+      "2023-11-28",
+      "2025-04-14"
+    ],
+    "metrics": "Equal game weights. binary and brier evaluate conditional Over when goals differ from the total. push evaluates exact equality only at integer totals. three is joint categorical loss on all games. Use natural logs. Null on half-line push. Require nonnegative probabilities, mass one, conditional normalization, zero half-line push and joint loss = binary + push contributions where defined. Omit one Monday week at a time. Negative DAY0 minus comparator favors DAY0. These ranges are sensitivity checks, not confidence intervals.",
+    "result_key": "Primary reproduces PR80. Regular and regular_known coincide after end-time recovery. Common requires all Phase 2 clocks, by_season is 2023-24 followed by 2024-25. Without_seven omits 5 exact sevens. Scenarios empty as no clock remains unresolved.",
+    "results": {
+      "regular": {
+        "games": 151,
+        "dates": 22,
+        "weeks": 14,
+        "decisive": 144,
+        "whole": 68,
+        "pushes": 7,
+        "DAY0": {
+          "binary": 0.6926582728647415,
+          "brier": 0.24975424516647157,
+          "three": 0.8177282286306058,
+          "push": 0.3490319298632172
+        },
+        "EXP": {
+          "binary": 0.6911508909202242,
+          "brier": 0.24897073916937776,
+          "three": 0.8145452872619834,
+          "push": 0.34515603064775224
+        },
+        "TIE_EXP": {
+          "binary": 0.691221305668845,
+          "brier": 0.249027451397887,
+          "three": 0.8074635627598425,
+          "push": 0.32928132294738954
+        }
+      },
+      "without_seven": {
+        "games": 139,
+        "dates": 20,
+        "weeks": 14,
+        "decisive": 133,
+        "whole": 60,
+        "pushes": 6,
+        "DAY0": {
+          "binary": 0.6951285090475369,
+          "brier": 0.25098687201766084,
+          "three": 0.8055105001055765,
+          "push": 0.32523113018921274
+        },
+        "EXP": {
+          "binary": 0.6950741465840262,
+          "brier": 0.25091212359287524,
+          "three": 0.811700958031633,
+          "push": 0.3396928611786907
+        },
+        "TIE_EXP": {
+          "binary": 0.6936815341190193,
+          "brier": 0.2502480359370354,
+          "three": 0.8042477214652626,
+          "push": 0.32551315409736503
+        }
+      },
+      "regular_known": {
+        "games": 151,
+        "dates": 22,
+        "weeks": 14,
+        "decisive": 144,
+        "whole": 68,
+        "pushes": 7,
+        "DAY0": {
+          "binary": 0.6926582728647415,
+          "brier": 0.24975424516647157,
+          "three": 0.8177282286306058,
+          "push": 0.3490319298632172
+        },
+        "EXP": {
+          "binary": 0.6911508909202242,
+          "brier": 0.24897073916937776,
+          "three": 0.8145452872619834,
+          "push": 0.34515603064775224
+        },
+        "TIE_EXP": {
+          "binary": 0.691221305668845,
+          "brier": 0.249027451397887,
+          "three": 0.8074635627598425,
+          "push": 0.32928132294738954
+        }
+      },
+      "baseline_metrics_checked": 12,
+      "max_error": 7.771561172376096e-16,
+      "primary": {
+        "games": 163,
+        "dates": 30,
+        "weeks": 19,
+        "decisive": 156,
+        "whole": 73,
+        "pushes": 7,
+        "DAY0": {
+          "binary": 0.6935668401702528,
+          "brier": 0.25020504976335994,
+          "three": 0.8128392801746335,
+          "push": 0.33282706303980675
+        },
+        "EXP": {
+          "binary": 0.6960150402841613,
+          "brier": 0.25138054971075463,
+          "three": 0.8154495806520242,
+          "push": 0.33342377208151647
+        },
+        "TIE_EXP": {
+          "binary": 0.6947311750144654,
+          "brier": 0.2507741890683666,
+          "three": 0.8058496413944126,
+          "push": 0.3147318937675699
+        }
+      },
+      "common": {
+        "games": 144,
+        "dates": 20,
+        "weeks": 14,
+        "decisive": 137,
+        "whole": 65,
+        "pushes": 7,
+        "DAY0": {
+          "binary": 0.6953077407799282,
+          "brier": 0.25107665108498806,
+          "three": 0.8239957491733912,
+          "push": 0.35997272914028083
+        },
+        "EXP": {
+          "binary": 0.695467908798829,
+          "brier": 0.2511162543642743,
+          "three": 0.8210228965959429,
+          "push": 0.3530491323750175
+        },
+        "TIE_EXP": {
+          "binary": 0.6942131027416937,
+          "brier": 0.25051950117441857,
+          "three": 0.8135243342080825,
+          "push": 0.3390816776977199
+        }
+      },
+      "by_line": {
+        "5.5": {
+          "games": 27,
+          "dates": 10,
+          "weeks": 9,
+          "decisive": 27,
+          "whole": 0,
+          "pushes": 0,
+          "DAY0": {
+            "binary": 0.703273590638786,
+            "brier": 0.2550426904692931,
+            "three": 0.703273590638786,
+            "push": null
+          },
+          "EXP": {
+            "binary": 0.7213787277303264,
+            "brier": 0.26383693952807696,
+            "three": 0.7213787277303264,
+            "push": null
+          },
+          "TIE_EXP": {
+            "binary": 0.7114597613891612,
+            "brier": 0.2590475503480138,
+            "three": 0.7114597613891612,
+            "push": null
+          }
+        },
+        "6.0": {
+          "games": 60,
+          "dates": 17,
+          "weeks": 12,
+          "decisive": 54,
+          "whole": 60,
+          "pushes": 6,
+          "DAY0": {
+            "binary": 0.6891535034443925,
+            "brier": 0.24800853309374163,
+            "three": 0.9454692832891655,
+            "push": 0.32523113018921274
+          },
+          "EXP": {
+            "binary": 0.6906015800603766,
+            "brier": 0.24872754229019628,
+            "three": 0.9612342832330298,
+            "push": 0.3396928611786907
+          },
+          "TIE_EXP": {
+            "binary": 0.6910121124984312,
+            "brier": 0.24893272427881477,
+            "three": 0.9474240553459528,
+            "push": 0.32551315409736503
+          }
+        },
+        "6.5": {
+          "games": 52,
+          "dates": 18,
+          "weeks": 13,
+          "decisive": 52,
+          "whole": 0,
+          "pushes": 0,
+          "DAY0": {
+            "binary": 0.6971041455784228,
+            "brier": 0.2519738567041529,
+            "three": 0.6971041455784228,
+            "push": null
+          },
+          "EXP": {
+            "binary": 0.6860605869941604,
+            "brier": 0.2464697651331487,
+            "three": 0.6860605869941604,
+            "push": null
+          },
+          "TIE_EXP": {
+            "binary": 0.6872226231809021,
+            "brier": 0.2470449578687181,
+            "three": 0.6872226231809021,
+            "push": null
+          }
+        },
+        "7.0": {
+          "games": 5,
+          "dates": 3,
+          "weeks": 3,
+          "decisive": 4,
+          "whole": 5,
+          "pushes": 1,
+          "DAY0": {
+            "binary": 0.7012671958819355,
+            "brier": 0.25406180507361836,
+            "three": 1.3378856732586404,
+            "push": 0.7768719165530918
+          },
+          "EXP": {
+            "binary": 0.7085605024410226,
+            "brier": 0.25790360251329586,
+            "three": 1.0801727886837567,
+            "push": 0.5133243867309385
+          },
+          "TIE_EXP": {
+            "binary": 0.711887759445619,
+            "brier": 0.2595457203174126,
+            "three": 1.0714141684584741,
+            "push": 0.5019039609019789
+          }
+        }
+      },
+      "by_season": [
+        {
+          "games": 66,
+          "dates": 9,
+          "weeks": 7,
+          "decisive": 62,
+          "whole": 30,
+          "pushes": 4,
+          "DAY0": {
+            "binary": 0.7054929946873728,
+            "brier": 0.2561544881652732,
+            "three": 0.8609199516807097,
+            "push": 0.43600503801032386
+          },
+          "EXP": {
+            "binary": 0.6936737063037703,
+            "brier": 0.25027216906694233,
+            "three": 0.8316576063037082,
+            "push": 0.396054407507032
+          },
+          "TIE_EXP": {
+            "binary": 0.693833519118562,
+            "brier": 0.25035320030783775,
+            "three": 0.828901043532096,
+            "push": 0.38965968959224956
+          }
+        },
+        {
+          "games": 78,
+          "dates": 11,
+          "weeks": 7,
+          "decisive": 75,
+          "whole": 35,
+          "pushes": 3,
+          "DAY0": {
+            "binary": 0.6868879308831066,
+            "brier": 0.24687897243195242,
+            "three": 0.7927521932056601,
+            "push": 0.2948021786802425
+          },
+          "EXP": {
+            "binary": 0.6969511161947437,
+            "brier": 0.2518140315434023,
+            "three": 0.812024296073987,
+            "push": 0.3161874679761479
+          },
+          "TIE_EXP": {
+            "binary": 0.6945268918701488,
+            "brier": 0.250656976557459,
+            "three": 0.8005132724723776,
+            "push": 0.2957290960738373
+          }
+        }
+      ],
+      "leave_week_out": {
+        "EXP": {
+          "push": {
+            "weeks": 12,
+            "delta": 0.006923596765262672,
+            "omit_min": -0.026519838557611683,
+            "omit_max": 0.018079109410437944,
+            "negative": 2
+          },
+          "binary": {
+            "weeks": 14,
+            "delta": -0.00016016801890107076,
+            "omit_min": -0.0046609864468406415,
+            "omit_max": 0.007563531981069909,
+            "negative": 6
+          },
+          "three": {
+            "weeks": 14,
+            "delta": 0.0029728525774487835,
+            "omit_min": -0.016427135627488633,
+            "omit_max": 0.014488800106658584,
+            "negative": 2
+          }
+        },
+        "TIE_EXP": {
+          "push": {
+            "weeks": 12,
+            "delta": 0.020891051442560298,
+            "omit_min": -0.013475851005847986,
+            "omit_max": 0.029741717626050167,
+            "negative": 1
+          },
+          "binary": {
+            "weeks": 14,
+            "delta": 0.001094638038234498,
+            "omit_min": -0.0024170661953716007,
+            "omit_max": 0.005865192900310136,
+            "negative": 4
+          },
+          "three": {
+            "weeks": 14,
+            "delta": 0.010471414965309348,
+            "omit_min": -0.00839408816764773,
+            "omit_max": 0.018946910378438306,
+            "negative": 1
+          }
+        }
+      },
+      "omitted": [
+        [
+          "2023030113",
+          "outside"
+        ],
+        [
+          "2023030143",
+          "outside"
+        ],
+        [
+          "2023030133",
+          "outside"
+        ],
+        [
+          "2023030245",
+          "outside"
+        ],
+        [
+          "2023030216",
+          "outside"
+        ],
+        [
+          "2023030236",
+          "outside"
+        ],
+        [
+          "2023030414",
+          "outside"
+        ],
+        [
+          "2024020012",
+          "late"
+        ],
+        [
+          "2024020013",
+          "late"
+        ],
+        [
+          "2024020016",
+          "late"
+        ],
+        [
+          "2024020017",
+          "late"
+        ],
+        [
+          "2024020018",
+          "late"
+        ],
+        [
+          "2024020019",
+          "late"
+        ],
+        [
+          "2024020020",
+          "late"
+        ],
+        [
+          "2024030212",
+          "outside"
+        ],
+        [
+          "2024030231",
+          "outside"
+        ],
+        [
+          "2024030222",
+          "outside"
+        ],
+        [
+          "2024030242",
+          "outside"
+        ],
+        [
+          "2024030411",
+          "outside"
+        ]
+      ],
+      "all_overlap": 154,
+      "scenarios": []
+    },
+    "common_keys": "[NHL game ID, league date, total, UTC capture YYYYMMDDhhmmss, source response SHA-256] at the above immutable releases",
+    "common_games": [
+      [
+        "2023020327",
+        "2023-11-28",
+        "6.5",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020328",
+        "2023-11-28",
+        "6.5",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020329",
+        "2023-11-28",
+        "6.5",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020330",
+        "2023-11-28",
+        "6.5",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020331",
+        "2023-11-28",
+        "6.0",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020332",
+        "2023-11-28",
+        "6.0",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020333",
+        "2023-11-28",
+        "6.0",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020334",
+        "2023-11-28",
+        "6.5",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020335",
+        "2023-11-28",
+        "6.5",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020336",
+        "2023-11-28",
+        "6.5",
+        "20231128232753",
+        "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc"
+      ],
+      [
+        "2023020356",
+        "2023-12-02",
+        "6.0",
+        "20231202083509",
+        "26559fa2140be7425c806bc40633418e5c0c4535020c6354c4a0088e532ca2eb"
+      ],
+      [
+        "2023020357",
+        "2023-12-02",
+        "6.0",
+        "20231202083509",
+        "26559fa2140be7425c806bc40633418e5c0c4535020c6354c4a0088e532ca2eb"
+      ],
+      [
+        "2023020358",
+        "2023-12-02",
+        "5.5",
+        "20231202201459",
+        "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f"
+      ],
+      [
+        "2023020359",
+        "2023-12-02",
+        "6.0",
+        "20231202201459",
+        "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f"
+      ],
+      [
+        "2023020360",
+        "2023-12-02",
+        "6.5",
+        "20231202201459",
+        "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f"
+      ],
+      [
+        "2023020364",
+        "2023-12-02",
+        "6.0",
+        "20231202201459",
+        "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f"
+      ],
+      [
+        "2023020392",
+        "2023-12-07",
+        "6.0",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020393",
+        "2023-12-07",
+        "6.5",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020394",
+        "2023-12-07",
+        "6.0",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020395",
+        "2023-12-07",
+        "7.0",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020396",
+        "2023-12-07",
+        "6.0",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020397",
+        "2023-12-07",
+        "6.5",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020398",
+        "2023-12-07",
+        "6.5",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020399",
+        "2023-12-07",
+        "6.5",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020400",
+        "2023-12-07",
+        "6.0",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020401",
+        "2023-12-07",
+        "6.5",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020402",
+        "2023-12-07",
+        "6.0",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020403",
+        "2023-12-07",
+        "6.5",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020404",
+        "2023-12-07",
+        "6.5",
+        "20231207233206",
+        "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c"
+      ],
+      [
+        "2023020593",
+        "2024-01-04",
+        "6.5",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020594",
+        "2024-01-04",
+        "6.0",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020595",
+        "2024-01-04",
+        "6.0",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020596",
+        "2024-01-04",
+        "6.5",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020597",
+        "2024-01-04",
+        "6.0",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020598",
+        "2024-01-04",
+        "6.5",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020599",
+        "2024-01-04",
+        "6.5",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020600",
+        "2024-01-04",
+        "6.5",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020601",
+        "2024-01-04",
+        "6.0",
+        "20240105004856",
+        "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d"
+      ],
+      [
+        "2023020638",
+        "2024-01-11",
+        "7.0",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020639",
+        "2024-01-11",
+        "6.5",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020640",
+        "2024-01-11",
+        "7.0",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020641",
+        "2024-01-11",
+        "6.0",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020642",
+        "2024-01-11",
+        "6.0",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020643",
+        "2024-01-11",
+        "6.5",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020644",
+        "2024-01-11",
+        "6.5",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020645",
+        "2024-01-11",
+        "5.5",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020646",
+        "2024-01-11",
+        "6.5",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020647",
+        "2024-01-11",
+        "6.0",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020648",
+        "2024-01-11",
+        "5.5",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020649",
+        "2024-01-11",
+        "6.5",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020650",
+        "2024-01-11",
+        "6.0",
+        "20240111230441",
+        "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1"
+      ],
+      [
+        "2023020681",
+        "2024-01-16",
+        "6.0",
+        "20240116232204",
+        "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d"
+      ],
+      [
+        "2023020682",
+        "2024-01-16",
+        "7.0",
+        "20240116232204",
+        "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d"
+      ],
+      [
+        "2023020683",
+        "2024-01-16",
+        "6.0",
+        "20240116232204",
+        "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d"
+      ],
+      [
+        "2023020684",
+        "2024-01-16",
+        "6.5",
+        "20240116232204",
+        "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d"
+      ],
+      [
+        "2023020685",
+        "2024-01-16",
+        "6.0",
+        "20240116232204",
+        "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d"
+      ],
+      [
+        "2023020686",
+        "2024-01-16",
+        "5.5",
+        "20240116232204",
+        "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d"
+      ],
+      [
+        "2023020687",
+        "2024-01-16",
+        "6.5",
+        "20240116232204",
+        "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d"
+      ],
+      [
+        "2023020688",
+        "2024-01-16",
+        "7.0",
+        "20240116232204",
+        "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d"
+      ],
+      [
+        "2023020689",
+        "2024-01-17",
+        "6.5",
+        "20240117233125",
+        "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2"
+      ],
+      [
+        "2023020690",
+        "2024-01-17",
+        "6.5",
+        "20240117233125",
+        "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2"
+      ],
+      [
+        "2023020819",
+        "2024-02-12",
+        "6.5",
+        "20240212033039",
+        "b5bc1fa023ec534648c268d40b3f375e82809dd613dc756af2b219858275aa5e"
+      ],
+      [
+        "2023020820",
+        "2024-02-12",
+        "6.0",
+        "20240212033039",
+        "b5bc1fa023ec534648c268d40b3f375e82809dd613dc756af2b219858275aa5e"
+      ],
+      [
+        "2023020821",
+        "2024-02-12",
+        "6.0",
+        "20240212033039",
+        "b5bc1fa023ec534648c268d40b3f375e82809dd613dc756af2b219858275aa5e"
+      ],
+      [
+        "2023020822",
+        "2024-02-12",
+        "5.5",
+        "20240212033039",
+        "b5bc1fa023ec534648c268d40b3f375e82809dd613dc756af2b219858275aa5e"
+      ],
+      [
+        "2023021026",
+        "2024-03-10",
+        "6.5",
+        "20240310233620",
+        "ee5b9c98468d2b9604b1555cb919e63da7fe60fe8171be657cd4a10df2f0e3d0"
+      ],
+      [
+        "2024020001",
+        "2024-10-04",
+        "6.5",
+        "20241002162329",
+        "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14"
+      ],
+      [
+        "2024020003",
+        "2024-10-08",
+        "5.5",
+        "20241007181130",
+        "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884"
+      ],
+      [
+        "2024020004",
+        "2024-10-08",
+        "5.5",
+        "20241007181130",
+        "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884"
+      ],
+      [
+        "2024020005",
+        "2024-10-08",
+        "6.0",
+        "20241007181130",
+        "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884"
+      ],
+      [
+        "2024020006",
+        "2024-10-09",
+        "6.5",
+        "20241009181116",
+        "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156"
+      ],
+      [
+        "2024020007",
+        "2024-10-09",
+        "6.0",
+        "20241009181116",
+        "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156"
+      ],
+      [
+        "2024020008",
+        "2024-10-09",
+        "6.0",
+        "20241009181116",
+        "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156"
+      ],
+      [
+        "2024020009",
+        "2024-10-09",
+        "6.5",
+        "20241009181116",
+        "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156"
+      ],
+      [
+        "2024020010",
+        "2024-10-09",
+        "6.5",
+        "20241009181116",
+        "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156"
+      ],
+      [
+        "2024020239",
+        "2024-11-11",
+        "6.5",
+        "20241111105410",
+        "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878"
+      ],
+      [
+        "2024020240",
+        "2024-11-11",
+        "6.0",
+        "20241111105410",
+        "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878"
+      ],
+      [
+        "2024020241",
+        "2024-11-11",
+        "6.5",
+        "20241111105410",
+        "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878"
+      ],
+      [
+        "2024020242",
+        "2024-11-11",
+        "6.0",
+        "20241111105410",
+        "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878"
+      ],
+      [
+        "2024020243",
+        "2024-11-11",
+        "6.5",
+        "20241111105410",
+        "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878"
+      ],
+      [
+        "2024020244",
+        "2024-11-11",
+        "6.5",
+        "20241111105410",
+        "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878"
+      ],
+      [
+        "2024020257",
+        "2024-11-14",
+        "6.0",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020258",
+        "2024-11-14",
+        "6.0",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020259",
+        "2024-11-14",
+        "6.0",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020260",
+        "2024-11-14",
+        "6.0",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020261",
+        "2024-11-14",
+        "6.5",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020262",
+        "2024-11-14",
+        "6.0",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020263",
+        "2024-11-14",
+        "6.5",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020264",
+        "2024-11-14",
+        "6.5",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020265",
+        "2024-11-14",
+        "6.0",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020266",
+        "2024-11-14",
+        "6.0",
+        "20241114083953",
+        "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be"
+      ],
+      [
+        "2024020459",
+        "2024-12-12",
+        "6.0",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020460",
+        "2024-12-12",
+        "6.5",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020461",
+        "2024-12-12",
+        "5.5",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020462",
+        "2024-12-12",
+        "6.0",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020463",
+        "2024-12-12",
+        "6.5",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020464",
+        "2024-12-12",
+        "5.5",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020465",
+        "2024-12-12",
+        "6.0",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020466",
+        "2024-12-12",
+        "6.0",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020467",
+        "2024-12-12",
+        "6.0",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020468",
+        "2024-12-12",
+        "5.5",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020469",
+        "2024-12-12",
+        "6.5",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020470",
+        "2024-12-12",
+        "6.0",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020471",
+        "2024-12-12",
+        "5.5",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020472",
+        "2024-12-12",
+        "5.5",
+        "20241212234311",
+        "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9"
+      ],
+      [
+        "2024020484",
+        "2024-12-14",
+        "6.0",
+        "20241215013331",
+        "e892bd8d9043be97a6eef206c8139fdcf696974ad8030e6bd8286b41c4571140"
+      ],
+      [
+        "2024020485",
+        "2024-12-14",
+        "5.5",
+        "20241215013331",
+        "e892bd8d9043be97a6eef206c8139fdcf696974ad8030e6bd8286b41c4571140"
+      ],
+      [
+        "2024020486",
+        "2024-12-14",
+        "5.5",
+        "20241215013331",
+        "e892bd8d9043be97a6eef206c8139fdcf696974ad8030e6bd8286b41c4571140"
+      ],
+      [
+        "2024020487",
+        "2024-12-14",
+        "6.0",
+        "20241215013331",
+        "e892bd8d9043be97a6eef206c8139fdcf696974ad8030e6bd8286b41c4571140"
+      ],
+      [
+        "2024020488",
+        "2024-12-14",
+        "6.5",
+        "20241215013331",
+        "e892bd8d9043be97a6eef206c8139fdcf696974ad8030e6bd8286b41c4571140"
+      ],
+      [
+        "2024020558",
+        "2024-12-27",
+        "6.0",
+        "20241227215946",
+        "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5"
+      ],
+      [
+        "2024020559",
+        "2024-12-27",
+        "6.0",
+        "20241227215946",
+        "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5"
+      ],
+      [
+        "2024020560",
+        "2024-12-27",
+        "5.5",
+        "20241227215946",
+        "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5"
+      ],
+      [
+        "2024020561",
+        "2024-12-27",
+        "6.5",
+        "20241227215946",
+        "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5"
+      ],
+      [
+        "2024020562",
+        "2024-12-27",
+        "5.5",
+        "20241227215946",
+        "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5"
+      ],
+      [
+        "2024020563",
+        "2024-12-27",
+        "5.5",
+        "20241227215946",
+        "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5"
+      ],
+      [
+        "2024020564",
+        "2024-12-27",
+        "6.5",
+        "20241227222026",
+        "3af406d9bc4a78ab1ac77db456cd2ff3f837f269292b15ce50f195d5f66aa169"
+      ],
+      [
+        "2024020565",
+        "2024-12-27",
+        "6.5",
+        "20241227215946",
+        "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5"
+      ],
+      [
+        "2024020570",
+        "2024-12-28",
+        "6.0",
+        "20241228225353",
+        "7b68561c3a5f7c4e99ba8fbfdd17c3cbb55bb67181ee181d76b54a4259d9c022"
+      ],
+      [
+        "2024020571",
+        "2024-12-28",
+        "6.0",
+        "20241228225353",
+        "7b68561c3a5f7c4e99ba8fbfdd17c3cbb55bb67181ee181d76b54a4259d9c022"
+      ],
+      [
+        "2024020572",
+        "2024-12-28",
+        "6.0",
+        "20241228225353",
+        "7b68561c3a5f7c4e99ba8fbfdd17c3cbb55bb67181ee181d76b54a4259d9c022"
+      ],
+      [
+        "2024020573",
+        "2024-12-28",
+        "6.0",
+        "20241228225353",
+        "7b68561c3a5f7c4e99ba8fbfdd17c3cbb55bb67181ee181d76b54a4259d9c022"
+      ],
+      [
+        "2024020574",
+        "2024-12-28",
+        "6.0",
+        "20241228225353",
+        "7b68561c3a5f7c4e99ba8fbfdd17c3cbb55bb67181ee181d76b54a4259d9c022"
+      ],
+      [
+        "2024020575",
+        "2024-12-28",
+        "6.0",
+        "20241228225353",
+        "7b68561c3a5f7c4e99ba8fbfdd17c3cbb55bb67181ee181d76b54a4259d9c022"
+      ],
+      [
+        "2024020576",
+        "2024-12-28",
+        "6.5",
+        "20241228225353",
+        "7b68561c3a5f7c4e99ba8fbfdd17c3cbb55bb67181ee181d76b54a4259d9c022"
+      ],
+      [
+        "2024020707",
+        "2025-01-16",
+        "5.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020708",
+        "2025-01-16",
+        "5.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020709",
+        "2025-01-16",
+        "6.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020710",
+        "2025-01-16",
+        "5.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020711",
+        "2025-01-16",
+        "6.0",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020712",
+        "2025-01-16",
+        "5.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020713",
+        "2025-01-16",
+        "5.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020714",
+        "2025-01-16",
+        "6.0",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020715",
+        "2025-01-16",
+        "6.0",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020716",
+        "2025-01-16",
+        "5.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020717",
+        "2025-01-16",
+        "6.0",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020718",
+        "2025-01-16",
+        "6.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024020719",
+        "2025-01-16",
+        "5.5",
+        "20250116225628",
+        "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04"
+      ],
+      [
+        "2024021285",
+        "2025-04-14",
+        "6.0",
+        "20250414070609",
+        "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70"
+      ],
+      [
+        "2024021286",
+        "2025-04-14",
+        "6.0",
+        "20250414070609",
+        "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70"
+      ],
+      [
+        "2024021287",
+        "2025-04-14",
+        "5.5",
+        "20250414070609",
+        "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70"
+      ],
+      [
+        "2024021288",
+        "2025-04-14",
+        "6.0",
+        "20250414070609",
+        "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70"
+      ],
+      [
+        "2024021289",
+        "2025-04-14",
+        "5.5",
+        "20250414070609",
+        "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70"
+      ],
+      [
+        "2024021290",
+        "2025-04-14",
+        "5.5",
+        "20250414070609",
+        "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70"
+      ]
+    ],
+    "common_sha256": "4217d6f7ac08abd6cd7aa1251d07fa7fa7aa08545bd0c07e3cb1ae1eba48b85b",
+    "seven_share_of_joint_loss_gap": 0.8835943218957314,
+    "interpretation": "Day-0 leads conditional loss on the 163 reference games but loses that lead after removing playoffs alone. On 144 games Day-0 minus TIE_EXP conditional loss is +0.001095 and negative in 4/14 week deletions. Five games at 7.0 account for 88.36% of the joint difference by summed losses. Without them the joint gap drops to +0.001263. Season rankings reverse. No stable lead or push rule change."
+  },
+  "validation": "12 baseline metrics agree within 8e-16. All mass and decomposition assertions passed. Negative controls rejected line, timestamp and response mutations, duplicate ID and conflicting official end minute.",
+  "individual_plan": {
+    "A3_11": "December 21 requested games resolved. December 29 external ML and projected goals share 11 games. Official actual starts and finals pending, first scheduled start 18 CT. No grades yet.",
+    "A3_12": "Active. Original Dec 15/16 Week 8 vectors and Dec 21 native feature bytes remain missing. Week 8 Structural leads regular-season Week 8+ research, Day-0 compares and V15 is totals only. Through Dec 28, 5/41 native pairs including four at 6.5. Dec 29 0/11 at 05:48:34 CT. Preserve Jan 17 ordered and Feb 14 exact 6.5 endpoints, 2027. No interim scoring.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed."
+  },
+  "native_releases": {
+    "W": "Week 8 Structural, frozen V11 Legacy SegmentChampion (research)",
+    "D": "NHL-OU-DAY0-V1-2026-10-25",
+    "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+  },
+  "decision": "Retain frozen rules. No new independent games from replay. No verified native issue-time performance, pricing, return, cash, synchronization or authority inference.",
+  "next": "Secure original pregame same-run same-line native pairs before each scheduled and actual start, then match official starts and finals for the 11 external games. Recover Dec 15/16 vectors and Dec 21 features. No interim outcome access.",
+  "night_evidence": [
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-22ct.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|22-CT",
+      "sha256": "33562dca5fbf1842b4444f102c62a7f8d47e67fa610fd81de51fdde84b04439a"
+    },
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-23ct.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|23-CT",
+      "sha256": "354fa3e2e32558fc5438cf702109eaa7d64ce739ed353f062469c31d2a2d43a3"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-00ct.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|00-CT",
+      "sha256": "ec22617c7ba65ddfea0aebb28ba36bf22d7acce7b98ed5a2265d89ced669dc61"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-01ct-chronology.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+      "sha256": "308f293197d74cd85bbea23170f8ae42b41b558e8865941dd7e56d9e3dec850d"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-01ct.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+      "sha256": "e8380b9eaf4e1a6fc5598ea7bd95c3b024dcff67ddd7af630436ee5ad1824fcc"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-02ct.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+      "sha256": "9b6b28efee03ba94fba5afe6668d2ece08bbe26f5cb74f041391e4497f87bc25"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-03ct-exact-line-push.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+      "sha256": "a90d8c8f7dec9a87fc845560096be26fadc66969fc678fed298846f92aad211b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-anchor-seasonal-calibration.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+      "sha256": "d9e9764cb2e0f516dcf67dc20450fe35a98227655dad460de368fede540cc1b3"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-calendar-audit.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+      "sha256": "c1795644027456d761d2e7f9169483739f6a8e35f6b40f2c73c0654b3b79087b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-closure-coverage.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+      "sha256": "7e5e4565e4e9395bcb423163e5c91047c4f371c0b4fc30c908937aa28d12bf07"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+      "sha256": "7d3440338924e9a79834bd18cc570498ea2dfd21a4942257c0b44bde25e95f38"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-capture-sensitivity.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|05-CT",
+      "sha256": "acc2c6effe896d4880f07ddccb2045b57782981c199841f66786f1c5d9908c08"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0216ct-external.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+      "sha256": "f81aca1cbaa93b7889958be9a0ca0899a15c4d2a7896bfcc1ffd6a9818260c76"
+    },
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2316ct.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|23-CT",
+      "sha256": "1d70a961e2dd7b192fbd96d7f3a1a7bd56c461009dd1073eb415ac49e7968713"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-phase2-feature-chronology.json",
+      "key": "nhl-plan-a-individual|2026-12-28|PR99|05-CT",
+      "sha256": "aa91072217cb12df0d2ed3d14c92b14efdffa5595adfef43fbbfe8293f12207a"
+    }
+  ],
+  "slots_before_close": [
+    "22",
+    "23",
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+  ],
+  "overnight_summary": {
+    "coverage": "22 through 05 CT verified at pinned #99. Each hour counted once, supplements not additional slots. Prior night Dec 28 06 CT missing. Verify current 06 CT by remote readback.",
+    "A3_11": "7/7 Dec 28 early ML pairs graded against official finals, within 25/25 Dec 26–28. IDs 2026020588 and 2026020589 already resolved. Dec 29 publisher ML and goals cover the same 11 games. Official starts and finals pending.",
+    "ML_primary_order": "PuckCast, MomentumNHL, 50%. Metric columns Brier, natural log loss, mean predicted home win minus observed share. Use p minus y squared and negative log probability of observed state. Differences are MomentumNHL minus PuckCast.",
+    "ML_three_date": [
+      [
+        0.24849220360000007,
+        0.6891065978815188,
+        -0.17839599999999997
+      ],
+      [
+        0.25027712,
+        0.6925198352206724,
+        -0.18888000000000002
+      ],
+      [
+        0.25,
+        0.6931471805599452,
+        -0.22
+      ]
+    ],
+    "ML_Dec28": [
+      [
+        0.20979942857142858,
+        0.609116117403966,
+        0.0008571428571428499
+      ],
+      [
+        0.22096271428571423,
+        0.6323684469065814,
+        -0.015571428571428554
+      ],
+      [
+        0.25,
+        0.6931471805599453,
+        -0.07142857142857142
+      ]
+    ],
+    "A3_12": "Reproduced 18,930 Phase 2 probabilities, 60 seasonal rows and seven fields across 55,104 cells. Reconciled all 204 historical clocks. No new native forecasts verified. Independent dates and issued features required. Holdout calendars reconciled under league dates, 13 games shift weeks if using UTC.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed."
+  },
+  "final_reference_check": "PR80 update on Nov 6 and Nov 22 V15 replay is read-only and adds no issued pairs to this comparison. Dec 29 all 11 FUT, zero verified pairs. No change to pinned integer comparison inputs."
+}
