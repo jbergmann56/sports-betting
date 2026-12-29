@@ -1,0 +1,566 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:05:14.867Z",
+  "kind": "A3.12 original V2 probability target and training reconstruction, same 06 CT slot.",
+  "verified_head_before": "7b1a62cfc7e126a2d0324f0bf9eb401c97bc09b7",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 121,
+  "reference_heads": {
+    "PR80": "c20b71bfeec1defa464b7d66202edd4318124a47",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345",
+    "PR80_prior": "e061026722c4cce398923d46bac927933e5aab58"
+  },
+  "scope": "Individual NHL historical totals only. No model or application change.",
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-day0-training-independence.json",
+      "commit": "7b1a62cfc7e126a2d0324f0bf9eb401c97bc09b7",
+      "sha256": "80a58f38834cc3f560436aa08a50c039ab732ede63cc9f728dfeda8dbb417942"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "7b1a62cfc7e126a2d0324f0bf9eb401c97bc09b7",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "7b1a62cfc7e126a2d0324f0bf9eb401c97bc09b7",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "7b1a62cfc7e126a2d0324f0bf9eb401c97bc09b7",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-totals-attribution.md",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "6b01fc64e90c7e00d74bbe68139d746fceaca792ac752fa5a8a50a54249012b4"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "afe2a7727756741552fca0accce7bc8e4faaf8fa4fd0b83fe75a299e0788821c"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "b91394dfc1fc9c6105e8733e2196cfd33c44f2c4d2d8af537a31859c660a1595"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T124932Z.csv",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "e77c2057ae438ef5ac7d48a1392e9ff30c03a0c0488c3d1c26da4aa6c4d6fb83"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_v2.csv",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "809411620f23dad7222141dff58715b57934f9a6da879104a8cde85e430bf1e5"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-original-v2-totals.md",
+      "commit": "c20b71bfeec1defa464b7d66202edd4318124a47",
+      "sha256": "c6ef0881acf3e38aa47f7683292ab2a33f64aeee15975fd27b7e397af0c50541"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "c20b71bfeec1defa464b7d66202edd4318124a47",
+      "sha256": "e5c7c3df1d2ee50576581f0e53d6038a85d157b8fd135948adc8c935e2e9ddd0"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "c20b71bfeec1defa464b7d66202edd4318124a47",
+      "sha256": "8b399f71f97d60508014172375341b0f11dd79c0d96ef2f767bd7ce89357f7e4"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T125648Z.csv",
+      "commit": "c20b71bfeec1defa464b7d66202edd4318124a47",
+      "sha256": "083e5efccba6fe2309fcd0cf87b880c7c009a5bbca6e41bca18aacf62f10dbbf"
+    }
+  ],
+  "frozen_source_files": [
+    {
+      "name": "NHL_TOTAL_MODEL_AUTHORITY_V2_PACKAGE.zip",
+      "sha256": "2ee416d4e51e6d70ef0bcd49982484b01b7ebe4abb192e1bf1480d310148eecd"
+    },
+    {
+      "name": "NHL_UNIFIED_MODEL_AUTHORITY_V9_PACKAGE.zip",
+      "sha256": "d085f66a6b28f809aa5746b9c13c9d6219ccd79e61a8611c236fb30caa4f3d48"
+    },
+    {
+      "name": "NHL_TOTAL_MODEL_SPEC_V2.json",
+      "sha256": "ac7618501bd890b76292da9f15c88bd5580b9277e706d1f44adcf6680d6bc8e4"
+    },
+    {
+      "name": "NHL_TOTAL_2025_FROZEN_SCORES_V2.csv",
+      "sha256": "d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3"
+    },
+    {
+      "name": "NHL_DB_CLEAN_REBUILT_2025.csv",
+      "sha256": "9eeb84d9a7a201380aa6118c14bfa03b59330172ee6ddbc351041274c2cb341f"
+    }
+  ],
+  "objective": "Verify exact training membership, original fixed probability target and numerical reproduction for the V2 previous-season empirical baseline. Distinguish target line eligibility from later fitted Day-0 training overlap.",
+  "model_identity": "NHL-OU-AUTH-V2-2026-10-07 PrevSeasonLeagueDistribution. Original 2025 frozen score column predicts Over 6.5. Day-0 frozen training corpus is evaluated for overlap only. Keep the current Week 8 Structural lead and use V15 only as a totals comparator.",
+  "chronology": "Prior season 2023–24 ends June 24, 2024. Archive target dates Oct 4, 2024–June 17, 2025. Forecast specification effective Oct 7, 2026, so historical scoring cannot date pregame issuance in 2024–25. No original pregame forecast receipt was recovered. V2 issue timing remains unverified.",
+  "population": "6,551 physical IDs in authorized historical master. Prior season has 1,400 games, including 1,312 regular season and 88 postseason. Exact 1,398 evaluated rows, 1,312 regular season and 86 postseason. Test cohort IDs disjoint from training. Report regular season separately under exact 6.5. Original rows 59 priced, all in the later Day-0 fit, with just 25 having a quoted line of 6.5. No overlap counts added to prior cohorts.",
+  "method": "Read archives without executing their contents. Verify direct V2 archive bytes equal the member in V9 and preserve historical authority names. Join every score by physical NHL ID, date, ordered teams and total goals to the historical master. Recalculate previous-season empirical Over probability and target outcomes by exact 6.5. Report equal-game Brier and natural log loss on legacy scores only. Count all source results once. Phase-specific rates descriptive. No pricing-dependent performance or role inference.",
+  "findings": {
+    "train": {
+      "n": 1400,
+      "range": [
+        "2023-10-10",
+        "2024-06-24"
+      ],
+      "by_type": {
+        "R": 1312,
+        "P": 88
+      },
+      "outcomes": {
+        "5.5": {
+          "under": 604,
+          "push": 0,
+          "over": 796
+        },
+        "6.0": {
+          "under": 604,
+          "push": 163,
+          "over": 633
+        },
+        "6.5": {
+          "under": 767,
+          "push": 0,
+          "over": 633
+        },
+        "7.0": {
+          "under": 767,
+          "push": 288,
+          "over": 345
+        },
+        "7.5": {
+          "under": 1055,
+          "push": 0,
+          "over": 345
+        }
+      }
+    },
+    "test": {
+      "n": 1398,
+      "range": [
+        "2024-10-04",
+        "2025-06-17"
+      ],
+      "max_abs_error": 0,
+      "metrics": {
+        "all": {
+          "n": 1398,
+          "overs": 599,
+          "rate": 0.4284692417739628,
+          "mean_prediction": 0.4521428571428571,
+          "brier": 0.24544379069224254,
+          "log": 0.6840138266499887
+        },
+        "regular": {
+          "n": 1312,
+          "overs": 555,
+          "rate": 0.42301829268292684,
+          "mean_prediction": 0.4521428571428571,
+          "brier": 0.2449220569935291,
+          "log": 0.6829671551421986
+        },
+        "playoffs": {
+          "n": 86,
+          "overs": 44,
+          "rate": 0.5116279069767442,
+          "mean_prediction": 0.4521428571428571,
+          "brier": 0.2534032629330802,
+          "log": 0.6999816524432511
+        },
+        "early": {
+          "n": 314,
+          "overs": 136,
+          "rate": 0.43312101910828027,
+          "mean_prediction": 0.4521428571428571,
+          "brier": 0.24588903223709865,
+          "log": 0.6849070440906764
+        },
+        "main": {
+          "n": 998,
+          "overs": 419,
+          "rate": 0.4198396793587174,
+          "mean_prediction": 0.4521428571428571,
+          "brier": 0.24461781828964047,
+          "log": 0.6823568093207337
+        },
+        "priced_exact65": {
+          "n": 25,
+          "overs": 12,
+          "rate": 0.48,
+          "mean_prediction": 0.4521428571428571,
+          "brier": 0.25037602040816326,
+          "log": 0.6939085762631723
+        }
+      }
+    },
+    "priced_by_line": {
+      "5.5": 5,
+      "6.0": 28,
+      "6.5": 25,
+      "9.5": 1
+    },
+    "priced_projection": [
+      [
+        "2024020003",
+        "2024-10-08",
+        5.5
+      ],
+      [
+        "2024020004",
+        "2024-10-08",
+        5.5
+      ],
+      [
+        "2024020005",
+        "2024-10-08",
+        6
+      ],
+      [
+        "2024020006",
+        "2024-10-09",
+        6.5
+      ],
+      [
+        "2024020007",
+        "2024-10-09",
+        6
+      ],
+      [
+        "2024020008",
+        "2024-10-09",
+        6.5
+      ],
+      [
+        "2024020009",
+        "2024-10-09",
+        6
+      ],
+      [
+        "2024020010",
+        "2024-10-09",
+        6.5
+      ],
+      [
+        "2024020011",
+        "2024-10-10",
+        6
+      ],
+      [
+        "2024020012",
+        "2024-10-10",
+        6.5
+      ],
+      [
+        "2024020013",
+        "2024-10-10",
+        6.5
+      ],
+      [
+        "2024020014",
+        "2024-10-10",
+        6.5
+      ],
+      [
+        "2024020015",
+        "2024-10-10",
+        6.5
+      ],
+      [
+        "2024020016",
+        "2024-10-10",
+        5.5
+      ],
+      [
+        "2024020017",
+        "2024-10-10",
+        6
+      ],
+      [
+        "2024020018",
+        "2024-10-10",
+        6.5
+      ],
+      [
+        "2024020019",
+        "2024-10-10",
+        6
+      ],
+      [
+        "2024020020",
+        "2024-10-11",
+        6.5
+      ],
+      [
+        "2024020021",
+        "2024-10-11",
+        5.5
+      ],
+      [
+        "2024020022",
+        "2024-10-11",
+        6
+      ],
+      [
+        "2024020023",
+        "2024-10-11",
+        6
+      ],
+      [
+        "2024020037",
+        "2024-10-12",
+        6
+      ],
+      [
+        "2024020045",
+        "2024-10-14",
+        6.5
+      ],
+      [
+        "2024020046",
+        "2024-10-14",
+        6.5
+      ],
+      [
+        "2024020047",
+        "2024-10-14",
+        6.5
+      ],
+      [
+        "2024020048",
+        "2024-10-15",
+        6.5
+      ],
+      [
+        "2024020049",
+        "2024-10-15",
+        6
+      ],
+      [
+        "2024020050",
+        "2024-10-15",
+        6
+      ],
+      [
+        "2024020052",
+        "2024-10-15",
+        6
+      ],
+      [
+        "2024020053",
+        "2024-10-15",
+        6
+      ],
+      [
+        "2024020054",
+        "2024-10-15",
+        6
+      ],
+      [
+        "2024020055",
+        "2024-10-15",
+        6
+      ],
+      [
+        "2024020056",
+        "2024-10-15",
+        6.5
+      ],
+      [
+        "2024020057",
+        "2024-10-16",
+        9.5
+      ],
+      [
+        "2024020058",
+        "2024-10-16",
+        6
+      ],
+      [
+        "2024020059",
+        "2024-10-16",
+        6.5
+      ],
+      [
+        "2024020060",
+        "2024-10-16",
+        6.5
+      ],
+      [
+        "2024020066",
+        "2024-10-17",
+        5.5
+      ],
+      [
+        "2024020072",
+        "2024-10-18",
+        6.5
+      ],
+      [
+        "2024020073",
+        "2024-10-18",
+        6
+      ],
+      [
+        "2024020074",
+        "2024-10-18",
+        6.5
+      ],
+      [
+        "2024020091",
+        "2024-10-21",
+        6.5
+      ],
+      [
+        "2024020092",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020093",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020094",
+        "2024-10-22",
+        6.5
+      ],
+      [
+        "2024020095",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020096",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020097",
+        "2024-10-22",
+        6.5
+      ],
+      [
+        "2024020098",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020099",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020100",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020101",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020102",
+        "2024-10-22",
+        6.5
+      ],
+      [
+        "2024020103",
+        "2024-10-22",
+        6.5
+      ],
+      [
+        "2024020104",
+        "2024-10-22",
+        6.5
+      ],
+      [
+        "2024020105",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020106",
+        "2024-10-22",
+        6.5
+      ],
+      [
+        "2024020107",
+        "2024-10-22",
+        6
+      ],
+      [
+        "2024020108",
+        "2024-10-23",
+        6
+      ]
+    ],
+    "three_matches": [
+      [
+        "2024020015",
+        "2024-10-10",
+        6,
+        0,
+        0.4521428571428571
+      ],
+      [
+        "2024020014",
+        "2024-10-10",
+        9,
+        1,
+        0.4521428571428571
+      ],
+      [
+        "2024020020",
+        "2024-10-11",
+        5,
+        0,
+        0.4521428571428571
+      ]
+    ],
+    "prior_regular": {
+      "n": 1312,
+      "over65": 599,
+      "p65": 0.4565548780487805
+    },
+    "prior_playoffs": {
+      "n": 88,
+      "over65": 34,
+      "p65": 0.38636363636363635
+    },
+    "prior_only_regular_minus_original_p": 0.004412020905923353,
+    "priced_nonmatching_fixed_target": 34,
+    "fold_59_identity_matches": 59,
+    "original_issue_verified": 0,
+    "triple_status": "All three source matches (2024020014, 2024020015, 2024020020) remain timing-excluded in the quote-clock analysis. They share the later Day-0 training set. Do not treat the original 6.5 forecast as a line-specific forecast for the other 34 priced rows.",
+    "new_reference": "Independent PR80 audit published during this check. It reaches the same 633/1400 result and independently verifies all 2,798 training and evaluation fixture memberships. It identifies the original stored push field as the price-model column, distinct from the empirical champion distribution. Do not attach it to the 6.5 forecast or infer a champion push model. This supplement adds archived fixed-line loss and calibration summaries by historical phase only."
+  },
+  "verification": "6,551 unique master IDs, 1,398 distinct evaluation IDs, 1,400 prior-year training IDs, zero intersections, exact membership and all 1,398 target labels and published champion probabilities agree, max error zero. The 59 priced projections agree with the pinned #80 lineage on game ID, official date and exact total. V2 source hash agrees with #80.",
+  "decision": "Original V2 baseline reproduced completely. Historical archive evidence only. No original issue chronology or independent full-fit Day-0 comparison on the 59. More recent native monitoring endpoints remain sealed and unchanged.",
+  "plan": {
+    "A3_12": "V2 source baseline reconstructed from a distinct prior-season population with original archive hashes verified. Holdout independence for later Day-0 remains excluded on all 59 priced games. Dec 29 latest verified #80 watch 06:56:50 CT 0/11. No new native pairs. Continue original December evidence and Jan 17, Feb 14 endpoint guards."
+  },
+  "unavailable": "Eligible pricing metrics, prospective calibration, returns, actual cash and modeldata sync unavailable.",
+  "next": "Seek independently timestamped same-run exact-line native futures for December 29 before each scheduled and actual start, earliest 18 CT. Continue verified full-time external comparison when official starts and finals are available. Preserve A3 checklist and seals.",
+  "coverage": {
+    "dec29_watch_utc": "2026-12-29T12:56:50.690990+00:00",
+    "dec29_scheduled": 11,
+    "dec29_native": 0,
+    "dec28_native": [
+      5,
+      41
+    ],
+    "dec28_exact65": 4
+  }
+}
