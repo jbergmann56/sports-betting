@@ -43,6 +43,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Grand Salami historical comparison.** [Earlier test, cutoff review and three workbook revisions](2026-12-29-nhl-gs-earlier-results.md). Grouping beat pooled in two of four seasons after adjustment within each study. No reliable improvement over V13. [Next training window comparison](2026-12-29-nhl-gs-window-protocol.md).
+
 - **Grand Salami calibration.** [V13 spreads on 178 dates and the prior-season challenger across 359 dates](2026-12-29-nhl-gs-handicap-results.md). Only 2023-24 beat pooled after nine-test adjustment. No change to V13. [One-year protocol](2026-12-29-nhl-gs-one-year-protocol.md) and [older-season design](2026-12-29-nhl-gs-earlier-protocol.md).
 
 - **Complete-board timing.** [Results and source audit](2026-12-29-nhl-whole-board-results.md) under the [movement design](2026-12-29-nhl-whole-board-protocol.md) and [36-scenario comparison](2026-12-29-nhl-capture-range-protocol.md). The reference model changes places with the market. The 27 scenarios ordered by date have the same bounds. [Grand Salami spread protocol](2026-12-29-nhl-gs-handicap-protocol.md).

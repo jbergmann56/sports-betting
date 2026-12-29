@@ -1,0 +1,9 @@
+# Does a shorter training window improve aggregate margins?
+
+December 29, 2026 · [Earlier replication](2026-12-29-nhl-gs-earlier-results.md). All studied seasons have already been inspected. Keep this comparison historical and exploratory.
+
+The pooled comparator discards market segmentation, so winning that comparison cannot isolate recency. Compare NHL-GS-MARGIN-1Y-v1 with a research-only NHL-GS-MARGIN-2Y-v1 on identical dates, with the same five groups, support, 100-game shrinkage, away orientation and independent convolution. Change only the training window. Fit two full preceding regular seasons with equal weight per eligible game, including the six verified normalizations when applicable. Require original training labels and the same stored buckets, whole-date exclusions in evaluation, training strictly before evaluation and exact integer cross-checks. Do not use any prospective forecasts.
+
+- Target seasons ending 2023, 2024 and 2025. Expect respectively 2,178, 2,623 and 2,621 eligible training games in the two-year fits. Reproduce the existing one-year date ledger first. The last two-year fit must reproduce V13 before comparisons. Report source changes and the shortened 2020–21 season as limitations.
+- Use the same three proper scores, tie rule, equal date weights, paired Monday-week clustering, pointwise 95% t intervals and leave-one-week-out ranges. Apply Holm to nine comparisons. Withhold unsupported, zero-variance or fewer than 12-week estimates. Report each season separately. No pooling, selection, promotion or market edge claims.
+- Descriptively repeat with rational cutoffs, then separately omit the disputed Toronto game in training. Preserve the original assignments in the primary comparison. Report all changes, including reversals. Keep the v0.1 replay and dependent discovery blocked.

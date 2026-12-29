@@ -161,3 +161,7 @@ The [complete-response study](2026-12-29-nhl-whole-board-results.md) checked all
 ## Recovered earlier probabilities and year-by-year Grand Salami validation
 
 Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model. The [V3/V13 comparison](2026-12-29-nhl-early-normalization.md) verifies seven pairs of recovered closing prices without stored normalized probabilities. The six regular-season pairs and one playoff pair are separated. Keep previous-period sources distinct from the later multi-book selection method. [Current V13 and one-year results](2026-12-29-nhl-gs-handicap-results.md) use the original development and already inspected test seasons.
+
+## December 29, earlier Grand Salami training cohorts
+
+Rechecked Gambling's Cleanup NHL Dataset Modeling and Continue NHL Model Progress, plus the separate archived NHL Model, for the [2021-22 and 2022-23 tests](2026-12-29-nhl-gs-earlier-results.md). Used the original V3 and V13 roles and verified 2,178 early regular ML mappings. Three October 23, 2022 revisions preserve the reversed January 22 row. Keep that price orientation unresolved. The seven later Caesars probability boundaries follow the V3 complement calculation. Record the exact-price alternative separately. Use these same conversations and the source files for the [next comparison](2026-12-29-nhl-gs-window-protocol.md).

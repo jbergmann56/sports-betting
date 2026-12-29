@@ -1,0 +1,2179 @@
+game_id,date,source,snapshot,reference,mapping,derived,bucket
+2020020001,2021-01-13,SportsbookReview archive via flancast90; book unspecified,closing,457,closing,False,2
+2020020002,2021-01-13,SportsbookReview archive via flancast90; book unspecified,closing,459,closing,False,0
+2020020004,2021-01-13,SportsbookReview archive via flancast90; book unspecified,closing,460,closing,False,1
+2020020005,2021-01-13,SportsbookReview archive via flancast90; book unspecified,closing,461,closing,False,1
+2020020006,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,463,closing,False,3
+2020020007,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,462,closing,False,3
+2020020008,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,464,closing,False,2
+2020020010,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,465,closing,False,4
+2020020011,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,467,closing,False,2
+2020020012,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,466,closing,False,2
+2020020013,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,469,closing,False,1
+2020020014,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,468,closing,False,1
+2020020015,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,471,closing,False,0
+2020020016,2021-01-14,SportsbookReview archive via flancast90; book unspecified,closing,470,closing,False,3
+2020020017,2021-01-15,SportsbookReview archive via flancast90; book unspecified,closing,473,closing,False,2
+2020020018,2021-01-15,SportsbookReview archive via flancast90; book unspecified,closing,472,closing,False,2
+2020020019,2021-01-15,SportsbookReview archive via flancast90; book unspecified,closing,474,closing,False,0
+2020020021,2021-01-15,SportsbookReview archive via flancast90; book unspecified,closing,475,closing,False,4
+2020020022,2021-01-15,SportsbookReview archive via flancast90; book unspecified,closing,476,closing,False,1
+2020020023,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,477,closing,False,3
+2020020030,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,478,closing,False,2
+2020020024,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,481,closing,False,2
+2020020025,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,482,closing,False,4
+2020020027,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,480,closing,False,4
+2020020029,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,479,closing,False,2
+2020020026,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,483,closing,False,2
+2020020032,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,484,closing,False,3
+2020020028,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,485,closing,False,1
+2020020031,2021-01-16,SportsbookReview archive via flancast90; book unspecified,closing,486,closing,False,0
+2020020035,2021-01-17,SportsbookReview archive via flancast90; book unspecified,closing,487,closing,False,2
+2020020034,2021-01-17,SportsbookReview archive via flancast90; book unspecified,closing,488,closing,False,1
+2020020038,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,489,closing,False,3
+2020020036,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,490,closing,False,3
+2020020041,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,491,closing,False,1
+2020020037,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,492,closing,False,1
+2020020039,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,493,closing,False,1
+2020020040,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,494,closing,False,2
+2020020042,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,496,closing,False,1
+2020020043,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,495,closing,False,2
+2020020045,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,497,closing,False,3
+2020020044,2021-01-18,SportsbookReview archive via flancast90; book unspecified,closing,498,closing,False,1
+2020020046,2021-01-19,SportsbookReview archive via flancast90; book unspecified,closing,499,closing,False,1
+2020020047,2021-01-19,SportsbookReview archive via flancast90; book unspecified,closing,501,closing,False,1
+2020020049,2021-01-19,SportsbookReview archive via flancast90; book unspecified,closing,500,closing,False,1
+2020020050,2021-01-19,SportsbookReview archive via flancast90; book unspecified,closing,503,closing,False,1
+2020020053,2021-01-19,SportsbookReview archive via flancast90; book unspecified,closing,502,closing,False,2
+2020020051,2021-01-19,SportsbookReview archive via flancast90; book unspecified,closing,504,closing,False,3
+2020020054,2021-01-19,SportsbookReview archive via flancast90; book unspecified,closing,505,closing,False,4
+2020020056,2021-01-20,SportsbookReview archive via flancast90; book unspecified,closing,506,closing,False,1
+2020020055,2021-01-20,SportsbookReview archive via flancast90; book unspecified,closing,507,closing,False,1
+2020020059,2021-01-20,SportsbookReview archive via flancast90; book unspecified,closing,508,closing,False,3
+2020020057,2021-01-20,SportsbookReview archive via flancast90; book unspecified,closing,509,closing,False,2
+2020020058,2021-01-20,SportsbookReview archive via flancast90; book unspecified,closing,510,closing,False,1
+2020020060,2021-01-21,SportsbookReview archive via flancast90; book unspecified,closing,512,closing,False,1
+2020020061,2021-01-21,SportsbookReview archive via flancast90; book unspecified,closing,514,closing,False,1
+2020020063,2021-01-21,SportsbookReview archive via flancast90; book unspecified,closing,513,closing,False,3
+2020020064,2021-01-21,SportsbookReview archive via flancast90; book unspecified,closing,511,closing,False,2
+2020020065,2021-01-21,SportsbookReview archive via flancast90; book unspecified,closing,515,closing,False,3
+2020020066,2021-01-21,SportsbookReview archive via flancast90; book unspecified,closing,516,closing,False,4
+2020020067,2021-01-22,SportsbookReview archive via flancast90; book unspecified,closing,517,closing,False,2
+2020020068,2021-01-22,SportsbookReview archive via flancast90; book unspecified,closing,518,closing,False,1
+2020020070,2021-01-22,SportsbookReview archive via flancast90; book unspecified,closing,519,closing,False,1
+2020020069,2021-01-22,SportsbookReview archive via flancast90; book unspecified,closing,521,closing,False,2
+2020020071,2021-01-22,SportsbookReview archive via flancast90; book unspecified,closing,520,closing,False,1
+2020020072,2021-01-22,SportsbookReview archive via flancast90; book unspecified,closing,522,closing,False,2
+2020020073,2021-01-22,SportsbookReview archive via flancast90; book unspecified,closing,523,closing,False,3
+2020020074,2021-01-22,SportsbookReview archive via flancast90; book unspecified,closing,524,closing,False,3
+2020020077,2021-01-23,SportsbookReview archive via flancast90; book unspecified,closing,527,closing,False,3
+2020020075,2021-01-23,SportsbookReview archive via flancast90; book unspecified,closing,526,closing,False,1
+2020020080,2021-01-23,SportsbookReview archive via flancast90; book unspecified,closing,525,closing,False,3
+2020020078,2021-01-23,SportsbookReview archive via flancast90; book unspecified,closing,528,closing,False,1
+2020020079,2021-01-23,SportsbookReview archive via flancast90; book unspecified,closing,529,closing,False,1
+2020020084,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,530,closing,False,1
+2020020082,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,533,closing,False,2
+2020020087,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,531,closing,False,2
+2020020090,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,532,closing,False,3
+2020020081,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,535,closing,False,3
+2020020083,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,534,closing,False,1
+2020020085,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,536,closing,False,0
+2020020088,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,539,closing,False,1
+2020020089,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,538,closing,False,2
+2020020091,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,537,closing,False,3
+2020020086,2021-01-24,SportsbookReview archive via flancast90; book unspecified,closing,540,closing,False,3
+2020020092,2021-01-25,SportsbookReview archive via flancast90; book unspecified,closing,541,closing,False,1
+2020020093,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,544,closing,False,2
+2020020094,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,546,closing,False,2
+2020020095,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,543,closing,False,3
+2020020096,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,545,closing,False,2
+2020020098,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,542,closing,False,2
+2020020099,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,547,closing,False,1
+2020020100,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,548,closing,False,2
+2020020102,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,549,closing,False,1
+2020020103,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,550,closing,False,0
+2020020101,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,552,closing,False,2
+2020020104,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,553,closing,False,0
+2020020105,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,551,closing,False,2
+2020020106,2021-01-26,SportsbookReview archive via flancast90; book unspecified,closing,554,closing,False,1
+2020020107,2021-01-27,SportsbookReview archive via flancast90; book unspecified,closing,555,closing,False,1
+2020020108,2021-01-27,SportsbookReview archive via flancast90; book unspecified,closing,556,closing,False,1
+2020020109,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,558,closing,False,2
+2020020110,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,563,closing,False,2
+2020020111,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,557,closing,False,3
+2020020112,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,561,closing,False,2
+2020020113,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,559,closing,False,3
+2020020114,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,560,closing,False,2
+2020020115,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,562,closing,False,2
+2020020118,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,564,closing,False,1
+2020020119,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,565,closing,False,1
+2020020120,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,567,closing,False,0
+2020020121,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,566,closing,False,2
+2020020116,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,568,closing,False,2
+2020020117,2021-01-28,SportsbookReview archive via flancast90; book unspecified,closing,569,closing,False,1
+2020020123,2021-01-29,SportsbookReview archive via flancast90; book unspecified,closing,570,closing,False,3
+2020020124,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,571,closing,False,1
+2020020125,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,579,closing,False,2
+2020020126,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,573,closing,False,2
+2020020127,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,575,closing,False,3
+2020020128,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,572,closing,False,2
+2020020129,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,574,closing,False,1
+2020020130,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,578,closing,False,3
+2020020131,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,576,closing,False,1
+2020020133,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,577,closing,False,2
+2020020134,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,580,closing,False,3
+2020020135,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,581,closing,False,3
+2020020132,2021-01-30,SportsbookReview archive via flancast90; book unspecified,closing,582,closing,False,2
+2020020136,2021-01-31,SportsbookReview archive via flancast90; book unspecified,closing,583,closing,False,1
+2020020138,2021-01-31,SportsbookReview archive via flancast90; book unspecified,closing,584,closing,False,2
+2020020139,2021-01-31,SportsbookReview archive via flancast90; book unspecified,closing,585,closing,False,3
+2020020137,2021-01-31,SportsbookReview archive via flancast90; book unspecified,closing,586,closing,False,2
+2020020140,2021-01-31,SportsbookReview archive via flancast90; book unspecified,closing,587,closing,False,2
+2020020142,2021-01-31,SportsbookReview archive via flancast90; book unspecified,closing,588,closing,False,3
+2020020143,2021-01-31,SportsbookReview archive via flancast90; book unspecified,closing,589,closing,False,3
+2020020141,2021-01-31,SportsbookReview archive via flancast90; book unspecified,closing,590,closing,False,1
+2020020144,2021-02-01,SportsbookReview archive via flancast90; book unspecified,closing,594,closing,False,2
+2020020145,2021-02-01,SportsbookReview archive via flancast90; book unspecified,closing,592,closing,False,3
+2020020146,2021-02-01,SportsbookReview archive via flancast90; book unspecified,closing,593,closing,False,1
+2020020147,2021-02-01,SportsbookReview archive via flancast90; book unspecified,closing,591,closing,False,1
+2020020148,2021-02-01,SportsbookReview archive via flancast90; book unspecified,closing,595,closing,False,2
+2020020152,2021-02-02,SportsbookReview archive via flancast90; book unspecified,closing,596,closing,False,2
+2020020155,2021-02-02,SportsbookReview archive via flancast90; book unspecified,closing,597,closing,False,1
+2020020153,2021-02-02,SportsbookReview archive via flancast90; book unspecified,closing,600,closing,False,3
+2020020154,2021-02-02,SportsbookReview archive via flancast90; book unspecified,closing,598,closing,False,1
+2020020156,2021-02-02,SportsbookReview archive via flancast90; book unspecified,closing,599,closing,False,2
+2020020158,2021-02-02,SportsbookReview archive via flancast90; book unspecified,closing,601,closing,False,1
+2020020157,2021-02-02,SportsbookReview archive via flancast90; book unspecified,closing,602,closing,False,0
+2020020161,2021-02-02,SportsbookReview archive via flancast90; book unspecified,closing,603,closing,False,2
+2020020160,2021-02-03,SportsbookReview archive via flancast90; book unspecified,closing,604,closing,False,0
+2020020159,2021-02-03,SportsbookReview archive via flancast90; book unspecified,closing,605,closing,False,3
+2020020164,2021-02-04,SportsbookReview archive via flancast90; book unspecified,closing,609,closing,False,2
+2020020165,2021-02-04,SportsbookReview archive via flancast90; book unspecified,closing,606,closing,False,2
+2020020167,2021-02-04,SportsbookReview archive via flancast90; book unspecified,closing,610,closing,False,2
+2020020170,2021-02-04,SportsbookReview archive via flancast90; book unspecified,closing,608,closing,False,0
+2020020171,2021-02-04,SportsbookReview archive via flancast90; book unspecified,closing,607,closing,False,1
+2020020168,2021-02-04,SportsbookReview archive via flancast90; book unspecified,closing,612,closing,False,3
+2020020169,2021-02-04,SportsbookReview archive via flancast90; book unspecified,closing,613,closing,False,1
+2020020172,2021-02-04,SportsbookReview archive via flancast90; book unspecified,closing,611,closing,False,2
+2020020174,2021-02-05,SportsbookReview archive via flancast90; book unspecified,closing,614,closing,False,3
+2020020175,2021-02-05,SportsbookReview archive via flancast90; book unspecified,closing,616,closing,False,0
+2020020176,2021-02-05,SportsbookReview archive via flancast90; book unspecified,closing,615,closing,False,1
+2020020177,2021-02-05,SportsbookReview archive via flancast90; book unspecified,closing,618,closing,False,0
+2020020178,2021-02-05,SportsbookReview archive via flancast90; book unspecified,closing,617,closing,False,2
+2020020183,2021-02-06,SportsbookReview archive via flancast90; book unspecified,closing,619,closing,False,4
+2020020550,2021-02-06,SportsbookReview archive via flancast90; book unspecified,closing,624,closing,False,1
+2020020181,2021-02-06,SportsbookReview archive via flancast90; book unspecified,closing,620,closing,False,2
+2020020184,2021-02-06,SportsbookReview archive via flancast90; book unspecified,closing,621,closing,False,1
+2020020185,2021-02-06,SportsbookReview archive via flancast90; book unspecified,closing,623,closing,False,2
+2020020187,2021-02-06,SportsbookReview archive via flancast90; book unspecified,closing,622,closing,False,2
+2020020188,2021-02-07,SportsbookReview archive via flancast90; book unspecified,closing,625,closing,False,2
+2020020189,2021-02-07,SportsbookReview archive via flancast90; book unspecified,closing,626,closing,False,0
+2020020190,2021-02-07,SportsbookReview archive via flancast90; book unspecified,closing,627,closing,False,3
+2020020193,2021-02-07,SportsbookReview archive via flancast90; book unspecified,closing,629,closing,False,1
+2020020194,2021-02-07,SportsbookReview archive via flancast90; book unspecified,closing,628,closing,False,0
+2020020196,2021-02-08,SportsbookReview archive via flancast90; book unspecified,closing,631,closing,False,2
+2020020197,2021-02-08,SportsbookReview archive via flancast90; book unspecified,closing,630,closing,False,3
+2020020199,2021-02-08,SportsbookReview archive via flancast90; book unspecified,closing,632,closing,False,3
+2020020200,2021-02-08,SportsbookReview archive via flancast90; book unspecified,closing,633,closing,False,0
+2020020198,2021-02-08,SportsbookReview archive via flancast90; book unspecified,closing,634,closing,False,3
+2020020565,2021-02-08,SportsbookReview archive via flancast90; book unspecified,closing,635,closing,False,1
+2020020203,2021-02-09,SportsbookReview archive via flancast90; book unspecified,closing,637,closing,False,0
+2020020205,2021-02-09,SportsbookReview archive via flancast90; book unspecified,closing,636,closing,False,4
+2020020204,2021-02-09,SportsbookReview archive via flancast90; book unspecified,closing,638,closing,False,3
+2020020208,2021-02-09,SportsbookReview archive via flancast90; book unspecified,closing,639,closing,False,1
+2020020206,2021-02-09,SportsbookReview archive via flancast90; book unspecified,closing,642,closing,False,2
+2020020210,2021-02-09,SportsbookReview archive via flancast90; book unspecified,closing,641,closing,False,0
+2020020211,2021-02-09,SportsbookReview archive via flancast90; book unspecified,closing,640,closing,False,2
+2020020212,2021-02-10,SportsbookReview archive via flancast90; book unspecified,closing,643,closing,False,3
+2020020213,2021-02-10,SportsbookReview archive via flancast90; book unspecified,closing,644,closing,False,2
+2020020215,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,646,closing,False,2
+2020020217,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,647,closing,False,3
+2020020218,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,650,closing,False,2
+2020020219,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,649,closing,False,1
+2020020220,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,645,closing,False,1
+2020020221,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,648,closing,False,0
+2020020224,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,651,closing,False,2
+2020020222,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,654,closing,False,3
+2020020226,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,653,closing,False,0
+2020020227,2021-02-11,SportsbookReview archive via flancast90; book unspecified,closing,652,closing,False,2
+2020020228,2021-02-12,SportsbookReview archive via flancast90; book unspecified,closing,655,closing,False,3
+2020020684,2021-02-12,SportsbookReview archive via flancast90; book unspecified,closing,656,closing,False,3
+2020020236,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,657,closing,False,0
+2020020149,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,666,closing,False,3
+2020020230,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,659,closing,False,3
+2020020232,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,660,closing,False,3
+2020020235,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,661,closing,False,1
+2020020233,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,664,closing,False,2
+2020020234,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,662,closing,False,1
+2020020238,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,663,closing,False,2
+2020020239,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,658,closing,False,2
+2020020237,2021-02-13,SportsbookReview archive via flancast90; book unspecified,closing,665,closing,False,3
+2020020242,2021-02-14,SportsbookReview archive via flancast90; book unspecified,closing,667,closing,False,2
+2020020243,2021-02-14,SportsbookReview archive via flancast90; book unspecified,closing,668,closing,False,2
+2020020251,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,669,closing,False,2
+2020020245,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,670,closing,False,2
+2020020247,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,671,closing,False,0
+2020020255,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,676,closing,False,1
+2020020256,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,677,closing,False,1
+2020020246,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,672,closing,False,2
+2020020248,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,673,closing,False,1
+2020020249,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,674,closing,False,3
+2020020252,2021-02-15,SportsbookReview archive via flancast90; book unspecified,closing,675,closing,False,2
+2020020253,2021-02-16,SportsbookReview archive via flancast90; book unspecified,closing,678,closing,False,3
+2020020257,2021-02-16,SportsbookReview archive via flancast90; book unspecified,closing,679,closing,False,2
+2020020364,2021-02-16,SportsbookReview archive via flancast90; book unspecified,closing,682,closing,False,1
+2020020259,2021-02-16,SportsbookReview archive via flancast90; book unspecified,closing,681,closing,False,2
+2020020260,2021-02-16,SportsbookReview archive via flancast90; book unspecified,closing,680,closing,False,3
+2020020062,2021-02-17,SportsbookReview archive via flancast90; book unspecified,closing,687,closing,False,1
+2020020262,2021-02-17,SportsbookReview archive via flancast90; book unspecified,closing,683,closing,False,0
+2020020261,2021-02-17,SportsbookReview archive via flancast90; book unspecified,closing,684,closing,False,3
+2020020263,2021-02-17,SportsbookReview archive via flancast90; book unspecified,closing,685,closing,False,1
+2020020264,2021-02-17,SportsbookReview archive via flancast90; book unspecified,closing,686,closing,False,1
+2020020265,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,690,closing,False,0
+2020020266,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,692,closing,False,2
+2020020267,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,689,closing,False,2
+2020020268,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,691,closing,False,2
+2020020270,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,688,closing,False,0
+2020020667,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,696,closing,False,1
+2020020269,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,693,closing,False,1
+2020020272,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,694,closing,False,1
+2020020273,2021-02-18,SportsbookReview archive via flancast90; book unspecified,closing,695,closing,False,2
+2020020274,2021-02-19,SportsbookReview archive via flancast90; book unspecified,closing,697,closing,False,1
+2020020275,2021-02-19,SportsbookReview archive via flancast90; book unspecified,closing,698,closing,False,3
+2020020276,2021-02-19,SportsbookReview archive via flancast90; book unspecified,closing,699,closing,False,2
+2020020277,2021-02-19,SportsbookReview archive via flancast90; book unspecified,closing,700,closing,False,2
+2020020278,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,701,closing,False,1
+2020020279,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,705,closing,False,1
+2020020287,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,702,closing,False,0
+2020020292,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,711,closing,False,3
+2020020281,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,703,closing,False,2
+2020020282,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,706,closing,False,2
+2020020283,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,708,closing,False,1
+2020020284,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,704,closing,False,2
+2020020288,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,707,closing,False,1
+2020020543,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,712,closing,False,3
+2020020289,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,709,closing,False,2
+2020020285,2021-02-20,SportsbookReview archive via flancast90; book unspecified,closing,710,closing,False,2
+2020020392,2021-02-21,SportsbookReview archive via flancast90; book unspecified,closing,716,closing,False,1
+2020020293,2021-02-21,SportsbookReview archive via flancast90; book unspecified,closing,714,closing,False,4
+2020020290,2021-02-21,SportsbookReview archive via flancast90; book unspecified,closing,713,closing,False,1
+2020020294,2021-02-21,SportsbookReview archive via flancast90; book unspecified,closing,715,closing,False,2
+2020020009,2021-02-22,SportsbookReview archive via flancast90; book unspecified,closing,721,closing,False,2
+2020020097,2021-02-22,SportsbookReview archive via flancast90; book unspecified,closing,723,closing,False,2
+2020020150,2021-02-22,SportsbookReview archive via flancast90; book unspecified,closing,722,closing,False,1
+2020020298,2021-02-22,SportsbookReview archive via flancast90; book unspecified,closing,717,closing,False,1
+2020020297,2021-02-22,SportsbookReview archive via flancast90; book unspecified,closing,718,closing,False,1
+2020020299,2021-02-22,SportsbookReview archive via flancast90; book unspecified,closing,719,closing,False,1
+2020020300,2021-02-22,SportsbookReview archive via flancast90; book unspecified,closing,720,closing,False,1
+2020020743,2021-02-22,SportsbookReview archive via flancast90; book unspecified,closing,724,closing,False,3
+2020020295,2021-02-23,SportsbookReview archive via flancast90; book unspecified,closing,730,closing,False,1
+2020020302,2021-02-23,SportsbookReview archive via flancast90; book unspecified,closing,726,closing,False,2
+2020020304,2021-02-23,SportsbookReview archive via flancast90; book unspecified,closing,727,closing,False,2
+2020020306,2021-02-23,SportsbookReview archive via flancast90; book unspecified,closing,725,closing,False,3
+2020020305,2021-02-23,SportsbookReview archive via flancast90; book unspecified,closing,728,closing,False,3
+2020020307,2021-02-23,SportsbookReview archive via flancast90; book unspecified,closing,729,closing,False,3
+2020020296,2021-02-24,SportsbookReview archive via flancast90; book unspecified,closing,735,closing,False,1
+2020020303,2021-02-24,SportsbookReview archive via flancast90; book unspecified,closing,736,closing,False,1
+2020020308,2021-02-24,SportsbookReview archive via flancast90; book unspecified,closing,732,closing,False,2
+2020020310,2021-02-24,SportsbookReview archive via flancast90; book unspecified,closing,731,closing,False,1
+2020020173,2021-02-24,SportsbookReview archive via flancast90; book unspecified,closing,737,closing,False,1
+2020020311,2021-02-24,SportsbookReview archive via flancast90; book unspecified,closing,733,closing,False,1
+2020020309,2021-02-24,SportsbookReview archive via flancast90; book unspecified,closing,734,closing,False,1
+2020020312,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,743,closing,False,2
+2020020313,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,741,closing,False,2
+2020020314,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,740,closing,False,1
+2020020315,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,739,closing,False,1
+2020020316,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,738,closing,False,1
+2020020318,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,742,closing,False,3
+2020020635,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,747,closing,False,2
+2020020317,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,744,closing,False,3
+2020020319,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,745,closing,False,2
+2020020320,2021-02-25,SportsbookReview archive via flancast90; book unspecified,closing,746,closing,False,3
+2020020323,2021-02-26,SportsbookReview archive via flancast90; book unspecified,closing,748,closing,False,3
+2020020324,2021-02-26,SportsbookReview archive via flancast90; book unspecified,closing,749,closing,False,1
+2020020321,2021-02-26,SportsbookReview archive via flancast90; book unspecified,closing,750,closing,False,3
+2020020322,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,764,closing,False,3
+2020020327,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,751,closing,False,2
+2020020333,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,752,closing,False,3
+2020020332,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,753,closing,False,2
+2020020328,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,757,closing,False,2
+2020020329,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,754,closing,False,1
+2020020330,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,756,closing,False,2
+2020020335,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,755,closing,False,2
+2020020331,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,758,closing,False,1
+2020020336,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,759,closing,False,1
+2020020337,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,760,closing,False,3
+2020020334,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,762,closing,False,3
+2020020338,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,761,closing,False,4
+2020020339,2021-02-27,SportsbookReview archive via flancast90; book unspecified,closing,763,closing,False,3
+2020020342,2021-02-28,SportsbookReview archive via flancast90; book unspecified,closing,765,closing,False,3
+2020020340,2021-02-28,SportsbookReview archive via flancast90; book unspecified,closing,767,closing,False,3
+2020020344,2021-02-28,SportsbookReview archive via flancast90; book unspecified,closing,766,closing,False,2
+2020020346,2021-02-28,SportsbookReview archive via flancast90; book unspecified,closing,770,closing,False,3
+2020020341,2021-02-28,SportsbookReview archive via flancast90; book unspecified,closing,768,closing,False,2
+2020020343,2021-02-28,SportsbookReview archive via flancast90; book unspecified,closing,769,closing,False,0
+2020020348,2021-03-01,SportsbookReview archive via flancast90; book unspecified,closing,772,closing,False,2
+2020020349,2021-03-01,SportsbookReview archive via flancast90; book unspecified,closing,771,closing,False,3
+2020020345,2021-03-01,SportsbookReview archive via flancast90; book unspecified,closing,773,closing,False,1
+2020020350,2021-03-01,SportsbookReview archive via flancast90; book unspecified,closing,775,closing,False,2
+2020020351,2021-03-01,SportsbookReview archive via flancast90; book unspecified,closing,776,closing,False,1
+2020020352,2021-03-01,SportsbookReview archive via flancast90; book unspecified,closing,774,closing,False,3
+2020020353,2021-03-01,SportsbookReview archive via flancast90; book unspecified,closing,777,closing,False,4
+2020020301,2021-03-02,SportsbookReview archive via flancast90; book unspecified,closing,783,closing,False,3
+2020020354,2021-03-02,SportsbookReview archive via flancast90; book unspecified,closing,778,closing,False,1
+2020020355,2021-03-02,SportsbookReview archive via flancast90; book unspecified,closing,779,closing,False,2
+2020020356,2021-03-02,SportsbookReview archive via flancast90; book unspecified,closing,781,closing,False,1
+2020020357,2021-03-02,SportsbookReview archive via flancast90; book unspecified,closing,780,closing,False,0
+2020020052,2021-03-02,SportsbookReview archive via flancast90; book unspecified,closing,784,closing,False,2
+2020020358,2021-03-02,SportsbookReview archive via flancast90; book unspecified,closing,782,closing,False,2
+2020020271,2021-03-02,SportsbookReview archive via flancast90; book unspecified,closing,785,closing,False,3
+2020020359,2021-03-03,SportsbookReview archive via flancast90; book unspecified,closing,786,closing,False,1
+2020020360,2021-03-03,SportsbookReview archive via flancast90; book unspecified,closing,787,closing,False,2
+2020020362,2021-03-03,SportsbookReview archive via flancast90; book unspecified,closing,788,closing,False,3
+2020020361,2021-03-03,SportsbookReview archive via flancast90; book unspecified,closing,789,closing,False,1
+2020020742,2021-03-03,SportsbookReview archive via flancast90; book unspecified,closing,791,closing,False,2
+2020020363,2021-03-03,SportsbookReview archive via flancast90; book unspecified,closing,790,closing,False,4
+2020020163,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,800,closing,False,1
+2020020180,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,801,closing,False,2
+2020020365,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,793,closing,False,0
+2020020366,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,792,closing,False,2
+2020020369,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,794,closing,False,1
+2020020367,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,796,closing,False,3
+2020020368,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,795,closing,False,3
+2020020372,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,797,closing,False,1
+2020020370,2021-03-04,SportsbookReview archive via flancast90; book unspecified,closing,798,closing,False,1
+2020020373,2021-03-05,SportsbookReview archive via flancast90; book unspecified,closing,802,closing,False,2
+2020020376,2021-03-05,SportsbookReview archive via flancast90; book unspecified,closing,803,closing,False,3
+2020020377,2021-03-05,SportsbookReview archive via flancast90; book unspecified,closing,806,closing,False,0
+2020020378,2021-03-05,SportsbookReview archive via flancast90; book unspecified,closing,804,closing,False,3
+2020020379,2021-03-05,SportsbookReview archive via flancast90; book unspecified,closing,805,closing,False,2
+2020020380,2021-03-05,SportsbookReview archive via flancast90; book unspecified,closing,807,closing,False,3
+2020020374,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,809,closing,False,2
+2020020375,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,808,closing,False,0
+2020020668,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,810,closing,False,2
+2020020381,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,811,closing,False,3
+2020020382,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,812,closing,False,1
+2020020384,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,813,closing,False,3
+2020020387,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,814,closing,False,3
+2020020385,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,816,closing,False,1
+2020020386,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,815,closing,False,0
+2020020388,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,817,closing,False,3
+2020020383,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,818,closing,False,2
+2020020389,2021-03-06,SportsbookReview archive via flancast90; book unspecified,closing,819,closing,False,4
+2020020391,2021-03-07,SportsbookReview archive via flancast90; book unspecified,closing,820,closing,False,0
+2020020394,2021-03-07,SportsbookReview archive via flancast90; book unspecified,closing,821,closing,False,4
+2020020076,2021-03-07,SportsbookReview archive via flancast90; book unspecified,closing,822,closing,False,1
+2020020244,2021-03-07,SportsbookReview archive via flancast90; book unspecified,closing,823,closing,False,0
+2020020769,2021-03-07,SportsbookReview archive via flancast90; book unspecified,closing,824,closing,False,2
+2020020393,2021-03-07,SportsbookReview archive via flancast90; book unspecified,closing,825,closing,False,1
+2020020250,2021-03-07,SportsbookReview archive via flancast90; book unspecified,closing,826,closing,False,1
+2020020395,2021-03-07,SportsbookReview archive via flancast90; book unspecified,closing,827,closing,False,1
+2020020398,2021-03-08,SportsbookReview archive via flancast90; book unspecified,closing,828,closing,False,2
+2020020326,2021-03-08,SportsbookReview archive via flancast90; book unspecified,closing,833,closing,False,3
+2020020396,2021-03-08,SportsbookReview archive via flancast90; book unspecified,closing,829,closing,False,0
+2020020399,2021-03-08,SportsbookReview archive via flancast90; book unspecified,closing,830,closing,False,1
+2020020397,2021-03-08,SportsbookReview archive via flancast90; book unspecified,closing,831,closing,False,3
+2020020400,2021-03-08,SportsbookReview archive via flancast90; book unspecified,closing,832,closing,False,2
+2020020405,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,834,closing,False,1
+2020020401,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,838,closing,False,2
+2020020402,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,835,closing,False,0
+2020020403,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,837,closing,False,1
+2020020404,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,836,closing,False,1
+2020020406,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,839,closing,False,3
+2020020408,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,840,closing,False,1
+2020020407,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,841,closing,False,4
+2020020409,2021-03-09,SportsbookReview archive via flancast90; book unspecified,closing,842,closing,False,1
+2020020412,2021-03-10,SportsbookReview archive via flancast90; book unspecified,closing,843,closing,False,2
+2020020410,2021-03-10,SportsbookReview archive via flancast90; book unspecified,closing,844,closing,False,0
+2020020413,2021-03-10,SportsbookReview archive via flancast90; book unspecified,closing,845,closing,False,0
+2020020414,2021-03-10,SportsbookReview archive via flancast90; book unspecified,closing,846,closing,False,2
+2020020411,2021-03-10,SportsbookReview archive via flancast90; book unspecified,closing,847,closing,False,3
+2020020415,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,854,closing,False,1
+2020020416,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,853,closing,False,4
+2020020417,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,852,closing,False,1
+2020020418,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,848,closing,False,2
+2020020419,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,851,closing,False,0
+2020020420,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,849,closing,False,2
+2020020422,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,850,closing,False,1
+2020020421,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,855,closing,False,4
+2020020424,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,856,closing,False,1
+2020020423,2021-03-11,SportsbookReview archive via flancast90; book unspecified,closing,857,closing,False,2
+2020020425,2021-03-12,SportsbookReview archive via flancast90; book unspecified,closing,859,closing,False,2
+2020020427,2021-03-12,SportsbookReview archive via flancast90; book unspecified,closing,858,closing,False,1
+2020020426,2021-03-12,SportsbookReview archive via flancast90; book unspecified,closing,860,closing,False,0
+2020020428,2021-03-12,SportsbookReview archive via flancast90; book unspecified,closing,861,closing,False,0
+2020020429,2021-03-12,SportsbookReview archive via flancast90; book unspecified,closing,862,closing,False,2
+2020020430,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,863,closing,False,1
+2020020436,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,864,closing,False,2
+2020020431,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,868,closing,False,4
+2020020432,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,866,closing,False,3
+2020020433,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,871,closing,False,2
+2020020434,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,867,closing,False,0
+2020020435,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,870,closing,False,1
+2020020438,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,865,closing,False,0
+2020020439,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,869,closing,False,2
+2020020437,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,872,closing,False,2
+2020020440,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,873,closing,False,2
+2020020441,2021-03-13,SportsbookReview archive via flancast90; book unspecified,closing,874,closing,False,2
+2020020444,2021-03-14,SportsbookReview archive via flancast90; book unspecified,closing,875,closing,False,1
+2020020442,2021-03-14,SportsbookReview archive via flancast90; book unspecified,closing,876,closing,False,4
+2020020451,2021-03-14,SportsbookReview archive via flancast90; book unspecified,closing,878,closing,False,3
+2020020767,2021-03-14,SportsbookReview archive via flancast90; book unspecified,closing,877,closing,False,3
+2020020445,2021-03-14,SportsbookReview archive via flancast90; book unspecified,closing,880,closing,False,0
+2020020443,2021-03-14,SportsbookReview archive via flancast90; book unspecified,closing,879,closing,False,4
+2020020448,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,881,closing,False,0
+2020020214,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,886,closing,False,4
+2020020446,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,884,closing,False,3
+2020020449,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,885,closing,False,1
+2020020450,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,882,closing,False,2
+2020020452,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,883,closing,False,3
+2020020453,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,887,closing,False,2
+2020020454,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,888,closing,False,2
+2020020455,2021-03-15,SportsbookReview archive via flancast90; book unspecified,closing,889,closing,False,0
+2020020457,2021-03-16,SportsbookReview archive via flancast90; book unspecified,closing,891,closing,False,1
+2020020458,2021-03-16,SportsbookReview archive via flancast90; book unspecified,closing,892,closing,False,2
+2020020459,2021-03-16,SportsbookReview archive via flancast90; book unspecified,closing,890,closing,False,2
+2020020460,2021-03-16,SportsbookReview archive via flancast90; book unspecified,closing,893,closing,False,4
+2020020186,2021-03-16,SportsbookReview archive via flancast90; book unspecified,closing,894,closing,False,1
+2020020286,2021-03-16,SportsbookReview archive via flancast90; book unspecified,closing,895,closing,False,3
+2020020568,2021-03-16,SportsbookReview archive via flancast90; book unspecified,closing,896,closing,False,0
+2020020463,2021-03-17,SportsbookReview archive via flancast90; book unspecified,closing,897,closing,False,3
+2020020462,2021-03-17,SportsbookReview archive via flancast90; book unspecified,closing,898,closing,False,2
+2020020464,2021-03-17,SportsbookReview archive via flancast90; book unspecified,closing,899,closing,False,2
+2020020465,2021-03-17,SportsbookReview archive via flancast90; book unspecified,closing,902,closing,False,2
+2020020466,2021-03-17,SportsbookReview archive via flancast90; book unspecified,closing,901,closing,False,0
+2020020467,2021-03-17,SportsbookReview archive via flancast90; book unspecified,closing,900,closing,False,3
+2020020201,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,907,closing,False,3
+2020020468,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,912,closing,False,4
+2020020469,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,906,closing,False,1
+2020020470,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,905,closing,False,1
+2020020471,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,904,closing,False,0
+2020020472,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,903,closing,False,0
+2020020473,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,908,closing,False,3
+2020020474,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,910,closing,False,1
+2020020475,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,909,closing,False,1
+2020020476,2021-03-18,SportsbookReview archive via flancast90; book unspecified,closing,911,closing,False,2
+2020020478,2021-03-19,SportsbookReview archive via flancast90; book unspecified,closing,915,closing,False,1
+2020020479,2021-03-19,SportsbookReview archive via flancast90; book unspecified,closing,914,closing,False,1
+2020020480,2021-03-19,SportsbookReview archive via flancast90; book unspecified,closing,913,closing,False,1
+2020020482,2021-03-19,SportsbookReview archive via flancast90; book unspecified,closing,916,closing,False,3
+2020020481,2021-03-19,SportsbookReview archive via flancast90; book unspecified,closing,917,closing,False,3
+2020020477,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,918,closing,False,3
+2020020487,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,919,closing,False,1
+2020020492,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,920,closing,False,1
+2020020486,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,921,closing,False,0
+2020020291,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,927,closing,False,1
+2020020484,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,922,closing,False,2
+2020020485,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,925,closing,False,1
+2020020488,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,926,closing,False,3
+2020020489,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,924,closing,False,1
+2020020490,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,923,closing,False,1
+2020020461,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,928,closing,False,2
+2020020493,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,929,closing,False,3
+2020020491,2021-03-20,SportsbookReview archive via flancast90; book unspecified,closing,930,closing,False,1
+2020020151,2021-03-21,SportsbookReview archive via flancast90; book unspecified,closing,931,closing,False,0
+2020020828,2021-03-21,SportsbookReview archive via flancast90; book unspecified,closing,932,closing,False,1
+2020020495,2021-03-21,SportsbookReview archive via flancast90; book unspecified,closing,933,closing,False,3
+2020020258,2021-03-21,SportsbookReview archive via flancast90; book unspecified,closing,934,closing,False,1
+2020020496,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,935,closing,False,0
+2020020497,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,936,closing,False,3
+2020020499,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,937,closing,False,3
+2020020755,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,938,closing,False,2
+2020020501,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,939,closing,False,0
+2020020122,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,942,closing,False,1
+2020020500,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,941,closing,False,2
+2020020502,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,940,closing,False,4
+2020020503,2021-03-22,SportsbookReview archive via flancast90; book unspecified,closing,943,closing,False,2
+2020020504,2021-03-23,SportsbookReview archive via flancast90; book unspecified,closing,944,closing,False,1
+2020020505,2021-03-23,SportsbookReview archive via flancast90; book unspecified,closing,945,closing,False,3
+2020020506,2021-03-23,SportsbookReview archive via flancast90; book unspecified,closing,946,closing,False,1
+2020020507,2021-03-23,SportsbookReview archive via flancast90; book unspecified,closing,947,closing,False,3
+2020020508,2021-03-23,SportsbookReview archive via flancast90; book unspecified,closing,948,closing,False,4
+2020020511,2021-03-24,SportsbookReview archive via flancast90; book unspecified,closing,949,closing,False,3
+2020020513,2021-03-24,SportsbookReview archive via flancast90; book unspecified,closing,950,closing,False,0
+2020020509,2021-03-24,SportsbookReview archive via flancast90; book unspecified,closing,951,closing,False,0
+2020020512,2021-03-24,SportsbookReview archive via flancast90; book unspecified,closing,953,closing,False,3
+2020020514,2021-03-24,SportsbookReview archive via flancast90; book unspecified,closing,952,closing,False,2
+2020020515,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,955,closing,False,2
+2020020516,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,954,closing,False,2
+2020020517,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,957,closing,False,1
+2020020518,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,958,closing,False,3
+2020020521,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,956,closing,False,4
+2020020532,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,959,closing,False,0
+2020020223,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,962,closing,False,2
+2020020519,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,961,closing,False,2
+2020020520,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,960,closing,False,1
+2020020522,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,963,closing,False,3
+2020020523,2021-03-25,SportsbookReview archive via flancast90; book unspecified,closing,964,closing,False,1
+2020020524,2021-03-26,SportsbookReview archive via flancast90; book unspecified,closing,965,closing,False,0
+2020020525,2021-03-26,SportsbookReview archive via flancast90; book unspecified,closing,966,closing,False,1
+2020020527,2021-03-26,SportsbookReview archive via flancast90; book unspecified,closing,968,closing,False,2
+2020020528,2021-03-26,SportsbookReview archive via flancast90; book unspecified,closing,967,closing,False,2
+2020020179,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,970,closing,False,0
+2020020530,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,969,closing,False,2
+2020020533,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,972,closing,False,3
+2020020539,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,971,closing,False,1
+2020020531,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,973,closing,False,2
+2020020536,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,974,closing,False,1
+2020020561,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,975,closing,False,2
+2020020534,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,977,closing,False,2
+2020020538,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,976,closing,False,2
+2020020537,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,978,closing,False,2
+2020020540,2021-03-27,SportsbookReview archive via flancast90; book unspecified,closing,979,closing,False,2
+2020020542,2021-03-28,SportsbookReview archive via flancast90; book unspecified,closing,980,closing,False,1
+2020020544,2021-03-28,Workbook,capture_time_unknown,2,exact,False,3
+2020020535,2021-03-28,Workbook,capture_time_unknown,3,exact,False,0
+2020020541,2021-03-28,Workbook,capture_time_unknown,4,exact,False,1
+2020020547,2021-03-28,Workbook,capture_time_unknown,5,exact,False,2
+2020020545,2021-03-28,Workbook,capture_time_unknown,6,exact,False,2
+2020020548,2021-03-29,Workbook,capture_time_unknown,9,exact,False,3
+2020020549,2021-03-29,Workbook,capture_time_unknown,8,exact,False,2
+2020020551,2021-03-29,Workbook,capture_time_unknown,7,exact,False,1
+2020020553,2021-03-29,Workbook,capture_time_unknown,12,date_shift_unique_match,False,0
+2020020552,2021-03-29,Workbook,capture_time_unknown,11,exact,False,2
+2020020554,2021-03-29,Workbook,capture_time_unknown,10,exact,False,0
+2020020555,2021-03-29,Workbook,capture_time_unknown,13,exact,False,3
+2020020498,2021-03-30,Workbook,capture_time_unknown,18,exact,False,1
+2020020556,2021-03-30,Workbook,capture_time_unknown,14,exact,False,1
+2020020558,2021-03-30,Workbook,capture_time_unknown,15,exact,False,2
+2020020559,2021-03-30,Workbook,capture_time_unknown,16,exact,False,0
+2020020560,2021-03-30,Workbook,capture_time_unknown,17,exact,False,4
+2020020562,2021-03-30,Workbook,capture_time_unknown,19,exact,False,3
+2020020563,2021-03-30,Workbook,capture_time_unknown,20,exact,False,2
+2020020557,2021-03-31,Workbook,capture_time_unknown,22,exact,False,3
+2020020566,2021-03-31,Workbook,capture_time_unknown,23,exact,False,3
+2020020209,2021-03-31,Workbook,capture_time_unknown,24,exact,False,0
+2020020569,2021-03-31,Workbook,capture_time_unknown,25,exact,False,0
+2020020570,2021-03-31,Workbook,capture_time_unknown,26,exact,False,3
+2020020571,2021-04-01,Workbook,capture_time_unknown,28,exact,False,2
+2020020572,2021-04-01,Workbook,capture_time_unknown,29,exact,False,4
+2020020573,2021-04-01,Workbook,capture_time_unknown,30,exact,False,2
+2020020574,2021-04-01,Workbook,capture_time_unknown,31,exact,False,0
+2020020575,2021-04-01,Workbook,capture_time_unknown,32,exact,False,0
+2020020578,2021-04-01,Workbook,capture_time_unknown,33,exact,False,3
+2020020576,2021-04-01,Workbook,capture_time_unknown,34,exact,False,3
+2020020577,2021-04-01,Workbook,capture_time_unknown,35,exact,False,2
+2020020579,2021-04-01,Workbook,capture_time_unknown,36,exact,False,1
+2020020580,2021-04-02,Workbook,capture_time_unknown,38,exact,False,3
+2020020581,2021-04-02,Workbook,capture_time_unknown,39,exact,False,3
+2020020582,2021-04-02,Workbook,capture_time_unknown,40,exact,False,1
+2020020723,2021-04-02,Workbook,capture_time_unknown,41,exact,False,0
+2020020583,2021-04-02,Workbook,capture_time_unknown,42,exact,False,2
+2020020584,2021-04-02,Workbook,capture_time_unknown,43,exact,False,2
+2020020585,2021-04-03,Workbook,capture_time_unknown,45,exact,False,2
+2020020589,2021-04-03,Workbook,capture_time_unknown,46,exact,False,0
+2020020591,2021-04-03,Workbook,capture_time_unknown,47,exact,False,2
+2020020586,2021-04-03,Workbook,capture_time_unknown,48,exact,False,4
+2020020587,2021-04-03,Workbook,capture_time_unknown,49,exact,False,1
+2020020588,2021-04-03,Workbook,capture_time_unknown,50,exact,False,1
+2020020590,2021-04-03,Workbook,capture_time_unknown,51,exact,False,1
+2020020592,2021-04-03,Workbook,capture_time_unknown,52,exact,False,0
+2020020594,2021-04-03,Workbook,capture_time_unknown,53,exact,False,0
+2020020595,2021-04-03,Workbook,capture_time_unknown,54,exact,False,1
+2020020596,2021-04-03,Workbook,capture_time_unknown,55,exact,False,2
+2020020599,2021-04-04,Workbook,capture_time_unknown,57,exact,False,0
+2020020597,2021-04-04,Workbook,capture_time_unknown,58,exact,False,3
+2020020600,2021-04-04,Workbook,capture_time_unknown,59,exact,False,1
+2020020598,2021-04-04,Workbook,capture_time_unknown,60,exact,False,1
+2020020603,2021-04-04,Workbook,capture_time_unknown,61,exact,False,3
+2020020604,2021-04-04,Workbook,capture_time_unknown,62,exact,False,3
+2020020390,2021-04-05,Workbook,capture_time_unknown,65,exact,False,1
+2020020607,2021-04-05,Workbook,capture_time_unknown,64,exact,False,2
+2020020848,2021-04-05,Workbook,capture_time_unknown,70,exact,False,1
+2020020606,2021-04-05,Workbook,capture_time_unknown,66,exact,False,2
+2020020609,2021-04-05,Workbook,capture_time_unknown,67,exact,False,3
+2020020608,2021-04-05,Workbook,capture_time_unknown,68,exact,False,3
+2020020610,2021-04-05,Workbook,capture_time_unknown,69,exact,False,2
+2020020611,2021-04-06,Workbook,capture_time_unknown,76,exact,False,1
+2020020612,2021-04-06,Workbook,capture_time_unknown,77,exact,False,2
+2020020613,2021-04-06,Workbook,capture_time_unknown,78,exact,False,2
+2020020614,2021-04-06,Workbook,capture_time_unknown,79,exact,False,2
+2020020615,2021-04-06,Workbook,capture_time_unknown,72,exact,False,1
+2020020616,2021-04-06,Workbook,capture_time_unknown,73,exact,False,4
+2020020617,2021-04-06,Workbook,capture_time_unknown,75,exact,False,3
+2020020618,2021-04-06,Workbook,capture_time_unknown,74,exact,False,2
+2020020241,2021-04-06,Workbook,capture_time_unknown,80,exact,False,1
+2020020621,2021-04-07,Workbook,capture_time_unknown,84,exact,False,3
+2020020622,2021-04-07,Workbook,capture_time_unknown,86,exact,False,1
+2020020620,2021-04-07,Workbook,capture_time_unknown,85,exact,False,3
+2020020623,2021-04-07,Workbook,capture_time_unknown,83,exact,False,3
+2020020624,2021-04-07,Workbook,capture_time_unknown,82,exact,False,2
+2020020625,2021-04-08,Workbook,capture_time_unknown,88,exact,False,3
+2020020626,2021-04-08,Workbook,capture_time_unknown,95,exact,False,1
+2020020627,2021-04-08,Workbook,capture_time_unknown,96,exact,False,2
+2020020628,2021-04-08,Workbook,capture_time_unknown,91,exact,False,2
+2020020629,2021-04-08,Workbook,capture_time_unknown,89,exact,False,1
+2020020630,2021-04-08,Workbook,capture_time_unknown,90,exact,False,4
+2020020633,2021-04-08,Workbook,capture_time_unknown,94,exact,False,1
+2020020638,2021-04-08,SportsbookReview archive via flancast90; book unspecified,closing,1067,closing,False,3
+2020020631,2021-04-08,Workbook,capture_time_unknown,93,exact,False,3
+2020020632,2021-04-08,Workbook,capture_time_unknown,92,exact,False,2
+2020020229,2021-04-09,Workbook,capture_time_unknown,99,exact,False,4
+2020020494,2021-04-09,Workbook,capture_time_unknown,100,exact,False,3
+2020020636,2021-04-09,Workbook,capture_time_unknown,101,exact,False,1
+2020020637,2021-04-09,Workbook,capture_time_unknown,103,exact,False,2
+2020020639,2021-04-09,Workbook,capture_time_unknown,104,exact,False,0
+2020020640,2021-04-09,Workbook,capture_time_unknown,98,exact,False,4
+2020020641,2021-04-09,Workbook,capture_time_unknown,102,exact,False,1
+2020020605,2021-04-10,Workbook,capture_time_unknown,111,exact,False,2
+2020020648,2021-04-10,Workbook,capture_time_unknown,108,exact,False,2
+2020020642,2021-04-10,Workbook,capture_time_unknown,106,exact,False,0
+2020020643,2021-04-10,Workbook,capture_time_unknown,107,exact,False,2
+2020020645,2021-04-10,Workbook,capture_time_unknown,109,exact,False,2
+2020020646,2021-04-10,Workbook,capture_time_unknown,114,exact,False,0
+2020020644,2021-04-10,Workbook,capture_time_unknown,110,exact,False,3
+2020020654,2021-04-10,Workbook,capture_time_unknown,113,exact,False,2
+2020020849,2021-04-10,Workbook,capture_time_unknown,115,exact,False,2
+2020020649,2021-04-10,Workbook,capture_time_unknown,112,exact,False,1
+2020020652,2021-04-11,Workbook,capture_time_unknown,122,exact,False,0
+2020020655,2021-04-11,Workbook,capture_time_unknown,123,exact,False,0
+2020020656,2021-04-11,Workbook,capture_time_unknown,117,exact,False,4
+2020020650,2021-04-11,Workbook,capture_time_unknown,119,exact,False,3
+2020020651,2021-04-11,Workbook,capture_time_unknown,121,exact,False,2
+2020020714,2021-04-11,Workbook,capture_time_unknown,118,exact,False,2
+2020020788,2021-04-11,Workbook,capture_time_unknown,120,exact,False,2
+2020020657,2021-04-12,Workbook,capture_time_unknown,131,exact,False,0
+2020020658,2021-04-12,Workbook,capture_time_unknown,132,exact,False,2
+2020020660,2021-04-12,Workbook,capture_time_unknown,135,exact,False,3
+2020020661,2021-04-12,Workbook,capture_time_unknown,136,exact,False,3
+2020020225,2021-04-12,Workbook,capture_time_unknown,133,exact,False,0
+2020020663,2021-04-12,Workbook,capture_time_unknown,134,exact,False,3
+2020020664,2021-04-12,Workbook,capture_time_unknown,137,exact,False,1
+2020020195,2021-04-13,Workbook,capture_time_unknown,139,exact,False,0
+2020020202,2021-04-13,Workbook,capture_time_unknown,144,exact,False,1
+2020020666,2021-04-13,Workbook,capture_time_unknown,141,exact,False,3
+2020020669,2021-04-13,Workbook,capture_time_unknown,143,exact,False,0
+2020020659,2021-04-13,Workbook,capture_time_unknown,142,exact,False,3
+2020020670,2021-04-13,Workbook,capture_time_unknown,140,exact,False,2
+2020020192,2021-04-14,Workbook,capture_time_unknown,146,exact,False,1
+2020020671,2021-04-14,Workbook,capture_time_unknown,147,exact,False,1
+2020020672,2021-04-14,Workbook,capture_time_unknown,148,exact,False,3
+2020020182,2021-04-14,Workbook,capture_time_unknown,150,exact,False,3
+2020020674,2021-04-14,Workbook,capture_time_unknown,145,exact,False,4
+2020020675,2021-04-14,Workbook,capture_time_unknown,149,exact,False,1
+2020020665,2021-04-15,Workbook,capture_time_unknown,152,exact,False,2
+2020020676,2021-04-15,Workbook,capture_time_unknown,156,exact,False,0
+2020020677,2021-04-15,Workbook,capture_time_unknown,160,exact,False,0
+2020020678,2021-04-15,Workbook,capture_time_unknown,153,exact,False,1
+2020020679,2021-04-15,Workbook,capture_time_unknown,158,exact,False,1
+2020020680,2021-04-15,Workbook,capture_time_unknown,157,exact,False,1
+2020020682,2021-04-15,Workbook,capture_time_unknown,159,exact,False,1
+2020020681,2021-04-15,Workbook,capture_time_unknown,155,exact,False,3
+2020020683,2021-04-15,Workbook,capture_time_unknown,154,exact,False,1
+2020020686,2021-04-16,Workbook,capture_time_unknown,164,exact,False,1
+2020020685,2021-04-16,Workbook,capture_time_unknown,162,exact,False,2
+2020020687,2021-04-16,Workbook,capture_time_unknown,163,exact,False,1
+2020020689,2021-04-16,Workbook,capture_time_unknown,161,exact,False,4
+2020020691,2021-04-17,Workbook,capture_time_unknown,173,exact,False,0
+2020020692,2021-04-17,Workbook,capture_time_unknown,174,exact,False,3
+2020020690,2021-04-17,Workbook,capture_time_unknown,167,exact,False,4
+2020020546,2021-04-17,Workbook,capture_time_unknown,172,exact,False,0
+2020020700,2021-04-17,Workbook,capture_time_unknown,166,exact,False,3
+2020020693,2021-04-17,Workbook,capture_time_unknown,168,exact,False,1
+2020020694,2021-04-17,Workbook,capture_time_unknown,175,exact,False,1
+2020020695,2021-04-17,Workbook,capture_time_unknown,170,exact,False,3
+2020020696,2021-04-17,Workbook,capture_time_unknown,176,exact,False,2
+2020020698,2021-04-17,Workbook,capture_time_unknown,171,exact,False,1
+2020020699,2021-04-17,Workbook,capture_time_unknown,169,exact,False,1
+2020020701,2021-04-18,Workbook,capture_time_unknown,179,exact,False,1
+2020020702,2021-04-18,Workbook,capture_time_unknown,182,exact,False,4
+2020020715,2021-04-18,Workbook,capture_time_unknown,180,exact,False,4
+2020020705,2021-04-18,Workbook,capture_time_unknown,178,exact,False,4
+2020020703,2021-04-18,Workbook,capture_time_unknown,183,exact,False,3
+2020020697,2021-04-18,Workbook,capture_time_unknown,181,exact,False,4
+2020020706,2021-04-19,Workbook,capture_time_unknown,191,exact,False,2
+2020020707,2021-04-19,Workbook,capture_time_unknown,189,exact,False,0
+2020020711,2021-04-19,Workbook,capture_time_unknown,187,exact,False,0
+2020020601,2021-04-19,Workbook,capture_time_unknown,190,exact,False,1
+2020020708,2021-04-19,Workbook,capture_time_unknown,186,exact,False,0
+2020020709,2021-04-19,Workbook,capture_time_unknown,188,exact,False,2
+2020020712,2021-04-19,Workbook,capture_time_unknown,185,exact,False,3
+2020020713,2021-04-19,Workbook,capture_time_unknown,192,exact,False,0
+2020020483,2021-04-20,Workbook,capture_time_unknown,194,exact,False,4
+2020020166,2021-04-20,Workbook,capture_time_unknown,200,exact,False,0
+2020020717,2021-04-20,Workbook,capture_time_unknown,199,exact,False,2
+2020020718,2021-04-20,Workbook,capture_time_unknown,201,exact,False,2
+2020020719,2021-04-20,Workbook,capture_time_unknown,197,exact,False,0
+2020020722,2021-04-20,Workbook,capture_time_unknown,196,exact,False,0
+2020020710,2021-04-20,Workbook,capture_time_unknown,195,exact,False,4
+2020020724,2021-04-20,Workbook,capture_time_unknown,198,exact,False,1
+2020020725,2021-04-21,Workbook,capture_time_unknown,204,exact,False,2
+2020020727,2021-04-21,Workbook,capture_time_unknown,203,exact,False,3
+2020020728,2021-04-21,Workbook,capture_time_unknown,206,exact,False,0
+2020020721,2021-04-21,Workbook,capture_time_unknown,205,exact,False,1
+2020020254,2021-04-22,Workbook,capture_time_unknown,212,exact,False,1
+2020020726,2021-04-22,Workbook,capture_time_unknown,216,exact,False,3
+2020020729,2021-04-22,Workbook,capture_time_unknown,208,exact,False,4
+2020020730,2021-04-22,Workbook,capture_time_unknown,211,exact,False,2
+2020020731,2021-04-22,Workbook,capture_time_unknown,215,exact,False,0
+2020020732,2021-04-22,Workbook,capture_time_unknown,210,exact,False,2
+2020020733,2021-04-22,Workbook,capture_time_unknown,213,exact,False,0
+2020020734,2021-04-22,Workbook,capture_time_unknown,209,exact,False,3
+2020020735,2021-04-22,Workbook,capture_time_unknown,214,exact,False,3
+2020020737,2021-04-22,Workbook,capture_time_unknown,217,exact,False,1
+2020020738,2021-04-23,Workbook,capture_time_unknown,219,exact,False,4
+2020020739,2021-04-23,Workbook,capture_time_unknown,223,exact,False,1
+2020020740,2021-04-23,Workbook,capture_time_unknown,221,exact,False,2
+2020020736,2021-04-23,Workbook,capture_time_unknown,220,exact,False,2
+2020020240,2021-04-23,Workbook,capture_time_unknown,222,exact,False,3
+2020020746,2021-04-24,Workbook,capture_time_unknown,231,exact,False,0
+2020020748,2021-04-24,Workbook,capture_time_unknown,233,exact,False,3
+2020020744,2021-04-24,Workbook,capture_time_unknown,230,exact,False,1
+2020020745,2021-04-24,Workbook,capture_time_unknown,228,exact,False,2
+2020020747,2021-04-24,Workbook,capture_time_unknown,227,exact,False,3
+2020020749,2021-04-24,Workbook,capture_time_unknown,235,exact,False,2
+2020020750,2021-04-24,Workbook,capture_time_unknown,226,exact,False,2
+2020020325,2021-04-24,Workbook,capture_time_unknown,225,exact,False,4
+2020020753,2021-04-24,Workbook,capture_time_unknown,232,exact,False,2
+2020020751,2021-04-24,Workbook,capture_time_unknown,234,exact,False,1
+2020020752,2021-04-24,Workbook,capture_time_unknown,229,exact,False,2
+2020020757,2021-04-25,Workbook,capture_time_unknown,243,exact,False,2
+2020020216,2021-04-25,Workbook,capture_time_unknown,242,exact,False,1
+2020020754,2021-04-25,Workbook,capture_time_unknown,241,exact,False,0
+2020020756,2021-04-25,Workbook,capture_time_unknown,244,exact,False,0
+2020020761,2021-04-26,Workbook,capture_time_unknown,246,exact,False,2
+2020020191,2021-04-26,Workbook,capture_time_unknown,249,exact,False,3
+2020020759,2021-04-26,Workbook,capture_time_unknown,251,exact,False,2
+2020020763,2021-04-26,Workbook,capture_time_unknown,247,exact,False,2
+2020020758,2021-04-26,Workbook,capture_time_unknown,250,exact,False,2
+2020020760,2021-04-26,Workbook,capture_time_unknown,253,exact,False,2
+2020020765,2021-04-26,Workbook,capture_time_unknown,248,exact,False,1
+2020020766,2021-04-26,Workbook,capture_time_unknown,252,exact,False,2
+2020020447,2021-04-27,Workbook,capture_time_unknown,262,exact,False,2
+2020020716,2021-04-27,Workbook,capture_time_unknown,258,exact,False,3
+2020020768,2021-04-27,Workbook,capture_time_unknown,260,exact,False,0
+2020020770,2021-04-27,Workbook,capture_time_unknown,261,exact,False,2
+2020020771,2021-04-27,Workbook,capture_time_unknown,255,exact,False,1
+2020020772,2021-04-27,Workbook,capture_time_unknown,256,exact,False,3
+2020020773,2021-04-27,Workbook,capture_time_unknown,259,exact,False,2
+2020020774,2021-04-27,Workbook,capture_time_unknown,257,exact,False,2
+2020020776,2021-04-28,Workbook,capture_time_unknown,268,exact,False,2
+2020020778,2021-04-28,Workbook,capture_time_unknown,266,exact,False,1
+2020020775,2021-04-28,Workbook,capture_time_unknown,267,exact,False,3
+2020020777,2021-04-28,Workbook,capture_time_unknown,271,exact,False,2
+2020020779,2021-04-28,Workbook,capture_time_unknown,270,exact,False,1
+2020020780,2021-04-28,Workbook,capture_time_unknown,265,exact,False,1
+2020020781,2021-04-28,Workbook,capture_time_unknown,269,exact,False,2
+2020020347,2021-04-29,Workbook,capture_time_unknown,279,exact,False,1
+2020020782,2021-04-29,Workbook,capture_time_unknown,273,exact,False,0
+2020020783,2021-04-29,Workbook,capture_time_unknown,277,exact,False,2
+2020020784,2021-04-29,Workbook,capture_time_unknown,278,exact,False,2
+2020020785,2021-04-29,Workbook,capture_time_unknown,280,exact,False,2
+2020020786,2021-04-29,Workbook,capture_time_unknown,274,exact,False,0
+2020020792,2021-04-29,Workbook,capture_time_unknown,281,exact,False,0
+2020020762,2021-04-29,Workbook,capture_time_unknown,282,exact,False,1
+2020020787,2021-04-29,Workbook,capture_time_unknown,275,exact,False,3
+2020020789,2021-04-29,Workbook,capture_time_unknown,276,exact,False,1
+2020020791,2021-04-30,Workbook,capture_time_unknown,287,exact,False,2
+2020020793,2021-04-30,Workbook,capture_time_unknown,286,exact,False,0
+2020020794,2021-04-30,Workbook,capture_time_unknown,285,exact,False,3
+2020020795,2021-04-30,Workbook,capture_time_unknown,284,exact,False,2
+2020020796,2021-05-01,Workbook,capture_time_unknown,290,exact,False,0
+2020020801,2021-05-01,Workbook,capture_time_unknown,294,exact,False,4
+2020020797,2021-05-01,Workbook,capture_time_unknown,298,exact,False,2
+2020020798,2021-05-01,Workbook,capture_time_unknown,299,exact,False,1
+2020020799,2021-05-01,Workbook,capture_time_unknown,302,exact,False,2
+2020020800,2021-05-01,Workbook,capture_time_unknown,291,exact,False,0
+2020020805,2021-05-01,Workbook,capture_time_unknown,296,exact,False,0
+2020020806,2021-05-01,Workbook,capture_time_unknown,301,exact,False,0
+2020020207,2021-05-01,Workbook,capture_time_unknown,300,exact,False,1
+2020020802,2021-05-01,Workbook,capture_time_unknown,292,exact,False,3
+2020020804,2021-05-01,Workbook,capture_time_unknown,297,exact,False,2
+2020020808,2021-05-01,Workbook,capture_time_unknown,293,exact,False,0
+2020020807,2021-05-01,Workbook,capture_time_unknown,295,exact,False,2
+2020020809,2021-05-01,Workbook,capture_time_unknown,289,exact,False,3
+2020020810,2021-05-01,Workbook,capture_time_unknown,288,exact,False,3
+2020020811,2021-05-02,Workbook,capture_time_unknown,303,exact,False,4
+2020020020,2021-05-03,Workbook,capture_time_unknown,310,exact,False,1
+2020020812,2021-05-03,Workbook,capture_time_unknown,307,exact,False,4
+2020020813,2021-05-03,Workbook,capture_time_unknown,313,exact,False,4
+2020020814,2021-05-03,Workbook,capture_time_unknown,314,exact,False,2
+2020020815,2021-05-03,Workbook,capture_time_unknown,316,exact,False,3
+2020020816,2021-05-03,Workbook,capture_time_unknown,308,exact,False,0
+2020020817,2021-05-03,Workbook,capture_time_unknown,309,exact,False,3
+2020020819,2021-05-03,Workbook,capture_time_unknown,312,exact,False,3
+2020020820,2021-05-03,Workbook,capture_time_unknown,315,exact,False,3
+2020020818,2021-05-03,Workbook,capture_time_unknown,319,exact,False,0
+2020020821,2021-05-03,Workbook,capture_time_unknown,311,exact,False,2
+2020020822,2021-05-03,Workbook,capture_time_unknown,306,exact,False,1
+2020020829,2021-05-03,Workbook,capture_time_unknown,318,exact,False,3
+2020020823,2021-05-03,Workbook,capture_time_unknown,317,exact,False,4
+2020020824,2021-05-04,Workbook,capture_time_unknown,326,exact,False,4
+2020020825,2021-05-04,Workbook,capture_time_unknown,328,exact,False,4
+2020020826,2021-05-04,Workbook,capture_time_unknown,329,exact,False,3
+2020020827,2021-05-04,Workbook,capture_time_unknown,327,exact,False,0
+2020020844,2021-05-04,Workbook,capture_time_unknown,330,exact,False,3
+2020020033,2021-05-05,Workbook,capture_time_unknown,337,exact,False,1
+2020020564,2021-05-05,Workbook,capture_time_unknown,343,exact,False,3
+2020020830,2021-05-05,Workbook,capture_time_unknown,342,exact,False,3
+2020020831,2021-05-05,Workbook,capture_time_unknown,339,exact,False,3
+2020020832,2021-05-05,Workbook,capture_time_unknown,345,exact,False,0
+2020020835,2021-05-05,Workbook,capture_time_unknown,341,exact,False,2
+2020020834,2021-05-05,Workbook,capture_time_unknown,340,exact,False,2
+2020020837,2021-05-05,Workbook,capture_time_unknown,344,exact,False,4
+2020020836,2021-05-05,Workbook,capture_time_unknown,338,exact,False,1
+2020020280,2021-05-06,Workbook,capture_time_unknown,351,exact,False,0
+2020020838,2021-05-06,Workbook,capture_time_unknown,350,exact,False,0
+2020020839,2021-05-06,Workbook,capture_time_unknown,352,exact,False,0
+2020020842,2021-05-06,Workbook,capture_time_unknown,353,exact,False,0
+2020020847,2021-05-06,Workbook,capture_time_unknown,354,exact,False,1
+2020020593,2021-05-06,Workbook,capture_time_unknown,355,exact,False,0
+2020020048,2021-05-07,Workbook,capture_time_unknown,365,exact,False,1
+2020020840,2021-05-07,Workbook,capture_time_unknown,367,exact,False,1
+2020020845,2021-05-07,Workbook,capture_time_unknown,361,exact,False,1
+2020020850,2021-05-07,Workbook,capture_time_unknown,363,exact,False,0
+2020020851,2021-05-07,Workbook,capture_time_unknown,366,exact,False,1
+2020020852,2021-05-07,Workbook,capture_time_unknown,362,exact,False,4
+2020020853,2021-05-07,Workbook,capture_time_unknown,364,exact,False,2
+2020020854,2021-05-08,Workbook,capture_time_unknown,374,exact,False,0
+2020020858,2021-05-08,Workbook,capture_time_unknown,381,exact,False,0
+2020020855,2021-05-08,Workbook,capture_time_unknown,380,exact,False,0
+2020020856,2021-05-08,Workbook,capture_time_unknown,387,exact,False,1
+2020020857,2021-05-08,Workbook,capture_time_unknown,376,exact,False,2
+2020020859,2021-05-08,Workbook,capture_time_unknown,375,exact,False,1
+2020020862,2021-05-08,Workbook,capture_time_unknown,383,exact,False,0
+2020020863,2021-05-08,Workbook,capture_time_unknown,386,exact,False,1
+2020020861,2021-05-08,Workbook,capture_time_unknown,379,exact,False,2
+2020020865,2021-05-08,Workbook,capture_time_unknown,378,exact,False,0
+2020020662,2021-05-08,Workbook,capture_time_unknown,384,exact,False,0
+2020020866,2021-05-08,Workbook,capture_time_unknown,385,exact,False,1
+2020020867,2021-05-08,Workbook,capture_time_unknown,377,exact,False,4
+2020020868,2021-05-08,Workbook,capture_time_unknown,382,exact,False,2
+2020020843,2021-05-09,Workbook,capture_time_unknown,389,exact,False,3
+2020020720,2021-05-09,Workbook,capture_time_unknown,390,exact,False,1
+2020020231,2021-05-10,Workbook,capture_time_unknown,399,exact,False,1
+2020020510,2021-05-10,Workbook,capture_time_unknown,396,exact,False,2
+2020020529,2021-05-10,Workbook,capture_time_unknown,392,exact,False,1
+2020020841,2021-05-10,Workbook,capture_time_unknown,394,exact,False,2
+2020020602,2021-05-10,Workbook,capture_time_unknown,400,exact,False,1
+2020020846,2021-05-10,Workbook,capture_time_unknown,397,exact,False,3
+2020020860,2021-05-10,Workbook,capture_time_unknown,393,exact,False,3
+2020020456,2021-05-10,Workbook,capture_time_unknown,395,exact,False,3
+2020020764,2021-05-10,Workbook,capture_time_unknown,398,exact,False,2
+2020020653,2021-05-11,Workbook,capture_time_unknown,402,exact,False,2
+2020020619,2021-05-11,SportsbookReview archive via flancast90; book unspecified,closing,1311,closing,False,1
+2020020526,2021-05-12,Workbook,capture_time_unknown,405,exact,False,2
+2020020833,2021-05-12,Workbook,capture_time_unknown,406,exact,False,3
+2020020162,2021-05-12,Workbook,capture_time_unknown,407,exact,False,3
+2020020688,2021-05-12,Workbook,capture_time_unknown,404,exact,False,0
+2020020790,2021-05-12,Workbook,capture_time_unknown,408,exact,False,2
+2020020803,2021-05-13,Workbook,capture_time_unknown,412,exact,False,2
+2020020647,2021-05-13,Workbook,capture_time_unknown,410,exact,False,1
+2020020704,2021-05-13,Workbook,capture_time_unknown,411,exact,False,0
+2020020741,2021-05-14,Workbook,capture_time_unknown,413,exact,False,3
+2020020673,2021-05-15,Workbook,capture_time_unknown,414,exact,False,1
+2020020567,2021-05-16,SportsbookReview archive via flancast90; book unspecified,closing,1323,closing,False,3
+2020020864,2021-05-18,SportsbookReview archive via flancast90; book unspecified,closing,1330,closing,False,2
+2020020634,2021-05-19,SportsbookReview archive via flancast90; book unspecified,closing,1334,closing,False,1
+2021020001,2021-10-12,SportsbookReview archive via flancast90; book unspecified,closing,1409,closing,False,0
+2021020002,2021-10-12,SportsbookReview archive via flancast90; book unspecified,closing,1410,closing_alias,True,0
+2021020003,2021-10-13,Workbook,capture_time_unknown,501,exact,False,1
+2021020004,2021-10-13,Workbook,capture_time_unknown,502,exact,False,2
+2021020005,2021-10-13,Workbook,capture_time_unknown,499,exact,False,0
+2021020006,2021-10-13,Workbook,capture_time_unknown,500,exact,False,1
+2021020015,2021-10-13,Workbook,capture_time_unknown,498,exact,False,3
+2021020007,2021-10-14,Workbook,capture_time_unknown,504,exact,False,3
+2021020008,2021-10-14,Workbook,capture_time_unknown,512,exact,False,3
+2021020010,2021-10-14,Workbook,capture_time_unknown,508,exact,False,1
+2021020011,2021-10-14,Workbook,capture_time_unknown,511,exact,False,2
+2021020012,2021-10-14,Workbook,capture_time_unknown,505,exact,False,2
+2021020013,2021-10-14,Workbook,capture_time_unknown,506,exact,False,1
+2021020009,2021-10-14,Workbook,capture_time_unknown,507,exact,False,4
+2021020014,2021-10-14,Workbook,capture_time_unknown,510,exact,False,2
+2021020016,2021-10-14,Workbook,capture_time_unknown,509,exact,False,3
+2021020017,2021-10-15,Workbook,capture_time_unknown,515,exact,False,1
+2021020018,2021-10-15,Workbook,capture_time_unknown,516,exact,False,1
+2021020019,2021-10-15,Workbook,capture_time_unknown,514,exact,False,3
+2021020021,2021-10-16,Workbook,capture_time_unknown,519,exact,False,2
+2021020025,2021-10-16,Workbook,capture_time_unknown,524,exact,False,2
+2021020020,2021-10-16,Workbook,capture_time_unknown,518,exact,False,1
+2021020022,2021-10-16,Workbook,capture_time_unknown,530,exact,False,0
+2021020023,2021-10-16,Workbook,capture_time_unknown,526,exact,False,2
+2021020024,2021-10-16,Workbook,capture_time_unknown,522,exact,False,2
+2021020026,2021-10-16,Workbook,capture_time_unknown,528,exact,False,1
+2021020027,2021-10-16,Workbook,capture_time_unknown,531,exact,False,2
+2021020028,2021-10-16,Workbook,capture_time_unknown,520,exact,False,2
+2021020029,2021-10-16,Workbook,capture_time_unknown,527,exact,False,2
+2021020030,2021-10-16,Workbook,capture_time_unknown,521,exact,False,1
+2021020031,2021-10-16,Workbook,capture_time_unknown,523,exact,False,1
+2021020033,2021-10-16,Workbook,capture_time_unknown,529,exact,False,2
+2021020032,2021-10-16,Workbook,capture_time_unknown,525,exact,False,2
+2021020034,2021-10-17,Workbook,capture_time_unknown,532,exact,False,3
+2021020035,2021-10-18,Workbook,capture_time_unknown,537,exact,False,1
+2021020036,2021-10-18,Workbook,capture_time_unknown,536,exact,False,1
+2021020037,2021-10-18,Workbook,capture_time_unknown,535,exact,False,1
+2021020038,2021-10-18,Workbook,capture_time_unknown,534,exact,False,3
+2021020039,2021-10-19,Workbook,capture_time_unknown,539,exact,False,3
+2021020040,2021-10-19,Workbook,capture_time_unknown,544,exact,False,1
+2021020042,2021-10-19,Workbook,capture_time_unknown,548,exact,False,2
+2021020043,2021-10-19,Workbook,capture_time_unknown,545,exact,False,1
+2021020044,2021-10-19,Workbook,capture_time_unknown,547,exact,False,2
+2021020045,2021-10-19,Workbook,capture_time_unknown,549,exact,False,2
+2021020041,2021-10-19,Workbook,capture_time_unknown,541,exact,False,2
+2021020046,2021-10-19,Workbook,capture_time_unknown,540,exact,False,2
+2021020047,2021-10-19,Workbook,capture_time_unknown,546,exact,False,2
+2021020048,2021-10-19,Workbook,capture_time_unknown,543,exact,False,1
+2021020049,2021-10-19,Workbook,capture_time_unknown,542,exact,False,0
+2021020050,2021-10-20,Workbook,capture_time_unknown,551,exact,False,3
+2021020051,2021-10-20,Workbook,capture_time_unknown,552,exact,False,2
+2021020052,2021-10-21,Workbook,capture_time_unknown,559,exact,False,2
+2021020053,2021-10-21,Workbook,capture_time_unknown,562,exact,False,2
+2021020055,2021-10-21,Workbook,capture_time_unknown,558,exact,False,2
+2021020056,2021-10-21,Workbook,capture_time_unknown,560,exact,False,2
+2021020057,2021-10-21,Workbook,capture_time_unknown,555,exact,False,3
+2021020054,2021-10-21,Workbook,capture_time_unknown,557,exact,False,3
+2021020059,2021-10-21,Workbook,capture_time_unknown,561,exact,False,2
+2021020060,2021-10-21,Workbook,capture_time_unknown,563,exact,False,1
+2021020058,2021-10-21,Workbook,capture_time_unknown,556,exact,False,2
+2021020061,2021-10-21,Workbook,capture_time_unknown,554,exact,False,3
+2021020063,2021-10-22,Workbook,capture_time_unknown,567,exact,False,0
+2021020062,2021-10-22,Workbook,capture_time_unknown,565,exact,False,4
+2021020064,2021-10-22,Workbook,capture_time_unknown,566,exact,False,1
+2021020065,2021-10-22,Workbook,capture_time_unknown,568,exact,False,1
+2021020067,2021-10-23,Workbook,capture_time_unknown,575,exact,False,3
+2021020072,2021-10-23,Workbook,capture_time_unknown,582,exact,False,1
+2021020075,2021-10-23,Workbook,capture_time_unknown,572,exact,False,0
+2021020066,2021-10-23,Workbook,capture_time_unknown,573,exact,False,1
+2021020068,2021-10-23,Workbook,capture_time_unknown,580,exact,False,2
+2021020069,2021-10-23,Workbook,capture_time_unknown,574,exact,False,1
+2021020070,2021-10-23,Workbook,capture_time_unknown,576,exact,False,3
+2021020071,2021-10-23,Workbook,capture_time_unknown,577,exact,False,3
+2021020073,2021-10-23,Workbook,capture_time_unknown,571,exact,False,3
+2021020076,2021-10-23,Workbook,capture_time_unknown,581,exact,False,2
+2021020074,2021-10-23,Workbook,capture_time_unknown,579,exact,False,1
+2021020077,2021-10-23,Workbook,capture_time_unknown,570,exact,False,3
+2021020078,2021-10-23,Workbook,capture_time_unknown,578,exact,False,2
+2021020079,2021-10-24,Workbook,capture_time_unknown,584,exact,False,1
+2021020081,2021-10-24,Workbook,capture_time_unknown,586,exact,False,1
+2021020080,2021-10-24,Workbook,capture_time_unknown,585,exact,False,1
+2021020082,2021-10-24,Workbook,capture_time_unknown,587,exact,False,1
+2021020083,2021-10-25,Workbook,capture_time_unknown,589,exact,False,4
+2021020084,2021-10-25,Workbook,capture_time_unknown,594,exact,False,3
+2021020085,2021-10-25,Workbook,capture_time_unknown,592,exact,False,0
+2021020086,2021-10-25,Workbook,capture_time_unknown,593,exact,False,1
+2021020087,2021-10-25,Workbook,capture_time_unknown,590,exact,False,2
+2021020088,2021-10-25,Workbook,capture_time_unknown,591,exact,False,3
+2021020089,2021-10-25,Workbook,capture_time_unknown,595,exact,False,1
+2021020090,2021-10-26,Workbook,capture_time_unknown,599,exact,False,2
+2021020091,2021-10-26,Workbook,capture_time_unknown,601,exact,False,3
+2021020093,2021-10-26,Workbook,capture_time_unknown,598,exact,False,1
+2021020092,2021-10-26,Workbook,capture_time_unknown,600,exact,False,1
+2021020094,2021-10-26,Workbook,capture_time_unknown,603,exact,False,2
+2021020095,2021-10-26,Workbook,capture_time_unknown,597,exact,False,2
+2021020096,2021-10-26,Workbook,capture_time_unknown,602,exact,False,2
+2021020097,2021-10-27,Workbook,capture_time_unknown,608,exact,False,1
+2021020098,2021-10-27,Workbook,capture_time_unknown,609,exact,False,0
+2021020099,2021-10-27,Workbook,capture_time_unknown,605,exact,False,3
+2021020100,2021-10-27,Workbook,capture_time_unknown,606,exact,False,1
+2021020101,2021-10-27,Workbook,capture_time_unknown,607,exact,False,1
+2021020102,2021-10-28,Workbook,capture_time_unknown,618,exact,False,0
+2021020103,2021-10-28,Workbook,capture_time_unknown,614,exact,False,2
+2021020104,2021-10-28,Workbook,capture_time_unknown,612,exact,False,1
+2021020105,2021-10-28,Workbook,capture_time_unknown,617,exact,False,2
+2021020106,2021-10-28,Workbook,capture_time_unknown,619,exact,False,2
+2021020107,2021-10-28,Workbook,capture_time_unknown,611,exact,False,1
+2021020110,2021-10-28,Workbook,capture_time_unknown,615,exact,False,2
+2021020108,2021-10-28,Workbook,capture_time_unknown,613,exact,False,2
+2021020109,2021-10-28,Workbook,capture_time_unknown,616,exact,False,1
+2021020111,2021-10-29,Workbook,capture_time_unknown,623,exact,False,3
+2021020112,2021-10-29,Workbook,capture_time_unknown,624,exact,False,1
+2021020113,2021-10-29,Workbook,capture_time_unknown,626,exact,False,0
+2021020114,2021-10-29,Workbook,capture_time_unknown,621,exact,False,1
+2021020116,2021-10-29,Workbook,capture_time_unknown,625,exact,False,0
+2021020115,2021-10-29,Workbook,capture_time_unknown,622,exact,False,1
+2021020121,2021-10-30,Workbook,capture_time_unknown,631,exact,False,2
+2021020125,2021-10-30,Workbook,capture_time_unknown,630,exact,False,2
+2021020117,2021-10-30,Workbook,capture_time_unknown,627,exact,False,1
+2021020118,2021-10-30,Workbook,capture_time_unknown,635,exact,False,0
+2021020119,2021-10-30,Workbook,capture_time_unknown,632,exact,False,1
+2021020126,2021-10-30,Workbook,capture_time_unknown,633,exact,False,2
+2021020120,2021-10-30,Workbook,capture_time_unknown,634,exact,False,1
+2021020122,2021-10-30,Workbook,capture_time_unknown,629,exact,False,1
+2021020123,2021-10-30,Workbook,capture_time_unknown,628,exact,False,1
+2021020124,2021-10-30,Workbook,capture_time_unknown,636,exact,False,3
+2021020128,2021-10-31,Workbook,capture_time_unknown,638,exact,False,0
+2021020129,2021-10-31,Workbook,capture_time_unknown,637,exact,False,2
+2021020130,2021-10-31,Workbook,capture_time_unknown,639,exact,False,2
+2021020127,2021-10-31,Workbook,capture_time_unknown,640,exact,False,1
+2021020131,2021-10-31,Workbook,capture_time_unknown,641,exact,False,2
+2021020132,2021-11-01,Workbook,capture_time_unknown,645,exact,False,1
+2021020133,2021-11-01,Workbook,capture_time_unknown,643,exact,False,2
+2021020134,2021-11-01,Workbook,capture_time_unknown,644,exact,False,0
+2021020135,2021-11-02,Workbook,capture_time_unknown,653,exact,False,1
+2021020136,2021-11-02,Workbook,capture_time_unknown,650,exact,False,1
+2021020137,2021-11-02,Workbook,capture_time_unknown,651,exact,False,0
+2021020138,2021-11-02,Workbook,capture_time_unknown,649,exact,False,0
+2021020139,2021-11-02,Workbook,capture_time_unknown,655,exact,False,2
+2021020140,2021-11-02,Workbook,capture_time_unknown,648,exact,False,1
+2021020141,2021-11-02,Workbook,capture_time_unknown,654,exact,False,3
+2021020142,2021-11-02,Workbook,capture_time_unknown,647,exact,False,2
+2021020143,2021-11-02,Workbook,capture_time_unknown,652,exact,False,1
+2021020144,2021-11-03,Workbook,capture_time_unknown,657,exact,False,3
+2021020146,2021-11-03,Workbook,capture_time_unknown,659,exact,False,0
+2021020145,2021-11-03,Workbook,capture_time_unknown,658,exact,False,1
+2021020147,2021-11-03,Workbook,capture_time_unknown,660,exact,False,3
+2021020148,2021-11-04,Workbook,capture_time_unknown,662,exact,False,0
+2021020149,2021-11-04,Workbook,capture_time_unknown,670,exact,False,1
+2021020150,2021-11-04,Workbook,capture_time_unknown,665,exact,False,2
+2021020151,2021-11-04,Workbook,capture_time_unknown,666,exact,False,2
+2021020152,2021-11-04,Workbook,capture_time_unknown,664,exact,False,1
+2021020153,2021-11-04,Workbook,capture_time_unknown,667,exact,False,2
+2021020154,2021-11-04,Workbook,capture_time_unknown,663,exact,False,1
+2021020156,2021-11-04,Workbook,capture_time_unknown,668,exact,False,1
+2021020155,2021-11-04,Workbook,capture_time_unknown,669,exact,False,2
+2021020157,2021-11-05,Workbook,capture_time_unknown,676,exact,False,1
+2021020158,2021-11-05,Workbook,capture_time_unknown,673,exact,False,1
+2021020159,2021-11-05,Workbook,capture_time_unknown,675,exact,False,2
+2021020160,2021-11-05,Workbook,capture_time_unknown,672,exact,False,1
+2021020161,2021-11-05,Workbook,capture_time_unknown,674,exact,False,2
+2021020165,2021-11-06,Workbook,capture_time_unknown,684,exact,False,3
+2021020166,2021-11-06,Workbook,capture_time_unknown,682,exact,False,1
+2021020162,2021-11-06,Workbook,capture_time_unknown,679,exact,False,2
+2021020163,2021-11-06,Workbook,capture_time_unknown,687,exact,False,2
+2021020164,2021-11-06,Workbook,capture_time_unknown,683,exact,False,2
+2021020167,2021-11-06,Workbook,capture_time_unknown,685,exact,False,2
+2021020168,2021-11-06,Workbook,capture_time_unknown,689,exact,False,1
+2021020169,2021-11-06,Workbook,capture_time_unknown,680,exact,False,3
+2021020170,2021-11-06,Workbook,capture_time_unknown,688,exact,False,2
+2021020171,2021-11-06,Workbook,capture_time_unknown,681,exact,False,1
+2021020172,2021-11-06,Workbook,capture_time_unknown,678,exact,False,3
+2021020173,2021-11-06,Workbook,capture_time_unknown,686,exact,False,1
+2021020174,2021-11-07,Workbook,capture_time_unknown,692,exact,False,3
+2021020175,2021-11-07,Workbook,capture_time_unknown,691,exact,False,2
+2021020176,2021-11-07,Workbook,capture_time_unknown,693,exact,False,2
+2021020178,2021-11-07,Workbook,capture_time_unknown,690,exact,False,3
+2021020177,2021-11-07,Workbook,capture_time_unknown,694,exact,False,2
+2021020180,2021-11-08,Workbook,capture_time_unknown,695,exact,False,2
+2021020181,2021-11-08,Workbook,capture_time_unknown,697,exact,False,0
+2021020179,2021-11-08,Workbook,capture_time_unknown,696,exact,False,0
+2021020182,2021-11-09,Workbook,capture_time_unknown,699,exact,False,0
+2021020183,2021-11-09,Workbook,capture_time_unknown,703,exact,False,1
+2021020185,2021-11-09,Workbook,capture_time_unknown,705,exact,False,1
+2021020186,2021-11-09,Workbook,capture_time_unknown,704,exact,False,3
+2021020184,2021-11-09,Workbook,capture_time_unknown,702,exact,False,3
+2021020188,2021-11-09,Workbook,capture_time_unknown,708,exact,False,2
+2021020187,2021-11-09,Workbook,capture_time_unknown,701,exact,False,2
+2021020189,2021-11-09,Workbook,capture_time_unknown,700,exact,False,0
+2021020190,2021-11-09,Workbook,capture_time_unknown,706,exact,False,1
+2021020191,2021-11-09,Workbook,capture_time_unknown,707,exact,False,2
+2021020192,2021-11-10,Workbook,capture_time_unknown,712,exact,False,3
+2021020193,2021-11-10,Workbook,capture_time_unknown,711,exact,False,1
+2021020194,2021-11-10,Workbook,capture_time_unknown,710,exact,False,4
+2021020195,2021-11-11,Workbook,capture_time_unknown,714,exact,False,1
+2021020196,2021-11-11,Workbook,capture_time_unknown,717,exact,False,3
+2021020197,2021-11-11,Workbook,capture_time_unknown,719,exact,False,2
+2021020199,2021-11-11,Workbook,capture_time_unknown,718,exact,False,3
+2021020200,2021-11-11,Workbook,capture_time_unknown,720,exact,False,2
+2021020198,2021-11-11,Workbook,capture_time_unknown,716,exact,False,3
+2021020201,2021-11-11,Workbook,capture_time_unknown,722,exact,False,1
+2021020202,2021-11-11,Workbook,capture_time_unknown,724,exact,False,1
+2021020203,2021-11-11,Workbook,capture_time_unknown,715,exact,False,1
+2021020204,2021-11-11,Workbook,capture_time_unknown,723,exact,False,2
+2021020205,2021-11-11,Workbook,capture_time_unknown,721,exact,False,1
+2021020206,2021-11-12,Workbook,capture_time_unknown,725,exact,False,3
+2021020207,2021-11-12,Workbook,capture_time_unknown,729,exact,False,1
+2021020208,2021-11-12,Workbook,capture_time_unknown,726,exact,False,1
+2021020209,2021-11-12,Workbook,capture_time_unknown,727,exact,False,3
+2021020210,2021-11-12,Workbook,capture_time_unknown,728,exact,False,1
+2021020215,2021-11-13,Workbook,capture_time_unknown,736,exact,False,3
+2021020211,2021-11-13,Workbook,capture_time_unknown,730,exact,False,3
+2021020212,2021-11-13,Workbook,capture_time_unknown,738,exact,False,3
+2021020213,2021-11-13,Workbook,capture_time_unknown,735,exact,False,2
+2021020214,2021-11-13,Workbook,capture_time_unknown,740,exact,False,2
+2021020217,2021-11-13,Workbook,capture_time_unknown,732,exact,False,3
+2021020220,2021-11-13,Workbook,capture_time_unknown,742,exact,False,1
+2021020216,2021-11-13,Workbook,capture_time_unknown,731,exact,False,2
+2021020218,2021-11-13,Workbook,capture_time_unknown,737,exact,False,0
+2021020219,2021-11-13,Workbook,capture_time_unknown,734,exact,False,1
+2021020221,2021-11-13,Workbook,capture_time_unknown,733,exact,False,0
+2021020222,2021-11-13,Workbook,capture_time_unknown,741,exact,False,1
+2021020223,2021-11-13,Workbook,capture_time_unknown,739,exact,False,2
+2021020225,2021-11-14,Workbook,capture_time_unknown,747,exact,False,3
+2021020224,2021-11-14,Workbook,capture_time_unknown,745,exact,False,0
+2021020226,2021-11-14,Workbook,capture_time_unknown,746,exact,False,1
+2021020227,2021-11-14,Workbook,capture_time_unknown,749,exact,False,2
+2021020228,2021-11-14,Workbook,capture_time_unknown,748,exact,False,2
+2021020229,2021-11-14,Workbook,capture_time_unknown,744,exact,False,1
+2021020230,2021-11-15,Workbook,capture_time_unknown,751,exact,False,1
+2021020231,2021-11-15,Workbook,capture_time_unknown,750,exact,False,2
+2021020232,2021-11-16,Workbook,capture_time_unknown,761,exact,False,1
+2021020233,2021-11-16,Workbook,capture_time_unknown,755,exact,False,1
+2021020235,2021-11-16,Workbook,capture_time_unknown,757,exact,False,1
+2021020236,2021-11-16,Workbook,capture_time_unknown,758,exact,False,2
+2021020237,2021-11-16,Workbook,capture_time_unknown,759,exact,False,0
+2021020238,2021-11-16,Workbook,capture_time_unknown,760,exact,False,0
+2021020240,2021-11-16,Workbook,capture_time_unknown,756,exact,False,1
+2021020241,2021-11-16,Workbook,capture_time_unknown,763,exact,False,2
+2021020239,2021-11-16,Workbook,capture_time_unknown,754,exact,False,1
+2021020242,2021-11-16,Workbook,capture_time_unknown,762,exact,False,2
+2021020243,2021-11-16,Workbook,capture_time_unknown,753,exact,False,3
+2021020244,2021-11-17,Workbook,capture_time_unknown,766,exact,False,3
+2021020246,2021-11-17,Workbook,capture_time_unknown,765,exact,False,1
+2021020245,2021-11-17,Workbook,capture_time_unknown,764,exact,False,3
+2021020247,2021-11-18,Workbook,capture_time_unknown,770,exact,False,3
+2021020248,2021-11-18,Workbook,capture_time_unknown,777,exact,False,1
+2021020249,2021-11-18,Workbook,capture_time_unknown,774,exact,False,3
+2021020251,2021-11-18,Workbook,capture_time_unknown,772,exact,False,1
+2021020252,2021-11-18,Workbook,capture_time_unknown,775,exact,False,2
+2021020253,2021-11-18,Workbook,capture_time_unknown,776,exact,False,1
+2021020254,2021-11-18,Workbook,capture_time_unknown,773,exact,False,1
+2021020255,2021-11-18,Workbook,capture_time_unknown,771,exact,False,1
+2021020256,2021-11-18,Workbook,capture_time_unknown,769,exact,False,3
+2021020257,2021-11-18,Workbook,capture_time_unknown,778,exact,False,1
+2021020258,2021-11-18,Workbook,capture_time_unknown,768,exact,False,3
+2021020259,2021-11-19,Workbook,capture_time_unknown,780,exact,False,2
+2021020260,2021-11-19,Workbook,capture_time_unknown,779,exact,False,3
+2021020264,2021-11-20,Workbook,capture_time_unknown,790,exact,False,0
+2021020272,2021-11-20,Workbook,capture_time_unknown,785,exact,False,3
+2021020265,2021-11-20,Workbook,capture_time_unknown,784,exact,False,1
+2021020261,2021-11-20,Workbook,capture_time_unknown,791,exact,False,1
+2021020262,2021-11-20,Workbook,capture_time_unknown,786,exact,False,2
+2021020266,2021-11-20,Workbook,capture_time_unknown,787,exact,False,2
+2021020267,2021-11-20,Workbook,capture_time_unknown,788,exact,False,3
+2021020268,2021-11-20,Workbook,capture_time_unknown,782,exact,False,2
+2021020270,2021-11-20,Workbook,capture_time_unknown,781,exact,False,3
+2021020269,2021-11-20,Workbook,capture_time_unknown,783,exact,False,1
+2021020271,2021-11-20,Workbook,capture_time_unknown,792,exact,False,1
+2021020273,2021-11-20,Workbook,capture_time_unknown,789,exact,False,2
+2021020275,2021-11-21,Workbook,capture_time_unknown,794,exact,False,1
+2021020277,2021-11-21,Workbook,capture_time_unknown,798,exact,False,0
+2021020274,2021-11-21,Workbook,capture_time_unknown,795,exact,False,1
+2021020276,2021-11-21,Workbook,capture_time_unknown,797,exact,False,2
+2021020278,2021-11-21,Workbook,capture_time_unknown,800,exact,False,1
+2021020280,2021-11-21,Workbook,capture_time_unknown,799,exact,False,2
+2021020279,2021-11-21,Workbook,capture_time_unknown,796,exact,False,0
+2021020281,2021-11-22,Workbook,capture_time_unknown,802,exact,False,2
+2021020282,2021-11-22,Workbook,capture_time_unknown,806,exact,False,1
+2021020283,2021-11-22,Workbook,capture_time_unknown,804,exact,False,1
+2021020284,2021-11-22,Workbook,capture_time_unknown,807,exact,False,2
+2021020285,2021-11-22,Workbook,capture_time_unknown,803,exact,False,0
+2021020286,2021-11-22,Workbook,capture_time_unknown,805,exact,False,3
+2021020287,2021-11-23,Workbook,capture_time_unknown,810,exact,False,1
+2021020288,2021-11-23,Workbook,capture_time_unknown,809,exact,False,2
+2021020289,2021-11-23,Workbook,capture_time_unknown,808,exact,False,0
+2021020290,2021-11-24,Workbook,capture_time_unknown,813,exact,False,4
+2021020292,2021-11-24,Workbook,capture_time_unknown,817,exact,False,0
+2021020293,2021-11-24,Workbook,capture_time_unknown,818,exact,False,2
+2021020295,2021-11-24,Workbook,capture_time_unknown,821,exact,False,0
+2021020296,2021-11-24,Workbook,capture_time_unknown,812,exact,False,1
+2021020297,2021-11-24,Workbook,capture_time_unknown,814,exact,False,3
+2021020291,2021-11-24,Workbook,capture_time_unknown,816,exact,False,3
+2021020294,2021-11-24,Workbook,capture_time_unknown,820,exact,False,2
+2021020298,2021-11-24,Workbook,capture_time_unknown,819,exact,False,2
+2021020299,2021-11-24,Workbook,capture_time_unknown,815,exact,False,0
+2021020300,2021-11-24,Workbook,capture_time_unknown,825,exact,False,4
+2021020301,2021-11-24,Workbook,capture_time_unknown,824,exact,False,3
+2021020303,2021-11-24,Workbook,capture_time_unknown,822,exact,False,3
+2021020302,2021-11-24,Workbook,capture_time_unknown,823,exact,False,1
+2021020304,2021-11-26,Workbook,capture_time_unknown,827,exact,False,1
+2021020308,2021-11-26,Workbook,capture_time_unknown,835,exact,False,3
+2021020311,2021-11-26,Workbook,capture_time_unknown,830,exact,False,3
+2021020314,2021-11-26,Workbook,capture_time_unknown,832,exact,False,2
+2021020315,2021-11-26,Workbook,capture_time_unknown,826,exact,False,1
+2021020309,2021-11-26,Workbook,capture_time_unknown,838,exact,False,2
+2021020312,2021-11-26,Workbook,capture_time_unknown,833,exact,False,1
+2021020305,2021-11-26,Workbook,capture_time_unknown,828,exact,False,2
+2021020306,2021-11-26,Workbook,capture_time_unknown,837,exact,False,1
+2021020310,2021-11-26,Workbook,capture_time_unknown,829,exact,False,1
+2021020307,2021-11-26,Workbook,capture_time_unknown,834,exact,False,3
+2021020313,2021-11-26,Workbook,capture_time_unknown,831,exact,False,2
+2021020316,2021-11-26,Workbook,capture_time_unknown,836,exact,False,3
+2021020318,2021-11-27,Workbook,capture_time_unknown,844,exact,False,0
+2021020317,2021-11-27,Workbook,capture_time_unknown,843,exact,False,1
+2021020319,2021-11-27,Workbook,capture_time_unknown,846,exact,False,0
+2021020324,2021-11-27,Workbook,capture_time_unknown,848,exact,False,2
+2021020325,2021-11-27,Workbook,capture_time_unknown,845,exact,False,1
+2021020320,2021-11-27,Workbook,capture_time_unknown,847,exact,False,1
+2021020323,2021-11-27,Workbook,capture_time_unknown,840,exact,False,3
+2021020321,2021-11-27,Workbook,capture_time_unknown,842,exact,False,0
+2021020322,2021-11-27,Workbook,capture_time_unknown,841,exact,False,1
+2021020329,2021-11-28,Workbook,capture_time_unknown,852,exact,False,1
+2021020331,2021-11-28,Workbook,capture_time_unknown,854,exact,False,2
+2021020326,2021-11-28,Workbook,capture_time_unknown,851,exact,False,0
+2021020327,2021-11-28,Workbook,capture_time_unknown,855,exact,False,1
+2021020330,2021-11-28,Workbook,capture_time_unknown,853,exact,False,2
+2021020332,2021-11-28,Workbook,capture_time_unknown,850,exact,False,3
+2021020333,2021-11-29,Workbook,capture_time_unknown,856,exact,False,3
+2021020334,2021-11-29,Workbook,capture_time_unknown,858,exact,False,2
+2021020335,2021-11-29,Workbook,capture_time_unknown,859,exact,False,0
+2021020336,2021-11-29,Workbook,capture_time_unknown,857,exact,False,1
+2021020337,2021-11-30,Workbook,capture_time_unknown,860,exact,False,0
+2021020338,2021-11-30,Workbook,capture_time_unknown,862,exact,False,1
+2021020339,2021-11-30,Workbook,capture_time_unknown,865,exact,False,1
+2021020341,2021-11-30,Workbook,capture_time_unknown,867,exact,False,2
+2021020342,2021-11-30,Workbook,capture_time_unknown,866,exact,False,1
+2021020344,2021-11-30,Workbook,capture_time_unknown,864,exact,False,0
+2021020343,2021-11-30,Workbook,capture_time_unknown,861,exact,False,2
+2021020345,2021-11-30,Workbook,capture_time_unknown,863,exact,False,2
+2021020349,2021-12-01,Workbook,capture_time_unknown,872,exact,False,1
+2021020346,2021-12-01,Workbook,capture_time_unknown,874,exact,False,2
+2021020347,2021-12-01,Workbook,capture_time_unknown,873,exact,False,2
+2021020348,2021-12-01,Workbook,capture_time_unknown,870,exact,False,2
+2021020350,2021-12-01,Workbook,capture_time_unknown,871,exact,False,2
+2021020351,2021-12-01,Workbook,capture_time_unknown,869,exact,False,3
+2021020352,2021-12-02,Workbook,capture_time_unknown,881,exact,False,3
+2021020353,2021-12-02,Workbook,capture_time_unknown,884,exact,False,1
+2021020354,2021-12-02,Workbook,capture_time_unknown,878,exact,False,0
+2021020356,2021-12-02,Workbook,capture_time_unknown,885,exact,False,0
+2021020357,2021-12-02,Workbook,capture_time_unknown,876,exact,False,0
+2021020355,2021-12-02,Workbook,capture_time_unknown,883,exact,False,2
+2021020358,2021-12-02,Workbook,capture_time_unknown,882,exact,False,2
+2021020360,2021-12-02,Workbook,capture_time_unknown,880,exact,False,1
+2021020359,2021-12-02,Workbook,capture_time_unknown,877,exact,False,1
+2021020361,2021-12-02,Workbook,capture_time_unknown,879,exact,False,3
+2021020362,2021-12-03,Workbook,capture_time_unknown,888,exact,False,1
+2021020363,2021-12-03,Workbook,capture_time_unknown,890,exact,False,1
+2021020364,2021-12-03,Workbook,capture_time_unknown,887,exact,False,4
+2021020365,2021-12-03,Workbook,capture_time_unknown,886,exact,False,2
+2021020366,2021-12-03,Workbook,capture_time_unknown,889,exact,False,2
+2021020370,2021-12-04,Workbook,capture_time_unknown,895,exact,False,1
+2021020367,2021-12-04,Workbook,capture_time_unknown,892,exact,False,2
+2021020368,2021-12-04,Workbook,capture_time_unknown,899,exact,False,4
+2021020369,2021-12-04,Workbook,capture_time_unknown,894,exact,False,2
+2021020372,2021-12-04,Workbook,capture_time_unknown,901,exact,False,0
+2021020374,2021-12-04,Workbook,capture_time_unknown,897,exact,False,0
+2021020375,2021-12-04,Workbook,capture_time_unknown,896,exact,False,2
+2021020373,2021-12-04,Workbook,capture_time_unknown,893,exact,False,0
+2021020371,2021-12-04,Workbook,capture_time_unknown,898,exact,False,1
+2021020376,2021-12-04,Workbook,capture_time_unknown,900,exact,False,3
+2021020378,2021-12-05,Workbook,capture_time_unknown,906,exact,False,2
+2021020379,2021-12-05,Workbook,capture_time_unknown,903,exact,False,2
+2021020377,2021-12-05,Workbook,capture_time_unknown,905,exact,False,1
+2021020380,2021-12-05,Workbook,capture_time_unknown,908,exact,False,2
+2021020381,2021-12-05,Workbook,capture_time_unknown,904,exact,False,1
+2021020382,2021-12-05,Workbook,capture_time_unknown,907,exact,False,2
+2021020234,2021-12-06,Workbook,capture_time_unknown,910,exact,False,1
+2021020383,2021-12-06,Workbook,capture_time_unknown,912,exact,False,3
+2021020384,2021-12-06,Workbook,capture_time_unknown,915,exact,False,0
+2021020385,2021-12-06,Workbook,capture_time_unknown,911,exact,False,0
+2021020386,2021-12-06,Workbook,capture_time_unknown,914,exact,False,1
+2021020387,2021-12-06,Workbook,capture_time_unknown,913,exact,False,3
+2021020389,2021-12-07,Workbook,capture_time_unknown,925,exact,False,2
+2021020390,2021-12-07,Workbook,capture_time_unknown,921,exact,False,3
+2021020391,2021-12-07,Workbook,capture_time_unknown,922,exact,False,3
+2021020392,2021-12-07,Workbook,capture_time_unknown,919,exact,False,2
+2021020388,2021-12-07,Workbook,capture_time_unknown,917,exact,False,2
+2021020394,2021-12-07,Workbook,capture_time_unknown,924,exact,False,3
+2021020395,2021-12-07,Workbook,capture_time_unknown,926,exact,False,2
+2021020393,2021-12-07,Workbook,capture_time_unknown,918,exact,False,2
+2021020396,2021-12-07,Workbook,capture_time_unknown,920,exact,False,2
+2021020397,2021-12-07,Workbook,capture_time_unknown,923,exact,False,3
+2021020398,2021-12-08,Workbook,capture_time_unknown,928,exact,False,1
+2021020399,2021-12-08,Workbook,capture_time_unknown,929,exact,False,3
+2021020400,2021-12-08,Workbook,capture_time_unknown,930,exact,False,3
+2021020401,2021-12-08,Workbook,capture_time_unknown,931,exact,False,1
+2021020402,2021-12-09,Workbook,capture_time_unknown,942,exact,False,2
+2021020403,2021-12-09,Workbook,capture_time_unknown,937,exact,False,2
+2021020405,2021-12-09,Workbook,capture_time_unknown,933,exact,False,2
+2021020404,2021-12-09,Workbook,capture_time_unknown,938,exact,False,2
+2021020406,2021-12-09,Workbook,capture_time_unknown,941,exact,False,1
+2021020407,2021-12-09,Workbook,capture_time_unknown,934,exact,False,2
+2021020408,2021-12-09,Workbook,capture_time_unknown,935,exact,False,1
+2021020411,2021-12-09,Workbook,capture_time_unknown,939,exact,False,2
+2021020409,2021-12-09,Workbook,capture_time_unknown,936,exact,False,2
+2021020410,2021-12-09,Workbook,capture_time_unknown,940,exact,False,3
+2021020412,2021-12-10,Workbook,capture_time_unknown,945,exact,False,3
+2021020414,2021-12-10,Workbook,capture_time_unknown,950,exact,False,1
+2021020413,2021-12-10,Workbook,capture_time_unknown,947,exact,False,2
+2021020415,2021-12-10,Workbook,capture_time_unknown,946,exact,False,0
+2021020416,2021-12-10,Workbook,capture_time_unknown,944,exact,False,4
+2021020417,2021-12-10,Workbook,capture_time_unknown,948,exact,False,2
+2021020418,2021-12-10,Workbook,capture_time_unknown,949,exact,False,0
+2021020421,2021-12-11,Workbook,capture_time_unknown,958,exact,False,4
+2021020419,2021-12-11,Workbook,capture_time_unknown,953,exact,False,4
+2021020420,2021-12-11,Workbook,capture_time_unknown,963,exact,False,0
+2021020423,2021-12-11,Workbook,capture_time_unknown,959,exact,False,1
+2021020424,2021-12-11,Workbook,capture_time_unknown,962,exact,False,0
+2021020422,2021-12-11,Workbook,capture_time_unknown,957,exact,False,1
+2021020427,2021-12-11,Workbook,capture_time_unknown,952,exact,False,3
+2021020425,2021-12-11,Workbook,capture_time_unknown,954,exact,False,1
+2021020426,2021-12-11,Workbook,capture_time_unknown,955,exact,False,2
+2021020430,2021-12-11,Workbook,capture_time_unknown,960,exact,False,1
+2021020428,2021-12-11,Workbook,capture_time_unknown,956,exact,False,3
+2021020429,2021-12-11,Workbook,capture_time_unknown,961,exact,False,2
+2021020431,2021-12-12,Workbook,capture_time_unknown,966,exact,False,1
+2021020432,2021-12-12,Workbook,capture_time_unknown,967,exact,False,1
+2021020433,2021-12-12,Workbook,capture_time_unknown,965,exact,False,1
+2021020435,2021-12-12,Workbook,capture_time_unknown,969,exact,False,1
+2021020434,2021-12-12,Workbook,capture_time_unknown,968,exact,False,2
+2021020437,2021-12-14,Workbook,capture_time_unknown,970,exact,False,1
+2021020439,2021-12-14,Workbook,capture_time_unknown,979,exact,False,1
+2021020440,2021-12-14,Workbook,capture_time_unknown,975,exact,False,0
+2021020441,2021-12-14,Workbook,capture_time_unknown,976,exact,False,2
+2021020442,2021-12-14,Workbook,capture_time_unknown,977,exact,False,0
+2021020438,2021-12-14,Workbook,capture_time_unknown,973,exact,False,2
+2021020446,2021-12-14,Workbook,capture_time_unknown,981,exact,False,0
+2021020444,2021-12-14,Workbook,capture_time_unknown,972,exact,False,1
+2021020447,2021-12-14,Workbook,capture_time_unknown,971,exact,False,1
+2021020448,2021-12-14,Workbook,capture_time_unknown,974,exact,False,2
+2021020449,2021-12-14,Workbook,capture_time_unknown,980,exact,False,1
+2021020450,2021-12-14,Workbook,capture_time_unknown,978,exact,False,1
+2021020451,2021-12-15,Workbook,capture_time_unknown,984,exact,False,3
+2021020452,2021-12-15,Workbook,capture_time_unknown,983,exact,False,4
+2021020453,2021-12-15,Workbook,capture_time_unknown,982,exact,False,1
+2021020454,2021-12-16,Workbook,capture_time_unknown,988,exact,False,3
+2021020455,2021-12-16,Workbook,capture_time_unknown,991,exact,False,0
+2021020456,2021-12-16,Workbook,capture_time_unknown,987,exact,False,1
+2021020457,2021-12-16,Workbook,capture_time_unknown,989,exact,False,3
+2021020459,2021-12-16,Workbook,capture_time_unknown,985,exact,False,1
+2021020458,2021-12-16,SportsbookReview archive via flancast90; book unspecified,closing,1860,closing,False,2
+2021020460,2021-12-16,SportsbookReview archive via flancast90; book unspecified,closing,1862,closing,False,3
+2021020461,2021-12-16,SportsbookReview archive via flancast90; book unspecified,closing,1861,closing,False,0
+2021020463,2021-12-16,Workbook,capture_time_unknown,986,exact,False,1
+2021020464,2021-12-16,Workbook,capture_time_unknown,990,exact,False,1
+2021020465,2021-12-17,Workbook,capture_time_unknown,994,exact,False,3
+2021020466,2021-12-17,Workbook,capture_time_unknown,995,exact,False,0
+2021020468,2021-12-17,Workbook,capture_time_unknown,996,exact,False,2
+2021020469,2021-12-17,Workbook,capture_time_unknown,997,exact,False,2
+2021020467,2021-12-17,Workbook,capture_time_unknown,993,exact,False,1
+2021020470,2021-12-17,Workbook,capture_time_unknown,992,exact,False,0
+2021020473,2021-12-18,Workbook,capture_time_unknown,1001,exact,False,2
+2021020474,2021-12-18,Workbook,capture_time_unknown,998,exact,False,1
+2021020472,2021-12-18,Workbook,capture_time_unknown,1000,exact,False,2
+2021020475,2021-12-18,Workbook,capture_time_unknown,999,exact,False,1
+2021020480,2021-12-18,Workbook,capture_time_unknown,1002,exact,False,2
+2021020483,2021-12-19,Workbook,capture_time_unknown,1004,exact,False,3
+2021020486,2021-12-19,Workbook,capture_time_unknown,1005,exact,False,1
+2021020482,2021-12-19,Workbook,capture_time_unknown,1003,exact,False,4
+2021020484,2021-12-19,Workbook,capture_time_unknown,1006,exact,False,1
+2021020492,2021-12-20,Workbook,capture_time_unknown,1007,exact,False,2
+2021020501,2021-12-21,Workbook,capture_time_unknown,1008,exact,False,3
+2021020537,2021-12-28,Workbook,capture_time_unknown,1012,exact,False,0
+2021020539,2021-12-28,Workbook,capture_time_unknown,1010,exact,False,3
+2021020540,2021-12-28,Workbook,capture_time_unknown,1011,exact,False,0
+2021020541,2021-12-29,Workbook,capture_time_unknown,1015,exact,False,3
+2021020544,2021-12-29,Workbook,capture_time_unknown,1016,exact,False,1
+2021020546,2021-12-29,Workbook,capture_time_unknown,1019,exact,False,1
+2021020547,2021-12-29,Workbook,capture_time_unknown,1018,exact,False,1
+2021020551,2021-12-29,Workbook,capture_time_unknown,1017,exact,False,1
+2021020550,2021-12-29,Workbook,capture_time_unknown,1014,exact,False,2
+2021020552,2021-12-30,Workbook,capture_time_unknown,1023,exact,False,1
+2021020554,2021-12-30,Workbook,capture_time_unknown,1021,exact,False,0
+2021020555,2021-12-30,Workbook,capture_time_unknown,1022,exact,False,2
+2021020553,2021-12-30,Workbook,capture_time_unknown,1025,exact,False,0
+2021020558,2021-12-30,Workbook,capture_time_unknown,1026,exact,False,3
+2021020556,2021-12-30,Workbook,capture_time_unknown,1024,exact,False,1
+2021020557,2021-12-30,Workbook,capture_time_unknown,1027,exact,False,1
+2021020562,2021-12-31,Workbook,capture_time_unknown,1029,exact,False,3
+2021020565,2021-12-31,Workbook,capture_time_unknown,1031,exact,False,1
+2021020561,2021-12-31,Workbook,capture_time_unknown,1030,exact,False,1
+2021020560,2021-12-31,Workbook,capture_time_unknown,1028,exact,False,3
+2021020566,2022-01-01,Workbook,capture_time_unknown,1032,exact,False,0
+2021020568,2022-01-01,Workbook,capture_time_unknown,1034,exact,False,0
+2021020570,2022-01-01,Workbook,capture_time_unknown,1033,exact,False,3
+2021020569,2022-01-01,Workbook,capture_time_unknown,1038,exact,False,2
+2021020571,2022-01-01,Workbook,capture_time_unknown,1037,exact,False,1
+2021020567,2022-01-01,Workbook,capture_time_unknown,1040,exact,False,0
+2021020572,2022-01-01,Workbook,capture_time_unknown,1036,exact,False,2
+2021020574,2022-01-01,Workbook,capture_time_unknown,1039,exact,False,2
+2021020573,2022-01-01,Workbook,capture_time_unknown,1035,exact,False,1
+2021020576,2022-01-02,Workbook,capture_time_unknown,1045,exact,False,2
+2021020575,2022-01-02,Workbook,capture_time_unknown,1044,exact,False,3
+2021020577,2022-01-02,Workbook,capture_time_unknown,1046,exact,False,1
+2021020578,2022-01-02,Workbook,capture_time_unknown,1048,exact,False,0
+2021020580,2022-01-02,Workbook,capture_time_unknown,1043,exact,False,0
+2021020582,2022-01-02,Workbook,capture_time_unknown,1047,exact,False,1
+2021020579,2022-01-02,Workbook,capture_time_unknown,1042,exact,False,3
+2021020585,2022-01-03,Workbook,capture_time_unknown,1049,exact,False,2
+2021020586,2022-01-04,Workbook,capture_time_unknown,1053,exact,False,0
+2021020589,2022-01-04,Workbook,capture_time_unknown,1057,exact,False,4
+2021020590,2022-01-04,Workbook,capture_time_unknown,1054,exact,False,3
+2021020588,2022-01-04,Workbook,capture_time_unknown,1056,exact,False,2
+2021020591,2022-01-04,Workbook,capture_time_unknown,1055,exact,False,4
+2021020592,2022-01-04,Workbook,capture_time_unknown,1052,exact,False,3
+2021020593,2022-01-04,Workbook,capture_time_unknown,1058,exact,False,1
+2021020594,2022-01-04,Workbook,capture_time_unknown,1051,exact,False,1
+2021020596,2022-01-05,Workbook,capture_time_unknown,1060,exact,False,0
+2021020597,2022-01-05,Workbook,capture_time_unknown,1059,exact,False,1
+2021020599,2022-01-06,Workbook,capture_time_unknown,1062,exact,False,1
+2021020600,2022-01-06,Workbook,capture_time_unknown,1063,exact,False,2
+2021020602,2022-01-06,Workbook,capture_time_unknown,1069,exact,False,1
+2021020603,2022-01-06,Workbook,capture_time_unknown,1067,exact,False,1
+2021020604,2022-01-06,Workbook,capture_time_unknown,1068,exact,False,3
+2021020605,2022-01-06,Workbook,capture_time_unknown,1065,exact,False,3
+2021020606,2022-01-06,Workbook,capture_time_unknown,1064,exact,False,0
+2021020607,2022-01-06,Workbook,capture_time_unknown,1061,exact,False,3
+2021020608,2022-01-06,Workbook,capture_time_unknown,1070,exact,False,1
+2021020610,2022-01-06,Workbook,capture_time_unknown,1066,exact,False,3
+2021020612,2022-01-07,Workbook,capture_time_unknown,1071,exact,False,1
+2021020613,2022-01-07,Workbook,capture_time_unknown,1072,exact,False,2
+2021020619,2022-01-08,Workbook,capture_time_unknown,1079,exact,False,2
+2021020615,2022-01-08,Workbook,capture_time_unknown,1083,exact,False,1
+2021020616,2022-01-08,Workbook,capture_time_unknown,1082,exact,False,2
+2021020617,2022-01-08,Workbook,capture_time_unknown,1076,exact,False,2
+2021020618,2022-01-08,Workbook,capture_time_unknown,1077,exact,False,2
+2021020622,2022-01-08,Workbook,capture_time_unknown,1078,exact,False,1
+2021020620,2022-01-08,Workbook,capture_time_unknown,1081,exact,False,2
+2021020624,2022-01-08,Workbook,capture_time_unknown,1075,exact,False,4
+2021020626,2022-01-08,Workbook,capture_time_unknown,1084,exact,False,0
+2021020627,2022-01-08,Workbook,capture_time_unknown,1074,exact,False,1
+2021020628,2022-01-08,Workbook,capture_time_unknown,1080,exact,False,1
+2021020629,2022-01-09,Workbook,capture_time_unknown,1086,exact,False,1
+2021020609,2022-01-09,Workbook,capture_time_unknown,1085,exact,False,1
+2021020632,2022-01-10,Workbook,capture_time_unknown,1089,exact,False,2
+2021020634,2022-01-10,Workbook,capture_time_unknown,1087,exact,False,0
+2021020636,2022-01-10,Workbook,capture_time_unknown,1088,exact,False,2
+2021020637,2022-01-11,Workbook,capture_time_unknown,1092,exact,False,4
+2021020638,2022-01-11,Workbook,capture_time_unknown,1094,exact,False,0
+2021020640,2022-01-11,Workbook,capture_time_unknown,1093,exact,False,2
+2021020641,2022-01-11,Workbook,capture_time_unknown,1095,exact,False,3
+2021020643,2022-01-11,Workbook,capture_time_unknown,1097,exact,False,2
+2021020644,2022-01-11,Workbook,capture_time_unknown,1091,exact,False,3
+2021020645,2022-01-11,Workbook,capture_time_unknown,1096,exact,False,1
+2021021000,2022-01-12,Workbook,capture_time_unknown,1101,exact,False,0
+2021020647,2022-01-12,Workbook,capture_time_unknown,1100,exact,False,0
+2021020649,2022-01-12,Workbook,capture_time_unknown,1099,exact,False,4
+2021020650,2022-01-13,Workbook,capture_time_unknown,1103,exact,False,0
+2021020652,2022-01-13,Workbook,capture_time_unknown,1113,exact,False,0
+2021020654,2022-01-13,Workbook,capture_time_unknown,1104,exact,False,0
+2021020651,2022-01-13,Workbook,capture_time_unknown,1107,exact,False,3
+2021020653,2022-01-13,Workbook,capture_time_unknown,1110,exact,False,1
+2021020656,2022-01-13,Workbook,capture_time_unknown,1112,exact,False,0
+2021020657,2022-01-13,Workbook,capture_time_unknown,1109,exact,False,0
+2021020655,2022-01-13,Workbook,capture_time_unknown,1106,exact,False,0
+2021020658,2022-01-13,Workbook,capture_time_unknown,1105,exact,False,0
+2021020659,2022-01-13,Workbook,capture_time_unknown,1108,exact,False,3
+2021020660,2022-01-13,Workbook,capture_time_unknown,1111,exact,False,2
+2021020661,2022-01-14,Workbook,capture_time_unknown,1116,exact,False,0
+2021020662,2022-01-14,Workbook,capture_time_unknown,1117,exact,False,1
+2021020663,2022-01-14,Workbook,capture_time_unknown,1115,exact,False,0
+2021020665,2022-01-15,Workbook,capture_time_unknown,1119,exact,False,1
+2021020672,2022-01-15,Workbook,capture_time_unknown,1120,exact,False,0
+2021020670,2022-01-15,Workbook,capture_time_unknown,1124,exact,False,2
+2021020669,2022-01-15,Workbook,capture_time_unknown,1123,exact,False,0
+2021020667,2022-01-15,Workbook,capture_time_unknown,1122,exact,False,1
+2021020668,2022-01-15,Workbook,capture_time_unknown,1129,exact,False,0
+2021020671,2022-01-15,Workbook,capture_time_unknown,1125,exact,False,3
+2021020674,2022-01-15,Workbook,capture_time_unknown,1128,exact,False,3
+2021020673,2022-01-15,Workbook,capture_time_unknown,1121,exact,False,1
+2021020677,2022-01-15,Workbook,capture_time_unknown,1118,exact,False,4
+2021020635,2022-01-15,Workbook,capture_time_unknown,1130,exact,False,0
+2021020679,2022-01-15,Workbook,capture_time_unknown,1126,exact,False,2
+2021020678,2022-01-15,Workbook,capture_time_unknown,1127,exact,False,3
+2021020680,2022-01-16,Workbook,capture_time_unknown,1131,exact,False,1
+2021020682,2022-01-17,SportsbookReview dated multi-book page,historical_latest_pregame_consistent,MO-SBRWEB-249763-DRAFTKINGS-MONEYLINE,direct,False,3
+2021020686,2022-01-17,Workbook,capture_time_unknown,1135,exact,False,0
+2021020687,2022-01-17,Workbook,capture_time_unknown,1133,exact,False,2
+2021020689,2022-01-17,Workbook,capture_time_unknown,1138,exact,False,2
+2021020690,2022-01-17,Workbook,capture_time_unknown,1137,exact,False,2
+2021020684,2022-01-17,Workbook,capture_time_unknown,1136,exact,False,1
+2021020685,2022-01-17,Workbook,capture_time_unknown,1139,exact,False,2
+2021020688,2022-01-17,Workbook,capture_time_unknown,1140,exact,False,2
+2021020340,2022-01-18,Workbook,capture_time_unknown,1146,exact,False,2
+2021020691,2022-01-18,Workbook,capture_time_unknown,1141,exact,False,1
+2021020692,2022-01-18,Workbook,capture_time_unknown,1147,exact,False,1
+2021020695,2022-01-18,Workbook,capture_time_unknown,1148,exact,False,1
+2021020696,2022-01-18,Workbook,capture_time_unknown,1145,exact,False,1
+2021020697,2022-01-18,Workbook,capture_time_unknown,1143,exact,False,0
+2021020698,2022-01-18,Workbook,capture_time_unknown,1142,exact,False,3
+2021020700,2022-01-18,Workbook,capture_time_unknown,1144,exact,False,3
+2021020701,2022-01-19,Workbook,capture_time_unknown,1150,exact,False,0
+2021020702,2022-01-19,Workbook,capture_time_unknown,1151,exact,False,3
+2021020703,2022-01-19,Workbook,capture_time_unknown,1149,exact,False,4
+2021020704,2022-01-20,Workbook,capture_time_unknown,1152,exact,False,1
+2021020705,2022-01-20,Workbook,capture_time_unknown,1153,exact,False,3
+2021020706,2022-01-20,Workbook,capture_time_unknown,1157,exact,False,2
+2021020707,2022-01-20,Workbook,capture_time_unknown,1158,exact,False,0
+2021020708,2022-01-20,Workbook,capture_time_unknown,1156,exact,False,1
+2021020709,2022-01-20,Workbook,capture_time_unknown,1154,exact,False,3
+2021020711,2022-01-20,Workbook,capture_time_unknown,1155,exact,False,3
+2021020710,2022-01-20,Workbook,capture_time_unknown,1160,exact,False,0
+2021020712,2022-01-20,Workbook,capture_time_unknown,1159,exact,False,2
+2021020715,2022-01-21,Workbook,capture_time_unknown,1162,exact,False,1
+2021020716,2022-01-21,Workbook,capture_time_unknown,1163,exact,False,4
+2021020713,2022-01-21,Workbook,capture_time_unknown,1165,exact,False,2
+2021020714,2022-01-21,Workbook,capture_time_unknown,1166,exact,False,0
+2021020717,2022-01-21,Workbook,capture_time_unknown,1164,exact,False,3
+2021020718,2022-01-21,Workbook,capture_time_unknown,1168,exact,False,3
+2021020719,2022-01-21,Workbook,capture_time_unknown,1161,exact,False,4
+2021020720,2022-01-21,Workbook,capture_time_unknown,1167,exact,False,3
+2021020722,2022-01-22,Workbook,capture_time_unknown,1170,exact,False,2
+2021020721,2022-01-22,Workbook,capture_time_unknown,1169,exact,False,1
+2021020724,2022-01-22,Workbook,capture_time_unknown,1174,exact,False,3
+2021020725,2022-01-22,Workbook,capture_time_unknown,1176,exact,False,0
+2021020726,2022-01-22,Workbook,capture_time_unknown,1179,exact,False,0
+2021020729,2022-01-22,Workbook,capture_time_unknown,1171,exact,False,0
+2021021211,2022-01-22,Workbook,capture_time_unknown,1178,home_away_reversed,False,1
+2021020727,2022-01-22,Workbook,capture_time_unknown,1175,exact,False,1
+2021020728,2022-01-22,Workbook,capture_time_unknown,1173,exact,False,1
+2021020730,2022-01-22,Workbook,capture_time_unknown,1172,exact,False,2
+2021020731,2022-01-22,Workbook,capture_time_unknown,1177,exact,False,3
+2021020733,2022-01-23,Workbook,capture_time_unknown,1183,exact,False,0
+2021020734,2022-01-23,Workbook,capture_time_unknown,1181,exact,False,2
+2021020732,2022-01-23,Workbook,capture_time_unknown,1182,exact,False,3
+2021020736,2022-01-23,Workbook,capture_time_unknown,1184,exact,False,4
+2021020735,2022-01-23,Workbook,capture_time_unknown,1185,exact,False,3
+2021020737,2022-01-24,Workbook,capture_time_unknown,1186,exact,False,0
+2021020738,2022-01-24,Workbook,capture_time_unknown,1190,exact,False,1
+2021020739,2022-01-24,Workbook,capture_time_unknown,1191,exact,False,3
+2021020740,2022-01-24,Workbook,capture_time_unknown,1192,exact,False,2
+2021020741,2022-01-24,Workbook,capture_time_unknown,1189,exact,False,0
+2021020742,2022-01-24,Workbook,capture_time_unknown,1188,exact,False,0
+2021020743,2022-01-24,Workbook,capture_time_unknown,1187,exact,False,1
+2021020744,2022-01-25,Workbook,capture_time_unknown,1197,exact,False,1
+2021020745,2022-01-25,Workbook,capture_time_unknown,1195,exact,False,3
+2021020747,2022-01-25,Workbook,capture_time_unknown,1198,exact,False,0
+2021020748,2022-01-25,Workbook,capture_time_unknown,1194,exact,False,1
+2021020746,2022-01-25,Workbook,capture_time_unknown,1196,exact,False,1
+2021020749,2022-01-25,Workbook,capture_time_unknown,1201,exact,False,3
+2021020750,2022-01-25,Workbook,capture_time_unknown,1200,exact,False,2
+2021020751,2022-01-25,Workbook,capture_time_unknown,1199,exact,False,3
+2021020752,2022-01-26,Workbook,capture_time_unknown,1206,exact,False,0
+2021020754,2022-01-26,Workbook,capture_time_unknown,1207,exact,False,0
+2021020755,2022-01-26,Workbook,capture_time_unknown,1203,exact,False,3
+2021020753,2022-01-26,Workbook,capture_time_unknown,1205,exact,False,2
+2021020756,2022-01-26,Workbook,capture_time_unknown,1204,exact,False,1
+2021020757,2022-01-27,Workbook,capture_time_unknown,1211,exact,False,2
+2021020758,2022-01-27,Workbook,capture_time_unknown,1213,exact,False,4
+2021020759,2022-01-27,Workbook,capture_time_unknown,1216,exact,False,0
+2021020760,2022-01-27,Workbook,capture_time_unknown,1210,exact,False,1
+2021020761,2022-01-27,Workbook,capture_time_unknown,1212,exact,False,1
+2021020762,2022-01-27,Workbook,capture_time_unknown,1214,exact,False,0
+2021020763,2022-01-27,Workbook,capture_time_unknown,1208,exact,False,4
+2021020764,2022-01-27,Workbook,capture_time_unknown,1215,exact,False,2
+2021020765,2022-01-27,Workbook,capture_time_unknown,1217,exact,False,1
+2021020766,2022-01-27,Workbook,capture_time_unknown,1209,exact,False,2
+2021020768,2022-01-28,Workbook,capture_time_unknown,1223,exact,False,0
+2021020767,2022-01-28,Workbook,capture_time_unknown,1222,exact,False,2
+2021020769,2022-01-28,Workbook,capture_time_unknown,1220,exact,False,4
+2021020770,2022-01-28,Workbook,capture_time_unknown,1221,exact,False,2
+2021020771,2022-01-28,Workbook,capture_time_unknown,1219,exact,False,4
+2021020773,2022-01-29,Workbook,capture_time_unknown,1231,exact,False,3
+2021020778,2022-01-29,Workbook,capture_time_unknown,1232,exact,False,3
+2021020780,2022-01-29,Workbook,capture_time_unknown,1233,exact,False,1
+2021020776,2022-01-29,Workbook,capture_time_unknown,1229,exact,False,0
+2021020772,2022-01-29,Workbook,capture_time_unknown,1230,exact,False,4
+2021020774,2022-01-29,Workbook,capture_time_unknown,1228,exact,False,4
+2021020775,2022-01-29,Workbook,capture_time_unknown,1234,exact,False,1
+2021020779,2022-01-29,Workbook,capture_time_unknown,1226,exact,False,0
+2021020782,2022-01-29,Workbook,capture_time_unknown,1225,exact,False,2
+2021020781,2022-01-29,Workbook,capture_time_unknown,1227,exact,False,1
+2021020785,2022-01-30,Workbook,capture_time_unknown,1240,exact,False,1
+2021020786,2022-01-30,Workbook,capture_time_unknown,1241,exact,False,1
+2021020787,2022-01-30,Workbook,capture_time_unknown,1235,exact,False,0
+2021020783,2022-01-30,Workbook,capture_time_unknown,1238,exact,False,3
+2021020789,2022-01-30,Workbook,capture_time_unknown,1237,exact,False,2
+2021020784,2022-01-30,Workbook,capture_time_unknown,1239,exact,False,3
+2021020790,2022-01-30,Workbook,capture_time_unknown,1236,exact,False,0
+2021020793,2022-01-31,Workbook,capture_time_unknown,1244,exact,False,4
+2021020683,2022-01-31,Workbook,capture_time_unknown,1243,exact,False,0
+2021020791,2022-01-31,Workbook,capture_time_unknown,1247,exact,False,3
+2021020792,2022-01-31,Workbook,capture_time_unknown,1246,exact,False,2
+2021020794,2022-01-31,Workbook,capture_time_unknown,1245,exact,False,2
+2021020795,2022-02-01,Workbook,capture_time_unknown,1249,exact,False,0
+2021020797,2022-02-01,Workbook,capture_time_unknown,1258,exact,False,0
+2021020798,2022-02-01,Workbook,capture_time_unknown,1252,exact,False,4
+2021020800,2022-02-01,Workbook,capture_time_unknown,1255,exact,False,3
+2021020801,2022-02-01,Workbook,capture_time_unknown,1256,exact,False,3
+2021020802,2022-02-01,Workbook,capture_time_unknown,1257,exact,False,1
+2021020799,2022-02-01,Workbook,capture_time_unknown,1254,exact,False,0
+2021020803,2022-02-01,Workbook,capture_time_unknown,1253,exact,False,1
+2021020804,2022-02-01,Workbook,capture_time_unknown,1251,exact,False,2
+2021020805,2022-02-01,Workbook,capture_time_unknown,1250,exact,False,0
+2021020806,2022-02-01,Workbook,capture_time_unknown,1259,exact,False,0
+2021020777,2022-02-02,SportsbookReview archive via flancast90; book unspecified,closing,2119,closing_alias,True,0
+2021020808,2022-02-02,Workbook,capture_time_unknown,1264,exact,False,2
+2021020807,2022-02-02,Workbook,capture_time_unknown,1263,exact,False,3
+2021020809,2022-02-02,Workbook,capture_time_unknown,1262,exact,False,3
+2021020810,2022-02-02,Workbook,capture_time_unknown,1261,exact,False,4
+2021020583,2022-02-07,Workbook,capture_time_unknown,1266,exact,False,2
+2021021128,2022-02-07,Workbook,capture_time_unknown,1267,exact,False,1
+2021020510,2022-02-08,Workbook,capture_time_unknown,1270,exact,False,4
+2021020523,2022-02-08,Workbook,capture_time_unknown,1271,exact,False,1
+2021020666,2022-02-08,Workbook,capture_time_unknown,1272,exact,False,2
+2021021293,2022-02-08,Workbook,capture_time_unknown,1273,exact,False,0
+2021020531,2022-02-08,Workbook,capture_time_unknown,1274,exact,False,3
+2021020664,2022-02-08,Workbook,capture_time_unknown,1269,exact,False,2
+2021020487,2022-02-08,Workbook,capture_time_unknown,1275,exact,False,0
+2021020694,2022-02-09,Workbook,capture_time_unknown,1277,exact,False,2
+2021020530,2022-02-09,Workbook,capture_time_unknown,1279,exact,False,2
+2021020699,2022-02-09,Workbook,capture_time_unknown,1278,exact,False,1
+2021020676,2022-02-09,Workbook,capture_time_unknown,1280,exact,False,2
+2021020503,2022-02-09,Workbook,capture_time_unknown,1281,exact,False,0
+2021020598,2022-02-09,Workbook,capture_time_unknown,1282,exact,False,2
+2021020489,2022-02-10,Workbook,capture_time_unknown,1286,exact,False,2
+2021020494,2022-02-10,Workbook,capture_time_unknown,1289,exact,False,2
+2021020559,2022-02-10,Workbook,capture_time_unknown,1285,exact,False,4
+2021020587,2022-02-10,Workbook,capture_time_unknown,1284,exact,False,4
+2021020529,2022-02-10,Workbook,capture_time_unknown,1287,exact,False,0
+2021020462,2022-02-10,Workbook,capture_time_unknown,1283,exact,False,3
+2021020477,2022-02-10,Workbook,capture_time_unknown,1288,exact,False,2
+2021020506,2022-02-11,Workbook,capture_time_unknown,1290,exact,False,1
+2021020623,2022-02-11,Workbook,capture_time_unknown,1291,exact,False,1
+2021020519,2022-02-11,Workbook,capture_time_unknown,1292,exact,False,4
+2021021033,2022-02-11,Workbook,capture_time_unknown,1293,exact,False,1
+2021020811,2022-02-12,Workbook,capture_time_unknown,1294,exact,False,1
+2021020543,2022-02-12,Workbook,capture_time_unknown,1295,exact,False,3
+2021020630,2022-02-12,Workbook,capture_time_unknown,1296,exact,False,3
+2021020479,2022-02-12,Workbook,capture_time_unknown,1297,exact,False,3
+2021020499,2022-02-12,Workbook,capture_time_unknown,1298,exact,False,1
+2021020445,2022-02-12,Workbook,capture_time_unknown,1299,exact,False,2
+2021020788,2022-02-12,Workbook,capture_time_unknown,1300,exact,False,0
+2021020642,2022-02-12,Workbook,capture_time_unknown,1301,exact,False,1
+2021020526,2022-02-13,Workbook,capture_time_unknown,1304,exact,False,0
+2021020614,2022-02-13,Workbook,capture_time_unknown,1303,exact,False,2
+2021020817,2022-02-13,Workbook,capture_time_unknown,1305,exact,False,4
+2021020563,2022-02-13,Workbook,capture_time_unknown,1306,exact,False,3
+2021020517,2022-02-14,Workbook,capture_time_unknown,1308,exact,False,0
+2021020488,2022-02-14,Workbook,capture_time_unknown,1310,exact,False,3
+2021020548,2022-02-14,Workbook,capture_time_unknown,1309,exact,False,1
+2021020522,2022-02-14,SportsbookReview archive via flancast90; book unspecified,closing,2161,closing,False,3
+2021020495,2022-02-15,Workbook,capture_time_unknown,1312,exact,False,3
+2021020514,2022-02-15,Workbook,capture_time_unknown,1315,exact,False,0
+2021020524,2022-02-15,Workbook,capture_time_unknown,1313,exact,False,3
+2021020631,2022-02-15,Workbook,capture_time_unknown,1314,exact,False,4
+2021021263,2022-02-15,Workbook,capture_time_unknown,1316,exact,False,1
+2021021095,2022-02-15,Workbook,capture_time_unknown,1317,exact,False,1
+2021020478,2022-02-15,Workbook,capture_time_unknown,1319,exact,False,0
+2021020549,2022-02-15,Workbook,capture_time_unknown,1318,exact,False,0
+2021020507,2022-02-15,SportsbookReview archive via flancast90; book unspecified,closing,2170,closing,False,2
+2021020633,2022-02-16,Workbook,capture_time_unknown,1321,exact,False,3
+2021020527,2022-02-16,Workbook,capture_time_unknown,1322,exact,False,1
+2021020500,2022-02-16,Workbook,capture_time_unknown,1323,exact,False,1
+2021020535,2022-02-16,Workbook,capture_time_unknown,1324,exact,False,3
+2021020496,2022-02-17,Workbook,capture_time_unknown,1328,exact,False,3
+2021020525,2022-02-17,Workbook,capture_time_unknown,1327,exact,False,1
+2021020542,2022-02-17,Workbook,capture_time_unknown,1326,exact,False,1
+2021020796,2022-02-17,Workbook,capture_time_unknown,1330,exact,False,4
+2021021228,2022-02-17,Workbook,capture_time_unknown,1329,exact,False,2
+2021021006,2022-02-17,Workbook,capture_time_unknown,1331,exact,False,2
+2021020621,2022-02-17,Workbook,capture_time_unknown,1332,exact,False,1
+2021020538,2022-02-17,Workbook,capture_time_unknown,1333,exact,False,1
+2021020493,2022-02-17,Workbook,capture_time_unknown,1334,date_shift_unique_match,False,0
+2021020502,2022-02-17,SportsbookReview archive via flancast90; book unspecified,closing,2184,closing,False,2
+2021020485,2022-02-18,Workbook,capture_time_unknown,1336,exact,False,1
+2021020476,2022-02-18,Workbook,capture_time_unknown,1337,exact,False,2
+2021020516,2022-02-18,Workbook,capture_time_unknown,1338,exact,False,3
+2021020521,2022-02-18,Workbook,capture_time_unknown,1335,exact,False,1
+2021020504,2022-02-19,Workbook,capture_time_unknown,1339,exact,False,4
+2021020681,2022-02-19,Workbook,capture_time_unknown,1340,exact,False,3
+2021020481,2022-02-19,Workbook,capture_time_unknown,1341,exact,False,3
+2021020509,2022-02-19,Workbook,capture_time_unknown,1342,exact,False,1
+2021020533,2022-02-19,Workbook,capture_time_unknown,1343,exact,False,3
+2021020518,2022-02-19,Workbook,capture_time_unknown,1344,exact,False,0
+2021020520,2022-02-19,Workbook,capture_time_unknown,1346,exact,False,1
+2021021304,2022-02-20,Workbook,capture_time_unknown,1347,exact,False,2
+2021020491,2022-02-20,Workbook,capture_time_unknown,1348,exact,False,0
+2021020498,2022-02-20,Workbook,capture_time_unknown,1349,exact,False,4
+2021020263,2022-02-20,Workbook,capture_time_unknown,1350,exact,False,4
+2021020515,2022-02-20,Workbook,capture_time_unknown,1351,exact,False,1
+2021020581,2022-02-20,Workbook,capture_time_unknown,1352,exact,False,4
+2021020648,2022-02-20,Workbook,capture_time_unknown,1353,exact,False,2
+2021021161,2022-02-20,Workbook,capture_time_unknown,1354,exact,False,3
+2021020508,2022-02-21,Workbook,capture_time_unknown,1355,exact,False,3
+2021020639,2022-02-21,Workbook,capture_time_unknown,1356,exact,False,4
+2021020564,2022-02-21,Workbook,capture_time_unknown,1357,exact,False,0
+2021020601,2022-02-21,Workbook,capture_time_unknown,1358,exact,False,4
+2021020534,2022-02-21,Workbook,capture_time_unknown,1359,exact,False,1
+2021020511,2022-02-22,Workbook,capture_time_unknown,1360,exact,False,1
+2021020528,2022-02-22,Workbook,capture_time_unknown,1361,exact,False,4
+2021020584,2022-02-22,Workbook,capture_time_unknown,1362,exact,False,4
+2021020848,2022-02-22,Workbook,capture_time_unknown,1363,exact,False,4
+2021020536,2022-02-22,Workbook,capture_time_unknown,1364,exact,False,1
+2021020595,2022-02-22,Workbook,capture_time_unknown,1365,exact,False,3
+2021020490,2022-02-23,Workbook,capture_time_unknown,1369,exact,False,4
+2021020812,2022-02-23,Workbook,capture_time_unknown,1370,exact,False,0
+2021020813,2022-02-23,Workbook,capture_time_unknown,1368,exact,False,1
+2021021273,2022-02-23,Workbook,capture_time_unknown,1366,exact,False,2
+2021020814,2022-02-23,Workbook,capture_time_unknown,1367,exact,False,4
+2021020497,2022-02-24,Workbook,capture_time_unknown,1373,exact,False,0
+2021020815,2022-02-24,Workbook,capture_time_unknown,1378,exact,False,1
+2021020816,2022-02-24,Workbook,capture_time_unknown,1372,exact,False,0
+2021020818,2022-02-24,Workbook,capture_time_unknown,1375,exact,False,2
+2021020819,2022-02-24,Workbook,capture_time_unknown,1374,exact,False,1
+2021020820,2022-02-24,Workbook,capture_time_unknown,1379,exact,False,3
+2021020822,2022-02-24,Workbook,capture_time_unknown,1376,exact,False,4
+2021020821,2022-02-24,Workbook,capture_time_unknown,1377,exact,False,2
+2021020823,2022-02-25,Workbook,capture_time_unknown,1382,exact,False,0
+2021020825,2022-02-25,Workbook,capture_time_unknown,1385,exact,False,0
+2021020824,2022-02-25,Workbook,capture_time_unknown,1383,exact,False,1
+2021020826,2022-02-25,Workbook,capture_time_unknown,1384,exact,False,0
+2021020827,2022-02-25,Workbook,capture_time_unknown,1381,exact,False,4
+2021020828,2022-02-25,Workbook,capture_time_unknown,1380,exact,False,2
+2021020831,2022-02-26,Workbook,capture_time_unknown,1387,exact,False,1
+2021020832,2022-02-26,Workbook,capture_time_unknown,1391,exact,False,3
+2021020833,2022-02-26,Workbook,capture_time_unknown,1392,exact,False,1
+2021020830,2022-02-26,Workbook,capture_time_unknown,1390,exact,False,1
+2021020834,2022-02-26,Workbook,capture_time_unknown,1389,exact,False,3
+2021021275,2022-02-26,Workbook,capture_time_unknown,1394,exact,False,4
+2021020835,2022-02-26,Workbook,capture_time_unknown,1386,exact,False,1
+2021020836,2022-02-26,Workbook,capture_time_unknown,1395,exact,False,3
+2021020838,2022-02-26,Workbook,capture_time_unknown,1393,exact,False,3
+2021020837,2022-02-26,Workbook,capture_time_unknown,1388,exact,False,2
+2021020840,2022-02-27,Workbook,capture_time_unknown,1399,exact,False,0
+2021020843,2022-02-27,Workbook,capture_time_unknown,1402,exact,False,0
+2021020842,2022-02-27,Workbook,capture_time_unknown,1401,exact,False,3
+2021020844,2022-02-27,Workbook,capture_time_unknown,1398,exact,False,3
+2021020841,2022-02-27,Workbook,capture_time_unknown,1400,exact,False,3
+2021020839,2022-02-27,Workbook,capture_time_unknown,1403,exact,False,1
+2021020845,2022-02-27,Workbook,capture_time_unknown,1397,exact,False,2
+2021020846,2022-02-27,Workbook,capture_time_unknown,1404,exact,False,2
+2021020847,2022-02-28,Workbook,capture_time_unknown,1406,exact,False,2
+2021020849,2022-02-28,Workbook,capture_time_unknown,1407,exact,False,2
+2021020850,2022-02-28,Workbook,capture_time_unknown,1405,exact,False,3
+2021020852,2022-03-01,Workbook,capture_time_unknown,1414,exact,False,0
+2021020853,2022-03-01,Workbook,capture_time_unknown,1413,exact,False,3
+2021020854,2022-03-01,Workbook,capture_time_unknown,1409,exact,False,2
+2021020851,2022-03-01,Workbook,capture_time_unknown,1411,exact,False,4
+2021020855,2022-03-01,Workbook,capture_time_unknown,1412,exact,False,2
+2021020856,2022-03-01,Workbook,capture_time_unknown,1416,exact,False,0
+2021020857,2022-03-01,Workbook,capture_time_unknown,1410,exact,False,0
+2021020858,2022-03-01,Workbook,capture_time_unknown,1415,exact,False,0
+2021020859,2022-03-01,Workbook,capture_time_unknown,1408,exact,False,3
+2021020860,2022-03-02,Workbook,capture_time_unknown,1420,exact,False,0
+2021020861,2022-03-02,Workbook,capture_time_unknown,1418,exact,False,2
+2021020862,2022-03-02,Workbook,capture_time_unknown,1417,exact,False,1
+2021020863,2022-03-02,Workbook,capture_time_unknown,1419,exact,False,3
+2021020864,2022-03-03,Workbook,capture_time_unknown,1428,exact,False,1
+2021020865,2022-03-03,Workbook,capture_time_unknown,1425,exact,False,0
+2021020867,2022-03-03,Workbook,capture_time_unknown,1427,exact,False,3
+2021020868,2022-03-03,Workbook,capture_time_unknown,1430,exact,False,2
+2021020866,2022-03-03,Workbook,capture_time_unknown,1426,exact,False,2
+2021020869,2022-03-03,Workbook,capture_time_unknown,1424,exact,False,3
+2021020870,2022-03-03,Workbook,capture_time_unknown,1423,exact,False,0
+2021020871,2022-03-03,Workbook,capture_time_unknown,1422,exact,False,4
+2021020872,2022-03-03,Workbook,capture_time_unknown,1429,exact,False,2
+2021020873,2022-03-04,SportsbookReview archive via flancast90; book unspecified,closing,2279,closing,False,4
+2021020874,2022-03-04,SportsbookReview archive via flancast90; book unspecified,closing,2278,closing,False,0
+2021020875,2022-03-04,SportsbookReview archive via flancast90; book unspecified,closing,2277,closing,False,1
+2021020876,2022-03-04,SportsbookReview archive via flancast90; book unspecified,closing,2281,closing,False,1
+2021020877,2022-03-04,SportsbookReview archive via flancast90; book unspecified,closing,2280,closing,False,3
+2021020878,2022-03-04,SportsbookReview archive via flancast90; book unspecified,closing,2282,closing,False,2
+2021020879,2022-03-04,SportsbookReview archive via flancast90; book unspecified,closing,2283,closing,False,2
+2021020882,2022-03-05,Workbook,capture_time_unknown,1436,exact,False,3
+2021020883,2022-03-05,Workbook,capture_time_unknown,1437,exact,False,2
+2021020888,2022-03-05,Workbook,capture_time_unknown,1431,exact,False,2
+2021020881,2022-03-05,Workbook,capture_time_unknown,1435,exact,False,0
+2021020880,2022-03-05,Workbook,capture_time_unknown,1439,exact,False,0
+2021020884,2022-03-05,Workbook,capture_time_unknown,1440,exact,False,0
+2021020885,2022-03-05,Workbook,capture_time_unknown,1432,exact,False,4
+2021020887,2022-03-05,Workbook,capture_time_unknown,1434,exact,False,0
+2021020889,2022-03-05,Workbook,capture_time_unknown,1438,exact,False,3
+2021020886,2022-03-05,Workbook,capture_time_unknown,1433,exact,False,1
+2021020890,2022-03-06,Workbook,capture_time_unknown,1443,exact,False,3
+2021020891,2022-03-06,Workbook,capture_time_unknown,1447,exact,False,3
+2021020894,2022-03-06,Workbook,capture_time_unknown,1446,exact,False,1
+2021020892,2022-03-06,Workbook,capture_time_unknown,1444,exact,False,0
+2021020893,2022-03-06,Workbook,capture_time_unknown,1445,exact,False,4
+2021020895,2022-03-06,Workbook,capture_time_unknown,1449,exact,False,2
+2021020896,2022-03-06,Workbook,capture_time_unknown,1448,exact,False,0
+2021020897,2022-03-06,Workbook,capture_time_unknown,1442,exact,False,1
+2021020898,2022-03-07,Workbook,capture_time_unknown,1450,exact,False,1
+2021020899,2022-03-07,Workbook,capture_time_unknown,1451,exact,False,3
+2021020901,2022-03-07,Workbook,capture_time_unknown,1452,exact,False,0
+2021020900,2022-03-07,Workbook,capture_time_unknown,1453,exact,False,4
+2021020532,2022-03-07,SportsbookReview archive via flancast90; book unspecified,closing,2306,closing,False,0
+2021020904,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2309,closing,False,4
+2021020905,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2308,closing,False,3
+2021020906,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2307,closing,False,2
+2021020902,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2311,closing_alias,True,0
+2021020903,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2310,closing,False,1
+2021020908,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2313,closing,False,0
+2021020909,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2315,closing,False,1
+2021020910,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2312,closing,False,1
+2021020911,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2314,closing,False,3
+2021020907,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2316,closing,False,2
+2021020912,2022-03-08,SportsbookReview archive via flancast90; book unspecified,closing,2317,closing,False,2
+2021020913,2022-03-09,SportsbookReview archive via flancast90; book unspecified,closing,2318,closing,False,1
+2021020914,2022-03-09,SportsbookReview archive via flancast90; book unspecified,closing,2319,closing,False,0
+2021020915,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2320,closing,False,0
+2021020916,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2321,closing,False,3
+2021020917,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2322,closing,False,0
+2021020918,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2324,closing_alias,True,1
+2021020919,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2326,closing,False,3
+2021020920,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2325,closing,False,0
+2021020921,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2327,closing,False,2
+2021020923,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2323,closing,False,2
+2021020693,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2328,closing,False,1
+2021020924,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2329,closing,False,2
+2021020925,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2330,closing,False,1
+2021020926,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2331,closing,False,2
+2021020927,2022-03-10,SportsbookReview archive via flancast90; book unspecified,closing,2332,closing,False,1
+2021020929,2022-03-11,Workbook,capture_time_unknown,1457,exact,False,1
+2021020930,2022-03-11,Workbook,capture_time_unknown,1455,exact,False,3
+2021020928,2022-03-11,Workbook,capture_time_unknown,1456,exact,False,2
+2021020931,2022-03-11,Workbook,capture_time_unknown,1458,exact,False,2
+2021020937,2022-03-12,Workbook,capture_time_unknown,1467,exact,False,1
+2021020936,2022-03-12,Workbook,capture_time_unknown,1461,exact,False,0
+2021020932,2022-03-12,Workbook,capture_time_unknown,1460,missing_date_recovered_same_teams_score_and_adjacent_rows,False,0
+2021020933,2022-03-12,Workbook,capture_time_unknown,1465,exact,False,2
+2021020934,2022-03-12,Workbook,capture_time_unknown,1468,exact,False,2
+2021020935,2022-03-12,Workbook,capture_time_unknown,1466,exact,False,1
+2021020939,2022-03-12,Workbook,capture_time_unknown,1462,exact,False,0
+2021020938,2022-03-12,Workbook,capture_time_unknown,1463,exact,False,2
+2021020941,2022-03-12,Workbook,capture_time_unknown,1469,exact,False,3
+2021020940,2022-03-12,Workbook,capture_time_unknown,1464,exact,False,3
+2021020945,2022-03-13,Workbook,capture_time_unknown,1478,exact,False,1
+2021020942,2022-03-13,Workbook,capture_time_unknown,1471,exact,False,4
+2021020944,2022-03-13,Workbook,capture_time_unknown,1477,exact,False,1
+2021020946,2022-03-13,Workbook,capture_time_unknown,1472,exact,False,3
+2021020947,2022-03-13,Workbook,capture_time_unknown,1479,exact,False,1
+2021020948,2022-03-13,Workbook,capture_time_unknown,1475,exact,False,1
+2021020943,2022-03-13,Workbook,capture_time_unknown,1476,exact,False,1
+2021020949,2022-03-13,Workbook,capture_time_unknown,1473,exact,False,1
+2021020950,2022-03-13,Workbook,capture_time_unknown,1480,exact,False,3
+2021020951,2022-03-13,Workbook,capture_time_unknown,1474,exact,False,4
+2021020952,2022-03-14,Workbook,capture_time_unknown,1481,exact,False,1
+2021020953,2022-03-15,Workbook,capture_time_unknown,1490,exact,False,1
+2021020954,2022-03-15,Workbook,capture_time_unknown,1486,exact,False,1
+2021020955,2022-03-15,Workbook,capture_time_unknown,1488,exact,False,0
+2021020956,2022-03-15,Workbook,capture_time_unknown,1493,exact,False,1
+2021020958,2022-03-15,Workbook,capture_time_unknown,1487,exact,False,2
+2021020959,2022-03-15,Workbook,capture_time_unknown,1492,exact,False,2
+2021020957,2022-03-15,Workbook,capture_time_unknown,1483,exact,False,3
+2021020960,2022-03-15,Workbook,capture_time_unknown,1484,exact,False,0
+2021020961,2022-03-15,Workbook,capture_time_unknown,1491,exact,False,1
+2021020962,2022-03-15,Workbook,capture_time_unknown,1485,exact,False,4
+2021020963,2022-03-15,Workbook,capture_time_unknown,1489,exact,False,4
+2021020964,2022-03-16,Workbook,capture_time_unknown,1496,exact,False,1
+2021020965,2022-03-16,Workbook,capture_time_unknown,1495,exact,False,2
+2021020966,2022-03-16,Workbook,capture_time_unknown,1494,exact,False,0
+2021020967,2022-03-16,Workbook,capture_time_unknown,1497,exact,False,4
+2021020328,2022-03-17,Workbook,capture_time_unknown,1508,exact,False,1
+2021020968,2022-03-17,Workbook,capture_time_unknown,1505,exact,False,2
+2021020969,2022-03-17,Workbook,capture_time_unknown,1502,exact,False,3
+2021020970,2022-03-17,Workbook,capture_time_unknown,1503,exact,False,3
+2021020971,2022-03-17,Workbook,capture_time_unknown,1499,exact,False,3
+2021020972,2022-03-17,Workbook,capture_time_unknown,1504,exact,False,2
+2021020973,2022-03-17,Workbook,capture_time_unknown,1500,exact,False,0
+2021020974,2022-03-17,Workbook,capture_time_unknown,1506,exact,False,1
+2021020976,2022-03-17,Workbook,capture_time_unknown,1501,exact,False,1
+2021020975,2022-03-17,Workbook,capture_time_unknown,1507,exact,False,3
+2021020977,2022-03-18,Workbook,capture_time_unknown,1513,exact,False,1
+2021020978,2022-03-18,Workbook,capture_time_unknown,1511,exact,False,1
+2021020979,2022-03-18,Workbook,capture_time_unknown,1515,exact,False,2
+2021020980,2022-03-18,Workbook,capture_time_unknown,1512,exact,False,0
+2021020981,2022-03-18,Workbook,capture_time_unknown,1510,exact,False,4
+2021020982,2022-03-18,Workbook,capture_time_unknown,1514,exact,False,4
+2021020985,2022-03-19,Workbook,capture_time_unknown,1523,exact,False,2
+2021020988,2022-03-19,Workbook,capture_time_unknown,1520,exact,False,0
+2021020989,2022-03-19,Workbook,capture_time_unknown,1519,exact,False,0
+2021020992,2022-03-19,Workbook,capture_time_unknown,1527,exact,False,2
+2021020986,2022-03-19,Workbook,capture_time_unknown,1518,exact,False,3
+2021020991,2022-03-19,Workbook,capture_time_unknown,1517,exact,False,4
+2021020983,2022-03-19,Workbook,capture_time_unknown,1521,exact,False,1
+2021020987,2022-03-19,Workbook,capture_time_unknown,1522,exact,False,2
+2021020984,2022-03-19,Workbook,capture_time_unknown,1525,exact,False,0
+2021020990,2022-03-19,Workbook,capture_time_unknown,1526,exact,False,2
+2021020993,2022-03-19,Workbook,capture_time_unknown,1524,exact,False,2
+2021020994,2022-03-20,Workbook,capture_time_unknown,1531,exact,False,3
+2021020995,2022-03-20,Workbook,capture_time_unknown,1534,exact,False,1
+2021020996,2022-03-20,Workbook,capture_time_unknown,1529,exact,False,0
+2021020997,2022-03-20,Workbook,capture_time_unknown,1530,exact,False,3
+2021020999,2022-03-20,Workbook,capture_time_unknown,1532,exact,False,1
+2021020998,2022-03-20,Workbook,capture_time_unknown,1533,exact,False,1
+2021020646,2022-03-21,Workbook,capture_time_unknown,1537,exact,False,4
+2021021001,2022-03-21,Workbook,capture_time_unknown,1539,exact,False,1
+2021021002,2022-03-21,Workbook,capture_time_unknown,1538,exact,False,1
+2021021003,2022-03-21,Workbook,capture_time_unknown,1536,exact,False,3
+2021021005,2022-03-22,Workbook,capture_time_unknown,1546,exact,False,3
+2021021007,2022-03-22,Workbook,capture_time_unknown,1548,exact,False,0
+2021021008,2022-03-22,Workbook,capture_time_unknown,1550,exact,False,1
+2021021009,2022-03-22,Workbook,capture_time_unknown,1541,exact,False,2
+2021021004,2022-03-22,Workbook,capture_time_unknown,1544,exact,False,1
+2021021021,2022-03-22,Workbook,capture_time_unknown,1547,exact,False,0
+2021021011,2022-03-22,Workbook,capture_time_unknown,1549,exact,False,1
+2021021010,2022-03-22,Workbook,capture_time_unknown,1543,exact,False,2
+2021021012,2022-03-22,Workbook,capture_time_unknown,1542,exact,False,0
+2021021017,2022-03-22,Workbook,capture_time_unknown,1551,date_shift_unique_match,False,2
+2021021013,2022-03-22,Workbook,capture_time_unknown,1545,exact,False,2
+2021021015,2022-03-23,Workbook,capture_time_unknown,1556,exact,False,0
+2021021014,2022-03-23,Workbook,capture_time_unknown,1554,exact,False,4
+2021021016,2022-03-23,Workbook,capture_time_unknown,1555,exact,False,0
+2021021018,2022-03-23,Workbook,capture_time_unknown,1553,exact,False,1
+2021021019,2022-03-24,Workbook,capture_time_unknown,1557,exact,False,2
+2021021020,2022-03-24,Workbook,capture_time_unknown,1562,exact,False,4
+2021021022,2022-03-24,Workbook,capture_time_unknown,1558,exact,False,1
+2021020545,2022-03-24,Workbook,capture_time_unknown,1563,exact,False,0
+2021020675,2022-03-24,SportsbookReview archive via flancast90; book unspecified,closing,2431,closing,False,0
+2021021023,2022-03-24,Workbook,capture_time_unknown,1564,exact,False,0
+2021021024,2022-03-24,Workbook,capture_time_unknown,1561,exact,False,0
+2021021025,2022-03-24,Workbook,capture_time_unknown,1559,exact,False,0
+2021021026,2022-03-24,Workbook,capture_time_unknown,1565,exact,False,2
+2021021027,2022-03-24,Workbook,capture_time_unknown,1560,exact,False,1
+2021021028,2022-03-25,Workbook,capture_time_unknown,1566,exact,False,3
+2021021029,2022-03-25,Workbook,capture_time_unknown,1569,exact,False,2
+2021021030,2022-03-25,Workbook,capture_time_unknown,1570,exact,False,1
+2021021031,2022-03-25,Workbook,capture_time_unknown,1568,exact,False,0
+2021021032,2022-03-25,Workbook,capture_time_unknown,1567,exact,False,0
+2021021034,2022-03-26,Workbook,capture_time_unknown,1572,exact,False,1
+2021021037,2022-03-26,Workbook,capture_time_unknown,1575,exact,False,4
+2021021043,2022-03-26,Workbook,capture_time_unknown,1582,exact,False,1
+2021021035,2022-03-26,Workbook,capture_time_unknown,1578,exact,False,4
+2021021036,2022-03-26,Workbook,capture_time_unknown,1579,exact,False,4
+2021021038,2022-03-26,Workbook,capture_time_unknown,1583,exact,False,1
+2021021040,2022-03-26,Workbook,capture_time_unknown,1574,exact,False,1
+2021021039,2022-03-26,Workbook,capture_time_unknown,1581,exact,False,0
+2021021041,2022-03-26,Workbook,capture_time_unknown,1577,exact,False,0
+2021021042,2022-03-26,Workbook,capture_time_unknown,1573,exact,False,1
+2021021044,2022-03-26,Workbook,capture_time_unknown,1576,exact,False,1
+2021021045,2022-03-26,Workbook,capture_time_unknown,1580,exact,False,1
+2021021048,2022-03-27,Workbook,capture_time_unknown,1588,exact,False,3
+2021021049,2022-03-27,Workbook,capture_time_unknown,1589,exact,False,0
+2021021050,2022-03-27,Workbook,capture_time_unknown,1590,exact,False,0
+2021021051,2022-03-27,Workbook,capture_time_unknown,1587,exact,False,0
+2021021052,2022-03-27,Workbook,capture_time_unknown,1585,exact,False,3
+2021021046,2022-03-27,Workbook,capture_time_unknown,1591,exact,False,2
+2021021047,2022-03-27,Workbook,capture_time_unknown,1586,exact,False,1
+2021021053,2022-03-27,Workbook,capture_time_unknown,1592,exact,False,0
+2021021054,2022-03-28,Workbook,capture_time_unknown,1597,exact,False,2
+2021021056,2022-03-28,Workbook,capture_time_unknown,1596,exact,False,1
+2021021055,2022-03-28,Workbook,capture_time_unknown,1593,exact,False,1
+2021021057,2022-03-28,Workbook,capture_time_unknown,1594,exact,False,0
+2021021058,2022-03-28,Workbook,capture_time_unknown,1595,exact,False,0
+2021021059,2022-03-29,Workbook,capture_time_unknown,1600,exact,False,2
+2021021060,2022-03-29,Workbook,capture_time_unknown,1607,exact,False,1
+2021021061,2022-03-29,Workbook,capture_time_unknown,1603,exact,False,0
+2021021062,2022-03-29,Workbook,capture_time_unknown,1606,exact,False,1
+2021021063,2022-03-29,Workbook,capture_time_unknown,1601,exact,False,3
+2021021064,2022-03-29,Workbook,capture_time_unknown,1605,exact,False,0
+2021021065,2022-03-29,Workbook,capture_time_unknown,1604,exact,False,0
+2021021066,2022-03-29,Workbook,capture_time_unknown,1602,exact,False,2
+2021021067,2022-03-29,Workbook,capture_time_unknown,1599,exact,False,3
+2021021068,2022-03-30,Workbook,capture_time_unknown,1610,exact,False,3
+2021021069,2022-03-30,Workbook,capture_time_unknown,1611,exact,False,3
+2021021070,2022-03-30,Workbook,capture_time_unknown,1612,exact,False,1
+2021021071,2022-03-30,Workbook,capture_time_unknown,1614,exact,False,2
+2021021072,2022-03-30,Workbook,capture_time_unknown,1609,exact,False,3
+2021021073,2022-03-30,Workbook,capture_time_unknown,1613,exact,False,3
+2021021074,2022-03-31,Workbook,capture_time_unknown,1617,exact,False,0
+2021021075,2022-03-31,Workbook,capture_time_unknown,1624,exact,False,0
+2021021076,2022-03-31,Workbook,capture_time_unknown,1621,exact,False,0
+2021021077,2022-03-31,Workbook,capture_time_unknown,1623,exact,False,1
+2021021078,2022-03-31,Workbook,capture_time_unknown,1618,exact,False,0
+2021021079,2022-03-31,Workbook,capture_time_unknown,1622,exact,False,2
+2021021080,2022-03-31,Workbook,capture_time_unknown,1620,exact,False,0
+2021021081,2022-03-31,Workbook,capture_time_unknown,1619,exact,False,0
+2021021082,2022-03-31,Workbook,capture_time_unknown,1616,exact,False,3
+2021021083,2022-04-01,Workbook,capture_time_unknown,1631,exact,False,3
+2021021085,2022-04-01,Workbook,capture_time_unknown,1636,exact,False,0
+2021021086,2022-04-01,Workbook,capture_time_unknown,1634,exact,False,1
+2021021084,2022-04-01,Workbook,capture_time_unknown,1632,exact,False,2
+2021021087,2022-04-01,Workbook,capture_time_unknown,1633,exact,False,1
+2021021089,2022-04-01,Workbook,capture_time_unknown,1635,exact,False,3
+2021021088,2022-04-01,Workbook,capture_time_unknown,1630,exact,False,2
+2021021092,2022-04-02,Workbook,capture_time_unknown,1642,exact,False,4
+2021021097,2022-04-02,Workbook,capture_time_unknown,1641,exact,False,1
+2021021090,2022-04-02,Workbook,capture_time_unknown,1638,exact,False,0
+2021021091,2022-04-02,Workbook,capture_time_unknown,1645,exact,False,0
+2021021093,2022-04-02,Workbook,capture_time_unknown,1643,exact,False,4
+2021021094,2022-04-02,Workbook,capture_time_unknown,1639,exact,False,1
+2021021096,2022-04-02,Workbook,capture_time_unknown,1646,exact,False,2
+2021021098,2022-04-02,Workbook,capture_time_unknown,1640,exact,False,0
+2021021099,2022-04-02,Workbook,capture_time_unknown,1644,exact,False,3
+2021021100,2022-04-03,Workbook,capture_time_unknown,1649,exact,False,4
+2021021101,2022-04-03,Workbook,capture_time_unknown,1653,exact,False,1
+2021021102,2022-04-03,Workbook,capture_time_unknown,1651,exact,False,3
+2021021103,2022-04-03,Workbook,capture_time_unknown,1652,exact,False,0
+2021021104,2022-04-03,Workbook,capture_time_unknown,1656,exact,False,2
+2021021105,2022-04-03,Workbook,capture_time_unknown,1650,exact,False,0
+2021021106,2022-04-03,Workbook,capture_time_unknown,1655,exact,False,2
+2021021107,2022-04-03,Workbook,capture_time_unknown,1648,exact,False,3
+2021021108,2022-04-03,Workbook,capture_time_unknown,1654,exact,False,3
+2021021110,2022-04-04,Workbook,capture_time_unknown,1657,exact,False,4
+2021021109,2022-04-04,Workbook,capture_time_unknown,1660,exact,False,2
+2021021111,2022-04-04,Workbook,capture_time_unknown,1659,exact,False,0
+2021021112,2022-04-04,Workbook,capture_time_unknown,1658,exact,False,3
+2021021113,2022-04-05,Workbook,capture_time_unknown,1661,exact,False,4
+2021021114,2022-04-05,Workbook,capture_time_unknown,1665,exact,False,2
+2021021116,2022-04-05,Workbook,capture_time_unknown,1664,exact,False,1
+2021021117,2022-04-05,Workbook,capture_time_unknown,1666,exact,False,3
+2021021118,2022-04-05,Workbook,capture_time_unknown,1668,exact,False,2
+2021021119,2022-04-05,Workbook,capture_time_unknown,1669,exact,False,2
+2021021115,2022-04-05,Workbook,capture_time_unknown,1663,exact,False,3
+2021021120,2022-04-05,Workbook,capture_time_unknown,1667,exact,False,2
+2021021121,2022-04-05,Workbook,capture_time_unknown,1662,exact,False,1
+2021021122,2022-04-05,Workbook,capture_time_unknown,1670,exact,False,3
+2021021123,2022-04-06,Workbook,capture_time_unknown,1676,exact,False,3
+2021021125,2022-04-06,Workbook,capture_time_unknown,1675,exact,False,0
+2021021124,2022-04-06,Workbook,capture_time_unknown,1673,exact,False,0
+2021021126,2022-04-06,Workbook,capture_time_unknown,1674,exact,False,1
+2021021127,2022-04-06,Workbook,capture_time_unknown,1672,exact,False,4
+2021020250,2022-04-07,Workbook,capture_time_unknown,1685,exact,False,3
+2021020512,2022-04-07,Workbook,capture_time_unknown,1687,exact,False,1
+2021021129,2022-04-07,Workbook,capture_time_unknown,1684,exact,False,2
+2021021131,2022-04-07,Workbook,capture_time_unknown,1680,exact,False,1
+2021021130,2022-04-07,Workbook,capture_time_unknown,1679,exact,False,0
+2021021132,2022-04-07,Workbook,capture_time_unknown,1681,exact,False,1
+2021021133,2022-04-07,Workbook,capture_time_unknown,1682,exact,False,3
+2021021134,2022-04-07,Workbook,capture_time_unknown,1678,exact,False,3
+2021021135,2022-04-07,Workbook,capture_time_unknown,1683,exact,False,2
+2021021136,2022-04-07,Workbook,capture_time_unknown,1686,exact,False,4
+2021021137,2022-04-08,Workbook,capture_time_unknown,1691,exact,False,1
+2021021138,2022-04-08,Workbook,capture_time_unknown,1689,exact,False,0
+2021021139,2022-04-08,Workbook,capture_time_unknown,1688,exact,False,1
+2021021140,2022-04-08,Workbook,capture_time_unknown,1690,exact,False,2
+2021021141,2022-04-08,Workbook,capture_time_unknown,1692,exact,False,3
+2021021149,2022-04-09,Workbook,capture_time_unknown,1693,exact,False,0
+2021021146,2022-04-09,Workbook,capture_time_unknown,1699,exact,False,1
+2021021148,2022-04-09,Workbook,capture_time_unknown,1696,exact,False,2
+2021021142,2022-04-09,Workbook,capture_time_unknown,1702,exact,False,0
+2021021143,2022-04-09,Workbook,capture_time_unknown,1694,exact,False,2
+2021021144,2022-04-09,Workbook,capture_time_unknown,1697,exact,False,0
+2021021154,2022-04-09,Workbook,capture_time_unknown,1700,exact,False,4
+2021021145,2022-04-09,Workbook,capture_time_unknown,1698,exact,False,2
+2021021147,2022-04-09,Workbook,capture_time_unknown,1701,exact,False,1
+2021021151,2022-04-09,Workbook,capture_time_unknown,1695,exact,False,2
+2021021152,2022-04-09,Workbook,capture_time_unknown,1703,exact,False,1
+2021021153,2022-04-09,Workbook,capture_time_unknown,1704,exact,False,0
+2021021158,2022-04-10,Workbook,capture_time_unknown,1712,exact,False,3
+2021021157,2022-04-10,Workbook,capture_time_unknown,1710,exact,False,1
+2021021150,2022-04-10,Workbook,capture_time_unknown,1708,exact,False,1
+2021021156,2022-04-10,Workbook,capture_time_unknown,1711,exact,False,0
+2021021159,2022-04-10,Workbook,capture_time_unknown,1706,exact,False,0
+2021021160,2022-04-10,Workbook,capture_time_unknown,1707,exact,False,3
+2021021155,2022-04-10,Workbook,capture_time_unknown,1709,exact,False,3
+2021021162,2022-04-11,Workbook,capture_time_unknown,1713,exact,False,3
+2021021164,2022-04-12,Workbook,capture_time_unknown,1716,exact,False,1
+2021021165,2022-04-12,Workbook,capture_time_unknown,1726,exact,False,0
+2021021167,2022-04-12,Workbook,capture_time_unknown,1721,exact,False,0
+2021021168,2022-04-12,Workbook,capture_time_unknown,1724,exact,False,2
+2021021170,2022-04-12,Workbook,capture_time_unknown,1728,exact,False,0
+2021020922,2022-04-12,Workbook,capture_time_unknown,1725,exact,False,2
+2021021166,2022-04-12,Workbook,capture_time_unknown,1720,exact,False,2
+2021021163,2022-04-12,Workbook,capture_time_unknown,1722,exact,False,1
+2021021188,2022-04-12,Workbook,capture_time_unknown,1723,exact,False,1
+2021021187,2022-04-12,Workbook,capture_time_unknown,1718,exact,False,3
+2021021174,2022-04-12,Workbook,capture_time_unknown,1717,exact,False,0
+2021021173,2022-04-12,Workbook,capture_time_unknown,1719,exact,False,3
+2021021175,2022-04-12,Workbook,capture_time_unknown,1727,exact,False,3
+2021021176,2022-04-12,Workbook,capture_time_unknown,1715,exact,False,3
+2021021177,2022-04-13,Workbook,capture_time_unknown,1731,exact,False,3
+2021021178,2022-04-13,Workbook,capture_time_unknown,1729,exact,False,1
+2021021180,2022-04-13,Workbook,capture_time_unknown,1730,exact,False,0
+2021021181,2022-04-14,Workbook,capture_time_unknown,1732,exact,False,0
+2021021182,2022-04-14,Workbook,capture_time_unknown,1733,exact,False,4
+2021021183,2022-04-14,Workbook,capture_time_unknown,1742,exact,False,1
+2021021184,2022-04-14,Workbook,capture_time_unknown,1741,exact,False,0
+2021021185,2022-04-14,Workbook,capture_time_unknown,1740,exact,False,1
+2021021186,2022-04-14,Workbook,capture_time_unknown,1734,exact,False,0
+2021021172,2022-04-14,Workbook,capture_time_unknown,1739,exact,False,2
+2021021189,2022-04-14,Workbook,capture_time_unknown,1738,exact,False,2
+2021021171,2022-04-14,Workbook,capture_time_unknown,1736,exact,False,2
+2021021190,2022-04-14,Workbook,capture_time_unknown,1737,exact,False,0
+2021021191,2022-04-14,Workbook,capture_time_unknown,1735,exact,False,1
+2021021192,2022-04-14,Workbook,capture_time_unknown,1743,exact,False,0
+2021021193,2022-04-15,Workbook,capture_time_unknown,1745,exact,False,3
+2021021194,2022-04-15,Workbook,capture_time_unknown,1744,exact,False,0
+2021021196,2022-04-16,Workbook,capture_time_unknown,1746,exact,False,2
+2021021201,2022-04-16,Workbook,capture_time_unknown,1755,exact,False,0
+2021021203,2022-04-16,Workbook,capture_time_unknown,1754,exact,False,0
+2021021202,2022-04-16,Workbook,capture_time_unknown,1758,exact,False,2
+2021021195,2022-04-16,Workbook,capture_time_unknown,1751,exact,False,2
+2021021197,2022-04-16,Workbook,capture_time_unknown,1747,exact,False,1
+2021021198,2022-04-16,Workbook,capture_time_unknown,1753,exact,False,4
+2021021199,2022-04-16,Workbook,capture_time_unknown,1756,exact,False,4
+2021021200,2022-04-16,Workbook,capture_time_unknown,1759,exact,False,0
+2021021204,2022-04-16,Workbook,capture_time_unknown,1750,exact,False,1
+2021021205,2022-04-16,Workbook,capture_time_unknown,1749,exact,False,2
+2021021206,2022-04-16,Workbook,capture_time_unknown,1748,exact,False,0
+2021021209,2022-04-16,Workbook,capture_time_unknown,1757,exact,False,2
+2021021208,2022-04-16,Workbook,capture_time_unknown,1752,exact,False,1
+2021021210,2022-04-17,Workbook,capture_time_unknown,1761,exact,False,4
+2021021212,2022-04-17,Workbook,capture_time_unknown,1765,exact,False,2
+2021021213,2022-04-17,Workbook,capture_time_unknown,1763,exact,False,2
+2021021214,2022-04-17,Workbook,capture_time_unknown,1762,exact,False,0
+2021020723,2022-04-17,Workbook,capture_time_unknown,1764,exact,False,1
+2021021215,2022-04-17,Workbook,capture_time_unknown,1760,exact,False,1
+2021020436,2022-04-18,Workbook,capture_time_unknown,1771,exact,False,4
+2021021216,2022-04-18,Workbook,capture_time_unknown,1768,exact,False,1
+2021020611,2022-04-18,Workbook,capture_time_unknown,1772,exact,False,2
+2021021218,2022-04-18,Workbook,capture_time_unknown,1767,exact,False,4
+2021021219,2022-04-18,Workbook,capture_time_unknown,1770,exact,False,0
+2021021217,2022-04-18,Workbook,capture_time_unknown,1769,exact,False,2
+2021021220,2022-04-19,Workbook,capture_time_unknown,1780,exact,False,0
+2021021221,2022-04-19,Workbook,capture_time_unknown,1774,exact,False,4
+2021021222,2022-04-19,Workbook,capture_time_unknown,1779,exact,False,0
+2021021224,2022-04-19,Workbook,capture_time_unknown,1776,exact,False,1
+2021021223,2022-04-19,Workbook,capture_time_unknown,1775,exact,False,3
+2021020443,2022-04-19,Workbook,capture_time_unknown,1781,exact,False,3
+2021021225,2022-04-19,Workbook,capture_time_unknown,1778,exact,False,1
+2021020625,2022-04-19,Workbook,capture_time_unknown,1782,exact,False,0
+2021021226,2022-04-19,Workbook,capture_time_unknown,1773,exact,False,3
+2021021227,2022-04-19,Workbook,capture_time_unknown,1777,exact,False,1
+2021021229,2022-04-20,Workbook,capture_time_unknown,1785,exact,False,1
+2021021230,2022-04-20,Workbook,capture_time_unknown,1784,exact,False,3
+2021021231,2022-04-20,Workbook,capture_time_unknown,1787,exact,False,1
+2021021232,2022-04-20,Workbook,capture_time_unknown,1786,exact,False,4
+2021021233,2022-04-21,Workbook,capture_time_unknown,1793,exact,False,1
+2021021235,2022-04-21,Workbook,capture_time_unknown,1790,exact,False,0
+2021021236,2022-04-21,Workbook,capture_time_unknown,1794,exact,False,2
+2021021238,2022-04-21,Workbook,capture_time_unknown,1796,exact,False,2
+2021021239,2022-04-21,Workbook,capture_time_unknown,1788,exact,False,0
+2021021237,2022-04-21,Workbook,capture_time_unknown,1795,exact,False,2
+2021021234,2022-04-21,Workbook,capture_time_unknown,1798,exact,False,2
+2021021240,2022-04-21,Workbook,capture_time_unknown,1792,exact,False,1
+2021021241,2022-04-21,Workbook,capture_time_unknown,1789,exact,False,0
+2021021242,2022-04-21,Workbook,capture_time_unknown,1791,exact,False,0
+2021021243,2022-04-21,Workbook,capture_time_unknown,1797,exact,False,3
+2021021244,2022-04-22,SportsbookReview archive via flancast90; book unspecified,closing,2650,closing,False,2
+2021021245,2022-04-22,SportsbookReview archive via flancast90; book unspecified,closing,2651,closing_alias,True,0
+2021021246,2022-04-22,SportsbookReview archive via flancast90; book unspecified,closing,2652,closing,False,2
+2021021247,2022-04-22,SportsbookReview archive via flancast90; book unspecified,closing,2653,closing,False,4
+2021021249,2022-04-23,Workbook,capture_time_unknown,1801,exact,False,3
+2021021251,2022-04-23,Workbook,capture_time_unknown,1804,exact,False,4
+2021021254,2022-04-23,Workbook,capture_time_unknown,1807,exact,False,4
+2021021248,2022-04-23,Workbook,capture_time_unknown,1800,exact,False,1
+2021021250,2022-04-23,Workbook,capture_time_unknown,1808,exact,False,1
+2021021252,2022-04-23,Workbook,capture_time_unknown,1810,exact,False,1
+2021021253,2022-04-23,Workbook,capture_time_unknown,1805,exact,False,1
+2021021255,2022-04-23,Workbook,capture_time_unknown,1803,exact,False,0
+2021021259,2022-04-23,Workbook,capture_time_unknown,1809,exact,False,1
+2021021256,2022-04-23,Workbook,capture_time_unknown,1802,exact,False,0
+2021021257,2022-04-23,Workbook,capture_time_unknown,1799,exact,False,4
+2021021258,2022-04-23,Workbook,capture_time_unknown,1806,exact,False,0
+2021021261,2022-04-24,Workbook,capture_time_unknown,1814,exact,False,1
+2021021262,2022-04-24,Workbook,capture_time_unknown,1816,exact,False,3
+2021021266,2022-04-24,Workbook,capture_time_unknown,1812,exact,False,4
+2021021264,2022-04-24,Workbook,capture_time_unknown,1818,exact,False,4
+2021020471,2022-04-24,SportsbookReview archive via flancast90; book unspecified,closing,2673,closing,False,4
+2021021260,2022-04-24,Workbook,capture_time_unknown,1813,exact,False,2
+2021021265,2022-04-24,Workbook,capture_time_unknown,1821,exact,False,2
+2021021268,2022-04-24,Workbook,capture_time_unknown,1820,exact,False,3
+2021021267,2022-04-24,Workbook,capture_time_unknown,1815,exact,False,2
+2021021270,2022-04-24,Workbook,capture_time_unknown,1811,exact,False,4
+2021021269,2022-04-24,Workbook,capture_time_unknown,1819,exact,False,0
+2021021271,2022-04-25,Workbook,capture_time_unknown,1822,exact,False,1
+2021020829,2022-04-26,Workbook,capture_time_unknown,1825,exact,False,0
+2021021272,2022-04-26,Workbook,capture_time_unknown,1823,exact,False,2
+2021021274,2022-04-26,Workbook,capture_time_unknown,1829,exact,False,1
+2021021276,2022-04-26,Workbook,capture_time_unknown,1832,exact,False,0
+2021021277,2022-04-26,Workbook,capture_time_unknown,1828,exact,False,2
+2021021278,2022-04-26,Workbook,capture_time_unknown,1830,exact,False,1
+2021021279,2022-04-26,Workbook,capture_time_unknown,1834,exact,False,1
+2021021280,2022-04-26,Workbook,capture_time_unknown,1827,exact,False,3
+2021021282,2022-04-26,Workbook,capture_time_unknown,1826,exact,False,0
+2021021281,2022-04-26,Workbook,capture_time_unknown,1824,exact,False,2
+2021021283,2022-04-26,SportsbookReview archive via flancast90; book unspecified,closing,2688,closing,False,1
+2021021284,2022-04-26,Workbook,capture_time_unknown,1833,exact,False,0
+2021021285,2022-04-26,Workbook,capture_time_unknown,1831,exact,False,1
+2021020505,2022-04-27,Workbook,capture_time_unknown,1835,exact,False,0
+2021021288,2022-04-27,Workbook,capture_time_unknown,1839,exact,False,1
+2021021286,2022-04-27,Workbook,capture_time_unknown,1836,exact,False,4
+2021021287,2022-04-27,Workbook,capture_time_unknown,1837,exact,False,0
+2021021289,2022-04-27,Workbook,capture_time_unknown,1838,exact,False,3
+2021020513,2022-04-28,Workbook,capture_time_unknown,1845,exact,False,3
+2021021290,2022-04-28,Workbook,capture_time_unknown,1840,exact,False,0
+2021021291,2022-04-28,Workbook,capture_time_unknown,1846,exact,False,4
+2021021294,2022-04-28,Workbook,capture_time_unknown,1841,exact,False,0
+2021021305,2022-04-28,Workbook,capture_time_unknown,1848,exact,False,4
+2021021295,2022-04-28,Workbook,capture_time_unknown,1844,exact,False,2
+2021021296,2022-04-28,Workbook,capture_time_unknown,1842,exact,False,0
+2021021297,2022-04-28,Workbook,capture_time_unknown,1843,exact,False,0
+2021021310,2022-04-28,Workbook,capture_time_unknown,1847,exact,False,2
+2021021169,2022-04-29,Workbook,capture_time_unknown,1859,exact,False,0
+2021021298,2022-04-29,Workbook,capture_time_unknown,1850,exact,False,2
+2021021299,2022-04-29,Workbook,capture_time_unknown,1862,exact,False,2
+2021021300,2022-04-29,Workbook,capture_time_unknown,1855,exact,False,4
+2021021301,2022-04-29,Workbook,capture_time_unknown,1856,exact,False,1
+2021021302,2022-04-29,Workbook,capture_time_unknown,1857,exact,False,2
+2021021303,2022-04-29,Workbook,capture_time_unknown,1858,exact,False,2
+2021021292,2022-04-29,SportsbookReview archive via flancast90; book unspecified,closing,2712,closing,False,3
+2021021306,2022-04-29,Workbook,capture_time_unknown,1861,exact,False,1
+2021021308,2022-04-29,Workbook,capture_time_unknown,1854,exact,False,2
+2021021309,2022-04-29,Workbook,capture_time_unknown,1863,exact,False,3
+2021021307,2022-04-29,Workbook,capture_time_unknown,1852,exact,False,0
+2021021207,2022-04-29,Workbook,capture_time_unknown,1853,exact,False,1
+2021021312,2022-04-29,Workbook,capture_time_unknown,1860,exact,False,2
+2021021311,2022-04-29,Workbook,capture_time_unknown,1849,exact,False,4
+2021021179,2022-05-01,SportsbookReview archive via flancast90; book unspecified,closing,2720,closing_alias,True,1
