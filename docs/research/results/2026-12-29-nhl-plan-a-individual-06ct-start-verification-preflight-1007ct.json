@@ -1,0 +1,370 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T16:07:39.017Z",
+  "type": "Closing-slot A3 cross-ledger clock preflight. No scheduled-slot increment.",
+  "verified_head_before": "518b40309976a034b4f0e879e40c0c5cde06e387",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 155,
+  "reference_heads": {
+    "PR80": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1001ct.md",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "c191aad62336ba4e3bbd000f1e87f6aa4501e0e8b709660e041154f1a7bf8d5f"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_publisher_goal_closeout_20261229.mjs",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "bb1630bb8093387d614f7d31134978d5a201b3d32a25bc37a99570ccc8c76d7c"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_publisher_closeout_20261229.py",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "1a421d49cbd017cb61058de67b9ca68560cf201428964e99a8f57d3979488295"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "7d3440338924e9a79834bd18cc570498ea2dfd21a4942257c0b44bde25e95f38"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-publisher-closeout-readiness.json",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "6b6d5c3577ea38d4d0535e937124d9aaa2fb06ddd10177f0f5efc79e2f5d0b64"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-native-11-pregame-readback.json",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "98cc3ec5a9cc96290fbaa3af4fbab55255d7920f5086ae76536bda6c79da8454"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0229ct-publisher-editions.json",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "4cacbb1aa7d26f17f6b855b9575cbccbd4a0968ce909c5af15e80bf0467c00ff"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0216ct-external.json",
+      "commit": "518b40309976a034b4f0e879e40c0c5cde06e387",
+      "sha256": "f81aca1cbaa93b7889958be9a0ca0899a15c4d2a7896bfcc1ffd6a9818260c76"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-native-freeze.md",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "8032bb77c0940af53124d752b8e62dfa683782ebe63adc7cf0cd00a4f537dab9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T153253Z.csv",
+      "commit": "b6e60d7d8c7ce151bca5fc78e59063520cbca13c",
+      "sha256": "17fa542abc275eb16be5dd96fc58e9e46fdd1fa84ac7f02b4372287130749a8a"
+    }
+  ],
+  "objective": "Prepare one official timing verification route per physical game and verify that all three frozen research panels agree on identity, ordered teams and scheduled start. Compare the latest required pregame proof for each panel to the same first scheduled-start reference. Official actual starts are still required.",
+  "release_and_comparison": {
+    "native": [
+      "NHL-OU-DAY0-V1-2026-10-25",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    ],
+    "native_run": "NHL_V11_RESEARCH_2026-12-29_6796531045f2",
+    "native_feature_as_of": "2026-12-29T13:13:14+00:00",
+    "native_quote_capture_status": "Frozen reported source used for exact-line membership. No price-dependent analysis.",
+    "external": "Original first MomentumNHL and preliminary PuckCast moneyline with predeclared neutral 0.5 baseline, separate game-day sensitivity. Original MomentumNHL summed rates and PuckCast embedded totals against 58/9 goals, with eight fixed visible-game matches as a separate sensitivity. Source receipt times checked, original publisher feature clocks unavailable.",
+    "comparison_hierarchy": "Week 8 Structural for regular-season Week 8+ comparisons, Day-0 comparator, V15 game totals only."
+  },
+  "methods": "Build independent unique-ID maps for the #80 official watch, frozen Day-0/V15 candidates, double-publisher moneyline panel and double-publisher goals panel. Match exact UTC schedule and ordered teams. Verify goals league date and all watch states. Per game subtract latest required publisher receipt or conservative native remote readback from the scheduled cutoff. Derive expected NHL Game Summary paths by deriving the season portion from the ID and preserving its six-digit game number. Verify that path rule against the five previously adjudicated December 21 clock documents. December 29 generated URLs are expected source routes only. No December 29 reports were opened.",
+  "coverage_and_clock_preflight": {
+    "whole_distinct": 11,
+    "visible_goal_rows": 8,
+    "exact_65": 6,
+    "schedule_groups": {
+      "2026-12-30T00:00:00Z": 5,
+      "2026-12-30T01:00:00Z": 2,
+      "2026-12-30T02:00:00Z": 2,
+      "2026-12-30T02:40:00Z": 1,
+      "2026-12-30T03:00:00Z": 1
+    },
+    "watch_checked_utc": "2026-12-29T15:32:57.448162+00:00",
+    "reference_routes_verified": 5,
+    "cutoff_margin_seconds": {
+      "moneyline_first": [
+        57527.159,
+        68327.159
+      ],
+      "puckcast_game_day_ml": [
+        56381.688,
+        67181.688
+      ],
+      "goal_publishers": [
+        56381.688,
+        67181.688
+      ],
+      "native_conservative_remote_readback": [
+        37851.383,
+        48651.383
+      ]
+    },
+    "timeline": {
+      "ml_original_momentum_utc": "2026-12-29T08:01:12.841408+00:00",
+      "ml_puckcast_preliminary_utc": "2026-12-29T03:23:51.244072+00:00",
+      "ml_puckcast_game_day_utc": "2026-12-29T08:20:18.312127Z",
+      "native_feature_as_of": "2026-12-29T13:13:14+00:00",
+      "native_conservative_remote_readback": "2026-12-29T13:29:08.617Z"
+    },
+    "game_rows": [
+      {
+        "game_id": "2026020626",
+        "league_date": "2026-12-29",
+        "away": "CBJ",
+        "home": "MTL",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020626.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 57527.159,
+          "puckcast_game_day_ml": 56381.688,
+          "goal_publishers": 56381.688,
+          "native_conservative_remote_readback": 37851.383
+        },
+        "native_exact_line": 6,
+        "eligible_display_sensitivity": true,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020627",
+        "league_date": "2026-12-29",
+        "away": "DAL",
+        "home": "OTT",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020627.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 57527.159,
+          "puckcast_game_day_ml": 56381.688,
+          "goal_publishers": 56381.688,
+          "native_conservative_remote_readback": 37851.383
+        },
+        "native_exact_line": 5.5,
+        "eligible_display_sensitivity": true,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020628",
+        "league_date": "2026-12-29",
+        "away": "NSH",
+        "home": "TBL",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020628.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 57527.159,
+          "puckcast_game_day_ml": 56381.688,
+          "goal_publishers": 56381.688,
+          "native_conservative_remote_readback": 37851.383
+        },
+        "native_exact_line": 6,
+        "eligible_display_sensitivity": false,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020629",
+        "league_date": "2026-12-29",
+        "away": "DET",
+        "home": "NYR",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020629.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 57527.159,
+          "puckcast_game_day_ml": 56381.688,
+          "goal_publishers": 56381.688,
+          "native_conservative_remote_readback": 37851.383
+        },
+        "native_exact_line": 6,
+        "eligible_display_sensitivity": true,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020630",
+        "league_date": "2026-12-29",
+        "away": "CAR",
+        "home": "PIT",
+        "scheduled_utc": "2026-12-30T00:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020630.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 57527.159,
+          "puckcast_game_day_ml": 56381.688,
+          "goal_publishers": 56381.688,
+          "native_conservative_remote_readback": 37851.383
+        },
+        "native_exact_line": 6.5,
+        "eligible_display_sensitivity": true,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020631",
+        "league_date": "2026-12-29",
+        "away": "VGK",
+        "home": "CHI",
+        "scheduled_utc": "2026-12-30T01:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020631.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 61127.159,
+          "puckcast_game_day_ml": 59981.688,
+          "goal_publishers": 59981.688,
+          "native_conservative_remote_readback": 41451.383
+        },
+        "native_exact_line": 6,
+        "eligible_display_sensitivity": true,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020632",
+        "league_date": "2026-12-29",
+        "away": "SJS",
+        "home": "CGY",
+        "scheduled_utc": "2026-12-30T01:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020632.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 61127.159,
+          "puckcast_game_day_ml": 59981.688,
+          "goal_publishers": 59981.688,
+          "native_conservative_remote_readback": 41451.383
+        },
+        "native_exact_line": 6.5,
+        "eligible_display_sensitivity": false,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020633",
+        "league_date": "2026-12-29",
+        "away": "STL",
+        "home": "COL",
+        "scheduled_utc": "2026-12-30T02:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020633.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 64727.159,
+          "puckcast_game_day_ml": 63581.688,
+          "goal_publishers": 63581.688,
+          "native_conservative_remote_readback": 45051.383
+        },
+        "native_exact_line": 6.5,
+        "eligible_display_sensitivity": true,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020634",
+        "league_date": "2026-12-29",
+        "away": "NJD",
+        "home": "UTA",
+        "scheduled_utc": "2026-12-30T02:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020634.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 64727.159,
+          "puckcast_game_day_ml": 63581.688,
+          "goal_publishers": 63581.688,
+          "native_conservative_remote_readback": 45051.383
+        },
+        "native_exact_line": 6.5,
+        "eligible_display_sensitivity": true,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020635",
+        "league_date": "2026-12-29",
+        "away": "PHI",
+        "home": "SEA",
+        "scheduled_utc": "2026-12-30T02:40:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020635.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 67127.159,
+          "puckcast_game_day_ml": 65981.688,
+          "goal_publishers": 65981.688,
+          "native_conservative_remote_readback": 47451.383
+        },
+        "native_exact_line": 6.5,
+        "eligible_display_sensitivity": true,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      },
+      {
+        "game_id": "2026020636",
+        "league_date": "2026-12-29",
+        "away": "TOR",
+        "home": "ANA",
+        "scheduled_utc": "2026-12-30T03:00:00Z",
+        "game_summary_expected_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020636.HTM",
+        "pregame_margin_seconds": {
+          "moneyline_first": 68327.159,
+          "puckcast_game_day_ml": 67181.688,
+          "goal_publishers": 67181.688,
+          "native_conservative_remote_readback": 48651.383
+        },
+        "native_exact_line": 6.5,
+        "eligible_display_sensitivity": false,
+        "actual_start_utc": null,
+        "actual_start_status": "Pending official timing"
+      }
+    ]
+  },
+  "interpretation": "All four maps match 11 unique physical IDs. Eleven games qualify on scheduled chronology only in the relevant pregame comparison, with six games at exact 6.5 and eight games in the displayed-goals sensitivity. Native minimum lead 37,851.383 seconds uses the conservative remote readback at 13:29:08.617 UTC, not the local processing clock. External chronological margins use immutable frozen first receipts. None verifies actual puck drop, official result, native settlement or new performance. Overlapping identity counts are not added across panels.",
+  "remaining_gates": {
+    "a3_archival": "Original December 15 and 16 Week 8 forecasts and December 21 pregame feature member still absent.",
+    "a3_external": "December 26–28 publisher grading 25/25. Separate December 21 close includes 2026020588 and 2026020589. For the December 29 panel independently verify each official start and final before using the existing pure closeout functions.",
+    "a3_native": "Verify actual timing using official matchup, league date, venue local clock and a pinned time-zone offset. Retain the original pregame frozen receipt and signed main-game line. No native outcomes or scores before January 17 ordered and February 14 exact-6.5 endpoints. Across December 21 and 29 retain 16 unique candidates including 10 at exact 6.5.",
+    "a4": "Original approval, exposure, market timing and independent validation remain open.",
+    "a5": "Original dated v0.1 registry rules and dispatch, plus qualifying original forecast issuance and quotes, remain open."
+  },
+  "test_and_provenance": {
+    "prior_plan_bytes_verified": true,
+    "prior_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52558899519
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52558899511
+      ]
+    ],
+    "match": "44 source-panel rows across 11 IDs, no duplicate ID within any panel, zero differences in ordered teams or scheduled UTC time. All pregame margins positive. Matched all five December 21 historical summary URL routes."
+  },
+  "availability": "No outcomes retrieved, no prospective performance or model calibration, return or cash measures. No new independent retrospective observations. Existing 126-game research is unchanged and no chronology inference from any quote was made.",
+  "overnight": {
+    "nine_receipts_verified": true,
+    "preceding_close": "Missed December 28 06 CT receipt",
+    "next_active_slot_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "First scheduled puck drop is 18:00 CT. Read official evidence only when available, save actual-start receipt details, and grade the separate publisher panel only after all official finals are eligible. Remain sealed for the native studies."
+}
