@@ -1,6 +1,6 @@
 # NHL Plan A research package v3
 
-Evidence cutoff is commit ce9570989a2697b5986028535cf0e6eb415a9ed7 on PR #80. This version updates the historical market inventory and replay eligibility. Existing probability and sizing authorizations stand. The [v2 package](nhl-plan-a-research-package-v2.md) preserves the earlier analyses and registered validation sequence. The [live progress page](nhl-plan-a-current-progress.md) records subsequent runs.
+The original eight-ledger inventory is pinned at commit ce9570989a2697b5986028535cf0e6eb415a9ed7 on PR #80. Dated supplements below extend that baseline. The [seasonal evidence manifest](../results/2026-12-29-nhl-package-v3-seasonal-pins.json) adds the model, calibration and receipt ledgers for the December 29, 4:41 a.m. Central update. Existing probability and sizing authorizations stand. The [v2 package](nhl-plan-a-research-package-v2.md) preserves the earlier analyses and registered validation sequence. The [live progress page](nhl-plan-a-current-progress.md) records subsequent runs.
 
 ## Historical data ready for research
 
@@ -35,7 +35,9 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
-- **Original model build.** [Five annual fits and 18 archived summaries](2026-12-29-nhl-structural-anchor-results.md) reproduced. No reliable adjustment gain over the game forecasts. [All 2,353 original pre-2023 results](2026-12-29-nhl-publisher-orientation.md) agree with both clubs. The publisher's totals layout cannot establish missing prices. Next [compare seasonal intercepts](2026-12-29-nhl-anchor-season-protocol.md).
+- **Seasonal calibration.** [Neither adjustment produced a reliable improvement](2026-12-29-nhl-anchor-season-results.md). [Shared captures](2026-12-29-nhl-edition-blocks.md) connect 27 historical game weeks into 24 groups across the full archive. All 326 comparisons cleared the additional timing screen. Next [compare with original market probabilities](2026-12-29-nhl-anchor-market-protocol.md).
+
+- **Original model build.** [Five annual fits and 18 archived summaries](2026-12-29-nhl-structural-anchor-results.md) reproduced. No reliable adjustment gain over the game forecasts. [All 2,353 original pre-2023 results](2026-12-29-nhl-publisher-orientation.md) agree with both clubs. The publisher's totals layout cannot establish missing prices. See the [seasonal intercept protocol](2026-12-29-nhl-anchor-season-protocol.md).
 
 - **Post-selection calibration.** [326 matches against original Bovada prices](2026-12-29-nhl-structural-calibration-results.md) yielded no consistent gain. Confirmed the three Day-0 scoring registrations. Next [compare with the two archived baselines](2026-12-29-nhl-structural-anchor-protocol.md).
 

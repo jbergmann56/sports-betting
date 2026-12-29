@@ -1,0 +1,63 @@
+{
+  "base": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+  "directory": "docs/research/reproduction/nhl-2026-12-04",
+  "normalization": "LF",
+  "files": {
+    "anchor_quote_clock.csv": {
+      "rows": 326,
+      "sha256": "1bf487a5f28667941b57c42d213ccc1642e2ae3c983f1fb219c4a60d7646eedf"
+    },
+    "anchor_season_seed.csv": {
+      "rows": 4200,
+      "sha256": "fed87195f24ad16517cb0d0450eea9da50adc25ba4febad23d59a47496e0fcfa"
+    },
+    "anchor_season_dates.csv": {
+      "rows": 1368,
+      "sha256": "8f23937fc6b3db114696392c988da085e6401b16eabe3443e89186efc0cc243e"
+    },
+    "anchor_season_games.csv": {
+      "rows": 8394,
+      "sha256": "d282cfe1b955ec1eb2ba4368785b56dbba49f2cb9106e9d53ee4abe9ed37136d"
+    },
+    "anchor_season_summary.csv": {
+      "rows": 18,
+      "sha256": "5186c9f571e8fce06d7c2af989df0c8abba4a6ff6575ef55135753869c9a89c1"
+    },
+    "anchor_season_tests.csv": {
+      "rows": 9,
+      "sha256": "f30540e537c3dada441d751db296b2e432df68befdd6c0ebdbc407bb6d7d93f1"
+    },
+    "edition_blocks_blocks.csv": {
+      "rows": 24,
+      "sha256": "0857ac786cd811ff28b19088aa2885134c9ae1bca716f873015db8b41863cf51"
+    },
+    "edition_blocks_receipts.csv": {
+      "rows": 39,
+      "sha256": "950094f7bea951f62347f3d0ac6e14dfb4d32624f488cb65bd3a1aa6285ad550"
+    },
+    "edition_blocks_summary.csv": {
+      "rows": 9,
+      "sha256": "0a8c04b5c1175c04c69cc0780464cd9f6de038d3e4d23b09d4c4b46dcbda9ef0"
+    },
+    "edition_blocks_reuse.csv": {
+      "rows": 4,
+      "sha256": "f9aef13c7226a71b344201dd0375eeccdd64b69a848003d50bfbe5994c4d02ec"
+    },
+    "edition_market_pairs.csv": {
+      "rows": 792,
+      "sha256": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb"
+    },
+    "edition_24h_boards.csv": {
+      "rows": 264,
+      "sha256": "ebc490c9f1ace248e5dedb006e215edcba49a9b60f42f3ac75e02cce79e77ad6"
+    },
+    "structural_calibration_pairs.csv": {
+      "rows": 326,
+      "sha256": "561e1b89347d14159738bab08c795a66486f8a13d29f769b939c6d00470cb2f8"
+    },
+    "structural_anchor_games.csv": {
+      "rows": 8394,
+      "sha256": "62cb4891bef695b15355da6ba5cd6d1eb697d682a79d5e5b1a041ae5f066e237"
+    }
+  }
+}
