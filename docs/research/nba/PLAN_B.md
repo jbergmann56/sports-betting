@@ -434,3 +434,8 @@ No newsourceinventory/cohort/metrics/tests/games/finals. Counts158unpooledcaptur
 ## Original-chat auth follow-up G06 — same pending handoff
 
 [Liveaccessfollow-up](https://github.com/jbergmann56/sports-betting/blob/ca324933f7db3431ea17ba8885a02a47c21baeca/docs/research/nba/manual-20261229/ORIGINAL_CHAT_AUTH_FOLLOWUP_G06.md) confirms the sameChatGPTlogin dialog. No newlogin/takeoverrequest,credentialentry,chatcontent/data/modeltest/newinventory/outcomequery. Existinghandoffpreserved;userauthenticationtoexistingGamblingaccountneeded. Zero namedchats/neworiginalrecords;notabsenceproof. Executor/exactrepeatstayrecovered. All39statuses/158unpooledcaptures/2632historical/0untouched unchanged. Secondauth-limitedcontinuation,notmodelprogress. Next boundednamedchatread/sourceverificationaftersign-in;do notretryblindlywhilepending. SamePagebothheadings/closednight8of9with2AMgap/datedmanualnotes/all39tasks andnightlyjobpreserved.
+
+
+### Subsequent G06 transport state
+
+[Latest G06 record](https://github.com/jbergmann56/sports-betting/blob/0cd14b6751cb7e41e63e33dabbf500aa6a7b7c27/docs/research/nba/manual-20261229/ORIGINAL_CHAT_AUTH_FOLLOWUP_G06.md) notes the environment subsequently went **offline** and browser-control tools became unavailable after the read-only pending-login observation. No additional login/browser/local command or model work. Current original-chat inspection requires connectivity and user authentication; completed exact-byte recovery remains verified and is not reopened. Page/handoff reflect this distinction;all39statuses/modelcounts/closednight unchanged.
