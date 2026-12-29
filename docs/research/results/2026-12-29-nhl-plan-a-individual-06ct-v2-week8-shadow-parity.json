@@ -1,0 +1,608 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:09:21.407Z",
+  "kind": "A3 historical V2 adaptive transition and probability field reconstruction. Same verified 06 CT slot.",
+  "verified_head_before": "66874187f4d101eb1c87ee6f7ec3def3dab696d1",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 123,
+  "reference_heads": {
+    "PR80": "c20b71bfeec1defa464b7d66202edd4318124a47",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "Individual NHL game totals only. Historical fixed 6.5 outcome diagnostics.",
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v2-baseline-reconstruction.json",
+      "commit": "66874187f4d101eb1c87ee6f7ec3def3dab696d1",
+      "sha256": "1ad165d779cf71a574f63f8c0d890dba1ac32d3f05f11141304325a2f09c438d"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "66874187f4d101eb1c87ee6f7ec3def3dab696d1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "66874187f4d101eb1c87ee6f7ec3def3dab696d1",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "66874187f4d101eb1c87ee6f7ec3def3dab696d1",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-original-v2-totals.md",
+      "commit": "c20b71bfeec1defa464b7d66202edd4318124a47",
+      "sha256": "c6ef0881acf3e38aa47f7683292ab2a33f64aeee15975fd27b7e397af0c50541"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "c20b71bfeec1defa464b7d66202edd4318124a47",
+      "sha256": "e5c7c3df1d2ee50576581f0e53d6038a85d157b8fd135948adc8c935e2e9ddd0"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "c20b71bfeec1defa464b7d66202edd4318124a47",
+      "sha256": "8b399f71f97d60508014172375341b0f11dd79c0d96ef2f767bd7ce89357f7e4"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T125648Z.csv",
+      "commit": "c20b71bfeec1defa464b7d66202edd4318124a47",
+      "sha256": "083e5efccba6fe2309fcd0cf87b880c7c009a5bbca6e41bca18aacf62f10dbbf"
+    }
+  ],
+  "original_archives": [
+    {
+      "name": "NHL_TOTAL_MODEL_AUTHORITY_V2_PACKAGE.zip",
+      "sha256": "2ee416d4e51e6d70ef0bcd49982484b01b7ebe4abb192e1bf1480d310148eecd"
+    },
+    {
+      "name": "NHL_UNIFIED_MODEL_AUTHORITY_V9_PACKAGE.zip",
+      "sha256": "d085f66a6b28f809aa5746b9c13c9d6219ccd79e61a8611c236fb30caa4f3d48"
+    },
+    {
+      "name": "NHL_TOTAL_MODEL_SPEC_V2.json",
+      "sha256": "ac7618501bd890b76292da9f15c88bd5580b9277e706d1f44adcf6680d6bc8e4"
+    },
+    {
+      "name": "NHL_TOTAL_2025_FROZEN_SCORES_V2.csv",
+      "sha256": "d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3"
+    },
+    {
+      "name": "NHL_DB_CLEAN_REBUILT_2025.csv",
+      "sha256": "9eeb84d9a7a201380aa6118c14bfa03b59330172ee6ddbc351041274c2cb341f"
+    }
+  ],
+  "objective": "Identify how the original V2 adaptive and Poisson probability columns were generated from the original archive inputs and when adaptation begins. Compare historical calibration and error by fixed phase at 6.5.",
+  "releases": "NHL-OU-AUTH-V2-2026-10-07 archived PrevSeasonLeagueDistribution, AdaptiveLeagueDistribution and PoissonNBStructural columns. No V15 substitution. The current Week 8 Structural research lead is a separate release and unchanged.",
+  "populations": "Same 1,398 already inspected 2024-25 outcomes at exact hypothetical 6.5. Training prior uses 1,400 2023-24 games, league dates from Oct 10 2023 through Jun 24 2024. Test Oct 4 2024 through Jun 17 2025. Count one physical game per release and endpoint. 314 Weeks 1–7 regular games, 998 Week 8+ regular games and 86 playoffs. No pricing eligibility. 59 rows include historic quotes, only 25 at the fixed target, and no verified issue clocks. Do not add to existing sampled games.",
+  "chronology": "The archive uses analysis_week groups. All updated groups from 8 onward consume only games ending on earlier league dates. Weeks 1 and 2 share Oct 12 2024 in the archive but both use the original fixed prior without using current-season outcomes. Week 8 begins Nov 22 with previous games ending Nov 21. No official availability clock or issued quote timing is inferred.",
+  "method": [
+    "Use the prior fixed empirical Over 6.5 probability 633/1400. For weeks 1–7, preserve that probability. Infer the pseudo-count once from the first Week 8 archived probability and its preceding 314 decisions, 136 Overs. Reproduce the value for each later week including playoff groups as (current-season Overs from earlier groups + 100 times prior probability) / (current-season games from earlier groups + 100). Require earlier group league dates strictly precede all updated groups.",
+    "Given each stored Poisson mean, independently compute one minus Poisson cumulative probability through six at that mean. This reconstructs the output transform consistent with the archive label. Original Poisson mean generation and model fit remain unverified.",
+    "For each archived model and phase use equal observation weights, binary Over Brier and natural log loss. Report uncertainty as leave-one-archived-week sensitivity for Week 8+ regular season. Earlier historical data were already inspected; no tests of prospective superiority or output selection."
+  ],
+  "metrics": {
+    "rows": 1398,
+    "weeks": [
+      {
+        "week": 1,
+        "start": "2024-10-04",
+        "prior_end": null,
+        "week_games": 24,
+        "prior_games": 0,
+        "prior_overs": 0,
+        "adaptive": 0.4521428571428571
+      },
+      {
+        "week": 2,
+        "start": "2024-10-12",
+        "prior_end": "2024-10-12",
+        "week_games": 49,
+        "prior_games": 24,
+        "prior_overs": 10,
+        "adaptive": 0.4521428571428571
+      },
+      {
+        "week": 3,
+        "start": "2024-10-19",
+        "prior_end": "2024-10-18",
+        "week_games": 43,
+        "prior_games": 73,
+        "prior_overs": 34,
+        "adaptive": 0.4521428571428571
+      },
+      {
+        "week": 4,
+        "start": "2024-10-25",
+        "prior_end": "2024-10-24",
+        "week_games": 50,
+        "prior_games": 116,
+        "prior_overs": 52,
+        "adaptive": 0.4521428571428571
+      },
+      {
+        "week": 5,
+        "start": "2024-11-01",
+        "prior_end": "2024-10-31",
+        "week_games": 52,
+        "prior_games": 166,
+        "prior_overs": 81,
+        "adaptive": 0.4521428571428571
+      },
+      {
+        "week": 6,
+        "start": "2024-11-08",
+        "prior_end": "2024-11-07",
+        "week_games": 47,
+        "prior_games": 218,
+        "prior_overs": 99,
+        "adaptive": 0.4521428571428571
+      },
+      {
+        "week": 7,
+        "start": "2024-11-15",
+        "prior_end": "2024-11-14",
+        "week_games": 49,
+        "prior_games": 265,
+        "prior_overs": 120,
+        "adaptive": 0.4521428571428571
+      },
+      {
+        "week": 8,
+        "start": "2024-11-22",
+        "prior_end": "2024-11-21",
+        "week_games": 46,
+        "prior_games": 314,
+        "prior_overs": 136,
+        "adaptive": 0.43771566597653555
+      },
+      {
+        "week": 9,
+        "start": "2024-11-29",
+        "prior_end": "2024-11-27",
+        "week_games": 57,
+        "prior_games": 360,
+        "prior_overs": 158,
+        "adaptive": 0.44177018633540377
+      },
+      {
+        "week": 10,
+        "start": "2024-12-06",
+        "prior_end": "2024-12-05",
+        "week_games": 54,
+        "prior_games": 417,
+        "prior_overs": 184,
+        "adaptive": 0.44335451782260293
+      },
+      {
+        "week": 11,
+        "start": "2024-12-13",
+        "prior_end": "2024-12-12",
+        "week_games": 48,
+        "prior_games": 471,
+        "prior_overs": 203,
+        "adaptive": 0.434701025769327
+      },
+      {
+        "week": 12,
+        "start": "2024-12-20",
+        "prior_end": "2024-12-19",
+        "week_games": 37,
+        "prior_games": 519,
+        "prior_overs": 219,
+        "adaptive": 0.42684052619432267
+      },
+      {
+        "week": 13,
+        "start": "2024-12-27",
+        "prior_end": "2024-12-23",
+        "week_games": 57,
+        "prior_games": 556,
+        "prior_overs": 235,
+        "adaptive": 0.42715592334494773
+      },
+      {
+        "week": 14,
+        "start": "2025-01-03",
+        "prior_end": "2025-01-02",
+        "week_games": 49,
+        "prior_games": 613,
+        "prior_overs": 262,
+        "adaptive": 0.4308755760368664
+      },
+      {
+        "week": 15,
+        "start": "2025-01-10",
+        "prior_end": "2025-01-09",
+        "week_games": 56,
+        "prior_games": 662,
+        "prior_overs": 279,
+        "adaptive": 0.4254780652418448
+      },
+      {
+        "week": 16,
+        "start": "2025-01-17",
+        "prior_end": "2025-01-16",
+        "week_games": 52,
+        "prior_games": 718,
+        "prior_overs": 299,
+        "adaptive": 0.42079986028641286
+      },
+      {
+        "week": 17,
+        "start": "2025-01-24",
+        "prior_end": "2025-01-23",
+        "week_games": 50,
+        "prior_games": 770,
+        "prior_overs": 319,
+        "adaptive": 0.41863711001642034
+      },
+      {
+        "week": 18,
+        "start": "2025-01-31",
+        "prior_end": "2025-01-30",
+        "week_games": 49,
+        "prior_games": 820,
+        "prior_overs": 337,
+        "adaptive": 0.4154503105590062
+      },
+      {
+        "week": 19,
+        "start": "2025-02-07",
+        "prior_end": "2025-02-06",
+        "week_games": 21,
+        "prior_games": 869,
+        "prior_overs": 354,
+        "adaptive": 0.4119858469703671
+      },
+      {
+        "week": 21,
+        "start": "2025-02-22",
+        "prior_end": "2025-02-09",
+        "week_games": 53,
+        "prior_games": 890,
+        "prior_overs": 368,
+        "adaptive": 0.4173881673881674
+      },
+      {
+        "week": 22,
+        "start": "2025-02-28",
+        "prior_end": "2025-02-27",
+        "week_games": 52,
+        "prior_games": 943,
+        "prior_overs": 395,
+        "adaptive": 0.4220654704834954
+      },
+      {
+        "week": 23,
+        "start": "2025-03-07",
+        "prior_end": "2025-03-06",
+        "week_games": 52,
+        "prior_games": 995,
+        "prior_overs": 418,
+        "adaptive": 0.42302674494455317
+      },
+      {
+        "week": 24,
+        "start": "2025-03-14",
+        "prior_end": "2025-03-13",
+        "week_games": 54,
+        "prior_games": 1047,
+        "prior_overs": 437,
+        "adaptive": 0.4204135010586624
+      },
+      {
+        "week": 25,
+        "start": "2025-03-21",
+        "prior_end": "2025-03-20",
+        "week_games": 50,
+        "prior_games": 1101,
+        "prior_overs": 455,
+        "adaptive": 0.4164981562983228
+      },
+      {
+        "week": 26,
+        "start": "2025-03-28",
+        "prior_end": "2025-03-27",
+        "week_games": 53,
+        "prior_games": 1151,
+        "prior_overs": 488,
+        "adaptive": 0.4262304442160557
+      },
+      {
+        "week": 27,
+        "start": "2025-04-04",
+        "prior_end": "2025-04-03",
+        "week_games": 54,
+        "prior_games": 1204,
+        "prior_overs": 506,
+        "adaptive": 0.4227103418054338
+      },
+      {
+        "week": 28,
+        "start": "2025-04-11",
+        "prior_end": "2025-04-10",
+        "week_games": 54,
+        "prior_games": 1258,
+        "prior_overs": 527,
+        "adaptive": 0.421365453397854
+      },
+      {
+        "week": 91,
+        "start": "2025-04-19",
+        "prior_end": "2025-04-17",
+        "week_games": 47,
+        "prior_games": 1312,
+        "prior_overs": 555,
+        "adaptive": 0.4250809388911372
+      },
+      {
+        "week": 92,
+        "start": "2025-05-05",
+        "prior_end": "2025-05-04",
+        "week_games": 23,
+        "prior_games": 1359,
+        "prior_overs": 579,
+        "adaptive": 0.42783707040047
+      },
+      {
+        "week": 93,
+        "start": "2025-05-20",
+        "prior_end": "2025-05-18",
+        "week_games": 10,
+        "prior_games": 1382,
+        "prior_overs": 588,
+        "adaptive": 0.4272700983227299
+      },
+      {
+        "week": 94,
+        "start": "2025-06-04",
+        "prior_end": "2025-05-29",
+        "week_games": 6,
+        "prior_games": 1392,
+        "prior_overs": 594,
+        "adaptive": 0.42842780543852926
+      }
+    ],
+    "regular8_weeks": 20,
+    "shadow_max_absolute_diff": [
+      0,
+      6.106226635438361e-16
+    ],
+    "week8": {
+      "week": 8,
+      "first": "2024-11-22",
+      "n": 314,
+      "overs": 136,
+      "original": 0.43771566597653555,
+      "implied_prior_weight": 100.00000000000033
+    },
+    "metrics": {
+      "all": {
+        "games": 1398,
+        "overs": 599,
+        "fixed": {
+          "brier": 0.24544379069224254,
+          "log_loss": 0.6840138266499887,
+          "mean": 0.4521428571428571
+        },
+        "adaptive": {
+          "brier": 0.24528140362920958,
+          "log_loss": 0.6836915950901153,
+          "mean": 0.431634181552379
+        },
+        "poisson": {
+          "brier": 0.24509902308662093,
+          "log_loss": 0.6833408596948256,
+          "mean": 0.4225158061194018
+        }
+      },
+      "weeks1_7": {
+        "games": 314,
+        "overs": 136,
+        "fixed": {
+          "brier": 0.24588903223709865,
+          "log_loss": 0.6849070440906764,
+          "mean": 0.45214285714285707
+        },
+        "adaptive": {
+          "brier": 0.24588903223709865,
+          "log_loss": 0.6849070440906764,
+          "mean": 0.45214285714285707
+        },
+        "poisson": {
+          "brier": 0.2446064088863284,
+          "log_loss": 0.6823019874537639,
+          "mean": 0.4130761425839224
+        }
+      },
+      "regular_week8_on": {
+        "games": 998,
+        "overs": 419,
+        "fixed": {
+          "brier": 0.24461781828964047,
+          "log_loss": 0.6823568093207337,
+          "mean": 0.4521428571428571
+        },
+        "adaptive": {
+          "brier": 0.2440693230202166,
+          "log_loss": 0.6812533464498817,
+          "mean": 0.4256406854753667
+        },
+        "poisson": {
+          "brier": 0.24360579339190852,
+          "log_loss": 0.6802907654944282,
+          "mean": 0.42792764029477875
+        }
+      },
+      "playoffs": {
+        "games": 86,
+        "overs": 44,
+        "fixed": {
+          "brier": 0.2534032629330802,
+          "log_loss": 0.6999816524432511,
+          "mean": 0.45214285714285707
+        },
+        "adaptive": {
+          "brier": 0.25712862531406777,
+          "log_loss": 0.7075488178433361,
+          "mean": 0.42630609956921783
+        },
+        "poisson": {
+          "brier": 0.2642260474379564,
+          "log_loss": 0.7225292305749417,
+          "mean": 0.3941791066207323
+        }
+      },
+      "week8_only": {
+        "games": 46,
+        "overs": 22,
+        "fixed": {
+          "brier": 0.25020956078083406,
+          "log_loss": 0.6935746347340886,
+          "mean": 0.4521428571428571
+        },
+        "adaptive": {
+          "brier": 0.2511713237419872,
+          "log_loss": 0.6955223772821887,
+          "mean": 0.43771566597653555
+        },
+        "poisson": {
+          "brier": 0.2528452682385704,
+          "log_loss": 0.6990598998244064,
+          "mean": 0.41502438859419144
+        }
+      }
+    },
+    "leave_week_without_deltas": [
+      [
+        8,
+        -0.001250895065465163,
+        -0.00243091799664652
+      ],
+      [
+        9,
+        -0.0011936585303726766,
+        -0.0021523630851535414
+      ],
+      [
+        10,
+        -0.0009716176176031155,
+        -0.0021378827930375044
+      ],
+      [
+        11,
+        -0.0007661105790379708,
+        -0.0015810478812333661
+      ],
+      [
+        12,
+        -0.0011181284592368668,
+        -0.001695804035344306
+      ],
+      [
+        13,
+        -0.0013796080264936172,
+        -0.0025394090529186064
+      ],
+      [
+        14,
+        -0.000739295482661606,
+        -0.0016861105459484715
+      ],
+      [
+        15,
+        -0.000643416226877358,
+        -0.0018962519193087557
+      ],
+      [
+        16,
+        -0.0008010576174245498,
+        -0.0018785249982603558
+      ],
+      [
+        17,
+        -0.0006198355091086016,
+        -0.0014716849611138283
+      ],
+      [
+        18,
+        -0.0004906033904236162,
+        -0.001192199982872011
+      ],
+      [
+        19,
+        -0.0019531519135128628,
+        -0.0028054790098797078
+      ],
+      [
+        21,
+        -0.0017582922610457352,
+        -0.00259126381004271
+      ],
+      [
+        22,
+        -0.0011993543266634044,
+        -0.0017340959508999054
+      ],
+      [
+        23,
+        -0.0006946768295570394,
+        -0.0020232426034917372
+      ],
+      [
+        24,
+        -0.0004068994333861209,
+        -0.001296560420090187
+      ],
+      [
+        25,
+        -0.002889796540397005,
+        -0.0034076357524739365
+      ],
+      [
+        26,
+        -0.0005779003150307993,
+        -0.001769450544461204
+      ],
+      [
+        27,
+        -0.0008346514404101724,
+        -0.0020489035126542987
+      ],
+      [
+        28,
+        -0.00175224659586537,
+        -0.0029686991849646738
+      ]
+    ],
+    "overlap": [
+      {
+        "week": 2,
+        "day": "2024-10-12",
+        "previous_end": "2024-10-12"
+      }
+    ],
+    "checksum_input": "d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3"
+  },
+  "interpretation": "Exact adaptive probability parity and maximum Poisson transform discrepancy 6.11e-16. At first Week 8, adaptive drops from 45.2143% to 43.7716% (46 games). Both adaptive and Poisson probabilities reduce mean historical log loss across the 998 later regular games. All 20 week omissions retain the direction in these retrospective data. Both variants have higher loss than fixed in first Week 8 alone and in the 86 playoff games. This records model and phase sensitivity. No recommendation to change the current lead.",
+  "coverage_today": {
+    "watch_utc": "2026-12-29T12:56:50.690990+00:00",
+    "scheduled": 11,
+    "native": 0,
+    "first_start_ct": "18:00",
+    "earlier_native": [
+      5,
+      41
+    ],
+    "earlier_exact65": 4
+  },
+  "plan": {
+    "A3_12": "V2 archived probabilities and first Week 8 adaptive transition independently recovered. Original Poisson mean generation and issued chronology unavailable. Recover originally issued December 15/16 Week 8 and December 21 feature bytes. 0/11 verified December 29 native pairs at 06:56:50 CT. January 17 and February 14 native endpoints remain sealed."
+  },
+  "unavailable": "No new forecast issue-time evidence, price-dependent performance, prospective calibration, return, cash or synchronization results. A4 and A5 remain independently gated.",
+  "next": "Prioritize December 29 native pregame exact-line receipts and the official starts/finals for the frozen external set. Recover original versions only from verified source files. Preserve both endpoints."
+}
