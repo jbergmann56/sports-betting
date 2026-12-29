@@ -1,0 +1,229 @@
+{
+  "certified_untouched": 0,
+  "controls": [
+    "raw_three_route_six_report_flow",
+    "untranslated_candidate_and_lock_wire",
+    "normalized_predictions_from_raw_frozen_fixture",
+    "pending_before_final",
+    "locked_unique_final_join",
+    "independent_scalar_metric_oracle_R3",
+    "independent_scalar_metric_oracle_R4",
+    "all_endpoint_deltas_retained",
+    "fixed_segment_and_calibration_wire",
+    "exact_duplicate_final_counts_once",
+    "independent_same_score_observations_count_once",
+    "conflicting_finals_ungraded",
+    "wrong_physical_final_ungraded",
+    "changed_locked_forecast_rejected",
+    "changed_locked_report_rejected",
+    "changed_decision_receipt_rejected",
+    "outcome_access_at_lock_rejected",
+    "premature_fixed_window_conclusion_rejected",
+    "single_cluster_no_winner",
+    "no_certification_or_promotion",
+    "inputs_unchanged",
+    "raw_source_failure_stays_rejected_in_evaluator",
+    "rejected_source_final_forbidden",
+    "frozen_reference_bytes_unchanged"
+  ],
+  "evidence_class": "SYNTHETIC_INTERFACE_VALIDATION_ONLY",
+  "fictional_closed_decision": "INSUFFICIENT_CLUSTERS",
+  "fictional_decision": "DESCRIPTIVE_ONLY",
+  "fictional_final_scores": {
+    "away": 100,
+    "home": 105
+  },
+  "fictional_graded_games": 1,
+  "fictional_history_rows": 21,
+  "fictional_locked_admitted": 1,
+  "fictional_metrics": {
+    "R3": {
+      "brier": 0.170701517173608,
+      "calibration": [
+        {
+          "home_win_rate": null,
+          "lower": 0.0,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.1
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.1,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.2
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.2,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.3
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.3,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.4
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.4,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.5
+        },
+        {
+          "home_win_rate": 1.0,
+          "lower": 0.5,
+          "mean_p": 0.5868395987348158,
+          "n": 1,
+          "upper": 0.6
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.6,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.7
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.7,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.8
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.8,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.9
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.9,
+          "mean_p": null,
+          "n": 0,
+          "upper": 1.0
+        }
+      ],
+      "fixed_band_ece": 0.41316040126518416,
+      "home_win_rate": 1.0,
+      "log_loss": 0.5330037524836495,
+      "margin_mae": 1.2988641465905477,
+      "mean_p_home": 0.5868395987348158,
+      "n": 1,
+      "total_mae": 7.563862738520697,
+      "total_rmse": 7.563862738520697,
+      "unbounded_log_loss_games": 0
+    },
+    "R4": {
+      "brier": 0.10095641670691721,
+      "calibration": [
+        {
+          "home_win_rate": null,
+          "lower": 0.0,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.1
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.1,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.2
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.2,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.3
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.3,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.4
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.4,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.5
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.5,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.6
+        },
+        {
+          "home_win_rate": 1.0,
+          "lower": 0.6,
+          "mean_p": 0.6822636050010682,
+          "n": 1,
+          "upper": 0.7
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.7,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.8
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.8,
+          "mean_p": null,
+          "n": 0,
+          "upper": 0.9
+        },
+        {
+          "home_win_rate": null,
+          "lower": 0.9,
+          "mean_p": null,
+          "n": 0,
+          "upper": 1.0
+        }
+      ],
+      "fixed_band_ece": 0.3177363949989318,
+      "home_win_rate": 1.0,
+      "log_loss": 0.38233917822048463,
+      "margin_mae": 2.4639245499078415,
+      "mean_p_home": 0.6822636050010682,
+      "n": 1,
+      "total_mae": 7.563862738520697,
+      "total_rmse": 7.563862738520697,
+      "unbounded_log_loss_games": 0
+    },
+    "delta_R3_minus_R4": {
+      "brier": 0.06974510046669077,
+      "log_loss": 0.15066457426316487,
+      "margin_mae": -1.1650604033172938,
+      "total_mae": 0.0,
+      "total_rmse": 0.0
+    }
+  },
+  "fictional_source_routes": 3,
+  "frozen_reference_hashes": {
+    "R3_core": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e",
+    "R4_core": "774d6be233793179e86b8c818108ef0d2bdeb155d96eea0a2b0acde1d1c08864",
+    "config": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+    "correction": "2b9ce96b7f63140468e2e03acecf58dff8080ce553676e4ba0f4e007858e692a"
+  },
+  "generated_reports": 6,
+  "new_bridge_control_groups": 24,
+  "real_admissions": 0,
+  "real_evaluations": 0,
+  "real_target_finals_read": 0,
+  "status": "PASS"
+}
