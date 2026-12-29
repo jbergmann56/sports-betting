@@ -1,0 +1,681 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T20:42:34.080Z",
+  "checkpoint_ct": "2026-12-29 14:42 America/Chicago",
+  "verified_head_before": "9cab694d941c5bc107025fa4b3bb93c88342028f",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "75949f6ff92a2e2ee6c116d6116bf2014f2ec06c",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 NHL individual full-game totals research. A4 and A5 status only.",
+  "objective": "Test whether the fixed Day-0 calculation alone reproduces the two December 15 editions and the five December 21 saved forecast vectors. Test whether changing the saved two-sided market inputs explains every December 15 forecast change at an identical total.",
+  "release": {
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "comparison_baseline": "Earlier December 15 Day-0 saved display compared with later retained native Day-0. The later file is the retained baseline for differences. Structural remains the regular-season Week 8+ lead in separate cross-release research. V15 applies only to game totals and was excluded from this Day-0 replay.",
+    "source_parameters": "Exact controls from the previous archive, grouped into Over and Under by the published total-line definition. k=200 shrinkage. No coefficient optimized using any December 2026 target.",
+    "legacy_read_only": "Inspected an immutable scorer and control file. No runtime code or golden fixture modified."
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec15-partial-edition-1434ct.json",
+      "commit": "9cab694d941c5bc107025fa4b3bb93c88342028f",
+      "sha256": "607c2a763f0da4b1b9ceeb274c1bca9d416fdcdef812551ae69c18228f580d2c"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "9cab694d941c5bc107025fa4b3bb93c88342028f",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "9cab694d941c5bc107025fa4b3bb93c88342028f",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "9cab694d941c5bc107025fa4b3bb93c88342028f",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1331ct.md",
+      "commit": "9cab694d941c5bc107025fa4b3bb93c88342028f",
+      "sha256": "5537d57c82233a1a1a2c5d50eaab657031850abe8da3c96fb9034a14d565929b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-archive-residual-results.md",
+      "commit": "75949f6ff92a2e2ee6c116d6116bf2014f2ec06c",
+      "sha256": "a15cadbfa2253bb795fe2a765b299a6bcebba17dafa21c99faa7096f4deab014"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-schedule-id-protocol.md",
+      "commit": "75949f6ff92a2e2ee6c116d6116bf2014f2ec06c",
+      "sha256": "350e9be896b4a9ee4f6c5ca3ec1e91a06424417c5c608fd6428e7cbafe4eaca9"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "75949f6ff92a2e2ee6c116d6116bf2014f2ec06c",
+      "sha256": "b287dc411211f51dbe1f589f9d2ba8aebf0dbdc03723b41f2f6bf9e74a997658"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T200905Z.csv",
+      "commit": "75949f6ff92a2e2ee6c116d6116bf2014f2ec06c",
+      "sha256": "4eb5b6fcdbf1835fb683fbee50e685494cc8b003b1d2dc934ae85288e0f34599"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_games.csv",
+      "commit": "10c3085b4707ad0928ef67c26098641cfb2b8c07",
+      "sha256": "d3c8781748cff92b0c3e36284ee7c60ffa908fc4b2a12930c1a9d0928e09e9e3"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-original-display-covariate-1423ct.json",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "a740446ea535e6e1763a443018f098838eaa080c48442c406d44c5700df1085a"
+    },
+    {
+      "path": "legacy_models/nhl_day0/day0_production.py",
+      "commit": "75949f6ff92a2e2ee6c116d6116bf2014f2ec06c",
+      "sha256": "ae1f9c5bf3b26deb5b421a235c14bbb28a259429edfa198db422f05265107579"
+    },
+    {
+      "path": "tests/golden/fixtures/NHL_DAY0_20261112/inputs/OBSERVED_PRICE_ALL_CONTROLS.csv",
+      "commit": "75949f6ff92a2e2ee6c116d6116bf2014f2ec06c",
+      "sha256": "4b6119a04f2b4129b4fda4e3511d5c5b3dc9b083ed5368cf2d52c42a28be8b15"
+    }
+  ],
+  "pinned_originals": [
+    {
+      "filename": "NHL_20261215_DAY0_PARTIAL_RESEARCH.json",
+      "utf8_bytes": 164962,
+      "sha256": "a4fcceb14572011cc0e44c72e795f8bcf1db0bdf33cefafa949c2fae580f0d78",
+      "saved_archive_utc": "2026-12-15T16:23:24.424710+00:00"
+    },
+    {
+      "filename": "NHL_Betsheet_2026-12-21.json",
+      "utf8_bytes": 133711,
+      "sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+      "saved_archive_utc": "2026-12-21T16:04:29.373357Z"
+    }
+  ],
+  "population": {
+    "outcomes_read": 0,
+    "unique_target_games": 16,
+    "december_15_unique_games": 11,
+    "december_15_editions": 2,
+    "december_15_exact_line_and_start": 10,
+    "december_15_different_contract_line": 1,
+    "december_21_unique_games": 5,
+    "december_21_editions": 1,
+    "december_21_line_counts": {
+      "6.0": 1,
+      "6.5": 4
+    },
+    "vectors": 27,
+    "new_evaluation_games": 0
+  },
+  "chronology": {
+    "controls_actual_date_bounds": [
+      "2021-10-12",
+      "2024-10-23"
+    ],
+    "controls_season_year_bounds": [
+      2022,
+      2025
+    ],
+    "eligibility": "The frozen code rejects control years after 2025. December sample features and outcomes were not used to estimate offsets. For December 21 keep the recorded feature cutoff exclusive of its NHL league date. The original auxiliary feature file is still missing and was not needed for this market-input-only Day-0 replay.",
+    "december15": {
+      "nhl_league_date": "2026-12-15",
+      "native_run_utc": "2026-12-15T22:26:44.496527+00:00",
+      "library_archive_utc": "2026-12-15T16:23:24.424710+00:00",
+      "first_scheduled_utc": "2026-12-16T00:00:00Z",
+      "archive_seconds_before_first_scheduled": 27395.576,
+      "native_seconds_before_first_scheduled": 5595.504,
+      "native_seconds_after_saved_archive": 21800.072,
+      "feature_cutoff": "Exact partial-export feature cutoff and feature bytes are unavailable. No independent issuance or bookmaker-observation cutoff was verified in this check."
+    },
+    "december21_first_scheduled_utc": "2026-12-21T19:00:00Z",
+    "source_clock_grade": "Archive, native-run and scheduled-start clocks are distinct. Original independently timestamped bookmaker observations and independent forecast issuance are still unavailable."
+  },
+  "method": [
+    "Verify the control file against the December 15 saved provenance SHA-256 before parsing. Aggregate archived training rows labeled OU by frozen bucket and side. For resolved rows calculate sum of outcome less market probability divided by resolved count plus 200. Push frequency uses all rows in the bucket.",
+    "Convert the original saved sides to implied probabilities, normalize proportionally, add the two fixed offsets and clip to [.001,.999]. Renormalize both sides to get conditional direction. At integer totals apply the average training push rate of the two fitted sides. At half totals set push to zero. Multiply each directional conditional probability by one minus the push probability.",
+    "Match NHL game ID, ordered teams, league date, scheduled UTC start, market, exact line and archive edition. For identical totals check the input effect using the linear mapping with no clipping. For the different Tampa Bay–Pittsburgh total report both orders of changing line and saved displayed price. These two decompositions are arithmetic sensitivity checks on hypothetical combinations, not additional observations."
+  ],
+  "accuracy_threshold": 1e-10,
+  "dec15": {
+    "training": {
+      "all_csv_rows": 20470,
+      "ou_sides": 3270,
+      "unique_ou_games": 1635,
+      "season_year_bounds": [
+        2022,
+        2025
+      ],
+      "date_bounds": [
+        "2021-10-12",
+        "2024-10-23"
+      ],
+      "frozen_k": 200,
+      "by_segment": {
+        "over|over_six": {
+          "sides": 651,
+          "pushes": 71,
+          "resolved": 580,
+          "residual": 23.611909814694553,
+          "delta": 0.0302716792496084,
+          "push_rate": 0.10906298003072197
+        },
+        "under|under_six": {
+          "sides": 651,
+          "pushes": 71,
+          "resolved": 580,
+          "residual": -23.61190981469455,
+          "delta": -0.030271679249608396,
+          "push_rate": 0.10906298003072197
+        },
+        "over|over_low_le5.5": {
+          "sides": 507,
+          "pushes": 1,
+          "resolved": 506,
+          "residual": 14.897594464596594,
+          "delta": 0.02110140859008016,
+          "push_rate": 0.0019723865877712033
+        },
+        "under|under_low_le5.5": {
+          "sides": 507,
+          "pushes": 1,
+          "resolved": 506,
+          "residual": -14.897594464596587,
+          "delta": -0.02110140859008015,
+          "push_rate": 0.0019723865877712033
+        },
+        "over|over_high_ge6.5": {
+          "sides": 477,
+          "pushes": 10,
+          "resolved": 467,
+          "residual": -0.10360356982898322,
+          "delta": -0.00015532769089802583,
+          "push_rate": 0.020964360587002098
+        },
+        "under|under_high_ge6.5": {
+          "sides": 477,
+          "pushes": 10,
+          "resolved": 467,
+          "residual": 0.10360356982898927,
+          "delta": 0.00015532769089803488,
+          "push_rate": 0.020964360587002098
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "id": "2026020536",
+        "game": "FLA @ BOS",
+        "native_line": 6,
+        "partial_line": 6,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": true,
+        "market_conditional_over_partial_minus_native": 0,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 4.972405820424797e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": 0,
+        "partial_minus_native_conditional_over": 0,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 0.8909370199692781,
+        "normalized_market_delta_times_slope": 0,
+        "price_then_line": {
+          "price_component_over": 0,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": 0
+        }
+      },
+      {
+        "id": "2026020537",
+        "game": "CGY @ BUF",
+        "native_line": 6.5,
+        "partial_line": 6.5,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": -0.017409376364813767,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 3.913314117198752e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": -0.017409376364813767,
+        "partial_minus_native_conditional_over": -0.017409376364813767,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 1,
+        "normalized_market_delta_times_slope": -0.017409376364813767,
+        "price_then_line": {
+          "price_component_over": -0.017409376364813767,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": -0.017409376364813767
+        }
+      },
+      {
+        "id": "2026020538",
+        "game": "LAK @ DET",
+        "native_line": 6,
+        "partial_line": 6,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": -0.030367446097783135,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 4.996925095923643e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": -0.027055481930436553,
+        "partial_minus_native_conditional_over": -0.03036744609778308,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 0.890937019969278,
+        "normalized_market_delta_times_slope": -0.027055481930436585,
+        "price_then_line": {
+          "price_component_over": -0.027055481930436553,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": -0.027055481930436553
+        }
+      },
+      {
+        "id": "2026020539",
+        "game": "NYR @ NJD",
+        "native_line": 6.5,
+        "partial_line": 6.5,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": -0.01518372304889154,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 9.101941422784421e-12,
+          "partial": 0
+        },
+        "partial_minus_native_over": -0.01518372304889154,
+        "partial_minus_native_conditional_over": -0.01518372304889154,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 1,
+        "normalized_market_delta_times_slope": -0.01518372304889154,
+        "price_then_line": {
+          "price_component_over": -0.01518372304889154,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": -0.01518372304889154
+        }
+      },
+      {
+        "id": "2026020540",
+        "game": "TBL @ PIT",
+        "native_line": 5.5,
+        "partial_line": 6,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": -0.052173170523439505,
+        "both_archived_push_match": false,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 4.8200055058345015e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": -0.09799082870130005,
+        "partial_minus_native_conditional_over": -0.04300289986391126,
+        "partial_minus_native_push": 0.10906298003072197,
+        "fixed_line_slope": 1.0000000000000002,
+        "normalized_market_delta_times_slope": -0.05217317052343952,
+        "price_then_line": {
+          "price_component_over": -0.05217317052343956,
+          "line_component_over": -0.04581765817786049,
+          "price_component_push": 0,
+          "line_component_push": 0.10906298003072197
+        },
+        "line_then_price": {
+          "line_component_over": -0.05150781963279788,
+          "price_component_over": -0.04648300906850217
+        }
+      },
+      {
+        "id": "2026020541",
+        "game": "CAR @ CBJ",
+        "native_line": 6,
+        "partial_line": 6,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": -0.010902862212828102,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 4.972405820424797e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": -0.009713763569032807,
+        "partial_minus_native_conditional_over": -0.010902862212828213,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 0.8909370199692781,
+        "normalized_market_delta_times_slope": -0.009713763569032719,
+        "price_then_line": {
+          "price_component_over": -0.009713763569032807,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": -0.009713763569032807
+        }
+      },
+      {
+        "id": "2026020542",
+        "game": "WPG @ STL",
+        "native_line": 6.5,
+        "partial_line": 6.5,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": 0.006555407385891054,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 2.5680624293755727e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": 0.006555407385891054,
+        "partial_minus_native_conditional_over": 0.006555407385891054,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 1,
+        "normalized_market_delta_times_slope": 0.006555407385891054,
+        "price_then_line": {
+          "price_component_over": 0.006555407385891054,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": 0.006555407385891054
+        }
+      },
+      {
+        "id": "2026020543",
+        "game": "SEA @ NSH",
+        "native_line": 6.5,
+        "partial_line": 6.5,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": -0.01518372304889154,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 9.101941422784421e-12,
+          "partial": 0
+        },
+        "partial_minus_native_over": -0.01518372304889154,
+        "partial_minus_native_conditional_over": -0.01518372304889154,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 1,
+        "normalized_market_delta_times_slope": -0.01518372304889154,
+        "price_then_line": {
+          "price_component_over": -0.01518372304889154,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": -0.01518372304889154
+        }
+      },
+      {
+        "id": "2026020544",
+        "game": "TOR @ MIN",
+        "native_line": 6,
+        "partial_line": 6,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": 0.0043297540699688275,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 3.072196663733706e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": 0.003857538188297871,
+        "partial_minus_native_conditional_over": 0.0043297540699688275,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 0.890937019969278,
+        "normalized_market_delta_times_slope": 0.00385753818829788,
+        "price_then_line": {
+          "price_component_over": 0.003857538188297871,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": 0.003857538188297871
+        }
+      },
+      {
+        "id": "2026020545",
+        "game": "NYI @ UTA",
+        "native_line": 6,
+        "partial_line": 6,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": true,
+        "market_conditional_over_partial_minus_native": 0,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 4.996925095923643e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": 0,
+        "partial_minus_native_conditional_over": 0,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 0.890937019969278,
+        "normalized_market_delta_times_slope": 0,
+        "price_then_line": {
+          "price_component_over": 0,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": 0
+        }
+      },
+      {
+        "id": "2026020546",
+        "game": "WSH @ DAL",
+        "native_line": 6,
+        "partial_line": 6,
+        "schedule_matches": true,
+        "quotes_match_raw_pair": false,
+        "market_conditional_over_partial_minus_native": 0.010904894248433772,
+        "both_archived_push_match": true,
+        "computed_no_clip": true,
+        "replay_errors": {
+          "native": 3.072196663733706e-11,
+          "partial": 0
+        },
+        "partial_minus_native_over": 0.00971557398477968,
+        "partial_minus_native_conditional_over": 0.010904894248433772,
+        "partial_minus_native_push": 0,
+        "fixed_line_slope": 0.890937019969278,
+        "normalized_market_delta_times_slope": 0.009715573984779704,
+        "price_then_line": {
+          "price_component_over": 0.00971557398477968,
+          "line_component_over": 0,
+          "price_component_push": 0,
+          "line_component_push": 0
+        },
+        "line_then_price": {
+          "line_component_over": 0,
+          "price_component_over": 0.00971557398477968
+        }
+      }
+    ],
+    "matched_exact_line": 10,
+    "raw_pair_unchanged": 2,
+    "raw_pair_changed": 8,
+    "no_vig_changed": 8,
+    "partial_full_fit_max": 0,
+    "native_full_fit_max": 4.996925095923643e-11,
+    "max_same_line_attribution_residual": 8.847089727481716e-17,
+    "max_same_line_push_change": 0,
+    "edition_lines": [
+      {
+        "line": 6,
+        "n": 6,
+        "scale": 0.8909370199692781
+      },
+      {
+        "line": 6.5,
+        "n": 4,
+        "scale": 1
+      }
+    ],
+    "prices_clipped": 0
+  },
+  "dec21": {
+    "unique_games": 5,
+    "vector_agreement_1e10": 5,
+    "max_abs": 1.1102230246251565e-16,
+    "records": [
+      {
+        "id": "2026020585",
+        "game": "WSH @ TOR",
+        "line": 6.5,
+        "max_abs": 0,
+        "delta": {
+          "over": 0,
+          "push": 0,
+          "under": 0
+        }
+      },
+      {
+        "id": "2026020587",
+        "game": "CBJ @ PHI",
+        "line": 6,
+        "max_abs": 1.1102230246251565e-16,
+        "delta": {
+          "over": 1.1102230246251565e-16,
+          "push": 0,
+          "under": -1.1102230246251565e-16
+        }
+      },
+      {
+        "id": "2026020586",
+        "game": "STL @ FLA",
+        "line": 6.5,
+        "max_abs": 0,
+        "delta": {
+          "over": 0,
+          "push": 0,
+          "under": 0
+        }
+      },
+      {
+        "id": "2026020588",
+        "game": "UTA @ VAN",
+        "line": 6.5,
+        "max_abs": 1.1102230246251565e-16,
+        "delta": {
+          "over": 0,
+          "push": 0,
+          "under": 1.1102230246251565e-16
+        }
+      },
+      {
+        "id": "2026020589",
+        "game": "CAR @ VGK",
+        "line": 6.5,
+        "max_abs": 0,
+        "delta": {
+          "over": 0,
+          "push": 0,
+          "under": 0
+        }
+      }
+    ]
+  },
+  "numerical_summary": {
+    "exact_line_price_input_changes": 8,
+    "exact_line_constant_push_max": 0,
+    "exact_line_attribution_residual_max": 8.847089727481716e-17,
+    "dec15_later_ledger_print_precision_max": 4.996925095923643e-11,
+    "dec15_first_edition_max": 0,
+    "dec21_max": 1.1102230246251565e-16,
+    "changed_line_example": {
+      "id": "2026020540",
+      "line_change_native_to_partial": [
+        5.5,
+        6
+      ],
+      "partial_minus_native_over": -0.09799082870130005,
+      "partial_minus_native_push": 0.10906298003072197,
+      "warning": "Distinct contracts, excluded from the same-line differences."
+    }
+  },
+  "uncertainty": {
+    "bounds": "These are deterministic finite-file checks. Sampling intervals and model error metrics are unavailable here.",
+    "descriptive": "Fixed formula reproduces the retained forecasts. At the same line all changes are algebraically accounted for by the saved market-input change.",
+    "retrospective": "The calculation confirms that the two December 15 editions must remain distinct even when the exact line matches. It verifies December 21 Day-0 output parity. It says nothing about Week 8 or V15 input equivalence.",
+    "out_of_sample": "No new score or calibration statistic.",
+    "prospective": "No native holdout outcomes seen. No performance estimate.",
+    "actual_cash": "Unavailable and outside the research scope.",
+    "pricing": "Saved displayed inputs support computational parity. No verified original bookmaker observation time, pricing-dependent performance or independently timed pre-quote delivery established."
+  },
+  "independent_reference": "PR #80 cross-check added 522 unlinked historical schedule IDs outside this target sample. No new price or forecast evidence was approved there. PR #94 checked for status only.",
+  "validation": {
+    "controls_hash_matches_archive": true,
+    "day0_vectors_within_tolerance": 27,
+    "dec15_same_line_start_join": 10,
+    "dec15_line_mismatch": 1,
+    "dec21_matches": 5,
+    "paired_push_consistency": true,
+    "code_unchanged": true,
+    "targets_with_clipped_conditional_inputs": 0
+  },
+  "plan_update": {
+    "A3_originals": "Day-0 computational parity verified on both December 15 editions and December 21. Keep original December 15–16 Week 8 files, exact original December 21 feature member, bookmaker observations and independent delivery clocks open.",
+    "A3_external": "December 26–28 external panel graded 25/25 in the previous close. December 21 games 2026020588 and 2026020589 were covered in the separate external analysis, with no new scored rows here. Await actual starts and accepted finals for the frozen December 29 publisher panel.",
+    "A3_native": "Keep January 17 ordered and February 14 exact 6.5 endpoints sealed. Capture official start status as eligible and preserve the frozen evidence.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "Check verified actual start timing at or after 18:00 CT for the frozen December 29 slate, and recover exact original archive members if new source evidence appears. Grade the separate external panel only once official finals pass its full coverage rules."
+  },
+  "evidence_accounting": {
+    "night_20261228_remotely_verified_slots": 9,
+    "preceding_dec28_06ct_receipt": "Missing",
+    "this_run_new_slots": 0,
+    "this_run_new_games": 0
+  },
+  "delivery": "One additive research checkpoint. Verify exact bytes, key and scope at remote branch and track CI separately.",
+  "commits_ahead_before": 187
+}
