@@ -198,6 +198,8 @@
   "new_scoring": 0,
   "actual_cash_PnL": null,
   "exact_GitHub_source_repeat": true,
+  "private_selection_reconstructable_from_original_pinned_CSVs": true,
+  "final_code_commit": "eec384f4460089c4f62c994a5d1fd30defa4ee51",
   "selection_commit": "50edc0cd155c9a366c04981a1e0453e79688c000",
   "source_admission_commit": "de1aafb015e9745e7f93e8c4e0feac5c34b8a996",
   "new_final_source_commit": "01631c76f15a0ca579fc1e3e838484a85aa6e65b"
