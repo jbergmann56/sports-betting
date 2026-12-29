@@ -4,15 +4,20 @@
   "run_kind": "MANUAL_CONNECTED_REVIEW_AFTER_3AM",
   "specification_commit": "c022e589cb04cc455e529e8d66ca784b40480c25",
   "implementation_status": "NOT_IMPLEMENTED",
-  "execution_status": "NOT_RUN_EXECUTOR_OFFLINE",
+  "execution_status": "PARTIAL_FOUNDATION_ONLY_FULL_COMPOSITION_NOT_RUN",
   "new_python_test_groups_passed": 0,
   "proposed_acceptance_cases": [
     {
       "id": "MC-01",
       "title": "All-ESPN compatibility",
       "required_observation": "Refactored producer reproduces the existing history proof/assertion semantics on unchanged supported synthetic input; relevant 81-group regression passes after implementation changes.",
-      "status": "NOT_RUN",
-      "execution_evidence": null
+      "status": "FOUNDATION_VERIFIED_COMPOSITION_PENDING",
+      "execution_evidence": {
+        "scope": "source helper/public compatibility only; full mixed producer not run",
+        "scheduled_slot": "2026-12-29T04:00:00-06:00",
+        "source_commit": "79d08483f09799ab0ad5b85e2e72a253f0357bef",
+        "tests_commit": "8baa5b0e0cf5b9bdd48afb60bb2d51046ece0105"
+      }
     },
     {
       "id": "MC-02",
@@ -60,8 +65,13 @@
       "id": "MC-08",
       "title": "Original history pin",
       "required_observation": "Full mixed-history SHA/path must match selected snapshot input; an ESPN-only subset with a recomputed hash cannot masquerade as the original artifact.",
-      "status": "NOT_RUN",
-      "execution_evidence": null
+      "status": "FOUNDATION_VERIFIED_COMPOSITION_PENDING",
+      "execution_evidence": {
+        "scope": "source helper/public compatibility only; full mixed producer not run",
+        "scheduled_slot": "2026-12-29T04:00:00-06:00",
+        "source_commit": "79d08483f09799ab0ad5b85e2e72a253f0357bef",
+        "tests_commit": "8baa5b0e0cf5b9bdd48afb60bb2d51046ece0105"
+      }
     },
     {
       "id": "MC-09",
@@ -219,5 +229,16 @@
   "new_model_evaluations": 0,
   "new_history_reports": 0,
   "new_admissions": 0,
-  "certified_untouched": 0
+  "certified_untouched": 0,
+  "executor_recovered_at": "2026-12-29T03:57:54-06:00",
+  "slot04_foundation": {
+    "history_source_commit": "79d08483f09799ab0ad5b85e2e72a253f0357bef",
+    "new_test_commit": "8baa5b0e0cf5b9bdd48afb60bb2d51046ece0105",
+    "new_subset_groups": 24,
+    "public_baseline_byte_equality_groups": 1,
+    "history_regression_groups": 81,
+    "flow_regression_groups": 47,
+    "exact_source_modules": 22,
+    "full_composition_cases_passed": 0
+  }
 }
