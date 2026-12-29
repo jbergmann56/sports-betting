@@ -1,0 +1,118 @@
+{
+  "night": "20261228",
+  "slot": "2026-12-28 22:00 America/Chicago",
+  "plan_item": "N28-01",
+  "evidence_class": "Library search metadata only",
+  "queries": [
+    {
+      "id": 1,
+      "query": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+      "top_k": 100,
+      "results": 11,
+      "next_cursor": null,
+      "warnings": []
+    },
+    {
+      "id": 2,
+      "query": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+      "top_k": 100,
+      "results": 3,
+      "next_cursor": null,
+      "warnings": []
+    },
+    {
+      "id": 3,
+      "query": "NBA V27 training split execution",
+      "top_k": 100,
+      "results": 39,
+      "next_cursor": null,
+      "warnings": []
+    },
+    {
+      "id": 4,
+      "query": "NBA V27 fold membership fit cutoff",
+      "top_k": 100,
+      "results": 39,
+      "next_cursor": null,
+      "warnings": []
+    }
+  ],
+  "total_returned": 92,
+  "distinct_returned": 60,
+  "candidates": [
+    {
+      "name": "NBA_V27_2026_10_24_PREGAME_FREEZE_MANIFEST.json",
+      "bytes": 1307,
+      "created_at": "2026-10-24T14:49:47.982472Z",
+      "version": "1",
+      "content_sha256": null,
+      "content_read": false,
+      "query_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "NBA_V27_1_RETROSPECTIVE_REPLAY_MANIFEST.json",
+      "bytes": 624,
+      "created_at": "2026-10-24T13:05:19.713267Z",
+      "version": "1",
+      "content_sha256": null,
+      "content_read": false,
+      "query_indices": [
+        1
+      ]
+    },
+    {
+      "name": "NBA_V27_1_REMEDIATION_MANIFEST.json",
+      "bytes": 1704,
+      "created_at": "2026-10-24T13:13:25.510445Z",
+      "version": "1",
+      "content_sha256": null,
+      "content_read": false,
+      "query_indices": [
+        1
+      ]
+    },
+    {
+      "name": "NBA_V27_1_RECOVERY_FINDINGS.json",
+      "bytes": 762,
+      "created_at": "2026-10-24T13:03:19.941559Z",
+      "version": "1",
+      "content_sha256": null,
+      "content_read": false,
+      "query_indices": [
+        4
+      ]
+    },
+    {
+      "name": "nba_v27_1_independent_wf.py",
+      "bytes": 16781,
+      "created_at": "2026-10-24T14:08:38.363798Z",
+      "version": "1",
+      "content_sha256": null,
+      "content_read": false,
+      "query_indices": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "nba_v27_1_recovery_audit.py",
+      "bytes": 2983,
+      "created_at": "2026-10-24T13:03:22.266579Z",
+      "version": "1",
+      "content_sha256": null,
+      "content_read": false,
+      "query_indices": [
+        4
+      ]
+    }
+  ],
+  "selected_candidates": 6,
+  "new_verified_execution_receipts": 0,
+  "new_evaluations": 0,
+  "new_certified_oos": 0,
+  "scope_limit": "Ranked indexed retrieval. No universal absence conclusion. Hash query matches do not prove exact source hash in file.",
+  "next": "N28-02, original pregame freeze manifest metadata/schema with predeclared fields, no source execution or operational values"
+}
