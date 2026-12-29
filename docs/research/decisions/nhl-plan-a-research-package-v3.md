@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Early-season team inputs.** [Checked 288 short-history games and 251 historical price snapshots](2026-12-29-nhl-short-history-results.md). Both prior-season variants reversed direction by season. [Design](2026-12-29-nhl-short-history-protocol.md). The October 6 form field uses the prior regular season in weeks 1-7. It cannot supply the missing October 7 definition.
+
 - **Opener treatment.** [V2 and V15 dependencies and training comparison](2026-12-29-nhl-opener-results.md) under the [fixed design](2026-12-29-nhl-opener-protocol.md). Verified all 264 snapshots. The 147 eligible games had full histories. Excluding opener training rows showed no advantage. No change to authority.
 
 - **Season boundaries.** [Reproduced V13 history inputs](2026-12-29-nhl-v13-window-results.md) under the [window design](2026-12-29-nhl-v13-window-protocol.md). Prior-season carryover changed combined five-game goals allowed by 1.81 goals on average on two short-window selections. No forecast or tier change.

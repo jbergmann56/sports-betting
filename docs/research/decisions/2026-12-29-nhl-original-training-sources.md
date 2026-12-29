@@ -127,3 +127,7 @@ The Gambling cleanup chat lists NHL_DB_Gamble91.xlsx. [Traced the original rows 
 ## October 7 V2 distribution and October 22 V15 scoring boundary
 
 [Original inputs, V15 daily history guard and alternate quotes](2026-12-29-nhl-opener-results.md). The three original conversations informed source selection. The archived scorer requires each team to have a result in supplied history. The binary training transform used medians on 81 games. Expanding the search to all 264 totals snapshots found 20 games with an exact V2 price pair, nine at 6.5. The earlier selected-quote counts were ten and three. No forecast timestamp was recovered.
+
+## October 6 segment features versus the October 7 proposal
+
+[Traced 4,198 games to the original segment source and 251 dated price observations](2026-12-29-nhl-short-history-results.md). The early form_net_diff uses prior regular-season team means. In the three later seasons the archive has no direct blended-total field. Neither the October 6 gap nor the prior-season difference is verified as the intended v0.1 input. The separately named early-season models have no authority.
