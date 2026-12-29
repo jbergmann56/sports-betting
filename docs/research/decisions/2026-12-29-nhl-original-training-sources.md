@@ -135,3 +135,7 @@ The Gambling cleanup chat lists NHL_DB_Gamble91.xlsx. [Traced the original rows 
 ## Expected total and gap recovered from the October 6-7 messages
 
 [Gap arithmetic, source message digests and independent history verification](2026-12-29-nhl-october-expected.md). The earlier package's fitted score forecast cannot replace this expected total. Preserve the distinction between the explicitly defined gap, the separately named blended-total condition, and the unverified v0.1 dispatcher. [Tie analysis](2026-12-29-nhl-tie-offset-results.md) uses separate season-forward fits.
+
+## October 6-7 pregame form and rest
+
+[Source chronology and field audit](2026-12-29-nhl-october-rest.md) cross-checks the original Gambling dataset, model and betsheet discussions against both club schedules and three master/base records. Use the original source weeks. Keep the model's filled opener fields distinct from the raw missing flags. The later proposed segment rules do not resolve that choice. [Regulation scoring distribution](2026-12-29-nhl-regulation-shape-results.md) retains the same historical validation labels.

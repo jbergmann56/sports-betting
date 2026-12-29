@@ -393,3 +393,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Tested prior-season carryover in 288 early games and reconciled archived net scoring and price records](decisions/2026-12-29-nhl-short-history-results.md). No promotion or v0.1 substitution. [Fixed comparison](decisions/2026-12-29-nhl-short-history-protocol.md).
 
 [Recovered the original expected-total gap and verified 2,958 historical inputs](decisions/2026-12-29-nhl-october-expected.md). [Calibrated regulation ties across 2,798 games](decisions/2026-12-29-nhl-tie-offset-results.md) under the [fixed design](decisions/2026-12-29-nhl-tie-offset-protocol.md). No promotion or v0.1 replay.
+
+[Verified early rest and rolling history on 3,936 team records](decisions/2026-12-29-nhl-october-rest.md). [Tested prior-season regulation scoring frequencies](decisions/2026-12-29-nhl-regulation-shape-results.md) using the [fixed design](decisions/2026-12-29-nhl-regulation-shape-protocol.md). No reliable improvement. Keep v0.1 blocked and Day-0 unchanged.

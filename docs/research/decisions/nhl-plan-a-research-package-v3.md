@@ -37,6 +37,9 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Early PL evidence.** [October 6-7 definition history and 3,936 team records](2026-12-29-nhl-october-rest.md). The older default on 159 openers does not authorize a v0.1 fallback.
+- **Goal distribution.** [Season-forward regulation count results](2026-12-29-nhl-regulation-shape-results.md) and [design](2026-12-29-nhl-regulation-shape-protocol.md). No reliable gain at 163 posted totals. Check mean bias separately.
+
 - **Dated gap calculation.** [October 6-7 source messages and 2,958-game verification](2026-12-29-nhl-october-expected.md). The gap uses ten-game GF and GA. No registry replay or assumption about the third condition.
 - **Regulation ties.** [Season-forward calibration](2026-12-29-nhl-tie-offset-results.md) improved tie Brier, with no reliable gain for posted totals. [Fixed design](2026-12-29-nhl-tie-offset-protocol.md). No promotion.
 
