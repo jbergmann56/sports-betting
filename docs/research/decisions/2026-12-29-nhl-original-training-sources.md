@@ -275,3 +275,7 @@ Revisited Gambling's Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model
 ## December 29, V1 historical release
 
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The October 7 [PL V1 release](2026-12-29-nhl-pl-v1-results.md) identifies Anchor as its home minus 1.5 probability champion after the 2023 specification season and 2024 forward gate. Reconciled the 2025 historical test against the original research archive and the later V9 copy. The 59 games with source weeks are distinct from the 12 workbook PL price pairs. The archived V2 and V3 comparisons and the later Day-0 designation remain separate.
+
+## December 29, V1 forecast comparison
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27) for the [PL V1 comparison](2026-12-29-nhl-pl-v1-validation-results.md). Retained the original 2023 specification, 2024 validation and 2025 historical test roles from the walk-forward data and original October 7 release. The comparison uses native Anchor, OffsetLinear and GradientResidual forecasts for the home minus 1.5 outcome. Only 95 of the 2,798 games also matched selected Bovada lines and passed timing checks. Issuance remains unverified.
