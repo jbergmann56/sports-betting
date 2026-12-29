@@ -313,3 +313,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reproduce V15 Count V6 training, isolate the inspected seasonal sample](decisions/2026-12-29-nhl-v15-count-training.md) and [freeze the season-forward structural comparison](decisions/2026-12-29-nhl-count-forward-protocol.md).
 
 [Compare two structural totals training windows at verified Bovada lines](decisions/2026-12-29-nhl-count-forward-results.md) and [fix the full-schedule count calibration checks](decisions/2026-12-29-nhl-count-distribution-protocol.md).
+
+[Verify 4,198 historical count forecasts per model](decisions/2026-12-29-nhl-count-distribution-results.md) and [fix the tie adjustment comparison](decisions/2026-12-29-nhl-count-tie-protocol.md).

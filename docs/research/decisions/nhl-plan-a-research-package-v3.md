@@ -31,6 +31,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Full-schedule goal counts.** [Reproduced 4,198 forecasts per method](2026-12-29-nhl-count-distribution-results.md) and checked 175 overlap games. Both methods overpredict six goals and underpredict seven in 2024 and 2025. The [tie adjustment protocol](2026-12-29-nhl-count-tie-protocol.md) preserves the mean and tests final-count calibration separately.
+
 - **Structural totals.** [Season-forward results](2026-12-29-nhl-count-forward-results.md) on 156 decisive games in 19 calendar weeks give log loss of 0.69526 for market, 0.69601 expanding and 0.69791 prior-season. No reliable gain. [Full-schedule follow-up](2026-12-29-nhl-count-distribution-protocol.md) fixed before comparison.
 
 - **V15 Count V6 training.** [All slopes and intercept reproduced](2026-12-29-nhl-v15-count-training.md) from season ends 2022 through 2025. Do not count 2025 as independent for this final binary. The 2,621-game seasonal candidate matches nine checks but fails to recover the archived forecast mean and variation. [Forward comparison protocol](2026-12-29-nhl-count-forward-protocol.md).
