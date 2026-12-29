@@ -208,3 +208,14 @@ The [combined flow checkpoint](manual-20261228/VERIFIED_FLOW_REVIEW.md) verifies
 Preselection preserves earliest-capture ordering and genuine failures,never substitutes later passing data;append preserves original decisions/receipt times. Unsupported base/early-feature/multiple-attempt scope or unavailable snapshot/payload blocks the run with no lock;runtime interruptions propagate. Internal context scaffolding is not returned or used for admission. Code-version manifest/proof/context/lock hashes checked;no actual reports/admissions/evaluations/results.
 
 N28-04 synthetic combined substep complete;actual mixed/base provenance and prospective gates remain open. Next bounded source-reference inspection of unresolved non-ESPN base labels/original artifact lineage,then adapter only with verified evidence. Refresh newer metadata at next scheduled slot;lastafter02:02:32unchanged. Latest verified scheduled1AM,2AMunverified;manual separate. All39statuses,2,632historical/154retrospective/fourpending/zerountouched,frozenR3/R4/V3 andPlanA unchanged.
+
+
+## December29 manual base lineage — delayed handoff reconciled at3AM
+
+The [manual base checkpoint](manual-20261228/BASE_LINEAGE_REVIEW.md) atfc967a50a614fae51b861d327e320c7cca7a87f0 passed32new controls/source repeat before executor interruption. ImmutableR4historybase39a8f89/.../history.csv accounts for10,295of10,394non-ESPN rows in one10,620-rowDec17input at model-value level:1,386exact eleven-field rows and8,909score-format-only differences.99Oct30–Nov11keys not covered;226ESPNrows not re-audited. This is input lineage,no games evaluated or fit membership certified. Executor recovered02:58:48;known history cache restored to exact original hash. Manual work remains separate from scheduled slots;2AMunverified.
+
+## December29 3AM — extension identities recovered, content/receipts open
+
+The [3AM checkpoint](night-20261228/CHECKPOINT_0300.md) refreshed16backups/23NBAdatefolders stilllatestDec28,zero newer captures/no cursors. DatedR3historycovers0/99extensionkeys. Exact original NBA_V414version1 archive52ed64... and recorded member0c5b835... cover94exactkeys plus5unique documentedClippers aliases:99/99date/season/team identities,zero ambiguity.23new metadata controls and exact two-module saved-source repeat passed. All99have observed/provenance/eventID/receipt references across24distinct receipt hashes;source_sha fields/source labels empty. No scores compared or receipt bodies authenticated,no new actual admissions/evaluations.
+
+Next authenticate24original receipts andcompare99scorepairs under documented aliases before a mixed-history report adapter. Preserve recorded clock limits,originalfit/selection/nested gaps and actual prospective data gate. Technical blocks create no permanent rejection. Latest scheduledcheckpoint3AM,2AMunverified;prior manual results countedonce. All39statuses,2,632historical/154retrospective/fourpending/zerountouched,frozenR3/R4/V3 andPlanA unchanged.
