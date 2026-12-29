@@ -1,0 +1,268 @@
+{
+  "classification": "SYNTHETIC_EVALUATOR_RECOVERY",
+  "verified_at_central": "2026-12-29T00:57:11-06:00",
+  "previously_executed_groups": 55,
+  "saved_55_group_repeat": "PASS_AFTER_RECOVERY",
+  "expanded_suite": {
+    "check_groups_passed": 61,
+    "synthetic_games": 4,
+    "real_games": 0,
+    "new_admissions": 0,
+    "target_outcomes_queried": 0,
+    "oracle": {
+      "R3": {
+        "n": 4,
+        "margin_mae": 3,
+        "total_mae": 0,
+        "total_rmse": 0,
+        "brier": 0.16000000000000003,
+        "log_loss": 0.5108256237659907,
+        "unbounded_log_loss_games": 0,
+        "mean_p_home": 0.6,
+        "home_win_rate": 1,
+        "fixed_band_ece": 0.4,
+        "calibration": [
+          {
+            "lower": 0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 4,
+            "mean_p": 0.6,
+            "home_win_rate": 1
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          }
+        ]
+      },
+      "R4": {
+        "n": 4,
+        "margin_mae": 5,
+        "total_mae": 1,
+        "total_rmse": 1,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599453,
+        "unbounded_log_loss_games": 0,
+        "mean_p_home": 0.5,
+        "home_win_rate": 1,
+        "fixed_band_ece": 0.5,
+        "calibration": [
+          {
+            "lower": 0,
+            "upper": 0.1,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 4,
+            "mean_p": 0.5,
+            "home_win_rate": 1
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "mean_p": null,
+            "home_win_rate": null
+          }
+        ]
+      },
+      "delta_R3_minus_R4": {
+        "margin_mae": -2,
+        "total_mae": -1,
+        "total_rmse": -1,
+        "brier": -0.08999999999999997,
+        "log_loss": -0.18232155679395456
+      }
+    },
+    "synthetic_primary_interval": [
+      -2,
+      -2
+    ],
+    "bootstrap_draws": 3000,
+    "bootstrap_seed": 2911,
+    "unequal_week_seeded_interval": [
+      -2,
+      1.3333333333333335
+    ],
+    "nonlinear_rmse": 2.1213203435596424
+  },
+  "saved_61_source_repeat": {
+    "saved_source_repeat": "PASS",
+    "groups": 61,
+    "seeded_unequal_week_interval": [
+      -2,
+      1.3333333333333335
+    ],
+    "nonlinear_rmse": 2.1213203435596424,
+    "real_games": 0,
+    "target_outcomes_queried": 0
+  },
+  "evaluator_commit": "7cea4887f75026a11d62c490b74f18ca6df0a987",
+  "tests_commit": "ae9c3f52420e58701cfc18a03d455ab61b43ce30",
+  "finite_reference": {
+    "result": {
+      "classification": "SYNTHETIC_EXHAUSTIVE_REFERENCE",
+      "blocks": [
+        {
+          "delta": -2,
+          "n": 1
+        },
+        {
+          "delta": 2,
+          "n": 2
+        },
+        {
+          "delta": 0,
+          "n": 3
+        },
+        {
+          "delta": -2,
+          "n": 4
+        }
+      ],
+      "original_game_count": 10,
+      "original_game_weighted_delta": -0.6,
+      "original_equal_week_mean": -0.5,
+      "equally_likely_ordered_resamples": 256,
+      "weighted_interval": [
+        -2,
+        1.3333333333333333
+      ],
+      "incorrect_equal_week_interval": [
+        -2,
+        1
+      ],
+      "seeded_python_evaluator_result": "UNVERIFIED",
+      "real_games": 0,
+      "target_outcomes_read": 0,
+      "limitation": "Exhaustive fixture reference only. Actual protocol remains 3000 seeded paired cluster draws; this does not execute or certify the Python evaluator."
+    },
+    "tests": {
+      "check_groups_passed": 11,
+      "real_games": 0,
+      "target_outcomes_read": 0,
+      "python_evaluator_credit": 0
+    },
+    "saved_source_repeat": "PASS",
+    "commit": "11015ddfceb5adcd56ecc6ed660aa07b58d2e62b"
+  },
+  "earlier_interruption": "Retained as historical failed-to-start attempt; no earlier pass is inferred",
+  "workflow_fallback": "Existing workflows do not invoke this research suite; none modified",
+  "original_membership_lookup": "INVALID_ARGUMENT; no source text recovered",
+  "new_real_admissions": 0,
+  "new_real_game_evaluations": 0,
+  "target_outcomes_queried": 0,
+  "certified_untouched_pairs": 0
+}
