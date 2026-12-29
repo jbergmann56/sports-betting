@@ -1,0 +1,114 @@
+{
+  "evidence_state": "Retrospective repair agreement, independently observed finals and pregame timing unverified",
+  "results": {
+    "early_2022": {
+      "accepted_keys": 0,
+      "baseline_reasons": {
+        "conflicting_scores": 1
+      },
+      "decision": {
+        "unresolved": 1
+      },
+      "final_status": {
+        "conflicting_scores": 1
+      },
+      "grade_transitions": {},
+      "repair_pair_disagreements": 0,
+      "repaired_status": {
+        "conflicting_scores": 1
+      },
+      "selected_keys": 1,
+      "selected_records": 1,
+      "unresolved_keys": 1
+    },
+    "early_2024": {
+      "accepted_keys": 0,
+      "baseline_reasons": {
+        "conflicting_scores": 4
+      },
+      "decision": {
+        "unresolved": 4
+      },
+      "final_status": {
+        "conflicting_scores": 4
+      },
+      "grade_transitions": {},
+      "repair_pair_disagreements": 0,
+      "repaired_status": {
+        "conflicting_scores": 4
+      },
+      "selected_keys": 4,
+      "selected_records": 4,
+      "unresolved_keys": 4
+    },
+    "late_2021": {
+      "accepted_keys": 2,
+      "baseline_reasons": {
+        "missing_scores": 2
+      },
+      "decision": {
+        "accepted": 2
+      },
+      "final_status": {
+        "unique": 2
+      },
+      "grade_transitions": {
+        "1->-1": 2
+      },
+      "repair_pair_disagreements": 0,
+      "repaired_status": {
+        "missing_scores": 2
+      },
+      "selected_keys": 2,
+      "selected_records": 2,
+      "unresolved_keys": 0
+    },
+    "late_2022": {
+      "accepted_keys": 0,
+      "baseline_reasons": {},
+      "decision": {},
+      "final_status": {},
+      "grade_transitions": {},
+      "repair_pair_disagreements": 0,
+      "repaired_status": {},
+      "selected_keys": 0,
+      "selected_records": 0,
+      "unresolved_keys": 0
+    },
+    "late_2024": {
+      "accepted_keys": 50,
+      "baseline_reasons": {
+        "missing_scores": 256
+      },
+      "decision": {
+        "accepted": 50,
+        "unresolved": 206
+      },
+      "final_status": {
+        "missing_scores": 206,
+        "unique": 50
+      },
+      "grade_transitions": {
+        "-1->-1": 14,
+        "-1->0": 2,
+        "-1->1": 11,
+        "1->-1": 12,
+        "1->1": 11
+      },
+      "repair_pair_disagreements": 0,
+      "repaired_status": {
+        "missing_scores": 256
+      },
+      "selected_keys": 225,
+      "selected_records": 256,
+      "unresolved_keys": 175
+    }
+  },
+  "sha256": {
+    "FINAL_EARLY_PROSPECTIVE_AUDIT.csv": "c8905134b2e0f281f56b3682b0ff5ea6bae12175f4aa61ec89d021ee0a4c760b",
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_DB_CLEAN_2025_SCORES_UPDATED.csv": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224",
+    "NCAAFB_DB_MASTER_2025_REPAIRED.csv": "b7a531fad0cc53308d5beda377573495b6c7c285524db031b946071b658b6ca8",
+    "NCAAFB_DB_MASTER_FINAL_AUDITED_2026.csv": "608decd9dd5a10bb8030d18acdeac5b19d0099b574f5186818738e9d2af8bbe0"
+  }
+}
