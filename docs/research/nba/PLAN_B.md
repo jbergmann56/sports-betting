@@ -24,7 +24,7 @@ GitHub records the plan, decisions and implementation handoffs. Use the existing
 | ID | Research task | Status |
 | --- | --- | --- |
 | MOD-01 | R3 versus R4 comparative backtesting | In progress — 158 unique retrospective captures (65 + 89 + 4, unpooled), separate 2,632 historical pairs; zero certified untouched. Original execution and prospective validation open |
-| MOD-02 | V3 broad-market profitability analysis | Partial — 89-game V3 probability and positive-EV paper-return diagnostics. Independent profitability open |
+| MOD-02 | V3 broad-market profitability analysis | Partial — 89-game diagnostics plus separate Dec28 four-game fixed-rule paper endpoint; one selected underlying contract. Independent profitability open |
 | MOD-03 | Spread segment profitability research | Partial — Spread B grades and fixed-risk paper returns. Independent profitability open |
 | MOD-04 | Moneyline segment profitability research | Partial — Moneyline B+ grades and fixed-risk paper returns. Independent profitability open |
 | MOD-05 | Over/Under segment profitability research | Partial — V3 total coverage, no original totals signals in this extract. Profitability open |
@@ -369,3 +369,14 @@ Independent MOD-06 work delivered a development-only [design protocol](manual-20
 Actual populations remain 158 unique retrospective captures (65 + 89 + 4, unpooled), 2,632 historical pairs separately and zero certified untouched pairs. No new accuracy, calibration, return/ROI/Kelly or cash metrics. Full tracker unchanged: 0 complete / 1 in progress / 7 partial / 31 pending. Original execution/selection/nested provenance, historical availability and actual prospective admission remain open. Latest source inventory remains the actual 6 AM check, not a fresh manual scan.
 
 Next: changed target-source metadata and authenticated admissions before outcomes; for MOD-06, verified original OOF/quote schemas and bytes before an adapter or optimizer. Do not repeat the unavailable chat query without changed access/new references or retest unchanged design fixtures. Same Page retains current manual status, last completed night20261228, 2 AM gap, dated notes and all 39 tasks. Goal/job active; frozen R3/R4/V3 and Plan A unchanged.
+
+
+## December 29 post-close supplemental paper endpoint — one dependent contract
+
+[Verified review](https://github.com/jbergmann56/sports-betting/blob/daccfa14b64cb519a7b934e0291975a3cc3f07b1/docs/research/nba/manual-20261229/DEC28_PAPER_REVIEW.md) adds a previously uncomputed retrospective fixed-EV>0 paper-return endpoint for the existing four December28 supplemental games. The endpoint plan was recorded after outcomes were known. No new finals, game credit, structural model scoring, old65/89paper-grade rerun or threshold optimization.
+
+All49archived model-market rows matched24offered pregame physical quote contracts and original pins. Three positive-EV portfolio entries represent **one identical underlying spread contract in one game**, not three independent wins. Separate hypothetical$100-risk views: R3BROAD_V3expectednet$0.18, R4BROAD_V3$3.88, R4originalSpreadB$6.14; each realizedpaper net$95.24/ROI95.24%. Never sum these overlapping portfolios. Broadmoneyline/totals had no qualifiers; absence is not0ROI. One date/week/selectedcontract supports no meaningful interval, profitability winner or promotion. Actualcash unavailable.
+
+The source decision was saved before metrics at 0ee92339497b46ea9f00a258704412e8ae7e9d17; code 49f20df04cb85a50f3ac2abe7fd50af02dd1c290; results 54bfc94b22e053f01614ad1ada6a5ba0406b8024. Twenty-two new source rejection controls, three bound-input rejections, eight settlement regressions and three rational-arithmetic checks passed; exact final saved-source repeat matched. Test/repeat counts are not additional games. Fullmarket ScoredUTC reuses the start marker, not an independent completion clock; pre-tip registered bytes and prior source checks support only retrospective use. Provider and ESPN IDs are separate namespaces.
+
+All39formalstatuses unchanged:0complete/1inprogress/7partial/31pending. MOD-02–05 remainpartial;MOD-06/09pending;MOD-01inprogress. Real populations158=65+89+4unpooled,2,632historicalseparate,0untouched. Originalfit/selection/nested/historicalavailability andgenuineprospectiveadmissionremainopen. Do not mine this tiny cohort further or rerun completed endpoints without changedinputs/newfailure. Next originalexecution/changedtargetsources andpre-outcomeadmissionlocks. Lastcompletednight20261228 stays8/9with2AMunverified;manualworkcreatesnoslot. SamePage/all39tasks/datednotes/handoffupdated;goal/jobactive. FrozenR3/R4/V3/PlanA unchanged.
