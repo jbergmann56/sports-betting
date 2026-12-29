@@ -1,0 +1,841 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checkpoint_utc": "2026-12-29T21:10:09.466Z",
+  "checkpoint_ct": "2026-12-29 15:10 America/Chicago",
+  "verified_head_before": "bd99f76f436a58600a18945638a43d23750f3b1e",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "1ac49c8cea2b3b516bf7dbc4b020f7d1f57cb374",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 NHL individual full-game totals. A4 and A5 status only.",
+  "objective": "Verify that the December 21 JSON and its two companion formats carry the same individual-game totals evidence. Test whether earlier file-level timestamps corroborate the display chronology without treating the formats as separate games or independent issuance.",
+  "source_refs": [
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "bd99f76f436a58600a18945638a43d23750f3b1e",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "bd99f76f436a58600a18945638a43d23750f3b1e",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "bd99f76f436a58600a18945638a43d23750f3b1e",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "bd99f76f436a58600a18945638a43d23750f3b1e",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-pl-selection-results.md",
+      "commit": "1ac49c8cea2b3b516bf7dbc4b020f7d1f57cb374",
+      "sha256": "ce25cf3beebb902403f993aecb11d8bc0eac809bebbb285dae9b7a93782fe641"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-pl-v1-protocol.md",
+      "commit": "1ac49c8cea2b3b516bf7dbc4b020f7d1f57cb374",
+      "sha256": "d4aff2f2c1ddbbb60de5a65e8bda35071a0bdf8c3a6cf1ec2b9714cb7e508575"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "1ac49c8cea2b3b516bf7dbc4b020f7d1f57cb374",
+      "sha256": "5d39f4d4b4a635046afa19b86e751b263038347095c826730ab7a6a241576b8b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T205252Z.csv",
+      "commit": "1ac49c8cea2b3b516bf7dbc4b020f7d1f57cb374",
+      "sha256": "59990e3da6d65642d3daa9c1a719ac4bc313ae461ef80b3a7570115238b85e9b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-original-display-covariate-1423ct.json",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "a740446ea535e6e1763a443018f098838eaa080c48442c406d44c5700df1085a"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v15-dec21-projection-1450ct.json",
+      "commit": "8e3ef82f576d45af8cbc55f7b7e914add7168b95",
+      "sha256": "30d281117f05d4e5a9725dfca29b7635f8e16c313c989d5b95e762fd947eb4ad"
+    }
+  ],
+  "release": {
+    "lead": "Legacy SegmentChampion (research), Week 8 Structural under the Week 8+ regular-season decision.",
+    "comparator": "NHL-OU-DAY0-V1-2026-10-25",
+    "individual_totals_comparator": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+  },
+  "archive": {
+    "available_verified_raw_JSON": {
+      "filename": "NHL_Betsheet_2026-12-21.json",
+      "size": 133711,
+      "sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6"
+    },
+    "earlier_CSV_source": {
+      "filename": "NHL_Betsheet_2026-12-21.csv",
+      "metadata_size": 30731,
+      "byte_verified_original": false,
+      "rendered_text_sha256": "a81b12a96a37f344694eb3f8329d417196bfb1760118cae4101b3025ea54cc39"
+    },
+    "earlier_XLSX_source": {
+      "filename": "NHL_Betsheet_2026-12-21.xlsx",
+      "metadata_size": 16740,
+      "byte_verified_original": false,
+      "rendered_table_sha256": "5336a72a822d2128b809d44fe9fc1882b5ffd24380fe396d0b15bdccfad56fa1"
+    },
+    "chronology": {
+      "xlsx": "2026-12-21T16:04:27.619539+00:00",
+      "csv": "2026-12-21T16:04:28.546615+00:00",
+      "json": "2026-12-21T16:04:29.373357Z",
+      "span_us": 1753818,
+      "csv_precedes_json_us": 826742,
+      "xlsx_precedes_scheduled_first_min": 175.53968333333333,
+      "league_date": "2026-12-21",
+      "first_scheduled_utc": "2026-12-21T19:00:00Z",
+      "feature_cutoff_exclusive": "2026-12-21 NHL league date",
+      "original_pregame_feature_member": "Unavailable",
+      "original_bookmaker_observations": "0 of 5 verified",
+      "independent_issuance_time": "Unavailable"
+    }
+  },
+  "population": {
+    "unique_games": 5,
+    "exact_main_lines": {
+      "6.0": 1,
+      "6.5": 4
+    },
+    "releases": 3,
+    "side_records_per_format": 30,
+    "unique_release_game_vectors": 15,
+    "new_games": 0,
+    "new_eligible_prices": 0,
+    "new_finals": 0,
+    "excluded": "All other markets and all account or economic fields. Workbook display evidence contributes presence and match flags without probability fields."
+  },
+  "method": [
+    "Read the authorized saved files as research evidence. Verify raw JSON SHA-256 against the pinned first-pair manifest. Parse rendered CSV and workbook text as CSV with quoted-field support. Verify the text provider read back file identity, size metadata and matching file clocks. Store hashes of only the rendered text views for the two earlier files.",
+    "Match the 30 OU sides on league date, ordered teams, NHL ID, release, exact line and Over/Under. Confirm displayed time and saved quoted-input agreement. Verify all 30 win and push pairs between JSON and CSV. Map workbook labels to the exact release through the retained JSON. Identify the workbook’s CT clock against the original UTC schedule. Keep 15 probability vectors and five games once.",
+    "Keep file-save clocks separate from quote and forecast timing evidence. The three files represent copies of one display. Check new official schedule receipt against the previous pinned board on every ID, ordered team, start and FUT status."
+  ],
+  "results": {
+    "csv": {
+      "original_metadata_byte_count": 30731,
+      "content_returned_as": "Rendered CSV text, without the provider wrapper",
+      "rendered_content_byte_count": 30426,
+      "rendered_text_sha256": "a81b12a96a37f344694eb3f8329d417196bfb1760118cae4101b3025ea54cc39",
+      "date": "2026-12-21T16:04:28.546615Z",
+      "n": 30,
+      "unique_games": 5,
+      "release_counts": {
+        "Legacy SegmentChampion (research)": 10,
+        "NHL-OU-DAY0-V1-2026-10-25": 10,
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 10
+      },
+      "matches_saved_display_time": 30,
+      "matching_saved_prices": 30,
+      "max_abs_prob_delta": 6.938893903907228e-17,
+      "timed_independent_prices": 0,
+      "rows": [
+        {
+          "id": "2026020585",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020585",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020585",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020585",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020585",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020585",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020587",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": -5.551115123125783e-17
+        },
+        {
+          "id": "2026020587",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": -5.551115123125783e-17
+        },
+        {
+          "id": "2026020587",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": -6.938893903907228e-17
+        },
+        {
+          "id": "2026020587",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": -5.551115123125783e-17
+        },
+        {
+          "id": "2026020587",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": -6.938893903907228e-17
+        },
+        {
+          "id": "2026020587",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": -5.551115123125783e-17
+        },
+        {
+          "id": "2026020586",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020586",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020586",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020586",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020586",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020586",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020588",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020588",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020588",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020588",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020588",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020588",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020589",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020589",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020589",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": -5.551115123125783e-17,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020589",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Over",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020589",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        },
+        {
+          "id": "2026020589",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Under",
+          "time_display_match": true,
+          "archived_price_display_match": true,
+          "quote_status_same": true,
+          "quote_status": "SAVED_INPUT_UNVERIFIED",
+          "rendered_forecast_delta": 0,
+          "rendered_push_delta": 0
+        }
+      ]
+    },
+    "workbook": {
+      "metadata_byte_count": 16740,
+      "metadata_archive_utc": "2026-12-21T16:04:27.619Z",
+      "metadata_exact_archive_utc": "2026-12-21T16:04:27.619539+00:00",
+      "metadata_version_present": false,
+      "rendered_table_tab": 2,
+      "rendered_table_bytes": 10800,
+      "rendered_table_sha256": "5336a72a822d2128b809d44fe9fc1882b5ffd24380fe396d0b15bdccfad56fa1",
+      "row_projected_sha256": "7723138e0fcbadddc36fb1b635a400c203bb4d9bd9ca55f50e7cf75acf9dfe24",
+      "verified_distinct_contract_sides": 30,
+      "matched_display_prices": 30,
+      "matched_ct_schedule": 30,
+      "probability_availability": "Displayed table has no per-side probability column used for validation.",
+      "rows": [
+        {
+          "id": "2026020585",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020585",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020585",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020585",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020585",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020585",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020587",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020587",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020587",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020587",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020587",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020587",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020586",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020586",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020586",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020586",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020586",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020586",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020588",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020588",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020588",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020588",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020588",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020588",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020589",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020589",
+          "market": "OU",
+          "release": "Legacy SegmentChampion (research)",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020589",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020589",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Over",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020589",
+          "market": "OU",
+          "release": "NHL-OU-DAY0-V1-2026-10-25",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        },
+        {
+          "id": "2026020589",
+          "market": "OU",
+          "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+          "line": 6.5,
+          "side": "Under",
+          "match_displayed_price": true,
+          "match_scheduled_clock": true
+        }
+      ]
+    },
+    "latest_dec29_watch": {
+      "as_of_utc": "2026-12-29T20:52:53.220376Z",
+      "prior_as_of_utc": "2026-12-29T20:41:32.003690Z",
+      "rows": 11,
+      "unique_game_ids": 11,
+      "game_start_membership_changes": 0,
+      "states": {
+        "FUT": 11
+      },
+      "scheduled_groups_utc": {
+        "2026-12-30T00:00:00Z": 5,
+        "2026-12-30T01:00:00Z": 2,
+        "2026-12-30T02:00:00Z": 2,
+        "2026-12-30T02:40:00Z": 1,
+        "2026-12-30T03:00:00Z": 1
+      },
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "observed_start_times_available": 0
+    },
+    "structural_archive": "Executor reconnect check returned environment_offline. Candidate historical archive still pending original byte and member verification.",
+    "independent_PR80": "New historical puck-line coverage report admits no totals observations to this check. PR #94 was checked for routing status only."
+  },
+  "interpretation": {
+    "descriptive": "Three saved displays agree on the exact 30 research sides. CSV and JSON differ by at most 6.94e-17 in the stored individual probabilities. This corroborates the source copy and the displayed scheduled time.",
+    "retrospective": "Earlier display metadata moves the observed CSV file clock 0.826742 seconds earlier than the JSON copy. The workbook has the earliest contract display, 1.753818 seconds earlier than JSON. These are linked archival file identities. SHA-256 values of the original CSV and workbook and timing receipts remain unavailable.",
+    "out_of_sample": "No realized totals or calibration/error evaluation in this provenance comparison.",
+    "prospective": "No native outcome accessed. Preserve registered ordered and exact-6.5 endpoint seals.",
+    "actual_cash": "Unavailable and outside scope. No pricing-dependent performance or modeldata synchronization claim."
+  },
+  "plan": {
+    "A3_originals": "Retain the verified raw December 21 JSON and the two corroborating saved displays. Recover the original December 15–16 Week 8 objects, raw December 21 feature member, independently timestamped original market/forecast receipts and exact Week 8 scorer/package bytes.",
+    "A3_external": "December 26–28 remains 25/25 verified. December 21 games 2026020588 and 2026020589 were covered in their separate external research comparison. Await eligible finals for the frozen December 29 publisher panel.",
+    "A3_native": "Eleven candidates through December 29, all FUT at the latest official watch, six exact 6.5. Sixteen candidate games across the two dates, ten exact 6.5. Existing 13:13:14 UTC December 29 feature cutoff. Verify actual starts from 18:00 CT and preserve January 17 and February 14 seals.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "Unpack and hash the exact previously located Structural archive once authorized workspace access is available. Verify game-by-game official start status at and after the first scheduled start, then grade only the external panel under original final and completeness rules."
+  },
+  "evidence_accounting": {
+    "night_20261228_verified_receipts": 9,
+    "preceding_dec28_morning_06ct": "Missing remote receipt",
+    "new_slots_this_run": 0,
+    "new_scored_observations": 0
+  },
+  "validation": {
+    "unique_sides_each_format": 30,
+    "timezone_schedule_matches": 30,
+    "csv_json_probability_tolerance": 1e-12,
+    "first_start_schedule_changes": 0,
+    "matched_workbook_has_no_probability_comparison": true
+  },
+  "commits_ahead_before": 190
+}
