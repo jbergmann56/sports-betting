@@ -1,0 +1,175 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T16:45:08.543Z",
+  "type": "Closing-slot individual A3 source-identity checkpoint. No additional scheduled slot.",
+  "verified_head_before": "9a8bb5afd02dd4d60aa3d8192a71f251155fa4aa",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 161,
+  "reference_heads": {
+    "PR80": "548761b1d9e75892908c0941c71ebfc0d3263681",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "9a8bb5afd02dd4d60aa3d8192a71f251155fa4aa",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "9a8bb5afd02dd4d60aa3d8192a71f251155fa4aa",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "9a8bb5afd02dd4d60aa3d8192a71f251155fa4aa",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-snapshot-line-selection-1032ct.json",
+      "commit": "9a8bb5afd02dd4d60aa3d8192a71f251155fa4aa",
+      "sha256": "46e71cb30facc77c4de060e3bc5be4483c77d8a25306c23b60bc9ab27e1f64c6"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "548761b1d9e75892908c0941c71ebfc0d3263681",
+      "sha256": "a2c0f631f59a24224d385c4bef14e02e01877749378e7fb449ccf429661204e4"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_boards_transfer.csv",
+      "commit": "548761b1d9e75892908c0941c71ebfc0d3263681",
+      "sha256": "ac4b3d34ecbbc0c23f569db060943798a32350a7ea0c30683361cf47c1d4eca0"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T163017Z.csv",
+      "commit": "548761b1d9e75892908c0941c71ebfc0d3263681",
+      "sha256": "d6d39cd23b4f95719b01bb1b75a0fdef3986a80c42caf6be2ce0e5c56465c321"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    }
+  ],
+  "objective": "Verify whether the two newly documented transfer receipts identify the historical individual V11 editions for A3 and whether they establish the missing pregame issuance or source bytes. Treat the independent December 29 schedule separately.",
+  "population": "Same five December 14–18 2026 regular-season dates and 35 physical games used in the prior full-file totals comparison. Two transfer events for each same selected date, all after the original slate dates. Count each original game once. No new time-matched quotes or observed outcomes.",
+  "method": "Use the individual transfer projection only. Join the native receipt path, exact run ID and SHA-256 to the earlier original-receipt identity ledger. Verify run identity for all existing score rows on each official date. Distinguish copied receipt and path identity from original model file identity, forecast publication time and bookmaker quote time. Reconcile the newest official schedule projection against the previously frozen December 29 ordered teams, IDs and starts.",
+  "findings": {
+    "days": 5,
+    "audit": [
+      {
+        "date": "2026-12-14",
+        "run": "NHL_V11_RESEARCH_2026-12-14_5634454602ec",
+        "relative_receipt": "scoring-utf8/native/daily_receipt.json",
+        "receipt_sha256": "a2ca29ddeb031e97cd8b185ef0c47326b25240ae60f22c92265d67e5dc08c028",
+        "original_forecast_pair_games": 5,
+        "matching_transfer_copies": 2,
+        "issuance": "UNVERIFIED",
+        "book_time": "UNVERIFIED",
+        "publication_verified": false
+      },
+      {
+        "date": "2026-12-15",
+        "run": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542",
+        "relative_receipt": "scored-15/native/daily_receipt.json",
+        "receipt_sha256": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72",
+        "original_forecast_pair_games": 11,
+        "matching_transfer_copies": 2,
+        "issuance": "UNVERIFIED",
+        "book_time": "UNVERIFIED",
+        "publication_verified": false
+      },
+      {
+        "date": "2026-12-16",
+        "run": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892",
+        "relative_receipt": "refresh16/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0",
+        "original_forecast_pair_games": 4,
+        "matching_transfer_copies": 2,
+        "issuance": "UNVERIFIED",
+        "book_time": "UNVERIFIED",
+        "publication_verified": false
+      },
+      {
+        "date": "2026-12-17",
+        "run": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f",
+        "relative_receipt": "run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513",
+        "original_forecast_pair_games": 8,
+        "matching_transfer_copies": 2,
+        "issuance": "UNVERIFIED",
+        "book_time": "UNVERIFIED",
+        "publication_verified": false
+      },
+      {
+        "date": "2026-12-18",
+        "run": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "relative_receipt": "run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd",
+        "original_forecast_pair_games": 7,
+        "matching_transfer_copies": 2,
+        "issuance": "UNVERIFIED",
+        "book_time": "UNVERIFIED",
+        "publication_verified": false
+      }
+    ],
+    "distinct_native_pairs": 35,
+    "transfer_events": 2,
+    "transfer_time_utc": [
+      "2026-12-23T02:48:28.434089+00:00",
+      "2026-12-23T02:49:02.834973+00:00"
+    ],
+    "matching_book_observations": 0,
+    "matching_published_forecast_receipts": 0,
+    "clock": {
+      "rows": 11,
+      "unique": 11,
+      "pregame": 11,
+      "changes": 0,
+      "checked_utc": "2026-12-29T16:30:26.360912+00:00",
+      "first_utc": "2026-12-30T00:00:00Z"
+    }
+  },
+  "decision": "Both retrospective transfers preserve the same five editions. The December 15 parent receipt is in scored-15/native; the December 16 receipt is in refresh16/run/scoring/native. This corroborates the selected-run route without providing either original Week 8 forecast file. All five original issuance and book-time statuses are UNVERIFIED. Do not assign pregame availability from December 23 transfer clocks or count the repeated transfer as independent evidence.",
+  "historical": {
+    "comparison_baseline": "Day-0 comparator, Week 8 Structural regular season Week 8+ comparison lead, V15 game totals only.",
+    "previous_scores": "On 35 existing full-file pairs, V15 minus Day-0 ordered loss +0.002764. Week 8 minus V15 −0.00490, date-based interval −0.02023 to +0.00542. Prior cohort only; not recomputed here.",
+    "new_games": 0,
+    "new_scores": 0
+  },
+  "status": {
+    "a3_archival": "Exact Dec 15 and Dec 16 Week 8 forecast bytes and original Dec 21 features remain required.",
+    "a3_external": "25/25 December 26–28 graded. December 21 separate five-game assessment covers 2026020588 and 2026020589. Eleven December 29 frozen publisher matches await official actual starts and eligible finals.",
+    "a3_native": {
+      "release_ids": [
+        "NHL-OU-DAY0-V1-2026-10-25",
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      ],
+      "inputs_asof_utc": "2026-12-29T13:13:14Z",
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "dec29_frozen": 11,
+      "dec29_exact65": 6,
+      "combined_frozen": 16,
+      "combined_exact65": 10,
+      "ordered_endpoint": "2027-01-17",
+      "exact_65_endpoint": "2027-02-14",
+      "native_outcomes": "Sealed."
+    },
+    "a4": "Original approval, exposure, market timing and independent validation remain missing.",
+    "a5": "Dated v0.1 original rules and dispatch and dated matched pregame forecast and quote evidence remain missing."
+  },
+  "validation": "Five dates, five matching run IDs, receipt paths and exact SHA-256 values. All 35 underlying published research score rows join to the exact edition already used. The two transfer events share a selected path per date. Latest official schedule projection matches league date, ordered teams and scheduled starts for all 11 frozen games with zero differences. Prior #99 research path guard and repository contracts both passed.",
+  "limits": "Edition and chronology verification only. No new model calibration, forecast error, prospective outcome grades, returns, cash or synchronization evidence. No evaluation of another research job.",
+  "overnight": {
+    "current_night_verified_receipts": 9,
+    "prior_06_CT": "Missed receipt",
+    "next_scheduled_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Wait for identified original objects or independently verified actual puck drops after the first scheduled start. Grade the frozen publisher comparisons only after eligible finals, maintaining the native seals."
+}
