@@ -1,0 +1,17 @@
+season,role,population,window,games,short,zero_history,comparable,short_excluded,gf_mean_absolute_change,ga_mean_absolute_change
+2022,Discovery,observed,5,1348,86,23,60,26,0.94,1.045556
+2022,Discovery,observed,10,1348,169,23,138,31,0.607807,0.76055
+2022,Discovery,selected,5,245,4,0,3,1,0.811111,1.738889
+2022,Discovery,selected,10,245,5,0,3,2,0.544444,1.083333
+2023,Selection/shrinkage,observed,5,301,63,11,52,11,0.851603,1.019872
+2023,Selection/shrinkage,observed,10,301,142,11,131,11,0.619081,0.737523
+2023,Selection/shrinkage,selected,5,47,8,0,8,0,0.88125,1.01875
+2023,Selection/shrinkage,selected,10,47,21,0,21,0,0.553685,0.790779
+2024,Retrospective confirmation,observed,5,13,0,0,0,0,,
+2024,Retrospective confirmation,observed,10,13,0,0,0,0,,
+2024,Retrospective confirmation,selected,5,1,0,0,0,0,,
+2024,Retrospective confirmation,selected,10,1,0,0,0,0,,
+2025,Retrospective confirmation,observed,5,58,43,18,24,19,0.9375,1.230556
+2025,Retrospective confirmation,observed,10,58,58,18,38,20,0.91037,0.971679
+2025,Retrospective confirmation,selected,5,3,2,0,2,0,0.341667,1.808333
+2025,Retrospective confirmation,selected,10,3,3,0,3,0,0.661111,1.410317

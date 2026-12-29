@@ -119,3 +119,7 @@ Revisited the original three conversations. [Four-season replication](2026-12-29
 ## October 8 delivery and V13 validation membership
 
 [Matched 292 selections to the archived workbook sources](2026-12-29-nhl-v13-selections.md) and checked all four later observed selections separately. [NHL Betsheet OLD2](https://chatgpt.com/c/6ac7cf6c-09fc-83e9-a8eb-aa21009499ae) confirms the October 8 workbook and tiers. This delivery does not establish pregame historical forecasts or the October 7 v0.1 rule payload.
+
+## V13 team history and October control records
+
+The Gambling cleanup chat lists NHL_DB_Gamble91.xlsx. [Traced the original rows and October windows](2026-12-29-nhl-v13-window-results.md) to the pinned workbook in the audit bundle. All 58 V13 observed totals in the season ending 2025 are worksheet controls. The 59th raw Day-0 pair belongs to a model-inferred V13 game. The retrospective page could not be independently recovered. No training labels or quote clocks transferred across versions.

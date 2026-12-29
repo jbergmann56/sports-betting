@@ -385,3 +385,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified V13 registry identity and checked V15 sensitivity to market weights](decisions/2026-12-29-nhl-count-input-results.md) under the [separate research design](decisions/2026-12-29-nhl-count-input-protocol.md). No original price, model or tier changed.
 
 [Reconciled V13 validation counts and all 296 observed selections](decisions/2026-12-29-nhl-v13-selections.md). Only four belong to later seasons. Preserved conflicting source rows and separate capture clocks. No replay or change to authority.
+
+[Verified V13 historical rolling inputs and checked prior-season sensitivity](decisions/2026-12-29-nhl-v13-window-results.md). None of ten value matches had two nonempty and timely team histories. Four later selections still lack authenticated price receipts.

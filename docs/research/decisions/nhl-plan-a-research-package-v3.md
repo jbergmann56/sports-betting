@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Season boundaries.** [Reproduced V13 history inputs](2026-12-29-nhl-v13-window-results.md) under the [window design](2026-12-29-nhl-v13-window-protocol.md). Prior-season carryover changed combined five-game goals allowed by 1.81 goals on average on two short-window selections. No forecast or tier change.
+
 - **V13 totals selection history.** [Reconciled all 16 validation rows](2026-12-29-nhl-v13-selections.md). The 292 workbook selections belong to development. Four later observed selections include one push. None establishes timed issuance.
 
 - **Count V6 input sensitivity.** [Compared four historical variants](2026-12-29-nhl-count-input-results.md) under the [fixed design](2026-12-29-nhl-count-input-protocol.md). Equal weights reproduce the frozen binary. The 53 hybrids lack observed Over prices. Verify V13 selections separately.
