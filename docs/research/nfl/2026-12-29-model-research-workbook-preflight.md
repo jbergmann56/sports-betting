@@ -87,3 +87,10 @@ A separate Library read of **NFL_2025_FULL_SEASON_SRS_COMPLETE.csv** from the or
 - The file exposes primitive scores, away line, SRS fields and derived Spread fields together. Its source memo explicitly says the file's derived Spread grading fields must not be used because the corrected-orientation repair is separate.
 
 This direct CSV read is consistent with the recovered rules and the cleanup workbook's Week 1–7 stability check. It is a source-level chronology observation, not a new private-CSV regrade. The uncorrected file's derived Spread fields remain excluded from performance evidence, and no paired Champion-versus-slope forecast or authenticated quote clock was recovered.
+
+
+## 11 PM manual source-ledger search
+
+I searched Library for the exact 2024 selection/line-ledger and spread-audit names referenced by the recovered NFL Model excerpts, and searched the repository for the 23–16–1 and price-clean artifact names. The searches returned the contemporaneous pasted memo and the uncorrected 2025 CSV, but no separate exact 2024 ledger file. The memo's artifact references therefore remain recovered excerpts/file-origin evidence, not verified full-file contents.
+
+This is the precise remaining gap for B01/B12: no source rows with an authenticated pregame quote clock and original Champion-versus-slope probabilities were admitted. The midnight scheduled slot will continue from this checkpoint without repeating the completed overlap or SRS checks.
