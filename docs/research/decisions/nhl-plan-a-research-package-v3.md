@@ -31,6 +31,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **October training cohort.** [All three reported Brier differences reproduced](2026-12-29-nhl-october-kelly-cohort.md) from 42 paired game-market observations. Each ranking changes by date. Exclude all 14 games from independent validation of the posterior fitted to them. The V13 Kelly specification is verified but its approved implementation is missing.
+
 - **PuckCast horizon correction.** [Separate the original preliminary December 29 forecasts from the newly frozen game-day edition](2026-12-29-nhl-puckcast-editions.md). All 11 changed. Comparing game-day forecasts on all 41 games gives 3.82 points mean absolute difference against MomentumNHL. Seven projected scores were missing from the visible cards despite having embedded values. Keep display-only grading separate.
 
 - **External forecasts.** [December 19, 20, 21, 28 and 29](2026-12-29-nhl-momentum-editions.md) have 41 matched pregame games. All MomentumNHL editions report nhl-poisson-v2.2. The seven December 28 games carry publisher market inputs. Preserve the original display for grading and distinguish that date in any interpretation of market independence.

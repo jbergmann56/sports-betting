@@ -19,3 +19,7 @@ Join the selected_game_boards.csv game IDs to the master one-to-one after collap
 ## October 27-29 forecast delivery and posterior fitting
 
 Also consult [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-97ca-49b504cbeaa4), especially the [dated comparison and Kelly record](2026-12-29-nhl-oct27-delivery.md). Keep October 26 BetUS, October 27 morning, revised and later user messages separate. The 14 October 27-28 games described as posterior training data cannot serve as independent tests of that fitted prototype. Do not reinterpret message times as bookmaker receipt times or a research report as model authorization.
+
+## Recovered comparison sample
+
+[October 27 and 28 paired scores](2026-12-29-nhl-october-kelly-cohort.md) reproduce the October 29 report to four decimal places. The [42 rows](../reproduction/nhl-2026-12-04/october_cohort_games.csv) identify all 14 physical game IDs for exclusion from independent testing of the October 29 experimental posterior. The 10-game October 27 cohort omits Buffalo at San Jose. The October 28 joint rows were linked by unique ordered teams because the original game IDs were blank. Original quote times remain unverified. The 40 seasonal forecasts are separate.

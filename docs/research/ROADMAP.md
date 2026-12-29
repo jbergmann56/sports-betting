@@ -305,3 +305,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compare five MomentumNHL pregame editions to PuckCast and identify the December 28 market inputs](decisions/2026-12-29-nhl-momentum-editions.md). Keep the five later December 21 revisions out of grading.
 
 [Correct PuckCast forecast horizons, freeze the second December 29 edition and separate the embedded and visible goal samples](decisions/2026-12-29-nhl-puckcast-editions.md).
+
+[Reproduce the October 27-28 Day-0 and challenger comparisons and isolate the 14 games used to fit the experimental posterior](decisions/2026-12-29-nhl-october-kelly-cohort.md).

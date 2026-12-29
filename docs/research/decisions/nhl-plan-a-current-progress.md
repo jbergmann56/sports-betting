@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 2:25 a.m. Central · PuckCast game-day update.** [All 11 preliminary forecasts changed](2026-12-29-nhl-puckcast-editions.md) by an average of 4.11 percentage points in absolute terms. Favorites stayed the same. The original edition remains primary. Seven of 41 game-day cards omitted projected scores. The saved data contain all seven.
+**December 29, 2:32 a.m. Central · Kelly training evidence.** [Reproduced all three Brier comparisons](2026-12-29-nhl-october-kelly-cohort.md) on October 27 and 28. Every ranking reversed between dates. The 14 games were used to fit the experimental posterior. The solver and independent validation remain unverified.
 
-**Latest prospective check · December 29, 2:20:21 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 2:26:20 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **Adjusted Kelly.** [Verified the original V13 requirements and the 14-game training cohort](2026-12-29-nhl-october-kelly-cohort.md). The V15 totals Brier advantage falls from 0.0232 to 0.0029 with equal weight per date. No sizing decision.
 - **PuckCast.** [Verified 41 game-day and 11 preliminary forecasts](2026-12-29-nhl-puckcast-editions.md). The two publishers differed by 3.82 points on average using game-day coverage. Four of the five earlier slates were game-day editions. December 29 was preliminary.
 - **External comparisons.** [Verified all five MomentumNHL editions](2026-12-29-nhl-momentum-editions.md) against the first paired PuckCast records. Favorites agreed in 38/41 games. Excluded five later revisions.
 - **Original delivery.** [Dated the BetUS summary and revised October 27 comparison](2026-12-29-nhl-oct27-delivery.md). Established the October 29 posterior training window from the archived report. [Captured 11 MomentumNHL probability and goal pairs](2026-12-29-nhl-prospective-watch.md) and checked the published model version.
@@ -31,7 +32,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Compare the October 29 posterior experiment with the documented Kelly method and continue looking for original files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Verify the October 28 seasonal forecasts against their saved inputs and V15. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -45,6 +46,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 2:25 a.m. Central · PuckCast game-day update.** [All 11 preliminary forecasts changed](2026-12-29-nhl-puckcast-editions.md) by an average of 4.11 percentage points in absolute terms. Favorites stayed the same. The original edition remains primary. Seven of 41 game-day cards omitted projected scores. The saved data contain all seven.
 
 **December 29, 2:18 a.m. Central · External forecast audit.** [Verified 41 pregame forecasts across five dates](2026-12-29-nhl-momentum-editions.md). All report the same MomentumNHL version. Only December 28 includes explicit market inputs, with an average shift of 4.62 percentage points from the unadjusted forecasts. Keep those seven games separate when assessing market independence.
 
