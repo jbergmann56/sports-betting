@@ -223,3 +223,7 @@ Reopened the Gambling cleanup and progress histories (25 and 2 turns), the archi
 ## December 29, matched Day-0, Week 8 and V15 totals
 
 Rechecked Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), NHL Model (27) and NHL Bet Model Old (24). Retain the legacy segmented challenger label and October 22 V15 Count V6. The 2025 historical cohort was used in the [V15 fit](2026-12-29-nhl-v15-count-training.md). The [December 2026 comparison](2026-12-29-nhl-december-three-model-results.md) is later but already inspected. Preserve the nine manual Bovada dates as archived predictions. Three chats checked for additional evidence include [Plan A and F overnight](https://chatgpt.com/c/6b18e0d7-5a5c-83ea-91ce-67e019fe5a7b), which reports the same October 6 prospective CSV digest. The original October 7 composite artifact remains missing.
+
+## December 29, complete slate and issue-time audit
+
+Rechecked the Gambling cleanup (25 turns), progress (2), archived NHL Model (27) and NHL Bet Model Old (24) records. The October 6 package supplied the original physical game keys and weeks. The October 7 multi-book moneyline repair remains a different source. Retained the schema selection, development and inspected test years. The [new single-response ledger](2026-12-29-nhl-slate-receipt-results.md) uses archived Bovada prices exclusively and keeps capture time, response retrieval and unknown forecast issuance distinct. Neither the named October 6 challenger list nor the October 7 proposals fill the outstanding dispatch gap.

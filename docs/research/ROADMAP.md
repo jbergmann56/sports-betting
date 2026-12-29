@@ -433,3 +433,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Week 8 comparison](decisions/2026-12-29-nhl-week8-editions-results.md) reconciled 63 games across two weeks. No promotion. Next [compare three matched totals forecasts](decisions/2026-12-29-nhl-december-three-model-protocol.md).
 
 [Compared Day-0, Week 8 and V15 on 65 matched totals](decisions/2026-12-29-nhl-december-three-model-results.md). No promotion. Checked seven Git histories and the registered source packages. Next [verify single-response historical slate availability](decisions/2026-12-29-nhl-slate-receipt-protocol.md).
+
+[Verified single-response NHL slates](decisions/2026-12-29-nhl-slate-receipt-results.md). Thirty complete dates, 17 within 24 hours of every reported start with historical inputs available. Next [evaluate complete-slate totals sensitivity](decisions/2026-12-29-nhl-complete-clock-totals-protocol.md).
