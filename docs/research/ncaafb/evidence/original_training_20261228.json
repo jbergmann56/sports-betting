@@ -1,0 +1,113 @@
+{
+  "2023": {
+    "final_srs_note": 374,
+    "identical_positions": 84,
+    "market_rows": 910,
+    "matched": 415,
+    "postseason_90_to_16": 41,
+    "present": {
+      "Away Slope": 0,
+      "Home Slope": 0,
+      "Total OFF": 385,
+      "points": 0,
+      "strength": 0
+    },
+    "synthetic_ML": 415
+  },
+  "2025": [
+    190,
+    95
+  ],
+  "ML_complete_candidates": [
+    176,
+    88
+  ],
+  "ML_paired_candidates": [
+    164,
+    82
+  ],
+  "Oct_calibration": {
+    "2020": 78,
+    "2021": 309,
+    "2022": 344,
+    "2023": 310,
+    "2024": 264,
+    "2025": 236
+  },
+  "clean": [
+    4572,
+    3018
+  ],
+  "early_test": {
+    "2022": [
+      741,
+      470
+    ],
+    "2024": [
+      573,
+      307
+    ],
+    "2025": [
+      166,
+      83
+    ]
+  },
+  "late_test": {
+    "2021": [
+      371,
+      333
+    ],
+    "2022": [
+      562,
+      285
+    ],
+    "2024": [
+      754,
+      377
+    ]
+  },
+  "sha256": {
+    "EARLY_2025_GAME_LEVEL_VALIDATION.csv": "077d03bf49e70a2c801be6fa8052eaa85490884df9c15811d001b0e36fa02f3d",
+    "FINAL_EARLY_PROSPECTIVE_AUDIT.csv": "c8905134b2e0f281f56b3682b0ff5ea6bae12175f4aa61ec89d021ee0a4c760b",
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_2023_RECONSTRUCTED_GAME_MARKET_LAYER.csv": "36a17667aa8bdc3d5b559836cfe40f1225435fb8abfe901a50ffe1e56414b26a",
+    "NCAAFB_DB_CLEAN.csv": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23",
+    "NCAAFB_DB_CLEAN_2025_SCORES_UPDATED.csv": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224",
+    "NCAAFB_DB_MASTER_2025_REPAIRED.csv": "b7a531fad0cc53308d5beda377573495b6c7c285524db031b946071b658b6ca8",
+    "NCAAFB_DB_MASTER_CURRENT_AUTHORITATIVE_2023_ML_RECONSTRUCTED.csv": "572437d23db6022ac27b787231f19550a982a7b841cb2aa9ba5fcebd122a68b0",
+    "NCAAFB_Plan_B_Research_2026-12-21.zip": "723d7bebefb36a530bff28aacda27a7eb09656ed65da8b26fcac863cd95173c5",
+    "NCAAFB_SPREAD_CALIBRATION_ELIGIBLE_V1_1.csv": "0544a4bf2bb674d157567d698cba03e858f6909ef1066d77b3ba9459d0dc4d39"
+  },
+  "spread": {
+    "games": 83,
+    "old_L_to_WLP": [
+      18,
+      10,
+      0
+    ],
+    "old_W_to_WLP": [
+      29,
+      24,
+      2
+    ],
+    "rows": 166
+  },
+  "spread_band": {
+    "games": 62,
+    "old_L_to_WLP": [
+      12,
+      7,
+      0
+    ],
+    "old_W_to_WLP": [
+      22,
+      20,
+      1
+    ],
+    "rows": 124
+  },
+  "weeks": {
+    "1": 90,
+    "4": 100
+  }
+}
