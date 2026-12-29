@@ -1,0 +1,9 @@
+# Historical quote identity across archived editions
+
+PR #80 base 182be04. The latest fetched companion research change (6d42474 through 20b72b4) adds a December 28 individual-game plan and results file. Neither changed path is a historical registry or market-source release. The [prior source audit](2026-12-26-nhl-complete-catalog-marker-scope.md) still lacks the original dated v0.1 rules and dispatch order. Keep the replay and dependent discovery blocked.
+
+The [30-date ledger](2026-12-22-nhl-30-complete-market-slates.md) contains 1,008 selected side observations across 504 ML/PL/OU markets. Every selected observation matched the all-editions archive on bookmaker event, market and side price ID, game, market name, side, line, American price, source URL, capture timestamp and raw response hash. All 1,008 were distinct.
+
+Across 1,392 archived side observations there were 1,344 distinct combinations of event ID, market ID and price ID. Forty-six such combinations occur with multiple receipts. None maps to conflicting game, market, side, line or price terms. No price ID spans multiple event/market combinations in these files. Retain the capture receipt when joining editions: joining only on the price ID can multiply a selected observation. This check establishes consistency between the two pinned ledgers. It adds no missing historical dates or independently timestamped forecasts and estimates no predictive or financial performance.
+
+[Audit program](../reproduction/nhl-2026-12-04/historical_quote_identity_audit.py) and [counts and input hashes](../reproduction/nhl-2026-12-04/historical_quote_identity_audit.json). Run the program from any directory with Python 3. Its standard output reproduces the JSON. Release authority and the prospective holdout are unaffected. Next audit the temporal eligibility of archived snapshots for the 50 games outside the complete-date subset against the strict slate and individual game deadlines.

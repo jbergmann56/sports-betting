@@ -4,6 +4,8 @@
 
 **Current run · December 28, 9:53 p.m. Central.** All 11 December 29 games remain pregame. MomentumNHL still displays December 28. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
+**Historical quote audit.** All 1,008 selected side observations matched the archive. Across all editions, 46 price identities recur under multiple receipts, with zero conflicting terms. The original v0.1 dispatch is still missing. [Results and reproduction](2026-12-29-nhl-historical-quote-identity.md).
+
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **December 26 closeout.** All 11 games are final. No native pregame pair was verified for this date. PuckCast favored the winner in 8/11 games. Mean home-win Brier was 0.22071 versus 0.25000 for a fixed 50% forecast. Mean natural log loss was 0.63197 versus 0.69315. [Run analysis and per-game evidence](2026-12-28-nhl-dec26-forecast-review.md)

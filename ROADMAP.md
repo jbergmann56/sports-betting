@@ -1139,3 +1139,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Close December 28 prospective NHL enrollment and verify the opening December 29 slate. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Freeze the 11 December 29 pregame PuckCast moneyline forecasts and refresh the native enrollment watch. [Run evidence](docs/research/decisions/2026-12-29-nhl-prospective-watch.md).
 - [x] Check December 29 MomentumNHL availability and refresh native enrollment for all eleven games. [Run evidence](docs/research/decisions/2026-12-29-nhl-prospective-watch.md).
+- [x] Reconcile 1,008 historical NHL side observations to full receipt identities across editions. [Audit](docs/research/decisions/2026-12-29-nhl-historical-quote-identity.md).
