@@ -148,3 +148,18 @@ The recovered 2024 slice covers Weeks 1–16. Its timestamp and outcome coverage
 - Weeks 15–16: 59 observations, 31 unique games, all 59 rows have Date/Time but zero recorded scores.
 
 This week-level pattern further separates source inventory from admissible validation. It leaves no cutoff-complete, outcome-complete 2024 ledger for an authenticated Champion-versus-slope comparison.
+
+
+## Original-versus-rebuilt field provenance
+
+The 2024 master rows carry explicit provenance labels:
+
+- 470/470 rows: Record Source = Original dataset.
+- 470/470 rows: SRS Source = Original SRS field.
+- 436 rows: 2 observations for game.
+- 3 rows: 3 observations for game.
+- 26 rows: score-derived fields rebuilt; 2 observations for game.
+- 3 rows: score-derived fields rebuilt; 3 observations for game.
+- 2 rows: no repair flag.
+
+Thus the source distinguishes original SRS fields from score-derived repairs, but it still lacks complete quote timing and outcome coverage for an authenticated paired comparison.
