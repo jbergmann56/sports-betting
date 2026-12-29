@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 3:28 a.m. Central · Seasonal calibration.** [60-day weighting reduced average overprediction](2026-12-29-nhl-count-recency-results.md) from 0.136 to 0.051 goals per game. The log loss improvement was uncertain. Nine earlier captures predate required results. All 163 previously eligible selected boards remain available for research.
+**December 29, 3:37 a.m. Central · Matched totals.** [All three seasonal adjustments](2026-12-29-nhl-count-recency-market-results.md) moved the average forecast closer to the observed Over rate but scored worse than the parent and market across individual games. No promotion. Verified all 86 games on nine Grand Salami boards.
 
-**Latest prospective check · December 29, 3:22:36 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 3:29:45 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **Historical prices.** [163 totals, 156 decisions and seven pushes](2026-12-29-nhl-count-recency-market-results.md). No significant change after nine comparisons. Confirmed 54 direct Grand Salami sides and 86 same-response games. Fixed the [full distribution comparison](2026-12-29-nhl-gs-count-protocol.md).
 - **Seasonal calibration.** [Compared three adjustments on 2,798 games](2026-12-29-nhl-count-recency-results.md) across 75 weeks and checked 243 capture times. No reliable gain over the parent. Fixed the [matched market study](2026-12-29-nhl-count-recency-market-protocol.md).
 - **Alternate captures.** [Matched all 1,584 sides to their receipts](2026-12-29-nhl-edition-market-provenance.md). Only six games match structural and exact price totals at the same capture. Fixed the [seasonal and recency study](2026-12-29-nhl-count-recency-protocol.md).
 - **Bovada totals.** [Replayed both tie variants](2026-12-29-nhl-count-tie-market-results.md) on 175 games. Expanding binary log loss was 0.69473 versus market 0.69526. Corrected the 2024-25 starting board split to 91 complete and 13 partial. [Reconciled 357 structural matches and four price-specific matches](2026-12-29-nhl-selected-market-provenance.md) with one overlapping game-market.
@@ -40,7 +41,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Compare the three seasonal adjustments against the parent and Bovada on the 163 eligible selected boards. Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Compare Grand Salami Poisson, tie-adjusted and empirical goal distributions on 456 historical league dates. Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -54,6 +55,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 3:28 a.m. Central · Seasonal calibration.** [60-day weighting reduced average overprediction](2026-12-29-nhl-count-recency-results.md) from 0.136 to 0.051 goals per game. The log loss improvement was uncertain. Nine earlier captures predate required results. All 163 previously eligible selected boards remain available for research.
 
 **December 29, 3:21 a.m. Central · Archive coverage.** [All 792 market observations verified](2026-12-29-nhl-edition-market-provenance.md). Earlier captures add two puck lines and one total. Forty games have all three structural markets together at one capture, compared with 38 in the original selection. No additional games or eligible v0.1 forecasts.
 
