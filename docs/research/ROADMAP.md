@@ -349,3 +349,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verify November 6-11 NHL history across SQLite, archived captures and Gambling messages](decisions/2026-12-29-nhl-november-linkage.md).
 
 [Reproduce November Day-0 scores and test integer totals against archived Bovada quotes](decisions/2026-12-29-nhl-integer-totals-results.md).
+
+[Verify November 6 V15 replay discrepancies, 372 staging results and the November 22 contract sources](decisions/2026-12-29-nhl-nov22-parity.md).

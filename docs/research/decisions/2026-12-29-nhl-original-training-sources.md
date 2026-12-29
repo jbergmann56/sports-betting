@@ -55,3 +55,7 @@ The [22-row audit and complete track chronology](2026-12-29-nhl-workbook-formula
 ## November 11 file recovery and integer totals
 
 [Gambling canonical fixture comparison](2026-12-29-nhl-integer-totals-results.md) restores the exact November 11 board and score file contents by recorded hash. Neither the earlier missing source-index entry nor the original forecast clock was changed. The November 6 archive confirms that the afternoon workflow explicitly copied the three V15 numbers from the morning comparison. The 261-game count alone cannot verify that morning model. Treat November ML V3 outputs labeled MARKET_ANCHOR_NO_INDEPENDENT_EDGE as the no-vig baseline. The Day-0 historical refit uses the original expanded 2021-25 controls with only earlier seasons in each fold.
+
+## V15 reconstruction and November 19 source lead
+
+[November 6 and 22 parity report](2026-12-29-nhl-nov22-parity.md) supersedes the earlier count-only finding for the recovered staging history. All 372 rows were verified and the first 261 reproduce the November 6 morning displays using the matching chat prices. This does not prove original file identity. [NHL Betsheet OLD](https://chatgpt.com/c/6afdbaed-7a00-83ea-98a5-12a8db688a02) items 997e0b2f, 8a4e337f and c08d690d give the failed parity claim, earlier November 22 board and replay package respectively. Follow item b4dd3cff for the November 19 user-supplied API attachment. Preserve the earlier Nov19 web board as a distinct observation.
