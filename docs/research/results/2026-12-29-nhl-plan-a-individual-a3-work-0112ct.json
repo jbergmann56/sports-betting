@@ -1,0 +1,2069 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+  "checkpoint": "Additional A3 work at 01 CT. Count the 01 CT slot and each archive once.",
+  "checked_utc": "2026-12-29T07:12:13.061Z",
+  "heads": {
+    "80": "88fb688353799965625191434a5d83e6693eb08a",
+    "94": "65e00ad6547642bd34f6db3c7b279af98947de45",
+    "99": "53c0fd12b6f78581151e8d9ea1ee3d611a52d365"
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_since_anchor_before_record": 58,
+  "last_verified": {
+    "commit": "53c0fd12b6f78581151e8d9ea1ee3d611a52d365",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-01ct-chronology.json",
+    "sha256": "308f293197d74cd85bbea23170f8ae42b41b558e8865941dd7e56d9e3dec850d"
+  },
+  "prior_receipt": {
+    "commit": "0739bd7184df802fd2f796e4af2e04cc8cb93816",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-01ct.json",
+    "sha256": "e8380b9eaf4e1a6fc5598ea7bd95c3b024dcff67ddd7af630436ee5ad1824fcc"
+  },
+  "scope": "Individual-game A3.11 and A3.12. No Grand Salami research, fit, new holdout scoring or application change.",
+  "sources": [
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-forward-results.md",
+      "commit": "9e5a80c372d9bbea7121fc8265919c154a2009c3",
+      "sha256": "ed5dfc462ab9ae0b59c9b2549954eac8fda536dfed43381119c1a95ef88e33ff"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-training-window-protocol.md",
+      "commit": "9e5a80c372d9bbea7121fc8265919c154a2009c3",
+      "sha256": "d28fcf5a4013359682c6d2ac44ee4fb8700a0e1877f7b20b9aecc8a4947d268d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "9e5a80c372d9bbea7121fc8265919c154a2009c3",
+      "sha256": "6808ad644542262da100e6139b5a5d2f614414bcc3551fac50560ef6c95cbda9"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "9e5a80c372d9bbea7121fc8265919c154a2009c3",
+      "sha256": "0213904721dde7f1d2b67cae15f853fbf4dedf5deb6a5159a557e06b8fef1a03"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-training-window-results.md",
+      "commit": "88fb688353799965625191434a5d83e6693eb08a",
+      "sha256": "50a06b5e2a745de026f6593d67d0bf5f806aba51d9a82defe9abc3031fe316e2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "88fb688353799965625191434a5d83e6693eb08a",
+      "sha256": "1a5111a358b1673565734d24e93061c548778dbd1f891dbc01156b533174aea4"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "88fb688353799965625191434a5d83e6693eb08a",
+      "sha256": "3411f0c7e95d70429944ce4e81b6beadddfe003255e9516af2ffb8caa863b2d5"
+    },
+    {
+      "commit": "88fb688353799965625191434a5d83e6693eb08a",
+      "path": "docs/research/decisions/2026-12-29-nhl-common-ml-protocol.md",
+      "sha256": "92335195424b391c5dcc5277da62a018537fc6e45d3c79ea05bf7bde4bf8a9f9"
+    },
+    {
+      "commit": "53c0fd12b6f78581151e8d9ea1ee3d611a52d365",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0043ct.json",
+      "sha256": "d16f8ae2703151a1198ccaf0f5c37ae47d19e8720d8e4022980f51b780f5d51d"
+    },
+    {
+      "commit": "53c0fd12b6f78581151e8d9ea1ee3d611a52d365",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0026ct.json",
+      "sha256": "d335e5a444f6ad1c0b2320287dc6319a5f6f04f2f4022eb7d4ae13457765e363"
+    },
+    {
+      "commit": "1b31c1f9a4f18222a8fd930d36e4def52a55f730",
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-expansion-input.json",
+      "sha256": "364e6f4af3cc93b5b4b0ad77307df0582df4308fa241f3c6820e02e10d06deb2"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec19_final_publisher_scores.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "9985abe490fadf8c9f13e3f1d2e081c98d8a7136",
+      "sha256": "ae5ba23091064c02d29a96b0a2369e1d1db9950e257f16a33c38f9deaa72bb71"
+    }
+  ],
+  "objectives": [
+    "Recover the five selected December 14–18 source files, starting with the original December 15 Week 8 vector and exact archive identity.",
+    "Check whether the moneyline and puck-line forecasts imply valid probabilities over three mutually exclusive final-margin categories. Compare Week 8 Structural and Day-0 on the frozen December 9–10 and December 19–21 snapshots separately."
+  ],
+  "releases": {
+    "day0_ml": "NHL-ML-DAY0-V1-2026-10-25",
+    "day0_pl": "NHL-PL-DAY0-V1-2026-10-25",
+    "week8": "Legacy SegmentChampion (research)",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 (totals only; unused in margin test)"
+  },
+  "chronology": "Retain archived labels. December 9 and 10 Library JSONs preserved before listed starts, first starts 00:00 UTC following the league date. December 19 run saved 15:51:33 UTC before scheduled first start 17:00 UTC, features through December 18. December 20–21 confirm through pinned prior receipt. Require same export for each pair, exact game ID, market, line, release and linked snapshot hash. Independent user receipt and quote freshness unavailable. Retrospective scoring on known outcomes. No endpoint change.",
+  "coverage": {
+    "earlier": "14/14 archive games joined to officials on December 9–10, 3+11. Distinct from original 80-game panel.",
+    "later": "22/23 scheduled games on December 19–21, 9+8+5. Exclude Ottawa at Chicago 2026020577 absent from the archive. Already studied games. No cohorts summed or external margin forecast imputed.",
+    "coherent_model_game_vectors": [
+      28,
+      44
+    ],
+    "no_new_games": true
+  },
+  "method": "Define favorite by the team's -1.5 line. Set a to favorite win probability and b to favorite cover probability. The probabilities of favorite by 2+, favorite by exactly 1, and favorite loss are b, a-b, and 1-a. No tie category for these finals including OT/SO. At 1.5 the two events are nested. Three-state Brier is the sum of squared indicator errors. Ordered RPS is half the sum of the first and last category squared errors. Log loss is negative log of the observed-class probability. Each game has equal weight. Also score each date and all possible single-date omissions. Margin categories do not describe an issued separate forecast.",
+  "analysis": {
+    "dec09_10": {
+      "rows": [
+        {
+          "id": "2026020496",
+          "date": "2026-12-09",
+          "teams": "DET @ NJD",
+          "away_line": 1.5,
+          "final": [
+            1,
+            7
+          ],
+          "favorite": "NJD",
+          "favMargin": 6,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.43329843882333896,
+                0.24572289351531618,
+                0.32097866766134486
+              ],
+              "joint_Brier": 0.4845577049312564,
+              "joint_log_loss": 0.836328553235289,
+              "ordered_RPS": 0.21208898226685846,
+              "categories_brier": [
+                0.3211506594400649,
+                0.06037974039753941,
+                0.10302730509365207
+              ]
+            },
+            {
+              "p": [
+                0.4629165124875161,
+                0.23387163770026942,
+                0.3032118498122145
+              ],
+              "joint_Brier": 0.43509204134572343,
+              "joint_log_loss": 0.7702085597567337,
+              "ordered_RPS": 0.19019804921255867,
+              "categories_brier": [
+                0.28845867255857244,
+                0.05469594292060608,
+                0.09193742586654492
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020497",
+          "date": "2026-12-09",
+          "teams": "TOR @ DAL",
+          "away_line": 1.5,
+          "final": [
+            0,
+            3
+          ],
+          "favorite": "DAL",
+          "favMargin": 3,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.4103483554076238,
+                0.2342247163190856,
+                0.3554269282732906
+              ],
+              "joint_Brier": 0.5288785810470369,
+              "joint_log_loss": 0.8907488326940898,
+              "ordered_RPS": 0.2370086816561404,
+              "categories_brier": [
+                0.34768906197049393,
+                0.05486121773475612,
+                0.12632830134178685
+              ]
+            },
+            {
+              "p": [
+                0.42431554678984007,
+                0.2415964179173865,
+                0.3340880352927734
+              ],
+              "joint_Brier": 0.5013962341441788,
+              "joint_log_loss": 0.8572778864132126,
+              "ordered_RPS": 0.22151370249683314,
+              "categories_brier": [
+                0.33141258966788084,
+                0.058368829150512475,
+                0.11161481532578542
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020498",
+          "date": "2026-12-09",
+          "teams": "SJS @ LAK",
+          "away_line": 1.5,
+          "final": [
+            3,
+            6
+          ],
+          "favorite": "LAK",
+          "favMargin": 3,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.4294717712566921,
+                0.24407584281763006,
+                0.3264523859256778
+              ],
+              "joint_Brier": 0.49164663711668044,
+              "joint_log_loss": 0.8451992643820665,
+              "ordered_RPS": 0.216036810034772,
+              "categories_brier": [
+                0.32550245979297626,
+                0.05957301704713645,
+                0.1065711602765677
+              ]
+            },
+            {
+              "p": [
+                0.45908984492086935,
+                0.23216983919511247,
+                0.3087403158840182
+              ],
+              "joint_Brier": 0.44180721275177687,
+              "joint_log_loss": 0.7785093475079347,
+              "ordered_RPS": 0.19395218925994623,
+              "categories_brier": [
+                0.29258379586772915,
+                0.05390283423188438,
+                0.09532058265216332
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020499",
+          "date": "2026-12-10",
+          "teams": "EDM @ BUF",
+          "away_line": -1.5,
+          "final": [
+            3,
+            1
+          ],
+          "favorite": "EDM",
+          "favMargin": 2,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.31918938956446413,
+                0.233475965682083,
+                0.44733464475345286
+              ],
+              "joint_Brier": 0.718122398229486,
+              "joint_log_loss": 1.1419706546717998,
+              "ordered_RPS": 0.3318056858391524,
+              "categories_brier": [
+                0.4635030872816069,
+                0.0545110265511812,
+                0.20010828439669787
+              ]
+            },
+            {
+              "p": [
+                0.2975523147897219,
+                0.28171430574178014,
+                0.420733379468498
+              ],
+              "joint_Brier": 0.7498122771158342,
+              "joint_log_loss": 1.212165221423227,
+              "ordered_RPS": 0.3352246635281305,
+              "categories_brier": [
+                0.49343275045727797,
+                0.07936295005957318,
+                0.17701657659898312
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020500",
+          "date": "2026-12-10",
+          "teams": "ANA @ MTL",
+          "away_line": 1.5,
+          "final": [
+            4,
+            3
+          ],
+          "favorite": "MTL",
+          "favMargin": -1,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.3837124441443034,
+                0.2230048127685833,
+                0.3932827430871133
+              ],
+              "joint_Brier": 0.5650722161450438,
+              "joint_log_loss": 0.9332264777327548,
+              "ordered_RPS": 0.25767053481354646,
+              "categories_brier": [
+                0.14723523979119515,
+                0.049731146517950894,
+                0.36810582983589774
+              ]
+            },
+            {
+              "p": [
+                0.3976796355265195,
+                0.2304150346305286,
+                0.3719053298429519
+              ],
+              "joint_Brier": 0.6057430953759841,
+              "joint_log_loss": 0.9891159467664656,
+              "ordered_RPS": 0.27632600359609827,
+              "categories_brier": [
+                0.15814909251250542,
+                0.05309108818378769,
+                0.39450291467969106
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020501",
+          "date": "2026-12-10",
+          "teams": "VGK @ OTT",
+          "away_line": 1.5,
+          "final": [
+            2,
+            5
+          ],
+          "favorite": "OTT",
+          "favMargin": 3,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.3273395797354569,
+                0.2319124074610578,
+                0.4407480128034853
+              ],
+              "joint_Brier": 0.7005142165150766,
+              "joint_log_loss": 1.1167571767829747,
+              "ordered_RPS": 0.3233654258903465,
+              "categories_brier": [
+                0.4524720409904717,
+                0.05378336473438369,
+                0.19425881079022125
+              ]
+            },
+            {
+              "p": [
+                0.33267700153801694,
+                0.22721126048971663,
+                0.44011173797226644
+              ],
+              "joint_Brier": 0.6906432830705866,
+              "joint_log_loss": 1.1005832250737984,
+              "ordered_RPS": 0.31950916308863037,
+              "categories_brier": [
+                0.4453199842762918,
+                0.051624956893325864,
+                0.1936983419009689
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020502",
+          "date": "2026-12-10",
+          "teams": "BOS @ TBL",
+          "away_line": 1.5,
+          "final": [
+            5,
+            1
+          ],
+          "favorite": "TBL",
+          "favMargin": -4,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.3586861811039401,
+                0.23920719158634374,
+                0.40210662730971614
+              ],
+              "joint_Brier": 0.5433523421285169,
+              "joint_log_loss": 0.9110379834696027,
+              "ordered_RPS": 0.2430661308109456,
+              "categories_brier": [
+                0.12865577651492854,
+                0.057220080506625755,
+                0.35747648510696267
+              ]
+            },
+            {
+              "p": [
+                0.36402360290650027,
+                0.25525616178981536,
+                0.3807202353036844
+              ],
+              "joint_Brier": 0.5811763185670218,
+              "joint_log_loss": 0.9656904641202916,
+              "ordered_RPS": 0.2580103052176767,
+              "categories_brier": [
+                0.1325131834730294,
+                0.06515570813166839,
+                0.38350742696232404
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020503",
+          "date": "2026-12-10",
+          "teams": "PIT @ FLA",
+          "away_line": 1.5,
+          "final": [
+            0,
+            2
+          ],
+          "favorite": "FLA",
+          "favMargin": 2,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.4154035852610911,
+                0.2291694864656183,
+                0.3554269282732906
+              ],
+              "joint_Brier": 0.5205999229942884,
+              "joint_log_loss": 0.8785047367129243,
+              "ordered_RPS": 0.2340406347336866,
+              "categories_brier": [
+                0.34175296812558636,
+                0.05251865352691521,
+                0.12632830134178685
+              ]
+            },
+            {
+              "p": [
+                0.42074100706365125,
+                0.24517095764357533,
+                0.3340880352927734
+              ],
+              "joint_Brier": 0.5072645946952862,
+              "joint_log_loss": 0.8657378197257333,
+              "ordered_RPS": 0.2235778981117092,
+              "categories_brier": [
+                0.33554098089763296,
+                0.06010879847186781,
+                0.11161481532578542
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020504",
+          "date": "2026-12-10",
+          "teams": "CGY @ NYI",
+          "away_line": 1.5,
+          "final": [
+            3,
+            2
+          ],
+          "favorite": "NYI",
+          "favMargin": -1,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.38750823624178476,
+                0.23830889935122712,
+                0.3741828644069881
+              ],
+              "joint_Brier": 0.5986008518670544,
+              "joint_log_loss": 0.9830106587962515,
+              "ordered_RPS": 0.27090486017853055,
+              "categories_brier": [
+                0.15016263315521888,
+                0.0567911315099933,
+                0.3916470872018422
+              ]
+            },
+            {
+              "p": [
+                0.4014754276240009,
+                0.24569968609162107,
+                0.352824886284378
+              ],
+              "joint_Brier": 0.6403864825442238,
+              "joint_log_loss": 1.0417834179824712,
+              "ordered_RPS": 0.29000907339935134,
+              "categories_brier": [
+                0.16118251898587438,
+                0.06036833574552113,
+                0.41883562781282824
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020505",
+          "date": "2026-12-10",
+          "teams": "MIN @ CBJ",
+          "away_line": -1.5,
+          "final": [
+            4,
+            7
+          ],
+          "favorite": "MIN",
+          "favMargin": -3,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.35607152111173046,
+                0.24415486265548003,
+                0.3997736162327895
+              ],
+              "joint_Brier": 0.5466702368754004,
+              "joint_log_loss": 0.9168568515076658,
+              "ordered_RPS": 0.24352931995854207,
+              "categories_brier": [
+                0.12678692814682152,
+                0.05961159695831632,
+                0.3602717117702626
+              ]
+            },
+            {
+              "p": [
+                0.38127976670090935,
+                0.24535125413616932,
+                0.37336897916292133
+              ],
+              "joint_Brier": 0.5982379346770104,
+              "joint_log_loss": 0.98518812801834,
+              "ordered_RPS": 0.2690203483854096,
+              "categories_brier": [
+                0.14537426049549987,
+                0.060197237906191144,
+                0.39266643627531933
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020506",
+          "date": "2026-12-10",
+          "teams": "CHI @ WPG",
+          "away_line": 1.5,
+          "final": [
+            2,
+            5
+          ],
+          "favorite": "WPG",
+          "favMargin": 3,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.43329843882333896,
+                0.2561739823746737,
+                0.31052757880198734
+              ],
+              "joint_Brier": 0.483203145882389,
+              "joint_log_loss": 0.836328553235289,
+              "ordered_RPS": 0.20878901831834468,
+              "categories_brier": [
+                0.3211506594400649,
+                0.06562510924569963,
+                0.09642737719662446
+              ]
+            },
+            {
+              "p": [
+                0.4629165124875161,
+                0.24442725773443374,
+                0.29265622977805017
+              ],
+              "joint_Brier": 0.43385102571005063,
+              "joint_log_loss": 0.7702085597567337,
+              "ordered_RPS": 0.18705317069323768,
+              "categories_brier": [
+                0.28845867255857244,
+                0.0597446843235753,
+                0.0856476688279029
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020507",
+          "date": "2026-12-10",
+          "teams": "STL @ UTA",
+          "away_line": 1.5,
+          "final": [
+            1,
+            3
+          ],
+          "favorite": "UTA",
+          "favMargin": 2,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.3466731585178925,
+                0.23971272405163346,
+                0.41361411743047405
+              ],
+              "joint_Brier": 0.6553747900110314,
+              "joint_log_loss": 1.0593728491962464,
+              "ordered_RPS": 0.2989562999693884,
+              "categories_brier": [
+                0.4268359618009868,
+                0.057462190072254574,
+                0.17107663813778998
+              ]
+            },
+            {
+              "p": [
+                0.3520105803204525,
+                0.23498396692822954,
+                0.41300545275131795
+              ],
+              "joint_Brier": 0.6456812567322852,
+              "joint_log_loss": 1.0440940461072061,
+              "ordered_RPS": 0.29523189600947897,
+              "categories_brier": [
+                0.41989028801663675,
+                0.05521746471332727,
+                0.17057350400232113
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020508",
+          "date": "2026-12-10",
+          "teams": "NSH @ VAN",
+          "away_line": -1.5,
+          "final": [
+            5,
+            1
+          ],
+          "favorite": "NSH",
+          "favMargin": 4,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.4828809084323373,
+                0.2062529918702986,
+                0.3108660996973641
+              ],
+              "joint_Brier": 0.40659018346026565,
+              "joint_log_loss": 0.7279852221247314,
+              "ordered_RPS": 0.1820249434024081,
+              "categories_brier": [
+                0.2674121548637647,
+                0.042540296655449464,
+                0.09663773194105153
+              ]
+            },
+            {
+              "p": [
+                0.5135770707105214,
+                0.23952556729824548,
+                0.24689736199123313
+              ],
+              "joint_Brier": 0.35493807088633345,
+              "joint_log_loss": 0.6663551718581854,
+              "ordered_RPS": 0.14878278674839357,
+              "categories_brier": [
+                0.23660726613855712,
+                0.05737249738954633,
+                0.06095830735823001
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020509",
+          "date": "2026-12-10",
+          "teams": "WSH @ SEA",
+          "away_line": -1.5,
+          "final": [
+            6,
+            3
+          ],
+          "favorite": "WSH",
+          "favMargin": 3,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.4171878976028563,
+                0.23134359461828752,
+                0.3514685077788562
+              ],
+              "joint_Brier": 0.5167199174317851,
+              "joint_log_loss": 0.8742185648983865,
+              "ordered_RPS": 0.23160002933043733,
+              "categories_brier": [
+                0.33966994670057876,
+                0.05351985877091055,
+                0.1235301119602959
+              ]
+            },
+            {
+              "p": [
+                0.39555082282811405,
+                0.2689193845534138,
+                0.33552979261847216
+              ],
+              "joint_Brier": 0.5502566849069518,
+              "joint_log_loss": 0.9274759973042445,
+              "ordered_RPS": 0.23896952475918248,
+              "categories_brier": [
+                0.36535880778377,
+                0.07231763538858685,
+                0.11258024173459494
+              ]
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "all": {
+          "n": 14,
+          "observed": [
+            10,
+            0,
+            4
+          ],
+          "models": [
+            {
+              "mean_p": [
+                0.3929335647162036,
+                0.23548145510980842,
+                0.37158498017398794
+              ],
+              "min_p": [
+                0.31918938956446413,
+                0.2062529918702986,
+                0.31052757880198734
+              ],
+              "mean_Brier": 0.5542787960453793,
+              "mean_log": 0.9251104556742907,
+              "mean_RPS": 0.24934909694307852,
+              "Brier_components": [
+                0.29714139842962567,
+                0.055580602159222336,
+                0.2015567954565314
+              ]
+            },
+            {
+              "mean_p": [
+                0.40470040333529644,
+                0.24473662370359267,
+                0.35056297296111094
+              ],
+              "min_p": [
+                0.2975523147897219,
+                0.22721126048971663,
+                0.24689736199123313
+              ],
+              "mean_Brier": 0.5525918937516605,
+              "mean_log": 0.9267424137010413,
+              "mean_RPS": 0.24624134103618833,
+              "Brier_components": [
+                0.292448775977845,
+                0.06010921167928383,
+                0.20003390609453162
+              ]
+            }
+          ]
+        },
+        "2026-12-09": {
+          "n": 3,
+          "observed": [
+            3,
+            0,
+            0
+          ],
+          "models": [
+            {
+              "mean_p": [
+                0.42437285516255163,
+                0.24134115088401062,
+                0.3342859939534377
+              ],
+              "min_p": [
+                0.4103483554076238,
+                0.2342247163190856,
+                0.32097866766134486
+              ],
+              "mean_Brier": 0.5016943076983246,
+              "mean_log": 0.857425550103815,
+              "mean_RPS": 0.22171149131925696,
+              "Brier_components": [
+                0.3314473937345117,
+                0.05827132505981066,
+                0.11197558890400221
+              ]
+            },
+            {
+              "mean_p": [
+                0.44877396806607517,
+                0.2358792982709228,
+                0.31534673366300203
+              ],
+              "min_p": [
+                0.42431554678984007,
+                0.23216983919511247,
+                0.3032118498122145
+              ],
+              "mean_Brier": 0.45943182941389304,
+              "mean_log": 0.8019985978926271,
+              "mean_RPS": 0.2018879803231127,
+              "Brier_components": [
+                0.30415168603139414,
+                0.05565586876766765,
+                0.09962427461483121
+              ]
+            }
+          ]
+        },
+        "2026-12-10": {
+          "n": 11,
+          "observed": [
+            7,
+            0,
+            4
+          ],
+          "models": [
+            {
+              "mean_p": [
+                0.38435921277629065,
+                0.23388335626229872,
+                0.3817574309614107
+              ],
+              "min_p": [
+                0.31918938956446413,
+                0.2062529918702986,
+                0.31052757880198734
+              ],
+              "mean_Brier": 0.5686200201400307,
+              "mean_log": 0.9435699753753297,
+              "mean_RPS": 0.2568866257495753,
+              "Brier_components": [
+                0.28778521789192946,
+                0.054846768640880054,
+                0.2259880336072212
+              ]
+            },
+            {
+              "mean_p": [
+                0.3926803402269022,
+                0.2471522579125027,
+                0.36016740186059515
+              ],
+              "min_p": [
+                0.2975523147897219,
+                0.22721126048971663,
+                0.24689736199123313
+              ],
+              "mean_Brier": 0.577999184025597,
+              "mean_log": 0.9607634543760633,
+              "mean_RPS": 0.2583377121397544,
+              "Brier_components": [
+                0.28925707323596805,
+                0.06132375974608826,
+                0.22741835104354083
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "dec19_21": {
+      "rows": [
+        {
+          "id": "2026020576",
+          "date": "2026-12-20",
+          "away_line": -1.5,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.2947386792476335,
+                0.2127571255187411,
+                0.49250419523362543
+              ],
+              "joint_Brier": 0.7852195073310909,
+              "joint_log_loss": 1.2216661482831495,
+              "ordered_RPS": 0.3699769564360468,
+              "categories_brier": [
+                0.4973935305493725,
+                0.04526559445899735,
+                0.24256038232272104
+              ]
+            },
+            {
+              "p": [
+                0.27310160447289134,
+                0.27016955243363094,
+                0.4567288430934777
+              ],
+              "joint_Brier": 0.80997410059558,
+              "joint_log_loss": 1.2979113754816862,
+              "ordered_RPS": 0.36849125676669575,
+              "categories_brier": [
+                0.5283812774198849,
+                0.07299158706218846,
+                0.2086012361135066
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020578",
+          "date": "2026-12-20",
+          "away_line": -1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.3144387474139593,
+                0.23181917081055137,
+                0.45374208177548936
+              ],
+              "joint_Brier": 0.4510095670535274,
+              "joint_log_loss": 0.790226344187871,
+              "ordered_RPS": 0.1986347195491179,
+              "categories_brier": [
+                0.09887172587525968,
+                0.05374012795529159,
+                0.29839771322297615
+              ]
+            },
+            {
+              "p": [
+                0.2928016726392171,
+                0.2800840006864722,
+                0.4271143266743107
+              ],
+              "joint_Brier": 0.4923778616426914,
+              "joint_log_loss": 0.8507035576225913,
+              "ordered_RPS": 0.2069654071010758,
+              "categories_brier": [
+                0.08573281950032324,
+                0.07844704744053976,
+                0.32819799470182837
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020579",
+          "date": "2026-12-20",
+          "away_line": 1.5,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.36877138525018016,
+                0.2291219874401037,
+                0.40210662730971614
+              ],
+              "joint_Brier": 0.6126361889338745,
+              "joint_log_loss": 0.997578379110895,
+              "ordered_RPS": 0.28006965190268573,
+              "categories_brier": [
+                0.39844956407897647,
+                0.05249688512850304,
+                0.16168973972639494
+              ]
+            },
+            {
+              "p": [
+                0.3827385766323963,
+                0.23654118806391933,
+                0.3807202353036844
+              ],
+              "joint_Brier": 0.5819112959981834,
+              "joint_log_loss": 0.960403090396206,
+              "ordered_RPS": 0.26297978117374643,
+              "categories_brier": [
+                0.3810116647778001,
+                0.05595173365069045,
+                0.14494789756969279
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020580",
+          "date": "2026-12-20",
+          "away_line": -1.5,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.3240823532839803,
+                0.2437157043913094,
+                0.4322019423247103
+              ],
+              "joint_Brier": 0.7030605286583264,
+              "joint_log_loss": 1.12675761868485,
+              "ordered_RPS": 0.3218315920456871,
+              "categories_brier": [
+                0.45686466514212204,
+                0.05939734456695211,
+                0.18679851894925223
+              ]
+            },
+            {
+              "p": [
+                0.3024452785092381,
+                0.291891482383689,
+                0.4056632391070729
+              ],
+              "joint_Brier": 0.7363458905250441,
+              "joint_log_loss": 1.1958549153652873,
+              "ordered_RPS": 0.3255726265184483,
+              "categories_brier": [
+                0.4865825894740544,
+                0.08520063748814743,
+                0.16456266356284222
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020581",
+          "date": "2026-12-20",
+          "away_line": 1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.36877138525018016,
+                0.2291219874401037,
+                0.40210662730971614
+              ],
+              "joint_Brier": 0.5459657048148026,
+              "joint_log_loss": 0.9110379834696027,
+              "ordered_RPS": 0.24673440984314973,
+              "categories_brier": [
+                0.1359923345793368,
+                0.05249688512850304,
+                0.35747648510696267
+              ]
+            },
+            {
+              "p": [
+                0.3741088070527402,
+                0.24517095764357544,
+                0.3807202353036844
+              ],
+              "joint_Brier": 0.5835736249486163,
+              "joint_log_loss": 0.9656904641202916,
+              "ordered_RPS": 0.2617324132383742,
+              "categories_brier": [
+                0.13995739951442437,
+                0.06010879847186786,
+                0.38350742696232404
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020582",
+          "date": "2026-12-20",
+          "away_line": 1.5,
+          "y": 1,
+          "vals": [
+            {
+              "p": [
+                0.3273395797354569,
+                0.22711339014937992,
+                0.44554703011516317
+              ],
+              "joint_Brier": 0.9030170681922123,
+              "joint_log_loss": 1.482305870140796,
+              "ordered_RPS": 0.15283167825291383,
+              "categories_brier": [
+                0.10715120046138556,
+                0.5973537116863846,
+                0.1985121560444421
+              ]
+            },
+            {
+              "p": [
+                0.33267700153801694,
+                0.2224171264281547,
+                0.44490587203382836
+              ],
+              "joint_Brier": 0.9132503475947553,
+              "joint_log_loss": 1.5032007122497817,
+              "ordered_RPS": 0.1543076111612535,
+              "categories_brier": [
+                0.11067398735232573,
+                0.6046351252722484,
+                0.19794123497018126
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020583",
+          "date": "2026-12-20",
+          "away_line": 1.5,
+          "y": 1,
+          "vals": [
+            {
+              "p": [
+                0.3586861811039401,
+                0.22416812359301375,
+                0.4171456953030461
+              ],
+              "joint_Brier": 0.9045814080739756,
+              "joint_log_loss": 1.4953589568956833,
+              "ordered_RPS": 0.15133315381239518,
+              "categories_brier": [
+                0.12865577651492854,
+                0.6019151004491852,
+                0.1740105311098618
+              ]
+            },
+            {
+              "p": [
+                0.36402360290650027,
+                0.21944296003407004,
+                0.4165334370594297
+              ],
+              "joint_Brier": 0.9152825803019456,
+              "joint_log_loss": 1.516662943407719,
+              "ordered_RPS": 0.15300664383078563,
+              "categories_brier": [
+                0.1325131834730294,
+                0.6092692926403743,
+                0.17350010418854186
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020584",
+          "date": "2026-12-20",
+          "away_line": 1.5,
+          "y": 1,
+          "vals": [
+            {
+              "p": [
+                0.5119790269408417,
+                0.2513098666854042,
+                0.23671110637375403
+              ],
+              "joint_Brier": 0.878691587630605,
+              "joint_log_loss": 1.3810685726271248,
+              "ordered_RPS": 0.15907733595398893,
+              "categories_brier": [
+                0.26212252402729114,
+                0.5605369157226272,
+                0.056032147880686695
+              ]
+            },
+            {
+              "p": [
+                0.4823843385510964,
+                0.2571333654223793,
+                0.2604822960265243
+              ],
+              "joint_Brier": 0.852396513391309,
+              "joint_log_loss": 1.3581603970807707,
+              "ordered_RPS": 0.15027283831131433,
+              "categories_brier": [
+                0.2326946500793788,
+                0.5518508367686803,
+                0.06785102654324983
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020585",
+          "date": "2026-12-21",
+          "away_line": -1.5,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.37055569759194534,
+                0.23600467828021648,
+                0.3934396241278382
+              ],
+              "joint_Brier": 0.6066930758379657,
+              "joint_log_loss": 0.9927515146621066,
+              "ordered_RPS": 0.2754974338339086,
+              "categories_brier": [
+                0.39620012983396263,
+                0.055698208170148485,
+                0.15479473783385458
+              ]
+            },
+            {
+              "p": [
+                0.3489186228172031,
+                0.2840202039467582,
+                0.3670611732360387
+              ],
+              "joint_Brier": 0.6393083408616228,
+              "joint_log_loss": 1.0529165564121747,
+              "ordered_RPS": 0.27932043230583237,
+              "categories_brier": [
+                0.42390695971424747,
+                0.08066747624995813,
+                0.1347339048974172
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020586",
+          "date": "2026-12-21",
+          "away_line": 1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.4154035852610911,
+                0.23677988141716577,
+                0.3478165333217431
+              ],
+              "joint_Brier": 0.6539681251001647,
+              "joint_log_loss": 1.056080141326519,
+              "ordered_RPS": 0.2989517064281188,
+              "categories_brier": [
+                0.1725601386477686,
+                0.05606471224392708,
+                0.425343274208469
+              ]
+            },
+            {
+              "p": [
+                0.42074100706365125,
+                0.25277360862180165,
+                0.3264853843145471
+              ],
+              "joint_Brier": 0.6945394297825465,
+              "joint_log_loss": 1.1193700960010151,
+              "ordered_RPS": 0.31532246628342936,
+              "categories_brier": [
+                0.17702299502493543,
+                0.06389449721568775,
+                0.4536219375419233
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020587",
+          "date": "2026-12-21",
+          "away_line": 1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.28891037005177156,
+                0.21200880884485118,
+                0.49908082110337726
+              ],
+              "joint_Brier": 0.37933696073773093,
+              "joint_log_loss": 0.6949872302066847,
+              "ordered_RPS": 0.16719461285495915,
+              "categories_brier": [
+                0.08346920192345159,
+                0.04494773502781265,
+                0.2509200237864667
+              ]
+            },
+            {
+              "p": [
+                0.2942477918543316,
+                0.2224325514144132,
+                0.4833196567312552
+              ],
+              "joint_Brier": 0.4030165800601836,
+              "joint_log_loss": 0.7270770290540706,
+              "ordered_RPS": 0.176770170065729,
+              "categories_brier": [
+                0.08658176301115005,
+                0.049476239928725574,
+                0.26695857712030796
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020588",
+          "date": "2026-12-21",
+          "away_line": -1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.4763764263159573,
+                0.2127574739866786,
+                0.3108660996973641
+              ],
+              "joint_Brier": 0.7471057748330782,
+              "joint_log_loss": 1.1683930071120319,
+              "ordered_RPS": 0.350920016047943,
+              "categories_brier": [
+                0.22693449954956268,
+                0.04526574273719222,
+                0.4749055325463233
+              ]
+            },
+            {
+              "p": [
+                0.5070725885941414,
+                0.24603004941462547,
+                0.24689736199123313
+              ],
+              "joint_Brier": 0.8848169786942902,
+              "joint_log_loss": 1.3987825672112377,
+              "ordered_RPS": 0.41214309673966354,
+              "categories_brier": [
+                0.25712261010356335,
+                0.06053078521496305,
+                0.5671635833757638
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020589",
+          "date": "2026-12-21",
+          "away_line": -1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.38221802872504035,
+                0.2449886203813479,
+                0.37279335089361176
+              ],
+              "joint_Brier": 0.599498226282076,
+              "joint_log_loss": 0.9867310319155622,
+              "ordered_RPS": 0.2697394010828599,
+              "categories_brier": [
+                0.14609062148245577,
+                0.06001942411635618,
+                0.39338818068326403
+              ]
+            },
+            {
+              "p": [
+                0.4074262743142193,
+                0.2460734692486578,
+                0.3465002564371229
+              ],
+              "joint_Brier": 0.6536102361063817,
+              "joint_log_loss": 1.0598717202741763,
+              "ordered_RPS": 0.2965290419191558,
+              "categories_brier": [
+                0.16599616900156547,
+                0.06055215226807014,
+                0.4270619148367461
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020567",
+          "date": "2026-12-19",
+          "away_line": 1.5,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.4154035852610911,
+                0.2216249265231971,
+                0.3629714882157118
+              ],
+              "joint_Brier": 0.5226188774395275,
+              "joint_log_loss": 0.8785047367129243,
+              "ordered_RPS": 0.2367506346915575,
+              "categories_brier": [
+                0.34175296812558636,
+                0.049117608056412514,
+                0.1317483012575286
+              ]
+            },
+            {
+              "p": [
+                0.42074100706365125,
+                0.23763407468392395,
+                0.3416249182524248
+              ],
+              "joint_Brier": 0.5087185191194936,
+              "joint_log_loss": 0.8657378197257333,
+              "ordered_RPS": 0.22612428283430444,
+              "categories_brier": [
+                0.33554098089763296,
+                0.05646995345088474,
+                0.11670758477097593
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020568",
+          "date": "2026-12-19",
+          "away_line": 1.5,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.47070871863023034,
+                0.2556161737358583,
+                0.27367510763391134
+              ],
+              "joint_Brier": 0.42038695334784615,
+              "joint_log_loss": 0.7535158080564828,
+              "ordered_RPS": 0.17752366253624283,
+              "categories_brier": [
+                0.2801492605340527,
+                0.06533962827536051,
+                0.07489806453843295
+              ]
+            },
+            {
+              "p": [
+                0.5003267922944076,
+                0.20243037993174173,
+                0.2972428277738507
+              ],
+              "joint_Brier": 0.3790046718811005,
+              "joint_log_loss": 0.6924938094645186,
+              "ordered_RPS": 0.16901330658089558,
+              "categories_brier": [
+                0.24967331449879612,
+                0.040978058719309304,
+                0.08835329866299506
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020569",
+          "date": "2026-12-19",
+          "away_line": 1.5,
+          "y": 1,
+          "vals": [
+            {
+              "p": [
+                0.31740507722269895,
+                0.2203739725741568,
+                0.46222095020314424
+              ],
+              "joint_Brier": 0.9222109324932466,
+              "joint_log_loss": 1.512429300445558,
+              "ordered_RPS": 0.1571970949267225,
+              "categories_brier": [
+                0.10074598304674748,
+                0.6078167426398016,
+                0.21364820680669755
+              ]
+            },
+            {
+              "p": [
+                0.322742499025259,
+                0.21569467543523668,
+                0.46156282553950434
+              ],
+              "joint_Brier": 0.932337804737719,
+              "joint_log_loss": 1.5338914109392885,
+              "ordered_RPS": 0.1586014812985401,
+              "categories_brier": [
+                0.10416272067706929,
+                0.6151348421406387,
+                0.21304024192001092
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020570",
+          "date": "2026-12-19",
+          "away_line": -1.5,
+          "y": 0,
+          "vals": [
+            {
+              "p": [
+                0.35262341095073557,
+                0.24239346077403723,
+                0.4049831282752272
+              ],
+              "joint_Brier": 0.641862372062664,
+              "joint_log_loss": 1.042354616013312,
+              "ordered_RPS": 0.29155389111832464,
+              "categories_brier": [
+                0.4190964480490602,
+                0.058754589826014725,
+                0.16401133418758912
+              ]
+            },
+            {
+              "p": [
+                0.37783165653991446,
+                0.24361138957396122,
+                0.3785569538861243
+              ],
+              "joint_Brier": 0.5897453240695645,
+              "joint_log_loss": 0.9733065356306903,
+              "ordered_RPS": 0.2651994074697041,
+              "categories_brier": [
+                0.38709344760386694,
+                0.0593465091301563,
+                0.14330536733554125
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020571",
+          "date": "2026-12-19",
+          "away_line": 1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.3988393391413486,
+                0.2340595223351768,
+                0.3671011385234746
+              ],
+              "joint_Brier": 0.6144176473007609,
+              "joint_log_loss": 1.0021178870854255,
+              "ordered_RPS": 0.2798168936524949,
+              "categories_brier": [
+                0.1590728184467077,
+                0.05478385999577112,
+                0.4005609688582821
+              ]
+            },
+            {
+              "p": [
+                0.40417676094390875,
+                0.2500728726302228,
+                0.3457503664258684
+              ],
+              "joint_Brier": 0.6539378787445267,
+              "joint_log_loss": 1.0620382486377777,
+              "ordered_RPS": 0.2957007185594975,
+              "categories_brier": [
+                0.16335885408710957,
+                0.06253644162553165,
+                0.4280425830318854
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020572",
+          "date": "2026-12-19",
+          "away_line": -1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.28675786886098775,
+                0.22073793590538682,
+                0.49250419523362543
+              ],
+              "joint_Brier": 0.3885073035569363,
+              "joint_log_loss": 0.7082523001654096,
+              "ordered_RPS": 0.1698910336045828,
+              "categories_brier": [
+                0.08223007535369545,
+                0.04872523634777066,
+                0.2575519918554702
+              ]
+            },
+            {
+              "p": [
+                0.26512079408624556,
+                0.2781503628202767,
+                0.4567288430934777
+              ],
+              "joint_Brier": 0.44280020972052414,
+              "joint_log_loss": 0.7836654053365816,
+              "ordered_RPS": 0.18271629269173628,
+              "categories_brier": [
+                0.07028903545692142,
+                0.07736762433705158,
+                0.2951435499265512
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020573",
+          "date": "2026-12-19",
+          "away_line": 1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.3542872087699652,
+                0.2372919329344726,
+                0.4084208582955622
+              ],
+              "joint_Brier": 0.5317927686335504,
+              "joint_log_loss": 0.8954571207941477,
+              "ordered_RPS": 0.23774265359888613,
+              "categories_brier": [
+                0.1255194262980129,
+                0.056307461435778236,
+                0.34996588089975933
+              ]
+            },
+            {
+              "p": [
+                0.36825440015218136,
+                0.24471755861725153,
+                0.3870280412305671
+              ],
+              "joint_Brier": 0.5712326089646662,
+              "joint_log_loss": 0.9492581306171847,
+              "ordered_RPS": 0.2556729627345391,
+              "categories_brier": [
+                0.1356113032314429,
+                0.059886683495587935,
+                0.3757346222376353
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020574",
+          "date": "2026-12-19",
+          "away_line": -1.5,
+          "y": 2,
+          "vals": [
+            {
+              "p": [
+                0.34845747085965767,
+                0.24655940086511513,
+                0.4049831282752272
+              ],
+              "joint_Brier": 0.5362592247900084,
+              "joint_log_loss": 0.9039098713230266,
+              "ordered_RPS": 0.23773384331752195,
+              "categories_brier": [
+                0.12142260899790917,
+                0.06079153815496453,
+                0.3540450776371347
+              ]
+            },
+            {
+              "p": [
+                0.3268203960849154,
+                0.29462265002896026,
+                0.3785569538861243
+              ],
+              "joint_Brier": 0.5798055367704809,
+              "joint_log_loss": 0.9713887448059442,
+              "ordered_RPS": 0.24650151543019683,
+              "categories_brier": [
+                0.106811571297101,
+                0.0868025059100872,
+                0.38619145956329265
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2026020575",
+          "date": "2026-12-19",
+          "away_line": -1.5,
+          "y": 1,
+          "vals": [
+            {
+              "p": [
+                0.39366114184213985,
+                0.22590555084842368,
+                0.3804333073094365
+              ],
+              "joint_Brier": 0.8989208121141359,
+              "joint_log_loss": 1.4876382836612265,
+              "ordered_RPS": 0.14984929795342675,
+              "categories_brier": [
+                0.15496909459645736,
+                0.5992222162072823,
+                0.14472950131039614
+              ]
+            },
+            {
+              "p": [
+                0.37202406706739766,
+                0.27386730541412097,
+                0.3541086275184814
+              ],
+              "joint_Brier": 0.7910635167069398,
+              "joint_log_loss": 1.2951115767085757,
+              "ordered_RPS": 0.13189741328019508,
+              "categories_brier": [
+                0.13840190647736758,
+                0.5272686901465495,
+                0.12539292008302258
+              ]
+            }
+          ]
+        }
+      ],
+      "stats": {
+        "all": {
+          "n": 22,
+          "observed": [
+            7,
+            5,
+            10
+          ],
+          "models": [
+            {
+              "mean_p": [
+                0.37001887580503784,
+                0.23164680433794052,
+                0.3983343198570216
+              ],
+              "min_p": [
+                0.28675786886098775,
+                0.21200880884485118,
+                0.23671110637375403
+              ],
+              "mean_Brier": 0.6476254825099139,
+              "mean_log": 1.0676873964945632,
+              "mean_RPS": 0.23549325788379696,
+              "Brier_components": [
+                0.22253248164155012,
+                0.17663896674231985,
+                0.24845403412604394
+              ]
+            },
+            {
+              "mean_p": [
+                0.3700329791001602,
+                0.25068099022172013,
+                0.37928603067811967
+              ],
+              "min_p": [
+                0.26512079408624556,
+                0.20243037993174173,
+                0.24689736199123313
+              ],
+              "mean_Brier": 0.6640477205099166,
+              "mean_log": 1.0969771412065137,
+              "mean_RPS": 0.24067459846795966,
+              "Brier_components": [
+                0.22268732739427224,
+                0.18269852357399727,
+                0.25866186954164705
+              ]
+            }
+          ]
+        },
+        "2026-12-20": {
+          "n": 8,
+          "observed": [
+            3,
+            3,
+            2
+          ],
+          "models": [
+            {
+              "mean_p": [
+                0.3586009172782715,
+                0.2311409195035759,
+                0.41025816321815256
+              ],
+              "min_p": [
+                0.2947386792476335,
+                0.2127571255187411,
+                0.23671110637375403
+              ],
+              "mean_Brier": 0.7230226950860519,
+              "mean_log": 1.1757499841749965,
+              "mean_RPS": 0.23506118722449815,
+              "Brier_components": [
+                0.2606876651535841,
+                0.2529003206370555,
+                0.20943470929541222
+              ]
+            },
+            {
+              "mean_p": [
+                0.3505351102877621,
+                0.2528563291369864,
+                0.39660856057525157
+              ],
+              "min_p": [
+                0.27310160447289134,
+                0.21944296003407004,
+                0.2604822960265243
+              ],
+              "mean_Brier": 0.7356390268747656,
+              "mean_log": 1.2060734319655415,
+              "mean_RPS": 0.23541607226271177,
+              "Brier_components": [
+                0.26219344644890263,
+                0.26480688234934213,
+                0.20863869807652088
+              ]
+            }
+          ]
+        },
+        "2026-12-21": {
+          "n": 5,
+          "observed": [
+            1,
+            0,
+            4
+          ],
+          "models": [
+            {
+              "mean_p": [
+                0.38669282158916113,
+                0.22850789258205198,
+                0.38479928582878686
+              ],
+              "min_p": [
+                0.28891037005177156,
+                0.21200880884485118,
+                0.3108660996973641
+              ],
+              "mean_Brier": 0.5973204325582031,
+              "mean_log": 0.9797885850445809,
+              "mean_RPS": 0.2724606340495579,
+              "Brier_components": [
+                0.20505091828744026,
+                0.05239916445908732,
+                0.3398703498116755
+              ]
+            },
+            {
+              "mean_p": [
+                0.3956812569287093,
+                0.25026597652925126,
+                0.35405276654203943
+              ],
+              "min_p": [
+                0.2942477918543316,
+                0.2224325514144132,
+                0.24689736199123313
+              ],
+              "mean_Brier": 0.6550583131010049,
+              "mean_log": 1.071603593790535,
+              "mean_RPS": 0.296017041462762,
+              "Brier_components": [
+                0.22212609937109234,
+                0.06302423017548092,
+                0.36990798355443166
+              ]
+            }
+          ]
+        },
+        "2026-12-19": {
+          "n": 9,
+          "observed": [
+            3,
+            2,
+            4
+          ],
+          "models": [
+            {
+              "mean_p": [
+                0.3709048690598728,
+                0.23384031961064716,
+                0.3952548113294801
+              ],
+              "min_p": [
+                0.28675786886098775,
+                0.2203739725741568,
+                0.27367510763391134
+              ],
+              "mean_Brier": 0.608552987970964,
+              "mean_log": 1.0204644360286126,
+              "mean_RPS": 0.2153398894888622,
+              "Brier_components": [
+                0.1983287426053588,
+                0.1778732089932396,
+                0.23235103637236565
+              ]
+            },
+            {
+              "mean_p": [
+                0.37311537480643125,
+                0.24897791879285514,
+                0.37790670640071367
+              ],
+              "min_p": [
+                0.26512079408624556,
+                0.20243037993174173,
+                0.2972428277738507
+              ],
+              "mean_Brier": 0.605405118968335,
+              "mean_log": 1.0140990757629218,
+              "mean_RPS": 0.21460304231995658,
+              "Brier_components": [
+                0.1878825704697009,
+                0.17619903432842188,
+                0.2413235141702122
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "omission": [
+      [
+        [
+          "2026-12-09",
+          11,
+          0.009379163885566416,
+          0.017193479000733616,
+          0.0014510863901790966
+        ],
+        [
+          "2026-12-10",
+          3,
+          -0.04226247828443155,
+          -0.055426952211188096,
+          -0.019823510996144267
+        ]
+      ],
+      [
+        [
+          "2026-12-20",
+          14,
+          0.01859704154931057,
+          0.028699057238467964,
+          0.00793931518184783
+        ],
+        [
+          "2026-12-21",
+          17,
+          0.004270578428591145,
+          0.010899961172537827,
+          -0.00022309083614365852
+        ],
+        [
+          "2026-12-19",
+          13,
+          0.0299707736172092,
+          0.05397404815801011,
+          0.009278547490133033
+        ]
+      ]
+    ],
+    "omission_columns": [
+      "omitted_date",
+      "remaining_games",
+      "Week 8 minus Day-0 Brier",
+      "log loss difference",
+      "RPS difference"
+    ]
+  },
+  "findings": "All 72 implied distributions coherent. December 9–10 Week 8 minus Day-0 −.001687 three-category Brier, +.001632 log loss. Removing either date reverses at least one evidence direction. No favorite one-goal wins in those 14. December 19–21 +.016422 Brier and +.029290 log loss; both signs hold leaving out any one date. Ordered RPS gap +.005181 reverses when Dec 21 drops. The two side losses on each game are dependent and share outcomes; no new independent holdout. Preserve case and date sensitivity.",
+  "archive_recovery": {
+    "candidates": [
+      [
+        "NHL_Week8_Validation_2026-12-19.zip",
+        16,
+        "08d4d7f6024f4c208af0fab15ae8964520f29f8b82fad37c9486eeaabdd539dd"
+      ],
+      [
+        "NHL_Plan_A_79_Games_2026-12-19.zip",
+        6,
+        "c5fd5007cf07cbf6afcd96e8e78b0933e04b5d03e8e03f2e7ef62535537af52a"
+      ],
+      [
+        "NHL_Plan_A_2026-12-19.zip",
+        8,
+        "a01bad1f42be9ce40f70ff082da8f1c4a0462d51bc133bf48d38f57a03c76c5c"
+      ],
+      [
+        "NHL_YTD_Attribution_2026-12-14.zip",
+        10,
+        "94d16e1fa4696635310e88f95877d19f8d2fa13e7ff7a2597f8556807def5f66"
+      ]
+    ],
+    "candidate_columns": [
+      "file",
+      "members",
+      "sha256"
+    ],
+    "result": "None contains the selected file or successful Dec 15 receipt. Exact Drive name search returned no match. Conversation search failed to provide a usable result. No receipt claims. Fourteen vectors across all five dates remain missing. Dec 15 digest and exact period below.",
+    "required": {
+      "date": "2026-12-15",
+      "run": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542",
+      "week8_csv_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+      "day0_csv_sha256": "86d68da8612a8aa19e447f9089b01bf4d0114baf5afd4a7f5b2c3cec920b6425",
+      "v15_csv_sha256": "87be89c3d11d4f13466be454c5031fd9b012650ca9812ceb0d8660bbdf5d9b70",
+      "integer_ids": [
+        "2026020541",
+        "2026020536",
+        "2026020538",
+        "2026020544",
+        "2026020545",
+        "2026020546"
+      ]
+    },
+    "confirmed_local_dec19_archive": {
+      "name": "NHL_Run_Evidence_2026-12-19.zip",
+      "sha256": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+      "projection": "7352d04b5c78f46068518bad8ce183929e4de13cd4b98690bd3be9faaa1dcec7"
+    }
+  },
+  "validation": "Independent Python reproduced 42 pooled and by-date metric values within 1e-12. Exact original Dec 19 ZIP and source member SHA-256 match. Confirmed 72 native opposing sides, family IDs, signed away lines, probability sums and all nine grade inputs against verified official finals. Dec 19 historical source initially had one pending final; earlier verified 2026020575 official outcome replaced the pending grade before checking. Numerical records include IDs, signed handicap and model vectors only.",
+  "plan": {
+    "A3_11": "2026020588 and 2026020589 resolved. #80 latest at 01:05:11 CT Dec 29 shows PuckCast 11/11, no matching MomentumNHL, no native totals pair out of 11. No matched external PL or exact native-equivalent totals. First scheduled starts 18 CT. Cross-checked #80 Day-0 original rolling study and research training-window comparison read-only. No combined counts.",
+    "A3_12": "Archive search advanced but still zero newly recovered original vectors. Ordered totals 5/41, exact 6.5 four, one occupied week. January 17 and February 14 endpoints remain sealed. Earlier 2,937-game season and recency studies on file. A3 evidence gates still open.",
+    "A4": "Approval, exposure, timing and independent validation remain missing.",
+    "A5": "Original dated rules, dispatch, quotes and timely issuance remain missing."
+  },
+  "next": "Recover the December 15 original scored-15/week8_all.csv by SHA-256, especially 2026020536 and 2026020541 at 6.0. Verify December 29 same-run native pairs and matched dated external forecasts before the 6 PM CT first starts. Keep #80 and #94 read-only. Cash results, returns and deployment evidence unavailable."
+}
