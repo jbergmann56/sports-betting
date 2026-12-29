@@ -1,0 +1,28 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T12:17:17.972Z",
+  "scope": "A3 individual-game research. Terminology correction to the same 06 CT supplement.",
+  "verified_head_before": "27936bd720cdd2ece57f355085c1eaf098497d34",
+  "corrects": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-nov19-edition-lineage.json",
+    "commit": "27936bd720cdd2ece57f355085c1eaf098497d34",
+    "sha256": "5c12c89d9ba32f6627f1517449c781a2dc03b3c4c738191a7c8f253ea6fa5e4a",
+    "field": "chronology"
+  },
+  "correction": "The November 19 replay used the frozen NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 estimator. The 346 prior games through November 18 supplied historical features for this replay. No fit or parameter update occurred. All 24 original V15 sides remain unscored. The later reconstructed probabilities are research replay evidence.",
+  "evidence": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-nov19-recovery.md",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "75e780fb04c7e0911bc93352754446d6e3752f839b079bd79092dae5e1e4face"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/nov19_features.csv",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "dfa4e8e30e2983d3c03198e5e5da9961c0333f3256ef5f1ab4acd3c941e72a36"
+    }
+  ],
+  "new_eligible_pairs": 0,
+  "next": "Verify any newly issued same-run exact-line native pairs before the December 29 scheduled and actual starts. Grade 11 publisher games only after official actual starts and finals. Resume recovery when original digest-matching December feature/forecast bytes or the November 19 original upstream receipt surface."
+}
