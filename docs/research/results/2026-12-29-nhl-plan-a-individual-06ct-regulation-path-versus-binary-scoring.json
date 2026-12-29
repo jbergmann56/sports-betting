@@ -1,0 +1,409 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:06:39.443Z",
+  "type": "A3.12 closing-slot supplement, historical three-category versus binary 6.5 scoring.",
+  "verified_head_before": "c136c5211f93095ad9539662ce66ef8b2228df23",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 144,
+  "reference_heads": {
+    "PR80": "380e6b15763f2268e75891f42548a2326e5355c7",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Explain whether the historical regulation-shape alternative improves the probability of the Over event itself or only its path to settlement. Use the same frozen forecasts and 2,798 previously examined physical games.",
+  "sources": [
+    {
+      "commit": "c136c5211f93095ad9539662ce66ef8b2228df23",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-regulation-shape-brier-attribution.json",
+      "sha256": "80ce1a4220b5e8c5f3dd7ad4e160b953a626bd846ca1f0c99da7c13285b781c8"
+    },
+    {
+      "commit": "c136c5211f93095ad9539662ce66ef8b2228df23",
+      "path": "docs/research/decisions/2026-12-29-nhl-plan-a-individual-a3-current-checkpoint.md",
+      "sha256": "112f1aef583b31bf7451fce13f1ee96e5b5df5da94b2cf80dc12fccc89c3b20c"
+    },
+    {
+      "commit": "c136c5211f93095ad9539662ce66ef8b2228df23",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "c136c5211f93095ad9539662ce66ef8b2228df23",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "c136c5211f93095ad9539662ce66ef8b2228df23",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "c136c5211f93095ad9539662ce66ef8b2228df23",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "c136c5211f93095ad9539662ce66ef8b2228df23",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_forecasts.csv",
+      "sha256": "a09060900fe55b056f31c20903e0c99d2ef1cc311fa47890ba70504bcf0a67b9"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_schedule.csv",
+      "sha256": "755a606adc6db7baef84652071dd27a35467610dd08254ae82cee68f0472876e"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/decisions/2026-12-29-nhl-regulation-shape-results.md",
+      "sha256": "c97c0d6490d83341fd57da1fdc2f464d716a70d0b9b4d9ba5c1c4bf4f95734c9"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "7d582ac2d9087d914b2a50cabb1a5123ab2dfaae81e113a0f3e09e25e6b6c88a"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T145146Z.csv",
+      "sha256": "d18adb7e32248ea6c71cfc1438ac108903d5552f080916aa813c6c6dea04c2ff"
+    }
+  ],
+  "models": "Historical NHL-COUNT-TIE-OFFSET-v1 comparator and NHL-COUNT-REG-SHAPE-v1 diagnostic. Keep Week 8 Structural as regular-season Week 8+ comparison lead, Day-0 comparator and V15 totals only. No source release or score changed.",
+  "data": "All 2,798 previously examined NHL 2023–24 and 2024–25 games, 2,624 regular and 174 playoff. One outcome per official game ID. Date-based prior-season folds precede target dates. There are 1,050 regulation Overs, 182 deciding-goal crossings after 3–3, and 1,566 final Unders. All 2,798 also enter the later V15 fit per the prior checked ledger. No prospective or new outside sample.",
+  "chronology": "Only original dated research fold inputs and archived NHL finals. By construction the parent and shape predictions use earlier training. Do not infer issue clocks or bookmaker quote eligibility from this comparison.",
+  "method": "Three mutually exclusive paths measured with multiclass Brier and log loss. The latter factors into final binary Over/Under plus conditional route log loss on actual Overs, weighted by their sample frequency. This diagnostic is retrospective and no models were refitted. Define the three cells as already above 6.5 at the end of regulation, 3–3 decided in overtime or shootout, and final Under 6.5. Sum squared errors across the three outcomes. Use natural log loss. Conditioning on actual Overs, split each log score into binary Over probability and conditional route probability. Report two samples as regular/postseason under the same cohort, without new inferential comparisons.",
+  "results": {
+    "checks": 13996,
+    "grouped": {
+      "all": {
+        "n": 2798,
+        "actual_pct": [
+          0.37526804860614726,
+          0.06504646175839886,
+          0.559685489635454
+        ],
+        "actual_counts": [
+          1050,
+          182,
+          1566
+        ],
+        "scored": {
+          "offset": {
+            "class_probabilities": [
+              0.40546035667566505,
+              0.06256052847248028,
+              0.5319791148518557
+            ],
+            "brier_components": [
+              0.2350052064852091,
+              0.06081299979040447,
+              0.24685966519113967
+            ],
+            "multiclass_brier": 0.5426778714667533,
+            "multiclass_logloss": 0.8714655664615097,
+            "binary_logloss": 0.6868518300005475,
+            "conditional_path_logloss_on_actual_overs": 0.4192769761507917,
+            "weighted_path_logloss": 0.18461373646096332
+          },
+          "shape": {
+            "class_probabilities": [
+              0.3982977422045561,
+              0.07211608960643724,
+              0.5295861681890057
+            ],
+            "brier_components": [
+              0.23460196964672003,
+              0.06085780985868332,
+              0.24697546054495145
+            ],
+            "multiclass_brier": 0.5424352400503548,
+            "multiclass_logloss": 0.8713838141556415,
+            "binary_logloss": 0.6870837914220727,
+            "conditional_path_logloss_on_actual_overs": 0.4185644996822452,
+            "weighted_path_logloss": 0.18430002273356902
+          }
+        },
+        "delta": {
+          "multiclass_brier": -0.00024263141639846442,
+          "multiclass_logloss": -0.00008175230586826565,
+          "binary_logloss": 0.00023196142152515087,
+          "conditional_path_logloss_on_actual_overs": -0.0007124764685464968,
+          "weighted_path_logloss": -0.0003137137273943047,
+          "brier_components": [
+            -0.0004032368384890572,
+            0.00004481006827884715,
+            0.0001157953538117873
+          ]
+        }
+      },
+      "R": {
+        "n": 2624,
+        "actual_pct": [
+          0.3742378048780488,
+          0.06554878048780488,
+          0.5602134146341463
+        ],
+        "actual_counts": [
+          982,
+          172,
+          1470
+        ],
+        "scored": {
+          "offset": {
+            "class_probabilities": [
+              0.40605409132204134,
+              0.06255598805926846,
+              0.531389920618691
+            ],
+            "brier_components": [
+              0.23476672963892584,
+              0.061246187258882104,
+              0.2468175043743211
+            ],
+            "multiclass_brier": 0.5428304212721291,
+            "multiclass_logloss": 0.8721460546778382,
+            "binary_logloss": 0.6867661149416291,
+            "conditional_path_logloss_on_actual_overs": 0.4215224972857993,
+            "weighted_path_logloss": 0.185379939736209
+          },
+          "shape": {
+            "class_probabilities": [
+              0.3989291601604195,
+              0.07211106429484374,
+              0.5289597755447359
+            ],
+            "brier_components": [
+              0.23432880823900842,
+              0.06127976036254403,
+              0.2469212125313299
+            ],
+            "multiclass_brier": 0.5425297811328823,
+            "multiclass_logloss": 0.8719314429240648,
+            "binary_logloss": 0.6869735143001964,
+            "conditional_path_logloss_on_actual_overs": 0.42056291569240173,
+            "weighted_path_logloss": 0.18495792862386873
+          }
+        },
+        "delta": {
+          "multiclass_brier": -0.00030064013924679944,
+          "multiclass_logloss": -0.00021461175377346375,
+          "binary_logloss": 0.00020739935856728398,
+          "conditional_path_logloss_on_actual_overs": -0.000959581593397596,
+          "weighted_path_logloss": -0.0004220111123402759,
+          "brier_components": [
+            -0.0004379213999174125,
+            0.00003357310366192828,
+            0.00010370815700880276
+          ]
+        }
+      },
+      "P": {
+        "n": 174,
+        "actual_pct": [
+          0.39080459770114945,
+          0.05747126436781609,
+          0.5517241379310345
+        ],
+        "actual_counts": [
+          68,
+          10,
+          96
+        ],
+        "scored": {
+          "offset": {
+            "class_probabilities": [
+              0.39650656522686056,
+              0.06262899999126063,
+              0.5408644347818787
+            ],
+            "brier_components": [
+              0.23860154697168676,
+              0.05428033359910825,
+              0.2474954696930453
+            ],
+            "multiclass_brier": 0.5403773502638403,
+            "multiclass_logloss": 0.8612034912911507,
+            "binary_logloss": 0.688144452498259,
+            "conditional_path_logloss_on_actual_overs": 0.3860547788456819,
+            "weighted_path_logloss": 0.1730590387928919
+          },
+          "shape": {
+            "class_probabilities": [
+              0.3887756691230432,
+              0.0721918736157552,
+              0.5390324572612023
+            ],
+            "brier_components": [
+              0.23872136926646292,
+              0.05449460226023144,
+              0.24779354553197822
+            ],
+            "multiclass_brier": 0.5410095170586726,
+            "multiclass_logloss": 0.8631253205444734,
+            "binary_logloss": 0.6887468211220897,
+            "conditional_path_logloss_on_actual_overs": 0.3889981910191627,
+            "weighted_path_logloss": 0.1743784994223833
+          }
+        },
+        "delta": {
+          "multiclass_brier": 0.0006321667948323562,
+          "multiclass_logloss": 0.0019218292533227377,
+          "binary_logloss": 0.0006023686238307846,
+          "conditional_path_logloss_on_actual_overs": 0.0029434121734808194,
+          "weighted_path_logloss": 0.001319460629491398,
+          "brier_components": [
+            0.00011982229477616735,
+            0.00021426866112318754,
+            0.0002980758389329041
+          ]
+        }
+      },
+      "year_2024": {
+        "n": 1400,
+        "actual_pct": [
+          0.3842857142857143,
+          0.06785714285714285,
+          0.5478571428571428
+        ],
+        "actual_counts": [
+          538,
+          95,
+          767
+        ],
+        "scored": {
+          "offset": {
+            "class_probabilities": [
+              0.4080569917120374,
+              0.0656647923055294,
+              0.5262782159824351
+            ],
+            "brier_components": [
+              0.23649023370887265,
+              0.06325604279493477,
+              0.2476812292424192
+            ],
+            "multiclass_brier": 0.5474275057462266,
+            "multiclass_logloss": 0.8795923590348657,
+            "binary_logloss": 0.6884983994320351,
+            "conditional_path_logloss_on_actual_overs": 0.4226406689478105,
+            "weighted_path_logloss": 0.19109395960283146
+          },
+          "shape": {
+            "class_probabilities": [
+              0.4024342317914515,
+              0.07602379634299002,
+              0.5215419718655585
+            ],
+            "brier_components": [
+              0.23622876029910492,
+              0.06331782537203691,
+              0.24789611763305516
+            ],
+            "multiclass_brier": 0.547442703304197,
+            "multiclass_logloss": 0.8798848485842754,
+            "binary_logloss": 0.6889292985960862,
+            "conditional_path_logloss_on_actual_overs": 0.4223345497369095,
+            "weighted_path_logloss": 0.19095554998818837
+          }
+        },
+        "delta": {
+          "multiclass_brier": 0.000015197557970414444,
+          "multiclass_logloss": 0.0002924895494097468,
+          "binary_logloss": 0.00043089916405114614,
+          "conditional_path_logloss_on_actual_overs": -0.00030611921090101246,
+          "weighted_path_logloss": -0.00013840961464309243,
+          "brier_components": [
+            -0.0002614734097677318,
+            0.00006178257710214019,
+            0.00021488839063596443
+          ]
+        }
+      },
+      "year_2025": {
+        "n": 1398,
+        "actual_pct": [
+          0.36623748211731044,
+          0.06223175965665236,
+          0.5715307582260372
+        ],
+        "actual_counts": [
+          512,
+          87,
+          799
+        ],
+        "scored": {
+          "offset": {
+            "class_probabilities": [
+              0.40286000685383316,
+              0.059451823632516894,
+              0.5376881695136496
+            ],
+            "brier_components": [
+              0.2335180547590799,
+              0.058366461731504345,
+              0.24603692579786882
+            ],
+            "multiclass_brier": 0.5379214422884531,
+            "multiclass_logloss": 0.8633271475754604,
+            "binary_logloss": 0.6852029049618611,
+            "conditional_path_logloss_on_actual_overs": 0.41572235588282314,
+            "weighted_path_logloss": 0.17812424261359877
+          },
+          "shape": {
+            "class_probabilities": [
+              0.39415533489293025,
+              0.06820279244536868,
+              0.5376418726617002
+            ],
+            "brier_components": [
+              0.23297285168295914,
+              0.058394275009831145,
+              0.24605348635085558
+            ],
+            "multiclass_brier": 0.5374206130436459,
+            "multiclass_logloss": 0.8628706180182392,
+            "binary_logloss": 0.6852356440375064,
+            "conditional_path_logloss_on_actual_overs": 0.41458045680310857,
+            "weighted_path_logloss": 0.17763497398073108
+          }
+        },
+        "delta": {
+          "multiclass_brier": -0.0005008292448072105,
+          "multiclass_logloss": -0.0004565295572211969,
+          "binary_logloss": 0.000032739075645271676,
+          "conditional_path_logloss_on_actual_overs": -0.00114189907971457,
+          "weighted_path_logloss": -0.0004892686328676898,
+          "brier_components": [
+            -0.0005452030761207705,
+            0.00002781327832680064,
+            0.000016560552986766286
+          ]
+        }
+      }
+    },
+    "columns": [
+      "regulation_7_plus",
+      "deciding_goal_after_3_3",
+      "final_under_6_5"
+    ],
+    "method": "Three mutually exclusive paths measured with multiclass Brier and log loss. The latter factors into final binary Over/Under plus conditional route log loss on actual Overs, weighted by their sample frequency. This diagnostic is retrospective and no models were refitted."
+  },
+  "finding": "Overall three-category log loss falls by 0.00008175, while binary Over 6.5 log loss rises by 0.00023196. The weighted conditional path component improves by 0.00031371. Multiclass Brier falls by 0.00024263, but binary Brier rises 0.00011580. The three-category log loss improves in regular-season but worsens in the 174 playoff games. The final market target remains distinct from settlement-path quality.",
+  "validation": "13,996 checks in two identical computations. Reconciled regulation plus deciding goal with the final, verified all three probabilities sum to one, and checked the log loss decomposition per game and after aggregation. No new game IDs or results. Both #99 workflows passed on the preceding receipt.",
+  "limits": "Post hoc exploratory diagnostic on previously inspected outcomes. No additional test, confidence interval, model adjustment, pricing analysis, returns or inference from the native holdout. Week 8 authority decision requires independent evidence.",
+  "plan": {
+    "A3": "Historical settlement-path separation documented. Original Dec 15–16 Week 8 files and Dec 21 original feature payload remain missing. Earlier Dec 21 IDs 2026020588 and 2026020589 resolved on their separate external panel; actual clocks verified.",
+    "outside": "Dec 26–28 publisher ML 25/25; Dec 29 outside goals and ML separately frozen pending actual starts and official finals.",
+    "native": "Dec 21 five clocks verified. Dec 29 11/11 frozen, six exact 6.5, total 16 and 10 exact. January 17 ordered and February 14 exact 6.5 endpoints sealed. No graded native outcomes.",
+    "A4": "Original approval, exposure, timing and independent validation remain missing.",
+    "A5": "Dated original rules and dispatch and matching timely forecast/quote identity remain missing; keep holdout sealed."
+  },
+  "latest_watch_utc": "2026-12-29T14:51:50.192778+00:00",
+  "first_scheduled_CT": "2026-12-29T18:00:00-06:00",
+  "next": "Verify official actual starts and eligible finals of the Dec 29 outside publisher comparison. Keep the original native cases frozen and retain both endpoint seals. Reopen original December source recovery only when a verifiable source changes."
+}
