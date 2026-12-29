@@ -1,0 +1,100 @@
+{
+  "archive_sha256": "0ebb3e6d635111d54e412254d4a180766beffe64f89d874c51cac64eb22bd81f",
+  "archive_bytes": 370500,
+  "members": {
+    "NBA_MODEL_AUTHORITY_V3_FULL_MARKET.xlsx": {
+      "bytes": 78358,
+      "sha256": "8444516eb09e650012a60691d0aa08cfac47cc3e6d99f3c2c4358d1b90bfe4f7"
+    },
+    "NBA_MODEL_AUTHORITY_V3_FULL_MARKET_CONFIG.json": {
+      "bytes": 9394,
+      "sha256": "02d89a32ae590558549e876af0d2366fd0eea7fdb8c01386217fa62568356887"
+    },
+    "NBA_MODEL_AUTHORITY_V3_FULL_MARKET_MANIFEST.txt": {
+      "bytes": 2618,
+      "sha256": "c1ea7b592b55317af4769423749668ed4407440c6c4e6338be834c04374a22e8"
+    },
+    "nba_v3_full_market_scoring.py": {
+      "bytes": 7236,
+      "sha256": "5816e61209845c11229833eefba5491a2c5336164eb1b21b8f7832507bf517ff"
+    },
+    "NBA_V3_FULL_MARKET_CALIBRATION_LEDGER.csv": {
+      "bytes": 1517685,
+      "sha256": "f9947c7e7932cc654a3ff9c82257117382f180a27fc24c605edcb0376148f0d3"
+    },
+    "NBA_V3_NOV22_2026_FULL_MARKET_BETSHEET_1136CT.xlsx": {
+      "bytes": 13391,
+      "sha256": "555eb93b5a18b1e32df384e191b0a31c97fe678011978c4e9188f761cfa48545"
+    }
+  },
+  "ledger": {
+    "rows": 8439,
+    "columns": [
+      "Game_Key",
+      "Date",
+      "Season",
+      "Market",
+      "Market_Line",
+      "Structural_Forecast",
+      "Edge",
+      "Broad_Conditional_P",
+      "Push_P",
+      "Outcome",
+      "Holdout",
+      "Calibration_Method"
+    ],
+    "unique_game_markets": 8439
+  },
+  "scoring_functions": [
+    "implied_prob",
+    "net_payout",
+    "no_vig_pair",
+    "logistic",
+    "logit",
+    "ev_push",
+    "full_kelly_push",
+    "_spread_push_prob",
+    "_total_push_prob",
+    "score_spread",
+    "score_total",
+    "score_moneyline",
+    "load_config"
+  ],
+  "fit_calls": [],
+  "imports": [
+    "math",
+    "json"
+  ],
+  "workbooks": {
+    "NBA_MODEL_AUTHORITY_V3_FULL_MARKET.xlsx": [
+      "AUTHORITATIVE_STATUS",
+      "FULL_MARKET_RULES",
+      "VALIDATION",
+      "PUSH_MODEL",
+      "TIER_AUTHORITY",
+      "NOV22 FULL SCORE DEMO",
+      "SCORING_PROTOCOL"
+    ],
+    "NBA_V3_NOV22_2026_FULL_MARKET_BETSHEET_1136CT.xlsx": [
+      "All Scored",
+      "Positive EV",
+      "Model & Audit"
+    ]
+  },
+  "nested_summaries": {
+    "spread": {
+      "n": 1523,
+      "brier": 0.2508843536227536,
+      "logloss": 0.6949277927487882
+    },
+    "total": {
+      "n": 1502,
+      "brier": 0.24975168374656379,
+      "logloss": 0.6925248230116922
+    }
+  },
+  "nested_schema_fields": [],
+  "nested_prediction_members": 0,
+  "new_evaluations": 0,
+  "rejection_controls": 2
+}
