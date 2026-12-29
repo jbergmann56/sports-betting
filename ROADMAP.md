@@ -1137,3 +1137,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Recheck the late NHL forecast delivery ahead of the final scheduled pregame check. [December 28 run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Record the final scheduled pregame check for Los Angeles–Vancouver. [December 28 run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Close December 28 prospective NHL enrollment and verify the opening December 29 slate. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Freeze the 11 December 29 pregame PuckCast moneyline forecasts and refresh the native enrollment watch. [Run evidence](docs/research/decisions/2026-12-29-nhl-prospective-watch.md).
