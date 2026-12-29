@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[All five annual winner fits, four calibration maps and ten goal regressions](2026-12-29-nhl-base-training-results.md) match within numerical precision. November 19 Week 8 used the 2025 estimator trained through June 2024. Separate [playoff training study](2026-12-29-nhl-postseason-training-protocol.md) planned.
+
 [Stale-input sensitivity](2026-12-29-nhl-oct27-influence-results.md). No single game changed the six pooled rankings, but 17 of 84 equal-date omissions did. [The archived binary](2026-12-29-nhl-champion-binary.md) matches all 156 earlier research groups. No October 7 dispatch was recovered.
 
 [Verified October histories and November features](2026-12-29-nhl-feature-vintage-results.md). The original October 27 V15 ten-game run used results through October 25. Flag Kings at Chicago as stale in any independent analysis. No future result entered the 716 November rebuild team records tested. The recovered 202-game file is history only. The October 29 forecast ledger remains missing.

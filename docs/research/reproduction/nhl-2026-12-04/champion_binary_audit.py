@@ -18,6 +18,7 @@ MODEL = "88002c603be3a74feb3b0f3e3d5b1fa891a0a45b7c369ee72a8ddb347c19f3e0"
 class Record:
     kind: object
     state: object = None
+    args: object = None
 
 
 def inspect(blob):
@@ -61,7 +62,7 @@ def inspect(blob):
             if tag=="STACK_GLOBAL":
                 stack.append((left,right))
             else:
-                stack.append(Record(left))
+                stack.append(Record(left,args=right))
         elif tag=="BUILD":
             state = stack.pop()
             obj = stack[-1]

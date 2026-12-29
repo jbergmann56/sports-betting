@@ -1,0 +1,11 @@
+key,outcome,residual_method,residual_n,bias,sd,parameter_error,raw_error,adjusted_error
+2021,home_goal_margin,warmup_in_sample,1200,0.000000000,2.416098172,3.7e-17,4.7e-10,4.7e-10
+2021,total_goals,warmup_in_sample,1200,0.000000000,2.258364049,5.63e-17,5e-10,5e-10
+2022,home_goal_margin,earlier_folds,952,-0.027671933,2.495338567,2.84e-16,4.97e-10,4.98e-10
+2022,total_goals,earlier_folds,952,-0.213624103,2.266588007,2.78e-16,5e-10,5e-10
+2023,home_goal_margin,earlier_folds,2353,-0.012975979,2.530235550,5.79e-16,4.99e-10,4.98e-10
+2023,total_goals,earlier_folds,2353,0.192065110,2.340610313,8.33e-17,5e-10,5e-10
+2024,home_goal_margin,earlier_folds,3753,-0.053218839,2.531272344,4.86e-16,4.96e-10,4.94e-10
+2024,total_goals,earlier_folds,3753,0.172343616,2.319045859,8.33e-17,4.99e-10,5e-10
+2025,home_goal_margin,earlier_folds,5153,-0.041830906,2.539519451,3.19e-16,4.93e-10,4.98e-10
+2025,total_goals,earlier_folds,5153,0.116014546,2.317112135,1.67e-16,4.99e-10,4.99e-10

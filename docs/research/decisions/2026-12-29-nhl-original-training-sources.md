@@ -243,3 +243,7 @@ Reopened Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2
 ## December 29, stale input sensitivity and stored registry
 
 Reviewed Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The [October 27 sensitivity study](2026-12-29-nhl-oct27-influence-results.md) preserves both the historical fitting roster and the separate later 11-game display. The [direct binary verification](2026-12-29-nhl-champion-binary.md) confirms the earlier registry and manifest without identifying either October 7 composite.
+
+## December 29, annual training audit
+
+Reviewed Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). Cross-checked week priority, annual training boundaries and original validation roles against the [saved fits, initial master and November 19 Week 8 source](2026-12-29-nhl-base-training-results.md). The archived week convention changes 370 input assignments relative to elapsed weeks. All five training folds reproduce with the original convention. Preserve the distinction between the October 6 historical base, the later Week 8 research replay and the missing October 7 dispatcher.
