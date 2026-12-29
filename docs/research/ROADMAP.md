@@ -461,3 +461,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reconciled PL V1 training and the full 1,398-game file](decisions/2026-12-29-nhl-pl-v1-results.md). Next [compare the fixed PL challenger forecasts against Anchor and co-observed markets](decisions/2026-12-29-nhl-pl-v1-validation-protocol.md).
 
 [Compared the PL V1 challengers on 2,798 games and 95 verified market pairs](decisions/2026-12-29-nhl-pl-v1-validation-results.md). No reliable advantage. Next [isolate sample composition from price movement](decisions/2026-12-29-nhl-pl-v1-timing-protocol.md).
+
+[Eight games explain the PL comparison reversal](decisions/2026-12-29-nhl-pl-v1-timing-results.md). [Traced the 1,086 original blanks to market-specific training support](decisions/2026-12-29-nhl-gap-training-support.md). Next [audit the 2022–23 schema selection inputs](decisions/2026-12-29-nhl-schema-market-protocol.md).

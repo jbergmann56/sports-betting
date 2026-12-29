@@ -1,0 +1,25 @@
+year,market,scope,source,snapshot,outcome_games,price_games,pushes,incomplete,missing_fields,later_values,later_all_present,later_day0_control,authenticated_bovada
+2021,ML,other_only,SportsbookReview archive via flancast90; book unspecified,closing,532,532,0,0,0,0,0,0,0
+2021,ML,other_only,Workbook,capture_time_unknown,416,416,0,0,0,0,0,0,0
+2021,ML,this_market,,,4,0,0,4,8,2,1,0,0
+2021,OU,this_market,,,4,0,0,4,12,2,0,0,0
+2021,OU,this_market,SportsbookReview archive via flancast90; book unspecified,closing,942,0,0,942,942,0,0,0,0
+2021,OU,this_market,Workbook,capture_time_unknown,6,0,0,6,12,6,0,0,0
+2021,PL,other_only,SportsbookReview archive via flancast90; book unspecified,closing,585,585,0,0,0,0,0,0,0
+2021,PL,other_only,Workbook,capture_time_unknown,363,363,0,0,0,0,0,0,0
+2021,PL,this_market,,,4,0,0,4,12,3,1,0,0
+2022,ML,no_gaps,SportsbookReview archive via flancast90; book unspecified,closing,2,2,0,0,0,0,0,0,0
+2022,ML,no_gaps,Workbook,capture_time_unknown,1342,1342,0,0,0,0,0,0,0
+2022,ML,other_only,SportsbookReview archive via flancast90; book unspecified,closing,47,47,0,0,0,0,0,0,0
+2022,ML,other_only,Workbook,capture_time_unknown,4,4,0,0,0,0,0,0,0
+2022,ML,this_market,,,6,0,0,6,12,12,6,6,0
+2022,OU,no_gaps,Workbook,capture_time_unknown,1344,1280,64,0,0,0,0,0,0
+2022,OU,other_only,Workbook,capture_time_unknown,3,3,0,0,0,0,0,0,0
+2022,OU,this_market,,,5,0,0,5,15,10,0,0,0
+2022,OU,this_market,SportsbookReview archive via flancast90; book unspecified,closing,48,0,0,48,48,0,0,0,0
+2022,OU,this_market,Workbook,capture_time_unknown,1,0,0,1,1,1,1,1,0
+2022,PL,no_gaps,SportsbookReview archive via flancast90; book unspecified,closing,29,29,0,0,0,0,0,0,0
+2022,PL,no_gaps,Workbook,capture_time_unknown,1315,1315,0,0,0,0,0,0,0
+2022,PL,other_only,SportsbookReview archive via flancast90; book unspecified,closing,47,47,0,0,0,0,0,0,0
+2022,PL,other_only,Workbook,capture_time_unknown,2,2,0,0,0,0,0,0,0
+2022,PL,this_market,,,8,0,0,8,24,21,7,7,0

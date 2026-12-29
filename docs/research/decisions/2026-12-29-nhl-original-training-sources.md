@@ -279,3 +279,7 @@ Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, V1 forecast comparison
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27) for the [PL V1 comparison](2026-12-29-nhl-pl-v1-validation-results.md). Retained the original 2023 specification, 2024 validation and 2025 historical test roles from the walk-forward data and original October 7 release. The comparison uses native Anchor, OffsetLinear and GradientResidual forecasts for the home minus 1.5 outcome. Only 95 of the 2,798 games also matched selected Bovada lines and passed timing checks. Issuance remains unverified.
+
+## December 29, game coverage and training eligibility
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact title NHL Data Clean remains unconfirmed. Rechecked the original October 6 training base and two registry copies against the [development-season gap ledger](2026-12-29-nhl-gap-training-support.md), keeping the later V3/V13 repairs separate. Reproduced all four October 7 PL V1 comparison outputs before the [earlier quote analysis](2026-12-29-nhl-pl-v1-timing-results.md). Retained the 2023 specification year, 2024 validation and 2025 inspected test roles. No original issuance timestamps recovered.
