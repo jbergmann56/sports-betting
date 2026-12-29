@@ -23,14 +23,14 @@ GitHub records the plan, decisions and implementation handoffs. Use the existing
 
 | ID | Research task | Status |
 | --- | --- | --- |
-| MOD-01 | R3 versus R4 comparative backtesting | In progress — original paired inputs recovered; chronological eligibility audit and profitability pending |
-| MOD-02 | V3 broad-market profitability analysis | Pending |
-| MOD-03 | Spread segment profitability research | Pending |
-| MOD-04 | Moneyline segment profitability research | Pending |
-| MOD-05 | Over/Under segment profitability research | Pending |
+| MOD-01 | R3 versus R4 comparative backtesting | In progress — 154 retrospective capture games across separate cohorts. Eligibility and profitability open |
+| MOD-02 | V3 broad-market profitability analysis | Partial — 89-game V3 quote and conditional probability diagnostic. Profitability open |
+| MOD-03 | Spread segment profitability research | Partial — Spread B coverage and grades. Profitability open |
+| MOD-04 | Moneyline segment profitability research | Partial — Moneyline B+ coverage and grades. Profitability open |
+| MOD-05 | Over/Under segment profitability research | Partial — V3 total coverage, no original totals signals in this extract. Profitability open |
 | MOD-06 | Positive-EV threshold optimization | Pending |
-| MOD-07 | Probability calibration diagnostics | Pending |
-| MOD-08 | Seasonal and market regime stability | Pending |
+| MOD-07 | Probability calibration diagnostics | Partial — two historical seasons and 89 new graded captures. Independent validation open |
+| MOD-08 | Seasonal and market regime stability | Partial — season and early-stage comparisons. Market regimes open |
 | MOD-09 | Challenger promotion evaluation | Pending |
 
 ## 3. Feature engineering and early-season models
@@ -102,3 +102,7 @@ Each completed task records exact versions/hashes, exclusions, code commit, chro
 The [source recovery checkpoint](SOURCE_RECOVERY_20261215.md) and [safe inventory](SOURCE_RECOVERY_20261215.json) supersede the broad missing-file description in earlier run reports. Original frozen R3/R4 forecasts, features, histories and quote evidence were recovered from saved archives and the Google Drive model-data backup. The inspected groups contain 56 distinct candidate games across November 22–23 and December 8, 10–14; this is an inventory count, not an admitted OOS sample. All 34 V4.14 release pins, 125 selected modeldata pins and six December 14 model/input hashes passed integrity checks.
 
 Next MOD-01 gate: admit a private model-only cohort with predetermined capture selection, release/feature/history/quote chronology and explicit exclusions; begin with the 28 paired games in December 8–13 modeldata pins. Training/selection provenance and authenticity/availability checks remain open. Do not reuse the 2019–2025 checkpoint as untouched holdout, treat repeated captures as independent games or relabel V3 Broad probabilities as pure frozen structural outputs. No user file-location action is currently needed. No release or Plan A change is authorized. All other formal task statuses above remain unchanged.
+
+## December 28, 2026 • Champion and challenger follow-up
+
+The [manual review](manual-20261228/CHAMPION_REVIEW.md) updates the dated checkpoints above. The 2,632 historical replay pairs are separate from the 65 previously reviewed capture games and 89 additional December 15–27 finals. No untouched games are certified. Four December 28 outcomes remain pending in the audited backup. The [aggregate evidence](manual-20261228/CHAMPION_RESULTS.json) includes conditional V3 diagnostics, calibration, grouped stage results and attribution. The next MOD-01 task is reconciling the first December 15 manifest completion time with immutable source evidence before any prospective admission decision. No change to release roles or operational scoring.
