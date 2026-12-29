@@ -1134,3 +1134,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Record the five confirmed evening NHL cutoffs and the remaining Los Angeles–Vancouver enrollment window. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Recheck the late NHL enrollment window at 00:53 UTC and preserve the six earlier cutoffs. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Recheck Los Angeles–Vancouver before its December 28 evening start. [01:23 UTC run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Recheck the late NHL forecast delivery ahead of the final scheduled pregame check. [December 28 run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
