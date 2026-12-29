@@ -1,0 +1,44 @@
+{
+  "classification": "EXACT_GITHUB_BYTE_RECOVERY_REPEAT",
+  "source_files": {
+    "nba_threshold_design_contract.py": {
+      "bytes": 11139,
+      "sha256": "0fbaaf82efcf0884d5dcaf8ceccdb5922819b6196e798b070aff198498ce95bb"
+    },
+    "nba_dec28_paper_supplement.py": {
+      "bytes": 17114,
+      "sha256": "fa351bac162f40dec5992a0e408e9887630ea61e617eaebe38c48c09edb75b62"
+    }
+  },
+  "byte_exact_copy_hashes_verified_before_execution": true,
+  "completed_commands": [
+    "mod06_controls",
+    "paper_qualification",
+    "paper_controls",
+    "paper_results"
+  ],
+  "complete_parsed_outputs_match_prior": {
+    "mod06_controls": true,
+    "paper_qualification": true,
+    "paper_controls": true,
+    "paper_results": true
+  },
+  "design_groups_repeated": 33,
+  "paper_source_controls_repeated": 22,
+  "settlement_regressions_repeated": 8,
+  "private_normalized_sha256": "a38ad30d010da00c345d3084f782f6e6dc485b4dedc419919dce59251838ff1e",
+  "paper_rows": 49,
+  "selected_underlying_contracts": 1,
+  "new_games": 0,
+  "new_final_queries": 0,
+  "new_control_group_credit": 0,
+  "byte_exact_post_publication_repeat_verified": true,
+  "verified_at_utc": "2026-12-29T13:00:24.512Z",
+  "plan_commit": "361b839073e8cd06198c0564fb6ca75ca755daca",
+  "prior_blocked_checkpoints": [
+    "RECOVERY_CHECKPOINT_G01.md",
+    "RECOVERY_CHECKPOINT_G02.md",
+    "RECOVERY_CHECKPOINT_G03_BLOCKED.md"
+  ],
+  "historical_interruptions_preserved": true
+}
