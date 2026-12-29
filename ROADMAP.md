@@ -1154,3 +1154,5 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Consolidate the current NHL evidence and replay gates in [research package v3](docs/research/decisions/nhl-plan-a-research-package-v3.md) with pinned ledger identities.
 
 NHL historical market calibration, December 28 overnight: [two-sided market margin and integer-total audit](docs/research/decisions/nhl-plan-a-current-progress.md).
+
+NHL training provenance: [Gambling project sources and historical cohort overlap](docs/research/decisions/2026-12-29-nhl-original-training-sources.md).

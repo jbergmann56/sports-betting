@@ -28,3 +28,5 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 - **Adjusted Kelly.** The recovered V13 objective documents the method. Certifying sizing still requires calibrated uncertainty, dependence and prospective portfolio validation. Historical hypothetical results provide no cash P&L. [Method recovery](2026-12-06-nhl-adjusted-kelly-method-recovery.md)
 
 The [input manifest](../results/2026-12-29-nhl-package-v3-ledger-pins.json) pins eight historical ledger files by SHA-256 and row count. Immediate priorities are pregame enrollment and recovery of independently dated registry or forecast artifacts. Model promotion, sizing certification and production changes were not authorized by this review.
+
+For historical model builds and comparisons, consult the [original training conversations and verified master](2026-12-29-nhl-original-training-sources.md) and carry the original holdout labels through each join.

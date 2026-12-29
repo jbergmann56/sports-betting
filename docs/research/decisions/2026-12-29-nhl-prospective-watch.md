@@ -29,3 +29,9 @@ Base f2f852d. Full bodies and separate receipts in Gambling/outputs/NHL_WINDOW_C
 [momentum.html](https://www.renenunez.dev/nhl/games) captured 2026-12-29T03:53:50.127254+00:00, SHA-256 6874b541acec3aaacc0f7e360ca6838083a6ee3d0a0a16d887f53ae36bdf1b0b.
 
 All 11 schedule identity checks and all 34 scoped NHL research tests passed.
+
+## December 28, 10:43 p.m. Central
+
+All 11 official events matched their previous IDs, ordered teams, starts and pregame status. The live SQLite date and event-ID searches matched zero of 2 NHL pipeline runs, 17 registered model runs and 558 scores. Drive filename search for 20261229 and 2026-12-29 returned zero. Enrollment remains 0/11 for this slate and five overall. Last external publisher check remains 9:53 p.m. Central. First starts are December 29 at 6 p.m. Central. [Updated game ledger](../reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T044304Z.csv).
+
+The [NHL response](https://api-web.nhle.com/v1/score/2026-12-29?check=20261229T044304Z) was received at 04:43:05.020454 UTC December 29, SHA-256 c5d90436a695239ee2bddbc1ba041d14e24ef2407f1292c7a667fb6e6e53e32a. The original body and receipt are in Gambling/outputs/NHL_WINDOW_CHECK_20261229T044304Z.

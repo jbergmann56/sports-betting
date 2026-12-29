@@ -1,0 +1,17 @@
+# Original NHL training sources and historical comparison cohorts
+
+For each historical comparison or initial model-build investigation, consult the Gambling project conversations and cited artifacts. Record the conversation, edition, training cutoff, original development/holdout role, market and bookmaker. Verify quantitative claims against the underlying files. Preserve separate records for subsequent rebuilds. A holdout inspected in the original research is a historical validation cohort in a later study.
+
+| Conversation located | What to recover from it |
+|---|---|
+| [Cleanup NHL Dataset Modeling](https://chatgpt.com/c/6ac3c3ed-89fc-83ea-9ed1-6499f435de94), Gambling project | Physical-game master, direct moneyline reconstruction, field QA, validation roles and original market sources. This is the closest located title to “NHL Data Clean.” |
+| [Continue NHL Model Progress](https://chatgpt.com/c/6ac676b4-1c2c-83e9-a231-0e371361862f), Gambling project | Historical audit handoff, prospective feature construction, chronological validation and separate ML/OU/PL workstreams. |
+| [NHL Model](https://chatgpt.com/c/6ada20ea-b618-83ea-8368-8467abee1f54), archived | Original analysis and later recovery claims, including V14 Grand Salami bucket statistics and aggregate SRS comparisons. The catalog lists this exact-title chat under a different project ID. Trace the dated file and release for each claim. |
+
+## December 28 overnight cross-check
+
+At base 6d40369, opened the three conversations above and inspected the recovered Gambling/outputs/NHL_RESEARCH_20261205_RECOVERED/NHL_ML_DIRECT_RECONSTRUCTION_PACKAGE_V3.zip. ZIP SHA-256 508bde322897706e25da16e6ccc4f13c4c863caa06382a3cee9e6be10ac65bd2. Its NHL_HISTORICAL_MARKET_MASTER_ML_DIRECT_V3.csv has SHA-256 17573bed423f4f428ce4603d868b370572abb1c9777f80c5bf8defa5f160b8a8.
+
+Group unique game_id by validation_role and ml_eligible. There are 5,153 development games, including 5,147 eligible, and 1,398 original holdout games, all eligible. Both ML fields are populated in 6,545 of 6,551 rows. Six development games remain ineligible. The cleanup chat identifies SportsbookReview across six books as its direct repair source. Eligibility and the archive's selection method alone do not establish a timed Bovada quote.
+
+Join the selected_game_boards.csv game IDs to the master one-to-one after collapsing six sides per game. Verify away_abbr, home_abbr and date against away, home and league_date. All 218 matched on all four keys. The resulting 114 development and 104 holdout games must retain their original labels. This deterministic coverage check uses no results or model fit. It supplies no new v0.1 dispatch or issued forecasts. Next use the original fold and feature definitions when comparing model builds.
