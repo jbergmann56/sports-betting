@@ -1,0 +1,576 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T12:16:39.769Z",
+  "kind": "A3.12 source identity supplement for the verified 06 CT close. Count this hour once.",
+  "scope": "Individual NHL research only.",
+  "verified_head_before": "95e8192c3b182fae65c649d73d926c478156b0ba",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 113,
+  "reference_heads": {
+    "PR80": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-ordered-score-sensitivity.json",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "2d77a4e44766d3d4db87cf586183bb7baf59163446911a942c4e065f03808543"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "3b6170eeb556793f782ad080663112eccacf08f102990cb69e09da5213640094"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-dec16-edition-route-correction.json",
+      "commit": "95e8192c3b182fae65c649d73d926c478156b0ba",
+      "sha256": "21b532eabf97ee6ec5a4aaa223df9684c6f2c6e0d511db1e4cc710107544dd0f"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-nov19-recovery.md",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "75e780fb04c7e0911bc93352754446d6e3752f839b079bd79092dae5e1e4face"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/nov19_changes.csv",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "311c661ad8843da68ca05e23a33c83ddcaadb765b96aa6b343ec1cc8311015eb"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/nov19_features.csv",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "dfa4e8e30e2983d3c03198e5e5da9961c0333f3256ef5f1ab4acd3c941e72a36"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/nov19_parity.csv",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "be6ffd4ef97077243b37a0868b01fe17cfaa7907dbef8a651528622cee9d24df"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "ea861777c96b03fa438aa97badcfe4f607fb5d629f70757edeefc1b6cb9886c6"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "f08165514777077f8151292c58df871d6cd7f3e8267b9c3bac4a092a7b821354"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T120018Z.csv",
+      "commit": "02cb603a4dad35765b13f5b8f1fc3dc09cb451fd",
+      "sha256": "f17e7ed6843a12090dcb73b945d96eab88451f64557a39f2adf8a9d35a8d386b"
+    }
+  ],
+  "objective": "Quantify how often a historical comparison linked only by event, market and signed line would pick up changed two-sided contract terms. Determine whether newly recovered November 19 materials clear the original issuance gate.",
+  "population": "12 November 19 event records, all 3 individual markets in two editions. Join 72 market sides into 36 distinct two-sided contracts. Compare November 22 descriptively using the existing five-game source audit. Keep these separate edition checks and count no forecasts or outcomes. Exclude aggregate markets.",
+  "model_identity": {
+    "day0": [
+      "NHL-ML-DAY0-V1-2026-10-25",
+      "NHL-PL-DAY0-V1-2026-10-25",
+      "NHL-OU-DAY0-V1-2026-10-25"
+    ],
+    "week8": "Frozen V11 Legacy SegmentChampion, Week 8 Structural research lead for regular-season Week 8+",
+    "V15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, totals only",
+    "original_V15_binary_sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff"
+  },
+  "chronology": "Earliest web display and later derived API transcription are distinct source observations. Market and outcome IDs in the transcription refer only to that version. November 19 event modification times range from 16:01:53.782 to 16:07:43.818 UTC. They are not independent receipt timestamps. The V15 refit replay used 346 verified historical game results through November 18. The recorded original V15 ledger has 24 unscored totals side slots and the later research replay has 24 calculated slots. Timed original quotes, feature snapshot issuance and official actual-start linkage are unavailable.",
+  "method": "Require one game, event ID, market ID, two distinct sides and two distinct outcome and price IDs per market. Verify both sides of each total have the same line in each edition. Count two-sided equality once per contract. Both signed lines must match before labels count as same_line. Count both terms equal only when both original recorded lines and both compared terms agree. A two-sided match never supplies a missing capture/forecast link. Join the replay identity by dated event and exact API total and retain the original unscored state.",
+  "november19": {
+    "block": {
+      "ML": {
+        "n": 12,
+        "same_line": 12,
+        "same_terms": 6,
+        "changed_terms_same_line": 6,
+        "admitted": 0
+      },
+      "OU": {
+        "n": 12,
+        "same_line": 11,
+        "same_terms": 9,
+        "changed_terms_same_line": 2,
+        "admitted": 0
+      },
+      "PL": {
+        "n": 12,
+        "same_line": 10,
+        "same_terms": 5,
+        "changed_terms_same_line": 5,
+        "admitted": 0
+      }
+    },
+    "all": {
+      "n": 36,
+      "same_line": 33,
+      "same_terms": 20,
+      "changed_terms_same_line": 13,
+      "admitted": 0
+    },
+    "perLine": {
+      "6": {
+        "n": 6,
+        "same_line": 5,
+        "same_terms": 4,
+        "changed_terms_same_line": 1,
+        "admitted": 0
+      },
+      "5.5": {
+        "n": 1,
+        "same_line": 1,
+        "same_terms": 1,
+        "changed_terms_same_line": 0,
+        "admitted": 0
+      },
+      "6.5": {
+        "n": 5,
+        "same_line": 5,
+        "same_terms": 4,
+        "changed_terms_same_line": 1,
+        "admitted": 0
+      }
+    },
+    "twoDates": {
+      "ML": {
+        "n": 17,
+        "same_terms": 7
+      },
+      "OU": {
+        "n": 17,
+        "same_terms": 13
+      },
+      "PL": {
+        "n": 17,
+        "same_terms": 5
+      }
+    },
+    "pairs": [
+      {
+        "order": "BUF-WSH",
+        "event_id": "33842399",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "BUF-WSH",
+        "event_id": "33842399",
+        "market": "OU",
+        "main_line": 6.5,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "BUF-WSH",
+        "event_id": "33842399",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "LAK-TOR",
+        "event_id": "33842004",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "LAK-TOR",
+        "event_id": "33842004",
+        "market": "OU",
+        "main_line": 6,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "LAK-TOR",
+        "event_id": "33842004",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "MTL-CAR",
+        "event_id": "33842600",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "MTL-CAR",
+        "event_id": "33842600",
+        "market": "OU",
+        "main_line": 6.5,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "MTL-CAR",
+        "event_id": "33842600",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "NYI-WPG",
+        "event_id": "33842601",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "NYI-WPG",
+        "event_id": "33842601",
+        "market": "OU",
+        "main_line": 6,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "NYI-WPG",
+        "event_id": "33842601",
+        "market": "PL",
+        "main_line": null,
+        "same_line": false,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "PHI-OTT",
+        "event_id": "33842603",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "PHI-OTT",
+        "event_id": "33842603",
+        "market": "OU",
+        "main_line": 6,
+        "same_line": false,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "PHI-OTT",
+        "event_id": "33842603",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "STL-PIT",
+        "event_id": "33841426",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "STL-PIT",
+        "event_id": "33841426",
+        "market": "OU",
+        "main_line": 6.5,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "STL-PIT",
+        "event_id": "33841426",
+        "market": "PL",
+        "main_line": null,
+        "same_line": false,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "EDM-TBL",
+        "event_id": "33842398",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "EDM-TBL",
+        "event_id": "33842398",
+        "market": "OU",
+        "main_line": 6,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "EDM-TBL",
+        "event_id": "33842398",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "CBJ-CHI",
+        "event_id": "33842007",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "CBJ-CHI",
+        "event_id": "33842007",
+        "market": "OU",
+        "main_line": 6,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "CBJ-CHI",
+        "event_id": "33842007",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "MIN-CGY",
+        "event_id": "33842008",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "MIN-CGY",
+        "event_id": "33842008",
+        "market": "OU",
+        "main_line": 6,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "MIN-CGY",
+        "event_id": "33842008",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "ANA-COL",
+        "event_id": "33841425",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "ANA-COL",
+        "event_id": "33841425",
+        "market": "OU",
+        "main_line": 6.5,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "ANA-COL",
+        "event_id": "33841425",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "VAN-SEA",
+        "event_id": "33842602",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "VAN-SEA",
+        "event_id": "33842602",
+        "market": "OU",
+        "main_line": 6.5,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "VAN-SEA",
+        "event_id": "33842602",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": false,
+        "issued_pair": false
+      },
+      {
+        "order": "DAL-VGK",
+        "event_id": "33842006",
+        "market": "ML",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "DAL-VGK",
+        "event_id": "33842006",
+        "market": "OU",
+        "main_line": 5.5,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      },
+      {
+        "order": "DAL-VGK",
+        "event_id": "33842006",
+        "market": "PL",
+        "main_line": null,
+        "same_line": true,
+        "equal_terms": true,
+        "issued_pair": false
+      }
+    ],
+    "nov19_v15_feature_error": 1.7763568394002505e-15,
+    "nov19_v15_replay_error": 8.881784197001252e-16
+  },
+  "november22_context": "Same-terms counts are the prior verified November 22 result for five games. The twoDates field is a denominator reconciliation of 17 dated events across the two availability audits. It is not a rate of future errors or model accuracy.",
+  "interpretation": "33 of 36 contracts retained both lines. Of those, 13 had altered terms, including two of 11 unchanged-line totals. Tightening to both terms leaves 20 possible fingerprints. Zero satisfies original quote plus issued forecast provenance. Of five API 6.5 events, all retain the line and four retain both terms. All five remain excluded. Four November 19 totals at 6.0 retain both terms and all remain excluded. At 5.5 the single event also remains excluded. Forecast replay error describes reproducibility only.",
+  "verification": {
+    "independent_group_count_checks": 9,
+    "passed_mutation_rejections": [
+      [
+        "received_at",
+        "receipt"
+      ],
+      [
+        "enrollment",
+        "receipt"
+      ],
+      [
+        "line_changed",
+        "line_check"
+      ],
+      [
+        "price_changed",
+        "terms_check"
+      ],
+      [
+        "outcome_id",
+        "duplicates"
+      ],
+      [
+        "market_id",
+        "pair"
+      ]
+    ],
+    "newly_enrolled": 0,
+    "newly_scored": 0,
+    "24_side_replay": "#80 verified all 12 game rows and 24 replay sides. Independently checked the 12 registered event and exact-line joins. Do not equate reconstruction to actual model issuance."
+  },
+  "plan": {
+    "A3_11": "December 21 requested games resolved. December 29 external ML and projected goals share 11 games. Official actual starts and finals pending, first scheduled start 18 CT. No grades yet.",
+    "A3_12": "Historical ordered-score sensitivity unchanged. November 19 archive advances lineage and verifies edition differences while leaving the raw attachment and timed native forecast links open. Keep original December 15/16 Week 8 and December 21 feature hashes. Targeted linked Drive name checks found zero candidates for December 15, 16, 21 or December 29. Latest 06:00:28 CT watch shows 0/11 verified native pairs. Maintain Jan 17 and Feb 14 seals.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed.",
+    "checklist": [
+      {
+        "item": "Forecast comparison for the frozen releases",
+        "status": "Retrospective synthesis complete for available matches. Prospective validation open.",
+        "readout": "Day-0 ML/PL/OU V1 versus Week 8 Structural as the regular-season Week 8+ lead. V15 Conditional Count V6 for totals only. Exact-line push and conditional splits in the prior 23 CT references and supplement. Keep 35 games matched over five dates, overlapping 65-game ordered sample and 88 descriptive history separate. Require timestamped, release-specific original matches to extend."
+      },
+      {
+        "item": "Seasonal weights, recency and calibration",
+        "status": "Two reproducible day-50+ sensitivity studies complete",
+        "readout": "Same 2,937 games from 2023–24 through 2025–26. Home-win Brier improvement from prior-season strength 0.000780 pooled, with a reversal in 2025–26. Home margin by two improvement 0.000596, same sign all three folds. No clear totals shift. Generalization uncertain. Original Week 8 and archive labels preserved."
+      },
+      {
+        "item": "External benchmarks",
+        "status": "Dec 26–28 ML closed 25 of 25. Dec 29 enrollment open.",
+        "readout": "Earlier 22-game native/external comparison restricted to matched ML data. External total-goal projection comparison available as point MAE. Matched publisher PL and exact-total probability vectors unavailable for this panel."
+      },
+      {
+        "item": "Prospective native, ordered totals and 6.5",
+        "status": "Open and sealed",
+        "readout": "Dec 21–28 native coverage 5/41, four at 6.5. January 17 ordered Day-0/V15 window and February 14 exact-6.5 window. Later closure and original versioned evidence required. Apply protocol sparse-window rules. No new scoring."
+      },
+      {
+        "item": "Research disposition",
+        "status": "Retain existing comparison lead. A3 evidence gates open.",
+        "readout": "Independent holdout, original exact-line forecast timestamps and actual market cutoffs remain needed for a new release decision. The #80 source audit reinforces blocking worksheet-derived puck-line quotes for pricing evaluation."
+      }
+    ]
+  },
+  "unavailable": "Pricing-dependent performance, return, actual cash, prospective scoring, calibration and modeldata sync remain unavailable. No new A4/A5 evidence.",
+  "next": "Verify any newly issued same-run exact-line native pairs before the December 29 scheduled and actual starts. Grade 11 publisher games only after official actual starts and finals. Resume recovery when original digest-matching December feature/forecast bytes or the November 19 original upstream receipt surface."
+}
