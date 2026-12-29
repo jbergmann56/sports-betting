@@ -1,0 +1,383 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:58:47.226Z",
+  "type": "A3.12 same-slot total-line probability attribution on already selected historical contracts.",
+  "verified_head_before": "66fd02066d8a1b270a0ae274721d58c878119f19",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 142,
+  "reference_heads": {
+    "PR80": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Identify how the prior-season-calibrated historical regulation-tie offset moves Over, push and conditional direction at four exact totals, without adding games or re-scoring native forecasts.",
+  "evidence": [
+    {
+      "commit": "66fd02066d8a1b270a0ae274721d58c878119f19",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-tie-offset-short-history-bounds.json",
+      "sha256": "95c60b752aba570f6a77270c58f8bb0319adde57861f3b25739086ce302d83b0"
+    },
+    {
+      "commit": "66fd02066d8a1b270a0ae274721d58c878119f19",
+      "path": "docs/research/decisions/2026-12-29-nhl-plan-a-individual-a3-current-checkpoint.md",
+      "sha256": "112f1aef583b31bf7451fce13f1ee96e5b5df5da94b2cf80dc12fccc89c3b20c"
+    },
+    {
+      "commit": "66fd02066d8a1b270a0ae274721d58c878119f19",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "66fd02066d8a1b270a0ae274721d58c878119f19",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "66fd02066d8a1b270a0ae274721d58c878119f19",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "66fd02066d8a1b270a0ae274721d58c878119f19",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "66fd02066d8a1b270a0ae274721d58c878119f19",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_quotes.csv",
+      "sha256": "6f8ff4bed18945c6732d804cfc3035a8530b9aead42a72aafc547b310ed43317"
+    },
+    {
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_market.csv",
+      "sha256": "0b1aabf349491ef7a725b458e44ed2c6d7fd1efbf25734584961ab0e6a1191d2"
+    },
+    {
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_forecasts.csv",
+      "sha256": "0f2f6d0942a2b6d1ae6fd6e5abf664f4a1a8c740c1a58d5873b65126b41138e7"
+    },
+    {
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "path": "docs/research/decisions/2026-12-29-nhl-tie-offset-results.md",
+      "sha256": "b46b0c29fe9ade7b4f2ffebe53c495e43634f4d5248df11fae92d379981094bc"
+    },
+    {
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "345f3f5e0b7eeee443637846fb7021f91ddc05473b9a649412656a2efff5c7e8"
+    },
+    {
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T144059Z.csv",
+      "sha256": "5edfb2599403e9f6ba65b82acba2bad6b200859b6231756e700e3e7f9cdf97cf"
+    },
+    {
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    }
+  ],
+  "releases": "Historical NHL-COUNT-TIE-EXP-v1 original parent versus NHL-COUNT-TIE-OFFSET-v1, not issued forecasts. Week 8 Structural retains current research lead for regular-season Week 8+ and Day-0 compares. V15 only for totals.",
+  "population": "163 retained individual-game totals contracts on 30 league dates, 27 archive responses from November 28 2023–May 31 2025 UTC. 156 decisions and seven pushes. Each physical game counted once. Same selected matched cohort as #80, from the 2,798 full-schedule forecast corpus. Every game is in the later V15 fit. No native prospective access.",
+  "chronology": "Parent versus offset supplied by the already frozen historical reproduction. The offset was estimated from the preceding season. The reviewed boards are historical archives with original release issuance unverified. This calculation uses their original exact line, not a substituted line or retrospectively chosen price.",
+  "method": "Recover contract Over and push from count mass at 6, 7 and Over 6.5. Under is the residual and conditional Over is Over divided by 1 minus push. For delta raw Over decompose P(Over)=(1-P(push))*P(Over given no push), weighting each factor change by the average of the other factor in parent and offset. This midpoint identity sums exactly. Report all-game probability movement separately from conditional loss on nonpush outcomes. No fresh market valuation or model refit.",
+  "results": {
+    "checks": 499,
+    "snapshot_n": 163,
+    "dates": 30,
+    "responses": 27,
+    "full_schedule_forecast_n": 2798,
+    "forecast_push_total": [
+      8.455309892173235,
+      7.724052725874879
+    ],
+    "agg": {
+      "n": 163,
+      "mean_over": [
+        0.4767165131084595,
+        0.48008479518724645
+      ],
+      "mean_push": [
+        0.05187306682314868,
+        0.04738682653910969
+      ],
+      "mean_conditional_over": [
+        0.5024855278323691,
+        0.5034372733211867
+      ],
+      "delta_raw_over": 0.0033682820787869073,
+      "delta_push": -0.004486240284038963,
+      "delta_conditional_over": 0.0009517454888175135,
+      "raw_over_increase": 125,
+      "conditional_over_increase": 61,
+      "push_mass_increase": 5
+    },
+    "perLine": {
+      "5.5": {
+        "n": 33,
+        "mean_over": [
+          0.5624402753739025,
+          0.556916588387531
+        ],
+        "mean_push": [
+          0,
+          0
+        ],
+        "mean_conditional_over": [
+          0.5624402753739025,
+          0.556916588387531
+        ],
+        "delta_raw_over": -0.005523686986371381,
+        "delta_push": 0,
+        "delta_conditional_over": -0.005523686986371381,
+        "raw_over_increase": 0,
+        "conditional_over_increase": 0,
+        "push_mass_increase": 0,
+        "observed_score_groups": {
+          "market": {
+            "matches": 33,
+            "decisions": 33,
+            "pushes": 0,
+            "expected_pushes": null,
+            "forecast_no_push_conditional": 0.5072170540406875,
+            "brier": 0.25192698455976187,
+            "logloss": 0.6970274723318886,
+            "joint_logloss": null
+          },
+          "parent": {
+            "matches": 33,
+            "decisions": 33,
+            "pushes": 0,
+            "expected_pushes": 0,
+            "forecast_no_push_conditional": 0.5624402753739026,
+            "brier": 0.2627602656273638,
+            "logloss": 0.7189228817866531,
+            "joint_logloss": 0.7189228817866531
+          },
+          "offset": {
+            "matches": 33,
+            "decisions": 33,
+            "pushes": 0,
+            "expected_pushes": 0,
+            "forecast_no_push_conditional": 0.5569165883875313,
+            "brier": 0.26141032787495394,
+            "logloss": 0.7161655992618872,
+            "joint_logloss": 0.7161655992618872
+          }
+        }
+      },
+      "6.0": {
+        "n": 68,
+        "mean_over": [
+          0.4588779767056089,
+          0.4648048311541061
+        ],
+        "mean_push": [
+          0.11027736066971108,
+          0.09844568054730306
+        ],
+        "mean_conditional_over": [
+          0.5157509976701571,
+          0.5155433216676208
+        ],
+        "delta_raw_over": 0.00592685444849716,
+        "delta_push": -0.011831680122408011,
+        "delta_conditional_over": -0.00020767600253614998,
+        "raw_over_increase": 68,
+        "conditional_over_increase": 4,
+        "push_mass_increase": 0,
+        "observed_score_groups": {
+          "market": {
+            "matches": 68,
+            "decisions": 62,
+            "pushes": 6,
+            "expected_pushes": null,
+            "forecast_no_push_conditional": 0.5049447051626644,
+            "brier": 0.2512628615909265,
+            "logloss": 0.6956760374083136,
+            "joint_logloss": null
+          },
+          "parent": {
+            "matches": 68,
+            "decisions": 62,
+            "pushes": 6,
+            "expected_pushes": 7.498860525540354,
+            "forecast_no_push_conditional": 0.5169191959197014,
+            "brier": 0.24916795873403624,
+            "logloss": 0.691483945287178,
+            "joint_logloss": 0.9314398977695256
+          },
+          "offset": {
+            "matches": 68,
+            "decisions": 62,
+            "pushes": 6,
+            "expected_pushes": 6.694306277216608,
+            "forecast_no_push_conditional": 0.5167012259546321,
+            "brier": 0.24916575820225054,
+            "logloss": 0.691479361533487,
+            "joint_logloss": 0.9300531439149693
+          }
+        }
+      },
+      "6.5": {
+        "n": 57,
+        "mean_over": [
+          0.4655074493024893,
+          0.4718679545875886
+        ],
+        "mean_push": [
+          0,
+          0
+        ],
+        "mean_conditional_over": [
+          0.4655074493024893,
+          0.4718679545875886
+        ],
+        "delta_raw_over": 0.0063605052850993415,
+        "delta_push": 0,
+        "delta_conditional_over": 0.0063605052850993415,
+        "raw_over_increase": 57,
+        "conditional_over_increase": 57,
+        "push_mass_increase": 0,
+        "observed_score_groups": {
+          "market": {
+            "matches": 57,
+            "decisions": 57,
+            "pushes": 0,
+            "expected_pushes": null,
+            "forecast_no_push_conditional": 0.49434282363651644,
+            "brier": 0.2501089814684774,
+            "logloss": 0.6933702603237735,
+            "joint_logloss": null
+          },
+          "parent": {
+            "matches": 57,
+            "decisions": 57,
+            "pushes": 0,
+            "expected_pushes": 0,
+            "forecast_no_push_conditional": 0.4655074493024892,
+            "brier": 0.24496646326635596,
+            "logloss": 0.6830535536440261,
+            "joint_logloss": 0.6830535536440261
+          },
+          "offset": {
+            "matches": 57,
+            "decisions": 57,
+            "pushes": 0,
+            "expected_pushes": 0,
+            "forecast_no_push_conditional": 0.47186795458758873,
+            "brier": 0.24559711634324805,
+            "logloss": 0.6843232635428275,
+            "joint_logloss": 0.6843232635428275
+          }
+        }
+      },
+      "7.0": {
+        "n": 5,
+        "mean_over": [
+          0.2813271046233708,
+          0.27447445375218116
+        ],
+        "mean_push": [
+          0.1912898733265755,
+          0.20594928973165416
+        ],
+        "mean_conditional_over": [
+          0.34792389950497105,
+          0.3457217699348322
+        ],
+        "delta_raw_over": -0.006852650871189603,
+        "delta_push": 0.014659416405078701,
+        "delta_conditional_over": -0.0022021295701388,
+        "raw_over_increase": 0,
+        "conditional_over_increase": 0,
+        "push_mass_increase": 5,
+        "observed_score_groups": {
+          "market": {
+            "matches": 5,
+            "decisions": 4,
+            "pushes": 1,
+            "expected_pushes": null,
+            "forecast_no_push_conditional": 0.4907697946379828,
+            "brier": 0.25409351962950544,
+            "logloss": 0.7013284677791084,
+            "joint_logloss": null
+          },
+          "parent": {
+            "matches": 5,
+            "decisions": 4,
+            "pushes": 1,
+            "expected_pushes": 0.9564493666328775,
+            "forecast_no_push_conditional": 0.3508834215917219,
+            "brier": 0.2595457203174126,
+            "logloss": 0.711887759445619,
+            "joint_logloss": 1.0714141684584741
+          },
+          "offset": {
+            "matches": 5,
+            "decisions": 4,
+            "pushes": 1,
+            "expected_pushes": 1.0297464486582708,
+            "forecast_no_push_conditional": 0.3487293694152396,
+            "brier": 0.26000207698587935,
+            "logloss": 0.7128156339498823,
+            "joint_logloss": 1.0720363921721678
+          }
+        }
+      }
+    }
+  },
+  "exact_raw_over_decomposition": {
+    "5.5": {
+      "n": 33,
+      "push_contribution": 0,
+      "conditional_direction_contribution": -0.0055236869863714315,
+      "residual": 0,
+      "all_in_later_V15": true
+    },
+    "6.0": {
+      "n": 68,
+      "push_contribution": 0.006113001832903413,
+      "conditional_direction_contribution": -0.00018614738440631988,
+      "residual": 2.9815559743351372e-18,
+      "all_in_later_V15": true
+    },
+    "6.5": {
+      "n": 57,
+      "push_contribution": 0,
+      "conditional_direction_contribution": 0.00636050528509949,
+      "residual": 0,
+      "all_in_later_V15": true
+    },
+    "7.0": {
+      "n": 5,
+      "push_contribution": -0.005087217689496338,
+      "conditional_direction_contribution": -0.0017654331816936097,
+      "residual": -9.974659986866641e-18,
+      "all_in_later_V15": true
+    }
+  },
+  "interpretation": [
+    "At 6.0, offset minus parent raw Over is +0.59269 percentage points, decomposed into +0.61130 points from less push mass and −0.01861 from conditional direction. Conditional Over on the full 68 rows declines by only 0.02077 points. Forecast pushes change from 7.499 to 6.694 against six observed.",
+    "At 5.5 and 7.0 raw Over falls, while at 6.5 it rises. The 7.0 sample of five records cannot establish much about general calibration.",
+    "Opposite line directions are coherent with the regulation-to-final redistribution while preserving goal mean. None changes the head-to-head authority judgement. The original schedule-wide uncertainty, including mixed conditional comparisons, remains controlling."
+  ],
+  "validation": "499 deterministic checks passed twice. All 326 inferred model vectors matched the archived contract vectors within 2e-12. Expected push counts reproduced across all four lines and residual in algebraic decomposition below 1e-17. Join all 163 game dates to later V15 fit once. No new outcomes or inferred prices.",
+  "unavailable": "Original pregame issuance, independent V15 evidence from this set, return or actual cash metrics and modeldata synchronization. The underlying December file recovery remains outstanding.",
+  "plan": {
+    "A3_archive": "New line-level score component attribution complete for the known 163 games. No independent addition. Original December 15–16 Week 8 forecast bytes and Dec 21 feature bytes missing.",
+    "A3_external": "Dec 26–28 publisher ML panel remains 25/25. Dec 21 requested IDs already resolved separately. Dec 29 official starts and finals pending.",
+    "A3_native": "Latest #80 watch 08:41:03 CT confirms 11/11 frozen Dec 29 pairs, six exact 6.5. 16 cumulative with ten exact 6.5. All five Dec 21 actual starts verified. No native scores. Jan 17 and Feb 14 seals preserved.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Original dated dispatch and timely forecast/quote identity pending; holdout sealed."
+  },
+  "latest_native_watch_utc": "2026-12-29T14:41:03.720243+00:00",
+  "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+  "next": "Verify December 29 actual starts and eligible official finals for the separate publisher cohort. Preserve #99 current A3 plan and native endpoint seals."
+}
