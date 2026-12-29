@@ -1,0 +1,2059 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T18:51:56.705Z",
+  "type": "A3 same-slot independent verification and push-direction extension on the 65-game archived three-model cohort.",
+  "verified_head_before": "dbf737434c5b9e52aa96f82bf5a7897bb49c3841",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 174,
+  "reference_heads": {
+    "PR80": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Determine whether the exact-6.0 and 6.5 conditional findings in the five-date native subset persist in the full previously inspected 65-game sample, and distinguish changes in push-occurrence loss from changes in direction on decisions.",
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "dbf737434c5b9e52aa96f82bf5a7897bb49c3841",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "dbf737434c5b9e52aa96f82bf5a7897bb49c3841",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "dbf737434c5b9e52aa96f82bf5a7897bb49c3841",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "dbf737434c5b9e52aa96f82bf5a7897bb49c3841",
+      "sha256": "d2dd6e05d8be1bb63c63d8d21a24e76fa4dc2c9e1166f28b1df13e6f92d4ff16"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "dbf737434c5b9e52aa96f82bf5a7897bb49c3841",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week8-conditional-score-identification-1244ct.json",
+      "commit": "dbf737434c5b9e52aa96f82bf5a7897bb49c3841",
+      "sha256": "00d9cc39009bd2a124946984d9ba470948e683136b85f62657d583852e74f8ee"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week8-exact-six-push-resolution-1233ct.json",
+      "commit": "dbf737434c5b9e52aa96f82bf5a7897bb49c3841",
+      "sha256": "d1c541a39453529c8ddbfd401a12c693c5706e9cb356fb758a6cbe6671872890"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-december-three-model-results.md",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "6bcd5076279c9d682eacd45d581eef1c4f67229c545f79f40732f5168f549b1f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_games.csv",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "d3c8781748cff92b0c3e36284ee7c60ffa908fc4b2a12930c1a9d0928e09e9e3"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_summary.csv",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "e68614b5f81daffcebab2c7e96a7d55742f200e99d953d9b3df1d2a82de3c230"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_six.csv",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "f700e22bb584c1fea61de8e0810f5d9c908a33bfe6b44bb161e325e9450a026f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three.py",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "4ad0f839763f362935c2611ee0765d31d7518c4af80713775b175a83774b8ded"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_search.csv",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "5a39337caa311b113ed7d0c4e4971db01d1de6ac07f714a426bcd8713db9bebc"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T183010Z.csv",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "7c5acda410aa6d915be6290a14da7870bb639a3c14da78b61ac90cbed7ba8144"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_history_inventory.csv",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "294e531f2740b96fd9c7b97b995cede0e620d953740db654013720a0fcf42c4e"
+    },
+    {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-market-calibration.json",
+      "commit": "66d9f2d40e5091ab741f5073bf648354b32c074e",
+      "sha256": "85cf11e5a5684d6dd90e37e0ce556cf58bea087bf0cb397121f4e007d9adcd16"
+    },
+    {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-expansion.json",
+      "commit": "66d9f2d40e5091ab741f5073bf648354b32c074e",
+      "sha256": "0b52ebcd3cae73cf026cc5231f1a25fb072cba66fbd1205c6fd434418de97580"
+    },
+    {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-expansion-input.json",
+      "commit": "66d9f2d40e5091ab741f5073bf648354b32c074e",
+      "sha256": "364e6f4af3cc93b5b4b0ad77307df0582df4308fa241f3c6820e02e10d06deb2"
+    },
+    {
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-80.json",
+      "commit": "66d9f2d40e5091ab741f5073bf648354b32c074e",
+      "sha256": "ae2fc84ea2a33f1994ca043c80b8702de2b970e4bf92c92f5bbceaf728db4c8c"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-december-three-model-protocol.md",
+      "commit": "35899f8a08ffb340106c322a7a5f992e6bd8ba21",
+      "sha256": "5df6476fe89e1387d09ce2310dbf132977af4da41c681378a7fe706ec4373993"
+    }
+  ],
+  "release": {
+    "week8": "Week 8 Structural comparison lead, original archive label Legacy SegmentChampion (research).",
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "chronology": "Pinned archive feature histories precede their league dates per original V11 sources. Resolve the December 16 refresh selected by original native receipt. Its recorded start was 14:25:57.696024 UTC on December 16, 36,242.304 seconds before the first scheduled included game. Original independent forecast dissemination and quote cutoff unavailable. Exact receipt and feature SHA-256 values are retained per date. Release roles are unchanged.",
+    "editions": [
+      {
+        "date": "2026-12-14",
+        "receipt": "NHL_V11_RESEARCH_2026-12-14_5634454602ec/scoring-pinned/native/daily_receipt.json",
+        "receipt_sha256": "2c34615100a15d52ab54b72774c9fad3d67df85bb2400a901f93d319fbed5a84",
+        "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+        "day0_sha256": "a18a2efe4dbb64c823e86073c85841767638f1fcc10fe4717563a55480964ad7",
+        "features_sha256": "9a6aedee0145781815c8aa5332cc1b87a2ab7a8e9cf1dd237848f81205bbd3dc"
+      },
+      {
+        "date": "2026-12-15",
+        "receipt": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542/scored-15/native/daily_receipt.json",
+        "receipt_sha256": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72",
+        "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+        "day0_sha256": "86d68da8612a8aa19e447f9089b01bf4d0114baf5afd4a7f5b2c3cec920b6425",
+        "features_sha256": "ea28dc6f5f1888af9481c397b4c7f82525328a4796bd3672c8ccf7a95aaf2090"
+      },
+      {
+        "date": "2026-12-16",
+        "receipt": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892/refresh16/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0",
+        "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+        "day0_sha256": "4319de2c60057a4a16979af2f54a23ca16175b3e3c31771a24f968df076f0f15",
+        "features_sha256": "e1c0deaa2be1a4b155354a5ea9610f327fc8963e4dba4ecd691dd893b69b8b33"
+      },
+      {
+        "date": "2026-12-17",
+        "receipt": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513",
+        "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+        "day0_sha256": "94f95b9a61410eb9484e93c3dbcf41063420c203b7266e8790c3f24d6bdb4e10",
+        "features_sha256": "408f63be01a175b2e978ff211b52d62bfaffb94d6c1c62db97e2666055c0fd01"
+      },
+      {
+        "date": "2026-12-18",
+        "receipt": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd",
+        "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+        "day0_sha256": "055638dd7b5c0b6ec5799e080543850e7ed8124922768d8ce348b71e2a4a9c7b",
+        "features_sha256": "905edac5f5f1fa16d442aa9bb0a34b8112fd1b228c1ca64d708facab7c0adbc1"
+      }
+    ]
+  },
+  "chronology": {
+    "per_date": {
+      "2026-12-11": {
+        "run_start_utc": "2026-12-11T19:30:48.532570+00:00",
+        "first_scheduled_start_utc": "2026-12-12T00:00:00Z",
+        "n": 4
+      },
+      "2026-12-12": {
+        "run_start_utc": "2026-12-12T17:42:23.577932+00:00",
+        "first_scheduled_start_utc": "2026-12-12T18:00:00Z",
+        "n": 13
+      },
+      "2026-12-13": {
+        "run_start_utc": "2026-12-13T17:35:24.797740+00:00",
+        "first_scheduled_start_utc": "2026-12-13T18:00:00Z",
+        "n": 4
+      },
+      "2026-12-14": {
+        "run_start_utc": "2026-12-14T17:41:22.727560+00:00",
+        "first_scheduled_start_utc": "2026-12-14T19:00:00Z",
+        "n": 5
+      },
+      "2026-12-15": {
+        "run_start_utc": "2026-12-15T22:26:44.496527+00:00",
+        "first_scheduled_start_utc": "2026-12-16T00:00:00Z",
+        "n": 11
+      },
+      "2026-12-16": {
+        "run_start_utc": "2026-12-16T14:25:57.696024+00:00",
+        "first_scheduled_start_utc": "2026-12-17T00:30:00Z",
+        "n": 4
+      },
+      "2026-12-17": {
+        "run_start_utc": "2026-12-17T18:24:03.310764+00:00",
+        "first_scheduled_start_utc": "2026-12-18T00:00:00Z",
+        "n": 8
+      },
+      "2026-12-18": {
+        "run_start_utc": "2026-12-18T19:18:41.947854+00:00",
+        "first_scheduled_start_utc": "2026-12-19T00:00:00Z",
+        "n": 7
+      },
+      "2026-12-19": {
+        "run_start_utc": "2026-12-19T15:47:44.187240+00:00",
+        "first_scheduled_start_utc": "2026-12-19T17:00:00Z",
+        "n": 9
+      }
+    },
+    "chronological_checks": "All recorded archive run times precede the scheduled starts of included games. The native receipt ledger pins original source hashes and feature cutoffs, including the selected December 16 refresh. The four Git fixtures preserve their exact published forecast values. Original quote cutoff and independently timed forecast dissemination are unavailable.",
+    "upstream_official_schedule_payload_hashes": {
+      "2026-12-07": "646ced5fff1db0a1dee3434b0224e96da71e1d7aeaf402f8fcec4a18218237f0",
+      "2026-12-14": "f4e7ac8311a12cb28a08e97df3d50a096da5c20914ce3d2bcbcfe07133d390df"
+    }
+  },
+  "population": {
+    "scope": "December 11–19, 2026 inclusive. Nine league dates across two Monday weeks. Three releases evaluated on each of the same 65 physical NHL games, one full-game main total per ID. Two push outcomes are at 6.0 and one at 7.0.",
+    "official_scheduled": 66,
+    "eligible": 65,
+    "coverage_fraction": 0.9848484848484849,
+    "decisions": 62,
+    "over": 32,
+    "under": 30,
+    "push": 3,
+    "native_edition": 35,
+    "git_fixtures": 30,
+    "new_physical_games": 0,
+    "overlap": "35/35 prior conditional-score cohort matched by ID, exact total, date, settled class and native run with matching original V15 digest. All remaining 30 were already scored in the four historical Git fixture dates. Compare overlapping December 2–20 and earlier 65-game results separately. Do not add their sample sizes.",
+    "exclusions": "Chicago at Ottawa, Dec 18, ID 2026020560 lacks archived forecasts. Use only matched original lines and exclude alternate totals, superseded editions and prospective outcomes. The four source ZIPs for 30 Git fixture games are unavailable. These fixtures are archived presence evidence."
+  },
+  "method": [
+    "Verify the four pinned Git fixtures byte-for-byte and join the 30 fixture games on original date, matchup, exact line and all three original forecasts. Check the frozen San Jose at Vancouver vector and its later official settlement through both original dated fixtures. Join the 35 native games to the prior #99 by exact contract and native run, verifying original V15 CSV SHA-256 in the pinned output identity ledger.",
+    "Recompute from archived Over, Push, Under probabilities. Push Brier is (pPush-I(push))². Push log loss uses pPush on pushes and pOver+pUnder otherwise. Conditional direction on decisions divides the probability of the observed side by pOver+pUnder. Compute its squared complement and log loss. Joint log equals push loss plus the decision-weighted conditional loss. This split is by event probability, unlike #80's split of joint log by realized push versus realized decision. Ordered loss averages squared errors for the Over and Under indicators.",
+    "For each exact line, and pooled with and without the three 7.0s, compute game-weighted means and paired model-minus-Day-0 differences. Compare previous native results directly and leave each league date out once. The omission ranges describe sensitivity to individual dates and do not support independent inference."
+  ],
+  "findings": {
+    "cohorts": {
+      "6": {
+        "n": 25,
+        "nDates": 9,
+        "push": 2,
+        "over": 11,
+        "under": 12,
+        "models": {
+          "day0": {
+            "ranked": 0.25458056597568907,
+            "brier": 0.5836057887578586,
+            "joint": 0.9348133840245574,
+            "cb": 0.2573815670888349,
+            "cl": 0.7079391165470237,
+            "pl": 0.28350939680129555,
+            "pb": 0.07444465680648038,
+            "q": 0.10906298000000002
+          },
+          "week8": {
+            "ranked": 0.2578439176382535,
+            "brier": 0.5970788065214209,
+            "joint": 0.9686545459535499,
+            "cb": 0.2601958942781153,
+            "cl": 0.7136724281372963,
+            "pl": 0.3120759120672372,
+            "pb": 0.08139097124491389,
+            "q": 0.16938796051599997
+          },
+          "v15": {
+            "ranked": 0.252890253975801,
+            "brier": 0.5857003678799273,
+            "joint": 0.9514519810812953,
+            "cb": 0.25382278997433017,
+            "cl": 0.700803456721947,
+            "pl": 0.3067128008971039,
+            "pb": 0.07991985992832526,
+            "q": 0.159855733208
+          }
+        }
+      },
+      "7": {
+        "n": 3,
+        "nDates": 3,
+        "push": 1,
+        "over": 0,
+        "under": 2,
+        "models": {
+          "day0": {
+            "ranked": 0.22493034770605683,
+            "brier": 0.7696572927670612,
+            "joint": 1.7192692553240214,
+            "cb": 0.21610762088362978,
+            "cl": 0.6252509509287352,
+            "pl": 1.302435288038198,
+            "pb": 0.3197965973549476,
+            "q": 0.020964360589999998
+          },
+          "week8": {
+            "ranked": 0.23792661950200097,
+            "brier": 0.727006166956781,
+            "joint": 1.2053403138983088,
+            "cb": 0.26521598932074975,
+            "cl": 0.7235891300259688,
+            "pl": 0.7229475605476628,
+            "pb": 0.25115292795277905,
+            "q": 0.16778041903333332
+          },
+          "v15": {
+            "ranked": 0.16099141999860553,
+            "brier": 0.580505222903349,
+            "joint": 1.0344952396715217,
+            "cb": 0.11966344222422615,
+            "cl": 0.4245216584796777,
+            "pl": 0.7514808006850698,
+            "pb": 0.2585223829061379,
+            "q": 0.14318803493333335
+          }
+        }
+      },
+      "all": {
+        "n": 65,
+        "nDates": 9,
+        "push": 3,
+        "over": 32,
+        "under": 30,
+        "models": {
+          "day0": {
+            "ranked": 0.24683506661631435,
+            "brier": 0.5370625364976571,
+            "joint": 0.8259022748384287,
+            "cb": 0.24769299068323386,
+            "cl": 0.6885259206508207,
+            "pl": 0.1691544736022613,
+            "pb": 0.04339240326502848,
+            "q": 0.04291488587338462
+          },
+          "week8": {
+            "ranked": 0.24775901710645112,
+            "brier": 0.5384139275203053,
+            "joint": 0.8133034308575696,
+            "cb": 0.24934509450798611,
+            "cl": 0.6918384277809371,
+            "pl": 0.1533960074357526,
+            "pb": 0.04289589330740283,
+            "q": 0.07289292723076923
+          },
+          "v15": {
+            "ranked": 0.24384924919046444,
+            "brier": 0.5303687083336449,
+            "joint": 0.801868973212022,
+            "cb": 0.24390680067495793,
+            "cl": 0.6806325941015908,
+            "pl": 0.15265019114588935,
+            "pb": 0.04267020995271608,
+            "q": 0.06809165284615384
+          }
+        }
+      },
+      "no7": {
+        "n": 62,
+        "nDates": 9,
+        "push": 2,
+        "over": 32,
+        "under": 28,
+        "models": {
+          "day0": {
+            "ranked": 0.24789497237003646,
+            "brier": 0.5258079515168795,
+            "joint": 0.7826748402988032,
+            "cb": 0.24874583634322064,
+            "cl": 0.6906350863082237,
+            "pl": 0.11431830516181271,
+            "pb": 0.03001800677680661,
+            "q": 0.043977008064516133
+          },
+          "week8": {
+            "ranked": 0.24823477828086007,
+            "brier": 0.5292884965798306,
+            "joint": 0.7943339042588242,
+            "cb": 0.24881606468089396,
+            "cl": 0.6907800710394361,
+            "pl": 0.12583706131743436,
+            "pb": 0.03281894001811044,
+            "q": 0.06830159698225806
+          },
+          "v15": {
+            "ranked": 0.2478584989900705,
+            "brier": 0.5279427479512397,
+            "joint": 0.790612863544627,
+            "cb": 0.24804824595664898,
+            "cl": 0.689169625288988,
+            "pl": 0.1236745164907677,
+            "pb": 0.032225749971098894,
+            "q": 0.06445795693870968
+          }
+        }
+      },
+      "native": {
+        "n": 35,
+        "nDates": 5,
+        "push": 1,
+        "over": 18,
+        "under": 16,
+        "models": {
+          "day0": {
+            "ranked": 0.24748151918263578,
+            "brier": 0.5217328978309628,
+            "joint": 0.7740712511253239,
+            "cb": 0.24857269949417127,
+            "cl": 0.690285244901537,
+            "pl": 0.10350844179240253,
+            "pb": 0.02676985946569122,
+            "q": 0.04110808858828572
+          },
+          "week8": {
+            "ranked": 0.24535005138299368,
+            "brier": 0.520959007663555,
+            "joint": 0.7858644167787268,
+            "cb": 0.24657215094883628,
+            "cl": 0.6862014287202134,
+            "pl": 0.11926874316480518,
+            "pb": 0.03025890489756757,
+            "q": 0.06753506748571429
+          },
+          "v15": {
+            "ranked": 0.25024541112262844,
+            "brier": 0.5299767948894578,
+            "joint": 0.7894519236456338,
+            "cb": 0.2499554713319985,
+            "cl": 0.69283241590141,
+            "pl": 0.11641471962712122,
+            "pb": 0.029485972644200973,
+            "q": 0.06344540748571428
+          }
+        }
+      },
+      "git": {
+        "n": 30,
+        "nDates": 4,
+        "push": 2,
+        "over": 14,
+        "under": 14,
+        "models": {
+          "day0": {
+            "ranked": 0.24608087195560602,
+            "brier": 0.554947114942134,
+            "joint": 0.8863718025037178,
+            "cb": 0.24662477284138135,
+            "cl": 0.6863895983463798,
+            "pl": 0.24574151071376316,
+            "pb": 0.062785371030922,
+            "q": 0.045022816039333335
+          },
+          "week8": {
+            "ranked": 0.2505694771171516,
+            "brier": 0.558778000686514,
+            "joint": 0.8453156139495531,
+            "cb": 0.2527122402583824,
+            "cl": 0.6986833552118162,
+            "pl": 0.1932111490851913,
+            "pb": 0.05763904645221066,
+            "q": 0.0791437636
+          },
+          "v15": {
+            "ranked": 0.23638706026960657,
+            "brier": 0.530825940685197,
+            "joint": 0.8163555310394751,
+            "cb": 0.2365619863056945,
+            "cl": 0.6658185247732389,
+            "pl": 0.19492490791778555,
+            "pb": 0.05805182014598371,
+            "q": 0.07351227243333333
+          }
+        }
+      },
+      "week1": {
+        "n": 21,
+        "nDates": 3,
+        "push": 1,
+        "over": 9,
+        "under": 11,
+        "models": {
+          "day0": {
+            "ranked": 0.2466262606047785,
+            "brier": 0.5434481477096398,
+            "joint": 0.8803458288801596,
+            "cb": 0.24537249662776106,
+            "cl": 0.6838645733266252,
+            "pl": 0.22904623523575457,
+            "pb": 0.050195626500082774,
+            "q": 0.043544407675238095
+          },
+          "week8": {
+            "ranked": 0.2548559281568377,
+            "brier": 0.5552564651957965,
+            "joint": 0.8355667170589924,
+            "cb": 0.2551862621518563,
+            "cl": 0.7035684642862609,
+            "pl": 0.16550151297683924,
+            "pb": 0.04554460888212107,
+            "q": 0.08072923656190477
+          },
+          "v15": {
+            "ranked": 0.23568686900079824,
+            "brier": 0.517066757569599,
+            "joint": 0.7951069237438854,
+            "cb": 0.23377534557318955,
+            "cl": 0.6601828037027101,
+            "pl": 0.16636139640797104,
+            "pb": 0.04569301956800239,
+            "q": 0.07454372272380952
+          }
+        }
+      },
+      "week2": {
+        "n": 44,
+        "nDates": 6,
+        "push": 2,
+        "over": 23,
+        "under": 19,
+        "models": {
+          "day0": {
+            "ranked": 0.24693472403091096,
+            "brier": 0.5340148584192109,
+            "joint": 0.7999178513185119,
+            "cb": 0.24879798785250667,
+            "cl": 0.6907456098528189,
+            "pl": 0.14056976918627587,
+            "pb": 0.04014541035738895,
+            "q": 0.04261443228613637
+          },
+          "week8": {
+            "ranked": 0.2443718550142213,
+            "brier": 0.53037544362973,
+            "joint": 0.8026777715341633,
+            "cb": 0.24656358610614318,
+            "cl": 0.6862526961117356,
+            "pl": 0.14761837979114312,
+            "pb": 0.04163173360128732,
+            "q": 0.06915287050454545
+          },
+          "v15": {
+            "ranked": 0.24774493064462336,
+            "brier": 0.5367173666528487,
+            "joint": 0.8050963150036328,
+            "cb": 0.2487313031043715,
+            "cl": 0.6903705895296293,
+            "pl": 0.14610620681625947,
+            "pb": 0.04122750536360215,
+            "q": 0.0650122558590909
+          }
+        }
+      },
+      "5.5": {
+        "n": 6,
+        "nDates": 5,
+        "push": 0,
+        "over": 5,
+        "under": 1,
+        "models": {
+          "day0": {
+            "ranked": 0.22112402215619809,
+            "brier": 0.44224804431239617,
+            "joint": 0.6352338252196592,
+            "cb": 0.2211240221561981,
+            "cl": 0.6352338252196592,
+            "pl": 0,
+            "pb": 0,
+            "q": 0
+          },
+          "week8": {
+            "ranked": 0.20674708146371149,
+            "brier": 0.41349416292742297,
+            "joint": 0.6060611107500934,
+            "cb": 0.20674708146371149,
+            "cl": 0.6060611107500934,
+            "pl": 0,
+            "pb": 0,
+            "q": 0
+          },
+          "v15": {
+            "ranked": 0.19970523198296075,
+            "brier": 0.3994104639659215,
+            "joint": 0.591609915309955,
+            "cb": 0.19970523198296075,
+            "cl": 0.591609915309955,
+            "pl": 0,
+            "pb": 0,
+            "q": 0
+          }
+        }
+      },
+      "6.5": {
+        "n": 31,
+        "nDates": 9,
+        "push": 0,
+        "over": 16,
+        "under": 15,
+        "models": {
+          "day0": {
+            "ranked": 0.24768483885847892,
+            "brier": 0.49536967771695783,
+            "joint": 0.6885194369869008,
+            "cb": 0.24768483885847897,
+            "cl": 0.6885194369869008,
+            "pl": 0,
+            "pb": 0,
+            "q": 0
+          },
+          "week8": {
+            "ranked": 0.2485153491507974,
+            "brier": 0.4970306983015948,
+            "joint": 0.6901926371196062,
+            "cb": 0.2485153491507974,
+            "cl": 0.6901926371196062,
+            "pl": 0,
+            "pb": 0,
+            "q": 0
+          },
+          "v15": {
+            "ranked": 0.25312061922876083,
+            "brier": 0.5062412384575217,
+            "joint": 0.6994205974475728,
+            "cb": 0.25312061922876083,
+            "cl": 0.6994205974475728,
+            "pl": 0,
+            "pb": 0,
+            "q": 0
+          }
+        }
+      }
+    },
+    "model_minus_day0": {
+      "6": {
+        "week8": {
+          "ranked": 0.0032633516625644177,
+          "joint": 0.03384116192899256,
+          "cb": 0.0028143271892803745,
+          "cl": 0.005733311590272572,
+          "pl": 0.028566515265941672,
+          "pb": 0.006946314438433507,
+          "weightedCondLog": 0.005274646663050766
+        },
+        "v15": {
+          "ranked": -0.0016903119998880611,
+          "joint": 0.01663859705673787,
+          "cb": -0.003558777114504752,
+          "cl": -0.00713565982507669,
+          "pl": 0.023203404095808344,
+          "pb": 0.005475203121844879,
+          "weightedCondLog": -0.006564807039070555
+        }
+      },
+      "7": {
+        "week8": {
+          "ranked": 0.012996271795944148,
+          "joint": -0.5139289414257127,
+          "cb": 0.049108368437119965,
+          "cl": 0.09833817909723364,
+          "pl": -0.5794877274905351,
+          "pb": -0.06864366940216854,
+          "weightedCondLog": 0.06555878606482242
+        },
+        "v15": {
+          "ranked": -0.0639389277074513,
+          "joint": -0.6847740156524997,
+          "cb": -0.09644417865940363,
+          "cl": -0.20072929244905746,
+          "pl": -0.5509544873531281,
+          "pb": -0.061274214448809705,
+          "weightedCondLog": -0.13381952829937163
+        }
+      },
+      "all": {
+        "week8": {
+          "ranked": 0.0009239504901367712,
+          "joint": -0.012598843980859087,
+          "cb": 0.0016521038247522546,
+          "cl": 0.0033125071301163267,
+          "pl": -0.015758466166508694,
+          "pb": -0.0004965099576256515,
+          "weightedCondLog": 0.0031596221856494194
+        },
+        "v15": {
+          "ranked": -0.0029858174258499126,
+          "joint": -0.02403330162640671,
+          "cb": -0.0037861900082759303,
+          "cl": -0.007893326549229918,
+          "pl": -0.01650428245637195,
+          "pb": -0.0007221933123124011,
+          "weightedCondLog": -0.007529019170034691
+        }
+      },
+      "no7": {
+        "week8": {
+          "ranked": 0.00033980591082360956,
+          "joint": 0.011659063960021032,
+          "cb": 0.00007022833767331149,
+          "cl": 0.0001449847312123831,
+          "pl": 0.011518756155621646,
+          "pb": 0.002800933241303833,
+          "weightedCondLog": 0.0001403078043990804
+        },
+        "v15": {
+          "ranked": -0.000036473379965956676,
+          "joint": 0.007938023245823822,
+          "cb": -0.0006975903865716615,
+          "cl": -0.0014654610192357254,
+          "pl": 0.009356211328954991,
+          "pb": 0.0022077431942922852,
+          "weightedCondLog": -0.0014181880831313472
+        }
+      },
+      "native": {
+        "week8": {
+          "ranked": -0.0021314677996421005,
+          "joint": 0.011793165653402826,
+          "cb": -0.0020005485453349903,
+          "cl": -0.004083816181323585,
+          "pl": 0.015760301372402655,
+          "pb": 0.003489045431876347,
+          "weightedCondLog": -0.003967135719000054
+        },
+        "v15": {
+          "ranked": 0.0027638919399926576,
+          "joint": 0.015380672520309835,
+          "cb": 0.0013827718378272291,
+          "cl": 0.002547170999873005,
+          "pl": 0.01290627783471869,
+          "pb": 0.0027161131785097513,
+          "weightedCondLog": 0.0024743946855909195
+        }
+      },
+      "git": {
+        "week8": {
+          "ranked": 0.004488605161545589,
+          "joint": -0.04105618855416471,
+          "cb": 0.006087467417001058,
+          "cl": 0.012293756865436434,
+          "pl": -0.05253036162857186,
+          "pb": -0.0051463245787113365,
+          "weightedCondLog": 0.011474173074407339
+        },
+        "v15": {
+          "ranked": -0.009693811685999448,
+          "joint": -0.07001627146424272,
+          "cb": -0.010062786535686846,
+          "cl": -0.02057107357314092,
+          "pl": -0.050816602795977606,
+          "pb": -0.004733550884938285,
+          "weightedCondLog": -0.019199668668264856
+        }
+      },
+      "week1": {
+        "week8": {
+          "ranked": 0.008229667552059228,
+          "joint": -0.04477911182116712,
+          "cb": 0.009813765524095241,
+          "cl": 0.01970389095963565,
+          "pl": -0.06354472225891533,
+          "pb": -0.004651017617961703,
+          "weightedCondLog": 0.01876561043774824
+        },
+        "v15": {
+          "ranked": -0.010939391603980247,
+          "joint": -0.08523890513627419,
+          "cb": -0.011597151054571514,
+          "cl": -0.023681769623915105,
+          "pl": -0.06268483882778353,
+          "pb": -0.004502606932080384,
+          "weightedCondLog": -0.022554066308490574
+        }
+      },
+      "week2": {
+        "week8": {
+          "ranked": -0.002562869016689673,
+          "joint": 0.0027599202156514124,
+          "cb": -0.0022344017463634958,
+          "cl": -0.004492913741083293,
+          "pl": 0.00704861060486725,
+          "pb": 0.0014863232438983714,
+          "weightedCondLog": -0.004288690389215871
+        },
+        "v15": {
+          "ranked": 0.0008102066137123942,
+          "joint": 0.005178463685120871,
+          "cb": -0.00006668474813517622,
+          "cl": -0.0003750203231895899,
+          "pl": 0.005536437629983598,
+          "pb": 0.0010820950062132018,
+          "weightedCondLog": -0.00035797394486279037
+        }
+      },
+      "5.5": {
+        "week8": {
+          "ranked": -0.0143769406924866,
+          "joint": -0.02917271446956582,
+          "cb": -0.014376940692486628,
+          "cl": -0.02917271446956582,
+          "pl": 0,
+          "pb": 0,
+          "weightedCondLog": -0.02917271446956582
+        },
+        "v15": {
+          "ranked": -0.021418790173237334,
+          "joint": -0.04362390990970422,
+          "cb": -0.021418790173237362,
+          "cl": -0.04362390990970422,
+          "pl": 0,
+          "pb": 0,
+          "weightedCondLog": -0.04362390990970422
+        }
+      },
+      "6.5": {
+        "week8": {
+          "ranked": 0.0008305102923184815,
+          "joint": 0.0016732001327054435,
+          "cb": 0.000830510292318426,
+          "cl": 0.0016732001327054435,
+          "pl": 0,
+          "pb": 0,
+          "weightedCondLog": 0.0016732001327054435
+        },
+        "v15": {
+          "ranked": 0.005435780370281917,
+          "joint": 0.010901160460672021,
+          "cb": 0.005435780370281862,
+          "cl": 0.010901160460672021,
+          "pl": 0,
+          "pb": 0,
+          "weightedCondLog": 0.010901160460672021
+        }
+      }
+    },
+    "leave_one_date_out": {
+      "6": {
+        "week8": {
+          "cb": {
+            "range": [
+              0.0006286947538204357,
+              0.005134011522986259
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.0029401205873712533,
+              "2026-12-12": 0.005134011522986259,
+              "2026-12-13": 0.0028804711137837558,
+              "2026-12-14": 0.0028720750213472868,
+              "2026-12-15": 0.0006286947538204357,
+              "2026-12-16": 0.0028143271892803745,
+              "2026-12-17": 0.0008884354388429827,
+              "2026-12-18": 0.00294452657824118,
+              "2026-12-19": 0.004091722209556614
+            }
+          },
+          "cl": {
+            "range": [
+              0.0013582850121703904,
+              0.010413787778878913
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.005993240136803801,
+              "2026-12-12": 0.010413787778878913,
+              "2026-12-13": 0.005888441093689356,
+              "2026-12-14": 0.0058499306803935225,
+              "2026-12-15": 0.0013582850121703904,
+              "2026-12-16": 0.005733311590272572,
+              "2026-12-17": 0.001828406106193059,
+              "2026-12-18": 0.005983104952698048,
+              "2026-12-19": 0.008285238533149109
+            }
+          },
+          "pb": {
+            "range": [
+              0.003986624707645575,
+              0.011608043780352573
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.006080756650928207,
+              "2026-12-12": 0.005022303716454776,
+              "2026-12-13": 0.006064850158783872,
+              "2026-12-14": 0.0060671428377434,
+              "2026-12-15": 0.003986624707645575,
+              "2026-12-16": 0.011608043780352573,
+              "2026-12-17": 0.00611648760424055,
+              "2026-12-18": 0.006065517579714422,
+              "2026-12-19": 0.010970296587856275
+            }
+          },
+          "pl": {
+            "range": [
+              0.01599230413316438,
+              0.048261297272179454
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.024922677655094427,
+              "2026-12-12": 0.020485171302344396,
+              "2026-12-13": 0.024866004718236634,
+              "2026-12-14": 0.024874203123949,
+              "2026-12-15": 0.01599230413316438,
+              "2026-12-16": 0.048261297272179454,
+              "2026-12-17": 0.025049462382327636,
+              "2026-12-18": 0.02486830341205304,
+              "2026-12-19": 0.045506407765165624
+            }
+          }
+        },
+        "v15": {
+          "cb": {
+            "range": [
+              -0.006538839141644659,
+              -0.0012347476165949223
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.003417030307508284,
+              "2026-12-12": -0.005311316768118968,
+              "2026-12-13": -0.006538839141644659,
+              "2026-12-14": -0.004016714496134555,
+              "2026-12-15": -0.0020845904863164844,
+              "2026-12-16": -0.003558777114504752,
+              "2026-12-17": -0.0012347476165949223,
+              "2026-12-18": -0.0026818036445585003,
+              "2026-12-19": -0.003046910961918614
+            }
+          },
+          "cl": {
+            "range": [
+              -0.0131182981227278,
+              -0.0024604212233153566
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.006852951058772483,
+              "2026-12-12": -0.01065108842657847,
+              "2026-12-13": -0.0131182981227278,
+              "2026-12-14": -0.008048803067524424,
+              "2026-12-15": -0.004199353569917297,
+              "2026-12-16": -0.00713565982507669,
+              "2026-12-17": -0.0024604212233153566,
+              "2026-12-18": -0.005374151111031011,
+              "2026-12-19": -0.0061067212396468395
+            }
+          },
+          "pb": {
+            "range": [
+              0.002922253572108152,
+              0.009393575467586408
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.004763605959159339,
+              "2026-12-12": 0.003906100004089169,
+              "2026-12-13": 0.004772626257655788,
+              "2026-12-14": 0.0047524177531442224,
+              "2026-12-15": 0.002922253572108152,
+              "2026-12-16": 0.009393575467586408,
+              "2026-12-17": 0.004771370687826543,
+              "2026-12-18": 0.004753546132231029,
+              "2026-12-19": 0.008777707572408679
+            }
+          },
+          "pl": {
+            "range": [
+              0.012111444857005438,
+              0.040200387762132334
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.02011691805546656,
+              "2026-12-12": 0.016403987950198373,
+              "2026-12-13": 0.020150641760583454,
+              "2026-12-14": 0.02007530445404776,
+              "2026-12-15": 0.012111444857005438,
+              "2026-12-16": 0.040200387762132334,
+              "2026-12-17": 0.020145845508214577,
+              "2026-12-18": 0.020079496427867605,
+              "2026-12-19": 0.037533408137670754
+            }
+          }
+        }
+      },
+      "all": {
+        "week8": {
+          "cb": {
+            "range": [
+              -0.0006310252138233552,
+              0.0025501395955687123
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.0016596290334017771,
+              "2026-12-12": -0.0006310252138233552,
+              "2026-12-13": 0.0007741991942722404,
+              "2026-12-14": 0.0019341491996175686,
+              "2026-12-15": 0.0012447166148251976,
+              "2026-12-16": 0.0025501395955687123,
+              "2026-12-17": 0.0022530891213392856,
+              "2026-12-18": 0.0024421588325351518,
+              "2026-12-19": 0.0023751233322318044
+            }
+          },
+          "cl": {
+            "range": [
+              -0.0012860774683292053,
+              0.00513037598065591
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.0033295091640945795,
+              "2026-12-12": -0.0012860774683292053,
+              "2026-12-13": 0.0015585554481281072,
+              "2026-12-14": 0.003897349653773974,
+              "2026-12-15": 0.002501225712688848,
+              "2026-12-16": 0.00513037598065591,
+              "2026-12-17": 0.004503752050208476,
+              "2026-12-18": 0.00491128591488843,
+              "2026-12-19": 0.004726445722735506
+            }
+          },
+          "pb": {
+            "range": [
+              -0.002476076384006841,
+              0.003207893531864025
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.0010831738563140195,
+              "2026-12-12": -0.002476076384006841,
+              "2026-12-13": 0.003207893531864025,
+              "2026-12-14": -0.001106445382306774,
+              "2026-12-15": -0.0024108359029859083,
+              "2026-12-16": 0.0007338595497980785,
+              "2026-12-17": -0.0011447683036661799,
+              "2026-12-18": -0.0011452431702253935,
+              "2026-12-19": 0.00043652178818710113
+            }
+          },
+          "pl": {
+            "range": [
+              -0.028323536986068515,
+              0.014747603027016817
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.01910232125253175,
+              "2026-12-12": -0.028323536986068515,
+              "2026-12-13": 0.014747603027016817,
+              "2026-12-14": -0.019439275177013077,
+              "2026-12-15": -0.02656684081373112,
+              "2026-12-16": -0.012185711244503128,
+              "2026-12-17": -0.02039167627505392,
+              "2026-12-18": -0.02011193455162738,
+              "2026-12-19": -0.013979082489341599
+            }
+          }
+        },
+        "v15": {
+          "cb": {
+            "range": [
+              -0.006676473801434907,
+              -0.0009292328252591964
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.0032145542289093443,
+              "2026-12-12": -0.0009292328252591964,
+              "2026-12-13": -0.004073080792092204,
+              "2026-12-14": -0.003387132279301208,
+              "2026-12-15": -0.003795500036388455,
+              "2026-12-16": -0.004906300207881853,
+              "2026-12-17": -0.0032855246654025505,
+              "2026-12-18": -0.006676473801434907,
+              "2026-12-19": -0.003424607011209335
+            }
+          },
+          "cl": {
+            "range": [
+              -0.013750890559525164,
+              -0.0021013086416923343
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.006745934614086013,
+              "2026-12-12": -0.0021013086416923343,
+              "2026-12-13": -0.008479576518958698,
+              "2026-12-14": -0.007087881509902916,
+              "2026-12-15": -0.007972630814785941,
+              "2026-12-16": -0.01006816696864099,
+              "2026-12-17": -0.006900014716939351,
+              "2026-12-18": -0.013750890559525164,
+              "2026-12-19": -0.007167251453381596
+            }
+          },
+          "pb": {
+            "range": [
+              -0.002375922694006917,
+              0.0024583514135538866
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.0012173722341928261,
+              "2026-12-12": -0.002345628466697204,
+              "2026-12-13": 0.0024583514135538866,
+              "2026-12-14": -0.0012419505837351769,
+              "2026-12-15": -0.002375922694006917,
+              "2026-12-16": 0.00035429955053513373,
+              "2026-12-17": -0.001299668728533633,
+              "2026-12-18": -0.0012843290052605844,
+              "2026-12-19": 0.00000909313703847947
+            }
+          },
+          "pl": {
+            "range": [
+              -0.027734552138876656,
+              0.011974058924527284
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.019511054865305855,
+              "2026-12-12": -0.027734552138876656,
+              "2026-12-13": 0.011974058924527284,
+              "2026-12-14": -0.019852190993604857,
+              "2026-12-15": -0.026347148329190356,
+              "2026-12-16": -0.013462131041878433,
+              "2026-12-17": -0.02086857921702545,
+              "2026-12-18": -0.020535086969283273,
+              "2026-12-19": -0.015440390913719626
+            }
+          }
+        }
+      },
+      "no7": {
+        "week8": {
+          "cb": {
+            "range": [
+              -0.0016620207504683404,
+              0.0017430734449903895
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.00003496880244527323,
+              "2026-12-12": -0.0016620207504683404,
+              "2026-12-13": -0.0009217365686347012,
+              "2026-12-14": 0.000218723045526531,
+              "2026-12-15": -0.0007089018269010872,
+              "2026-12-16": 0.0017430734449903895,
+              "2026-12-17": 0.00045096299380922855,
+              "2026-12-18": 0.0006811697908526426,
+              "2026-12-19": 0.0005776908281975857
+            }
+          },
+          "cl": {
+            "range": [
+              -0.003351484547324479,
+              0.003514987706684347
+            ],
+            "byExcludedDate": {
+              "2026-12-11": -0.00006365761923177171,
+              "2026-12-12": -0.003351484547324479,
+              "2026-12-13": -0.0018372208202613871,
+              "2026-12-14": 0.00046313767401162664,
+              "2026-12-15": -0.0014104866703535945,
+              "2026-12-16": 0.003514987706684347,
+              "2026-12-17": 0.0008947356253229399,
+              "2026-12-18": 0.001385742775931842,
+              "2026-12-19": 0.0011259944391007748
+            }
+          },
+          "pb": {
+            "range": [
+              0.0014852131263777615,
+              0.004721916114041724
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.002411334533988771,
+              "2026-12-12": 0.002109367560911006,
+              "2026-12-13": 0.00236426362122083,
+              "2026-12-14": 0.002448145355580675,
+              "2026-12-15": 0.0014852131263777615,
+              "2026-12-16": 0.004721916114041724,
+              "2026-12-17": 0.0026051706462506055,
+              "2026-12-18": 0.002536489169698765,
+              "2026-12-19": 0.0043467212895279585
+            }
+          },
+          "pl": {
+            "range": [
+              0.0059579172260808555,
+              0.01963171414461537
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.009883130794261577,
+              "2026-12-12": 0.00860377194698464,
+              "2026-12-13": 0.009693527263041402,
+              "2026-12-14": 0.010036959155277678,
+              "2026-12-15": 0.0059579172260808555,
+              "2026-12-16": 0.01963171414461537,
+              "2026-12-17": 0.010669215459139542,
+              "2026-12-18": 0.010399472335949456,
+              "2026-12-19": 0.01803084081261279
+            }
+          }
+        },
+        "v15": {
+          "cb": {
+            "range": [
+              -0.0033250304606661507,
+              0.0010570000694731518
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.00011507521503689722,
+              "2026-12-12": 0.0010570000694731518,
+              "2026-12-13": -0.0008319896388531978,
+              "2026-12-14": -0.0000032396836611436886,
+              "2026-12-15": -0.000013921317081666551,
+              "2026-12-16": -0.0033250304606661507,
+              "2026-12-17": 0.0002975004882128929,
+              "2026-12-18": -0.0032890132407568384,
+              "2026-12-19": 0.00015306882141352673
+            }
+          },
+          "cl": {
+            "range": [
+              -0.006782255113731539,
+              0.0020384043104541005
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.00018204245144848308,
+              "2026-12-12": 0.0020384043104541005,
+              "2026-12-13": -0.0017339724512357435,
+              "2026-12-14": -0.000046375657570152384,
+              "2026-12-15": -0.00010501197257062334,
+              "2026-12-16": -0.006782255113731539,
+              "2026-12-17": 0.0005549575035266319,
+              "2026-12-18": -0.006695101808977033,
+              "2026-12-19": 0.0002774424310673096
+            }
+          },
+          "pb": {
+            "range": [
+              0.0010886827033344051,
+              0.0038211154444419276
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.001889016156218358,
+              "2026-12-12": 0.0016405620017174508,
+              "2026-12-13": 0.0018605153207810685,
+              "2026-12-14": 0.0019176422512687252,
+              "2026-12-15": 0.0010886827033344051,
+              "2026-12-16": 0.0038211154444419276,
+              "2026-12-17": 0.0020322504781483466,
+              "2026-12-18": 0.0019878465643875243,
+              "2026-12-19": 0.0034779596041619315
+            }
+          },
+          "pl": {
+            "range": [
+              0.004512106907511859,
+              0.016352700106630105
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.007977398539236749,
+              "2026-12-12": 0.006889674939083323,
+              "2026-12-13": 0.007855334923617285,
+              "2026-12-14": 0.008100561446370155,
+              "2026-12-15": 0.004512106907511859,
+              "2026-12-16": 0.016352700106630105,
+              "2026-12-17": 0.008580637901646954,
+              "2026-12-18": 0.008396880324381018,
+              "2026-12-19": 0.01487172775266199
+            }
+          }
+        }
+      },
+      "6.5": {
+        "week8": {
+          "cb": {
+            "range": [
+              -0.0034158492210507596,
+              0.004228633745204047
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.0007779606511442994,
+              "2026-12-12": -0.0034158492210507596,
+              "2026-12-13": -0.0008922411215573078,
+              "2026-12-14": 0.0005239164283462883,
+              "2026-12-15": 0.0006686438530840444,
+              "2026-12-16": 0.004228633745204047,
+              "2026-12-17": 0.0026171201421094914,
+              "2026-12-18": 0.0023280224971943264,
+              "2026-12-19": 0.0004117818554314201
+            }
+          },
+          "cl": {
+            "range": [
+              -0.0068988180218299,
+              0.008518600249269537
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.001572876457501482,
+              "2026-12-12": -0.0068988180218299,
+              "2026-12-13": -0.0017780854301662208,
+              "2026-12-14": 0.0010832647540182094,
+              "2026-12-15": 0.0013550354825900834,
+              "2026-12-16": 0.008518600249269537,
+              "2026-12-17": 0.005252250200118214,
+              "2026-12-18": 0.00472444038212072,
+              "2026-12-19": 0.0007673789196555036
+            }
+          },
+          "pb": {
+            "range": [
+              0,
+              0
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0,
+              "2026-12-12": 0,
+              "2026-12-13": 0,
+              "2026-12-14": 0,
+              "2026-12-15": 0,
+              "2026-12-16": 0,
+              "2026-12-17": 0,
+              "2026-12-18": 0,
+              "2026-12-19": 0
+            }
+          },
+          "pl": {
+            "range": [
+              0,
+              0
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0,
+              "2026-12-12": 0,
+              "2026-12-13": 0,
+              "2026-12-14": 0,
+              "2026-12-15": 0,
+              "2026-12-16": 0,
+              "2026-12-17": 0,
+              "2026-12-18": 0,
+              "2026-12-19": 0
+            }
+          }
+        },
+        "v15": {
+          "cb": {
+            "range": [
+              0.0004043429159634182,
+              0.011364250109343665
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.007128089294453882,
+              "2026-12-12": 0.011364250109343665,
+              "2026-12-13": 0.007280165119977672,
+              "2026-12-14": 0.006202194708009479,
+              "2026-12-15": 0.005127027816757057,
+              "2026-12-16": 0.0006038913087725306,
+              "2026-12-17": 0.005346352343494454,
+              "2026-12-18": 0.0004043429159634182,
+              "2026-12-19": 0.0056860523582515365
+            }
+          },
+          "cl": {
+            "range": [
+              0.0007600091120809616,
+              0.022776868770325254
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0.014339648585295128,
+              "2026-12-12": 0.022776868770325254,
+              "2026-12-13": 0.014613043010501814,
+              "2026-12-14": 0.012461425701087436,
+              "2026-12-15": 0.010279230336545653,
+              "2026-12-16": 0.0011204427185707022,
+              "2026-12-17": 0.01075072863212867,
+              "2026-12-18": 0.0007600091120809616,
+              "2026-12-19": 0.011449347818283884
+            }
+          },
+          "pb": {
+            "range": [
+              0,
+              0
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0,
+              "2026-12-12": 0,
+              "2026-12-13": 0,
+              "2026-12-14": 0,
+              "2026-12-15": 0,
+              "2026-12-16": 0,
+              "2026-12-17": 0,
+              "2026-12-18": 0,
+              "2026-12-19": 0
+            }
+          },
+          "pl": {
+            "range": [
+              0,
+              0
+            ],
+            "byExcludedDate": {
+              "2026-12-11": 0,
+              "2026-12-12": 0,
+              "2026-12-13": 0,
+              "2026-12-14": 0,
+              "2026-12-15": 0,
+              "2026-12-16": 0,
+              "2026-12-17": 0,
+              "2026-12-18": 0,
+              "2026-12-19": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "validation": {
+    "raw_vector_score_max_errors": {
+      "vector_sum": 1.0000011929633956e-10,
+      "ranked": 9.789957733374877e-11,
+      "full": 3.732245623666586e-10,
+      "log": 6.190499224345558e-10,
+      "fixture_vector": 4.974548550862323e-11,
+      "log_identity": 2.220446049250313e-16,
+      "prior35_means": 2.886343386521162e-10
+    },
+    "aggregate_score_crosscheck": {
+      "ranked": 1.6314338768808057e-11,
+      "full": 3.364486467205552e-11,
+      "log": 5.756961574121533e-11
+    },
+    "git_original_fixture_vectors_verified": 90,
+    "exact_native_overlap": 35,
+    "full_count": 65,
+    "latest_prior_receipt_verified_against_bytes": true,
+    "publisher_and_native_watch": {
+      "n": 11,
+      "unique": 11,
+      "future": 11,
+      "first": "2026-12-30T00:00:00Z",
+      "lastCheckUtc": "2026-12-29T18:30:13.600261+00:00",
+      "lastCheckSame": true
+    },
+    "members": [
+      {
+        "id": "2026020510",
+        "date": "2026-12-11",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1"
+      },
+      {
+        "id": "2026020511",
+        "date": "2026-12-11",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1"
+      },
+      {
+        "id": "2026020512",
+        "date": "2026-12-11",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1"
+      },
+      {
+        "id": "2026020513",
+        "date": "2026-12-11",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1"
+      },
+      {
+        "id": "2026020514",
+        "date": "2026-12-12",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020515",
+        "date": "2026-12-12",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020516",
+        "date": "2026-12-12",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020517",
+        "date": "2026-12-12",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020518",
+        "date": "2026-12-12",
+        "line": 7,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020519",
+        "date": "2026-12-12",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020520",
+        "date": "2026-12-12",
+        "line": 5.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020521",
+        "date": "2026-12-12",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020522",
+        "date": "2026-12-12",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020523",
+        "date": "2026-12-12",
+        "line": 5.5,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020524",
+        "date": "2026-12-12",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020525",
+        "date": "2026-12-12",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020526",
+        "date": "2026-12-12",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba"
+      },
+      {
+        "id": "2026020527",
+        "date": "2026-12-13",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3"
+      },
+      {
+        "id": "2026020528",
+        "date": "2026-12-13",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3"
+      },
+      {
+        "id": "2026020529",
+        "date": "2026-12-13",
+        "line": 7,
+        "actual": "Push",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3"
+      },
+      {
+        "id": "2026020530",
+        "date": "2026-12-13",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-07",
+        "snapshot": "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3"
+      },
+      {
+        "id": "2026020531",
+        "date": "2026-12-14",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-14_5634454602ec"
+      },
+      {
+        "id": "2026020532",
+        "date": "2026-12-14",
+        "line": 5.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-14_5634454602ec"
+      },
+      {
+        "id": "2026020533",
+        "date": "2026-12-14",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-14_5634454602ec"
+      },
+      {
+        "id": "2026020534",
+        "date": "2026-12-14",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-14_5634454602ec"
+      },
+      {
+        "id": "2026020535",
+        "date": "2026-12-14",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-14_5634454602ec"
+      },
+      {
+        "id": "2026020536",
+        "date": "2026-12-15",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020537",
+        "date": "2026-12-15",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020538",
+        "date": "2026-12-15",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020539",
+        "date": "2026-12-15",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020540",
+        "date": "2026-12-15",
+        "line": 5.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020541",
+        "date": "2026-12-15",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020542",
+        "date": "2026-12-15",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020543",
+        "date": "2026-12-15",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020544",
+        "date": "2026-12-15",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020545",
+        "date": "2026-12-15",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020546",
+        "date": "2026-12-15",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+      },
+      {
+        "id": "2026020547",
+        "date": "2026-12-16",
+        "line": 6,
+        "actual": "Push",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892"
+      },
+      {
+        "id": "2026020548",
+        "date": "2026-12-16",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892"
+      },
+      {
+        "id": "2026020549",
+        "date": "2026-12-16",
+        "line": 7,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892"
+      },
+      {
+        "id": "2026020550",
+        "date": "2026-12-16",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892"
+      },
+      {
+        "id": "2026020551",
+        "date": "2026-12-17",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+      },
+      {
+        "id": "2026020552",
+        "date": "2026-12-17",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+      },
+      {
+        "id": "2026020553",
+        "date": "2026-12-17",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+      },
+      {
+        "id": "2026020554",
+        "date": "2026-12-17",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+      },
+      {
+        "id": "2026020555",
+        "date": "2026-12-17",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+      },
+      {
+        "id": "2026020556",
+        "date": "2026-12-17",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+      },
+      {
+        "id": "2026020557",
+        "date": "2026-12-17",
+        "line": 5.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+      },
+      {
+        "id": "2026020558",
+        "date": "2026-12-17",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+      },
+      {
+        "id": "2026020559",
+        "date": "2026-12-18",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5"
+      },
+      {
+        "id": "2026020561",
+        "date": "2026-12-18",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5"
+      },
+      {
+        "id": "2026020562",
+        "date": "2026-12-18",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5"
+      },
+      {
+        "id": "2026020563",
+        "date": "2026-12-18",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5"
+      },
+      {
+        "id": "2026020564",
+        "date": "2026-12-18",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5"
+      },
+      {
+        "id": "2026020565",
+        "date": "2026-12-18",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5"
+      },
+      {
+        "id": "2026020566",
+        "date": "2026-12-18",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "native",
+        "week": "2026-12-14",
+        "snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5"
+      },
+      {
+        "id": "2026020567",
+        "date": "2026-12-19",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      },
+      {
+        "id": "2026020568",
+        "date": "2026-12-19",
+        "line": 6,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      },
+      {
+        "id": "2026020569",
+        "date": "2026-12-19",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      },
+      {
+        "id": "2026020570",
+        "date": "2026-12-19",
+        "line": 6,
+        "actual": "Push",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      },
+      {
+        "id": "2026020571",
+        "date": "2026-12-19",
+        "line": 6.5,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      },
+      {
+        "id": "2026020572",
+        "date": "2026-12-19",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      },
+      {
+        "id": "2026020573",
+        "date": "2026-12-19",
+        "line": 6,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      },
+      {
+        "id": "2026020574",
+        "date": "2026-12-19",
+        "line": 5.5,
+        "actual": "Over",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      },
+      {
+        "id": "2026020575",
+        "date": "2026-12-19",
+        "line": 6.5,
+        "actual": "Under",
+        "evidence": "git",
+        "week": "2026-12-14",
+        "snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98"
+      }
+    ]
+  },
+  "interpretation": [
+    "The 35 native games reproduce the prior derived conditional comparisons, with per-line conditional or push means differing by at most 2.9e-10 from direct published vectors. This is corroboration of the same cases.",
+    "At exact 6.0 on 23 decisions, Week 8 conditional Brier rises +0.002814 and V15 falls -0.003559 versus Day-0, with both signs preserved when omitting any one date. Push Brier is higher for both, and whole joint log loss rises for both compared with Day-0. The 6.0 native disadvantage for Week 8 persisted under the broader archived mix.",
+    "At exact 6.5, Week 8 improves on Day-0 among 18 native decisions but trails Day-0 by +0.000831 among all 31 decisions. The latter sign can reverse when omitting one date. V15 is +0.005436 at 6.5, with a positive contrast after every single-date omission. Half-goal lines have zero push probability; these are direction-only differences.",
+    "In the 65-game pool, V15 lowers ordered loss by 0.002986. On the 62 without a seven-goal line its improvement is 0.000036 and its joint log gets worse by 0.007938, through +0.009356 push-occurrence loss and -0.001418 weighted conditional contribution. Week 8 gains 0.012599 in joint log in the full pool while direction worsens, via -0.015758 push-occurrence contribution and +0.003160 weighted conditional contribution. The broader two-week sample and small integer-line cells do not support a change to any release or role."
+  ],
+  "gates": {
+    "A3_history": "The complete published vectors corroborate the previously unresolved historical conditional comparison. #80 independently traced the native rows to the original archived files, including the selected December 15 and 16 receipts and native chunks. Exact raw archive bytes were not retrieved in this run. The missing December 21 features and four older fixture ZIPs remain original-file gaps. The #80 four-ZIP presence scan concerns separate archived objects, not the two selected native Week 8 filenames.",
+    "A3_publisher": "25/25 Dec 26–28 publisher games already graded. The separate Dec 21 comparison includes 2026020588 and 2026020589. Dec 29 has 11 first-edition matches pending verified actual starts and eligible official finals.",
+    "A3_native": {
+      "watch": {
+        "n": 11,
+        "unique": 11,
+        "future": 11,
+        "first": "2026-12-30T00:00:00Z",
+        "lastCheckUtc": "2026-12-29T18:30:13.600261+00:00",
+        "lastCheckSame": true
+      },
+      "candidates_dec29": 11,
+      "exact_65_dec29": 6,
+      "candidates_combined": 16,
+      "exact_65_combined": 10,
+      "native_cutoff_utc": "2026-12-29T13:13:14Z",
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "ordered_sealed_until": "2027-01-17",
+      "exact_65_sealed_until": "2027-02-14",
+      "new_scores_opened": 0
+    },
+    "A4": "Original approval, exposure, market timing and independent validation remain outstanding.",
+    "A5": "Dated rules, original dispatch, time-matched forecast issuance and original market receipts remain required."
+  },
+  "reporting": "The standing all-sports reporting contract is already recorded in docs/engineering-policy.md and referenced from AGENTS.md. Same-slot daytime continuation, all nine receipts for the Dec 28 night verified once and prior Dec 28 06 CT close remains missed. Next scheduled slot is Dec 29 22 CT.",
+  "limits": "Descriptive retrospective study. No new model fitting, fresh out-of-sample or prospective grades, pricing-based performance, cash measures or modeldata synchronization. No sealed outcomes accessed.",
+  "next": "Check the 11 original December 29 actual-start clocks after the 18:00 CT scheduled first start. Once eligible official finals are independently verified, close the separate publisher panel. Keep January 17 ordered totals and February 14 exact-6.5 endpoints sealed. Use newly available exact original archive bytes only for recovery, avoiding repeated exhausted searches.",
+  "delivery": "Read back the exact payload and SHA-256 at the resulting open-draft head and check the report key. Confirm only a single authorized file changed and report CI separately."
+}
