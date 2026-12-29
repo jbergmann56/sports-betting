@@ -265,3 +265,16 @@ The recovered executor verified a bounded mixed-producer prerequisite: common hi
 Next implement approved-reference per-route composition using the new helper, bind source policy and newly executed dependencies to context/verifier versions, add consistent positive fixture clocks and MC-14 impossible-chronology negative, prove full-row coverage andexecute MC-01–MC-28/relevant regressions. Keep UnsupportedHistory until integration verified. No stronger timestamp rule orchanged PlanA cutoff.
 
 Manual connected review/interruptions before4AM remain separate; executor recovery03:57:54 is not retroactive pass credit. Latest scheduled4AM,2AMunverified,night20261228 unchanged. All39formal statuses and2632historical/154retrospective(65+89unpooled)/fourpending/zerountouched unchanged. No actual source cohort audit,grade orhistorical attribution repeated. FrozenR3/R4/V3 andPlanA preserved.
+
+
+## December 29 manual mixed producer — synthetic composition verified
+
+The [complete producer review](manual-20261228/MIXED_PRODUCER_REVIEW.md) at fcc4487c1ac9a19fa40496752a10dd24d97960cc verifies the approved frozen-reference, archived-extension and scoreboard source routes in one full-history audit. 34 new unit groups and16 mixed-flow groups passed; MC-01–MC-28 now have synthetic evidence, with47 changed-flow regressions andone public byte-parity check. Exact30-module GitHub-source repeat plusone immutable baseline matched. The version manifest binds19code modules andone approved reference-policy digest.
+
+The21-row integration fixture checks1frozen-reference/1extension/19scoreboard rows,creates6reports/proofs inone context through5readonly connections,andkeeps1fictional admission pending/ungraded. Caller policy markers/PASS bodies are forbidden. Full-history/snapshot pins,reference authority,raw source checks,impossible chronology andexact row union are enforced. Missing scope blocks without locks;genuine earliest-source rejections/receipt clocks survive append. No actual history reports,admissions,evaluations orcertification.
+
+The optional approved raw history-reference payload now enables mixed-source research verification;the default/unapproved path stillblocks. Frozen-reference content isnot provider truth ororiginal fitting proof;recorded time isnot independent original archival authentication. No new trusted-time requirement oroperational change.
+
+Latest scheduled slot remains4AM,2AMunverified;manual verification at04:29:44 isnot5AM. No newsource inventory after4AM. Nextscheduledslot refresh targetmetadata;with genuine candidates execute all required raw/source/history/feature andeligibility checks,bind/private-lock before any admitted unique finals. Do not certify untouched orcloseMOD-01 fromsourcePASS alone;originalfit/selection/nested provenance remains open. Ifno targets,advance a bounded original execution-record reference check,not repeated inventories/cohorts.
+
+All39statuses remain0complete/1inprogress/7partial/31pending. Preserve2632historical/154retrospective(65+89unpooled)/fourpendingDec28/zerountouched separately. Source evidence10295base/99extension/24bodies remainscounted once. FrozenR3/R4/V3 andPlanA unchanged.
