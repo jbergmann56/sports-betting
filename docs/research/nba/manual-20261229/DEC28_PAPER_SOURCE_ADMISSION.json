@@ -1,0 +1,88 @@
+{
+  "Scored_UTC_is_independent_completion_witness": false,
+  "certified_untouched": 0,
+  "classification": "DEC28_RETROSPECTIVE_PAPER_SOURCE_QUALIFIED_NOT_PROSPECTIVE",
+  "fullmarket_registration_utc": "2026-12-28T13:04:02.107889+00:00",
+  "input_market_rows": 49,
+  "manifest_finish_seal_reuse_start": true,
+  "market_groups": [
+    {
+      "labels": [
+        "R3",
+        "BROAD_V3",
+        "Moneyline",
+        "Shadow"
+      ],
+      "rows": 8
+    },
+    {
+      "labels": [
+        "R3",
+        "BROAD_V3",
+        "Spread",
+        "Shadow"
+      ],
+      "rows": 8
+    },
+    {
+      "labels": [
+        "R3",
+        "BROAD_V3",
+        "Total",
+        "Shadow"
+      ],
+      "rows": 8
+    },
+    {
+      "labels": [
+        "R4",
+        "BROAD_V3",
+        "Moneyline",
+        "Shadow"
+      ],
+      "rows": 8
+    },
+    {
+      "labels": [
+        "R4",
+        "BROAD_V3",
+        "Spread",
+        "Shadow"
+      ],
+      "rows": 8
+    },
+    {
+      "labels": [
+        "R4",
+        "BROAD_V3",
+        "Total",
+        "Shadow"
+      ],
+      "rows": 8
+    },
+    {
+      "labels": [
+        "R4",
+        "ORIGINAL_TIER",
+        "Spread",
+        "B"
+      ],
+      "rows": 1
+    }
+  ],
+  "new_game_credit": 0,
+  "private_normalized_sha256": "a38ad30d010da00c345d3084f782f6e6dc485b4dedc419919dce59251838ff1e",
+  "quote_rows": 24,
+  "recorded_start_marker_precedes_forecast_freezes": true,
+  "source_pins": {
+    "forecasts.csv": "b71446aed7fbccafbb425a9500746eea6d3e51b73b12c23053f29d8f714a8098",
+    "forecasts_r3.csv": "0cd3be2e3f36d222e7e3ff34dc7b42974819b30c1ad0913801586de2f45621f6",
+    "fullmarket.csv": "2aa89da73fd605e49d9805abd15dc5c99576b3ab7b18ecb8f9546d7e3256311e",
+    "inputs/capture_quotes.csv": "2d6b3f8f0e5b69750ce4bf09e559037aabd4d93c0a03d1ee0b66041c7d656278",
+    "manifest.json": "9aeebb27d6b25642767415e54eb9cd0c0f92ed163a7f5a5dbe11592eb5160a03",
+    "run_archive.json": "eeafe5e3f32b6edb9dd0ef3d2e08ecd4c169ac41eebdd95a96fde2f0d9871b9c"
+  },
+  "source_run": "NBA_LIVE_20261228T130346Z_2026-12-28",
+  "source_time_authentication_limits": "Recorded registration/pins and prior source audit support retrospective use;reused start markers are not independent completion clocks or original fit proof.",
+  "unique_games": 4
+}
