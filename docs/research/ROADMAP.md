@@ -287,3 +287,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Evaluate archived Day-0 season-forward forecasts](decisions/2026-12-29-nhl-day0-forward-results.md) and [predeclare the comparison of shorter and expanded histories](decisions/2026-12-29-nhl-day0-training-window-protocol.md).
 
 [Compare two archived Day-0 training histories](decisions/2026-12-29-nhl-day0-training-window-results.md) and [predeclare a Day-0 versus V3 regular-season ML comparison](decisions/2026-12-29-nhl-common-ml-protocol.md).
+
+[Match V3 and Day-0 on the same regular-season moneylines](decisions/2026-12-29-nhl-common-ml-results.md) and [predeclare a separate 2024-25 historical replication](decisions/2026-12-29-nhl-ml-replication-protocol.md).

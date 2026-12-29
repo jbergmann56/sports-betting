@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 1:09 a.m. Central · Day-0 training history.** [Compared two archived training windows](2026-12-29-nhl-day0-training-window-results.md) on 2,622 games. Adding two seasons slightly lowered average loss across all three markets, with no reliable improvement. Removing one disputed total reversed the totals comparison. Both ML fits trailed the market. Keep current training and probability authority unchanged.
+**December 29, 1:15 a.m. Central · Moneyline comparison.** [Matched all 1,310 eligible regular games](2026-12-29-nhl-common-ml-results.md) from 2023-24. The market had the lowest full-season error. Day-0 led V3 in weeks 1-7 and V3 led later. The order depended on which bookmakers were included. No reliable full-season difference or model change.
 
-**Latest prospective check · December 29, 1:05:11 a.m. Central.** All 11 December 29 games remain pregame. The live NHL catalogs again yielded zero matching runs or scores. MomentumNHL still showed seven December 28 cards. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 1:10:52 a.m. Central.** All 11 December 29 games remain pregame. The live NHL catalogs again yielded zero matching runs or scores. MomentumNHL still showed seven December 28 cards. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **Moneylines.** [Compared V3 with both Day-0 research histories](2026-12-29-nhl-common-ml-results.md) across 28 calendar weeks. Set the [separate historical replication protocol](2026-12-29-nhl-ml-replication-protocol.md).
 - **Training history.** [Reproduced 44 shorter-window fits and 5,412 forecasts](2026-12-29-nhl-day0-training-window-results.md) and matched both histories on identical markets. Set the [common moneyline protocol](2026-12-29-nhl-common-ml-protocol.md).
 - **Validation.** [Compared three Day-0 markets](2026-12-29-nhl-day0-forward-results.md) across rolling seasons and set the [training window comparison](2026-12-29-nhl-day0-training-window-protocol.md).
 - **Day-0.** [Traced 10,235 two-sided markets](2026-12-29-nhl-day0-price-lineage.md) to three historical editions and fixed the [season-forward evaluation protocol](2026-12-29-nhl-day0-forward-protocol.md).
@@ -22,7 +23,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Compare Day-0 and V3 forecasts on the same 1,310 regular-season moneylines from 2023-24. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Check whether the early-to-late change in relative forecast accuracy recurs in the original 2024-25 historical test season. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -36,6 +37,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 1:09 a.m. Central · Day-0 training history.** [Compared two archived training windows](2026-12-29-nhl-day0-training-window-results.md) on 2,622 games. Adding two seasons slightly lowered average loss across all three markets, with no reliable improvement. Removing one disputed total reversed the totals comparison. Both ML fits trailed the market. Keep current training and probability authority unchanged.
 
 **December 29, 1:03 a.m. Central · Day-0 validation.** [Reproduced 66 fits and 9,236 forecasts](2026-12-29-nhl-day0-forward-results.md). No market showed a reliable improvement after adjustment for three comparisons. Moneyline slightly trailed the market over 2,622 games. Puck line and totals covered just two and four weeks. Historical probability checks found inconsistent ML sums and impossible push probabilities on half-goal lines. No promotion.
 

@@ -29,6 +29,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Moneylines on identical games.** The no-vig market had the lowest full-season loss on 1,310 regular games in 2023-24. No reliable V3 versus Day-0 difference. [Results and book sensitivity](2026-12-29-nhl-common-ml-results.md) · [Historical replication protocol](2026-12-29-nhl-ml-replication-protocol.md)
+
 - **Day-0 training history.** The expanded fit slightly lowered loss across all three markets. All three paired intervals included zero and the totals comparison changed direction without one disputed line. [Matched histories](2026-12-29-nhl-day0-training-window-results.md) · [Day-0 versus V3 protocol](2026-12-29-nhl-common-ml-protocol.md)
 
 - **Day-0 season-forward results.** No reliable advantage in 2,622 ML, 12 PL or 67 decisive OU games across the two comparison seasons. The historical forecasts had ML sum errors and half-line push errors. [Replay and market-relative calibration](2026-12-29-nhl-day0-forward-results.md) · [Training window protocol](2026-12-29-nhl-day0-training-window-protocol.md)

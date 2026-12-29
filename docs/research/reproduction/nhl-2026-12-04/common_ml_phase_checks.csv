@@ -1,0 +1,17 @@
+phase,v3,day0,exclude,count,full,smallest,largest,sign_changes
+Weeks 1-7,OffsetLinear,Day0_short,book,6,0.002309869066,-0.0001484433575,0.003280822166,1
+Weeks 1-7,OffsetLinear,Day0_short,week,8,0.002309869066,0.0003909699023,0.004825298695,0
+Weeks 1-7,OffsetLinear,Day0_expanded,book,6,0.003594947628,-0.0009279054388,0.005342739684,1
+Weeks 1-7,OffsetLinear,Day0_expanded,week,8,0.003594947628,0.001440826104,0.006062172583,0
+Weeks 1-7,SegmentChampion,Day0_short,book,6,0.0007323396064,0.0003457859796,0.001599993844,0
+Weeks 1-7,SegmentChampion,Day0_short,week,8,0.0007323396064,-0.0005248385269,0.002521307069,3
+Weeks 1-7,SegmentChampion,Day0_expanded,book,6,0.002017418169,-0.0004336761017,0.002912721712,1
+Weeks 1-7,SegmentChampion,Day0_expanded,week,8,0.002017418169,0.001003247434,0.0034115116,0
+Week 8+ regular,OffsetLinear,Day0_short,book,6,-0.0007716546393,-0.003204644087,0.0003748793069,1
+Week 8+ regular,OffsetLinear,Day0_short,week,21,-0.0007716546393,-0.002798364005,0.0003143201693,2
+Week 8+ regular,OffsetLinear,Day0_expanded,book,6,-0.0009943491718,-0.003151500434,0.000342239205,1
+Week 8+ regular,OffsetLinear,Day0_expanded,week,21,-0.0009943491718,-0.003029859306,0.0006146800503,1
+Week 8+ regular,SegmentChampion,Day0_short,book,6,-0.0009303228165,-0.001600845684,-0.0003156098928,0
+Week 8+ regular,SegmentChampion,Day0_short,week,21,-0.0009303228165,-0.001298970658,-0.0005556443359,0
+Week 8+ regular,SegmentChampion,Day0_expanded,book,6,-0.001153017349,-0.001547702032,-0.0005325908295,0
+Week 8+ regular,SegmentChampion,Day0_expanded,week,21,-0.001153017349,-0.001730353722,-0.0007721580863,0
