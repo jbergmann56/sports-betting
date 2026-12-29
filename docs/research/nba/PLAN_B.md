@@ -336,3 +336,14 @@ The [05:20 source trace](manual-20261228/FIT_CONTINUATION_REVIEW.md) at 11d62ebc
 ExactGitHub-source tracer repeat matched. Recovery script,itsfilesysteminventory andgeneratedpopulation/ledgers were notexecuted/read. No data rows,modeltests/cohorts,actualfinals ormetrics added. Closeonlythislabelambiguity;originalfit/selection/nested/historicalavailability/prospectivegatesstayopen. No indiscriminateirrelevantpagination orrepeatofthistraceasnewevidence.
 
 Manual05:20not6AM;latestverifiedscheduled5AM,2AMunverified. At6AMrefresh scoped sources andreconcile unchangednightplan/allmanualworkonce. All39statuses,2632historical/154retrospective(65+89unpooled)/fourpending/zerountouched,frozenreleases andPlanA unchanged.
+
+
+## December29 manual four-game supplement —158 unique retrospective captures,unpooled
+
+The [December28 supplemental review](manual-20261228/PENDING_DEC28_REVIEW.md) at d57bfba864efd80c60b3c8acfa39ef51ac11316d evaluates onlyfour previously selected pendingDecember28games using a newlyretrievedNBAresults-tool finalfeed. Outcome-blindselection/forecastpins were savedbefore newfinalqueries,and allfourdate/team/tipidentities matched. DirectESPNbodies wereunavailable;explicitNBA_RESULTS_TOOL_FEED_SUPPLEMENTsourceclass isseparatefromsnapshotofficial_game_results. Originalsnapshot89grades/fourmissingfinals remainhistoricalfacts.
+
+Newfour-game results:R3/R4marginMAE6.316422/7.332196,delta−1.015774;Brier0.135244/0.167641,delta−0.032397;logloss0.441989/0.516976,delta−0.074987;totalMAE16.527105both;ECE34.23/16.22pp. N4/onedate/oneweek,no reliableclusterinterval/calibrationwinner/promotion. No65/89cohort,papergrade,93-pair sourceaudit orhistoricalattributionrerun. ExactGitHub-source builder/analysisrepeat matched;private normalizedselection reconstructsfromoriginalpinnedCSVbytes. No private/raw/account rows inpublicGit.
+
+Populationnow65+89+4=158unique retrospectivecapturegames,threeunpooledsource cohorts;2,632historicalpairsseparate;zero certifieduntouched. Thefourare resolvedforfeed-supplementalresearch;originalsnapshotstilllacks theirfinals. Futureprimarysourceconfirmation reconcileswithoutnewgamecredit. No actualcash/ROI/Kellyanalysis.
+
+Originalfit/selection/nested/historicaltiming andactualDec29–Jan25prospectivegates remainopen;all39formalstatuses unchanged. Latestverifiedscheduled5AM,manualsupplementnot6AM,2AMunverified. At6AMrefreshscopedmetadataandreconcileallmanualresults once,samePage/bothheadings/lastnight/all39tasks. FrozenR3/R4/V3andPlanA unchanged;no refit,promotion,registry/runtime/capture/tier/sizingchange.
