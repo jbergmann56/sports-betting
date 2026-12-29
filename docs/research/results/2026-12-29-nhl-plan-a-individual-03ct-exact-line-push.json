@@ -1,0 +1,331 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:06:34.132Z",
+  "scope": "A3.12 NHL individual game totals. A3.11, A4, A5 status only.",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "heads": {
+    "PR99": "fc4df5044033cb660b27289240cb69afccb45e96",
+    "PR80": "7c66d57c1206d2e81fb54d4f5ec4dce84e3abed4",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "commit": "fc4df5044033cb660b27289240cb69afccb45e96",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0259ct-count-forward-coverage.json",
+    "sha256": "5ac77bba3f5dc12915fad0d028040fafa8dc1d342313a1beb4b42105b7bba372"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-forward-results.md",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "d85c291f0bf9802d27f297667dc2d7d178359d6620016afaa84bb6cc93404a3e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_screen.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "f80b1b9fec0249b8d9b86bee7832d24b3301e3eca6411f1678c7716ea2683026"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_predictions.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "5fc6bc93486d45f36913c17b1beb5348a8c8248d6f3e33cdb1a4709181451d86"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_metrics.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "a17d4d249c0ed8a4c9ccf5f311d896c85a94bd1fca12d5ec31db3cea81f8a199"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_tests.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "cbd14a8315482e5b55be372304cfbc4ce6d0f3c3e4339b635e0753ce076da7e5"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_fits.json",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "7ef5b924075f95c3de63cc49f2ad94c866b926eacc1da0ffb477e5daaf72986b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-distribution-results.md",
+      "commit": "7c66d57c1206d2e81fb54d4f5ec4dce84e3abed4",
+      "sha256": "c12c0cf5d9d4462ca4e1a574fc8b7904e62330393faff8949e27730b782dee15"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-tie-protocol.md",
+      "commit": "7c66d57c1206d2e81fb54d4f5ec4dce84e3abed4",
+      "sha256": "2ba7ddae6fffb9c0246fac7ed9d3ba607d9a54d82cd1bc9b3fdaf5e60cae1f3d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_distribution_rates.csv",
+      "commit": "7c66d57c1206d2e81fb54d4f5ec4dce84e3abed4",
+      "sha256": "d12a5aadd7b451a8dadeca47fa6d97f493a6b71735d5a48b52ac8e8e6cab345d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_distribution_metrics.csv",
+      "commit": "7c66d57c1206d2e81fb54d4f5ec4dce84e3abed4",
+      "sha256": "0298c800c570f93d5db782d70124a2e96b7e5e5bc6500eeb90e7d38347908c04"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_distribution_tests.csv",
+      "commit": "7c66d57c1206d2e81fb54d4f5ec4dce84e3abed4",
+      "sha256": "813bcc02c7123c09497c5d31a3e6f7a7cebe0d1a8addb9dbaa59892330068a1e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "7c66d57c1206d2e81fb54d4f5ec4dce84e3abed4",
+      "sha256": "20827b6ad647034725fbbdf76e5f2690623cf83a5459010e30c799425b7aca80"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T085648Z.csv",
+      "commit": "7c66d57c1206d2e81fb54d4f5ec4dce84e3abed4",
+      "sha256": "fa15f63b60d241cd772199f2c1eb5e7c71b371823d2502d74626571ada967b2a"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/selected_game_boards.csv",
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "sha256": "11a4f17b90cf8e6d68317e279fc4b329c710a0ff1d4946c5b827c6357cfe65c5"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "fc4df5044033cb660b27289240cb69afccb45e96",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "fc4df5044033cb660b27289240cb69afccb45e96",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "fc4df5044033cb660b27289240cb69afccb45e96",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    }
+  ],
+  "official_7_0_finals": [
+    {
+      "id": "2023020395",
+      "d": "2023-12-07",
+      "a": "TOR",
+      "h": "OTT",
+      "away_goals": 4,
+      "home_goals": 3,
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-ottawa-senators-game-recap-december-7",
+      "total": 7
+    },
+    {
+      "id": "2023020638",
+      "d": "2024-01-11",
+      "a": "OTT",
+      "h": "BUF",
+      "away_goals": 3,
+      "home_goals": 5,
+      "source": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-recap-january-11",
+      "total": 8
+    },
+    {
+      "id": "2023020640",
+      "d": "2024-01-11",
+      "a": "EDM",
+      "h": "DET",
+      "away_goals": 3,
+      "home_goals": 2,
+      "source": "https://www.nhl.com/news/edmonton-oilers-detroit-red-wings-game-recap-january-11",
+      "total": 5
+    },
+    {
+      "id": "2023020682",
+      "d": "2024-01-16",
+      "a": "COL",
+      "h": "OTT",
+      "away_goals": 7,
+      "home_goals": 4,
+      "source": "https://www.nhl.com/news/colorado-avalanche-ottawa-senators-game-recap-january-16",
+      "total": 11
+    },
+    {
+      "id": "2023020688",
+      "d": "2024-01-16",
+      "a": "TOR",
+      "h": "EDM",
+      "away_goals": 2,
+      "home_goals": 4,
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-edmonton-oilers-game-recap-january-16",
+      "total": 6
+    }
+  ],
+  "objective": "Determine whether the pooled push discrepancy found at #80 is present on the exact 6.0 line, while independently reconciling overlap with the full-score distribution experiment. The retrospective hypothesis is that independent Poisson score counts overpredict exact six goals. Market baseline applies to decisive direction, and a previous-seasons constant-rate Poisson applies to unconditional count log loss.",
+  "method": [
+    "The original archived Bovada two-sided main total is fixed per game. Source captures precede the first scheduled game on complete dates or the individual scheduled start on partial dates. Keep #80 prior-team and strength feature clock screens. No original timely model issuance is inferred.",
+    "Match unique official game ID, archived Total contract, numeric exact line, season, league date, week, exact model specification and saved mean. The full schedule has no quote identity, so the join proves forecast overlap only. Confirm both parent rates across all 175 overlap games and independently recompute Poisson push mass from the saved rates.",
+    "Within the 163 primary boards, separate 90 half-goal lines from 73 integer lines. Verify the five 7.0 games by official NHL date, ordered teams and final, preserving the archived unique ID. The seven pushes in the season summaries imply six at 6.0 after one verified 7.0 push. This relies on the original validated season totals rather than reopening all 68 finals. Direction is assessed separately conditional on no push."
+  ],
+  "cohorts": {
+    "quote_archive": {
+      "dates": [
+        "2022-10-20",
+        "2025-06-04"
+      ],
+      "before_screen": 218,
+      "after_screen": 175,
+      "primary_games": 163,
+      "primary_decisive": 156,
+      "primary_weeks": 19,
+      "models": [
+        "NHL-COUNT-STRUCT-EXP-v1",
+        "NHL-COUNT-STRUCT-ONE-v1"
+      ],
+      "exact_line_push": {
+        "6": {
+          "n": 68,
+          "pushes": 6,
+          "observed": 0.08823529411764706,
+          "expected": {
+            "EXP": 0.1596581418069616,
+            "ONE": 0.15980143526801893
+          },
+          "difference_pp": {
+            "EXP": 7.142284768931455,
+            "ONE": 7.156614115037187
+          }
+        },
+        "7": {
+          "n": 5,
+          "pushes": 1,
+          "observed": 0.2,
+          "expected": {
+            "EXP": 0.14404671349888531,
+            "ONE": 0.1439390514812759
+          },
+          "difference_pp": {
+            "EXP": -5.59532865011147,
+            "ONE": -5.606094851872411
+          }
+        }
+      },
+      "counts_by_season_and_population": {
+        "2023/partial_date": {
+          "boards": 17,
+          "eligible": 8
+        },
+        "2023/complete_date": {
+          "boards": 4,
+          "eligible": 4
+        },
+        "2024/complete_date": {
+          "boards": 73,
+          "eligible": 55
+        },
+        "2024/partial_date": {
+          "boards": 20,
+          "eligible": 18
+        },
+        "2025/complete_date": {
+          "boards": 91,
+          "eligible": 78
+        },
+        "2025/partial_date": {
+          "boards": 13,
+          "eligible": 12
+        }
+      }
+    },
+    "full_schedule": {
+      "dates": [
+        "2022-10-07",
+        "2025-06-17"
+      ],
+      "total": 4198,
+      "primary": 2798,
+      "primary_weeks": 75,
+      "primary_final_6": 322,
+      "primary_final_7": 542,
+      "overlaps_archive": 175,
+      "overlaps_primary_archive": 163,
+      "overlap_means_max_abs_difference": {
+        "EXP": 0,
+        "ONE": 0
+      },
+      "forecast_populations_not_summed": true
+    }
+  },
+  "results": {
+    "push_exact": {
+      "6": {
+        "n": 68,
+        "pushes": 6,
+        "observed": 0.08823529411764706,
+        "expected": {
+          "EXP": 0.1596581418069616,
+          "ONE": 0.15980143526801893
+        },
+        "difference_pp": {
+          "EXP": 7.142284768931455,
+          "ONE": 7.156614115037187
+        }
+      },
+      "7": {
+        "n": 5,
+        "pushes": 1,
+        "observed": 0.2,
+        "expected": {
+          "EXP": 0.14404671349888531,
+          "ONE": 0.1439390514812759
+        },
+        "difference_pp": {
+          "EXP": -5.59532865011147,
+          "ONE": -5.606094851872411
+        }
+      }
+    },
+    "push_by_6_0_season": {
+      "2024": {
+        "pushes": 3,
+        "n": 28
+      },
+      "2025": {
+        "pushes": 3,
+        "n": 40
+      }
+    },
+    "formula_max_abs_difference": {
+      "EXP": 8.326672684688674e-17,
+      "ONE": 8.326672684688674e-17
+    },
+    "first_forward_archive_direction": {
+      "market_log_loss": 0.6952643565117903,
+      "expanding_log_loss": 0.6960150402841615,
+      "one_season_log_loss": 0.6979107426194838,
+      "n": 156,
+      "interval_expanding_minus_market": [
+        -0.02139402804918469,
+        0.022895395593927
+      ],
+      "holm_p_expanding_minus_market": 1
+    },
+    "unconditional_count": {
+      "constant_log_loss": 2.25042,
+      "expanding_log_loss": 2.24959,
+      "one_season_log_loss": 2.2488,
+      "p_holm_expanding_vs_constant": 0.308,
+      "p_holm_one_vs_constant": 0.197
+    },
+    "screen_prose_correction": "The #80 result narrative displays 92 complete and 12 partial 2025 boards. The row ledger confirms 91 complete and 13 partial, summing to 104. Eligible 78 complete and 12 partial are reproduced, so scored counts and metrics are unaffected."
+  },
+  "limitations": "Exploratory retrospective data already inspected. Quote subset selected by retained capture coverage. Only five 7.0 games. No new tests of overall return, actual cash, native V15, or exchangeable calibration. No release or role decision. Full-schedule exact final goal mass cannot be interpreted as line-specific push calibration. Exact 6.0 and 7.0 push rates are descriptive, with no new inferential p-value.",
+  "verification": {
+    "one_row_per_physical_game": true,
+    "exact_rate_overlap_175": true,
+    "independent_push_arithmetic": true,
+    "official_final_recaps_verified": 5,
+    "original_training_label_preserved": true,
+    "new_native_outcomes_read": 0,
+    "native_endpoints_remain_sealed": true
+  },
+  "plan": {
+    "A3_11": "11/11 frozen December 29 external pairs. Grade the original editions against 50% only with verified official finals.",
+    "A3_12": "December 29 Day-0 OU V1 and V15 Conditional Count V6 at 0/11 as of 02:56:52 CT. First scheduled group 18:00 CT. Native remains 5/41 through December 28, four exact 6.5 in one week. Ordered Jan 17 and exact 6.5 Feb 14 remain sealed. Original December 16 game 2026020547 exact 6.0 push, December 15 direction outputs and December 21 exact feature bytes remain outstanding. Named Dec 21 game IDs have prior resolution, with no new match asserted.",
+    "A4": "Approval, exposure, market timing and independent evidence remain outstanding.",
+    "A5": "Original dated v0.1 rules, dispatch and timely issuance remain unverified. New #80 registry scan recovered no applicable dispatch evidence."
+  },
+  "next": "Confirm eligible same-line pregame native receipts before scheduled starts. Carry exact-line retrospective push evidence into the A3 comparison map and review the predeclared NHL-COUNT-TIE variants when results exist. Keep the time-stamped historical recovery queue and the sealed prospective endpoints."
+}
