@@ -94,3 +94,16 @@ This direct CSV read is consistent with the recovered rules and the cleanup work
 I searched Library for the exact 2024 selection/line-ledger and spread-audit names referenced by the recovered NFL Model excerpts, and searched the repository for the 23–16–1 and price-clean artifact names. The searches returned the contemporaneous pasted memo and the uncorrected 2025 CSV, but no separate exact 2024 ledger file. The memo's artifact references therefore remain recovered excerpts/file-origin evidence, not verified full-file contents.
 
 This is the precise remaining gap for B01/B12: no source rows with an authenticated pregame quote clock and original Champion-versus-slope probabilities were admitted. The midnight scheduled slot will continue from this checkpoint without repeating the completed overlap or SRS checks.
+
+
+## Quantified chronology check
+
+Parsing the 272 game rows in the original 2025 CSV, using only the stored `SRS Source` label:
+
+| Source label | Rows |
+|---|---:|
+| 2024 prior-season SRS | 108 |
+| 2025 pregame SRS; games through previous week only | 164 |
+| Total | 272 |
+
+Every Week 1–7 row uses the prior-season label: 108 rows total. Every Week 8–18 row uses the current-season-through-previous-week label: 164 rows total. This supports the chronology rule at the source-label level. It does not validate the underlying SRS computation, quote timing, or the excluded derived Spread fields.
