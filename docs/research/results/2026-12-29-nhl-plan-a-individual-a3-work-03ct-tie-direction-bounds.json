@@ -1,0 +1,290 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:13:39.527Z",
+  "scope": "Individual NHL game totals, A3.12 retrospective sensitivity only. Same-slot supplementary result.",
+  "heads": {
+    "PR99": "72b1b886522124e796cb29dba105d63f97230132",
+    "PR80": "e645cd3e9503dee1fa803d81b403af802a66477c",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-tie-projection.json",
+    "commit": "72b1b886522124e796cb29dba105d63f97230132",
+    "sha256": "d7426fa6a00fe8b9535fa0b4107cf16ef92aa87420d6390464005f2d9e078031"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-03ct-exact-line-push.json",
+      "commit": "c6ff9c3a614eaa515d7faafa2fe4598c0727a2be",
+      "sha256": "a90d8c8f7dec9a87fc845560096be26fadc66969fc678fed298846f92aad211b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_predictions.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "5fc6bc93486d45f36913c17b1beb5348a8c8248d6f3e33cdb1a4709181451d86"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_metrics.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "a17d4d249c0ed8a4c9ccf5f311d896c85a94bd1fca12d5ec31db3cea81f8a199"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_forward_screen.csv",
+      "commit": "0cc445220a06bd6183797c5abb6ab5d1af266a82",
+      "sha256": "f80b1b9fec0249b8d9b86bee7832d24b3301e3eca6411f1678c7716ea2683026"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_tie_predictions.csv",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "fa1d3878bca82c87f28dd709c5e0e35d4c4ff00a23691a6b037463c8198f2c78"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-tie-market-protocol.md",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "33bf56e76e86976b0da236e6668747a898738710baee0c4d958286a0bd62f3e7"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "a548a560ed4739b2b67ced6ffa8e3d2e20ffb3505bd768037848fa9282ae9f04"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T090321Z.csv",
+      "commit": "e645cd3e9503dee1fa803d81b403af802a66477c",
+      "sha256": "74383c75549cfbbd5968e0cc400004acfeb24ab7339de4703cac88d04330214e"
+    }
+  ],
+  "objective": "Determine which sign conclusions for adjusted-minus-parent natural log loss follow from the known seasonal counts and verified 7.0 finals, before access to the full per-game historical outcomes. Separate three-state joint scores from direction conditional on no push.",
+  "population": {
+    "date_range": [
+      "2023-11-28",
+      "2025-06-04"
+    ],
+    "primary": 163,
+    "primary_decisive": 156,
+    "eligible_selection": "The same exact archived game totals from PR #80. Preserve receipt before first scheduled date start for complete boards or the game start for partial boards, original price and forecast editions, prior-team and strength information cutoffs and official score convention. No 2023 descriptive rows in bounds.",
+    "native_data_accessed": false,
+    "new_games": 0,
+    "counts_fixed": {
+      "2024": {
+        "over": 28,
+        "p": 4,
+        "under": 41,
+        "decisive": 69,
+        "n": 73
+      },
+      "2025": {
+        "over": 49,
+        "p": 3,
+        "under": 38,
+        "decisive": 87,
+        "n": 90
+      }
+    }
+  },
+  "models": {
+    "expanding": [
+      "NHL-COUNT-TIE-EXP-v1",
+      "NHL-COUNT-STRUCT-EXP-v1"
+    ],
+    "prior_season": [
+      "NHL-COUNT-TIE-ONE-v1",
+      "NHL-COUNT-STRUCT-ONE-v1"
+    ],
+    "baseline": "Each adjusted Poisson forecast's own same-mean unadjusted parent. Expanding fits completed seasons from 2022 through the season preceding the target; prior-season fits only the preceding season. The original no-vig comparison requires the full historical labels for this score. Week 8 Structural remains native lead for eligible regular-season Week 8+ comparison, Day-0 comparator and V15 totals only."
+  },
+  "method": [
+    "Construct final-score probability from regulation Poisson by moving tied even goal totals to the next odd goal. At a threshold compute strict Under, exact Push and strict Over from each same-mean distribution. Compare natural log loss for each admissible label using log(parent probability / adjusted probability). For directional scoring normalize Over and Under by one minus Push and give zero contribution to pushes.",
+    "Constrain each season to its published Over/Under/Push counts. Lock all five verified 7.0 finals to their actual labels. Only integer lines can push, leaving exactly three 6.0 pushes per season. Dynamic programming over counts of Overs and pushes finds the exact minimum and maximum paired loss sum for each score and exact line; divide by fixed eligible denominator. For all-line results sum the separately optimized season contributions. Exact-line extrema are optimized over the full cohort and may correspond to different assignments.",
+    "Recompute all 20 model/metric/line ranges after reversing row order; all agree within 2e-14. For the five exact 7.0 finals both interval ends agree with the direct average. These are bounds under available outcome constraints, not observed point estimates or confidence intervals."
+  ],
+  "results": {
+    "cases": {
+      "EXP": {
+        "dir": {
+          "6": {
+            "n": 62,
+            "range": [
+              -0.004627540189902901,
+              0.004238533195785947
+            ]
+          },
+          "7": {
+            "n": 4,
+            "range": [
+              0.0033272570045964262,
+              0.0033272570045964262
+            ]
+          },
+          "all": {
+            "n": 156,
+            "range": [
+              -0.029738259585749747,
+              0.0263570447496806
+            ]
+          },
+          "5.5": {
+            "n": 33,
+            "range": [
+              -0.061321910054354015,
+              0.045282497254566234
+            ]
+          },
+          "6.5": {
+            "n": 57,
+            "range": [
+              -0.04400770627826355,
+              0.043513093435971
+            ]
+          }
+        },
+        "joint": {
+          "6": {
+            "n": 68,
+            "range": [
+              -0.023762270483125795,
+              -0.015153841068812986
+            ]
+          },
+          "7": {
+            "n": 5,
+            "range": [
+              -0.008758620225282735,
+              -0.008758620225282735
+            ]
+          },
+          "all": {
+            "n": 163,
+            "range": [
+              -0.03699144573758835,
+              0.01689512572988272
+            ]
+          },
+          "5.5": {
+            "n": 33,
+            "range": [
+              -0.061321910054354015,
+              0.045282497254566234
+            ]
+          },
+          "6.5": {
+            "n": 57,
+            "range": [
+              -0.04400770627826355,
+              0.043513093435971
+            ]
+          }
+        }
+      },
+      "ONE": {
+        "dir": {
+          "6": {
+            "n": 62,
+            "range": [
+              -0.004302855634057054,
+              0.004000180078748044
+            ]
+          },
+          "7": {
+            "n": 4,
+            "range": [
+              0.003572954195742302,
+              0.003572954195742302
+            ]
+          },
+          "all": {
+            "n": 156,
+            "range": [
+              -0.029711490020268592,
+              0.026573622772153752
+            ]
+          },
+          "5.5": {
+            "n": 33,
+            "range": [
+              -0.061053354964237576,
+              0.0464040602737782
+            ]
+          },
+          "6.5": {
+            "n": 57,
+            "range": [
+              -0.04406275770579032,
+              0.04344466003050633
+            ]
+          }
+        },
+        "joint": {
+          "6": {
+            "n": 68,
+            "range": [
+              -0.023568926970813975,
+              -0.015413385808039548
+            ]
+          },
+          "7": {
+            "n": 5,
+            "range": [
+              -0.008605386100627485,
+              -0.008605386100627485
+            ]
+          },
+          "all": {
+            "n": 163,
+            "range": [
+              -0.0370205485535764,
+              0.01707969680148209
+            ]
+          },
+          "5.5": {
+            "n": 33,
+            "range": [
+              -0.061053354964237576,
+              0.0464040602737782
+            ]
+          },
+          "6.5": {
+            "n": 57,
+            "range": [
+              -0.04406275770579032,
+              0.04344466003050633
+            ]
+          }
+        }
+      }
+    },
+    "ye": {
+      "2024": {
+        "over": 28,
+        "p": 4,
+        "under": 41,
+        "decisive": 69,
+        "n": 73
+      },
+      "2025": {
+        "over": 49,
+        "p": 3,
+        "under": 38,
+        "decisive": 87,
+        "n": 90
+      }
+    },
+    "known": 5,
+    "sample": 163,
+    "checks": "Unique game, pinned mean parity, natural log loss, no half-goal pushes, historical only. Counterfactual allocation bounds use only season marginals and known 7.0 finals."
+  },
+  "tests": {
+    "invariance": 20,
+    "closed_form_7": true,
+    "consistency": true
+  },
+  "decision": "At exact 6.0 adjusted joint loss falls under every admissible assignment for both fits. The conditional direction ranges include zero at 6.0 and the common 5.5 and 6.5 thresholds. At exact 7.0 the verified five-game joint loss decreases while the four-game conditional direction loss increases for both. The full-cohort joint and conditional direction rankings are still undetermined under the audited constraints. Accuracy versus market, timing proof for live issuance, pricing performance and actual cash remain unavailable. No release decision supported.",
+  "plan": {
+    "A3_11": "11/11 frozen publisher pairs for December 29, pending verified official finals and a 50% benchmark.",
+    "A3_12": "Latest 03:03:30 CT verified watch still 0/11 native for December 29, first starts 18:00 CT. 5/41 native through Dec 28 with four at 6.5. Registered ordered Jan 17 and exact 6.5 Feb 14 endpoints sealed. Continue original Dec 16 6.0 push output for game 2026020547, Dec 15 direction vectors, Dec 21 feature bytes. The two requested Dec 21 game IDs are already resolved.",
+    "A4": "Approval, exposure, market timing and independent evidence outstanding.",
+    "A5": "Original dated rules, order and timely issuance outstanding."
+  },
+  "next": "Reconcile the full matched archive score when #80 posts it and check new exact-line pregame native receipts ahead of first scheduled starts. Keep prospective outcomes sealed."
+}
