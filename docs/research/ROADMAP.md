@@ -273,3 +273,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Rebuild pregame form and strength across 6,551 games and verify the October 6 shadow label](decisions/2026-12-29-nhl-v3-history-inputs.md).
 
 [Measure the sensitivity of four V3 models to the training calendar, schedule groups and a flagged source row](decisions/2026-12-29-nhl-v3-training-sensitivity.md).
+
+[Compare V3 moneyline calibration by season phase and check how books, weeks and playoff series affect the conclusions](decisions/2026-12-29-nhl-v3-phase-calibration.md).
