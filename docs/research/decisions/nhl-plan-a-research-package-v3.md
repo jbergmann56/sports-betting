@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Earlier 2021-22 audit](2026-12-29-nhl-early-boards.md) verifies 20 games across six dates. Nine games on three complete dates have both team histories available. One complete board matches every original price. Workbook clock and forecast issuance remain unverified. Keep this cohort separate from the three target seasons below.
+
 | Season | Games with a six-sided board | Games on complete dates | Games on partial dates |
 |---|---:|---:|---:|
 | 2022–23 | 21 | 4 | 17 |
@@ -36,6 +38,8 @@ Of 654 historical game-market targets, 436 match the structural forecast side an
 The October 6 release covers a different challenger registry. October 7 chat text documents two prospective composites, but the full dated definitions, endpoint and missing-input conventions, and dispatch order remain unavailable. No original v0.1 replay has been verified. After recovery, replay unchanged first. Only then apply the predeclared Champion-independent discovery protocol, chronological holdout, market-relative calibration, physical-game and calendar-block clustering, multiple-testing controls and A/B+/B/Lean/Pass research tiers. Historical quote availability alone authorizes none of those tiers. [Registry delivery chronology](2026-12-29-nhl-october-registry-delivery.md) · [Validation design](2026-11-28-nhl-history-and-segment-readiness.md)
 
 ## Independent modeling evidence and next decisions
+
+- **Season calibration.** [Prior-season ratio](2026-12-29-nhl-mean-ratio-results.md) reduced pooled mean error but performed worse at the selected quotes. [Design](2026-12-29-nhl-mean-ratio-protocol.md). No promotion.
 
 - **Early PL evidence.** [October 6-7 definition history and 3,936 team records](2026-12-29-nhl-october-rest.md). The older default on 159 openers does not authorize a v0.1 fallback.
 - **Goal distribution.** [Season-forward regulation count results](2026-12-29-nhl-regulation-shape-results.md) and [design](2026-12-29-nhl-regulation-shape-protocol.md). No reliable gain at 163 posted totals. Check mean bias separately.

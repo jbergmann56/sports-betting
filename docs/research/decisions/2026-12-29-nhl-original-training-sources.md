@@ -139,3 +139,7 @@ The Gambling cleanup chat lists NHL_DB_Gamble91.xlsx. [Traced the original rows 
 ## October 6-7 pregame form and rest
 
 [Source chronology and field audit](2026-12-29-nhl-october-rest.md) cross-checks the original Gambling dataset, model and betsheet discussions against both club schedules and three master/base records. Use the original source weeks. Keep the model's filled opener fields distinct from the raw missing flags. The later proposed segment rules do not resolve that choice. [Regulation scoring distribution](2026-12-29-nhl-regulation-shape-results.md) retains the same historical validation labels.
+
+## October 5 workbook and the 2021-22 archive
+
+[All 14 previously skipped large entries](2026-12-29-nhl-early-boards.md) resolve to two unique files. The October 5 payload has no verified capture time for any of the 5,806 workbook market records. Keep the four historical responses and 20 games separate from the original master. The [prior-season mean test](2026-12-29-nhl-mean-ratio-results.md) retains the later three-season development and previously inspected holdout roles.
