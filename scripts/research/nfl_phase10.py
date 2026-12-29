@@ -87,16 +87,7 @@ def scheduled_scope(games, quotes, day, week, started):
     return {eid: starts[pair] for eid, pair in events.items()}
 
 
-# Decision 2026-12-26 (#192): the shared runtime is redeployed by several sessions, so a run may come from any clean,
-# reviewed commit on main; the original v4 runtime stays accepted. Reports carry each run's own commit.
-RUNTIME_RULE = "DEPLOYED_OR_REVIEWED_MAIN_PER_RUN"
-
-
-def reviewed_runtime(run):
-    from scripts.verify_nfl_schedule import MAIN, reviewed_revision
-    if run.get("dirty") != []:
-        return False
-    return run.get("commit") == DEPLOYED or reviewed_revision(run, MAIN, None)
+from scripts.verify_nfl_schedule import RUNTIME_RULE, reviewed_runtime  # noqa: E402  (rule shared with Phase 15)
 
 
 def verify_board(folder, data, day):

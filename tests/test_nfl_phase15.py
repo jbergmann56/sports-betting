@@ -108,7 +108,7 @@ class Operations(unittest.TestCase):
 
     def test_runtime_rule_accepts_v4_or_clean_reviewed_main(self):
         import subprocess
-        from scripts.research.nfl_phase10 import reviewed_runtime
+        from scripts.verify_nfl_schedule import reviewed_runtime
         head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
         self.assertTrue(reviewed_runtime(dict(commit=ops.DEPLOYED, dirty=[])))  # the v4 runtime SHA
         self.assertTrue(reviewed_runtime(dict(commit=head, dirty=[])))

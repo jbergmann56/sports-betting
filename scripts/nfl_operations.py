@@ -14,8 +14,7 @@ from zoneinfo import ZoneInfo
 
 from gambling.models.nfl.live import auto_week
 from gambling.pipeline.nfl_board import schedule_games, schedule_start_utc, team_code
-from scripts.verify_nfl_schedule import inspect_log, slots
-from scripts.research.nfl_phase10 import RUNTIME_RULE
+from scripts.verify_nfl_schedule import RUNTIME_RULE, inspect_log, slots
 from scripts.verify_nfl_run import SIDES, digest, read, require
 
 CENTRAL = ZoneInfo("America/Chicago")

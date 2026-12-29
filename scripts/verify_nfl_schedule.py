@@ -104,6 +104,18 @@ def check(data, end, commit=None):
 MAIN = "MAIN"
 
 
+# Phase 10/15 runtime rule (decisions 2026-12-26, #192 and #204): a scheduled run may come from the original v4
+# runtime or from any clean, reviewed commit on main. Reports carry each run's own commit.
+V4_RUNTIME = "f9bbae63f316dcbd18da350eb43ac4fdc8c466e9"
+RUNTIME_RULE = "DEPLOYED_OR_REVIEWED_MAIN_PER_RUN"
+
+
+def reviewed_runtime(run):
+    if run.get("dirty") != []:
+        return False
+    return run.get("commit") == V4_RUNTIME or reviewed_revision(run, MAIN, None)
+
+
 def reviewed_revision(result, commit, data):
     """A run's code must be clean and reviewed.
 
