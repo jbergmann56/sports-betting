@@ -345,3 +345,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Check Day-0 exposure across 218 games and reconstruct three more seasonal feature summaries](decisions/2026-12-29-nhl-day0-overlap.md).
 
 [Verify November 12 NHL delivery and test source identity across 264 historical moneyline observations](decisions/2026-12-29-nhl-book-identity.md).
+
+[Verify November 6-11 NHL history across SQLite, archived captures and Gambling messages](decisions/2026-12-29-nhl-november-linkage.md).
