@@ -363,3 +363,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verify 138 archived Day-0 probabilities on 23 games](decisions/2026-12-29-nhl-earlier-november.md) and compare reconstructed V15 against the same totals. Two dates split. No promotion.
 
 [Reconcile 1,635 totals controls against the original workbook and V2 validation roles](decisions/2026-12-29-nhl-day0-totals-attribution.md). Trace push and conditional adjustments separately. No new issued forecasts.
+
+[Verify the prior-season champion, push field and four original V2 challenger rules](decisions/2026-12-29-nhl-original-v2-totals.md). Three matching prices share one historical response. No verified forecast time or promotion.

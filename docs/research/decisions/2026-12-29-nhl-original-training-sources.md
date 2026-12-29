@@ -83,3 +83,7 @@ Rechecked Cleanup NHL Dataset Modeling, Continue NHL Model Progress and archived
 ## Original V2 totals and later Day-0 coefficients
 
 Reopened the three conversations above. [V2 comparison and training attribution](2026-12-29-nhl-day0-totals-attribution.md) reconciles the two copies of the October 7 authority scores with the normalized workbook map and all 1,635 frozen OU control games. Keep the original 2025 holdout role and the subsequent training role on all 59 priced entries. Repeated copies provide content verification only. The two pre-2023 control games found among selected Bovada totals differ in price. Do not assign them the archive times.
+
+## October 7 V2 champion and prior season
+
+Rechecked Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model thread. [Original V2 targets and challenger comparisons](2026-12-29-nhl-original-v2-totals.md) tie the clean master to the archived 1,400-game prior including 88 playoff games. Keep the 2023 schema selection and 2025 historical holdout labels. The October 7 value registry contains four rows and belongs to this separate historical authority. Its three fully matching 6.5 examples share one October 9, 2024 Bovada capture. No forecast receipt recovered.

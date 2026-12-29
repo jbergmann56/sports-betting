@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **October 7 V2 historical authority.** [Matched the previous-season calculation across 1,398 games](2026-12-29-nhl-original-v2-totals.md) and reproduced all eight historical challenger comparisons. Separate empirical champion and price-model push fields. Four new [ledger checks](../reproduction/nhl-2026-12-04/test_original_v2_totals.py). No prospective admissions.
+
 - **Training and original holdout.** [All 59 priced 2025 V2 games entered later Day-0 training](2026-12-29-nhl-day0-totals-attribution.md). Three share the original champion target and both prices with the selected archive. Timing unverified. Five supplemental tables with [reproduction checks](../reproduction/nhl-2026-12-04/test_day0_totals_attribution.py).
 
 - **Earlier November evidence.** [Two pregame captures and 23 games](2026-12-29-nhl-earlier-november.md). Conditional totals loss differed by .00021. The five new tables have separate [hash and calculation checks](../reproduction/nhl-2026-12-04/test_earlier_november.py). No new issued pair or authority change.
