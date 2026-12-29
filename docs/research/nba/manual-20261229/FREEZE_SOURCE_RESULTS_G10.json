@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "iteration": "G10",
+  "observed_utc": "2026-12-29T14:06:19.410Z",
+  "observed_central": "12/29/2026, 08:06:19",
+  "timezone": "America/Chicago",
+  "run_class": "manual_static_source_qualification",
+  "plan_commit": "9188edb1a25d5e9230f5d9cd7f799870a49afd9c",
+  "source": {
+    "name": "freeze.py",
+    "library_file_id": "libfile_f7072d0007e881918de6114425e730d9",
+    "version_id": "1",
+    "reported_size_bytes": 3046,
+    "created_at": "2026-11-27T18:39:26.175141Z",
+    "modified_at": "2026-11-27T18:39:35.964369Z",
+    "read_start_line": 1,
+    "read_end_line": 27,
+    "total_lines": 27,
+    "has_more": false,
+    "canonical_downloaded_byte_hash_verified": false
+  },
+  "findings": {
+    "declared_status": "RESEARCH_ONLY",
+    "production_authorized": false,
+    "candidates": [
+      {
+        "name": "spread_reduced",
+        "feature_count": 18,
+        "ridge_alpha": 100
+      },
+      {
+        "name": "totals_form10",
+        "feature_count": 5,
+        "ridge_alpha": 100
+      }
+    ],
+    "calibration_selection": "one-to-one game/season merge; W/L outcomes only",
+    "static_input_reference_classes": [
+      "corrected prior-day features",
+      "V3 full-market calibration ledger",
+      "independent research predictions"
+    ],
+    "output_basename": "parameters.json",
+    "counts_and_last_dates": "runtime expressions; no executed values in this source",
+    "original_fit_selection_nested_execution_record_supplied": false
+  },
+  "limitations": [
+    "Full returned text read; archived code not executed",
+    "Referenced datasets, ledgers, predictions and output not opened",
+    "No actual training population, dates, feature/quote cutoffs or fit execution certified",
+    "Later research-only producer is not original frozen R3/R4 fit proof",
+    "Read identity/version is pinned; no new claim of canonical byte-hash authentication",
+    "No global absence claim"
+  ],
+  "new_work": {
+    "library_source_reads": 1,
+    "source_lines_read": 27,
+    "source_leads_qualified": 1,
+    "new_original_execution_records": 0,
+    "model_tests": 0,
+    "cohort_evaluations": 0,
+    "outcome_queries": 0,
+    "source_inventory_refreshes": 0
+  },
+  "populations": {
+    "historical_pairs_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "unique_retrospective": 158,
+    "certified_untouched": 0
+  },
+  "decision": "SOURCE_LEAD_QUALIFIED_AS_LATER_RESEARCH_ONLY_NOT_ORIGINAL_EXECUTION_PROOF",
+  "formal_statuses": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "next": "Actual source/chat access recovery or genuinely new target model inputs; no repeat of this source without changed inputs/failure"
+}
