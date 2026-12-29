@@ -43,3 +43,7 @@ The [22-row audit and complete track chronology](2026-12-29-nhl-workbook-formula
 ## October 28 Phase 2 research and model training overlap
 
 [Day-0 and seasonal audit](2026-12-29-nhl-day0-overlap.md) verifies all 2,621 candidate training IDs against the October 26 rollout controls. For the original archive use [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-97ca-49b504cbeaa4), message fb4b49ce or acd437c5. Follow the Phase 2 research link separately from the forward freeze. Require the original row-level forecast identities and fitting code. Neither the Day-0 structural total nor the final fitted V15 means match the stored distribution. The 2025 comparison described in message 1629d5e3 was exploratory.
+
+## November 12 delivery and older source identity
+
+[Score Bovada Sports Games2](https://chatgpt.com/c/6aee4c2e-a480-83ea-b720-b9dc2e05b679) in Gambling has a quotes.csv attachment matching the capture and fixture. [Reconciliation](2026-12-29-nhl-book-identity.md) covers all 66 NHL sides and 132 fixture rows. The pregame migration summary has no independently timed V15 probabilities. Keep the dated November 12 quotes separate from the October research and from the older six-book repair ledger.

@@ -343,3 +343,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verify 326 contracts against the Gambling master and compare 45 earlier Bovada prices](decisions/2026-12-29-nhl-capture-sensitivity-results.md).
 
 [Check Day-0 exposure across 218 games and reconstruct three more seasonal feature summaries](decisions/2026-12-29-nhl-day0-overlap.md).
+
+[Verify November 12 NHL delivery and test source identity across 264 historical moneyline observations](decisions/2026-12-29-nhl-book-identity.md).

@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Gambling quote delivery.** [Verified a complete November 12 board and traced historical price matches across six other books](2026-12-29-nhl-book-identity.md). All 22 November 12 V15 fixture entries are unscored. Six of ten historical V3 moneyline price matches also matched other books. Preserve zero new enrollments.
+
 - **Day-0 training exposure.** [Compared 792 two-sided observations to the original controls](2026-12-29-nhl-day0-overlap.md). The October 26 rollout used 204 of 218 games. The 14 others are unsuitable as a prospective test. Verified three more seasonal input summaries and excluded the Day-0 structural forecast as a replacement for the original game means.
 
 - **Capture time and original training data.** [Reconciled all 326 contracts across 174 games with the Gambling master and compared 45 repeated contracts](2026-12-29-nhl-capture-sensitivity-results.md). The 2024-25 moneyline result on 21 games reversed with capture time. All three linked-group omissions eliminated the reversal. Keep the original price selection and forecast authority.
