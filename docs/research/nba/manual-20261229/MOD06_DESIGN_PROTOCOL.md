@@ -1,55 +1,63 @@
-# MOD-06 — development-only threshold research design
+# MOD-06 development-only threshold research design
 
-**Status: specification/engineering substep only. Empirical MOD-06 remains Pending.** Manual follow-up after [night20261228 close](https://github.com/jbergmann56/sports-betting/blob/1f11f18b12adb00a0d2583f70d52afbdc71177f3/docs/research/nba/night-20261228/CLOSE_0600.md); no scheduled-slot or new-game credit. [Pre-analysis plan](MOD06_DESIGN_PLAN.md) preceded implementation. No optimizer is implemented or run.
+**Specification and engineering substep only. Empirical MOD-06 remains Pending.** This manual follow-up comes after the [night20261228 close](https://github.com/jbergmann56/sports-betting/blob/1f11f18b12adb00a0d2583f70d52afbdc71177f3/docs/research/nba/night-20261228/CLOSE_0600.md). It creates no scheduled-slot or game credit. The [pre-analysis plan](MOD06_DESIGN_PLAN.md) preceded implementation. No optimizer was implemented or run.
 
 ## Objective and baseline
 
-Determine whether a future threshold experiment is structurally separated from fit data, model/rule selection and independent final evaluation. Existing frozen **EV>0** is the baseline, not permission to change tiers. R4 NBA_PREVIOUS_PRODUCTION_R4_20261030, R3 NBA_AUTHORITATIVE_R3_20261029 and V3 NBA_V3_FULL_MARKET_20261122 stay fixed/separate. A threshold discovered after inspecting returns is a selected strategy, requiring its own locked evaluation; it is not the original frozen model.
+Check whether a proposed threshold experiment separates fitting, development selection and final evaluation. The frozen **EV > 0** rule is the baseline. R4 NBA_PREVIOUS_PRODUCTION_R4_20261030, R3 NBA_AUTHORITATIVE_R3_20261029 and V3 NBA_V3_FULL_MARKET_20261122 remain fixed and separate. A threshold chosen after examining returns is a selected strategy requiring independent evaluation; it does not become an original frozen-model rule.
 
-The existing fixed-rule [paper study](../manual-20261228/PAPER_RETURN_REVIEW.md) evaluated89Dec15–27games,1,096matched market rows and42positive-EVqualifiers. Its6separate portfolios had4–14contracts;all day-bootstrap intervals spanned0. BroadV3ML/totals had0qualifiers,not a zero-return empirical sample. These are prior descriptive results,not rerun. No actualfills/cash evidence.
+The existing [paper study](../manual-20261228/PAPER_RETURN_REVIEW.md) used 89 December 15–27 games, 1,096 matched market rows and 42 positive-EV qualifiers. Six separate portfolios contained 4–14 contracts; all day-bootstrap intervals included zero. Broad V3 moneyline and totals had no qualifiers, so they do not have zero-return empirical samples. These are prior findings, not new calculations or cash results.
 
-## Evidence needed before any actual search
+## Evidence required before an actual search
 
-1. Original source-byte and release/parameter provenance, executed training and selection chronology, per-game out-of-fold/nested forecasts on development games. Full-fit calibration-ledger predictions cannot be substituted.
-2. Authenticated archived pregame prices/lines/sides/as-of, normalizedphysicalgamekeys, win/push/lossprobabilitybasis, settlement rules and complete exclusionlog. Mere strings/PASSflags do not authenticate anysource.
-3. Complete declared development population plus priced/unpriced coverage;gamegrouping keeps markets/sides/captures together. Originalsourcechecks remain separate from calendar/order validation.
-4. A grid/objective/tie rule locked before this experiment's selection outcome access. Retrospectively known periods remain labeled selected/development;do not call a later research lock originalpregametiming.
-5. Independent evaluation membership/rule lock, not used for grid/objective/threshold choice. Reserved2024/25data cannot train or select. The currentDec29–Jan25window is already fixed-ruleEV>0research and cannotbe repurposed bythisdesignfor selection ornewthreshold evaluation.
+1. Original source bytes and release/parameter identity; executed training and selection chronology; per-game out-of-fold or nested development forecasts. Full-fit calibration-ledger predictions cannot substitute.
+2. Authenticated pregame prices, lines, sides and as-of records; physical game identities; win/push/loss probability basis; settlement rules and exclusions. References and PASS flags alone do not authenticate a source.
+3. Complete declared development coverage, including unpriced games. Group markets, sides and repeated captures by physical game.
+4. A finite grid, objective and tie rule locked before selection-outcome access for this experiment. A retrospective lock cannot become original pregame evidence.
+5. Independent evaluation membership and a locked rule. Reserved 2024/25 data cannot train or select. The existing December 29–January 25 prospective window remains fixed EV > 0 research and cannot be repurposed by this design for selection or evaluation of a new threshold.
 
-The original V3 ledger covers2,498of6,276developmentgames (39.80%) and356of1,321reservedgames (26.95%),with no2023/24pricedgames. Candidate nestedcountconsistency1,523spread/1,502under isnot originalpredictionrecovery. These [prior coverage findings](../manual-20261228/NESTED_POPULATION_REVIEW.md) are carriedforward,not rechecked. Uneven coverage limits anymarketprofitability generalization.
+Prior [coverage evidence](../manual-20261228/NESTED_POPULATION_REVIEW.md) shows 2,498/6,276 development games priced (39.80%) and 356/1,321 reserved games (26.95%), with no priced 2023/24 games. Matching candidate nested counts of 1,523 spread and 1,502 under observations is not recovery of original nested predictions. Those records were not rescanned.
 
-No new trusted-time rule or arbitrary minimumgamecount is introduced. Missing proof staysmissing;structuralvaliditycannot overcome it.
+No new trusted-time requirement or arbitrary minimum sample size is introduced. Structural validity cannot overcome missing authentication.
 
-## Prospective design of a future eligible experiment
+## Design of a future eligible experiment
 
-Declare separate fit/development-selection/final-evaluation memberships keyed by canonical date/away/home and grouped by physicalgame. Theirdateboundaries strictlyincrease. Require disjointgamekeys,document train-overlap checks against originalexecutedfits,andattach source/authentication reports beforeanyempiricalsearch. A declaredpopulationlabel is notverifiedmembership.
+Declare fit, development-selection and final-evaluation memberships using canonical date/away/home keys. Require disjoint game keys and strictly increasing date boundaries. Verify actual fold-level disjointness against original execution records before searching. Self-declared population labels are not proof of membership.
 
-Freeze a finite nonnegative EV thresholdgridincluding0. The syntheticfixture's [0,.01,.02] values are illustrative,test-only;not an actual approvedsearchgrid orrecommendation. Strict EV>threshold preserves the zero-thresholdbaseline. Fixedresearchobjective is developmentOOFpaperROI at hypothetical$100risk perselectedcontract;pushesrefundrisk/net0but remaininriskdenominator. Separate release/probabilitybasis/market portfolios;do notnet opposing oroverlappingportfolios asindependenttrials.
+Freeze a finite nonnegative EV grid including zero. The synthetic grid [0, .01, .02] is illustrative only, not an approved search grid or recommendation. Strict EV > threshold preserves the zero-threshold baseline. The proposed fixed objective is development OOF paper ROI at hypothetical $100 risk per contract. Pushes return risk and net zero but remain in the risk denominator. Keep release, probability basis and market portfolios separate.
 
-Apply a deterministiclowest-thresholdtie break;no-selected-contract cases have unavailableROI,never0ROI orwinner. No thresholdresult is producedbythecurrentvalidator. A later optimizer must preserve the zero-rule comparison andallcandidate results,selectedsamplecounts,date/seasoncoverage,dependence andselectioneffects. Nested/outer evaluation must isolate thresholdselection;bootstrap onlyafterfrozen selection doesnot retrospectively correct data snooping.
+Use the lowest threshold to break ties. No selected contracts means unavailable ROI, not zero ROI or a winner. A future optimizer must preserve every candidate result, the zero-rule comparison, sample sizes, coverage and selection effects. Nested or outer evaluation must isolate threshold selection. Bootstrapping a selected rule does not by itself correct data snooping.
 
-Independent evaluation uses only its prelockedrule,alloriginalinclusions/exclusions andunchangedsettlement. Reportpaired comparisons whereeligible,candidate-specificcoverage,calibration/probabilitybasis,whole-game-date/week uncertaintyandseason/market stability. BroadV3conditionaldecisiveprobabilities require properpushhandling separately from structuralhome-winprobabilities. No currentdata-driventhresholdfit,calibrationrefit,stakeoptimization orpromotion.
+Final evaluation uses only the prelocked rule and original inclusion/settlement rules. Report eligible paired comparisons, date/season coverage, probability calibration, whole-date/week uncertainty and stability. Broad V3 probabilities conditional on decisive outcomes require push handling distinct from structural home-win probabilities. No current fitting, optimization, calibration refit, stake change or promotion is authorized here.
 
-## What the implementation checks — and what it does not
+## Implementation boundaries
 
-[scripts/research/nba_threshold_design_contract.py](../../../../scripts/research/nba_threshold_design_contract.py) validates a strict JSONdesignschema,exactfrozenreleaseidentities,finiteuniqueorderedgridwithzero,canonicaluniquekeys,disjointchronological phases,development-onlyfit/selection,protectedwindow exclusion,immutable objective/tie/push/portfolio policy andnonemptyevidencereferences. Extraoutcomes,callerPASSoractualeligibility fields are rejected.
+The [validator](../../../../scripts/research/nba_threshold_design_contract.py) checks a strict JSON design schema, exact frozen releases, finite unique ordered grid with zero, canonical game keys, disjoint chronological phases, development-only fit/selection, exclusion of the protected window, fixed policy and nonempty evidence-reference fields. It rejects extra outcomes, caller PASS flags and eligibility claims.
 
-Required fields: schema,releases,threshold_grid,policy,games,phases,evidence_references. Evidence roles:original_execution,oof_predictions,quote_provenance,selection_lock. The references are **unresolved strings** inthisvalidator. Actualfitting/selection/lock clocks,bytes,quotes,fold-levelOOFdisjointness andupstreamauthentication **are not checked**. This verifier cannotreplaceexistingadmission/sourceproducers or certify anexperiment.
+Required fields: schema, releases, threshold_grid, policy, games, phases and evidence_references. Evidence-reference roles are original_execution, oof_predictions, quote_provenance and selection_lock.
 
-Evena passingdesign emits **DESIGN_STRUCTURALLY_VALID_NOT_AUTHENTICATED**,actual_threshold_search_eligible=False,source_authentication_performed=False,original_execution_verified=False,thresholds_selected=0. No policy override/PASSflag canturnthisinto anactual search/admission result.
+**The references are unresolved strings.** The validator does not authenticate bytes, inspect actual fitting or selection clocks, prove fold-level OOF membership, check quote availability, or create an actual immutable selection lock. It cannot replace upstream authentication or the existing admission flow.
 
-## Tests and reproduction
+A passing result always reports:
 
-Finalchangedsource passed **33synthetic controlgroups**,includingonevaliddesignthat remainsunauthenticated and32rejectioncases. Threefictionalgamekeys occupy onefit/one-selection/one-evaluation phase;theyare notNBAobservations. Negativecasescoverrelease/grid/numeric/schema failures,phase overlaps,heldout/prospectiveuse,chronology,duplicates,metric/tier policychanges,pushdenominator,pooling,full-fit substitution,forgedPASS/eligibility andoutcomes. No oldsuite ran.
+- DESIGN_STRUCTURALLY_VALID_NOT_AUTHENTICATED
+- actual_threshold_search_eligible = False
+- source_authentication_performed = False
+- original_execution_verified = False
+- thresholds_selected = 0
 
-Retrieve code at faf3b9248613ed3e7bae455ec0a9887be9ae230d and run:
+## Validation and reproduction
+
+The final changed source passed **33 synthetic groups: one structurally valid but unauthenticated design and 32 rejection cases**. Three fictional keys occupy one fit, one selection and one evaluation phase; none are NBA observations.
+
+Cases cover releases, grid values, schemas, overlapping phases, reserved/prospective use, chronology, duplicates, objectives, tie rules, push denominators, portfolio pooling, full-fit substitution, forged flags and outcomes. No previously completed suite ran.
 
     python scripts/research/nba_threshold_design_contract.py --controls
 
-The exactGitHub-savedsource repeat matched the completeparsed33-group result. SHA256 54adeedc4836592a9917057f4b53dad64762e221eef34e0f0de451cd7a7c270a. Repeat isreproducibility,not another33newgroups. [Results](MOD06_DESIGN_RESULTS.json) at 1734ba08c07bddf5c406310a44a2558f5b00d759.
+Code commit: faf3b9248613ed3e7bae455ec0a9887be9ae230d. An exact repeat using the GitHub-saved source matched the complete parsed result. Source SHA256: 54adeedc4836592a9917057f4b53dad64762e221eef34e0f0de451cd7a7c270a. The repeat is reproducibility, not 33 more groups. See [results](MOD06_DESIGN_RESULTS.json) at 1734ba08c07bddf5c406310a44a2558f5b00d759.
 
-## Decision, limitations and next task
+## Decision and next task
 
-Designcontract substepcomplete. **MOD-06remains Pending** because no authenticateddevelopmentOOF/pricedcohort hasbeenadmitted,andno empiricalthreshold comparisonwasrun. Other39formalstatuses unchanged. Currentactualevidence stays158unique retrospectivecaptures(65+89+4unpooled),2,632historicalpairs separate,0certifieduntouched. Newaccuracy/calibration/error/return/ROI/cashmetrics **unavailable** inthisiteration;no thresholdsselected orrealgames added.
+The design substep is complete. **MOD-06 remains Pending:** no authenticated development OOF/priced cohort was admitted and no threshold comparison ran. Actual evidence remains 158 unique retrospective captures (65 + 89 + 4, unpooled), 2,632 historical pairs separately, and zero certified untouched pairs. No new error, calibration, return, ROI or cash metric is available from this iteration.
 
-Next meaningfulMOD-06step is anadapter onlyafter verifiedoriginalOOFschema/bytes andpregamequotecohort are recovered. Bind originals/proofs andselectionlockbefore anyoptimizer;untilthen recordthisblocker,do not repeatedlytestunchangedfixtures oroptimize reviewedcohorts. MOD-01 remainsfirstpriorityfororiginalexecution andgenuine prospectiveadmission. PreservefrozenR3/R4/V3,PlanAandoperations;no refit,promotion,registry/runtime/capture/tier/sizingchanges.
+The next MOD-06 implementation step requires verified original OOF schemas/bytes and pregame quote evidence before an adapter or optimizer. Do not substitute the full-fit ledger, retest unchanged fixtures, or optimize reviewed cohorts. MOD-01 original execution and genuine prospective admission remain first priority. Frozen R3/R4/V3, Plan A, registry, runtime, capture, tiers and sizing remain unchanged.
