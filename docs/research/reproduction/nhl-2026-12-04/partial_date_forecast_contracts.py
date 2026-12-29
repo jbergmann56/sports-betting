@@ -1,4 +1,5 @@
 """Replay structural target and team-history checks for the partial-date cohort."""
+import argparse
 import csv
 import hashlib
 import io
@@ -19,14 +20,22 @@ def read(name):
         return list(csv.DictReader(stream))
 
 
-def audit(package):
+def audit(package, excluded_complete_dates=False):
     pins = json.loads((ROOT.parent.parent / "results/2026-12-22-nhl-segment-archive-identity.json").read_text())
     assert hashlib.sha256(package.read_bytes()).hexdigest() == pins["package_sha256"]
     member = next(n for n in pins["members"] if "WALK_FORWARD_SEGMENT_PREDICTIONS" in n)
     with zipfile.ZipFile(package) as archive:
         data = archive.read(member)
     assert hashlib.sha256(data).hexdigest() == pins["members"][member]
-    cohort = {r["game_id"]: r for r in read("partial_date_quote_timing.csv")}
+    if excluded_complete_dates:
+        passing_dates = {r["league_date"] for r in read("complete_slate_structural_contracts.csv")}
+        quotes = [r for r in read("historical_complete_slate_market_pairs_v2.csv")
+                  if r["league_date"] not in passing_dates]
+        cohort = {r["game_id"]: r for r in quotes}
+        assert len(cohort) == 33 and len(quotes) == 99
+    else:
+        cohort = {r["game_id"]: r for r in read("partial_date_quote_timing.csv")}
+        quotes = read("historical_market_reference_all_editions.csv")
     schedule = {r["game_id"]: r for r in read("historical_market_recovery_index.csv")}
     predictions = {}
     for row in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))):
@@ -35,10 +44,12 @@ def audit(package):
             assert key not in predictions
             predictions[key] = row
     editions = defaultdict(lambda: defaultdict(list))
-    for row in read("historical_market_reference_all_editions.csv"):
+    for row in quotes:
         game = row["game_id"]
         if game in cohort:
             capture = datetime.strptime(row["capture_utc"], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+            if excluded_complete_dates:
+                assert capture < datetime.fromisoformat(row["first_scheduled_utc"])
             if capture < datetime.fromisoformat(cohort[game]["game_start_utc"]):
                 editions[game][capture, row["original_url"], row["response_sha256"], row["book_event_id"]].append(row)
     clocks = defaultdict(list)
@@ -69,6 +80,10 @@ def audit(package):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("package", type=Path)
+    parser.add_argument("--excluded-complete-dates", action="store_true")
+    args = parser.parse_args()
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow("game_id track side book_line forecast_line contract_match away_clock home_clock capture_utc response_sha256 market_id".split())
-    writer.writerows(audit(Path(sys.argv[1])))
+    writer.writerows(audit(args.package, args.excluded_complete_dates))
