@@ -169,7 +169,7 @@ def write(data_dir: Path, drive: Optional[Path] = None, now: Optional[datetime] 
             if rec:
                 _replace(local / "cash_receipts" / f"{s}_latest.json", json.dumps(sanitize(rec), indent=2, default=str))
         result["local"] = "WRITTEN"
-        target = drive if drive is not None else (DRIVE if DRIVE.parent.exists() else None)
+        target = drive if drive is not None else (DRIVE if os.name == "nt" and DRIVE.parent.exists() else None)
         if target is not None:
             from gambling.ops import disk
             if disk.check(Path(data_dir)).get("status") == "BLOCKED":

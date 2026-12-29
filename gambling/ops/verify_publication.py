@@ -211,8 +211,8 @@ def verify(data_dir: Path, sport: str, *, drive_daily: Optional[Path] = None, no
 
     from gambling.pipeline.current_copy import DRIVE_DAILY
     root = drive_daily or (Path(os.environ["GAMBLING_DRIVE_DAILY"]) if os.environ.get("GAMBLING_DRIVE_DAILY")
-                           else DRIVE_DAILY)
-    if Path(root).exists() and files:
+                           else (DRIVE_DAILY if os.name == "nt" else None))
+    if root is not None and Path(root).exists() and files:
         bad = [n for n in files if not (Path(root) / sport / n).is_file()
                or _sha(Path(root) / sport / n) != _sha(sport_dir / n)]
         out["checks"]["drive_copy"] = "PASS" if not bad else "FAIL"

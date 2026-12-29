@@ -127,3 +127,24 @@ class VerifyPublication(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WindowsDefaultsStayOnWindows(unittest.TestCase):
+    def test_a_relative_folder_named_like_the_drive_path_is_never_written_off_windows(self):
+        if os.name == "nt":
+            self.skipTest("Windows uses the real Drive folder")
+        with tempfile.TemporaryDirectory() as d:
+            cwd = os.getcwd()
+            os.chdir(d)
+            try:
+                Path(r"G:\My Drive\Analytics\Gambling").mkdir()     # what a weekly-report test can leave behind
+                with mock.patch.dict(os.environ, {}, clear=False):
+                    os.environ.pop("GAMBLING_DRIVE_DAILY", None)
+                    out = health.write(Path(d) / "data", now=NOW)
+                    run = make_run(Path(d) / "data")
+                    pub = current_copy.publish(Path(d) / "data" / "daily", "NBA", run, wait=0)
+                self.assertIsNone(out["drive"])
+                self.assertEqual(pub["drive_mirror"], {"status": "NO_DRIVE_FOLDER"})
+                self.assertEqual(list(Path(r"G:\My Drive\Analytics\Gambling").iterdir()), [])
+            finally:
+                os.chdir(cwd)

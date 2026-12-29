@@ -528,12 +528,12 @@ def cached_assess(accounts_db: Path, **kw) -> dict:
 
 def default_backups() -> Optional[Path]:
     v = os.environ.get("GAMBLING_DB_BACKUPS")
-    return Path(v) if v else (DEFAULT_BACKUPS if DEFAULT_BACKUPS.exists() else None)
+    return Path(v) if v else (DEFAULT_BACKUPS if os.name == "nt" and DEFAULT_BACKUPS.exists() else None)
 
 
 def default_exports() -> Optional[Path]:
     v = os.environ.get("GAMBLING_PNL_WEEKLY")
-    return Path(v) if v else (DEFAULT_EXPORTS if DEFAULT_EXPORTS.exists() else None)
+    return Path(v) if v else (DEFAULT_EXPORTS if os.name == "nt" and DEFAULT_EXPORTS.exists() else None)
 
 
 def _cache_for(accounts_db: Path) -> Path:
