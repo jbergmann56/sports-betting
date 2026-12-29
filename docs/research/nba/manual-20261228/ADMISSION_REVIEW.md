@@ -6,7 +6,7 @@ Manual December 28, 2026 Central continuation, same night 20261228 after the 11 
 
 The research admission assembler and tests are complete. It accepts normalized, independently source-audited candidate records and returns private per-game admission decisions plus public aggregate counts. It does not authenticate original artifacts merely from pass flags. Upstream original-provider, seal, feature and first-registration audit reports remain required. This separation prevents synthetic fixtures from becoming claimed real source evidence.
 
-[Code](../../../../scripts/research/nba_prospective_admission.py) at a1b3e986932f9a8edc634fb78aa2d5f466dcce1e. [Tests](../../../../scripts/research/test_nba_prospective_admission.py) at cc78d6c3cc7fd4df85645b21e2746c8b6b2047dc. Standard-library Python 3.12.16. Import assemble, inventory and run_tests; no command entry point, operational integration, database write or data collector.
+[Code](../../../../scripts/research/nba_prospective_admission.py) at 3865bc0536b72614070d75982dee3227b8abb0dc. [Tests](../../../../scripts/research/test_nba_prospective_admission.py) at 47e5774b7173cb2b016f93ea89c46b704fcce0ba. Standard-library Python 3.12.16. Import assemble, inventory and run_tests; no command entry point, operational integration, database write or data collector.
 
 ## Source and future cohort inventory
 
@@ -24,7 +24,7 @@ The implementation deliberately emits certified_untouched=0. Assembly alone cann
 
 ## Test evidence
 
-42 check groups passed and six input permutations produced identical manifests. The test set includes:
+47 check groups passed and six input permutations produced identical manifests. The test set includes:
 * One valid fixture and specific failures for identity, live status, physical ID, releases and parameter changes.
 * Missing evidence/report digests, each separate failed upstream prerequisite, malformed audit mappings.
 * Missing/timezone-naive/late clocks, out-of-order receipt/scoring/freezes/registrations, registration at tip, stale or same-day history, Central tip-date mismatch.
@@ -32,7 +32,7 @@ The implementation deliberately emits certified_untouched=0. Assembly alone cann
 * Rejected earlier candidate retained despite a later valid record, exact duplicate collapse, conflicting same-run captures, invalid ordering clock quarantine, physical-ID collision, both window boundaries, invalid teams and input immutability.
 * No outcome or cash result is used to select a candidate.
 
-The first in-memory run and subsequent execution of the exact saved code as imported modules returned identical test and inventory aggregates. This is synthetic and metadata evidence, not new predictive performance or financial validation. Existing source verification for 93 December pairs remains complete, not rerun.
+The first 42-check pass was extended with five checks for the inclusive final date and locked-selection persistence. An appended extend_locked function preserves every earlier admission/rejection, flags changed sources without replacing a decision, rejects changed study windows, and avoids duplicate conflicts on repeated refresh. Resolve flagged conflicts explicitly before any evaluation. No source correction is silently accepted. The first in-memory run and subsequent execution of the exact saved code as imported modules returned identical test and inventory aggregates. This is synthetic and metadata evidence, not new predictive performance or financial validation. Existing source verification for 93 December pairs remains complete, not rerun.
 
 ## Current evidence and decision
 
