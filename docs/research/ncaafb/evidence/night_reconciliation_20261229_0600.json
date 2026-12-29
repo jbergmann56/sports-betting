@@ -1,0 +1,150 @@
+{
+  "night_date": "2026-12-28",
+  "timezone": "America/Chicago",
+  "slots": [
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "22:00",
+      "report_path": "docs/research/ncaafb/OPENING_RESEARCH_20261228.md",
+      "commit": "9fa976f03edd1cbabdf1f314404f9ac1bd7a1d5c",
+      "unit_methods_passed": 4,
+      "status": "VERIFIED_REPORT"
+    },
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "23:00",
+      "report_path": "docs/research/ncaafb/MULTISEASON_LABELS_20261228_2300.md",
+      "commit": "16edd82e7f47622dd8ae11a8c491c97001791304",
+      "unit_methods_passed": 5,
+      "status": "VERIFIED_REPORT"
+    },
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "00:00",
+      "report_path": "docs/research/ncaafb/REPAIRED_LABEL_COVERAGE_20261229_0000.md",
+      "commit": "af5d21b83f510966ce608aef40c2232c5721da9c",
+      "unit_methods_passed": 5,
+      "status": "VERIFIED_REPORT"
+    },
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "01:00",
+      "report_path": "docs/research/ncaafb/SCORE_PROVENANCE_20261229_0100.md",
+      "commit": "85c7e71f99d41d35f6156307879a917c2654be84",
+      "unit_methods_passed": 5,
+      "status": "VERIFIED_REPORT"
+    },
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "02:00",
+      "report_path": "docs/research/ncaafb/OCTOBER_SCORE_LINKS_20261229_0200.md",
+      "commit": "7a2c666371a5a64f709604599d2a6cf77337e76b",
+      "unit_methods_passed": 5,
+      "status": "VERIFIED_REPORT"
+    },
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "03:00",
+      "report_path": "docs/research/ncaafb/PRIMARY_FOLLOWUP_20261229_0300.md",
+      "commit": "4ea8b7dc3d73864dee0de48abdcd1484d8073f30",
+      "unit_methods_passed": 0,
+      "status": "VERIFIED_REPORT"
+    },
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "04:00",
+      "report_path": "docs/research/ncaafb/REMAINING_FORECASTS_20261229_0400.md",
+      "commit": "e022a5c253705b00350f4696d9c2b1509d806f1d",
+      "unit_methods_passed": 6,
+      "status": "VERIFIED_REPORT"
+    },
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "05:00",
+      "report_path": "docs/research/ncaafb/LABEL_SENSITIVITY_20261229_0500.md",
+      "commit": "de7b532ee48249b5095d6363ac26d04dbf0d5271",
+      "unit_methods_passed": 5,
+      "status": "VERIFIED_REPORT"
+    },
+    {
+      "night_date": "2026-12-28",
+      "slot_chicago": "06:00",
+      "report_path": "docs/research/ncaafb/OVERNIGHT_CLOSE_20261229.md",
+      "commit": null,
+      "unit_methods_passed": 2,
+      "status": "THIS_CLOSE"
+    }
+  ],
+  "verified_prior_slots": 8,
+  "close_slots": 1,
+  "missing_slots": [],
+  "failed_report_slots": [],
+  "unverified_slots": [],
+  "total_unique_unit_methods": 37,
+  "interactive_unit_methods_excluded": 6,
+  "prior_method_inventory": [
+    {
+      "file": "tests/test_ncaafb_multiseason_labels.py",
+      "methods": [
+        "test_push_and_duplicate",
+        "test_conflict_is_excluded",
+        "test_missing_score_is_excluded",
+        "test_wrong_line_is_excluded",
+        "test_home_orientation"
+      ]
+    },
+    {
+      "file": "tests/test_ncaafb_score_provenance.py",
+      "methods": [
+        "test_source_order_must_bind",
+        "test_duplicate_mapping_rejected",
+        "test_all_matching_rows_required",
+        "test_event_ambiguity_retained",
+        "test_bound_link_supplies_score"
+      ]
+    },
+    {
+      "file": "tests/test_ncaafb_remaining_forecasts.py",
+      "methods": [
+        "test_chicago_date_conversion",
+        "test_conflicting_original_date_rejected",
+        "test_rematch_rejected",
+        "test_nonfinal_rejected",
+        "test_inconsistent_score_rejected",
+        "test_invalid_score_rejected"
+      ]
+    },
+    {
+      "file": "tests/test_ncaafb_label_sensitivity.py",
+      "methods": [
+        "test_selected_probability_identity",
+        "test_wrong_ev_rejected",
+        "test_ambiguous_price_rejected",
+        "test_selected_line_rejected",
+        "test_game_key_equal_weight"
+      ]
+    },
+    {
+      "file": "tests/test_ncaafb_october_score_links.py",
+      "methods": [
+        "test_home_selection_line_orientation",
+        "test_crossweek_rejected",
+        "test_score_source_conflict_rejected",
+        "test_feature_line_required",
+        "test_ambiguous_pair_rejected"
+      ]
+    },
+    {
+      "file": "tests/test_ncaafb_repaired_label_coverage.py",
+      "methods": [
+        "test_final_only_repair_with_dedup",
+        "test_conflicting_final_excluded",
+        "test_disagreeing_repair_versions_excluded",
+        "test_changed_line_excluded",
+        "test_previously_covered_omitted"
+      ]
+    }
+  ],
+  "local_inventory_recovery": "One older local test file was absent after scratch maintenance; method count recovered from current HEAD GitHub files without rerunning prior tests.",
+  "counting_rule": "31 methods in six prior research suites +4 verified opening methods +2 close methods. No retries, source checks or physical games counted as unit methods."
+}

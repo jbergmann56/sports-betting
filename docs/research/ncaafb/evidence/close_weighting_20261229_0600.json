@@ -1,0 +1,121 @@
+{
+  "all": {
+    "equal_forecast_delta": -0.0002857479374019922,
+    "equal_forecast_descriptive_cluster_bootstrap_95": [
+      -0.001215176687329076,
+      0.0006392666225778228
+    ],
+    "equal_forecast_old": 0.2511681822301549,
+    "equal_forecast_repaired": 0.2508824342927529,
+    "equal_key_delta": -0.0003118089602958509,
+    "equal_key_old": 0.2516046026780358,
+    "equal_key_repaired": 0.25129279371773994,
+    "original_keys": 1736,
+    "record_formula_check": true,
+    "records": 1895
+  },
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261229,
+  "cells": {
+    "early_2022": {
+      "equal_forecast_delta": 0.0,
+      "equal_forecast_descriptive_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "equal_forecast_old": 0.2515273111580456,
+      "equal_forecast_repaired": 0.2515273111580456,
+      "equal_key_delta": 0.0,
+      "equal_key_old": 0.2516012091164723,
+      "equal_key_repaired": 0.2516012091164723,
+      "original_keys": 459,
+      "record_formula_check": true,
+      "records": 473
+    },
+    "early_2024": {
+      "equal_forecast_delta": 0.0,
+      "equal_forecast_descriptive_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "equal_forecast_old": 0.2498197848803297,
+      "equal_forecast_repaired": 0.2498197848803297,
+      "equal_key_delta": 0.0,
+      "equal_key_old": 0.24989273382565258,
+      "equal_key_repaired": 0.24989273382565258,
+      "original_keys": 298,
+      "record_formula_check": true,
+      "records": 320
+    },
+    "late_2021": {
+      "equal_forecast_delta": 0.0003339822703132267,
+      "equal_forecast_descriptive_cluster_bootstrap_95": [
+        0.0,
+        0.0008767606141057601
+      ],
+      "equal_forecast_old": 0.25739251715290024,
+      "equal_forecast_repaired": 0.25772649942321346,
+      "equal_key_delta": 0.00033398227031322463,
+      "equal_key_old": 0.25739251715290035,
+      "equal_key_repaired": 0.2577264994232136,
+      "original_keys": 327,
+      "record_formula_check": true,
+      "records": 327
+    },
+    "late_2022": {
+      "equal_forecast_delta": 0.0,
+      "equal_forecast_descriptive_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "equal_forecast_old": 0.24943029897686025,
+      "equal_forecast_repaired": 0.24943029897686025,
+      "equal_key_delta": 0.0,
+      "equal_key_old": 0.25033436267540954,
+      "equal_key_repaired": 0.25033436267540954,
+      "original_keys": 283,
+      "record_formula_check": true,
+      "records": 367
+    },
+    "late_2024": {
+      "equal_forecast_delta": -0.0015948640778651046,
+      "equal_forecast_descriptive_cluster_bootstrap_95": [
+        -0.005992694573181746,
+        0.0027095837973142326
+      ],
+      "equal_forecast_old": 0.2483840273362178,
+      "equal_forecast_repaired": 0.2467891632583527,
+      "equal_key_delta": -0.0017629066597995167,
+      "equal_key_old": 0.2488363762558958,
+      "equal_key_repaired": 0.24707346959609627,
+      "original_keys": 369,
+      "record_formula_check": true,
+      "records": 408
+    }
+  },
+  "close_method": "Same fixed cohort and archived probabilities; change only forecast versus original-key weighting",
+  "counts": {
+    "ambiguous_or_missing_price": 11,
+    "distinct_forecasts": 1939,
+    "included": 1895,
+    "push_excluded": 32,
+    "unlinked": 1
+  },
+  "interpretation": "Selected-side scalar verified by archived line/EV/price identity; no calibrated-probability or pregame certification",
+  "outcome_tiers_before_metric_exclusions": {
+    "October_audit": 13,
+    "fixture_overlay": 68,
+    "later_master": 52,
+    "primary_original_line": 1,
+    "saved_event_pool": 128,
+    "stored_original_scores": 1676
+  },
+  "sha256": {
+    "FINAL_EARLY_PROSPECTIVE_AUDIT.csv": "c8905134b2e0f281f56b3682b0ff5ea6bae12175f4aa61ec89d021ee0a4c760b",
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_DB_CLEAN_2025_SCORES_UPDATED.csv": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224",
+    "NCAAFB_DB_MASTER_FINAL_AUDITED_2026.csv": "608decd9dd5a10bb8030d18acdeac5b19d0099b574f5186818738e9d2af8bbe0",
+    "NCAAFB_HISTORICAL_FIXTURE_RECONCILIATION_20261118.zip": "285871d69b705dfeabc0e49779844887e36d520ae55084f5752a3c5c8cf1972e",
+    "NCAAFB_LATE_SEASON_CALIBRATION_RECONCILIATION_20261023.zip": "08f99bc2072fbece611586d3cd6aec35371fa80ec40ef943b5d3fee6a065f368"
+  }
+}
