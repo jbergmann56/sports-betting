@@ -252,3 +252,16 @@ Nine code modules/scripts plus PR-merge CI workflow/logs were reviewed. No Pytho
 Executor remains last reported offline; a brief read-only probe returned no result. Next recheck connection, implement the composer and MC-01–MC-28, then run relevant changed-code history/flow regressions and exact GitHub-source repeat. Preserve UnsupportedHistory until execution is verified. No user input needed on recovery; connected contract review remains eligible meanwhile.
 
 Same night20261228, latest scheduled3AM,2AMunverified; manual review is not4AM. All39 formal statuses, 2,632 historical /154 retrospective(65+89unpooled)/fourpending/zerountouched unchanged. Prior 10,295 base matches /99 score pairs /24 bodies remain verified once. Original fit/selection/nested and actual prospective gates stay open. Frozen releases and Plan A unchanged.
+
+
+## December 29 scheduled 4 AM — shared scoreboard checks retain the whole-history pin
+
+The [4 AM checkpoint](night-20261228/CHECKPOINT_0400.md) at 5f03afb7eee63206699cc29a0c48d3e76bab6bb9 refreshed scoped metadata: 16 backup folders/latest Dec28T160646Z, 23 NBA run-date folders/latest Dec28, and zero newer date-named capture folders. Latest model-backup file metadata is unchanged on December28; no snapshot or target finals read. Prior57LIVE/zero target records remain carried evidence.
+
+The recovered executor verified a bounded mixed-producer prerequisite: common history parsing plus selected-scoreboard source checks remain bound to the original whole-history path/SHA and exact selected-row membership. The public producer still rejects mixed history before database access; the helper emits no history report. Three fictional history rows/two selected ESPN rows/one original capture are checked without substituting a subset artifact.
+
+24 new subset groups and one pinned-baseline public report/proof byte-equality check passed. Relevant changed-code repeats passed81history/47flow; exact22-module GitHub-source repeat plusone immutable baseline reference matched. Four frozen reference hashes unchanged. These are synthetic engineering results,not new actual admissions/model evidence. MC-01/MC-08 are FOUNDATION_VERIFIED_COMPOSITION_PENDING;zero full28-case composition passes claimed.
+
+Next implement approved-reference per-route composition using the new helper, bind source policy and newly executed dependencies to context/verifier versions, add consistent positive fixture clocks and MC-14 impossible-chronology negative, prove full-row coverage andexecute MC-01–MC-28/relevant regressions. Keep UnsupportedHistory until integration verified. No stronger timestamp rule orchanged PlanA cutoff.
+
+Manual connected review/interruptions before4AM remain separate; executor recovery03:57:54 is not retroactive pass credit. Latest scheduled4AM,2AMunverified,night20261228 unchanged. All39formal statuses and2632historical/154retrospective(65+89unpooled)/fourpending/zerountouched unchanged. No actual source cohort audit,grade orhistorical attribution repeated. FrozenR3/R4/V3 andPlanA preserved.
