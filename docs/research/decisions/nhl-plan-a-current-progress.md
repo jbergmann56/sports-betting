@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 2:10 a.m. Central · Pregame delivery and external forecasts.** [Verified the pregame October 27 comparison](2026-12-29-nhl-oct27-delivery.md). All 66 displayed terms matched the preceding message. Original bookmaker clocks are unverified. The October 29 Kelly prototype used 14 games for fitting according to the chat. Its original files and approval remain unverified.
+**December 29, 2:18 a.m. Central · External forecast audit.** [Verified 41 pregame forecasts across five dates](2026-12-29-nhl-momentum-editions.md). All report the same MomentumNHL version. Only December 28 includes explicit market inputs, with an average shift of 4.62 percentage points from the unadjusted forecasts. Keep those seven games separate when assessing market independence.
 
-**Latest prospective check · December 29, 2:01:12 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 2:14:10 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **External comparisons.** [Verified all five MomentumNHL editions](2026-12-29-nhl-momentum-editions.md) against game-day PuckCast forecasts. Favorites agreed in 38/41 games. Excluded five later revisions.
 - **Original delivery.** [Dated the BetUS summary and revised October 27 comparison](2026-12-29-nhl-oct27-delivery.md). Established the October 29 posterior training window from the archived report. [Captured 11 MomentumNHL probability and goal pairs](2026-12-29-nhl-prospective-watch.md) and checked the published model version.
 - **Input sources.** [Checked 66 aggregate distributions](2026-12-29-nhl-gs-bovada-results.md) by exact arithmetic. [Reconciled 12 original source hashes](2026-12-29-nhl-oct27-authority.md) for October 27. The V15 source explicitly blocked seven sides for missing calibrated posterior estimates. No new enrollments.
 - **Market timing.** [Verified 4,198 games against both clubs](2026-12-29-nhl-club-clock.md) and isolated one date where the original selection mixed captures. [Checked 5,563 game pairs](2026-12-29-nhl-gs-dependence-results.md). No reliable shared error. Set the [V13 price-source comparison](2026-12-29-nhl-gs-bovada-protocol.md).
@@ -29,7 +30,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Check prior MomentumNHL captures for dated model versions and forecast precision. Continue seeking original October 29 posterior files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Check PuckCast source versions and input fields for the same 41 games. Continue seeking original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -43,6 +44,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 2:10 a.m. Central · Pregame delivery and external forecasts.** [Verified the pregame October 27 comparison](2026-12-29-nhl-oct27-delivery.md). All 66 displayed terms matched the preceding message. Original bookmaker clocks are unverified. The October 29 Kelly prototype used 14 games for fitting according to the chat. Its original files and approval remain unverified.
 
 **December 29, 1:59 a.m. Central · V13 and original Day-0 evidence.** [Eight of 86 games changed probability bins](2026-12-29-nhl-gs-bovada-results.md) using Bovada inputs. The pooled baseline had the lowest loss on all three measures across these 13 dates. Seven weeks are too few for a promotion decision. [Ten October 27 pairs](2026-12-29-nhl-oct27-authority.md) have no independent quote clock or verified joint delivery.
 

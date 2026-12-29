@@ -301,3 +301,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compare V13 inputs on the 13 verified Bovada dates](decisions/2026-12-29-nhl-gs-bovada-results.md) and [trace October 27 Day-0, V15 and sizing evidence](decisions/2026-12-29-nhl-oct27-authority.md).
 
 [Trace October 27 Day-0 and V15 forecast communication and the October 29 posterior experiment](decisions/2026-12-29-nhl-oct27-delivery.md). [Freeze 11 MomentumNHL forecasts with version and full precision](decisions/2026-12-29-nhl-prospective-watch.md).
+
+[Compare five MomentumNHL pregame editions to PuckCast and identify the December 28 market inputs](decisions/2026-12-29-nhl-momentum-editions.md). Keep the five later December 21 revisions out of grading.
