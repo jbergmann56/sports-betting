@@ -75,3 +75,7 @@ The three source conversations above were rechecked. [Direct V15 audit](2026-12-
 ## Matched November Day-0 comparison
 
 The three historical source threads above were checked again. [Matched comparison](2026-12-29-nhl-direct-day0.md) verified 22 archived Day-0 groups from 20,470 quote rows through 2025. Its November 2026 reconstructions are distinct from the 218 earlier games, 204 of which were in rollout training. The separate historical PuckCast benchmark contains 19 of these same 20 November games. Do not aggregate these counts as independent evidence.
+
+## Earlier November comparison
+
+Rechecked Cleanup NHL Dataset Modeling, Continue NHL Model Progress and archived NHL Model. The [November 7 and 12 comparison](2026-12-29-nhl-earlier-november.md) uses 23 regular season games in November 2026, after the October Day-0 and V15 releases. Retain the original historical master and training splits separately. These two Bovada captures are retrospective checks using the saved Day-0 exports and reconstructed V15 inputs. The chats provide provenance leads. No conversation supplies the missing exact score issuance times or proves historical input availability.

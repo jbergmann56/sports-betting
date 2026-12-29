@@ -359,3 +359,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Recover V15 exports from verified November receipts](decisions/2026-12-29-nhl-direct-v15.md) under the [direct totals protocol](decisions/2026-12-29-nhl-direct-v15-protocol.md) and [fix the matched Day-0 comparison](decisions/2026-12-29-nhl-direct-day0-protocol.md).
 
 [Compare Day-0 with V15 on 20 verified historical boards](decisions/2026-12-29-nhl-direct-day0.md), verify the cumulative November evidence manifest and [define earlier November checks](decisions/2026-12-29-nhl-earlier-november-protocol.md).
+
+[Verify 138 archived Day-0 probabilities on 23 games](decisions/2026-12-29-nhl-earlier-november.md) and compare reconstructed V15 against the same totals. Two dates split. No promotion.

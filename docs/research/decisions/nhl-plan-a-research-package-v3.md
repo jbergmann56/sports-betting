@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Earlier November evidence.** [Two pregame captures and 23 games](2026-12-29-nhl-earlier-november.md). Conditional totals loss differed by .00021. The five new tables have separate [hash and calculation checks](../reproduction/nhl-2026-12-04/test_earlier_november.py). No new issued pair or authority change.
+
 - **Matched Day-0 reconstruction.** [Day-0 had lower loss on each market in 20 November games](2026-12-29-nhl-direct-day0.md). Three dates and known results limit interpretation. Nineteen games overlap the 26-game archived benchmark. The [November manifest](../results/2026-12-29-nhl-package-v3-november-pins.json) extends the earlier 22 checks to 75 distinct CSVs. No change to authority or prospective counts.
 
 - **Direct V15 evidence.** [Verified complete responses, three workbooks and 40 V15 side probabilities](2026-12-29-nhl-direct-v15.md). The market outperformed V15 on 20 historical games. They cover only three dates and have no proven paired model issue times. [Matched Day-0 protocol](2026-12-29-nhl-direct-day0-protocol.md).
