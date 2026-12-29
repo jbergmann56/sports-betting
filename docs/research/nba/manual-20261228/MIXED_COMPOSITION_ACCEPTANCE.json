@@ -5,7 +5,6 @@
   "specification_commit": "c022e589cb04cc455e529e8d66ca784b40480c25",
   "implementation_status": "NOT_IMPLEMENTED",
   "execution_status": "PARTIAL_FOUNDATION_ONLY_FULL_COMPOSITION_NOT_RUN",
-  "new_python_test_groups_passed": 0,
   "proposed_acceptance_cases": [
     {
       "id": "MC-01",
@@ -240,5 +239,12 @@
     "flow_regression_groups": 47,
     "exact_source_modules": 22,
     "full_composition_cases_passed": 0
-  }
+  },
+  "connected_review_python_test_groups_passed": 0,
+  "slot04_new_python_check_groups_passed": 25,
+  "slot04_new_check_breakdown": {
+    "subset_boundary_groups": 24,
+    "public_baseline_parity_groups": 1
+  },
+  "full_composition_cases_passed": 0
 }
