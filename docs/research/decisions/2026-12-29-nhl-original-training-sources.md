@@ -23,3 +23,7 @@ Also consult [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-
 ## Recovered comparison sample
 
 [October 27 and 28 paired scores](2026-12-29-nhl-october-kelly-cohort.md) reproduce the October 29 report to four decimal places. The [42 rows](../reproduction/nhl-2026-12-04/october_cohort_games.csv) identify all 14 physical game IDs for exclusion from independent testing of the October 29 experimental posterior. The 10-game October 27 cohort omits Buffalo at San Jose. The October 28 joint rows were linked by unique ordered teams because the original game IDs were blank. Original quote times remain unverified. The 40 seasonal forecasts are separate.
+
+## Seasonal totals estimation and forecast dates
+
+The [October 28 seasonal archive](2026-12-29-nhl-oct28-seasonal.md) stores fitted parameters and a pregame forecast file. The two training labels are 2023 and 2024. Preserve 2025 as previously inspected for T5 and T6. Use the season ending year, 2027 for the October 2026 slate. The 198 games through October 27 are inputs to current form, separate from coefficient estimation. The [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-97ca-49b504cbeaa4) reports the five pregame means in message 7b135cd6 and historical results in 33458362. Only the former were numerically verified here.

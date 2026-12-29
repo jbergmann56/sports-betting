@@ -307,3 +307,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Correct PuckCast forecast horizons, freeze the second December 29 edition and separate the embedded and visible goal samples](decisions/2026-12-29-nhl-puckcast-editions.md).
 
 [Reproduce the October 27-28 Day-0 and challenger comparisons and isolate the 14 games used to fit the experimental posterior](decisions/2026-12-29-nhl-october-kelly-cohort.md).
+
+[Reproduce the October 28 seasonal forecasts and V15 baseline against 198 verified prior games](decisions/2026-12-29-nhl-oct28-seasonal.md).

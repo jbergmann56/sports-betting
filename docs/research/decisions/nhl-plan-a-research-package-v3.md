@@ -31,6 +31,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Seasonal totals.** [October 28 replay](2026-12-29-nhl-oct28-seasonal.md) matched all 40 forecasts and the original V15 Count vector. The prior 198 games matched the NHL records. Day-0 had lower Brier and log loss than T0, T1 and T4 through T6 on one slate. The trend input is seven training standard deviations above center. No promotion.
+
 - **October training cohort.** [All three reported Brier differences reproduced](2026-12-29-nhl-october-kelly-cohort.md) from 42 paired game-market observations. Each ranking changes by date. Exclude all 14 games from independent validation of the posterior fitted to them. The V13 Kelly specification is verified but its approved implementation is missing.
 
 - **PuckCast horizon correction.** [Separate the original preliminary December 29 forecasts from the newly frozen game-day edition](2026-12-29-nhl-puckcast-editions.md). All 11 changed. Comparing game-day forecasts on all 41 games gives 3.82 points mean absolute difference against MomentumNHL. Seven projected scores were missing from the visible cards despite having embedded values. Keep display-only grading separate.
