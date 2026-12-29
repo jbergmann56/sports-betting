@@ -475,3 +475,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reproduced all 19,653 October 6 market choices and documented eight cross-game matches](decisions/2026-12-29-nhl-workbook-duplicate-results.md). Next [test sensitivity of original price group counts](decisions/2026-12-29-nhl-price-support-protocol.md).
 
 [Verified 94 price groups under source and calendar exclusions](decisions/2026-12-29-nhl-price-support-results.md). Next [check independent source support](decisions/2026-12-29-nhl-price-origin-protocol.md).
+
+[Reconciled 714 contracts to the original price sources](decisions/2026-12-29-nhl-price-origin-results.md). Next [test market comparisons under three margin adjustments](decisions/2026-12-29-nhl-anchor-margin-protocol.md).
