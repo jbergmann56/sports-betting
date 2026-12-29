@@ -1,0 +1,867 @@
+{
+  "report_key": "nhl-gs|2026-12-28|PR94|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:58:29.172Z",
+  "scope": "NHL Grand Salami A1/A2 aggregate research only.",
+  "heads": {
+    "PR94": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+    "PR80_read_only": "4b637506479684bea15c2e011bfe552264a9b206",
+    "PR99_read_only": "53f28a6a78ed5c3f8392a7810d35d987535c1277"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-gs-01ct-archive-reconciliation.json",
+    "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+    "sha256": "a6653e00d344400c76f15aa58d7b6558602d28667a3d0fc79daa2e378f76d827"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-gs-count-results.md",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "c3ffc0c016df9df16c5542981ddceeaf6ab39b42e8607af0656f4ef6326bc600"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-gs-count-dependence-results.md",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "af46e7bcd38877d29b7435ae68d9362deafab2ca054be6ee5f47c0e5bfa421cd"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-gs-empirical-mean-protocol.md",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "85d455af8cdf45b9137b719d446860492d4e7125ed0c5b9ba13025a48c8331c9"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "51ed4850240fb6a25a9a75f3d72ff12481af08d3543c6e354576694891f8d258"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gs_recency_sides.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "3b92ef908aa847496357aa6891866437e6420611051605ac26570ae2028e5147"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gs_recency_members.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "5d142367dfee9d730724835ca627a7b630f3abc7e0f09f2023c4e6a638ba5d12"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gs_count_clock.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "71c6e05af3053ee550d9319ef1a4d2cf3935551dcfb6871d52c49f9189a788f1"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gs_count_dependence_summary.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "d47cff153d6d3167d6f896df71f465d095ef15d5b8741d5846a8421dc57dc18c"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+      "sha256": "3558ec7488660c83c3a2617cd6c23dad0848e4e284fa83d1cf3008df14d38031"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-gs-01ct-archive-reconciliation.json",
+      "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+      "sha256": "a6653e00d344400c76f15aa58d7b6558602d28667a3d0fc79daa2e378f76d827"
+    },
+    {
+      "path": "docs/research/results/2026-12-28-nhl-gs-06ct.json",
+      "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+      "sha256": "cf5773d5fc3e85716bc16dcd8f83faaf49ca754e287c921cc2eac4e6e09ce4ee"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-gs-night.md",
+      "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+      "sha256": "9dd3d809a39c11ef6c75a45f7ea5fdf4babf988d340eca0b980bae64733015fc"
+    },
+    {
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "commit": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T094555Z.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "148fb38beb907854fde542da342eeffdd2a5fb3ab249e8cd120218073388b00b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gs_count_metrics.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "e934b8546052c2d3344c7277c469f97185ffbaf0f07759e3d5944b845d314b58"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gs_count_tests.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "8a701fa34f205a9a7e08205e28602bcc5e00e8603cdfbd7e372004dc3ce6edfc"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gs_count_dependence_tests.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "60b2180e388819989c329bdc9165af667ba0b625fcbda801d372c52c67e9de76"
+    }
+  ],
+  "night_receipts": {
+    "previous_night": "8 of 9 verified, midnight missing. Existing close preserved.",
+    "current_before_write": "22 CT missing, 23 CT plan only, 00 CT and 01 CT result receipts verified, 02 CT missing. No backfill; count 01 CT and its supplement once.",
+    "current_this_receipt": "03 CT"
+  },
+  "A1_P2": {
+    "objective": "Verify historical direct aggregate total sides and match all same-capture constituents, then test whether any slate enters the prospective paired cohort.",
+    "today": {
+      "date": "2026-12-29",
+      "scheduled": 11,
+      "first_group": 5,
+      "cutoff_ct": "2026-12-29 18:00 America/Chicago exclusive",
+      "cutoff_utc": "2026-12-30T00:00:00Z",
+      "latest_pinned_watch_ct": "2026-12-29 03:46:04",
+      "roster_unchanged": true,
+      "direct_eligible": "0/1",
+      "constituent_eligible": "0/11",
+      "admitted": 0,
+      "eligibility": "One same-book active complete board with all 24 original side timestamps in one interval at most 300 seconds, each strictly before scheduled first start. Require complete official membership, settlement and void terms and original pregame release and feature manifest."
+    },
+    "archive": {
+      "range": [
+        "2023-11-28",
+        "2025-01-16"
+      ],
+      "total_events": 9,
+      "member_games": 86,
+      "regular_events": 8,
+      "regular_games": 84,
+      "playoff_events": 1,
+      "playoff_games": 2,
+      "all_aggregate_market_sides": 54,
+      "minimum_quote_lead_seconds": 1009,
+      "maximum_quote_lead_seconds": 28748,
+      "method": "Match exact slate date, original UTC capture, response SHA-256 and bookmaker aggregate event ID. Require two distinct sides for each direct market, unique official constituent IDs, and a strict quote before the earliest official scheduled start. Preserve all distinct markets and lines. Archive capture does not verify when individual side prices were issued, model delivery or the book's historical rules.",
+      "overlap": {
+        "same_dates": [
+          "2024-10-09",
+          "2024-12-12",
+          "2024-12-27",
+          "2025-01-16"
+        ],
+        "shared_games": 40,
+        "additional_regular": [
+          "2023-11-28",
+          "2023-12-07",
+          "2024-01-11",
+          "2024-01-16"
+        ],
+        "additional_regular_games": 44,
+        "additional_playoff_games": 2,
+        "distinct_same_body_market_totals": 9,
+        "regular_games": 84,
+        "min_cut_lead": 1009,
+        "max_cut_lead": 28748,
+        "same_event_repeats": [
+          [
+            "2024-12-27",
+            1
+          ]
+        ]
+      },
+      "dates": [
+        {
+          "date": "2023-11-28",
+          "games": 10,
+          "capture": "20231128232753",
+          "sha": "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc",
+          "event": "12748744",
+          "markets": {
+            "Moneyline": {
+              "id": "295282174",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "295282176",
+              "sides": [
+                [
+                  "A",
+                  "1.5"
+                ],
+                [
+                  "H",
+                  "-1.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "295282175",
+              "sides": [
+                [
+                  "O",
+                  "64.5"
+                ],
+                [
+                  "U",
+                  "64.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2023-11-29T00:00:00+00:00",
+          "seconds_before_first": 1927,
+          "selected_other_capture": 0,
+          "chronology_members_pass": 10,
+          "same_old_spread_capture": false,
+          "old_prior_direct_spread_date": false,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "regular",
+          "ids": [
+            "2023020327",
+            "2023020328",
+            "2023020329",
+            "2023020330",
+            "2023020331",
+            "2023020332",
+            "2023020333",
+            "2023020334",
+            "2023020335",
+            "2023020336"
+          ]
+        },
+        {
+          "date": "2023-12-07",
+          "games": 13,
+          "capture": "20231207233206",
+          "sha": "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c",
+          "event": "12784154",
+          "markets": {
+            "Moneyline": {
+              "id": "296708500",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "296708501",
+              "sides": [
+                [
+                  "A",
+                  "2.5"
+                ],
+                [
+                  "H",
+                  "-2.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "296708502",
+              "sides": [
+                [
+                  "O",
+                  "83.5"
+                ],
+                [
+                  "U",
+                  "83.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2023-12-08T00:00:00+00:00",
+          "seconds_before_first": 1674,
+          "selected_other_capture": 0,
+          "chronology_members_pass": 13,
+          "same_old_spread_capture": false,
+          "old_prior_direct_spread_date": false,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "regular",
+          "ids": [
+            "2023020392",
+            "2023020393",
+            "2023020394",
+            "2023020395",
+            "2023020396",
+            "2023020397",
+            "2023020398",
+            "2023020399",
+            "2023020400",
+            "2023020401",
+            "2023020402",
+            "2023020403",
+            "2023020404"
+          ]
+        },
+        {
+          "date": "2024-01-11",
+          "games": 13,
+          "capture": "20240111230441",
+          "sha": "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1",
+          "event": "12904780",
+          "markets": {
+            "Moneyline": {
+              "id": "301501570",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "301501572",
+              "sides": [
+                [
+                  "A",
+                  "2.5"
+                ],
+                [
+                  "H",
+                  "-2.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "301501571",
+              "sides": [
+                [
+                  "O",
+                  "83.5"
+                ],
+                [
+                  "U",
+                  "83.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2024-01-12T00:00:00+00:00",
+          "seconds_before_first": 3319,
+          "selected_other_capture": 0,
+          "chronology_members_pass": 13,
+          "same_old_spread_capture": false,
+          "old_prior_direct_spread_date": false,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "regular",
+          "ids": [
+            "2023020638",
+            "2023020639",
+            "2023020640",
+            "2023020641",
+            "2023020642",
+            "2023020643",
+            "2023020644",
+            "2023020645",
+            "2023020646",
+            "2023020647",
+            "2023020648",
+            "2023020649",
+            "2023020650"
+          ]
+        },
+        {
+          "date": "2024-01-16",
+          "games": 8,
+          "capture": "20240116232204",
+          "sha": "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d",
+          "event": "12925151",
+          "markets": {
+            "Moneyline": {
+              "id": "302341707",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "302341709",
+              "sides": [
+                [
+                  "A",
+                  "4.5"
+                ],
+                [
+                  "H",
+                  "-4.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "302341708",
+              "sides": [
+                [
+                  "O",
+                  "51.5"
+                ],
+                [
+                  "U",
+                  "51.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2024-01-17T00:00:00+00:00",
+          "seconds_before_first": 2276,
+          "selected_other_capture": 0,
+          "chronology_members_pass": 8,
+          "same_old_spread_capture": false,
+          "old_prior_direct_spread_date": false,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "regular",
+          "ids": [
+            "2023020681",
+            "2023020682",
+            "2023020683",
+            "2023020684",
+            "2023020685",
+            "2023020686",
+            "2023020687",
+            "2023020688"
+          ]
+        },
+        {
+          "date": "2024-04-25",
+          "games": 2,
+          "capture": "20240425150052",
+          "sha": "89905b58f09eec3fb0d0b993a2c9052eff51237cb5e6a6645afe5b8d082e8a54",
+          "event": "13391917",
+          "markets": {
+            "Moneyline": {
+              "id": "322076194",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "322076195",
+              "sides": [
+                [
+                  "A",
+                  "-0.5"
+                ],
+                [
+                  "H",
+                  "0.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "322076196",
+              "sides": [
+                [
+                  "O",
+                  "11.5"
+                ],
+                [
+                  "U",
+                  "11.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2024-04-25T23:00:00+00:00",
+          "seconds_before_first": 28748,
+          "selected_other_capture": 0,
+          "chronology_members_pass": 2,
+          "same_old_spread_capture": false,
+          "old_prior_direct_spread_date": false,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "playoffs",
+          "ids": [
+            "2023030113",
+            "2023030143"
+          ]
+        },
+        {
+          "date": "2024-10-09",
+          "games": 5,
+          "capture": "20241009181116",
+          "sha": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+          "event": "14209653",
+          "markets": {
+            "Moneyline": {
+              "id": "361265977",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "361265978",
+              "sides": [
+                [
+                  "A",
+                  "0.5"
+                ],
+                [
+                  "H",
+                  "-0.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "361265979",
+              "sides": [
+                [
+                  "O",
+                  "32.5"
+                ],
+                [
+                  "U",
+                  "32.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2024-10-09T23:00:00+00:00",
+          "seconds_before_first": 17324,
+          "selected_other_capture": 0,
+          "chronology_members_pass": 5,
+          "same_old_spread_capture": true,
+          "old_prior_direct_spread_date": true,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "regular",
+          "ids": [
+            "2024020006",
+            "2024020007",
+            "2024020008",
+            "2024020009",
+            "2024020010"
+          ]
+        },
+        {
+          "date": "2024-12-12",
+          "games": 14,
+          "capture": "20241212234311",
+          "sha": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+          "event": "14548233",
+          "markets": {
+            "Moneyline": {
+              "id": "372191597",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "372191596",
+              "sides": [
+                [
+                  "A",
+                  "4.5"
+                ],
+                [
+                  "H",
+                  "-4.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "372191598",
+              "sides": [
+                [
+                  "O",
+                  "85.5"
+                ],
+                [
+                  "U",
+                  "85.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2024-12-13T00:00:00+00:00",
+          "seconds_before_first": 1009,
+          "selected_other_capture": 0,
+          "chronology_members_pass": 14,
+          "same_old_spread_capture": true,
+          "old_prior_direct_spread_date": true,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "regular",
+          "ids": [
+            "2024020459",
+            "2024020460",
+            "2024020461",
+            "2024020462",
+            "2024020463",
+            "2024020464",
+            "2024020465",
+            "2024020466",
+            "2024020467",
+            "2024020468",
+            "2024020469",
+            "2024020470",
+            "2024020471",
+            "2024020472"
+          ]
+        },
+        {
+          "date": "2024-12-27",
+          "games": 8,
+          "capture": "20241227215946",
+          "sha": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+          "event": "14617965",
+          "markets": {
+            "Moneyline": {
+              "id": "374356927",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "374356925",
+              "sides": [
+                [
+                  "A",
+                  "-1.5"
+                ],
+                [
+                  "H",
+                  "1.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "374356926",
+              "sides": [
+                [
+                  "O",
+                  "48.5"
+                ],
+                [
+                  "U",
+                  "48.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2024-12-28T00:00:00+00:00",
+          "seconds_before_first": 7214,
+          "selected_other_capture": 1,
+          "chronology_members_pass": 8,
+          "same_old_spread_capture": true,
+          "old_prior_direct_spread_date": true,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "regular",
+          "ids": [
+            "2024020558",
+            "2024020559",
+            "2024020560",
+            "2024020561",
+            "2024020562",
+            "2024020563",
+            "2024020564",
+            "2024020565"
+          ]
+        },
+        {
+          "date": "2025-01-16",
+          "games": 13,
+          "capture": "20250116225628",
+          "sha": "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04",
+          "event": "14722142",
+          "markets": {
+            "Moneyline": {
+              "id": "377748315",
+              "sides": [
+                [
+                  "A",
+                  ""
+                ],
+                [
+                  "H",
+                  ""
+                ]
+              ]
+            },
+            "Puck Line": {
+              "id": "377748314",
+              "sides": [
+                [
+                  "A",
+                  "7.5"
+                ],
+                [
+                  "H",
+                  "-7.5"
+                ]
+              ]
+            },
+            "Total": {
+              "id": "377748313",
+              "sides": [
+                [
+                  "O",
+                  "78.5"
+                ],
+                [
+                  "U",
+                  "78.5"
+                ]
+              ]
+            }
+          },
+          "first_scheduled_start": "2025-01-17T00:00:00+00:00",
+          "seconds_before_first": 3812,
+          "selected_other_capture": 0,
+          "chronology_members_pass": 13,
+          "same_old_spread_capture": true,
+          "old_prior_direct_spread_date": true,
+          "settlement": [
+            "UNVERIFIED"
+          ],
+          "issuance": [
+            "UNVERIFIED"
+          ],
+          "phase": "regular",
+          "ids": [
+            "2024020707",
+            "2024020708",
+            "2024020709",
+            "2024020710",
+            "2024020711",
+            "2024020712",
+            "2024020713",
+            "2024020714",
+            "2024020715",
+            "2024020716",
+            "2024020717",
+            "2024020718",
+            "2024020719"
+          ]
+        }
+      ],
+      "new_prospective_admissions": 0,
+      "book_settlement_verified": 0,
+      "original_forecast_issuance_verified": 0
+    },
+    "dec28": "Seven of seven official finals unchanged, 42 regulation and 44 official final goals. Original direct capture time, settlement terms and exact issued ledger remain missing. No admission."
+  },
+  "A2_P1": {
+    "spread_release": "NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25",
+    "spread": "Previously reproduced October 25 spread score across five official games with zero verified bookmaker members. Original quote time, member coverage and settlement/void terms unresolved.",
+    "v15_release": "V15-INDEPENDENT-POISSON",
+    "v15": "Original frozen digest and independently issued per-game ledger remain missing.",
+    "handoff": "Pinned #99 shared December 21 checkpoint and changed paths reviewed read-only. No new relevant aggregate artifact or original issuance."
+  },
+  "P3_P4": {
+    "primary": "Test integer split minus market-sum Poisson on equal-date three-category Brier, same original quotes and verified legal totals in the prospective window starting Dec 5, 2026. Lower is better. Prospective N=0, so no paired score or uncertainty estimate.",
+    "old_descriptive": "728 constituent-sum slates, Poisson Brier .544280 and integer split .544422. Separate archive baseline.",
+    "new_independent": "The #80 exploratory full-count comparison scored 456 dates, 2,798 games and 75 weeks in Oct 2023–Jun 2025 without a direct line or bookmaker settlement. Mean-preserving tie adjustment minus Poisson RPS −.003437, pointwise 95% interval [−.005509, −.001365], Holm p .00439. Empirical minus Poisson −.025195, interval [−.056054,+.005665]. Dependence analysis reuses the same cohort, cross-game term −.01721 with interval [−.11130,+.07689]. No independent sample added or forecast release comparison inferred."
+  },
+  "P0_P5": "No verified independent operational synchronization or release evidence. Authoritative engineering policy already requires substantive reports each run. No handoff recommendation.",
+  "validation": [
+    "Verified the archived side and member ledger byte hashes against reported pins, then joined nine direct events and 86 unique official games at original capture and checked the strict scheduled first-start cutoff.",
+    "Four historical direct spread captures cover the same 40 constituent IDs. Four further regular dates with 44 games and one two-game playoff date are additional only relative to those four prior spread matches. Retain all ledgers without adding overlapping counts.",
+    "On Dec 27, 2024 the Colorado–Utah constituent shares the 21:59:46 direct aggregate response. The 22:20:26 single-game selected edition remains separate even though terms match.",
+    "Matched the latest 11 official IDs, ordered teams, start times and FUT status to the previous roster. Five start at 18 CT."
+  ],
+  "unavailable": "Prospective calibration, return, cash and release outcomes unavailable. No original-side observation times, historical settlement, authenticated forecast delivery or exact issued V15 evidence established by this audit.",
+  "next": "Verify a complete same-book December 29 board and its rules before 18 CT. Preserve exact quotes, capture times, release, features, membership and void rules. Revisit October 25 spread and exact V15 only when an original source changes."
+}
