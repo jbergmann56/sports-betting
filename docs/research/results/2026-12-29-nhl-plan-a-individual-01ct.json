@@ -1,0 +1,1900 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+  "checkpoint": "December 29 2026, 01 CT. A3.11 pregame identity reconciliation and A3.12 historical recovery sensitivity. Same Dec 28 plan. No new scored outcomes or backfill.",
+  "checked_utc": "2026-12-29T07:03:34.048Z",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_since_anchor_before_record": 56,
+  "heads": {
+    "80": "d3cdea5e61e75d7732055445ceadae185fb78222",
+    "94": "65e00ad6547642bd34f6db3c7b279af98947de45",
+    "99": "312a337604c0a42df395070679aeec0fa412fba9"
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0043ct.json",
+    "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+    "sha256": "d16f8ae2703151a1198ccaf0f5c37ae47d19e8720d8e4022980f51b780f5d51d"
+  },
+  "pins": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0043ct.json",
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "sha256": "d16f8ae2703151a1198ccaf0f5c37ae47d19e8720d8e4022980f51b780f5d51d"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0019ct.json",
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "sha256": "438eedeba171b4c013eda0ebf27c2cad879a3ae9ba858970a8e06d87518e00e7"
+    },
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2322ct.json",
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "sha256": "6773b45b6b7cbf4ac17cf9ffb605ef798e21649a3470cd5eacd11c1c5bc82430"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-week8-three-market-loss.csv",
+      "commit": "92b289f5818b4e951efd37b20f944164a0459b3b",
+      "blob": "41dafad4d215aab62228db22a036f4062f62ad2a",
+      "sha256": "2372d5b4baeafcf992700608d0faa5e193533aa7aac473def5942cbdef8f6bd6"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "commit": "92b289f5818b4e951efd37b20f944164a0459b3b",
+      "blob": "893d386e0e6db11f4407c89bb079121296288d83",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-native-push-calibration.csv",
+      "commit": "b3584495c059524be5716e26e96789e990ef2b9c",
+      "blob": "8869ab679be1fab1b8d3a538ac11f4bfdaa6cc92",
+      "sha256": "6cd143a3bf6954eaef666f9ce95ea72418cb55ec3879db6e0609a8d4cc08615e"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "6be79ab025c3699dcd5577802e9a5a2cd2e721e0",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "b022ca787acbb48536935f6878adc7dae7b3a0d3",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "25d5a0cffcb4dcc0e452f47dbfa897ff7fcdef73",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "6d42474650650521f8ca32657932deb9246283c1",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "8d74efc57f9a59c77cbf0314837893c276c71070",
+      "sha256": "b2a6c14334a15225109711a48721d69af01d107125bfb190c00db7ea53bfa0c3"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-totals-receipt-replay.md",
+      "commit": "8d74efc57f9a59c77cbf0314837893c276c71070",
+      "sha256": "11fe565c7e6fe493c0d33c835f124dc55e5e038c8e6863e6dc4035a39df2f8b2"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "8d74efc57f9a59c77cbf0314837893c276c71070",
+      "sha256": "7df51dc1cf602e280b8c6e5940cc15c65f6027a16c2a11b44549f628d75a13b4"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "d3cdea5e61e75d7732055445ceadae185fb78222",
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-forward-protocol.md",
+      "sha256": "b55f55b5d8770c1278e1f11d05cb79f5de8604bb31ee600a0e4c6a938d96d806"
+    },
+    {
+      "commit": "d3cdea5e61e75d7732055445ceadae185fb78222",
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-price-lineage.md",
+      "sha256": "6f689e8c2deed8dab15a32a17cf0637e64bdf51bf8610598acd1ab04b229c669"
+    },
+    {
+      "commit": "d3cdea5e61e75d7732055445ceadae185fb78222",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "abb31529726fa245ae49d811220b49a808cb00c3c479c538f3b155940dccf9f9"
+    },
+    {
+      "commit": "d3cdea5e61e75d7732055445ceadae185fb78222",
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "sha256": "f26113e1f93f451775797891346e83d9353302a28f21352cb3f21a26368c6152"
+    },
+    {
+      "commit": "d3cdea5e61e75d7732055445ceadae185fb78222",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T065029Z.csv",
+      "sha256": "135efb9ab3893124519983eed4c29cd09d9d2e0ae33e3b456d87e3e473de2997"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "commit": "d3cdea5e61e75d7732055445ceadae185fb78222",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    }
+  ],
+  "question": "Which missing original Week 8 inputs would settle the historical Week 8 versus Day-0 conditional totals comparison? Sensitivity after seeing the archive. No probability imputation, model fitting, or prospective test.",
+  "scope": "Individual regular-season NHL totals, Dec 14–18 2026. Same 35/36 physical games and dated editions as prior bounds. No addition to any other sample. Unavailable Chicago at Ottawa 2026020560. Exclude the observed push 2026020547 only for direction. The 34 decisions comprise three at 5.5, twelve at 6, eighteen at 6.5 and one at 7. Half-lines have no push. The missing 14 integer vectors include the one push.",
+  "releases": {
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "week8": "Legacy SegmentChampion (research), Week 8 Structural. Fixed historic edition and separate comparator. No same-edition substitution test for Week 8."
+  },
+  "chronology": "Keep original labels before Dec 20. Week 8 Structural (V11) leads Week 8+ regular season comparisons, Day-0 comparator, V15 totals only. Exclusive league-date feature cutoff required. Independent pregame delivery, actual feature posting and quote times unresolved. Retain the selected non-superseded run and original digest per release. No new official outcome retrieval or external grading.",
+  "receipt_map": [
+    {
+      "date": "2026-12-14",
+      "run": "NHL_V11_RESEARCH_2026-12-14_5634454602ec",
+      "week8_csv_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+      "day0_csv_sha256": "a18a2efe4dbb64c823e86073c85841767638f1fcc10fe4717563a55480964ad7",
+      "v15_csv_sha256": "e08c81fbeed7373e05c3f81d6fa5e37a359e8ba7f77e087bc7c831d4ca10d180",
+      "integer_ids": [
+        "2026020531",
+        "2026020533"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "run": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542",
+      "week8_csv_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+      "day0_csv_sha256": "86d68da8612a8aa19e447f9089b01bf4d0114baf5afd4a7f5b2c3cec920b6425",
+      "v15_csv_sha256": "87be89c3d11d4f13466be454c5031fd9b012650ca9812ceb0d8660bbdf5d9b70",
+      "integer_ids": [
+        "2026020541",
+        "2026020536",
+        "2026020538",
+        "2026020544",
+        "2026020545",
+        "2026020546"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "run": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892",
+      "week8_csv_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+      "day0_csv_sha256": "4319de2c60057a4a16979af2f54a23ca16175b3e3c31771a24f968df076f0f15",
+      "v15_csv_sha256": "8f0715a23426ccf7f27849a7cfa7b8d3ef91af11f65a6e1293541d0de75cedc2",
+      "integer_ids": [
+        "2026020547",
+        "2026020549"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "run": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f",
+      "week8_csv_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+      "day0_csv_sha256": "94f95b9a61410eb9484e93c3dbcf41063420c203b7266e8790c3f24d6bdb4e10",
+      "v15_csv_sha256": "308e7cf48c6f4e10e15f107f5f8e6950b44e9231380ad955a63e8204ab65bec3",
+      "integer_ids": [
+        "2026020555",
+        "2026020553"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "run": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+      "week8_csv_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+      "day0_csv_sha256": "055638dd7b5c0b6ec5799e080543850e7ed8124922768d8ce348b71e2a4a9c7b",
+      "v15_csv_sha256": "385bca08b803183e5b1e477de93e4d355fc69f597b568c0c0cb4210467bb4056",
+      "integer_ids": [
+        "2026020562",
+        "2026020566"
+      ]
+    }
+  ],
+  "search": "No selected week8_all.csv recovered. No indexed Library hits for the five exact digests. No exact output filename in the filtered Dec 14–29 Library metadata through 06:49 UTC, Drive name search or GitHub default branch filename search. These checks do not exclude unindexed archive members. After workspace reconnection, checked five week8_all.csv members across four available individual forecast evidence archives dated Dec 11–13 and 19. None matches a Dec 14–18 digest. No loose week8_all.csv found. Dec 15 partial output already failed the edition test. No substitution.",
+  "method": [
+    "Use pinned 2322 A3_12.matched and 0019 results.rows. Join the three signed source CSVs by game ID, OU, date, numeric line, release, run and selected edition digest. Check final goals against the push flag. Day-0 and V15 are fixed at their archived scores and push masses. Each decided game has equal weight.",
+    "For a decision, write r for normalized ordered RPS and q for predicted push probability. The wrong-side conditional probability is t=(sqrt(4r−q²)−q)/(2(1−q)). Conditional losses are t² and −ln(1−t). For these integer scores q ranges from 0 to sqrt(2r). Its loss-maximizing value is max(0,2r−sqrt(2r−4r²)). Half-line q is zero.",
+    "For any tested subset impose a hypothetical lower bound c on each selected q independently. The worst feasible q is the greater of c and its unrestricted maximizer. Other rows stay at their worst values. For each loss bisect the worst Week 8 minus Day-0 difference at zero for 64 iterations. A verified lower bound strictly above the crossing suffices. It is not necessary. Exact single-row crossings also allow the lower tail where loss increases toward an interior maximum.",
+    "All two-element loss arrays are Brier and natural log loss in that order. base is summed excess over Day-0 at unrestricted maxima. one lists exact-row crossings with other rows unrestricted. A null lower crossing means no strict advantage on that side. thresholds use the selected date or group for floors with the full 34-decision denominator. both_above takes the larger crossing. over6 gives [hypothetical floor on all 12 decided 6.0 rows, pooled upper Brier gap, pooled upper log gap]. conditional6 uses only those 12 games as the denominator.",
+    "omits repeats each test after leaving one date out. y identifies the scored population. two_dec15 tests 2026020541 and 2026020536, four_decisions adds 2026020531 and 2026020562, all_twelve_6 tests all decided 6.0 games. free and at_10pct are upper mean gaps. Zero threshold denotes strict improvement already at zero. Null means the tested floors through 0.6 do not suffice. These are deterministic bounds on this sample without sampling confidence claims.",
+    "For 13 decided integer totals enumerate 2^13 subsets of rows with a hypothetical lower bound on push probability. For each of ten fixed sensitivity values apply that bound only to the selected rows, maximizing all other eligible losses freely. No actual q supplied. For D=Day-0 and V=V15, require both summed conditional loss differences below −1e−12. In each two-element subset result, position 1 requires the full 34 decisions only. Position 2 requires that result plus every single-date omission. solutions counts qualifying subsets, min gives least selected rows, counts gives number at minimum, ids gives one example in sorted ID order. Null means none satisfy the inequality. Counts are deterministic sensitivity configurations, not independent trials."
+  ],
+  "baseline": {
+    "n": 35,
+    "decisions": 34,
+    "push_brier": [
+      0.009903587948016929,
+      0.22597189656001573,
+      0.026769859466421127,
+      0.029485972645521236
+    ],
+    "direction_brier": [
+      0.14135459992904126,
+      0.24868553693038276,
+      0.24857269948710026,
+      0.2499554713298359
+    ],
+    "direction_log_loss": [
+      0.4018118748421808,
+      0.6904790112128274,
+      0.69028524488738,
+      0.6928324158968135
+    ],
+    "direction_correct": [
+      27,
+      18,
+      16,
+      14
+    ]
+  },
+  "prior_by_line": {
+    "5.5": {
+      "n": 3,
+      "decisions": 3,
+      "push_brier": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction_brier": [
+        0.18349807569188362,
+        0.18349807569188362,
+        0.20635739952766438,
+        0.17683469765619636
+      ],
+      "direction_log_loss": [
+        0.5592555324551298,
+        0.5592555324551298,
+        0.6056217922490635,
+        0.5456100812692547
+      ],
+      "direction_correct": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "6.0": {
+      "n": 13,
+      "decisions": 12,
+      "push_brier": [
+        0.02666350601389173,
+        0.5672217676812296,
+        0.07203889053153212,
+        0.07781220329918402
+      ],
+      "direction_brier": [
+        0,
+        0.28177950564992515,
+        0.26727846751714873,
+        0.25683089457492625
+      ],
+      "direction_log_loss": [
+        0,
+        0.7571437476849232,
+        0.7277789672821727,
+        0.7068172331435932
+      ],
+      "direction_correct": [
+        12,
+        4,
+        4,
+        3
+      ]
+    },
+    "6.5": {
+      "n": 18,
+      "decisions": 18,
+      "push_brier": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "direction_brier": [
+        0.2364201205839862,
+        0.2364201205839862,
+        0.24507134015961218,
+        0.2649169865682775
+      ],
+      "direction_log_loss": [
+        0.6657687304038199,
+        0.6657687304038199,
+        0.6832736180517553,
+        0.723217356234632
+      ],
+      "direction_correct": [
+        11,
+        11,
+        8,
+        7
+      ]
+    },
+    "7.0": {
+      "n": 1,
+      "decisions": 1,
+      "push_brier": [
+        0,
+        0.5351333997445668,
+        0.0004395044148218469,
+        0.020450399703851138
+      ],
+      "direction_brier": [
+        0,
+        0.2678977902465097,
+        0.21377385089961176,
+        0.11750543911772073
+      ],
+      "direction_log_loss": [
+        0,
+        0.7289576643829075,
+        0.6205602171060582,
+        0.4197526867374004
+      ],
+      "direction_correct": [
+        1,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "analysis": {
+    "omits": [
+      {
+        "name": "two_dec15",
+        "date": "none",
+        "y": "pooled",
+        "n": 34,
+        "variable": 2,
+        "free": [
+          0.00011283744328250672,
+          0.00019376632544749293
+        ],
+        "at_10pct": [
+          -0.00036317087483689906,
+          -0.0007717422869282622
+        ],
+        "thresholds": [
+          0.032795665792611124,
+          0.02847042732887557
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "none",
+        "y": 6,
+        "n": 12,
+        "variable": 2,
+        "free": [
+          0.014501038132776402,
+          0.029364780402750406
+        ],
+        "at_10pct": [
+          0.013152347898104752,
+          0.026629172667685764
+        ],
+        "thresholds": [
+          0.39467261665219117,
+          0.38750581569038195
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-14",
+        "y": "pooled",
+        "n": 29,
+        "variable": 2,
+        "free": [
+          -0.00017050334401882492,
+          -0.0003520229215937608
+        ],
+        "at_10pct": [
+          -0.0007285820618139903,
+          -0.0014839985361032669
+        ],
+        "thresholds": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-14",
+        "y": 6,
+        "n": 10,
+        "variable": 2,
+        "free": [
+          0.015299937039127085,
+          0.030978953454314416
+        ],
+        "at_10pct": [
+          0.013681508757521105,
+          0.027696224172236848
+        ],
+        "thresholds": [
+          0.37071105123223047,
+          0.36506561074159033
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-15",
+        "y": "pooled",
+        "n": 23,
+        "variable": 0,
+        "free": [
+          -0.003157675770963113,
+          -0.006414175223824964
+        ],
+        "at_10pct": [
+          -0.003157675770963113,
+          -0.006414175223824964
+        ],
+        "thresholds": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-15",
+        "y": 6,
+        "n": 6,
+        "variable": 0,
+        "free": [
+          0.013742936171359318,
+          0.02788348149464918
+        ],
+        "at_10pct": [
+          0.013742936171359318,
+          0.02788348149464918
+        ],
+        "thresholds": [
+          null,
+          null
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-16",
+        "y": "pooled",
+        "n": 31,
+        "variable": 2,
+        "free": [
+          0.0015031320408928888,
+          0.0030116390609627257
+        ],
+        "at_10pct": [
+          0.0009810584016651533,
+          0.0019526941312602844
+        ],
+        "thresholds": [
+          0.1964965759419872,
+          0.19455906048701382
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-16",
+        "y": 6,
+        "n": 12,
+        "variable": 2,
+        "free": [
+          0.014501038132776402,
+          0.029364780402750406
+        ],
+        "at_10pct": [
+          0.013152347898104752,
+          0.026629172667685764
+        ],
+        "thresholds": [
+          0.39467261665219117,
+          0.38750581569038195
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-17",
+        "y": "pooled",
+        "n": 26,
+        "variable": 2,
+        "free": [
+          0.0008814934073658593,
+          0.0016962168843373921
+        ],
+        "at_10pct": [
+          0.0002590209913635594,
+          0.00043362869892294304
+        ],
+        "thresholds": [
+          0.1265115539879159,
+          0.1221247514566084
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-17",
+        "y": 6,
+        "n": 10,
+        "variable": 2,
+        "free": [
+          0.012778605657207034,
+          0.025859414179626717
+        ],
+        "at_10pct": [
+          0.011160177375601054,
+          0.02257668489754915
+        ],
+        "thresholds": [
+          0.33908292008568336,
+          0.3349172464727106
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-18",
+        "y": "pooled",
+        "n": 27,
+        "variable": 2,
+        "free": [
+          0.0008667077828120944,
+          0.001726832046386503
+        ],
+        "at_10pct": [
+          0.0002672899007358057,
+          0.0005110063863577741
+        ],
+        "thresholds": [
+          0.1282516894503455,
+          0.1266757380512465
+        ]
+      },
+      {
+        "name": "two_dec15",
+        "date": "2026-12-18",
+        "y": 6,
+        "n": 10,
+        "variable": 2,
+        "free": [
+          0.015879432878845336,
+          0.032144752919170815
+        ],
+        "at_10pct": [
+          0.014261004597239358,
+          0.028862023637093247
+        ],
+        "thresholds": [
+          0.37751091241733065,
+          0.3714220237996713
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "none",
+        "y": "pooled",
+        "n": 34,
+        "variable": 4,
+        "free": [
+          0.00011283744328250672,
+          0.00019376632544749293
+        ],
+        "at_10pct": [
+          -0.000706312182595957,
+          -0.0014622007585908846
+        ],
+        "thresholds": [
+          0.021574904248603366,
+          0.01870413234080947
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "none",
+        "y": 6,
+        "n": 12,
+        "variable": 4,
+        "free": [
+          0.014501038132776402,
+          0.029364780402750406
+        ],
+        "at_10pct": [
+          0.012180114192787422,
+          0.02467287366464167
+        ],
+        "thresholds": [
+          0.2904152299912973,
+          0.28908184450823887
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-14",
+        "y": "pooled",
+        "n": 29,
+        "variable": 3,
+        "free": [
+          -0.00017050334401882492,
+          -0.0003520229215937608
+        ],
+        "at_10pct": [
+          -0.000885222123150055,
+          -0.0017977303219983967
+        ],
+        "thresholds": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-14",
+        "y": 6,
+        "n": 10,
+        "variable": 3,
+        "free": [
+          0.015299937039127085,
+          0.030978953454314416
+        ],
+        "at_10pct": [
+          0.013227252579646517,
+          0.026786401993140974
+        ],
+        "thresholds": [
+          0.31506333318478863,
+          0.3130670429487352
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-15",
+        "y": "pooled",
+        "n": 23,
+        "variable": 2,
+        "free": [
+          -0.003157675770963113,
+          -0.006414175223824964
+        ],
+        "at_10pct": [
+          -0.003664928138954764,
+          -0.0074348529645436225
+        ],
+        "thresholds": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-15",
+        "y": 6,
+        "n": 6,
+        "variable": 2,
+        "free": [
+          0.013742936171359318,
+          0.02788348149464918
+        ],
+        "at_10pct": [
+          0.011798468760724656,
+          0.023970883488560985
+        ],
+        "thresholds": [
+          0.295392420763911,
+          0.29545513348857666
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-16",
+        "y": "pooled",
+        "n": 31,
+        "variable": 4,
+        "free": [
+          0.0015031320408928888,
+          0.0030116390609627257
+        ],
+        "at_10pct": [
+          0.0006047098705745737,
+          0.0011954170978238597
+        ],
+        "thresholds": [
+          0.13916250780079717,
+          0.13831012430644882
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-16",
+        "y": 6,
+        "n": 12,
+        "variable": 4,
+        "free": [
+          0.014501038132776402,
+          0.029364780402750406
+        ],
+        "at_10pct": [
+          0.012180114192787422,
+          0.02467287366464167
+        ],
+        "thresholds": [
+          0.2904152299912973,
+          0.28908184450823887
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-17",
+        "y": "pooled",
+        "n": 26,
+        "variable": 4,
+        "free": [
+          0.0008814934073658593,
+          0.0016962168843373921
+        ],
+        "at_10pct": [
+          -0.00018970225724443935,
+          -0.00046927853325125544
+        ],
+        "thresholds": [
+          0.08761570621611606,
+          0.08469613775640014
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-17",
+        "y": 6,
+        "n": 10,
+        "variable": 4,
+        "free": [
+          0.012778605657207034,
+          0.025859414179626717
+        ],
+        "at_10pct": [
+          0.009993496929220257,
+          0.02022912609389623
+        ],
+        "thresholds": [
+          0.24761750723103934,
+          0.246869901407765
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-18",
+        "y": "pooled",
+        "n": 27,
+        "variable": 3,
+        "free": [
+          0.0008667077828120944,
+          0.001726832046386503
+        ],
+        "at_10pct": [
+          0.0000034290605483207387,
+          -0.000021488659774463007
+        ],
+        "thresholds": [
+          0.10027293500091301,
+          0.09915388743849325
+        ]
+      },
+      {
+        "name": "four_decisions",
+        "date": "2026-12-18",
+        "y": 6,
+        "n": 10,
+        "variable": 3,
+        "free": [
+          0.015879432878845336,
+          0.032144752919170815
+        ],
+        "at_10pct": [
+          0.013548580328733148,
+          0.027424287012536207
+        ],
+        "thresholds": [
+          0.3114978096389172,
+          0.3089095048057229
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "none",
+        "y": "pooled",
+        "n": 34,
+        "variable": 12,
+        "free": [
+          0.00011283744328250672,
+          0.00019376632544749293
+        ],
+        "at_10pct": [
+          -0.000706312182595957,
+          -0.0014622007585908846
+        ],
+        "thresholds": [
+          0.021574904248603366,
+          0.01870413234080947
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "none",
+        "y": 6,
+        "n": 12,
+        "variable": 12,
+        "free": [
+          0.014501038132776402,
+          0.029364780402750406
+        ],
+        "at_10pct": [
+          0.012180114192787422,
+          0.02467287366464167
+        ],
+        "thresholds": [
+          0.25623912886715156,
+          0.2557293688465445
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-14",
+        "y": "pooled",
+        "n": 29,
+        "variable": 10,
+        "free": [
+          -0.00017050334401882492,
+          -0.0003520229215937608
+        ],
+        "at_10pct": [
+          -0.000885222123150055,
+          -0.0017977303219983967
+        ],
+        "thresholds": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-14",
+        "y": 6,
+        "n": 10,
+        "variable": 10,
+        "free": [
+          0.015299937039127085,
+          0.030978953454314416
+        ],
+        "at_10pct": [
+          0.013227252579646517,
+          0.026786401993140974
+        ],
+        "thresholds": [
+          0.2685591667305203,
+          0.2679402290696376
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-15",
+        "y": "pooled",
+        "n": 23,
+        "variable": 6,
+        "free": [
+          -0.003157675770963113,
+          -0.006414175223824964
+        ],
+        "at_10pct": [
+          -0.003664928138954764,
+          -0.0074348529645436225
+        ],
+        "thresholds": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-15",
+        "y": 6,
+        "n": 6,
+        "variable": 6,
+        "free": [
+          0.013742936171359318,
+          0.02788348149464918
+        ],
+        "at_10pct": [
+          0.011798468760724656,
+          0.023970883488560985
+        ],
+        "thresholds": [
+          0.26145929452872585,
+          0.26163593956533093
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-16",
+        "y": "pooled",
+        "n": 31,
+        "variable": 12,
+        "free": [
+          0.0015031320408928888,
+          0.0030116390609627257
+        ],
+        "at_10pct": [
+          0.0006047098705745737,
+          0.0011954170978238597
+        ],
+        "thresholds": [
+          0.13873777331729578,
+          0.1379178976308162
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-16",
+        "y": 6,
+        "n": 12,
+        "variable": 12,
+        "free": [
+          0.014501038132776402,
+          0.029364780402750406
+        ],
+        "at_10pct": [
+          0.012180114192787422,
+          0.02467287366464167
+        ],
+        "thresholds": [
+          0.25623912886715156,
+          0.2557293688465445
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-17",
+        "y": "pooled",
+        "n": 26,
+        "variable": 10,
+        "free": [
+          0.0008814934073658593,
+          0.0016962168843373921
+        ],
+        "at_10pct": [
+          -0.00018970225724443935,
+          -0.00046927853325125544
+        ],
+        "thresholds": [
+          0.08761570621611606,
+          0.08469613775640014
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-17",
+        "y": 6,
+        "n": 10,
+        "variable": 10,
+        "free": [
+          0.012778605657207034,
+          0.025859414179626717
+        ],
+        "at_10pct": [
+          0.009993496929220257,
+          0.02022912609389623
+        ],
+        "thresholds": [
+          0.2288862588522302,
+          0.22848233771710208
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-18",
+        "y": "pooled",
+        "n": 27,
+        "variable": 10,
+        "free": [
+          0.0008667077828120944,
+          0.001726832046386503
+        ],
+        "at_10pct": [
+          0.0000034290605483207387,
+          -0.000021488659774463007
+        ],
+        "thresholds": [
+          0.10027293500091301,
+          0.09915388743849325
+        ]
+      },
+      {
+        "name": "all_twelve_6",
+        "date": "2026-12-18",
+        "y": 6,
+        "n": 10,
+        "variable": 10,
+        "free": [
+          0.015879432878845336,
+          0.032144752919170815
+        ],
+        "at_10pct": [
+          0.013548580328733148,
+          0.027424287012536207
+        ],
+        "thresholds": [
+          0.2677920584237714,
+          0.2668820199970577
+        ]
+      }
+    ],
+    "base": [
+      0.0038364730716052287,
+      0.00658805506521476
+    ],
+    "one": [
+      {
+        "id": "2026020531",
+        "date": "2026-12-14",
+        "line": 6,
+        "r": 0.20851986857210653,
+        "peak": 0,
+        "lower_crossings": [
+          null,
+          null
+        ],
+        "upper_crossings": [
+          0.06463345560845214,
+          0.05731938631536643
+        ],
+        "both_above": 0.06463345560845214
+      },
+      {
+        "id": "2026020533",
+        "date": "2026-12-14",
+        "line": 6,
+        "r": 0.3150730594875317,
+        "peak": 0.14738117853745397,
+        "lower_crossings": [
+          0.02638886031353299,
+          0.03688151522764909
+        ],
+        "upper_crossings": [
+          0.25204842913270326,
+          0.24409923273219283
+        ],
+        "both_above": 0.25204842913270326
+      },
+      {
+        "id": "2026020541",
+        "date": "2026-12-15",
+        "line": 6,
+        "r": 0.19741549563900804,
+        "peak": 0,
+        "lower_crossings": [
+          null,
+          null
+        ],
+        "upper_crossings": [
+          0.05702305937120384,
+          0.05001332662555586
+        ],
+        "both_above": 0.05702305937120384
+      },
+      {
+        "id": "2026020536",
+        "date": "2026-12-15",
+        "line": 6,
+        "r": 0.1996383493088032,
+        "peak": 0,
+        "lower_crossings": [
+          null,
+          null
+        ],
+        "upper_crossings": [
+          0.058406246765136456,
+          0.051339227824513584
+        ],
+        "both_above": 0.058406246765136456
+      },
+      {
+        "id": "2026020538",
+        "date": "2026-12-15",
+        "line": 6,
+        "r": 0.3150396820528345,
+        "peak": 0.1472964325164663,
+        "lower_crossings": [
+          0.026296542055759542,
+          0.036788702457108136
+        ],
+        "upper_crossings": [
+          0.25197126694268657,
+          0.2440223035548211
+        ],
+        "both_above": 0.25197126694268657
+      },
+      {
+        "id": "2026020544",
+        "date": "2026-12-15",
+        "line": 6,
+        "r": 0.3012191637541486,
+        "peak": 0.11304442781470386,
+        "lower_crossings": [
+          null,
+          null
+        ],
+        "upper_crossings": [
+          0.22072157460374156,
+          0.2128453595049914
+        ],
+        "both_above": 0.22072157460374156
+      },
+      {
+        "id": "2026020545",
+        "date": "2026-12-15",
+        "line": 6,
+        "r": 0.3150692711061347,
+        "peak": 0.14737155925789897,
+        "lower_crossings": [
+          0.026378381467018593,
+          0.036870980236142596
+        ],
+        "upper_crossings": [
+          0.25203967070910016,
+          0.24409050076943206
+        ],
+        "both_above": 0.25203967070910016
+      },
+      {
+        "id": "2026020546",
+        "date": "2026-12-15",
+        "line": 6,
+        "r": 0.30740098807021,
+        "peak": 0.1281599041056909,
+        "lower_crossings": [
+          0.005483497123598801,
+          0.01587152542589537
+        ],
+        "upper_crossings": [
+          0.23452798649337558,
+          0.226625152049972
+        ],
+        "both_above": 0.23452798649337558
+      },
+      {
+        "id": "2026020549",
+        "date": "2026-12-16",
+        "line": 7,
+        "r": 0.2675666998722834,
+        "peak": 0.03636928292942487,
+        "lower_crossings": [
+          null,
+          null
+        ],
+        "upper_crossings": [
+          0.15023174849285978,
+          0.1423201529881494
+        ],
+        "both_above": 0.15023174849285978
+      },
+      {
+        "id": "2026020555",
+        "date": "2026-12-17",
+        "line": 6,
+        "r": 0.31504785299337335,
+        "peak": 0.14731717779414988,
+        "lower_crossings": [
+          0.026319140850569023,
+          0.03681142227925177
+        ],
+        "upper_crossings": [
+          0.2519901558153976,
+          0.24404113541003675
+        ],
+        "both_above": 0.2519901558153976
+      },
+      {
+        "id": "2026020553",
+        "date": "2026-12-17",
+        "line": 6,
+        "r": 0.3211211893730456,
+        "peak": 0.1629020970164482,
+        "lower_crossings": [
+          0.04331760937082046,
+          0.0539054679749053
+        ],
+        "upper_crossings": [
+          0.2661682742963469,
+          0.25817242997168954
+        ],
+        "both_above": 0.2661682742963469
+      },
+      {
+        "id": "2026020562",
+        "date": "2026-12-18",
+        "line": 6,
+        "r": 0.2337091388980026,
+        "peak": 0,
+        "lower_crossings": [
+          null,
+          null
+        ],
+        "upper_crossings": [
+          0.09053298230118596,
+          0.08254760318725181
+        ],
+        "both_above": 0.09053298230118596
+      },
+      {
+        "id": "2026020566",
+        "date": "2026-12-18",
+        "line": 6,
+        "r": 0.31106185249220064,
+        "peak": 0.13726723067382457,
+        "lower_crossings": [
+          0.015380301713373288,
+          0.025815980113209902
+        ],
+        "upper_crossings": [
+          0.24283432050148596,
+          0.23491117792639968
+        ],
+        "both_above": 0.24283432050148596
+      }
+    ],
+    "thresholds": [
+      {
+        "key": "2026-12-14",
+        "n": 2,
+        "thresholds": [
+          0.06463345560845214,
+          0.05731938631536643
+        ],
+        "both_above": 0.06463345560845214
+      },
+      {
+        "key": "2026-12-15",
+        "n": 6,
+        "thresholds": [
+          0.032795665792611346,
+          0.02847042732887557
+        ],
+        "both_above": 0.032795665792611346
+      },
+      {
+        "key": "2026-12-16",
+        "n": 1,
+        "thresholds": [
+          0.15023174849285978,
+          0.1423201529881494
+        ],
+        "both_above": 0.15023174849285978
+      },
+      {
+        "key": "2026-12-17",
+        "n": 2,
+        "thresholds": [
+          0.22980778625455095,
+          0.22390315804248365
+        ],
+        "both_above": 0.22980778625455095
+      },
+      {
+        "key": "2026-12-18",
+        "n": 2,
+        "thresholds": [
+          0.09053298230118596,
+          0.08254760318725181
+        ],
+        "both_above": 0.09053298230118596
+      },
+      {
+        "key": "exact6",
+        "n": 12,
+        "thresholds": [
+          0.021574904248603366,
+          0.01870413234080947
+        ],
+        "both_above": 0.021574904248603366
+      },
+      {
+        "key": "all",
+        "n": 13,
+        "thresholds": [
+          0.021574904248603366,
+          0.01870413234080947
+        ],
+        "both_above": 0.021574904248603366
+      }
+    ],
+    "over6": [
+      [
+        0,
+        0.00011283744328250672,
+        0.00019376632544749293
+      ],
+      [
+        0.025,
+        -0.000020922129300896803,
+        -0.00007636954967196578
+      ],
+      [
+        0.05,
+        -0.00019979264914796833,
+        -0.00043773481930288704
+      ],
+      [
+        0.075,
+        -0.0004270618330592064,
+        -0.0008971687775931668
+      ],
+      [
+        0.1,
+        -0.000706312182595957,
+        -0.0014622007585908846
+      ],
+      [
+        0.15,
+        -0.0014547152163248006,
+        -0.002979595469714246
+      ]
+    ],
+    "conditional6": [
+      [
+        0,
+        0.014501038132776402,
+        0.029364780402750406
+      ],
+      [
+        0.1,
+        0.012180114192787422,
+        0.02467287366464167
+      ],
+      [
+        0.15,
+        0.010059638930555698,
+        0.020373588649792145
+      ]
+    ],
+    "versus_V15": [
+      -0.001269934399453114,
+      -0.0023534046839860674
+    ]
+  },
+  "validation": {
+    "n": 35,
+    "tests": 112,
+    "max_abs_mean_gap_at_crossing": 8.673617379884035e-17,
+    "omission_and_population_cases": 36,
+    "checks": "Rehashed three fixtures. Reconstructed conditional wrong probabilities from an independent angle parameterization. Maximized with 85 ternary-search iterations. Verified sign changes plus and minus 1e-6 around each positive root, all zero cases, unbounded and 10% cases. Numerical tolerance 1e-12.",
+    "local_member_digests": [
+      "cf090613f1c7bb0ab1aab7578487c2f38b42e2bfe9faf0f537684152dfaf96b6",
+      "58578165759144a94bc0c4c0471b983b0bd6ddcf2d9b277634cebab892541887",
+      "b363ac0faf4bfcf87b1c38571ee3e4c4230299a4f19c4faf73d12807c22f2914",
+      "88dfa265fe1c4386198a877a1146fc33f3fafaed4764b1b2a9547951729bcd2b",
+      "537d3d617e218c44f4e44550e8d92d6aeb94f42adc40aaaa67c8554869b20646"
+    ],
+    "independent": "Independent Python/NumPy verification using trigonometric maximization over the feasible arc reproduced solution counts, minimum sizes and multiplicities across all 20 reference and floor combinations. Reverified 112 roots and 36 paired omission/population cases. All 11 PuckCast IDs, ordered teams and UTC starts uniquely match the 06:50:33 UTC ledger. ML probabilities sum to one within 1e-7. No outcome grades."
+  },
+  "finding": "Prioritize the Dec 15 receipt. If both 2026020541 and 2026020536 have verified original push probabilities above 3.28%, the worst pooled conditional Brier and log gaps become negative. The single-row sufficient levels are above 5.703% and 5.841% respectively. These are hypothetical sufficient conditions. The pooled comparison remains unresolved. The joint threshold reaches 19.65% when Dec 16 is omitted, and a common floor on all 12 decided 6.0 contracts would need to exceed 25.624% for the 6.0-only test. Do not apply the pooled result to a line or infer push calibration. With a hypothetical 14% minimum on selected rows, just one four-game combination preserves the pooled comparison with Day-0 through all five single-date omissions (2026020531, 2026020536, 2026020541, 2026020562). At 13.5% no subset suffices. No tested minimum through 20% guarantees robustness vs V15. These are recovery priorities, not measured forecasts.",
+  "current_plan": {
+    "A3.11": "2026020588 and 2026020589 resolved. #80 at 00:50:34 CT Dec 29 had PuckCast 11/11, zero matched Momentum and 0/11 native pairs. The published PuckCast model version is unavailable. Exact external totals and puck-line matches still missing. No new scored pairs. Prior 22 delivery-verified historical native ML matches remain separate from the 25-game external panel and 14 Dec 9–10 games. No cross-PR addition.",
+    "A3.12": "Recovery priority established. Zero newly verified vectors or games. Dec 9–10 14-game sensitivity remains separate. Ordered native enrollment 5/41 through Dec 28, four at 6.5, one occupied week. Jan 17 and Feb 14 endpoints remain sealed. Retain seasonal and recency diagnostics as historical research. Historical 2,937-game seasonal and recency analyses remain on file. No new out-of-sample accuracy, prospective performance, or financial evidence. No change to the regular season Week 8+ research lead.",
+    "A4": "Still requires original approval, exposure, timing and independent validation.",
+    "A5": "Dated v0.1 rules, dispatch sequence and original timely quotes and issuance remain missing. No return, cash, production or synchronization inference."
+  },
+  "next": "Retrieve the Dec 15 original run/scored/week8_all.csv matching the listed SHA-256, check both side vectors at 6.0 and reproduce archived RPS before using any q. Verify the other four editions and independent timestamps. Check native first same-run pairs and dated publishers for Dec 29 before scheduled starts beginning 18 CT. Then prioritize 2026020531 (Dec 14) and 2026020562 (Dec 18) for date sensitivity. Require actual receipts, never replace with hypothetical floors.",
+  "scheduled_ct": "2026-12-29T01:00:00-06:00",
+  "subset_analysis": {
+    "n": 8192,
+    "decisions": [
+      "2026020531",
+      "2026020533",
+      "2026020536",
+      "2026020538",
+      "2026020541",
+      "2026020544",
+      "2026020545",
+      "2026020546",
+      "2026020549",
+      "2026020553",
+      "2026020555",
+      "2026020562",
+      "2026020566"
+    ],
+    "settings": [
+      {
+        "reference": "D",
+        "floor": 0,
+        "solutions": [
+          0,
+          0
+        ],
+        "min": [
+          null,
+          null
+        ],
+        "ids": [
+          null,
+          null
+        ],
+        "counts": [
+          0,
+          0
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.025,
+        "solutions": [
+          1024,
+          0
+        ],
+        "min": [
+          3,
+          null
+        ],
+        "ids": [
+          [
+            "2026020531",
+            "2026020536",
+            "2026020541"
+          ],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.035,
+        "solutions": [
+          3584,
+          0
+        ],
+        "min": [
+          2,
+          null
+        ],
+        "ids": [
+          [
+            "2026020531",
+            "2026020541"
+          ],
+          null
+        ],
+        "counts": [
+          2,
+          0
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.05,
+        "solutions": [
+          5632,
+          0
+        ],
+        "min": [
+          2,
+          null
+        ],
+        "ids": [
+          [
+            "2026020531",
+            "2026020536"
+          ],
+          null
+        ],
+        "counts": [
+          6,
+          0
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.1,
+        "solutions": [
+          7680,
+          0
+        ],
+        "min": [
+          1,
+          null
+        ],
+        "ids": [
+          [
+            "2026020531"
+          ],
+          null
+        ],
+        "counts": [
+          4,
+          0
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.135,
+        "solutions": [
+          7680,
+          0
+        ],
+        "min": [
+          1,
+          null
+        ],
+        "ids": [
+          [
+            "2026020531"
+          ],
+          null
+        ],
+        "counts": [
+          4,
+          0
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.14,
+        "solutions": [
+          7680,
+          512
+        ],
+        "min": [
+          1,
+          4
+        ],
+        "ids": [
+          [
+            "2026020531"
+          ],
+          [
+            "2026020531",
+            "2026020536",
+            "2026020541",
+            "2026020562"
+          ]
+        ],
+        "counts": [
+          4,
+          1
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.15,
+        "solutions": [
+          7904,
+          512
+        ],
+        "min": [
+          1,
+          4
+        ],
+        "ids": [
+          [
+            "2026020531"
+          ],
+          [
+            "2026020531",
+            "2026020536",
+            "2026020541",
+            "2026020562"
+          ]
+        ],
+        "counts": [
+          4,
+          1
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.17,
+        "solutions": [
+          7936,
+          2556
+        ],
+        "min": [
+          1,
+          3
+        ],
+        "ids": [
+          [
+            "2026020531"
+          ],
+          [
+            "2026020531",
+            "2026020536",
+            "2026020541"
+          ]
+        ],
+        "counts": [
+          5,
+          3
+        ]
+      },
+      {
+        "reference": "D",
+        "floor": 0.2,
+        "solutions": [
+          8110,
+          4320
+        ],
+        "min": [
+          1,
+          2
+        ],
+        "ids": [
+          [
+            "2026020531"
+          ],
+          [
+            "2026020536",
+            "2026020541"
+          ]
+        ],
+        "counts": [
+          5,
+          1
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.025,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.035,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.05,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.1,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.135,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.14,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.15,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.17,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "reference": "V",
+        "floor": 0.2,
+        "solutions": [
+          8192,
+          0
+        ],
+        "min": [
+          0,
+          null
+        ],
+        "ids": [
+          [],
+          null
+        ],
+        "counts": [
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "cross_check": "Read-only #80 Day-0 historical lineage warns that later fits include the 2024–25 holdout. Retain original vintage labels, use separate season-forward forecasts for any future claims. Its historical replay and 20,470 sides are not #99 observations. #94 checked for PR status only. #99 pinned 56 commits after be3b064. Verified midnight work and plan. Prior night's Dec 28 06 CT receipt missing. Reporting policy already persistent."
+}
