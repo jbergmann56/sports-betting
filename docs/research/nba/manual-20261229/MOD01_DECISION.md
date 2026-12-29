@@ -2,7 +2,7 @@
 
 ## Decision
 
-The frozen R3 challenger has a consistent retrospective margin-error advantage over frozen R4 in both reconstructed seasons, but MOD-01 is not prospectively certified and does not authorize promotion. Preserve R4 as the operational baseline, R3 as the research challenger, and keep Plan A, tiers, probabilities, sizing and registry unchanged.
+The frozen R3 challenger has a consistent retrospective margin-error advantage over frozen R4 in both reconstructed seasons, but MOD-01 is not prospectively certified and does not authorize promotion. Preserve R4 as the frozen comparison baseline, R3 as the research challenger, and keep Plan A operational scoring, tiers, probabilities, sizing and registry unchanged.
 
 ## Objective and hypothesis
 
@@ -60,7 +60,7 @@ The V3 ledger reconciliation reproduced all twelve stored Brier/log-loss values 
 
 The supported conclusion is: R3 is better than R4 on retrospective margin MAE in both reconstructed seasons, with intervals below zero in each season; home-win probability metrics also favor R3 in 2024/25 and are inconclusive in 2025/26; total-error metrics slightly favor R4. This supports further research, not a production change.
 
-MOD-01 remains **in progress**, not complete as a prospective comparison. Completion requires an authenticated, outcome-blind paired cohort admitted before outcomes, with original fit/selection chronology and source/feature/quote evidence. The next task is the synthetic chronology/membership boundary test and, if an eligible post-freeze pair appears, the immutable-admission/official-final join. If no pair appears, retain the decision and report the exact blocker.
+MOD-01 remains **in progress**, not complete as a prospective comparison. Completion requires an authenticated, outcome-blind paired cohort admitted before outcomes, with original fit/selection chronology and source/feature/quote evidence. The synthetic chronology/admission/evaluator interfaces are now verified as engineering substeps. The next scheduled task is the December29 6AM source refresh and whole-night reconciliation. Actual Dec29–Jan25 candidates require authenticated source/feature/clock evidence, normalization, report binding and private admission locks before their unique finals. Original fit/selection execution, nested forecasts and historical availability remain open; no prospective criterion is met by synthetic fixtures or retrospective supplements.
 
 ## Verification and links
 
@@ -75,3 +75,36 @@ No production model, tier, probability, sizing, registry, runtime or account dat
 ## December29 source-trace verification
 
 Three original source URLs used file blob IDs as commit refs and returned GitHub404. The links above now use verified commits containing the exact same source documents. All eight comparison rows (40 numeric cells) match the saved TIMING_RESULTS.json within six-decimal rounding, maximum absolute difference4.971e-7; paired counts remain1,319+1,313=2,632 per release. No historical games or target outcomes were rerun/read. This is evidence trace verification, not new model validation. See [the source audit](../manual-20261228/DECISION_SOURCE_AUDIT_REVIEW.md). No decision, release role or operational behavior changes.
+
+
+## December29 current evidence and criterion application
+
+Manual reconciliation after the05:49supplement,night20261228;not a6AMcheckpoint. The [four-game supplement](https://github.com/jbergmann56/sports-betting/blob/d57bfba864efd80c60b3c8acfa39ef51ac11316d/docs/research/nba/manual-20261228/PENDING_DEC28_REVIEW.md) atd57bfba864efd80c60b3c8acfa39ef51ac11316d fixedfourDecember28identities/forecastpins before newfinalqueries andevaluatedonlythosefour,usingunchangedarchivedstructuralR3/R4forecasts. TheNBAresults-tool finalfeed is a new separate source class;directESPNfinalbodies wereunavailable. The originalpinnedextract's89grades/fourmissingfinals were notrewritten.
+
+| Supplemental December28 endpoint,N=4 | R3 | R4 | Difference |
+|---|---:|---:|---:|
+| MarginMAE,points |6.316422|7.332196|−1.015774|
+| TotalMAE,points |16.527105|16.527105|0|
+| TotalRMSE,points |18.031392|18.031392|0|
+| Home-winBrier |0.135244|0.167641|−0.032397|
+| Natural-logloss |0.441989|0.516976|−0.074987|
+| Fixed-bandECE |34.23pp|16.22pp|+18.01pp|
+
+One date/week provides no reliable cluster interval. R3 has lower observed proper losses/margin error in this small supplement,whilefixed-binECE favorsR4. This is descriptive,no generalwinner orpromotion.
+
+Currentcaptureevidence is **158unique games=65earlier+89Dec15–27+4Dec28feed-supplement**,threeunpooledcohorts. The2,632historicalpairs remainseparate;certifieduntouchedpairs0. Futureprimary-sourceconfirmation reconciles thefourwithoutnewgamecredit. No oldcohort,papergrade,sourceaudit orhistoricalattribution rerun. ExactGitHub-source reconstruction/analysis matched;no newscoring/refit/returns/cash inference.
+
+| Agreed decision gate | Current evidence | Result |
+|---|---|---|
+| Retrospective frozen-release comparison | Historical1,319+1,313pairs;65/89/4capturecohorts separate | Descriptive evidence available |
+| Original executed fit/selection/nested provenance | Data/reconstructedfolds verified;original execution not recovered | Open |
+| Historical feature/quote availability | Source-content/recordedclock checks advanced;independent limits explicit | Open |
+| Actual authenticated untouched/prospective sample | CertifieduntouchedN=0;no Dec29–Jan25admission established | Open |
+| Fixed-window primary criterion | Dec29–Jan25endpoint;conclusion onlyafterwindow/finals;no eligible interval yet | Not reached |
+| Operational promotion | Not authorized byresearch;PlanA frozen | No action |
+
+Original-source qualification also showedablation.py/reduced.py useC0.1/alpha100ratherthanfrozenC10/marginalpha10/totalalpha1000. The recoveryproducer'sOriginal_Fold_IDcolumnwritesNOT_IN_MASTER;itsunrecoveredledgerflags are unexecutedsource literals. These findings prevent mislabeledprovenance;they do notproveoriginalrecordsabsenteverywhere. NamedGamblingchats remainunaccessed.
+
+**Decision unchanged:continue research;MOD-01inprogress,no prospective superiority orpromotion conclusion.** Formal39tracker0complete/1inprogress/7partial/31pending;MOD02–05/MOD07–08/FEAT01partial,otherspending. Latestactualtarget-sourceinventoryremains5AMobservation04:57:40Central,latestDec28;2AMunverified. At6AMrefreshsources/reconcilethe same night andupdatePagebothheadings/lastnight/manualnotes/all39tasks.
+
+The original eight-rowhistoricalcomparison table anditscitations remainbyte-for-byteunchanged. The prior13-groupcitationaudit andhistoricalcohorts were notrerun for thisdecision edit. No frozenrelease,registry,runtime,capture,tier,sizing,PlanA orprobabilitychange.
