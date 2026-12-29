@@ -1,0 +1,232 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T18:09:10.411Z",
+  "type": "Same-slot A3 historical Day-0 moneyline pair normalization verification.",
+  "verified_head_before": "694dddc4a9594e1927eaaa582e9f4d777f6fa4ec",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 169,
+  "reference_heads": {
+    "PR80": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "694dddc4a9594e1927eaaa582e9f4d777f6fa4ec",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "694dddc4a9594e1927eaaa582e9f4d777f6fa4ec",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "694dddc4a9594e1927eaaa582e9f4d777f6fa4ec",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-day0-moneyline-coverage-1203ct.json",
+      "commit": "694dddc4a9594e1927eaaa582e9f4d777f6fa4ec",
+      "sha256": "7d0a746c0f93cf8260e2a0e2ed938883f88f1479c0d763f838d61807d410a64c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-pair-results.md",
+      "commit": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+      "sha256": "24803478b48320b631652fe83510cc32d6cb87d9c0a74e881cb9fd554b943d5e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-seasonal-protocol.md",
+      "commit": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+      "sha256": "7d591af59a58be5da9a89c2cdc155b52d1db00d3d3272ab58885418b881cf1cb"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_pair_games.csv",
+      "commit": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+      "sha256": "629f7a552766472b729b4cf7f7ec444c1359f99241bb462658fb2fd85f8efa2a"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_pair_contrasts.csv",
+      "commit": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+      "sha256": "5b8191bfffaaa1c9737019104642c63abedbc5e01b8a554e358eaa0d99479e01"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_pair_metrics.csv",
+      "commit": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+      "sha256": "c08c6c45ce60aa2643c074f9c2e29e271c486136017f00249c5580bfb104765f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_pair_orientation.csv",
+      "commit": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+      "sha256": "fd33769d0597302926c6a68773e909ddcab578545ed8ded42fbac75103340942"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T180132Z.csv",
+      "commit": "7b28d0ba5b620096aa3eceb2c620b7a83fe9bf31",
+      "sha256": "c6d797d22886ae3e4a6967eaf652f14f4739bf2a4ae842a5974c1daa3adb1b8d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_coverage_games.csv",
+      "commit": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+      "sha256": "5a86ff1af8548f3a8d2dd5fe0f9235250ba8519656a7e621a49c1bb6cd1da310"
+    }
+  ],
+  "objective": "Independently verify the frozen historical moneyline pair normalization diagnostic and confirm whether it adds independent games or changes the model comparison. No changes to any implementation or release.",
+  "identity_and_population": {
+    "baseline": "Historical October Day-0 research folds, raw home side, and corresponding V13 SportsbookReview no-vig market. Existing scorer normalization divides the home probability by the sum of archived away and home probabilities. Exact later scorer reproduction is reported by PR #80. The current check verifies the published ledger and its algebra rather than modifying or running runtime code.",
+    "games": "2622 unique regular-season physical games, October 10 2023 through April 17 2025. Development 2023–24 and previously inspected test 2024–25. The 1311 games ending 2023 are descriptive and excluded. All primary game IDs, dates, seasons, week labels and coverage flags match the prior coverage check. No additional unique observations.",
+    "chronology": "Each original archived fold uses earlier seasons. No original forecast issue clock established by this retrospective transformation."
+  },
+  "methods": "Join both historical A3 ledgers on physical NHL ID and exact date, season, market, Monday week and prior archive-coverage designation. Verify natural log-loss contrasts and one-week omission extrema using the published per-game score differences. Compute centered contributions per week and the prespecified G/(G−1) variance correction. For orientation verify against the published threshold labels: if e is sum of raw sides minus one and d is normalized minus raw home, solve h=−d(1+e)/e when e is nonzero. Recover the away side as 1+e−h and preserve relative ordering under positive common scaling. Use the printed rounded fields only to check these labels, not to replace any forecast or uncertainty estimate.",
+  "findings": {
+    "games": 2622,
+    "schedule": {
+      "from": "2023-10-10",
+      "to": "2025-04-17"
+    },
+    "same_prior_coverage_games": 2622,
+    "raw_pair_abs_deviation_pp": 1.0382140694126805,
+    "normalization_change_abs_pp": 0.4883271706223032,
+    "max_normalization_change_abs_pp": 1.99805129,
+    "home_threshold_crossings": 131,
+    "both_raw_above_half": 189,
+    "unidentified_from_rounded_fields": 0,
+    "threshold_mismatches_from_rounded_fields": 0,
+    "within_pair_order_changes": 0,
+    "min_abs_historical_home_threshold_margin": 0.00001860000748055146,
+    "single_opponent_comparison": [
+      {
+        "comparand": "original",
+        "reported_mean": -0.0003096135292,
+        "reproduced_mean": -0.00030961352922090205,
+        "cluster_se": 0.0003016545256727403,
+        "n_weeks": 56,
+        "omit_min": -0.0003852113267390924,
+        "omit_max": -0.00021529502051303697,
+        "interval": [
+          -0.0009141427077,
+          0.0002949156493
+        ],
+        "p_holm": 0.6184068453,
+        "reproduction_max_error": 3.909237300189772e-14
+      },
+      {
+        "comparand": "market",
+        "reported_mean": 0.00004805786293,
+        "reproduced_mean": 0.00004805786310068566,
+        "cluster_se": 0.0007563738361059667,
+        "n_weeks": 56,
+        "omit_min": -0.0002262327799494571,
+        "omit_max": 0.0002754299187334378,
+        "interval": [
+          -0.001467749178,
+          0.001563864903
+        ],
+        "p_holm": 0.9495691103,
+        "reproduction_max_error": 1.706856566350591e-13
+      }
+    ],
+    "metrics": [
+      {
+        "season": "pooled",
+        "covered": "all",
+        "games": "2622",
+        "weeks": "56",
+        "method": "normalized",
+        "observed": "0.5514874142",
+        "forecast": "0.5309219311",
+        "log_loss": "0.6575185387",
+        "brier": "0.23287453",
+        "bias": "-0.02056548312",
+        "intercept": "0.09567453279",
+        "slope": "0.9344614638"
+      },
+      {
+        "season": "pooled",
+        "covered": "all",
+        "games": "2622",
+        "weeks": "56",
+        "method": "original",
+        "observed": "0.5514874142",
+        "forecast": "0.5314930292",
+        "log_loss": "0.6578281523",
+        "brier": "0.2329981653",
+        "bias": "-0.01999438497",
+        "intercept": "0.09448711671",
+        "slope": "0.9258153408"
+      },
+      {
+        "season": "pooled",
+        "covered": "all",
+        "games": "2622",
+        "weeks": "56",
+        "method": "market",
+        "observed": "0.5514874142",
+        "forecast": "0.5341883656",
+        "log_loss": "0.6574704809",
+        "brier": "0.2327980137",
+        "bias": "-0.01729904856",
+        "intercept": "0.06658653297",
+        "slope": "1.059156033"
+      }
+    ],
+    "watch": {
+      "rows": 11,
+      "unique": 11,
+      "future": 11,
+      "changes": 0,
+      "utc": "2026-12-29T18:01:34.552667+00:00",
+      "first": "2026-12-30T00:00:00Z"
+    }
+  },
+  "cohort_overlap": {
+    "matched": 2622,
+    "conflicts": 0,
+    "new_unique_games": 0
+  },
+  "interpretation": "The 131 home probabilities crossing under 50 percent are not changes of the higher-probability team in the original pair. All had a higher original away probability. Both prespecified adjusted-p comparisons fail the 5 percent criterion and their reported intervals include zero. The small average improvement against raw home probabilities was on already examined historical games and the normalized level remained slightly worse than the same market comparator. No new prospective result.",
+  "plan": {
+    "a3_archival": "The original Dec 15 and 16 Week 8 forecast bytes and Dec 21 feature member stay missing. Week 8 Structural remains the regular season Week 8+ comparison lead, Day-0 comparator, V15 game totals only.",
+    "a3_external": "Dec 26–28 graded 25/25. Separate Dec 21 close includes 2026020588 and 2026020589. Eleven Dec 29 publisher matches remain frozen until actual starts and eligible finals.",
+    "a3_native": {
+      "model_ids": [
+        "NHL-OU-DAY0-V1-2026-10-25",
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      ],
+      "feature_clock_utc": "2026-12-29T13:13:14Z",
+      "dec29_frozen": 11,
+      "dec29_exact65": 6,
+      "combined_frozen": 16,
+      "combined_exact65": 10,
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "ordered_endpoint": "2027-01-17",
+      "exact65_endpoint": "2027-02-14",
+      "seals": "No native outcomes opened."
+    },
+    "a4": "Original approval, exposure, timing and independent validation still required.",
+    "a5": "Dated v0.1 rules and dispatch and time-matched original receipts still required."
+  },
+  "validation": "All 2622 ledger IDs are unique and match the prior cohort. Means and omission extrema reproduced within 1.71e-13. All 131 home-threshold crossings reconcile, with zero two-side ranking changes. All 11 fixtures remain FUT and identical to the frozen schedule. Prior #99 CI passed both checks. No actual outcomes opened from either sealed native window.",
+  "limits": "Retrospective arithmetic and score verification only. No new independent holdout, actual model grades from December 29, eligible pricing edge, returns, cash or synchronization evidence.",
+  "delivery": {
+    "prior_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52581403373
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52581403383
+      ]
+    ],
+    "nine_scheduled_receipts_verified": true,
+    "preceding_06_ct": "Missed receipt",
+    "next_scheduled_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Verify official actual puck drops after the scheduled 18:00 CT first start. Score the separate publisher panel on eligible finals. Preserve the native seals and recover exact originals before archival closure."
+}
