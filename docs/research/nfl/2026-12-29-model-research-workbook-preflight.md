@@ -75,3 +75,15 @@ B13 walk-forward / prospective validation — zero verified post-freeze outcomes
 B14 production decision — blocked; no production change authorized.
 
 Checkpoint date: December 28, 2026 11 PM follow-up (Central). Next action: midnight scheduled slot.
+
+
+## Additional source check: original 2025 CSV chronology
+
+A separate Library read of **NFL_2025_FULL_SEASON_SRS_COMPLETE.csv** from the original NFL Model source set provided a direct chronology check:
+
+- The file contains 275 parsed lines and a full 2025 game-level header.
+- Week 1 and Week 7 rows label SRS as **2024 prior-season SRS** for the pregame model fields.
+- Week 8 rows label SRS as **2025 pregame SRS; games through previous week only**.
+- The file exposes primitive scores, away line, SRS fields and derived Spread fields together. Its source memo explicitly says the file's derived Spread grading fields must not be used because the corrected-orientation repair is separate.
+
+This direct CSV read is consistent with the recovered rules and the cleanup workbook's Week 1–7 stability check. It is a source-level chronology observation, not a new private-CSV regrade. The uncorrected file's derived Spread fields remain excluded from performance evidence, and no paired Champion-versus-slope forecast or authenticated quote clock was recovered.
