@@ -69,4 +69,23 @@ def run_tests():
     passed+=1
     before=deepcopy(r);a.assemble([r])
     assert r==before;passed+=1
+    last=deepcopy(r)
+    for k in a.CLOCKS:
+        last[k]=last[k].replace("2026-12-29","2027-01-25").replace("2026-12-30","2027-01-26")
+    last["slate_date"]="2027-01-25";last["history_last"]="2027-01-24"
+    assert admitted(last);passed+=1
+    locked=a.assemble([earlier])
+    changed=a.assemble([later])
+    merge=a.extend_locked(locked,changed)
+    assert merge["private_decisions"]==locked["private_decisions"] and merge["summary"]["locked_source_conflicts"]==1
+    passed+=1
+    assert a.extend_locked(merge,changed)==merge;passed+=1
+    assert a.extend_locked(locked,a.assemble([last]))["summary"]["candidate_games"]==2;passed+=1
+    wrong=deepcopy(changed);wrong["summary"]["window_last"]="2027-02-01"
+    try:
+        a.extend_locked(locked,wrong)
+    except ValueError:
+        passed+=1
+    else:
+        raise AssertionError("changed window accepted")
     return dict(check_groups_passed=passed,permutation_orders=6,real_validation_credit=0)
