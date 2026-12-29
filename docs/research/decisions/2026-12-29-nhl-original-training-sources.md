@@ -165,3 +165,7 @@ Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the arch
 ## December 29, earlier Grand Salami training cohorts
 
 Rechecked Gambling's Cleanup NHL Dataset Modeling and Continue NHL Model Progress, plus the separate archived NHL Model, for the [2021-22 and 2022-23 tests](2026-12-29-nhl-gs-earlier-results.md). Used the original V3 and V13 roles and verified 2,178 early regular ML mappings. Three October 23, 2022 revisions preserve the reversed January 22 row. Keep that price orientation unresolved. The seven later Caesars probability boundaries follow the V3 complement calculation. Record the exact-price alternative separately. Use these same conversations and the source files for the [next comparison](2026-12-29-nhl-gs-window-protocol.md).
+
+## December 29, training windows and archived snapshots
+
+Rechecked Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling and the separately archived NHL Model. [The two-year reproduction](2026-12-29-nhl-gs-window-results.md) keeps the earlier development labels, already inspected 2025 holdout and source changes explicit. [All five V11 individual snapshots from December 14-18](2026-12-29-nhl-v11-selection.md) contain only a selected subset. For comparable historical coverage use the original full per-model exports, verified by run, stage and digest. Repeated checkpoints do not add independent dates. The pasted GS boards remain unauthenticated.
