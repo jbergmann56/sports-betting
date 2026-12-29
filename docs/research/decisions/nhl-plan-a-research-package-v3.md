@@ -29,6 +29,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **V13 Grand Salami.** [Reconstructed the margin distribution on 178 dates](2026-12-29-nhl-gs-margin-results.md) and verified both clubs for every training and evaluation game. Ranked loss was 3.570 versus 3.621 pooled. All three adjusted p-values exceeded .40. Market timing remains unverified. [Bias and dependence protocol](2026-12-29-nhl-gs-dependence-protocol.md)
+
 - **Moneyline source audit.** [Reproduced 2,622 choices](2026-12-29-nhl-ml-source-mix-results.md). Holding bookmaker shares fixed across both seasons did not restore the week 8 reversal in 2024-25. Only 33 choices were uniquely closest to the median. Next, [test V13 Grand Salami margins](2026-12-29-nhl-gs-margin-protocol.md) across the season.
 
 - **2024-25 ML replication.** None of four pairings reproduced the week 8 reversal across 1,312 games. OffsetLinear recorded the lowest average loss in both phases. All eight paired intervals included zero. [Replication results](2026-12-29-nhl-ml-replication-results.md) · [Source selection audit protocol](2026-12-29-nhl-ml-source-mix-protocol.md)

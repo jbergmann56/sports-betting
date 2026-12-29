@@ -293,3 +293,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Check the 2024-25 historical ML phase reversal](decisions/2026-12-29-nhl-ml-replication-results.md) and [define the two-season source selection audit](decisions/2026-12-29-nhl-ml-source-mix-protocol.md).
 
 [Verify 2,622 ML source selections and standardize book shares](decisions/2026-12-29-nhl-ml-source-mix-results.md) and [predeclare V13 Grand Salami margin validation](decisions/2026-12-29-nhl-gs-margin-protocol.md).
+
+[Evaluate reconstructed V13 Grand Salami margin distributions over 178 dates](decisions/2026-12-29-nhl-gs-margin-results.md) and [predeclare the residual dependence audit](decisions/2026-12-29-nhl-gs-dependence-protocol.md).
