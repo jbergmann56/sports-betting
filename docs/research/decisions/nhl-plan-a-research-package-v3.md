@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Archived moneyline comparison.** [Reproduced the original 26 games and verified the Week 8 feature cutoff](2026-12-29-nhl-november-benchmark.md). PuckCast's saved receipt hashes cover the fixture boards. On the separate 19-game market comparison, Day-0 leads by game and Bovada by date. No change to probabilities or enrollment.
+
 - **November 19 recovery.** [Verified two saved copies and all 72 derived sides](2026-12-29-nhl-nov19-recovery.md). The original V15 rows are unscored and the later replay reproduces 24 sides. The failed November 6 archive used the later prices in all three games. No new eligible pair or model decision.
 
 - **V15 reconstruction.** [Matched the November 6 morning forecast displays, November 22 V15 distributions and 372 prior games](2026-12-29-nhl-nov22-parity.md). Using only the later prices as a separate control reproduces the earlier 0.20-0.94 point discrepancies. Keep the morning feed and unrounded generation unverified. No native pairs added.

@@ -63,3 +63,7 @@ The [22-row audit and complete track chronology](2026-12-29-nhl-workbook-formula
 ## November 19 recovered source archives
 
 Rechecked the three original project conversations above. [November 19 recovery](2026-12-29-nhl-nov19-recovery.md) locates three archives under NHL_BETSHEET_AUTHORITY_V11/source_archives. Use the saved 346 prior games only through November 18 for these November 19 inputs. The Phase 1/2 execution report matches the Gambling settings export after newline normalization. The [NHL Betsheet OLD](https://chatgpt.com/c/6afdbaed-7a00-83ea-98a5-12a8db688a02) November 19 API-derived rows recover IDs but lack an independent receipt. The original pasted response has a reported hash. The later V15 file is a retrospective comparison, ineligible for the native holdout.
+
+## November 21 to 23 historical benchmark
+
+Rechecked the three training sources listed above. [Benchmark reconstruction](2026-12-29-nhl-november-benchmark.md) identifies the original V11 forecast and history files for 26 games, verifies the earlier November 21 cutoff conflict and separates package timing from [NHL Betsheet OLD](https://chatgpt.com/c/6afdbaed-7a00-83ea-98a5-12a8db688a02) items e5d33fb5, 5fc63896 and 65902b63. The external database uses hashes of the boards as receipts. Keep these archived games separate from the prospective publisher and native comparisons.
