@@ -103,3 +103,7 @@ Revisited the original three conversations. [Four-season replication](2026-12-29
 ## Prior-season input coverage
 
 [Prior and current inputs for the 370 games](2026-12-29-nhl-week-inputs.md) match the original base history. Keep the 2020–21 disconnected schedule and the missing Seattle prior explicit. The validation and historical test seasons receive all 370 through base fitting and earlier forecast calibration. Only 29 enter their archived totals price adjustment.
+
+## Switch to current-season information
+
+[Reproduced the original five fits before the elapsed-week diagnostic](2026-12-29-nhl-elapsed-phase-results.md). Only the 370 earlier training inputs differed. Across 2,798 later games the direct game inputs were identical. Retain the source convention. No forecast issuance or original authorization is established by this diagnostic.

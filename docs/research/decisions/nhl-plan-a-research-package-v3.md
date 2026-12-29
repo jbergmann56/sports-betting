@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Elapsed weeks.** [Historical base comparison across ML, PL and OU](2026-12-29-nhl-elapsed-phase-results.md). In 2024–25 all three weekly intervals include zero. Retain original weeks.
+
 - **Historical inputs.** [Traced 740 team records to original season-forward samples](2026-12-29-nhl-week-inputs.md). The [elapsed-week diagnostic](2026-12-29-nhl-elapsed-phase-protocol.md) is frozen for retrospective comparison only.
 
 - **Original weeks.** [Traced the 149 inputs and verified remote pregame receipt](2026-12-29-nhl-week-source.md). Retain the original weeks and the 344 chronology exclusions. Replacing all week labels would alter 370 structural inputs.

@@ -375,3 +375,7 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified the December 29 pregame file on GitHub and traced 149 conflicting games to the original workbook](decisions/2026-12-29-nhl-week-source.md). Preserve the original phase definitions.
 
 [Mapped historical week choices to five annual fits](decisions/2026-12-29-nhl-week-inputs.md) and [fixed a separate elapsed-week comparison](decisions/2026-12-29-nhl-elapsed-phase-protocol.md).
+
+[Compared the recorded and elapsed weeks with season-forward refits](decisions/2026-12-29-nhl-elapsed-phase-results.md). Retain the original phase definitions.
+
+[Cross-checked 339 missing Over prices](decisions/2026-12-29-nhl-elapsed-phase-results.md#separate-gap-check-after-the-historical-comparison) with both publisher ledgers and the timed archive. No authorized repairs.
