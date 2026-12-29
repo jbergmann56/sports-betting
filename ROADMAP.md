@@ -1,5 +1,10 @@
 # Migration roadmap — reproducibility before automation
 
+## Operations · disk-capacity preflight · December 28, 2026
+
+- [x] `gambling/ops/disk.py`: scheduled write commands refuse to start below 0.5 GB free (exit 3, no partial writes) and warn below 20 GB. It covers the CLI entry point, the NBA intraday refresh, the Drive copies and database backup in the batch files, and the deploy script (refuses below 2 GB). `scripts/disk_report.ps1` is a read-only usage report. Tests: `tests/test_ops_disk.py` (7). Details: `docs/operations/morning-routine.md`.
+- [ ] Owner: free space on C: (300 MB on 12/28 18:30 CT, target 20 GB), then deploy.
+
 ## Consolidated migration status · 2026-12-28 (Claude Code)
 
 This is the single current status. It replaces the 2026-12-25 table; the dated sections are the detailed log. Definitions:

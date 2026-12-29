@@ -15,7 +15,11 @@ if /i "%~1"=="daily" (
 ".venv\Scripts\python.exe" -m gambling morning NBA >> "data\logs\morning.log" 2>&1
 set RC=%ERRORLEVEL%
 rem Off-PC copy of the run archive (adds/updates only, never deletes); skipped when G: is not available.
-if exist "G:\My Drive\Analytics\Gambling" (
+rem Disk preflight (2026-12-28): below the block threshold the copies and the backup are skipped, not half-written.
+".venv\Scripts\python.exe" -m gambling.ops.disk data "NBA archive copy and database backup" >> "data\logs\morning.log" 2>&1
+set DISK=%ERRORLEVEL%
+if "%DISK%"=="3" echo [disk] archive copy and database backup skipped>> "data\logs\morning.log"
+if not "%DISK%"=="3" if exist "G:\My Drive\Analytics\Gambling" (
   robocopy "data\daily" "G:\My Drive\Analytics\Gambling\run_archive\daily" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\morning.log"
   robocopy "data\captures" "G:\My Drive\Analytics\Gambling\run_archive\captures" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\morning.log"
   rem Database snapshot (backup API, integrity-checked, xz); keeps the newest 14.

@@ -69,6 +69,12 @@ if ($Rollback) {
     exit 0
 }
 if (-not $Commit -or $Commit -notmatch '^[0-9a-f]{7,40}$') { throw 'pass -Commit <reviewed sha>' }
+# Disk preflight (2026-12-28): the 12/22-12/28 full C: drive broke replays, a pin and archive copies. Refuse below
+# 2 GB free (a deploy plus smoke tests needs room); warn below the 20 GB operating headroom target.
+$drive = Get-PSDrive -Name ((Split-Path -Qualifier $Repo).TrimEnd(':'))
+$freeGB = [math]::Round($drive.Free / 1GB, 2)
+if ($freeGB -lt 2) { throw "only $freeGB GB free on $($drive.Name):; free space first (data\tools\disk_report.ps1 lists the largest folders)" }
+if ($freeGB -lt 20) { Write-Warning "only $freeGB GB free on $($drive.Name): (target 20 GB); runs block below 0.5 GB" }
 
 # ---- 1. Checks (no changes) ----
 $new = Join-Path $WorktreeRoot $Name
