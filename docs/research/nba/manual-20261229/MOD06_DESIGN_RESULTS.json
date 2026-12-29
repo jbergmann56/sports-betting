@@ -229,8 +229,14 @@
     "github_source_sha256": "0fbaaf82efcf0884d5dcaf8ceccdb5922819b6196e798b070aff198498ce95bb",
     "executed_cache_difference": "one additional final LF in the executed repeat cache",
     "gitHub_derived_repeat_results_match": true,
-    "byte_exact_GitHub_repeat_verified": false,
-    "post_disconnect_repeat_status": "NOT_STARTED_NO_EXECUTOR_RESULT"
+    "byte_exact_GitHub_repeat_verified": true,
+    "post_disconnect_repeat_status": "COMPLETED_AFTER_ENVIRONMENT_REFRESH",
+    "prior_newline_cache_byte_exact": false,
+    "current_byte_exact_post_publication_repeat_verified": true,
+    "exact_byte_recovery_commit": "cf65f3a7a0f2816400abe0572dcfc226e911780e",
+    "exact_byte_recovery_verified_at_utc": "2026-12-29T13:00:24.512Z",
+    "executed_exact_recovery_sha256": "0fbaaf82efcf0884d5dcaf8ceccdb5922819b6196e798b070aff198498ce95bb",
+    "new_game_or_control_credit": 0
   },
   "source_commit": "faf3b9248613ed3e7bae455ec0a9887be9ae230d"
 }
