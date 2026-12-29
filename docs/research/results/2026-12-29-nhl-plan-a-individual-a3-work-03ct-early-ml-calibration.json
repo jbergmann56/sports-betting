@@ -1,0 +1,1027 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:54:08.031Z",
+  "scope": "A3.12 NHL individual moneyline. Retrospective source compatibility and calibration decomposition. Same-slot addendum.",
+  "heads": {
+    "PR99": "9c704e0aa4a32bea52121ed8614649c5760d540a",
+    "PR80": "6b25e1101e1ccc4d5a9d6dbab2b7d3ee56e360c3",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-early-puck-line-robustness.json",
+    "commit": "9c704e0aa4a32bea52121ed8614649c5760d540a",
+    "sha256": "717217652992e299b7014459d7c3c06ebe5ed8e8b74dc1e351cea232bcb48882"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-02ct.json",
+      "commit": "9c704e0aa4a32bea52121ed8614649c5760d540a",
+      "sha256": "9b6b28efee03ba94fba5afe6668d2ece08bbe26f5cb74f041391e4497f87bc25"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0152ct.json",
+      "commit": "9c704e0aa4a32bea52121ed8614649c5760d540a",
+      "sha256": "4b6bbbbe827e7f5d7cefb1ab910aec77e84d93ab3cb32a562ae9221b250e1cf7"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "6b25e1101e1ccc4d5a9d6dbab2b7d3ee56e360c3",
+      "sha256": "d651752859aae7c4aec39d7cb02879e6a5f7349c1e79a7d9765d29c08b623814"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T093855Z.csv",
+      "commit": "6b25e1101e1ccc4d5a9d6dbab2b7d3ee56e360c3",
+      "sha256": "a1d24694fa7f9a0dc7bbfea39794b9599b6b71a84df8ba60d9f7f70a44565964"
+    }
+  ],
+  "hypothesis": "Verify whether Week 8 Structural's slight change in archived moneyline scores over Day-0 comes from ordering games more effectively or from lower mean forecast bias. Test sensitivity to date weighting and single-date or franchise exclusion.",
+  "population": {
+    "first": "2026-11-29",
+    "last": "2026-12-01",
+    "games": 17,
+    "league_dates": 3,
+    "iso_weeks": 2,
+    "franchises": 30,
+    "home_wins": 8,
+    "nov29": 2,
+    "nov30": 6,
+    "dec1": 9,
+    "market": "ML binary home win, no handicap, official OT and NHL shootout final included.",
+    "new_observations": 0,
+    "overlap": "No games shared with the December 2–19 80-game panel. This moneyline set includes the same 16 physical games as the preceding puck-line audit plus the Minnesota–Anaheim game without an eligible puck-line pair. Do not combine different-market counts."
+  },
+  "models": {
+    "lead": "Week 8 Structural, archive label Legacy SegmentChampion (research)",
+    "comparator": "NHL-ML-DAY0-V1-2026-10-25, archive label Day-0 Champion",
+    "neutral_home_probability": 0.5,
+    "identity": "Join exact physical NHL ID, matchup, ML no-handicap contract, release and same preserved snapshot digest for both forecasts. Preserve archival labels; V15 excluded from moneyline.",
+    "chronology": "Original fixed snapshots were preserved before scheduled play on the three dates. Original forecast dispatch and feature or quote clocks not independently verified. Use pinned official finals from the two early archive receipts. No sealed outcomes opened."
+  },
+  "method": [
+    "Canonicalize all forecasts to home win and verify probability complements and zero ML push. Recompute Brier and natural log loss from the official winner, and reproduce both source score tables to 1e-12.",
+    "Decompose mean Brier into squared mean forecast-minus-observed bias and mean squared centered residual. Independently enumerate pairwise ranks among all games and report tie-aware AUC from the 72 observed winner–loser combinations. Score models using equal game weights, compare equal-date weighting and omit each date or all games of one franchise.",
+    "Use the neutral baseline only as a probability benchmark. No original eligible pricing effect, impact on returns or unseen prospective results inferred."
+  ],
+  "results": {
+    "total": {
+      "n": 17,
+      "home_wins": 8,
+      "day0": {
+        "brier": 0.2182301229863967,
+        "log_loss": 0.6272669003760584,
+        "mean_home": 0.5264412103645992,
+        "bias": 0.05585297507048159,
+        "bias_sq": 0.003119554824223838,
+        "residual_variance": 0.21511056816217294,
+        "auc": 0.7013888888888888
+      },
+      "week8": {
+        "brier": 0.21759241309605198,
+        "log_loss": 0.6275149020646561,
+        "mean_home": 0.5077330532953773,
+        "bias": 0.03714481800125968,
+        "bias_sq": 0.0013797375043467055,
+        "residual_variance": 0.2162126755917053,
+        "auc": 0.7013888888888888
+      },
+      "deltas": {
+        "brier": -0.0006377098903447287,
+        "log_loss": 0.0002480016885977321,
+        "mean_home": -0.01870815706922191,
+        "bias_sq": -0.0017398173198771327,
+        "residual_variance": 0.0011021074295323452,
+        "auc": 0
+      }
+    },
+    "byDate": {
+      "2026-11-29": {
+        "n": 2,
+        "home_wins": 2,
+        "day0": {
+          "brier": 0.25387082545895734,
+          "log_loss": 0.6939994099296192,
+          "mean_home": 0.541503455972571,
+          "bias": -0.458496544027429,
+          "bias_sq": 0.21021908088509614,
+          "residual_variance": 0.04365174457386118,
+          "auc": null
+        },
+        "week8": {
+          "brier": 0.3046563582426229,
+          "log_loss": 0.8164720883128416,
+          "mean_home": 0.4977718347949063,
+          "bias": -0.5022281652050937,
+          "bias_sq": 0.2522331299252749,
+          "residual_variance": 0.05242322831734793,
+          "auc": null
+        },
+        "deltas": {
+          "brier": 0.05078553278366554,
+          "log_loss": 0.1224726783832224,
+          "mean_home": -0.043731621177664715,
+          "bias_sq": 0.042014049040178775,
+          "residual_variance": 0.008771483743486748,
+          "auc": null
+        }
+      },
+      "2026-11-30": {
+        "n": 6,
+        "home_wins": 2,
+        "day0": {
+          "brier": 0.2624704659703849,
+          "log_loss": 0.7265697373779875,
+          "mean_home": 0.5192703095322267,
+          "bias": 0.18593697619889343,
+          "bias_sq": 0.034572559117987865,
+          "residual_variance": 0.227897906852397,
+          "auc": 0.625
+        },
+        "week8": {
+          "brier": 0.24740092163917182,
+          "log_loss": 0.6921540797605877,
+          "mean_home": 0.5088924350110912,
+          "bias": 0.17555910167775785,
+          "bias_sq": 0.030820998181901316,
+          "residual_variance": 0.21657992345727042,
+          "auc": 0.625
+        },
+        "deltas": {
+          "brier": -0.015069544331213103,
+          "log_loss": -0.03441565761739973,
+          "mean_home": -0.010377874521135588,
+          "bias_sq": -0.0037515609360865496,
+          "residual_variance": -0.011317983395126574,
+          "auc": 0
+        }
+      },
+      "2026-12-01": {
+        "n": 9,
+        "home_wins": 4,
+        "day0": {
+          "brier": 0.18081640489205783,
+          "log_loss": 0.546235562473981,
+          "mean_home": 0.5278746452288536,
+          "bias": 0.08343020078440921,
+          "bias_sq": 0.006960598402926836,
+          "residual_variance": 0.17385580648913096,
+          "auc": 0.825
+        },
+        "week8": {
+          "brier": 0.1783725307014008,
+          "log_loss": 0.5424316311011049,
+          "mean_home": 0.5091737362627838,
+          "bias": 0.06472929181833942,
+          "bias_sq": 0.004189881219303742,
+          "residual_variance": 0.17418264948209708,
+          "auc": 0.825
+        },
+        "deltas": {
+          "brier": -0.0024438741906570305,
+          "log_loss": -0.003803931372876046,
+          "mean_home": -0.018700908966069796,
+          "bias_sq": -0.002770717183623094,
+          "residual_variance": 0.00032684299296611985,
+          "auc": 0
+        }
+      }
+    },
+    "omitDate": {
+      "2026-11-29": {
+        "brier": -0.007494142246879415,
+        "log_loss": -0.016048621870685675,
+        "mean_home": -0.015371695188096113,
+        "bias_sq": -0.0035892005440323147,
+        "residual_variance": -0.0039049417028471645,
+        "auc": 0
+      },
+      "2026-11-30": {
+        "brier": 0.007234199804674324,
+        "log_loss": 0.019155452219141722,
+        "mean_home": -0.023251947549996155,
+        "bias_sq": 0.0012429518489837648,
+        "residual_variance": 0.005991247955690615,
+        "auc": 0
+      },
+      "2026-12-01": {
+        "brier": 0.0013942249475065727,
+        "log_loss": 0.004806426382755857,
+        "mean_home": -0.018716311185267953,
+        "bias_sq": -0.0005790991590019578,
+        "residual_variance": 0.0019733241065085783,
+        "auc": 0
+      }
+    },
+    "team_omissions": [
+      [
+        "ANA",
+        {
+          "brier": 0.0005309695682195748,
+          "log_loss": 0.002864188334145479,
+          "mean_home": -0.01823212439911359,
+          "bias_sq": -0.0009645027946256858,
+          "residual_variance": 0.0014954723628452793,
+          "auc": 0
+        }
+      ],
+      [
+        "BOS",
+        {
+          "brier": 0.00003138964783508391,
+          "log_loss": 0.0013416858254081676,
+          "mean_home": -0.01784616270657302,
+          "bias_sq": -0.0014446190694242652,
+          "residual_variance": 0.0014760087172594194,
+          "auc": 0
+        }
+      ],
+      [
+        "BUF",
+        {
+          "brier": -0.0006449613808500176,
+          "log_loss": 0.0003303288009114391,
+          "mean_home": -0.019916026750697924,
+          "bias_sq": -0.003019077425927035,
+          "residual_variance": 0.0023741160450770626,
+          "auc": 0
+        }
+      ],
+      [
+        "CAR",
+        {
+          "brier": 0.0005160359656827818,
+          "log_loss": 0.002974303396756417,
+          "mean_home": -0.018054276636104483,
+          "bias_sq": -0.0010451918979383628,
+          "residual_variance": 0.001561227863621173,
+          "auc": 0
+        }
+      ],
+      [
+        "CBJ",
+        {
+          "brier": -0.0007219173656723976,
+          "log_loss": 0.00017409259918998998,
+          "mean_home": -0.019918143455036175,
+          "bias_sq": -0.0006124553544794274,
+          "residual_variance": -0.00010946201119291232,
+          "auc": 0
+        }
+      ],
+      [
+        "CGY",
+        {
+          "brier": -0.00072220395991901,
+          "log_loss": 0.0001714605439767647,
+          "mean_home": -0.019915458428495403,
+          "bias_sq": -0.0005073239638000487,
+          "residual_variance": -0.00021487999611891073,
+          "auc": 0
+        }
+      ],
+      [
+        "CHI",
+        {
+          "brier": -0.0043621502208538165,
+          "log_loss": -0.008042183191428354,
+          "mean_home": -0.015374487840044582,
+          "bias_sq": -0.0015554780539978805,
+          "residual_variance": -0.0028066721668559558,
+          "auc": 0
+        }
+      ],
+      [
+        "COL",
+        {
+          "brier": 0.0008038888768857055,
+          "log_loss": 0.0032635675232106642,
+          "mean_home": -0.018212054192770832,
+          "bias_sq": -0.0007869805562106937,
+          "residual_variance": 0.0015908694330964424,
+          "auc": 0
+        }
+      ],
+      [
+        "DAL",
+        {
+          "brier": 0.00000680013061502005,
+          "log_loss": 0.001780969187521464,
+          "mean_home": -0.01888124718852424,
+          "bias_sq": -0.0010549474184170732,
+          "residual_variance": 0.0010617475490320716,
+          "auc": 0
+        }
+      ],
+      [
+        "DET",
+        {
+          "brier": -0.00072220395991901,
+          "log_loss": 0.0001714605439767647,
+          "mean_home": -0.019915458428495403,
+          "bias_sq": -0.0005073239638000487,
+          "residual_variance": -0.00021487999611891073,
+          "auc": 0
+        }
+      ],
+      [
+        "EDM",
+        {
+          "brier": -0.0006449613808500176,
+          "log_loss": 0.0003303288009114391,
+          "mean_home": -0.019916026750697924,
+          "bias_sq": -0.003019077425927035,
+          "residual_variance": 0.0023741160450770626,
+          "auc": 0
+        }
+      ],
+      [
+        "FLA",
+        {
+          "brier": 0.0007478194309547548,
+          "log_loss": 0.003173460092196212,
+          "mean_home": -0.01821614038197028,
+          "bias_sq": -0.0008230916256375048,
+          "residual_variance": 0.0015709110565921836,
+          "auc": 0
+        }
+      ],
+      [
+        "LAK",
+        {
+          "brier": -0.0025747335772012547,
+          "log_loss": -0.003610147381433726,
+          "mean_home": -0.01821614038197028,
+          "bias_sq": -0.00310010917338379,
+          "residual_variance": 0.0005253755961824869,
+          "auc": 0
+        }
+      ],
+      [
+        "MIN",
+        {
+          "brier": -0.005378945010878239,
+          "log_loss": -0.011135103361991305,
+          "mean_home": -0.015196744967748255,
+          "bias_sq": -0.0022744830913485206,
+          "residual_variance": -0.0031044619195296774,
+          "auc": 0
+        }
+      ],
+      [
+        "MTL",
+        {
+          "brier": 0.0002901692046589077,
+          "log_loss": 0.002199728246242705,
+          "mean_home": -0.020862489659305816,
+          "bias_sq": -0.0033423833279486864,
+          "residual_variance": 0.003632552532607608,
+          "auc": 0
+        }
+      ],
+      [
+        "NJD",
+        {
+          "brier": -0.0015067315597650233,
+          "log_loss": -0.001787893199194035,
+          "mean_home": -0.0184029567321346,
+          "bias_sq": -0.0024652070940633783,
+          "residual_variance": 0.000958475534298342,
+          "auc": 0
+        }
+      ],
+      [
+        "NSH",
+        {
+          "brier": 0.0006609084817870148,
+          "log_loss": 0.0030424938735564844,
+          "mean_home": -0.018222511723009593,
+          "bias_sq": -0.0008794295394339355,
+          "residual_variance": 0.0015403380212209161,
+          "auc": 0
+        }
+      ],
+      [
+        "NYI",
+        {
+          "brier": 0.0007478194309547548,
+          "log_loss": 0.003173460092196212,
+          "mean_home": -0.01821614038197028,
+          "bias_sq": -0.0008230916256375048,
+          "residual_variance": 0.0015709110565921836,
+          "auc": 0
+        }
+      ],
+      [
+        "NYR",
+        {
+          "brier": 0.0005160359656827818,
+          "log_loss": 0.002974303396756417,
+          "mean_home": -0.018054276636104483,
+          "bias_sq": -0.0010451918979383628,
+          "residual_variance": 0.001561227863621173,
+          "auc": 0
+        }
+      ],
+      [
+        "OTT",
+        {
+          "brier": 0.0006609084817870148,
+          "log_loss": 0.0030424938735564844,
+          "mean_home": -0.018222511723009593,
+          "bias_sq": -0.0008794295394339355,
+          "residual_variance": 0.0015403380212209161,
+          "auc": 0
+        }
+      ],
+      [
+        "PHI",
+        {
+          "brier": -0.0006437323970666098,
+          "log_loss": 0.0003324632615412382,
+          "mean_home": -0.01991661855551574,
+          "bias_sq": -0.003042322225544343,
+          "residual_variance": 0.002398589828477765,
+          "auc": 0
+        }
+      ],
+      [
+        "PIT",
+        {
+          "brier": -0.0007219173656723976,
+          "log_loss": 0.00017409259918998998,
+          "mean_home": -0.019918143455036175,
+          "bias_sq": -0.0006124553544794274,
+          "residual_variance": -0.00010946201119291232,
+          "auc": 0
+        }
+      ],
+      [
+        "SEA",
+        {
+          "brier": 0.00000680013061502005,
+          "log_loss": 0.001780969187521464,
+          "mean_home": -0.01888124718852424,
+          "bias_sq": -0.0010549474184170732,
+          "residual_variance": 0.0010617475490320716,
+          "auc": 0
+        }
+      ],
+      [
+        "SJS",
+        {
+          "brier": -0.0015067315597650233,
+          "log_loss": -0.001787893199194035,
+          "mean_home": -0.0184029567321346,
+          "bias_sq": -0.0024652070940633783,
+          "residual_variance": 0.000958475534298342,
+          "auc": 0
+        }
+      ],
+      [
+        "TOR",
+        {
+          "brier": -0.0006437323970666098,
+          "log_loss": 0.0003324632615412382,
+          "mean_home": -0.01991661855551574,
+          "bias_sq": -0.003042322225544343,
+          "residual_variance": 0.002398589828477765,
+          "auc": 0
+        }
+      ],
+      [
+        "UTA",
+        {
+          "brier": 0.0002901692046589077,
+          "log_loss": 0.002199728246242705,
+          "mean_home": -0.020862489659305816,
+          "bias_sq": -0.0033423833279486864,
+          "residual_variance": 0.003632552532607608,
+          "auc": 0
+        }
+      ],
+      [
+        "VAN",
+        {
+          "brier": -0.0022813122188342083,
+          "log_loss": -0.0039258063133512655,
+          "mean_home": -0.018031003274649737,
+          "bias_sq": -0.003082134646915314,
+          "residual_variance": 0.000800822428081216,
+          "auc": 0
+        }
+      ],
+      [
+        "VGK",
+        {
+          "brier": -0.0025747335772012547,
+          "log_loss": -0.003610147381433726,
+          "mean_home": -0.01821614038197028,
+          "bias_sq": -0.00310010917338379,
+          "residual_variance": 0.0005253755961824869,
+          "auc": 0
+        }
+      ],
+      [
+        "WPG",
+        {
+          "brier": 0.0014842146838674741,
+          "log_loss": 0.005763800994048163,
+          "mean_home": -0.018398758341891475,
+          "bias_sq": -0.00013681111474731853,
+          "residual_variance": 0.0016210257986147558,
+          "auc": 0
+        }
+      ],
+      [
+        "WSH",
+        {
+          "brier": -0.0013642691231167403,
+          "log_loss": -0.0016747063568762766,
+          "mean_home": -0.01838534222534266,
+          "bias_sq": -0.0023455051259601237,
+          "residual_variance": 0.0009812360028434441,
+          "auc": 0
+        }
+      ]
+    ],
+    "team_sign_flips": {
+      "brier": 14,
+      "log_loss": 8
+    },
+    "franchises": 30,
+    "date_equal_deltas": {
+      "brier": 0.011090704753931804,
+      "log_loss": 0.02808436313098221
+    },
+    "orientation_counts": {
+      "home": 34
+    },
+    "nov_reproduced": {
+      "n": 8,
+      "home_wins": 4,
+      "day0": {
+        "brier": 0.260320555842528,
+        "log_loss": 0.7184271555158954,
+        "mean_home": 0.5248285961423129,
+        "bias": 0.02482859614231292,
+        "bias_sq": 0.000616459186398076,
+        "residual_variance": 0.2597040966561299,
+        "auc": 0.5625
+      },
+      "week8": {
+        "brier": 0.2617147807900346,
+        "log_loss": 0.7232335818986513,
+        "mean_home": 0.506112284957045,
+        "bias": 0.006112284957044967,
+        "bias_sq": 0.00003736002739611819,
+        "residual_variance": 0.2616774207626385,
+        "auc": 0.5625
+      },
+      "deltas": {
+        "brier": 0.0013942249475065727,
+        "log_loss": 0.004806426382755857,
+        "mean_home": -0.018716311185267953,
+        "bias_sq": -0.0005790991590019578,
+        "residual_variance": 0.0019733241065085783,
+        "auc": 0
+      }
+    },
+    "dec_reproduced": {
+      "n": 9,
+      "home_wins": 4,
+      "day0": {
+        "brier": 0.18081640489205783,
+        "log_loss": 0.546235562473981,
+        "mean_home": 0.5278746452288536,
+        "bias": 0.08343020078440921,
+        "bias_sq": 0.006960598402926836,
+        "residual_variance": 0.17385580648913096,
+        "auc": 0.825
+      },
+      "week8": {
+        "brier": 0.1783725307014008,
+        "log_loss": 0.5424316311011049,
+        "mean_home": 0.5091737362627838,
+        "bias": 0.06472929181833942,
+        "bias_sq": 0.004189881219303742,
+        "residual_variance": 0.17418264948209708,
+        "auc": 0.825
+      },
+      "deltas": {
+        "brier": -0.0024438741906570305,
+        "log_loss": -0.003803931372876046,
+        "mean_home": -0.018700908966069796,
+        "bias_sq": -0.002770717183623094,
+        "residual_variance": 0.00032684299296611985,
+        "auc": 0
+      }
+    },
+    "baseline_50": {
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453
+    },
+    "matches": [
+      {
+        "game_id": "2026020428",
+        "date": "2026-11-29",
+        "away": "MIN",
+        "home": "CHI",
+        "home_won": 1,
+        "final": [
+          2,
+          3
+        ],
+        "snapshot_sha256": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196",
+        "scheduled_utc": "2026-11-29T19:00:00Z",
+        "p_home": [
+          0.3325734567530688,
+          0.2688106408834752
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020428.HTM"
+      },
+      {
+        "game_id": "2026020429",
+        "date": "2026-11-29",
+        "away": "VAN",
+        "home": "BOS",
+        "home_won": 1,
+        "final": [
+          3,
+          4
+        ],
+        "snapshot_sha256": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196",
+        "scheduled_utc": "2026-11-29T22:00:00Z",
+        "p_home": [
+          0.7504334551920732,
+          0.7267330287063373
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020429.HTM"
+      },
+      {
+        "game_id": "2026020430",
+        "date": "2026-11-30",
+        "away": "OTT",
+        "home": "NSH",
+        "home_won": 0,
+        "final": [
+          3,
+          2
+        ],
+        "snapshot_sha256": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "scheduled_utc": "2026-11-30T18:00:00Z",
+        "p_home": [
+          0.4176355989242089,
+          0.3911571163155926
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020430.HTM"
+      },
+      {
+        "game_id": "2026020431",
+        "date": "2026-11-30",
+        "away": "CAR",
+        "home": "NYR",
+        "home_won": 0,
+        "final": [
+          5,
+          0
+        ],
+        "snapshot_sha256": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "scheduled_utc": "2026-12-01T00:00:00Z",
+        "p_home": [
+          0.34193314808008,
+          0.3127629040809809
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020431.HTM"
+      },
+      {
+        "game_id": "2026020432",
+        "date": "2026-11-30",
+        "away": "CBJ",
+        "home": "PIT",
+        "home_won": 0,
+        "final": [
+          5,
+          3
+        ],
+        "snapshot_sha256": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "scheduled_utc": "2026-12-01T00:00:00Z",
+        "p_home": [
+          0.5441664965625019,
+          0.5448181216663085
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020432.HTM"
+      },
+      {
+        "game_id": "2026020433",
+        "date": "2026-11-30",
+        "away": "PHI",
+        "home": "TOR",
+        "home_won": 1,
+        "final": [
+          2,
+          3
+        ],
+        "snapshot_sha256": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "scheduled_utc": "2026-12-01T00:30:00Z",
+        "p_home": [
+          0.5681440329097249,
+          0.5687712596212058
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020433.HTM"
+      },
+      {
+        "game_id": "2026020434",
+        "date": "2026-11-30",
+        "away": "CHI",
+        "home": "WPG",
+        "home_won": 0,
+        "final": [
+          3,
+          2
+        ],
+        "snapshot_sha256": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "scheduled_utc": "2026-12-01T00:30:00Z",
+        "p_home": [
+          0.7428234018202223,
+          0.7191648651137148
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020434.HTM"
+      },
+      {
+        "game_id": "2026020435",
+        "date": "2026-11-30",
+        "away": "MTL",
+        "home": "UTA",
+        "home_won": 1,
+        "final": [
+          0,
+          1
+        ],
+        "snapshot_sha256": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "scheduled_utc": "2026-12-01T02:30:00Z",
+        "p_home": [
+          0.5009191788966227,
+          0.5166803432687448
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020435.HTM"
+      },
+      {
+        "game_id": "2026020436",
+        "date": "2026-12-01",
+        "away": "CGY",
+        "home": "DET",
+        "home_won": 0,
+        "final": [
+          3,
+          1
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T00:00:00Z",
+        "p_home": [
+          0.586385882569526,
+          0.586994547248682
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020436.HTM"
+      },
+      {
+        "game_id": "2026020437",
+        "date": "2026-12-01",
+        "away": "SJS",
+        "home": "NJD",
+        "home_won": 1,
+        "final": [
+          2,
+          5
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T00:30:00Z",
+        "p_home": [
+          0.7306199576714172,
+          0.7070285952088002
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020437.HTM"
+      },
+      {
+        "game_id": "2026020438",
+        "date": "2026-12-01",
+        "away": "FLA",
+        "home": "NYI",
+        "home_won": 0,
+        "final": [
+          6,
+          3
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T00:00:00Z",
+        "p_home": [
+          0.44229350737420936,
+          0.4157130833089614
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020438.HTM"
+      },
+      {
+        "game_id": "2026020439",
+        "date": "2026-12-01",
+        "away": "VAN",
+        "home": "WSH",
+        "home_won": 1,
+        "final": [
+          0,
+          3
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T00:00:00Z",
+        "p_home": [
+          0.7818199742003292,
+          0.757946779629041
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020439.HTM"
+      },
+      {
+        "game_id": "2026020440",
+        "date": "2026-12-01",
+        "away": "COL",
+        "home": "BOS",
+        "home_won": 0,
+        "final": [
+          6,
+          3
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T01:00:00Z",
+        "p_home": [
+          0.4581075845936874,
+          0.4314617815012479
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020440.HTM"
+      },
+      {
+        "game_id": "2026020441",
+        "date": "2026-12-01",
+        "away": "BUF",
+        "home": "EDM",
+        "home_won": 1,
+        "final": [
+          2,
+          3
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T01:00:00Z",
+        "p_home": [
+          0.577449578188012,
+          0.5780673360224067
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020441.HTM"
+      },
+      {
+        "game_id": "2026020442",
+        "date": "2026-12-01",
+        "away": "DAL",
+        "home": "SEA",
+        "home_won": 0,
+        "final": [
+          4,
+          2
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T02:40:00Z",
+        "p_home": [
+          0.3514685077788562,
+          0.33552979261847216
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020442.HTM"
+      },
+      {
+        "game_id": "2026020443",
+        "date": "2026-12-01",
+        "away": "MIN",
+        "home": "ANA",
+        "home_won": 0,
+        "final": [
+          5,
+          4
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T03:00:00Z",
+        "p_home": [
+          0.3804333073094365,
+          0.3541086275184814
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020443.HTM"
+      },
+      {
+        "game_id": "2026020444",
+        "date": "2026-12-01",
+        "away": "VGK",
+        "home": "LAK",
+        "home_won": 1,
+        "final": [
+          3,
+          4
+        ],
+        "snapshot_sha256": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "scheduled_utc": "2026-12-02T03:00:00Z",
+        "p_home": [
+          0.44229350737420936,
+          0.4157130833089614
+        ],
+        "raw_orientation": [
+          "home",
+          "home"
+        ],
+        "source_final": "https://www.nhl.com/scores/htmlreports/20262027/GS020444.HTM"
+      }
+    ]
+  },
+  "rank_check": {
+    "win_loss_pairs": 72,
+    "rank_direction_changes": 0,
+    "day0_right": 50,
+    "week8_right": 50,
+    "ties": [
+      1,
+      1
+    ],
+    "winner_bucket_change": 0,
+    "full_rank_swaps": 0
+  },
+  "validation": {
+    "reproduced_Brier_and_log_loss_by_archive": true,
+    "verified_outside_original_80_date_window": true,
+    "exact_snapshot_and_release_match": true,
+    "zero_moves_across_50_percent_on_all_games": true,
+    "no_new_games": true
+  },
+  "decision": "Week 8 reduces game-weighted Brier by 0.000638 and raises natural log loss by 0.000248. Both models rank all 17 probabilities in the same order and have AUC 0.701389. Lower squared mean bias of 0.001740 is offset by higher centered residual variance of 0.001102. With equal date weights Week 8 trails on both scores. Three dates supply only descriptive evidence and no release decision.",
+  "plan": {
+    "A3_11": "11/11 December 29 frozen publisher pairs pending verified official finals and same-date actual starts. Retain the original versions, 50% benchmark and later-edition sensitivity.",
+    "A3_12": "December 29 native 0/11 at 03:39:04 CT. Earliest starts 18 CT. 5/41 through December 28, four at 6.5. Dec 15–16 original forecasts and exact Dec 21 feature bytes remain missing. Sealed January 17 and February 14 endpoints remain intact; previously named Dec 21 IDs are resolved.",
+    "A4": "Approval, exposure, timing and independent verification outstanding.",
+    "A5": "Dated original registry and dispatch rules and contemporaneous issuance outstanding."
+  },
+  "next": "Verify newly available same-line native evidence before each scheduled start. Maintain the existing Week 8 research comparison lead. Resume original output recovery upon new sources and grade the complete external slate only after official adjudication."
+}
