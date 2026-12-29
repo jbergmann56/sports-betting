@@ -1,0 +1,164 @@
+{
+  "baseline_head": "7a2c666371a5a64f709604599d2a6cf77337e76b",
+  "night_date": "2026-12-28",
+  "checkpoint": "2026-12-29 03:00 America/Chicago",
+  "scope": "Only eleven reference-only forecasts at02:00 plus unmatched +7 UTSA record; prior two primary checks not repeated",
+  "checks": [
+    {
+      "game_key": "2024|13|North Texas|UTSA",
+      "away": "North Texas",
+      "home": "UTSA",
+      "away_score": 27,
+      "home_score": 48,
+      "archived_source_url": "https://meangreensports.com/news/2024/11/16/football-unt-falls-at-utsa-despite-big-effort-from-porter",
+      "checked_source_url": "https://meangreensports.com/news/2024/11/16/football-unt-falls-at-utsa-despite-big-effort-from-porter",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    },
+    {
+      "game_key": "2024|13|Hawaii|Utah State",
+      "away": "Hawaii",
+      "home": "Utah State",
+      "away_score": 10,
+      "home_score": 55,
+      "archived_source_url": "https://utahstateaggies.com/news/2024/11/16/football-utah-state-shines-in-all-three-facets-in-55-10-home-win-against-hawai-i.aspx",
+      "checked_source_url": "https://utahstateaggies.com/news/2024/11/16/football-utah-state-shines-in-all-three-facets-in-55-10-home-win-against-hawai-i.aspx",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    },
+    {
+      "game_key": "2024|13|Syracuse|California",
+      "away": "Syracuse",
+      "home": "California",
+      "away_score": 33,
+      "home_score": 25,
+      "archived_source_url": "https://cuse.com/sports/football/schedule/text/2024",
+      "checked_source_url": "https://cuse.com/news/2024/11/16/football-fast-start-propels-cuse-to-win-at-cal",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    },
+    {
+      "game_key": "2024|13|Oregon State|Air Force",
+      "away": "Oregon State",
+      "home": "Air Force",
+      "away_score": 0,
+      "home_score": 28,
+      "archived_source_url": "https://goairforcefalcons.com/news/2024/11/16/football-air-force-shuts-out-oregon-state-28-0",
+      "checked_source_url": "https://goairforcefalcons.com/news/2024/11/16/football-air-force-shuts-out-oregon-state-28-0",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    },
+    {
+      "game_key": "2024|13|Arizona State|Kansas State",
+      "away": "Arizona State",
+      "home": "Kansas State",
+      "away_score": 24,
+      "home_score": 14,
+      "archived_source_url": "https://www.kstatesports.com/news/2024/11/16/football-20-19-k-states-rally-falls-short-to-arizona-state-24-14",
+      "checked_source_url": "https://www.kstatesports.com/news/2024/11/16/football-20-19-k-states-rally-falls-short-to-arizona-state-24-14",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    },
+    {
+      "game_key": "2024|13|Washington State|New Mexico",
+      "away": "Washington State",
+      "home": "New Mexico",
+      "away_score": 35,
+      "home_score": 38,
+      "archived_source_url": "https://golobos.com/news/2024/11/16/lobos-shock-no-19-18-washington-state-38-35",
+      "checked_source_url": "https://golobos.com/news/2024/11/16/lobos-shock-no-19-18-washington-state-38-35",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    },
+    {
+      "game_key": "2024|14|Air Force|Nevada",
+      "away": "Air Force",
+      "home": "Nevada",
+      "away_score": 22,
+      "home_score": 19,
+      "archived_source_url": "https://goairforcefalcons.com/news/2024/11/24/football-air-force-grinds-out-21-19-road-win-at-nevada",
+      "checked_source_url": "https://goairforcefalcons.com/news/2024/11/24/football-air-force-grinds-out-21-19-road-win-at-nevada",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    },
+    {
+      "game_key": "2024|15|UTSA|Army",
+      "away": "UTSA",
+      "home": "Army",
+      "away_score": 24,
+      "home_score": 29,
+      "archived_source_url": "https://goarmywestpoint.com/news/2024/11/30/football-25-army-defeats-utsa-29-24-to-finish-8-0-in-aac-play-will-host-aac-championship-game-vs-tulane",
+      "checked_source_url": "https://goarmywestpoint.com/sports/football/stats/2024/utsa/boxscore/15156",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    },
+    {
+      "game_key": "2024|15|Wyoming|Washington State",
+      "away": "Wyoming",
+      "home": "Washington State",
+      "away_score": 15,
+      "home_score": 14,
+      "archived_source_url": "https://gowyo.com/news/2024/11/30/football-cowboys-take-down-cougars-with-late-score-15-14.aspx",
+      "checked_source_url": "https://gowyo.com/news/2024/11/30/football-cowboys-take-down-cougars-with-late-score-15-14",
+      "status": "PRIMARY_SCORE_AGREES",
+      "check_date_chicago": "2026-12-29",
+      "source_body_hash": null
+    }
+  ],
+  "forecast_records_primary_checked_now": 12,
+  "unique_game_keys_primary_checked_now": 9,
+  "earlier_reference_records_with_blank_original_date": 8,
+  "mismatch": {
+    "game_key": "2024|15|UTSA|Army",
+    "original_forecast_line": 7,
+    "original_source_lines": [
+      6.5,
+      7
+    ],
+    "original_source_date": "11/30/2024",
+    "october_audit_line": 6.5,
+    "source_feature_line": 6.5,
+    "away_score": 24,
+    "home_score": 29,
+    "margin_at_original_line": 2,
+    "status": "PRIMARY_SCORE_LINKED_ORIGINAL_LINE",
+    "audit_exact_line_status": "STILL_UNMATCHED",
+    "archived_grade": "WIN",
+    "verified_grade": "WIN",
+    "line_changed": false
+  },
+  "retrieval_gaps": [
+    {
+      "source_url": "https://cuse.com/sports/football/schedule/text/2024",
+      "result": "Returned unrelated Iowa State schedule",
+      "recovery": "Official Syracuse November16 recap"
+    },
+    {
+      "source_url": "https://goarmywestpoint.com/news/2024/11/30/football-25-army-defeats-utsa-29-24-to-finish-8-0-in-aac-play-will-host-aac-championship-game-vs-tulane",
+      "result": "Initial open succeeded, subsequent find/open inaccessible",
+      "recovery": "Official Army boxscore15156"
+    },
+    {
+      "source_url": "https://goairforcefalcons.com/news/2024/11/24/football-air-force-grinds-out-21-19-road-win-at-nevada",
+      "result": "URL slug says21-19; fetched headline and article say22-19",
+      "recovery": "Used fetched article final22-19"
+    }
+  ],
+  "earlier_retrospective_score_or_fixture_records": 1796,
+  "october_audit_reference_records": 13,
+  "new_original_line_primary_record": 1,
+  "total_records_with_some_score_evidence": 1810,
+  "total_distinct_forecast_records": 1939,
+  "unlinked_forecasts": 129,
+  "nov2024_pregame_status": "UNVERIFIED",
+  "training_membership": "UNVERIFIED",
+  "source_bodies_persisted": false
+}
