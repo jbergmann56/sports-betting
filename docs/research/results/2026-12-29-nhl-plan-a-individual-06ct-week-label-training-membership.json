@@ -1,0 +1,343 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:37:44.811Z",
+  "type": "A3.12 supplemental week provenance and cross-release training membership check.",
+  "verified_head_before": "bac226b6593fece8c458e89194f51b8fc6d3360f",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 127,
+  "reference_heads": {
+    "PR80": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Determine whether the focused workbook week exceptions or a blanket elapsed-week substitution would reach actual frozen Day-0 totals and V15 Count V6 training rows. Preserve original labels, timing exclusions and prospective endpoints.",
+  "data": [
+    {
+      "commit": "bac226b6593fece8c458e89194f51b8fc6d3360f",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-native-11-pregame-readback.json",
+      "sha256": "98cc3ec5a9cc96290fbaa3af4fbab55255d7920f5086ae76536bda6c79da8454"
+    },
+    {
+      "commit": "bac226b6593fece8c458e89194f51b8fc6d3360f",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "bac226b6593fece8c458e89194f51b8fc6d3360f",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "bac226b6593fece8c458e89194f51b8fc6d3360f",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "bac226b6593fece8c458e89194f51b8fc6d3360f",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "bac226b6593fece8c458e89194f51b8fc6d3360f",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/decisions/2026-12-29-nhl-original-training-sources.md",
+      "sha256": "96ef8ba159b6ae4cd1763490b077b0dd7f1633b0cd1c02543352c207daba4fde"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "a892404927a2ffd5568613b5414358df916406b405e5ef86f4053e0e61c61033"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/decisions/2026-12-29-nhl-week-source.md",
+      "sha256": "2cd725dca689544c07ecc966d513d4922e10ee4b408bdac241b3aa81d3e38fbd"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "sha256": "4803d3b96300119621fdfc21999b3b42badc344ff5368001473483246ca2301b"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/reproduction/nhl-2026-12-04/week_source_cells.csv",
+      "sha256": "ff39400f761a2e444c2a3c7e4a682bba53381cf69007a05374d21a452fc9532f"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/reproduction/nhl-2026-12-04/week_source_phase.csv",
+      "sha256": "3f257b542fb2d45da3b3e0a237f79f38c7f7c992f8394c449f3aa64900cf78e8"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-totals-attribution.md",
+      "sha256": "6b01fc64e90c7e00d74bbe68139d746fceaca792ac752fa5a8a50a54249012b4"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/decisions/2026-12-29-nhl-v3-training-sensitivity.md",
+      "sha256": "28c0f8b61137c831bf284d953c0606c09f87e3c915091c64f60511460a597554"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/reproduction/nhl-2026-12-04/structural_anchor_folds.csv",
+      "sha256": "ffa82eea3908c5c3224fdf79b9ddb9e0bb83999b0cc679b3a6661e44ba02d66e"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_training.csv",
+      "sha256": "e2c0b282303aa3416d9e057cc7e4826b2cf9dc96b3b567f994cfb9294de7d753"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_training.py",
+      "sha256": "6648d332d21aaa27316c2bd9bfefb0bf9d0a3fe0df3e2a1fe40ca4338cef8dcb"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_training_window.py",
+      "sha256": "ea495d58f13fc451c6a2a63655cfd27ede78a1fae775f8739ae016994abd6b36"
+    },
+    {
+      "commit": "a4d596c481b36e5bcaede30e872bed15a3e65a24",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    }
+  ],
+  "release_ids": [
+    "NHL-OU-DAY0-V1-2026-10-25",
+    "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+  ],
+  "interpretation": "Week 8 Structural remains the regular-season Week 8+ lead. The comparison here concerns archived original labels versus a hypothetical switch to elapsed weeks. It does not fit a model or compare validation scores.",
+  "source_populations": {
+    "V15": "5,599 V13 master rows, 2021-10-12 through 2025-06-17, 351 playoffs. Replay membership includes the original 2025 holdout-labelled rows. The 952 games in season end 2021 are outside this direct Count V6 membership.",
+    "Day0": "1,635 totals controls, 2021-10-12 through 2024-10-23, all in the V15 fit membership by game ID and date. Preserve existing role and no independently verified capture for the matched source rows.",
+    "focused": "151 workbook cell records, 149 distinct game IDs, 139 regular and ten playoff games, all in season end 2022.",
+    "broad": "370 distinct phase-changing games, season ends 2021–23. Disjoint from the focused set."
+  },
+  "method": "Join four immutable ledgers by physical NHL ID, date where available, and season or game type where present. Deduplicate two repeated workbook cells by their consistent game ID and mapping. Apply the Count V6 feature definition analysis_week <= 7 to original and alternative labels. Count direct hit membership without changing lines, controls, model roles, segment labels, parameters or history. Count archival line bands only after joining daylight control rows. No odds were used.",
+  "findings": {
+    "checks": [
+      "Counts 5599 V15, 1635 Day-0 controls, 370 disjoint phase transitions and 149 distinct focused IDs.",
+      "All 1,635 Day-0 totals control IDs and dates match the V15 replay ledger. All 149 focused IDs match V15 dates and official phase.",
+      "Every broad-ledger row flips the early flag by the archived feature definition. None of 149 focused IDs does.",
+      "Line band and clock are descriptive archive fields. No performance, price or profits computed."
+    ],
+    "focused": {
+      "n": 149,
+      "v15": 149,
+      "day0_totals_controls": 138,
+      "v15_seasonal_candidate": 0,
+      "v15_market_class": {
+        "hybrid": 1,
+        "observed": 148
+      },
+      "v15_imputed": 0,
+      "v15_dates": [
+        "2022-02-02",
+        "2022-06-26"
+      ],
+      "day0_bands": {
+        "high_ge6.5": 49,
+        "low_le5.5": 27,
+        "six": 62
+      },
+      "day0_clock_classes": {
+        "capture_time_unknown": 138
+      }
+    },
+    "broad": {
+      "n": 370,
+      "v15": 31,
+      "day0_totals_controls": 31,
+      "v15_seasonal_candidate": 21,
+      "v15_market_class": {
+        "observed": 31
+      },
+      "v15_imputed": 0,
+      "v15_dates": [
+        "2021-11-28",
+        "2022-11-26"
+      ],
+      "day0_bands": {
+        "high_ge6.5": 8,
+        "low_le5.5": 9,
+        "six": 14
+      },
+      "day0_clock_classes": {
+        "capture_time_unknown": 31
+      }
+    },
+    "broad_by_season": {
+      "2021": {
+        "n": 339,
+        "v15": 0,
+        "day0_totals_controls": 0,
+        "v15_seasonal_candidate": 0,
+        "v15_market_class": {},
+        "v15_imputed": 0,
+        "v15_dates": null,
+        "day0_bands": {},
+        "day0_clock_classes": {},
+        "phase_transitions": {
+          "Weeks 1-7 → Week 8+ regular": 339
+        }
+      },
+      "2022": {
+        "n": 10,
+        "v15": 10,
+        "day0_totals_controls": 10,
+        "v15_seasonal_candidate": 0,
+        "v15_market_class": {
+          "observed": 10
+        },
+        "v15_imputed": 0,
+        "v15_dates": [
+          "2021-11-28",
+          "2021-11-29"
+        ],
+        "day0_bands": {
+          "low_le5.5": 9,
+          "six": 1
+        },
+        "day0_clock_classes": {
+          "capture_time_unknown": 10
+        },
+        "phase_transitions": {
+          "Week 8+ regular → Weeks 1-7": 10
+        }
+      },
+      "2023": {
+        "n": 21,
+        "v15": 21,
+        "day0_totals_controls": 21,
+        "v15_seasonal_candidate": 21,
+        "v15_market_class": {
+          "observed": 21
+        },
+        "v15_imputed": 0,
+        "v15_dates": [
+          "2022-11-25",
+          "2022-11-26"
+        ],
+        "day0_bands": {
+          "high_ge6.5": 8,
+          "six": 13
+        },
+        "day0_clock_classes": {
+          "capture_time_unknown": 21
+        },
+        "phase_transitions": {
+          "Weeks 1-7 → Week 8+ regular": 21
+        }
+      }
+    },
+    "chronology": {
+      "original_overlap_playoff_2024": 25,
+      "adaptive_conflict_training_games": 149,
+      "focused_early_flags_changed": 0,
+      "focused_playoff_flags_changed": 0,
+      "focus_types": {
+        "P": 10,
+        "R": 139
+      }
+    }
+  },
+  "summary": [
+    "The 149 focused chronology exceptions match 149 Count V6 fit games and 138 Day-0 total control rows. No early flag or playoff phase flips under the focused alternative. Adaptive timing exclusions remain in place because that model batches by label and needs prior outcomes available at block start.",
+    "A blanket substitution flips the early flag for 31 of 5,599 Count V6 games and intersects 31 of 1,635 Day-0 totals controls. Ten 2021–22 rows would become early and 21 2022–23 rows would become late under the replacement. The remaining 339 phase changes are in 2020–21 outside these direct training memberships. They are not excluded from every other feature or model history.",
+    "All 31 intersecting Day-0 control rows lack verified market capture time. Twenty-one are marked on the separate V15 seasonal candidate ledger, whose own early-day definition and parameters were not recomputed.",
+    "Original 2025 labels and contemporary Week 8 comparison remain unchanged. No evidence here of an improvement, release parity change, pricing performance, cash return or native outcome result."
+  ],
+  "native_update": {
+    "remote_date_utc": "2026-12-29T13:27:28Z",
+    "origin": "GitHub HTTP 200 receipt recorded by #80 at source commit 082287838b6df9393cb871a14d10c90af6a7243e",
+    "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8",
+    "length_bytes": 9874,
+    "seconds_before_first_start": 37952,
+    "receipt_clock_validation": "Same native bytes at #80 current head. Independent earlier receipt supersedes the 13:29 conservative bound while local processing clocks remain distinct.",
+    "coverage": {
+      "Dec29_frozen": [
+        11,
+        11
+      ],
+      "Dec29_fixed65": 6,
+      "Dec21_through28_frozen": [
+        5,
+        41
+      ],
+      "Dec21_through28_fixed65": 4,
+      "through_Dec29_frozen_pending_dispositions": [
+        16,
+        52
+      ],
+      "through_Dec29_fixed65_pending_dispositions": 10,
+      "ordered_occupied_weeks_pending": [
+        2,
+        4
+      ],
+      "exact65_occupied_weeks_pending": [
+        2,
+        8
+      ],
+      "newly_adjudicated": 0,
+      "graded": 0
+    },
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "actual_start_and_settlement": "pending"
+  },
+  "test_and_limits": "Unique join counts and all matched dates/type checks verified. All 1,635 Day-0 totals IDs and dates reconcile, focused and broad sets are disjoint, and every broad phase row actually crosses the archival early indicator. No original model binaries were refit. The earlier independent remote upload for all 11 was verified by reading the exact committed bytes. Prior #99 commit passed both workflow checks.",
+  "plan": {
+    "A3_checklist": [
+      {
+        "item": "Forecast comparison for the frozen releases",
+        "status": "Retrospective synthesis complete for available matches. Prospective validation open.",
+        "readout": "Day-0 ML/PL/OU V1 versus Week 8 Structural as the regular-season Week 8+ lead. V15 Conditional Count V6 for totals only. Exact-line push and conditional splits in the prior 23 CT references and supplement. Keep 35 games matched over five dates, overlapping 65-game ordered sample and 88 descriptive history separate. Require timestamped, release-specific original matches to extend.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+        "completion_gate": "Original immutable pregame vectors, exact release, timing, contract and final for independent comparisons. December 15–16 Week 8 and December 21 native feature hashes outstanding."
+      },
+      {
+        "item": "Seasonal weights, recency and calibration",
+        "status": "Two reproducible day-50+ sensitivity studies complete",
+        "readout": "Same 2,937 games from 2023–24 through 2025–26. Home-win Brier improvement from prior-season strength 0.000780 pooled, with a reversal in 2025–26. Home margin by two improvement 0.000596, same sign all three folds. No clear totals shift. Generalization uncertain. Original Week 8 and archive labels preserved.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-seasonal-anchor-selected-market.json",
+        "completion_gate": "Verified retrospective day-50+ research and quote-clock diagnostics done. Cross-season score reversal remains part of the evidence. Any release change requires independent data."
+      },
+      {
+        "item": "External benchmarks",
+        "status": "Dec 26–28 ML closed 25 of 25. Dec 29 enrollment open.",
+        "readout": "Earlier 22-game native/external comparison restricted to matched ML data. External total-goal projection comparison available as point MAE. Matched publisher PL and exact-total probability vectors unavailable for this panel. The 26 November benchmark rows are a separate unverified-issuance archive.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+        "completion_gate": "Verify December 29 actual starts and official finals against frozen publisher snapshots. Earlier 25 games complete."
+      },
+      {
+        "item": "Prospective native, ordered totals and 6.5",
+        "status": "Open and sealed",
+        "readout": "Dec 21–28 native coverage 5/41, four at 6.5. January 17 ordered Day-0/V15 window and February 14 exact-6.5 window. Later closure and original versioned evidence required. Apply protocol sparse-window rules. No new scoring.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-closure-coverage.json",
+        "completion_gate": "Close on fixed endpoint dates and apply the original coverage and sparse-study rules. Distinct from proving a model advantage."
+      },
+      {
+        "item": "Research disposition",
+        "status": "Retain existing comparison lead. A3 evidence gates open.",
+        "readout": "Independent holdout, original exact-line forecast timestamps and actual market cutoffs remain needed for a new release decision. The #80 source audit reinforces blocking worksheet-derived puck-line quotes for pricing evaluation.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-ordered-score-sensitivity.json",
+        "completion_gate": "Current lead applies. Independent endpoint results and reproducibility gates govern any future decision."
+      }
+    ],
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed.",
+    "A3_update": "Holdout continues with 11/11 December 29 frozen pairs, 16 total frozen candidates with 10 at exact 6.5. Zero new native games or grades in this supplement. Prior #99 close resolves December 21 requested IDs for external ML, while their native totals remain sealed. Fixed Jan 17 and Feb 14 endpoints."
+  },
+  "next": "Verify December 29 actual starts and eventual matching settlement when admissible. Continue missing original December 15–16 Week 8 forecasts and December 21 feature bytes only when changed evidence appears. Await eligible external finals and preserve the native seals.",
+  "unavailable": "Calibration, forecast scores, return and cash metrics unavailable for native study. This run adds archival input counts only."
+}
