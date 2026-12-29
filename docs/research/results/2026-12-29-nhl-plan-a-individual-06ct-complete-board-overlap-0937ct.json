@@ -1,0 +1,552 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:37:17.930Z",
+  "type": "Closing-slot A3 complete-board overlap supplement. Individual-game scoring only. Keep scheduled slot count unchanged.",
+  "verified_head_before": "e1eb0e3366ee8f15d177bf803a8241093cfd4942",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 149,
+  "reference_heads": {
+    "PR80": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "e1eb0e3366ee8f15d177bf803a8241093cfd4942",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "e1eb0e3366ee8f15d177bf803a8241093cfd4942",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "e1eb0e3366ee8f15d177bf803a8241093cfd4942",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-closure-wait-0932ct.json",
+      "commit": "e1eb0e3366ee8f15d177bf803a8241093cfd4942",
+      "sha256": "c5197b96f1dfa5db401c50b37aeb1dc68933f8d0cfddb7ef2e69a20540092925"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-quote-date-coverage-0924ct.json",
+      "commit": "e1eb0e3366ee8f15d177bf803a8241093cfd4942",
+      "sha256": "a51f15480977d6384c22c1233f0254e01e02825a3f159b23e66e69d7cceeb252"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-lines-results.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "5f55bd89fb56222af7d3a18be36342cd72bfde2e77478caafe4519f524b70972"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-lines-protocol.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "2068c513a454b85257261f2157dc4662f4577203d6bee4f7bed0579b261ec6c9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_lines_forecasts.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "5fc9f6423d79683fe1200e9e7f0aa90bb6019af8ccdeed6a977ade8ec1acc2dd"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T151923Z.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "868da3da41ee247363655cc15023fa02b0cec14cdab1233e8c6ef1afb9050a33"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_lines_metrics.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "a8d0fd0f440da7e879d11e85fb9493147d1c24be55f62465f650ac7a7f6f1f14"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_lines_tests.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "55c9a27b8bcbe5ab312dfa538d4d9436bb212414f4103021fb452102c010976c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "e9a12c1ba0be98bb309c2f5b7ca7f02811482dbe6cefbd429f2604185e100e2b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_ratio_quotes.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "e0309bd3235b8631bedc0f9dc70a444f9dfd9ac2c388a3228ae5dd253797c757"
+    }
+  ],
+  "objective": "Determine whether the new complete-pregame-board filter creates independent A3 evidence, and whether the historical offset model's conditional Over log loss differs from the same-line no-vig market across games and league dates.",
+  "identity": {
+    "retrospective_baseline": "Normalized original Bovada Over/Under probabilities for the matched exact total and NHL-COUNT-TIE-OFFSET-v1 as model comparator",
+    "candidate": "NHL-COUNT-MEAN-RATIO-v1",
+    "training": "1,400 preceding-season games per correction, cutoffs 2023-06-14T02:56:00Z and 2024-06-25T02:54:00Z. Both precede their evaluation seasons. The historical 2024–25 holdout has already been examined. Week 8 Structural remains the lead for regular season Week 8+ frozen-release comparisons, Day-0 comparator and V15 game totals only."
+  },
+  "population": {
+    "reference_dates": 678,
+    "reference_games": 4198,
+    "any_archived_date": 47,
+    "complete_before_first_start_and_inputs_ready_dates": 23,
+    "covered_games": 130,
+    "exclude_training_only_games": 4,
+    "old": 163,
+    "complete": 126,
+    "exact_game_line_overlap": 126,
+    "exact_original_snapshot_overlap": 125,
+    "new_physical_games": 0,
+    "pushes": 5,
+    "decisions": 121,
+    "dates": 21,
+    "removed_previous_selection": 37,
+    "timing": {
+      "game_first": "2023-11-28",
+      "game_last": "2025-06-04",
+      "capture_first": "20231128232753",
+      "capture_last": "20250531173838",
+      "lead_min": 1009,
+      "lead_max": 368482,
+      "issuance": [
+        "UNVERIFIED"
+      ],
+      "roles": [
+        "development",
+        "holdout_2025"
+      ],
+      "response_count": 20
+    },
+    "quote_rule": "Require the latest single complete captured response ahead of every scheduled, reported and bookmaker start, then require required team and league history ready at that capture. An entire date is excluded when one game fails. Complete date is a sampling criterion for individual-game totals. Forecast issuance before the original quote is unverified."
+  },
+  "method": "Join the 126 forecasts to the 163 prior game-level rows by official game ID, exact OU line and original release pair. Check date, season, market/selection IDs, capture and response digest. Where edition changed retain both and verify identical totals probabilities and contract. Recompute each conditional log loss against the recorded final and score five pushes only on the separately published three-way result. Average by individual decision or equal-weight league date, and omit one league date at a time without refitting. Date comparisons are descriptive and use no independent inference from the same rows.",
+  "reconciled": {
+    "samples": {
+      "old": 163,
+      "complete": 126,
+      "exact_game_line_overlap": 126,
+      "exact_original_snapshot_overlap": 125,
+      "new_physical_games": 0,
+      "pushes": 5,
+      "decisions": 121,
+      "dates": 21,
+      "removed_previous_selection": 37
+    },
+    "changed_edition": [
+      {
+        "game_id": "2024020564",
+        "from": "20241227222026",
+        "to": "20241227215946",
+        "market_same": true,
+        "contract_same": true,
+        "models_same": true
+      }
+    ],
+    "by_exact_line": {
+      "6.5": {
+        "games": 44,
+        "pushes": 0
+      },
+      "6.0": {
+        "games": 48,
+        "pushes": 4
+      },
+      "7.0": {
+        "games": 5,
+        "pushes": 1
+      },
+      "5.5": {
+        "games": 29,
+        "pushes": 0
+      }
+    },
+    "metrics": {
+      "per_game": [
+        0.6983493038955908,
+        0.6983414200744316,
+        0.7031803327850965
+      ],
+      "per_date": [
+        0.6936969813590647,
+        0.694286291921112,
+        0.6997148943252305
+      ],
+      "offset_minus_market_date_signs": {
+        "offset_lower": 11,
+        "market_lower": 10,
+        "tied": 0
+      },
+      "offset_minus_market_omit_date": [
+        -0.006076020832933155,
+        0.002539490752337962
+      ],
+      "offset_minus_market_omit_signs": {
+        "offset_lower": 10,
+        "market_lower": 11
+      },
+      "ratio_minus_offset_date_signs": {
+        "ratio_lower": 5,
+        "offset_lower": 16,
+        "tied": 0
+      }
+    },
+    "date_rows": [
+      {
+        "date": "2023-11-28",
+        "year": "2024",
+        "week": "2023-11-27",
+        "n": 10,
+        "means": [
+          0.7074707118924132,
+          0.6814418394977984,
+          0.6886185500198145
+        ],
+        "offset_minus_market": -0.02602887239461482,
+        "ratio_minus_offset": 0.007176710522016183,
+        "game_mean_without": 0.002336349383656017
+      },
+      {
+        "date": "2023-12-07",
+        "year": "2024",
+        "week": "2023-12-04",
+        "n": 11,
+        "means": [
+          0.7120877042550682,
+          0.6866060746989313,
+          0.6951052555614132
+        ],
+        "offset_minus_market": -0.025481629556136864,
+        "ratio_minus_offset": 0.008499180862481914,
+        "game_mean_without": 0.002539490752337962
+      },
+      {
+        "date": "2024-01-11",
+        "year": "2024",
+        "week": "2024-01-08",
+        "n": 13,
+        "means": [
+          0.6964812896138397,
+          0.7468856209674127,
+          0.7452462981440104
+        ],
+        "offset_minus_market": 0.05040433135357303,
+        "ratio_minus_offset": -0.0016393228234022894,
+        "game_mean_without": -0.006076020832933155
+      },
+      {
+        "date": "2024-01-16",
+        "year": "2024",
+        "week": "2024-01-15",
+        "n": 7,
+        "means": [
+          0.6979470367316364,
+          0.6949164956657397,
+          0.701111719368502
+        ],
+        "offset_minus_market": -0.0030305410658967302,
+        "ratio_minus_offset": 0.006195223702762376,
+        "game_mean_without": 0.0001777179394819934
+      },
+      {
+        "date": "2024-01-17",
+        "year": "2024",
+        "week": "2024-01-15",
+        "n": 2,
+        "means": [
+          0.6986591047214032,
+          0.6436775550171269,
+          0.6606895164648089
+        ],
+        "offset_minus_market": -0.05498154970427638,
+        "ratio_minus_offset": 0.017011961447682022,
+        "game_mean_without": 0.0009160433365396812
+      },
+      {
+        "date": "2024-02-12",
+        "year": "2024",
+        "week": "2024-02-12",
+        "n": 4,
+        "means": [
+          0.6920187303575684,
+          0.6460743944539287,
+          0.6467259420350187
+        ],
+        "offset_minus_market": -0.04594433590363978,
+        "ratio_minus_offset": 0.000651547581089984,
+        "game_mean_without": 0.0015625931731130661
+      },
+      {
+        "date": "2024-04-25",
+        "year": "2024",
+        "week": "2024-04-22",
+        "n": 2,
+        "means": [
+          0.6845249509063038,
+          0.7459204294680106,
+          0.7469180476134789
+        ],
+        "offset_minus_market": 0.061395478561706796,
+        "ratio_minus_offset": 0.000997618145468282,
+        "game_mean_without": -0.0010398731049054118
+      },
+      {
+        "date": "2024-05-17",
+        "year": "2024",
+        "week": "2024-05-13",
+        "n": 2,
+        "means": [
+          0.695259919273475,
+          0.7859842659824613,
+          0.8064758724137766
+        ],
+        "offset_minus_market": 0.09072434670898633,
+        "ratio_minus_offset": 0.020491606431315312,
+        "game_mean_without": -0.0015327952586412041
+      },
+      {
+        "date": "2024-06-15",
+        "year": "2024",
+        "week": "2024-06-10",
+        "n": 1,
+        "means": [
+          0.7150538616458121,
+          0.628345039655739,
+          0.6120156594578613
+        ],
+        "offset_minus_market": -0.08670882199007313,
+        "ratio_minus_offset": -0.016329380197877663,
+        "game_mean_without": 0.0007146239969145212
+      },
+      {
+        "date": "2024-10-04",
+        "year": "2025",
+        "week": "2024-09-30",
+        "n": 1,
+        "means": [
+          0.6717101324293399,
+          0.6159278126354666,
+          0.583955963551691
+        ],
+        "offset_minus_market": -0.05578231979387327,
+        "ratio_minus_offset": -0.031971849083775594,
+        "game_mean_without": 0.0004569031452795224
+      },
+      {
+        "date": "2024-10-08",
+        "year": "2025",
+        "week": "2024-10-07",
+        "n": 3,
+        "means": [
+          0.6765021458003911,
+          0.6887273673558859,
+          0.6991672535321344
+        ],
+        "offset_minus_market": 0.01222522155549477,
+        "ratio_minus_offset": 0.01043988617624847,
+        "game_mean_without": -0.0003188949748035137
+      },
+      {
+        "date": "2024-10-09",
+        "year": "2025",
+        "week": "2024-10-07",
+        "n": 3,
+        "means": [
+          0.7331278160260828,
+          0.7254167012244389,
+          0.7406671478596439
+        ],
+        "offset_minus_market": -0.007711114801643881,
+        "ratio_minus_offset": 0.015250446635205028,
+        "game_mean_without": 0.00018796103427628157
+      },
+      {
+        "date": "2024-11-11",
+        "year": "2025",
+        "week": "2024-11-11",
+        "n": 6,
+        "means": [
+          0.7003671148119781,
+          0.7165467154807321,
+          0.7308550748974286
+        ],
+        "offset_minus_market": 0.016179600668754013,
+        "ratio_minus_offset": 0.014308359416696503,
+        "game_mean_without": -0.0008524482293291734
+      },
+      {
+        "date": "2024-11-14",
+        "year": "2025",
+        "week": "2024-11-11",
+        "n": 10,
+        "means": [
+          0.6887098955529654,
+          0.6684632977248401,
+          0.6710431738910473
+        ],
+        "offset_minus_market": -0.020246597828125212,
+        "ratio_minus_offset": 0.00257987616620714,
+        "game_mean_without": 0.001815423747035309
+      },
+      {
+        "date": "2024-12-12",
+        "year": "2025",
+        "week": "2024-12-09",
+        "n": 14,
+        "means": [
+          0.7004273107520463,
+          0.6960289021150842,
+          0.6901469830006668
+        ],
+        "offset_minus_market": -0.00439840863696217,
+        "ratio_minus_offset": -0.005881919114417378,
+        "game_mean_without": 0.000566577369692887
+      },
+      {
+        "date": "2024-12-27",
+        "year": "2025",
+        "week": "2024-12-23",
+        "n": 8,
+        "means": [
+          0.7052013984259502,
+          0.6723063261369868,
+          0.690758858868277
+        ],
+        "offset_minus_market": -0.03289507228896338,
+        "ratio_minus_offset": 0.018452532731290217,
+        "game_mean_without": 0.0023204127075343106
+      },
+      {
+        "date": "2025-01-16",
+        "year": "2025",
+        "week": "2025-01-13",
+        "n": 13,
+        "means": [
+          0.6998204227162859,
+          0.7113918741142439,
+          0.7125931986348414
+        ],
+        "offset_minus_market": 0.01157145139795801,
+        "ratio_minus_offset": 0.0012013245205975132,
+        "game_mean_without": -0.0014016926901276418
+      },
+      {
+        "date": "2025-04-14",
+        "year": "2025",
+        "week": "2025-04-14",
+        "n": 6,
+        "means": [
+          0.6858959739960238,
+          0.7035064548408657,
+          0.714390039508691
+        ],
+        "offset_minus_market": 0.017610480844841958,
+        "ratio_minus_offset": 0.010883584667825241,
+        "game_mean_without": -0.0009271028472120237
+      },
+      {
+        "date": "2025-05-07",
+        "year": "2025",
+        "week": "2025-05-05",
+        "n": 2,
+        "means": [
+          0.6404104606452627,
+          0.6602342441364027,
+          0.6564993710445108
+        ],
+        "offset_minus_market": 0.01982378349114,
+        "ratio_minus_offset": -0.0037348730918919104,
+        "game_mean_without": -0.00034118915413958525
+      },
+      {
+        "date": "2025-05-08",
+        "year": "2025",
+        "week": "2025-05-05",
+        "n": 2,
+        "means": [
+          0.7153730618453622,
+          0.7781501245060025,
+          0.7781773382553171
+        ],
+        "offset_minus_market": 0.06277706266064031,
+        "ratio_minus_offset": 0.00002721374931458076,
+        "game_mean_without": -0.0010630930057278257
+      },
+      {
+        "date": "2025-06-04",
+        "year": "2025",
+        "week": "2025-06-02",
+        "n": 1,
+        "means": [
+          0.6505875661411494,
+          0.6834605946652565,
+          0.722851516706909
+        ],
+        "offset_minus_market": 0.03287302852410712,
+        "ratio_minus_offset": 0.0393909220416524,
+        "game_mean_without": -0.0002818914240369804
+      }
+    ],
+    "comparison_order": [
+      "market",
+      "offset",
+      "ratio"
+    ],
+    "max_published_mean_replay_difference": 3.3306690738754696e-16,
+    "published_offset_minus_market_week_interval": [
+      -0.01647825232888515,
+      0.01646248468656564
+    ],
+    "published_offset_minus_market_Holm_p": 1,
+    "observed_overs": 58,
+    "predicted_pushes_offset": 5.760053399603537,
+    "predicted_pushes_ratio": 5.762636974869702
+  },
+  "finding": "All 126 physical games and exact OU lines overlap. 125 share the identical original snapshot. The one alternate snapshot has identical recorded totals terms and model and no-vig probabilities. There are zero new independent games. Conditional log loss offset minus market is −0.000007884 per game and +0.000589311 per date. Issued-forecast identity remains unverified. No evidence to change the existing model comparison lead, assign operational labels, or assert value.",
+  "status": {
+    "a3_archival": "Exact Dec 15 and 16 Week 8 forecast bytes and Dec 21 pregame feature member still absent.",
+    "a3_external": "25 of 25 Dec 26–28 graded. Separate Dec 21 five-game panel includes 2026020588 and 2026020589. Eleven Dec 29 frozen publisher matches await official starts and eligible finals, with eight-game displayed-goals sensitivity.",
+    "a3_native": {
+      "watch": {
+        "size": 11,
+        "unique": 11,
+        "future": 11,
+        "mismatch": 0,
+        "checked_utc": "2026-12-29T15:19:26.841625+00:00",
+        "first_scheduled_utc": "2026-12-30T00:00:00Z"
+      },
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "frozen_dec29": 11,
+      "exact_65_dec29": 6,
+      "combined_frozen": 16,
+      "combined_exact_65": 10,
+      "native_cutoff_utc": "2026-12-29T13:13:14+00:00",
+      "native_releases": [
+        "NHL-OU-DAY0-V1-2026-10-25",
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      ],
+      "ordered_endpoint": "2027-01-17",
+      "exact_65_endpoint": "2027-02-14",
+      "new_grades": 0
+    },
+    "a4": "Original approval, exposure, market timing and independent validation required.",
+    "a5": "Fixed v0.1 rules and dispatch and original timely issuance evidence missing."
+  },
+  "limits": "Single archived book and incomplete date coverage. Same historical games as prior research, no untouched holdout or independent evidence. No new out-of-sample or prospective results. Pricing edge, returns, cash and modeldata synchronization metrics unavailable.",
+  "delivery": {
+    "all_nine_scheduled_night_records_verified": true,
+    "prior_night_06_ct": "Unresolved",
+    "prior_commit_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52553411782
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52553411790
+      ]
+    ]
+  },
+  "next": "Verify Dec 29 actual starts when available, then independently evaluate the frozen publisher forecasts after eligible finals. Keep both native endpoint seals. Continue archival work only with new original evidence."
+}
