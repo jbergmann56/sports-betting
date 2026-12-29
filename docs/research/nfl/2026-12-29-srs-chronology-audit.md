@@ -1,6 +1,6 @@
-# NFL Plan B | 2025 SRS chronology audit | December 29, 2026
+# NFL Plan B | 11 PM follow-up: 2025 SRS chronology audit | December 28–29, 2026
 
-This checkpoint advances B11 and B13 after the December 28 11 PM comparison. It is research-only. Frozen production releases and tiers remain unchanged.
+This 11 PM follow-up advances B11 and B13 after the December 28 11 PM comparison, before the next midnight slot. It is research-only. Frozen production releases and tiers remain unchanged.
 
 ## Sources accessed
 
