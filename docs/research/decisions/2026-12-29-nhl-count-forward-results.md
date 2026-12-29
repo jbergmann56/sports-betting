@@ -51,3 +51,7 @@ No promotion, tier change, EV, Kelly or P&L inference. No daily app change. The 
 From the [reproduction directory](../reproduction/nhl-2026-12-04/count_forward.py), run `python count_forward.py C:/Users/jberg/Documents/ChatGPT/Gambling/outputs` with retained private inputs. Two runs reproduced all six files byte for byte. Four [independent checks](../reproduction/nhl-2026-12-04/test_count_forward.py) passed via `python -m unittest test_count_forward -v`, including Poisson tails, independent odds conversion, scores from club files, block covariance and Holm.
 
 From repository root, `python -m unittest discover -s docs/research/reproduction/nhl-2026-12-04 -p "test_*.py"` passed 170 tests and `python -m unittest discover -s scripts/research -p "test_nhl*.py"` passed 34. Staged scope, local links, the enrollment ledger and `git diff --cached --check` passed. No analysis or test failures.
+
+## December 29, 3:14 a.m. Central correction
+
+The 2025 starting board counts in the table above should read **91 complete and 13 partial**. The [verified count by population](../reproduction/nhl-2026-12-04/count_tie_market_flow.csv) and [reproduction test](../reproduction/nhl-2026-12-04/test_count_tie_market.py) confirm the previously reported 78 complete and 12 partial eligible games. No source, eligibility or prediction changed.

@@ -317,3 +317,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verify 4,198 historical count forecasts per model](decisions/2026-12-29-nhl-count-distribution-results.md) and [fix the tie adjustment comparison](decisions/2026-12-29-nhl-count-tie-protocol.md).
 
 [Check the final total distribution after regulation ties](decisions/2026-12-29-nhl-count-tie-results.md) and [fix the comparison at verified Bovada thresholds](decisions/2026-12-29-nhl-count-tie-market-protocol.md).
+
+[Reconcile all 654 selected market pairs to their receipts and replay gates](decisions/2026-12-29-nhl-selected-market-provenance.md) and [compare both tie variants at archived totals](decisions/2026-12-29-nhl-count-tie-market-results.md).
