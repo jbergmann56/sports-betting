@@ -35,3 +35,7 @@ The [reconstruction](2026-12-29-nhl-v15-count-training.md) and [physical IDs](..
 ## October 2024 workbook totals and derived puck lines
 
 The [expanded historical source check](2026-12-29-nhl-edition-24h-workbook.md) traces 20 captures across 12 games to literal T/U cells. On those rows Q inherits shared formula 1057 with blank R inputs. Keep cached +1.5 separate from observed odds. O/P numerically match several markets and the mapping is ambiguous. Neither duplicate values nor matching prices date a forecast.
+
+## Full October formula block and selection chronology
+
+The [22-row audit and complete track chronology](2026-12-29-nhl-workbook-formula-chronology.md) show that shared formula 1057 did not supply any quoted PL line in the original master. Keep home -1.5 and Over 6.5 unpriced references distinct from price-specific tracks. Keep the later SportsbookReview repair separate. All 2022-23 records were used for schema selection, 2023-24 for forward validation and 2024-25 for a now-inspected test.

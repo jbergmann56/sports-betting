@@ -329,3 +329,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compare full Grand Salami distributions and audit 456 date cutoffs](decisions/2026-12-29-nhl-gs-count-results.md). [Fix the slate error decomposition](decisions/2026-12-29-nhl-gs-count-dependence-protocol.md).
 
 [Separate game-level and cross-game slate errors](decisions/2026-12-29-nhl-gs-count-dependence-results.md). [Audit 24-hour timing and formula-derived handicaps](decisions/2026-12-29-nhl-edition-24h-workbook.md). [Fix the empirical comparison](decisions/2026-12-29-nhl-gs-empirical-mean-protocol.md).
+
+[Trace ambiguous markets and check the full forecast chronology](decisions/2026-12-29-nhl-workbook-formula-chronology.md). [Test mean-matched empirical goal distributions](decisions/2026-12-29-nhl-gs-empirical-mean-results.md). [Predeclare post-selection structural calibration](decisions/2026-12-29-nhl-structural-calibration-protocol.md).
