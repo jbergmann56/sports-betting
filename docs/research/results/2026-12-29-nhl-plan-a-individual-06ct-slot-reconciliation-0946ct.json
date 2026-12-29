@@ -1,0 +1,234 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:46:50.892Z",
+  "type": "Closing-slot A3 delivery and scheduled-start readiness supplement. Count one slot once.",
+  "verified_head_before": "1ef0d1a197081e77654c7b38e96b92d83314918c",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 151,
+  "reference_heads": {
+    "PR80": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "1ef0d1a197081e77654c7b38e96b92d83314918c",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "1ef0d1a197081e77654c7b38e96b92d83314918c",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "1ef0d1a197081e77654c7b38e96b92d83314918c",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-complete-board-push-direction-0941ct.json",
+      "commit": "1ef0d1a197081e77654c7b38e96b92d83314918c",
+      "sha256": "5469be2aa78d2f0a266a56bd3450b8335bb3132b3571c0b403354906eab2cead"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T151923Z.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "868da3da41ee247363655cc15023fa02b0cec14cdab1233e8c6ef1afb9050a33"
+    }
+  ],
+  "objective": "Confirm that the scheduled overnight individual-game A3 process is active, reconcile scheduler completion to the exact PR #99 receipts, and distinguish the earliest slate start from the next configured research checkpoint. Neither scheduler status nor pregame coverage is a valid performance observation.",
+  "coverage": {
+    "current_night": "December 28–29, 22:00–06:00 America/Chicago",
+    "scheduled_runs": 9,
+    "remote_validated_receipts": 9,
+    "duplicate_slots_counted": 0,
+    "checks": [
+      {
+        "slot": "22-CT",
+        "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-22ct.json",
+        "sha256": "33562dca5fbf1842b4444f102c62a7f8d47e67fa610fd81de51fdde84b04439a",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|22-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T04:00:00Z",
+        "automation": "completed"
+      },
+      {
+        "slot": "23-CT",
+        "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-23ct.json",
+        "sha256": "354fa3e2e32558fc5438cf702109eaa7d64ce739ed353f062469c31d2a2d43a3",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|23-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T05:00:00Z",
+        "automation": "completed"
+      },
+      {
+        "slot": "00-CT",
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-00ct.json",
+        "sha256": "ec22617c7ba65ddfea0aebb28ba36bf22d7acce7b98ed5a2265d89ced669dc61",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|00-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T06:00:00Z",
+        "automation": "completed"
+      },
+      {
+        "slot": "01-CT",
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-01ct-chronology.json",
+        "sha256": "308f293197d74cd85bbea23170f8ae42b41b558e8865941dd7e56d9e3dec850d",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T07:00:00Z",
+        "automation": "completed"
+      },
+      {
+        "slot": "02-CT",
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-02ct.json",
+        "sha256": "9b6b28efee03ba94fba5afe6668d2ece08bbe26f5cb74f041391e4497f87bc25",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T08:00:00Z",
+        "automation": "completed"
+      },
+      {
+        "slot": "03-CT",
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-03ct-exact-line-push.json",
+        "sha256": "a90d8c8f7dec9a87fc845560096be26fadc66969fc678fed298846f92aad211b",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T09:00:00Z",
+        "automation": "completed"
+      },
+      {
+        "slot": "04-CT",
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-anchor-seasonal-calibration.json",
+        "sha256": "d9e9764cb2e0f516dcf67dc20450fe35a98227655dad460de368fede540cc1b3",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T10:00:00Z",
+        "automation": "completed"
+      },
+      {
+        "slot": "05-CT",
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-capture-sensitivity.json",
+        "sha256": "acc2c6effe896d4880f07ddccb2045b57782981c199841f66786f1c5d9908c08",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|05-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T11:00:00Z",
+        "automation": "completed"
+      },
+      {
+        "slot": "06-CT",
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+        "sha256": "3b6170eeb556793f782ad080663112eccacf08f102990cb69e09da5213640094",
+        "bytes_match": true,
+        "key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+        "key_matches": true,
+        "scheduled_utc": "2026-12-29T12:00:00Z",
+        "automation": "completed"
+      }
+    ],
+    "scheduler_status": "active",
+    "next_configured_research_run_ct": "2026-12-29T22:00:00-06:00",
+    "preceding_night": {
+      "scheduled_ct": "2026-12-28T06:00:00-06:00",
+      "expected_key": "nhl-plan-a-individual|2026-12-27|PR99|06-CT",
+      "automation_reported": "completed",
+      "pr_receipt": "Missing and unverified. Treat as a missed slot. Following verified plan says do not backfill.",
+      "last_good_key": "nhl-plan-a-individual|2026-12-27|PR99|05-CT",
+      "checks": [
+        {
+          "path": "docs/research/plans/2026-12-27-nhl-plan-a-individual-night.md",
+          "status": "read",
+          "sha256": "ceb1080d2f30d061d6372f7458db2325bb51742d519982e9b06e5365afc04ed1",
+          "key": null
+        },
+        {
+          "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+          "status": "read",
+          "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75",
+          "key": null
+        },
+        {
+          "path": "docs/research/results/2026-12-27-nhl-plan-a-individual-06ct.json",
+          "status": "read",
+          "sha256": "e889f3671946b405798e9ec95e9e5b6acd689e03a087f8387a30532aea8a7750",
+          "key": "nhl-plan-a-individual|2026-12-26|PR99|06-CT"
+        },
+        {
+          "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-05ct.json",
+          "status": "read",
+          "sha256": "9afe3d90c5b82c127c10267b2c6becb0a2f43bf2aaccb336579603fc298fdfb6",
+          "key": "nhl-plan-a-individual|2026-12-27|PR99|05-CT"
+        },
+        {
+          "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-06ct.json",
+          "status": "absent at pinned head"
+        }
+      ]
+    }
+  },
+  "checks": "Matched each scheduled UTC occurrence to the research calendar in America/Chicago, read all nine immutable #99 records from the same branch head, checked exact report keys and SHA-256 against the verified receipt matrix. Confirmed the prior-night canonical closing file is absent, and the similarly named Dec 27 06 CT result belongs to the Dec 26 night. Scheduler completion cannot repair absent GitHub delivery. No schedule changes made.",
+  "current_analysis": {
+    "reported_historical_baseline": "Same 126 individual games at original posted totals across 21 dates, November 2023–June 2025. Compared with NHL-COUNT-TIE-OFFSET-v1, the prior-season mean adjustment changed joint log loss by +0.004622. Push component −0.000025 and non-push direction contribution +0.004647. Quote-time forecast issuance unverified. Prior results carried forward, no new grades or games.",
+    "frozen": {
+      "model_releases": [
+        "NHL-OU-DAY0-V1-2026-10-25",
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      ],
+      "feature_as_of_utc": "2026-12-29T13:13:14+00:00",
+      "watch": {
+        "size": 11,
+        "unique": 11,
+        "future": 11,
+        "mismatch": 0,
+        "checked_utc": "2026-12-29T15:19:26.841625+00:00",
+        "first_scheduled_utc": "2026-12-30T00:00:00Z"
+      },
+      "dec29_native": 11,
+      "dec29_exact65": 6,
+      "overall_native": 16,
+      "overall_exact65": 10,
+      "publisher_dec29": 11,
+      "publisher_dec26_28_graded": 25,
+      "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+      "actual_start_clocks_pending": 11,
+      "ordered_endpoint": "2027-01-17",
+      "exact_65_endpoint": "2027-02-14"
+    },
+    "new_model_scores": 0,
+    "out_of_sample_delta": null,
+    "prospective_calibration": null,
+    "return_or_cash": null,
+    "reason": "This is evidence and delivery verification. December 29 has no verified starts or official finals at the pinned watch. Native outcomes stay sealed. No pricing or synchronization inference."
+  },
+  "plan": {
+    "a3_historical": "Keep Week 8 Structural lead for regular-season Week 8+ comparisons, Day-0 comparator, V15 totals only. Dec 15 and 16 original Week 8 and Dec 21 original feature file required.",
+    "a3_external": "Use separately frozen receipts. Verify Dec 29 actual starts and official settlements before grading. The separate Dec 21 close includes 2026020588 and 2026020589.",
+    "a3_native": "Preserve Jan 17 ordered and Feb 14 exact-6.5 endpoints. Retain the pregame pair and original line and verify actual starts after 18:00 CT based on official timing records. A later scheduled research run does not change the admission cutoff.",
+    "a4": "Approval, exposure, timing and independent validation still outstanding.",
+    "a5": "Dated v0.1 rules, dispatch, timely forecasts and exact original quotes still outstanding."
+  },
+  "previous_commit_ci": [
+    [
+      "Research path guard",
+      "completed",
+      "success",
+      52555113147
+    ],
+    [
+      "Verify repository contracts",
+      "completed",
+      "success",
+      52555113150
+    ]
+  ],
+  "next": "The next configured overnight check is 22:00 CT December 29. Actual-start evidence can be checked earlier if available in the ongoing A3 work. Score external forecasts only after official eligible finals. No backdated repair of the preceding missing slot."
+}
