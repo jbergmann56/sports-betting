@@ -39,3 +39,7 @@ The [expanded historical source check](2026-12-29-nhl-edition-24h-workbook.md) t
 ## Full October formula block and selection chronology
 
 The [22-row audit and complete track chronology](2026-12-29-nhl-workbook-formula-chronology.md) show that shared formula 1057 did not supply any quoted PL line in the original master. Keep home -1.5 and Over 6.5 unpriced references distinct from price-specific tracks. Keep the later SportsbookReview repair separate. All 2022-23 records were used for schema selection, 2023-24 for forward validation and 2024-25 for a now-inspected test.
+
+## October 28 Phase 2 research and model training overlap
+
+[Day-0 and seasonal audit](2026-12-29-nhl-day0-overlap.md) verifies all 2,621 candidate training IDs against the October 26 rollout controls. For the original archive use [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-97ca-49b504cbeaa4), message fb4b49ce or acd437c5. Follow the Phase 2 research link separately from the forward freeze. Require the original row-level forecast identities and fitting code. Neither the Day-0 structural total nor the final fitted V15 means match the stored distribution. The 2025 comparison described in message 1629d5e3 was exploratory.

@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 5:00 a.m. Central · Price timing.** [Verified all 326 historical contracts against the Gambling cleanup master](2026-12-29-nhl-capture-sensitivity-results.md). Only 45 had a comparable earlier Bovada price. On 21 moneylines from 2024-25 the original forecast trailed early prices and beat later ones. Removing a single linked group erased that reversal. No change to Day-0.
+**December 29, 5:09 a.m. Central · Training overlap.** [204 of 218 games were used to train the October 26 Day-0 rollout](2026-12-29-nhl-day0-overlap.md). Only 20 of 654 selected markets matched both prices and the line. No verified common receipt. The Phase 2 package link was located. Its original game forecasts remain unverified.
 
-**Latest prospective check · December 29, 4:53:52 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 5:02:04 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **Training history.** [Matched all 2,621 seasonal candidate IDs to the earlier Day-0 moneyline sample](2026-12-29-nhl-day0-overlap.md). Verified three more input summaries. Day-0 structural goal means cannot replace the missing historical forecasts.
 - **Capture time.** [Compared 45 contracts on 25 games and verified 326 original cutoffs and outcomes](2026-12-29-nhl-capture-sensitivity-results.md). Mean absolute moneyline movement in 2024-25 was 1.11 percentage points. The largest group contained 16 of 21 games. No reliable edge.
 - **Matched market study.** [Compared three historical forecasts with 326 original Bovada markets](2026-12-29-nhl-anchor-market-results.md). All three beat market on moneyline in 2024-25 only. Totals reversed the other way. Puck line trailed in both seasons. Only 6-8 linked groups in each test.
 - **Registry history.** [Checked 4,302 historical records against 156 nested groups](2026-12-29-nhl-champion-registry-lineage.md). Fifty-one used a broader group because the most specific had fewer than 50 training games. No v0.1 rules or verified issuance recovered.
@@ -53,7 +54,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Seek the [original historical goal forecasts used to fit seasonal totals](2026-12-29-nhl-oct28-seasonal.md) in the Gambling project. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Verify the [October 28 Phase 2 package and historical goal forecasts](2026-12-29-nhl-day0-overlap.md) if Library access recovers. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -67,6 +68,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 5:00 a.m. Central · Price timing.** [Verified all 326 historical contracts against the Gambling cleanup master](2026-12-29-nhl-capture-sensitivity-results.md). Only 45 had a comparable earlier Bovada price. On 21 moneylines from 2024-25 the original forecast trailed early prices and beat later ones. Removing a single linked group erased that reversal. No change to Day-0.
 
 **December 29, 4:52 a.m. Central · Historical market comparison.** [All nine model versus market intervals include zero](2026-12-29-nhl-anchor-market-results.md). The 326 contracts cover 174 games. [Verified the 156-row historical champion registry](2026-12-29-nhl-champion-registry-lineage.md). The later v0.1 composite rules remain missing. Day-0 stays unchanged.
 

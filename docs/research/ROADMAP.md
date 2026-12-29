@@ -341,3 +341,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compare three historical forecasts with the original Bovada markets](decisions/2026-12-29-nhl-anchor-market-results.md). [Verify the six-track historical champion registry](decisions/2026-12-29-nhl-champion-registry-lineage.md). [Fix the capture sensitivity study](decisions/2026-12-29-nhl-capture-sensitivity-protocol.md).
 
 [Verify 326 contracts against the Gambling master and compare 45 earlier Bovada prices](decisions/2026-12-29-nhl-capture-sensitivity-results.md).
+
+[Check Day-0 exposure across 218 games and reconstruct three more seasonal feature summaries](decisions/2026-12-29-nhl-day0-overlap.md).
