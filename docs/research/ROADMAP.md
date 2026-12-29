@@ -277,3 +277,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compare V3 moneyline calibration by season phase and check how books, weeks and playoff series affect the conclusions](decisions/2026-12-29-nhl-v3-phase-calibration.md).
 
 [Test two transitions from prior to current ratings and audit league input timing for early Bovada boards](decisions/2026-12-29-nhl-v3-strength-transition.md).
+
+[Verify alternative Bovada snapshots, price versions and exact original totals matches without changing frozen selection](decisions/2026-12-29-nhl-alternate-bovada-editions.md).

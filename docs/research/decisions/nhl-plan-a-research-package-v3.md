@@ -15,6 +15,8 @@ The selected boards contain 1,308 bookmaker sides covering 654 ML/PL/OU markets.
 
 All 1,009 pre-2023 gap-game finals match the official club schedules. The original workbook still has 1,086 missing market fields. The secondary publisher’s two incorrect finals and its source limitations are recorded separately. [Result audit](2026-12-29-nhl-pre2023-final-discrepancies.md) · [Field-level disposition](2026-12-22-nhl-original-field-disposition.md)
 
+The [expanded snapshot inventory](2026-12-29-nhl-alternate-bovada-editions.md) supplements this selection. Across 39 original responses, it contains 264 snapshots of the same 218 games, including 32 newly indexed alternatives. Twenty games have an exact original workbook total and price pair somewhere in the archive. Twelve clear timing checks. All twelve lack verified forecast issuance. Preserve the original ten selected matches and four selected timing passes separately. No eligible replay games were added.
+
 ## Frozen replay and segments
 
 The [moneyline and puck-line comparison](2026-12-29-nhl-ml-pl-editions-replay.md) reproduced 8,396 structural and 650 price-specific forecasts from the original archive. The V3 dataset changed 317 existing ML price pairs. Reproduce its archived book selections with the original floating-point rule. Exact tie resolution changes 818 selections. No V3 addition closes the original 2023–24 price-forecast gap.
