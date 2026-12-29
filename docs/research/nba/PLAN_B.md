@@ -23,10 +23,10 @@ GitHub records the plan, decisions and implementation handoffs. Use the existing
 
 | ID | Research task | Status |
 | --- | --- | --- |
-| MOD-01 | R3 versus R4 comparative backtesting | In progress — 154 retrospective capture games across separate cohorts. Eligibility and profitability open |
-| MOD-02 | V3 broad-market profitability analysis | Partial — 89-game V3 quote and conditional probability diagnostic. Profitability open |
-| MOD-03 | Spread segment profitability research | Partial — Spread B coverage and grades. Profitability open |
-| MOD-04 | Moneyline segment profitability research | Partial — Moneyline B+ coverage and grades. Profitability open |
+| MOD-01 | R3 versus R4 comparative backtesting | In progress — 93/93 selected December pairs source-verified; 154 retrospective grades, fixed-rule paper returns and pre-December release content checked. Future validation open |
+| MOD-02 | V3 broad-market profitability analysis | Partial — 89-game V3 probability and positive-EV paper-return diagnostics. Independent profitability open |
+| MOD-03 | Spread segment profitability research | Partial — Spread B grades and fixed-risk paper returns. Independent profitability open |
+| MOD-04 | Moneyline segment profitability research | Partial — Moneyline B+ grades and fixed-risk paper returns. Independent profitability open |
 | MOD-05 | Over/Under segment profitability research | Partial — V3 total coverage, no original totals signals in this extract. Profitability open |
 | MOD-06 | Positive-EV threshold optimization | Pending |
 | MOD-07 | Probability calibration diagnostics | Partial — two historical seasons and 89 new graded captures. Independent validation open |
@@ -106,3 +106,7 @@ Next MOD-01 gate: admit a private model-only cohort with predetermined capture s
 ## December 28, 2026 • Champion and challenger follow-up
 
 The [manual review](manual-20261228/CHAMPION_REVIEW.md) updates the dated checkpoints above. The 2,632 historical replay pairs are separate from the 65 previously reviewed capture games and 89 additional December 15–27 finals. No untouched games are certified. Four December 28 outcomes remain pending in the audited backup. The [aggregate evidence](manual-20261228/CHAMPION_RESULTS.json) includes conditional V3 diagnostics, calibration, grouped stage results and attribution. The next MOD-01 task is reconciling the first December 15 manifest completion time with immutable source evidence before any prospective admission decision. No change to release roles or operational scoring.
+
+## December 28 • Source gate and paper-return review
+
+[All 93 December pairs](manual-20261228/ALL_CAPTURE_REVIEW.md) passed original content and recorded pregame ordering. [Dated R3/R4 content](manual-20261228/SELECTION_REVIEW.md) matches November repository versions exactly. Original fitting execution is still reconstructed, and previously reviewed cohorts remain retrospective. The [fixed-rule paper return review](manual-20261228/PAPER_RETURN_REVIEW.md) uses hypothetical $100 equal risk, no actual cash and no threshold tuning. All descriptive uncertainty intervals span zero. The [prospective protocol](manual-20261228/PROSPECTIVE_PROTOCOL.md) fixes December 29–January 25 slates before outcomes, with no automatic promotion. Next implement its research-only admission manifest using existing archive sources and tested checks. No operational change.
