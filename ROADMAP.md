@@ -1147,3 +1147,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Reconcile all 28 price-specific forecasts to selected historical NHL quotes and isolate four time-evidence leads. [Audit](docs/research/decisions/2026-12-29-nhl-all-price-track-reconciliation.md).
 - [x] Verify original Excel cells and search for dated delivery evidence for the four historical NHL totals leads. [Audit](docs/research/decisions/2026-12-29-nhl-four-workbook-delivery-leads.md).
 - [x] Recompute prior-season goal rates and verify strength input selection for four historical NHL totals candidates. [Audit](docs/research/decisions/2026-12-29-nhl-four-total-initialization.md).
+- [x] Reconstruct the full league's 2024–25 early-season SRS inputs from prior-season results. [Independent replay](docs/research/decisions/2026-12-29-nhl-early-season-srs-replay.md).
