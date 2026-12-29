@@ -1,0 +1,15 @@
+year,game_type,status,source,snapshot,games
+2021,P,BLOCKED,,,1
+2021,P,DERIVED_RESEARCH_ONLY,SportsbookReview archive via flancast90; book unspecified,closing,1
+2021,P,VERIFIED_STORED,SportsbookReview archive via flancast90; book unspecified,closing,5
+2021,P,VERIFIED_STORED,Workbook,capture_time_unknown,77
+2021,R,BLOCKED,,,2
+2021,R,VERIFIED_STORED,SportsbookReview archive via flancast90; book unspecified,closing,527
+2021,R,VERIFIED_STORED,Workbook,capture_time_unknown,339
+2022,P,VERIFIED_STORED,SportsbookReview archive via flancast90; book unspecified,closing,3
+2022,P,VERIFIED_STORED,SportsbookReview dated multi-book page,historical_latest_pregame_consistent,1
+2022,P,VERIFIED_STORED,Workbook,capture_time_unknown,85
+2022,R,DERIVED_RESEARCH_ONLY,SportsbookReview archive via flancast90; book unspecified,closing,6
+2022,R,VERIFIED_STORED,SportsbookReview archive via flancast90; book unspecified,closing,46
+2022,R,VERIFIED_STORED,SportsbookReview dated multi-book page,historical_latest_pregame_consistent,1
+2022,R,VERIFIED_STORED,Workbook,capture_time_unknown,1259

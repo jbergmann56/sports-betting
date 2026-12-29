@@ -157,3 +157,7 @@ Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the arch
 The [complete-response study](2026-12-29-nhl-whole-board-results.md) checked all 21 eligible earlier observations after revisiting the three conversations above. Row 2599 matches the same price IDs on four dates. Row 2601 matches two different sets of price IDs, with different terms in between. Neither identifies the forecast time. Retain the original holdout designation and record its previous inspection.
 
 [The October 6-7 message index](2026-12-29-nhl-version-mentions.md) keeps seven earlier candidate names separate from the two later composites. A common version suffix cannot establish the release or timing of the complete rule set.
+
+## Recovered earlier probabilities and year-by-year Grand Salami validation
+
+Revisited Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model. The [V3/V13 comparison](2026-12-29-nhl-early-normalization.md) verifies seven pairs of recovered closing prices without stored normalized probabilities. The six regular-season pairs and one playoff pair are separated. Keep previous-period sources distinct from the later multi-book selection method. [Current V13 and one-year results](2026-12-29-nhl-gs-handicap-results.md) use the original development and already inspected test seasons.

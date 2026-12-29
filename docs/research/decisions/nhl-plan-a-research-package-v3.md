@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Earlier ML normalization and updated registry search](2026-12-29-nhl-early-normalization.md). All 2,353 official results verified. Seven research-only normalized pairs in a separate ledger, zero new quotes. No exact name hits among 452 registered sources.
+
 [Complete slate and input checks](2026-12-29-nhl-complete-lines-results.md) narrow the coverage below to 23 dates and 130 games with 390 [archived two-sided markets](../reproduction/nhl-2026-12-04/complete_lines_pairs.csv). Only 126 games fall outside the first training season. No reliable advantage on 121 totals decisions under the [fixed protocol](2026-12-29-nhl-complete-lines-protocol.md). [October 2022 revisions](2026-12-29-nhl-october-drive-fields.md) left all 1,086 missing market fields unresolved.
 
 [Earlier 2021-22 audit](2026-12-29-nhl-early-boards.md) verifies 20 games across six dates. [Strength and team history checks](2026-12-29-nhl-earlier-league.md) clear 15 games, including nine on three complete dates. Only seven of those nine clear the broader screen for every prior league result. One complete board matches every original price. Workbook clock and forecast issuance remain unverified. Keep this cohort separate from the three target seasons below.
@@ -41,7 +43,9 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
-- **Complete-board timing.** [Results and source audit](2026-12-29-nhl-whole-board-results.md) under the [movement design](2026-12-29-nhl-whole-board-protocol.md) and [36-scenario comparison](2026-12-29-nhl-capture-range-protocol.md). The reference model changes places with the market. The 27 scenarios ordered by date have the same bounds. [Next Grand Salami spread study](2026-12-29-nhl-gs-handicap-protocol.md).
+- **Grand Salami calibration.** [V13 spreads on 178 dates and the prior-season challenger across 359 dates](2026-12-29-nhl-gs-handicap-results.md). Only 2023-24 beat pooled after nine-test adjustment. No change to V13. [One-year protocol](2026-12-29-nhl-gs-one-year-protocol.md) and [older-season design](2026-12-29-nhl-gs-earlier-protocol.md).
+
+- **Complete-board timing.** [Results and source audit](2026-12-29-nhl-whole-board-results.md) under the [movement design](2026-12-29-nhl-whole-board-protocol.md) and [36-scenario comparison](2026-12-29-nhl-capture-range-protocol.md). The reference model changes places with the market. The 27 scenarios ordered by date have the same bounds. [Grand Salami spread protocol](2026-12-29-nhl-gs-handicap-protocol.md).
 
 - **Market coverage.** [Why the prior-season adjustment scored worse at archived totals](2026-12-29-nhl-mean-attribution-results.md). Sample restriction accounts for 76% of the log-loss difference in this comparison order. [Design](2026-12-29-nhl-mean-attribution-protocol.md). Historical sample only.
 
