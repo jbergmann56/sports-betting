@@ -1,0 +1,810 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:24:34.756Z",
+  "kind": "Closing-slot A3 sensitivity supplement. Count the slot and physical games once.",
+  "verified_head_before": "eae4b33e69a7c92ea2c04b2850f014adbdcc35a4",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 147,
+  "reference_heads": {
+    "PR80": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-mean-attribution-results.md",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "e756e72f0b2450b54893291d3b6030544841826346d5cf22f6357255cd97ec42"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-mean-attribution-protocol.md",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "964f6b3f79123075b6a5380add4b8a5c9498e7263b09317cb0befc2320e37d8c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-earlier-league.md",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "5ea35d1e7a6c712a36bdc5f089d7ae7133dda47f070c296498e5b90bc85d9fff"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_attribution_games.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "20439f33e97073f3e086978f983088cdbd85cc54b36f3aa6d7bf427db45e00d6"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_attribution_prices.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "9fd339588fd639c1c1f545e49c62ced0564595ae8b60158b0512dd84f7eff535"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_attribution_bridge.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "ac7bca36449937dff07e838d5cff9afbe9df97eedcdc32a510be885edc908353"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T151033Z.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "4221979f55cd15264e5e9a9563516530ff280e1949207594a9d6b0c26482e437"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "eae4b33e69a7c92ea2c04b2850f014adbdcc35a4",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "eae4b33e69a7c92ea2c04b2850f014adbdcc35a4",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "eae4b33e69a7c92ea2c04b2850f014adbdcc35a4",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-evidence-blocker-0919ct.json",
+      "commit": "eae4b33e69a7c92ea2c04b2850f014adbdcc35a4",
+      "sha256": "aa1b052c508d71b1db19d02a14abce68234413fec28edd91805de20981c8ae36"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-plan-a-individual-06ct-a3-progress-0913ct.md",
+      "commit": "eae4b33e69a7c92ea2c04b2850f014adbdcc35a4",
+      "sha256": "3e29659722f4970513970160243267b2495f1466a5a1bddf30dc5f8aee596deb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-plan-a-individual-a3-current-checkpoint.md",
+      "commit": "eae4b33e69a7c92ea2c04b2850f014adbdcc35a4",
+      "sha256": "112f1aef583b31bf7451fce13f1ee96e5b5df5da94b2cf80dc12fccc89c3b20c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_attribution_dates.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "d7032f23eb6d10b082e78d747c725bfeef9826f9ff27dceccc958647dd0b697c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "0206b80a72bf53a473a80481a13accaca4b910f60aa404f9d6f93ad799163b02"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_ratio_quotes.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "e0309bd3235b8631bedc0f9dc70a444f9dfd9ac2c388a3228ae5dd253797c757"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_ratio_fits.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "15623bbb2629918b0436e72ca058855f10b81c7a6df3d0ebbc6c67c8de1ce542"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_ratio_forecasts.csv",
+      "commit": "44c006fd1b351934f2d1933b9f0228c41c2446c8",
+      "sha256": "89d8a228105e0ff642c24fbd72b81da787551f724094074773366a993e98298d"
+    }
+  ],
+  "objective": "Test whether equal calendar-date weighting or restricting to dates with complete coverage changes the sign of the retrospective prior-season mean correction at a fixed 6.5 or at actual posted totals.",
+  "models": {
+    "baseline": "NHL-COUNT-TIE-OFFSET-v1",
+    "candidate": "NHL-COUNT-MEAN-RATIO-v1",
+    "model_chronology": "The candidate rescales the expanding forecast mean using prior-season actual goals divided by summed original forecast means. The prior-season pools are 1,400 games each. Their verified training cutoffs are 2023-06-14T02:56:00Z and 2024-06-25T02:54:00Z, preceding each target season. Historical models only. Week 8 Structural remains the regular-season Week 8+ lead for frozen-release comparisons, Day-0 comparator and V15 game totals only."
+  },
+  "population": "Previously examined October 10, 2023 through June 17, 2025 NHL schedule. 2,798 distinct games, 2,624 regular season and 174 playoff, 456 league dates. The inherited screen selected 163 game-total quotes from 27 original Bovada responses across 30 league dates (21 complete, nine partial). 202 schedule games fall on those dates. The 426 uncovered dates contain 2,596 games. Quote coverage means a game appears in the existing timing-screened study ledger. Forecast issuance at quote time is unverified for all 163. Two-date prospective membership is physically disjoint from this study.",
+  "methods": {
+    "date_partition": "Join the prior mean-ratio probabilities to the attribution-game ledger by official ID. For each date compare selected and all scheduled count. With complete coverage all schedule games that day are selected. With partial coverage at least one but fewer than all are selected. Hold the outcome threshold fixed at 6.5. No assumed price at 6.5. Use the same recorded final goals in all retrospective scoring.",
+    "fixed_delta": "For each game choose p = P(Over 6.5) if the official final total exceeds 6.5, otherwise 1 − P(Over 6.5). Compute ln(p_parent / p_candidate). Average first by games, then as a sensitivity give each date equal weight after computing the same within-date mean.",
+    "posted_delta": "Restrict to selected exact lines. Reproduce three-way log loss using the recorded probability of Over, Under or push. Use Over/Under conditional probabilities for all 156 decisive rows. For the equal-date conditional mean, use day means over decisive rows. No imputed forecast or quote.",
+    "omission": "Drop each included date separately and recompute the game-weighted selected fixed-6.5 mean. Ranges are influence checks. This grouping is exploratory and supplies no new confidence interval or confirmatory test."
+  },
+  "findings": {
+    "overall": {
+      "days": 456,
+      "weeks": 75,
+      "games": 2798,
+      "selected": 163,
+      "conditional": 156,
+      "pushes": 7,
+      "whole": {
+        "weighted": -0.0004270923534506842,
+        "equal_date": 0.00040447560250335326,
+        "dates": 456
+      },
+      "fixed_selected": {
+        "weighted": 0.0031972580133714157,
+        "equal_date": 0.002696722448923536,
+        "dates": 30
+      },
+      "posted": {
+        "weighted": 0.004350341725613691,
+        "equal_date": 0.00404532124560825,
+        "dates": 30
+      }
+    },
+    "covered": {
+      "days": 30,
+      "weeks": 19,
+      "games": 202,
+      "selected": 163,
+      "conditional": 156,
+      "pushes": 7,
+      "whole": {
+        "weighted": 0.0013896742377340746,
+        "equal_date": 0.0022407804310575177,
+        "dates": 30
+      },
+      "fixed_selected": {
+        "weighted": 0.0031972580133714157,
+        "equal_date": 0.002696722448923536,
+        "dates": 30
+      },
+      "posted": {
+        "weighted": 0.004350341725613691,
+        "equal_date": 0.00404532124560825,
+        "dates": 30
+      }
+    },
+    "complete": {
+      "days": 21,
+      "weeks": 17,
+      "games": 126,
+      "selected": 126,
+      "conditional": 121,
+      "pushes": 5,
+      "whole": {
+        "weighted": 0.004069126522895065,
+        "equal_date": 0.004658632811737208,
+        "dates": 21
+      },
+      "fixed_selected": {
+        "weighted": 0.004069126522895065,
+        "equal_date": 0.004658632811737208,
+        "dates": 21
+      },
+      "posted": {
+        "weighted": 0.004838912710665394,
+        "equal_date": 0.005428602404118502,
+        "dates": 21
+      }
+    },
+    "partial": {
+      "days": 9,
+      "weeks": 8,
+      "games": 76,
+      "selected": 37,
+      "conditional": 35,
+      "pushes": 2,
+      "whole": {
+        "weighted": -0.0030525756034538833,
+        "equal_date": -0.0034008751238617588,
+        "dates": 9
+      },
+      "fixed_selected": {
+        "weighted": 0.00022819227823682453,
+        "equal_date": -0.001881068397641697,
+        "dates": 9
+      },
+      "posted": {
+        "weighted": 0.0026612820344349484,
+        "equal_date": 0.0008176652090843302,
+        "dates": 9
+      }
+    },
+    "none": {
+      "days": 426,
+      "weeks": 75,
+      "games": 2596,
+      "selected": 0,
+      "conditional": 0,
+      "pushes": 0,
+      "whole": {
+        "weighted": -0.0005684586290359387,
+        "equal_date": 0.00027515836105587667,
+        "dates": 426
+      },
+      "fixed_selected": null,
+      "posted": null
+    },
+    "season_rows": [
+      {
+        "year": "2024",
+        "coverage": "complete",
+        "days": 9,
+        "weeks": 8,
+        "games": 55,
+        "selected": 55,
+        "conditional": 52,
+        "pushes": 3,
+        "whole": {
+          "weighted": 0.004066730968543226,
+          "equal_date": 0.003436204427080697,
+          "dates": 9
+        },
+        "fixed_selected": {
+          "weighted": 0.004066730968543226,
+          "equal_date": 0.003436204427080697,
+          "dates": 9
+        },
+        "posted": {
+          "weighted": 0.004819089348038144,
+          "equal_date": 0.004783905074615146,
+          "dates": 9
+        }
+      },
+      {
+        "year": "2024",
+        "coverage": "partial",
+        "days": 5,
+        "weeks": 5,
+        "games": 37,
+        "selected": 18,
+        "conditional": 17,
+        "pushes": 1,
+        "whole": {
+          "weighted": -0.0030100295481576625,
+          "equal_date": -0.0032878885139593595,
+          "dates": 5
+        },
+        "fixed_selected": {
+          "weighted": -0.0007594673502691582,
+          "equal_date": 0.0016082522560951905,
+          "dates": 5
+        },
+        "posted": {
+          "weighted": -0.000524533494282171,
+          "equal_date": 0.0031540530953952984,
+          "dates": 5
+        }
+      },
+      {
+        "year": "2025",
+        "coverage": "complete",
+        "days": 12,
+        "weeks": 9,
+        "games": 71,
+        "selected": 71,
+        "conditional": 69,
+        "pushes": 2,
+        "whole": {
+          "weighted": 0.004070982234012687,
+          "equal_date": 0.005575454100229589,
+          "dates": 12
+        },
+        "fixed_selected": {
+          "weighted": 0.004070982234012687,
+          "equal_date": 0.005575454100229589,
+          "dates": 12
+        },
+        "posted": {
+          "weighted": 0.004853852056413466,
+          "equal_date": 0.00591212540124602,
+          "dates": 12
+        }
+      },
+      {
+        "year": "2025",
+        "coverage": "partial",
+        "days": 4,
+        "weeks": 3,
+        "games": 39,
+        "selected": 19,
+        "conditional": 18,
+        "pushes": 1,
+        "whole": {
+          "weighted": -0.003092939809760554,
+          "equal_date": -0.0035421083862397576,
+          "dates": 4
+        },
+        "fixed_selected": {
+          "weighted": 0.0011638698210319663,
+          "equal_date": -0.006242719214812807,
+          "dates": 4
+        },
+        "posted": {
+          "weighted": 0.005670107811556672,
+          "equal_date": -0.0021028196488043797,
+          "dates": 4
+        }
+      }
+    ],
+    "validation": {
+      "max_fixed_log_error": 2.0122792321330962e-16,
+      "unique_ids": 2798,
+      "archived_posted_lines": [
+        "5.5",
+        "6.0",
+        "6.5",
+        "7.0"
+      ],
+      "matched_date_receipts": 30
+    },
+    "omission": {
+      "complete": [
+        0.0034996983587253427,
+        0.005435818994686604
+      ],
+      "partial": [
+        -0.0016150393359436258,
+        0.002711408950304836
+      ],
+      "covered": [
+        0.0027226692618433656,
+        0.004142649944293034
+      ]
+    }
+  },
+  "selected_daily_blocks": [
+    {
+      "date": "2023-11-28",
+      "season": "2024",
+      "week": "2023-11-27",
+      "coverage": "complete",
+      "games": 10,
+      "selected": 10,
+      "conditional": 10,
+      "pushes": 0,
+      "all_fixed_mean": 0.0064362693148185286,
+      "selected_fixed_mean": 0.0064362693148185286,
+      "posted_conditional_mean": 0.007176710522016206
+    },
+    {
+      "date": "2023-12-02",
+      "season": "2024",
+      "week": "2023-11-27",
+      "coverage": "partial",
+      "games": 13,
+      "selected": 6,
+      "conditional": 6,
+      "pushes": 0,
+      "all_fixed_mean": -0.0075326236932362406,
+      "selected_fixed_mean": -0.0126017605274479,
+      "posted_conditional_mean": -0.011428960620989914
+    },
+    {
+      "date": "2023-12-07",
+      "season": "2024",
+      "week": "2023-12-04",
+      "coverage": "complete",
+      "games": 13,
+      "selected": 13,
+      "conditional": 11,
+      "pushes": 2,
+      "all_fixed_mean": 0.006132287205906414,
+      "selected_fixed_mean": 0.006132287205906414,
+      "posted_conditional_mean": 0.008499180862481904
+    },
+    {
+      "date": "2024-01-04",
+      "season": "2024",
+      "week": "2024-01-01",
+      "coverage": "partial",
+      "games": 13,
+      "selected": 9,
+      "conditional": 8,
+      "pushes": 1,
+      "all_fixed_mean": 0.0034697861911964336,
+      "selected_fixed_mean": 0.0051621411314898375,
+      "posted_conditional_mean": 0.0046367811750251675
+    },
+    {
+      "date": "2024-01-11",
+      "season": "2024",
+      "week": "2024-01-08",
+      "coverage": "complete",
+      "games": 13,
+      "selected": 13,
+      "conditional": 13,
+      "pushes": 0,
+      "all_fixed_mean": -0.00207314912210388,
+      "selected_fixed_mean": -0.00207314912210388,
+      "posted_conditional_mean": -0.001639322823402392
+    },
+    {
+      "date": "2024-01-16",
+      "season": "2024",
+      "week": "2024-01-15",
+      "coverage": "complete",
+      "games": 8,
+      "selected": 8,
+      "conditional": 7,
+      "pushes": 1,
+      "all_fixed_mean": 0.008030666531494651,
+      "selected_fixed_mean": 0.008030666531494651,
+      "posted_conditional_mean": 0.00619522370276255
+    },
+    {
+      "date": "2024-01-17",
+      "season": "2024",
+      "week": "2024-01-15",
+      "coverage": "complete",
+      "games": 2,
+      "selected": 2,
+      "conditional": 2,
+      "pushes": 0,
+      "all_fixed_mean": 0.01701196144768076,
+      "selected_fixed_mean": 0.01701196144768076,
+      "posted_conditional_mean": 0.017011961447682022
+    },
+    {
+      "date": "2024-02-12",
+      "season": "2024",
+      "week": "2024-02-12",
+      "coverage": "complete",
+      "games": 4,
+      "selected": 4,
+      "conditional": 4,
+      "pushes": 0,
+      "all_fixed_mean": -0.001064873355889344,
+      "selected_fixed_mean": -0.001064873355889344,
+      "posted_conditional_mean": 0.000651547581089984
+    },
+    {
+      "date": "2024-03-10",
+      "season": "2024",
+      "week": "2024-03-04",
+      "coverage": "partial",
+      "games": 5,
+      "selected": 1,
+      "conditional": 1,
+      "pushes": 0,
+      "all_fixed_mean": -0.010918043365748508,
+      "selected_fixed_mean": -0.017720907694283843,
+      "posted_conditional_mean": -0.01772090769428314
+    },
+    {
+      "date": "2024-04-25",
+      "season": "2024",
+      "week": "2024-04-22",
+      "coverage": "complete",
+      "games": 2,
+      "selected": 2,
+      "conditional": 2,
+      "pushes": 0,
+      "all_fixed_mean": -0.0008158648550340448,
+      "selected_fixed_mean": -0.0008158648550340448,
+      "posted_conditional_mean": 0.0009976181454683375
+    },
+    {
+      "date": "2024-04-26",
+      "season": "2024",
+      "week": "2024-04-22",
+      "coverage": "partial",
+      "games": 4,
+      "selected": 1,
+      "conditional": 1,
+      "pushes": 0,
+      "all_fixed_mean": -0.000523432761278253,
+      "selected_fixed_mean": 0.01632582991401207,
+      "posted_conditional_mean": 0.019791067653911587
+    },
+    {
+      "date": "2024-05-16",
+      "season": "2024",
+      "week": "2024-05-13",
+      "coverage": "partial",
+      "games": 2,
+      "selected": 1,
+      "conditional": 1,
+      "pushes": 0,
+      "all_fixed_mean": -0.0009351289407302284,
+      "selected_fixed_mean": 0.016875958456705788,
+      "posted_conditional_mean": 0.02049228496331279
+    },
+    {
+      "date": "2024-05-17",
+      "season": "2024",
+      "week": "2024-05-13",
+      "coverage": "complete",
+      "games": 2,
+      "selected": 2,
+      "conditional": 2,
+      "pushes": 0,
+      "all_fixed_mean": 0.016892140341712755,
+      "selected_fixed_mean": 0.016892140341712755,
+      "posted_conditional_mean": 0.020491606431315368
+    },
+    {
+      "date": "2024-06-15",
+      "season": "2024",
+      "week": "2024-06-10",
+      "coverage": "complete",
+      "games": 1,
+      "selected": 1,
+      "conditional": 1,
+      "pushes": 0,
+      "all_fixed_mean": -0.01962359766485956,
+      "selected_fixed_mean": -0.01962359766485956,
+      "posted_conditional_mean": -0.016329380197877663
+    },
+    {
+      "date": "2024-10-04",
+      "season": "2025",
+      "week": "2024-09-30",
+      "coverage": "complete",
+      "games": 1,
+      "selected": 1,
+      "conditional": 1,
+      "pushes": 0,
+      "all_fixed_mean": -0.031971849083775816,
+      "selected_fixed_mean": -0.031971849083775816,
+      "posted_conditional_mean": -0.031971849083775594
+    },
+    {
+      "date": "2024-10-08",
+      "season": "2025",
+      "week": "2024-10-07",
+      "coverage": "complete",
+      "games": 3,
+      "selected": 3,
+      "conditional": 3,
+      "pushes": 0,
+      "all_fixed_mean": 0.015239149833360626,
+      "selected_fixed_mean": 0.015239149833360626,
+      "posted_conditional_mean": 0.010439886176248506
+    },
+    {
+      "date": "2024-10-09",
+      "season": "2025",
+      "week": "2024-10-07",
+      "coverage": "complete",
+      "games": 5,
+      "selected": 5,
+      "conditional": 3,
+      "pushes": 2,
+      "all_fixed_mean": -0.00357074289943564,
+      "selected_fixed_mean": -0.00357074289943564,
+      "posted_conditional_mean": 0.015250446635205176
+    },
+    {
+      "date": "2024-10-10",
+      "season": "2025",
+      "week": "2024-10-07",
+      "coverage": "partial",
+      "games": 9,
+      "selected": 6,
+      "conditional": 6,
+      "pushes": 0,
+      "all_fixed_mean": 0.008070926031377622,
+      "selected_fixed_mean": 0.0033815860731972237,
+      "posted_conditional_mean": 0.0033836777074388036
+    },
+    {
+      "date": "2024-10-11",
+      "season": "2025",
+      "week": "2024-10-07",
+      "coverage": "partial",
+      "games": 4,
+      "selected": 1,
+      "conditional": 1,
+      "pushes": 0,
+      "all_fixed_mean": -0.01498598508200704,
+      "selected_fixed_mean": -0.031832703036161474,
+      "posted_conditional_mean": -0.0318327030361617
+    },
+    {
+      "date": "2024-11-11",
+      "season": "2025",
+      "week": "2024-11-11",
+      "coverage": "complete",
+      "games": 6,
+      "selected": 6,
+      "conditional": 6,
+      "pushes": 0,
+      "all_fixed_mean": 0.015457689806289523,
+      "selected_fixed_mean": 0.015457689806289523,
+      "posted_conditional_mean": 0.014308359416696429
+    },
+    {
+      "date": "2024-11-14",
+      "season": "2025",
+      "week": "2024-11-11",
+      "coverage": "complete",
+      "games": 10,
+      "selected": 10,
+      "conditional": 10,
+      "pushes": 0,
+      "all_fixed_mean": 0.003960639770744401,
+      "selected_fixed_mean": 0.003960639770744401,
+      "posted_conditional_mean": 0.0025798761662070733
+    },
+    {
+      "date": "2024-12-12",
+      "season": "2025",
+      "week": "2024-12-09",
+      "coverage": "complete",
+      "games": 14,
+      "selected": 14,
+      "conditional": 14,
+      "pushes": 0,
+      "all_fixed_mean": -0.006864413251437254,
+      "selected_fixed_mean": -0.006864413251437254,
+      "posted_conditional_mean": -0.005881919114417536
+    },
+    {
+      "date": "2024-12-14",
+      "season": "2025",
+      "week": "2024-12-09",
+      "coverage": "partial",
+      "games": 15,
+      "selected": 5,
+      "conditional": 5,
+      "pushes": 0,
+      "all_fixed_mean": -0.013382981774351573,
+      "selected_fixed_mean": -0.0046475162352971585,
+      "posted_conditional_mean": 0.006633903001483299
+    },
+    {
+      "date": "2024-12-27",
+      "season": "2025",
+      "week": "2024-12-23",
+      "coverage": "complete",
+      "games": 8,
+      "selected": 8,
+      "conditional": 8,
+      "pushes": 0,
+      "all_fixed_mean": 0.012392415074227382,
+      "selected_fixed_mean": 0.012392415074227382,
+      "posted_conditional_mean": 0.018452532731290425
+    },
+    {
+      "date": "2024-12-28",
+      "season": "2025",
+      "week": "2024-12-23",
+      "coverage": "partial",
+      "games": 11,
+      "selected": 7,
+      "conditional": 6,
+      "pushes": 1,
+      "all_fixed_mean": 0.006129607280021959,
+      "selected_fixed_mean": 0.008127756339010183,
+      "posted_conditional_mean": 0.01340384373202208
+    },
+    {
+      "date": "2025-01-16",
+      "season": "2025",
+      "week": "2025-01-13",
+      "coverage": "complete",
+      "games": 13,
+      "selected": 13,
+      "conditional": 13,
+      "pushes": 0,
+      "all_fixed_mean": 0.0012969116434351849,
+      "selected_fixed_mean": 0.0012969116434351849,
+      "posted_conditional_mean": 0.0012013245205974876
+    },
+    {
+      "date": "2025-04-14",
+      "season": "2025",
+      "week": "2025-04-14",
+      "coverage": "complete",
+      "games": 6,
+      "selected": 6,
+      "conditional": 6,
+      "pushes": 0,
+      "all_fixed_mean": 0.014563422783583621,
+      "selected_fixed_mean": 0.014563422783583621,
+      "posted_conditional_mean": 0.01088358466782526
+    },
+    {
+      "date": "2025-05-07",
+      "season": "2025",
+      "week": "2025-05-05",
+      "coverage": "complete",
+      "games": 2,
+      "selected": 2,
+      "conditional": 2,
+      "pushes": 0,
+      "all_fixed_mean": 0.0034968604257383136,
+      "selected_fixed_mean": 0.0034968604257383136,
+      "posted_conditional_mean": -0.0037348730918919104
+    },
+    {
+      "date": "2025-05-08",
+      "season": "2025",
+      "week": "2025-05-05",
+      "coverage": "complete",
+      "games": 2,
+      "selected": 2,
+      "conditional": 2,
+      "pushes": 0,
+      "all_fixed_mean": 0.003618307059233798,
+      "selected_fixed_mean": 0.003618307059233798,
+      "posted_conditional_mean": 0.00002721374931452525
+    },
+    {
+      "date": "2025-06-04",
+      "season": "2025",
+      "week": "2025-06-02",
+      "coverage": "complete",
+      "games": 1,
+      "selected": 1,
+      "conditional": 1,
+      "pushes": 0,
+      "all_fixed_mean": 0.03928705804079093,
+      "selected_fixed_mean": 0.03928705804079093,
+      "posted_conditional_mean": 0.0393909220416524
+    }
+  ],
+  "interpretation": "At fixed 6.5 the full-schedule result changes from −0.000427 by game to +0.000404 by date. Complete-date selected losses increase under both weightings, +0.004069 and +0.004659, with all single-date omission values positive and nearly identical game-weighted results in both seasons. Partial-date selected losses change sign, +0.000228 by game and −0.001881 by date. Conditional posted-line loss remains higher in both groups under both weightings. Some of the full-schedule versus quoted result persists even when all within-date games are included. None of these summaries identifies what caused particular dates to be covered or estimates prospective calibration or market edge.",
+  "validation": {
+    "schedule": "2,798 unique joined game IDs, exact date, phase and official final count matches. Fixed probability log-loss deltas reproduced within 2.02e-16. Counts verified against all 30 recorded date blocks. Prior three aggregate bridge stages reproduced within 1e-12. No increase in unique evaluation units.",
+    "quotes": {
+      "keys": 163,
+      "responses": 27,
+      "archive_capture_earliest": "20231128232753",
+      "archive_capture_latest": "20250531173838",
+      "issuance": [
+        "UNVERIFIED"
+      ],
+      "lines": {
+        "6.5": {
+          "games": 57,
+          "pushes": 0
+        },
+        "6.0": {
+          "games": 68,
+          "pushes": 6
+        },
+        "5.5": {
+          "games": 33,
+          "pushes": 0
+        },
+        "7.0": {
+          "games": 5,
+          "pushes": 1
+        }
+      },
+      "max_error_three": 6.938893903907228e-18,
+      "max_error_conditional": 1.942890293094024e-16
+    },
+    "pregame": {
+      "n": 11,
+      "unique": 11,
+      "future": 11,
+      "mismatch": 0,
+      "last": "2026-12-29T15:10:35.354729+00:00",
+      "first": "2026-12-30T00:00:00Z"
+    },
+    "prior_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52550995732
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52550995527
+      ]
+    ]
+  },
+  "plan": {
+    "a3_frozen_and_seasonal": "Prior evidence gates persist. Exact original Dec 15 and 16 Week 8 and Dec 21 feature bytes are still missing. This historical sensitivity adds zero games, zero independently issued forecasts and zero native grades.",
+    "a3_external": "Dec 26–28 complete at 25/25. Dec 21 separate five-game comparison includes 2026020588 and 2026020589. Dec 29 still has 11 frozen publisher matches, with 8 in the displayed goals sensitivity. Verify all actual starts, finals and settlement before scoring.",
+    "a3_native": "Five Dec 21 actual starts already verified. Dec 29 first forecast input cutoff 13:13:14 UTC, first remote evidence 13:27:28 UTC. All 11 unchanged and FUT at the 09:10:35 CT independent check, six at 6.5. Two dates total 16 distinct candidates, 10 exact 6.5. First scheduled start 18:00 CT. Ordered Jan 17 and exact 6.5 Feb 14 remain sealed. Verify remaining actual starts and gather eligible pairs for the two currently empty ordered comparison blocks.",
+    "a4": "Original approval, exposure, market timing and independent validation still missing.",
+    "a5": "Prior rules, dated v0.1 dispatch and time-matched eligible original issuance still needed."
+  },
+  "limits": "No new independent holdout, prospective performance, cash or return metrics. No change to chronology or benchmark hierarchy. All nine scheduled Dec 28–29 slots verified once; preceding Dec 28 06 CT receipt unresolved.",
+  "next": "Verify 11 actual Dec 29 starts after puck drop, then evaluate only frozen external forecasts after eligible official finals. Keep native endpoints sealed and resume archival work on receipt of the original artifacts."
+}
