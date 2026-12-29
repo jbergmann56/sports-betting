@@ -1,0 +1,572 @@
+{
+  "review_date_ct": "2026-12-14",
+  "implementation_head": "7086874abcaf50536e6e6139e02eb2fb1af72e47",
+  "research_head": "3f91bc77faec9360e4c6b0f214c1b43ecc149f1e",
+  "source_git_blobs": {
+    "comparator": "eb126d92ceb95474383dd3ae076dcaa006ccbab3",
+    "fixture": "648ddc746b6a130722d6f7a5f3aa0b6c3cedb8aa",
+    "operator_receipt": "c05b86a5eb3c14aa3eecc605051913833e6cf09f",
+    "contract": "0c1da7de56672a0f6324326d0a45680d1b6add45"
+  },
+  "comparator_sha256_computed": "0ed5209afbaaedb465c583c0c319312d61f37e4691f519f110b557d296649fe8",
+  "comparator_sha256_reported": "0ed5209afbaaedb465c583c0c319312d61f37e4691f519f110b557d296649fe8",
+  "comparator_hash_match": true,
+  "executed_original_comparator": {
+    "fixture_self": {
+      "profile": "CORE_54",
+      "tolerance": 1e-9,
+      "comparedFields": 54,
+      "referenceRows": 144,
+      "candidateRows": 144,
+      "matchedRows": 144,
+      "missingRows": 0,
+      "extraRows": 0,
+      "referenceDuplicates": 0,
+      "candidateDuplicates": 0,
+      "referenceInvalidKeys": 0,
+      "candidateInvalidKeys": 0,
+      "missingReference": [],
+      "missingCandidate": [],
+      "mismatches": {},
+      "modelRowParity": true,
+      "referenceChronology": {
+        "verifiedPregame": 0,
+        "missingQuote": 0,
+        "missingScore": 144,
+        "missingKickoff": 0,
+        "invalidTimestamp": 0,
+        "invalidOrder": 0
+      },
+      "candidateChronology": {
+        "verifiedPregame": 0,
+        "missingQuote": 0,
+        "missingScore": 144,
+        "missingKickoff": 0,
+        "invalidTimestamp": 0,
+        "invalidOrder": 0
+      },
+      "certification": "ROW_PARITY_ONLY: no seal, source availability, original score completion, ticket timing or account certification"
+    },
+    "mutations": {
+      "p_win_given_decisive": {
+        "parity": false,
+        "mismatches": {
+          "p_win_given_decisive": 1
+        }
+      },
+      "probability_basis": {
+        "parity": false,
+        "mismatches": {
+          "probability_basis": 1
+        }
+      },
+      "push_probability_status": {
+        "parity": false,
+        "mismatches": {
+          "push_probability_status": 1
+        }
+      },
+      "release_wager_authorized": {
+        "parity": false,
+        "mismatches": {
+          "release_wager_authorized": 1
+        }
+      },
+      "release_role": {
+        "parity": false,
+        "mismatches": {
+          "release_role": 1
+        }
+      },
+      "action_class": {
+        "parity": false,
+        "mismatches": {
+          "action_class": 1
+        }
+      },
+      "status": {
+        "parity": false,
+        "mismatches": {
+          "status": 1
+        }
+      },
+      "ev_basis": {
+        "parity": false,
+        "mismatches": {
+          "ev_basis": 1
+        }
+      },
+      "adjusted_kelly": {
+        "parity": false,
+        "mismatches": {
+          "adjusted_kelly": 1
+        }
+      },
+      "american_odds": {
+        "parity": false,
+        "mismatches": {
+          "american_odds": 1
+        }
+      },
+      "line": {
+        "parity": false,
+        "mismatches": {
+          "line": 1
+        }
+      },
+      "p_push": {
+        "parity": false,
+        "mismatches": {
+          "p_push": 1
+        }
+      },
+      "ev": {
+        "parity": false,
+        "mismatches": {
+          "ev": 1
+        }
+      }
+    },
+    "model_signal_numeric_noise": {
+      "model_signal": 1
+    }
+  },
+  "allowlist_count": 93,
+  "allowlist_exact_order": true,
+  "operator_claims_not_independently_replayed": {
+    "zip_name": "NFL_W14_model_only_exports_20261214.zip",
+    "zip_sha256": "f4d1f55bfbd8d652ffe715219b96210d0648fe28c0b03809223101908a312a3a",
+    "zip_bytes_available": false,
+    "per_run": [
+      {
+        "run_id": "20261209T202423Z",
+        "operator_rows": 360,
+        "operator_parity": true,
+        "operator_mismatches": {},
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "7c8aa8ed7bba18fe889db5cc22ee5d0c0df90a8c595603095b2d372f4ca01117",
+        "operator_fresh_core_sha256": "7c8aa8ed7bba18fe889db5cc22ee5d0c0df90a8c595603095b2d372f4ca01117",
+        "operator_file_hashes": {
+          "betsheet.csv": "7c8aa8ed7bba18fe889db5cc22ee5d0c0df90a8c595603095b2d372f4ca01117",
+          "betsheet_v1_model_only.csv": "f8fc8ef2f88ace2a6f80243222209013539de2877cb243b1a4e537eb15685c93",
+          "dual_model_bet_sheet.csv": "ca5523922b459b62fde1b84362fb0b59ad9566070cdf45e3a129e2fd18be66a8",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "5ff3c490ba0081a3c1b93a6ca4cbf9221b6bd6540d499e17222e9ee712817f91",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "4572ae77924c08abf7d14bd1fa4cf1bca6c9aadef74f5b771e47c70df48afa6c",
+          "inputs/board_capture.csv": "77e83abd14ffcddf264776fd459bd101f9cdb172e669ffd77d80a7892a8552bb",
+          "inputs/board_raw.md": "70db4d67c78fe72b8599a4c21e7d0ee4ce794123e6309596888a343999f0db8e",
+          "inputs/context/registry_roles.json": "4e081c8dcace477e4555421efec30b63f0a63c0dfd5fb9f0d33eb740d6af527a",
+          "inputs/games_snapshot.csv": "386b0b1509858cf4535bff498887c21d5b7215b70578311aa4c80aa6393b3c46",
+          "inputs/nfelo_games.csv": "a429f990c599b1f78fec463b58823129d93fde10524be0dd901902063f3a88b3",
+          "inputs/nfelo_source.json": "ff92d2a6240c5882ce8a8dac497f34360ff386205514bd37ec644be2fb247ea5",
+          "manifest_model_only.json": "c4b1833f13b11e7c660802b96c36e0ef53e30d1af16e48dfd1396a0a85b00b29",
+          "model_inputs_frozen_asof_fallback.csv": "ca685c5df7805e437ffe9485b9b85d4eca48747ee1f750a8a6a471298319aa8b",
+          "model_inputs_slate_boundary.csv": "a848c4b4b056406f53ddffd25df6f96385296e3dafdc491fc0d4273721f2a769"
+        },
+        "hash_strings_equal": true
+      },
+      {
+        "run_id": "20261210T142515Z",
+        "operator_rows": 360,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 58
+        },
+        "operator_pins": 14,
+        "operator_recorded_core_sha256": "bbc062f5b7558f0aba8c8357382890da958138aa481afec19997b384c63e34e5",
+        "operator_fresh_core_sha256": "cf9bfc950692225aa1533962c08b6b9fec69f4aa06f5a8b2570db8204bb9a3e9",
+        "operator_file_hashes": {
+          "betsheet.csv": "bbc062f5b7558f0aba8c8357382890da958138aa481afec19997b384c63e34e5",
+          "betsheet_v1_model_only.csv": "a9eb492680109614e69b39364591334924efb19c73ac8b94ca9bf8ea4c7fe59c",
+          "dual_model_bet_sheet.csv": "12a6b61f21058001e6475c6229b27614371283a7fd77c4b581446a8a009111d9",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "bb8354dc7f685f08a8141d5f6d0e7bf592ad66b34c13f18e665d66d897368744",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "f9680ef51c537dea3685460630516809d95fea17a5794f62d6e2babd9452342f",
+          "inputs/board_capture.csv": "c109c7a7602aefb7380577ae78e2b56882c3e9c1e65b9b16eed702166b8c0c37",
+          "inputs/board_raw.csv": "c109c7a7602aefb7380577ae78e2b56882c3e9c1e65b9b16eed702166b8c0c37",
+          "inputs/context/registry_roles.json": "4e081c8dcace477e4555421efec30b63f0a63c0dfd5fb9f0d33eb740d6af527a",
+          "inputs/games_snapshot.csv": "9ca3df38e76dcb2695cabd1a4258f5b113026039898ab7ed7fdd5ef984262e89",
+          "manifest_model_only.json": "2d44edd6f9db571f458443d9bef1935b1007b9f979918fdb0e57cd4097935b46",
+          "model_inputs_frozen_asof_fallback.csv": "f40ed88bc0880d1b10e22ed54dfffcee10e8c284753e8837041e85dee26a23d7",
+          "model_inputs_slate_boundary.csv": "85cb24e41145a6ca6a26974fed7d88c8af8b612e4963f577189fddbacfef92df"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261210T152936Z",
+        "operator_rows": 360,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 58
+        },
+        "operator_pins": 14,
+        "operator_recorded_core_sha256": "29d92aa3d5524f3a02047d2dc92af54b4eabe4fe11a6142e6e6bd086d2062a41",
+        "operator_fresh_core_sha256": "701852f69f85f63c203a07817dd76867dd9448897a22e4e07e88f1e93004029f",
+        "operator_file_hashes": {
+          "betsheet.csv": "29d92aa3d5524f3a02047d2dc92af54b4eabe4fe11a6142e6e6bd086d2062a41",
+          "betsheet_v1_model_only.csv": "4fe3642073915dfe882011bfddcb1e9f3a53d159f50508846edd811c16dc22a4",
+          "dual_model_bet_sheet.csv": "8e0ae8bcd6099eff083993de524e5da2066febef2b674be10e142ad2ad2fd5d1",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "51c16008fe00ca625f737bd8f7ad60f1ca076b1bb82abd32c5a9d351795fcace",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "b8a9a58df881d7e0b3fec07caa49c604e51fc351c0f3fb901ddc62e38b7bcf45",
+          "inputs/board_capture.csv": "f8204ad7b4e92ab28fc378dfcaceda1cc2a98fd7671a7e84692d2d66875c0ae2",
+          "inputs/board_raw.csv": "f8204ad7b4e92ab28fc378dfcaceda1cc2a98fd7671a7e84692d2d66875c0ae2",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "a5b560e300a83fa8d1549acf10e75e9a9f7320e8df5be3d24f709f10051d9ded",
+          "manifest_model_only.json": "baeb3cc5428227fc719401057214404443c7da2c1fa0b001b13edf695c0b66d7",
+          "model_inputs_frozen_asof_fallback.csv": "30985dbe2a26b16c5edaedd852b9276ad6e73a8f707050a8b15e214421952b9c",
+          "model_inputs_slate_boundary.csv": "721b165c7ba67fb5b5f472ac63678cf809f66f1bdfff9406eb7c115f082e5b99"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261210T160909Z",
+        "operator_rows": 360,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 58
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "ece7b7e55c14316b92a1d159c3ea4fc04ac07dcc771cfddac15117fbafd9e7ed",
+        "operator_fresh_core_sha256": "d36d700e56d87974d9761f70c530fe6f96bdf1fcc7bcb25cbedb2480908079f5",
+        "operator_file_hashes": {
+          "betsheet.csv": "ece7b7e55c14316b92a1d159c3ea4fc04ac07dcc771cfddac15117fbafd9e7ed",
+          "betsheet_v1_model_only.csv": "cf46bcb2cb99f0e650ee48fbb9d2c16ee743382583560d6a7052820f810af29a",
+          "dual_model_bet_sheet.csv": "fa8a78ae93e2283abd6af34ac8c67bc7ac14db5209b03a0dd2e31c7df598c89e",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "fc859f7c0963050a8082586481756f8ad4c643b91790ef479c89a1cc2769b554",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "5c6fc68237b8288111ed6d12f4f2e02e8ec43365d90e70b7553904ae13e42de8",
+          "inputs/board_capture.csv": "e0552b0532729c782dffe19291f5881da02676fc18c531b09587d9956e29841a",
+          "inputs/board_raw.csv": "e0552b0532729c782dffe19291f5881da02676fc18c531b09587d9956e29841a",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "d8ee4e12f411cdaa01de88e6700c5d77f7ee9a4be77c9a284ae62ef71789bb02",
+          "inputs/nfelo_games.csv": "1efbc7c483ace6853b122228d2b06a3bf4f5db230cddef1a6dc6a32efef62113",
+          "inputs/nfelo_source.json": "0faad9d9da3ce9867493dea1efefb51c8372636b2679d5bf57368318067da882",
+          "manifest_model_only.json": "860598beb6aa71da51948073ee3049fda7e4cf95f89738be9a98bc089e7a013b",
+          "model_inputs_frozen_asof_fallback.csv": "2576d130df7732f25107944c60b95597e595ba7fef6fe90013a0f59fff5c486c",
+          "model_inputs_slate_boundary.csv": "7d7351181980d5ee242487b2100f002b8ccfd19a2637e17d499dfadd40494afd"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261211T001606Z",
+        "operator_rows": 360,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 58
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "90d30c6aad737ce5bb835dd2061760aa6b47e37cbd67712b9227265ca2d79031",
+        "operator_fresh_core_sha256": "4b2351064fc4b199de3a6de14233fcb884164d2faaf84bcf59bba45d938e11ea",
+        "operator_file_hashes": {
+          "betsheet.csv": "90d30c6aad737ce5bb835dd2061760aa6b47e37cbd67712b9227265ca2d79031",
+          "betsheet_v1_model_only.csv": "fe93ddf11a5b01665cba8ac5a8dbadb219f7571ffcafcdece19311c4ed9e109f",
+          "dual_model_bet_sheet.csv": "028ab59abc41317e6399dbe671e1b4a8435f3e2de777de226c9452601ada8ace",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "929ac8e823bf977e8dfdce7c566010ec254e8374711cf6ea0ac9889d38284146",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "9b9382df4cb6febb40dfa1effc0a47905e1079592df5901a95367e37a7254d0d",
+          "inputs/board_capture.csv": "90a0ae1fbeb030f192a8727b1f6baf5fb9469109be3ce19f413973d798b5eb01",
+          "inputs/board_raw.csv": "90a0ae1fbeb030f192a8727b1f6baf5fb9469109be3ce19f413973d798b5eb01",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "74fa7045f5677e158a4b9adc04fb66ad6747d68077a0cb52c1084e2b90b9bb3d",
+          "inputs/nfelo_games.csv": "f30ac36e49c31ee7fa84159d5a25137d6dded02427f5fe87298793b902f68f9d",
+          "inputs/nfelo_source.json": "85589ed63885d43e39ba5b12f801efa66c6eb56e035cc6445d1f93290aacd7af",
+          "manifest_model_only.json": "7a9e42b1083c44573b4c6b3e9a0be019286ca34277ff5ba5f755cc481e54a430",
+          "model_inputs_frozen_asof_fallback.csv": "5b4456dc838c9aa3e970d9e66fb390e176f4b4442880058bcdb087f4c106a39d",
+          "model_inputs_slate_boundary.csv": "35b0d21fe3e6b477c8f8387cb9a8db14fe9b349d328c2960f76065390de3d9f6"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261211T133109Z",
+        "operator_rows": 336,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 54
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "0116ba9da37f0177744170271e0346b91e91d79f2a0b813db32a03ca29c5c4ee",
+        "operator_fresh_core_sha256": "c08847e572d5fd25e17ab96b951dfaa88872410aad00a306e4e377565b11cc6b",
+        "operator_file_hashes": {
+          "betsheet.csv": "0116ba9da37f0177744170271e0346b91e91d79f2a0b813db32a03ca29c5c4ee",
+          "betsheet_v1_model_only.csv": "3bcdcc3833963953de5d8515fad899a52b0ccba40793d186bcf29e0bf497f638",
+          "dual_model_bet_sheet.csv": "fdccb9db955fd2a67f3bd520bc6b313b3e7cb8ec1db4d715fdd3547496ab3375",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "b6214bebd1a36d7ccbd188e5156085e5c068357f9dd039fb0fdb99d363d1c3a2",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "11b2ffb5e891126957d6d5bb4c2206bf0ca824d89d0100f9c990ac15b275c041",
+          "inputs/board_capture.csv": "e248b8365a0f3f9a6b8b025e1bc8ce10966c7b0b77c2067a1b68da7104d55a8a",
+          "inputs/board_raw.csv": "e248b8365a0f3f9a6b8b025e1bc8ce10966c7b0b77c2067a1b68da7104d55a8a",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "6729f572fce9df6317222f8719953ae02356360ce7771e7b350677a589a8a176",
+          "inputs/nfelo_games.csv": "38beae3759b59f78412004f285700dee1d5ab737e01971f31c40bc36f768a7d2",
+          "inputs/nfelo_source.json": "3ba4bf3c143fc48d45f49b52f4fe2b41500393c8484a85e30a90d0daa0f056f9",
+          "manifest_model_only.json": "a8b94068c8340573d7b2781894c09ba3361fe4d918175c0bcbceb93be9e15924",
+          "model_inputs_frozen_asof_fallback.csv": "4e8848fe99042623c587055c39bb5dba7ea38d909cfff500f60e6cae76ea2f1c",
+          "model_inputs_slate_boundary.csv": "6aabf8aa5452bbb96d796eddcf7457755175523e52c3265fae4b7c76882c740f"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261212T133108Z",
+        "operator_rows": 336,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 54
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "2ab06290b58ce02690b39dae9a77528e3a6e97c2e38a3a09d3881b134f10ce20",
+        "operator_fresh_core_sha256": "b5945a049dc0577a524c0678b1e87deb0d2ec72aafe5357ee87747d6f8e1c87d",
+        "operator_file_hashes": {
+          "betsheet.csv": "2ab06290b58ce02690b39dae9a77528e3a6e97c2e38a3a09d3881b134f10ce20",
+          "betsheet_v1_model_only.csv": "40105d3f13fb251cdca7c8fe85b512580966a9dac3c72438d3e6450b28188bc1",
+          "dual_model_bet_sheet.csv": "06045ff8dc39f2c865eb51fcda381b66fd7f78cb8c4678c6712d05069e69d188",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "b9b8e3f9ccfe08b4710b564ee9d6503b5bb1226d8c9461d7acd2690eb261b2da",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "db8785ff9990221f352ea9c76107872a6db7da9ddfdb1a799a7e47ca4779d337",
+          "inputs/board_capture.csv": "67062d68dc89cd83f40f190a0d2fce45dbbaeda8d3eff2d050dfa171f176a3da",
+          "inputs/board_raw.csv": "67062d68dc89cd83f40f190a0d2fce45dbbaeda8d3eff2d050dfa171f176a3da",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "7950a3f6f4e0b44fdd6c765051c841e4ab44d563f4746e15c397ff9ac0aa0edc",
+          "inputs/nfelo_games.csv": "b5a09008780a10ba2836edbff4dd03626106c5562a6c30c5f71790c991fe688c",
+          "inputs/nfelo_source.json": "38ba04a93b3518a27e5156ca34991161022121e2f8199b142f25fcf7db32291e",
+          "manifest_model_only.json": "665a52c6c47675faba84d2dcefcc853a2b14c8aa8cb2c274862d3bffadd8ed61",
+          "model_inputs_frozen_asof_fallback.csv": "de57189136e510f20d1d564265c3cd2c268dd7ac817a0f287ce71efd4a487c62",
+          "model_inputs_slate_boundary.csv": "e4d605e681a852ddbcaba253781955f3aea178a95f643a4fd6e37539a66dc641"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261213T133108Z",
+        "operator_rows": 336,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 54
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "8367107eb6405bba5d5ed6badd59f6628b4f2aa6be0e4d9dc184cf2fe73802ab",
+        "operator_fresh_core_sha256": "60e8ef4b6c2c58bc5c51febceef3509bd0cb7b50bddca2b08dc8346e26b55696",
+        "operator_file_hashes": {
+          "betsheet.csv": "8367107eb6405bba5d5ed6badd59f6628b4f2aa6be0e4d9dc184cf2fe73802ab",
+          "betsheet_v1_model_only.csv": "6cd63b8d2d323bd2454762d9718d76d49662f1663a7f9de4da75975e78d08978",
+          "dual_model_bet_sheet.csv": "0d4dc026e6a699aaab9af86311085b0e98e56d200a846066431e11654596dcb4",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "0885481eae176b79c15989be9485ba2094c0ceba721b62681020743b16923b6f",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "444570956fcdc2329b6c9ab51af9d75dbbf0311518d2f471387c78fef570a361",
+          "inputs/board_capture.csv": "c58a67c27982f10070b61a5fdb8b3c4c9eacd7c00df5108565e5f29ee3f3e68c",
+          "inputs/board_raw.csv": "c58a67c27982f10070b61a5fdb8b3c4c9eacd7c00df5108565e5f29ee3f3e68c",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "14dbcd53e7cb1b0b868a7ba2d35447a63a5612ddc2502059a8674b04267f1fb2",
+          "inputs/nfelo_games.csv": "c0140d9694bf051203562dac8786ae0eb6442d1f8ed3ee93e40c76f0c6e56ed5",
+          "inputs/nfelo_source.json": "62e144ffa6c5d27e39c3a738802412a5e9f71251315d718bfcf7e43fd8c0b450",
+          "manifest_model_only.json": "484f863b47e350aebdc2b3f39bf3e40677c715b7296d658b175b51285cdc391a",
+          "model_inputs_frozen_asof_fallback.csv": "b6c988e38bec09caa9e04113b3c25cd9a41c03d99b25b3684331880752b3de62",
+          "model_inputs_slate_boundary.csv": "ec692940ae194c99f372c2e4063a7c6861fa06e8935481a736897ea83ef71523"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261213T170106Z",
+        "operator_rows": 336,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 54
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "75173eb6adbd54585b9c41c6779841a422ef0b7ab530be289e3cd85317175c04",
+        "operator_fresh_core_sha256": "525760365926edcfec14bf2d3151b13dcac4622466a4f39d34b82995eb549a27",
+        "operator_file_hashes": {
+          "betsheet.csv": "75173eb6adbd54585b9c41c6779841a422ef0b7ab530be289e3cd85317175c04",
+          "betsheet_v1_model_only.csv": "9d351da2595142e9e7fef21cad70a8f2697034f8369def7da41e955e33a9c002",
+          "dual_model_bet_sheet.csv": "4b2fa382fd4ae7fc1929c86cffa5a0bc8016b7ce62785026c5e8ce8f9fcebebb",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "4716b01aadd28e6f1ed36bf02cc39d25f50fa5021e372f2c7354ab5b62fef2b5",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "844ad754260298cc489421457da762b82c6c4b2fb8efc7a15e2c649573777fdc",
+          "inputs/board_capture.csv": "cfc8c4d706d82c47fe97551307db01b34eb5fdeb3edb3d8ad098b7df8effaa64",
+          "inputs/board_raw.csv": "cfc8c4d706d82c47fe97551307db01b34eb5fdeb3edb3d8ad098b7df8effaa64",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "5f4c2a2d236c9491997612f7da242cfaa865c9f310ed54424b48adc5eb0ed1b7",
+          "inputs/nfelo_games.csv": "c5810bc2c8ff5473d5342eaebe1452021177a250878844052ba692ef9c28aa33",
+          "inputs/nfelo_source.json": "a538eb74ba8d9855dca89e7708ed87934c9e6dbed8d7e0ae2c50c2b56c1a2572",
+          "manifest_model_only.json": "da8bece4714c0e1b876831f5eae49c7e48da79bdfae7b045afb6afe789485f0c",
+          "model_inputs_frozen_asof_fallback.csv": "479ff7df78dd4b89c8ff225609be8231a6f21f9bee3dbf3b52affa0a51b5a5c9",
+          "model_inputs_slate_boundary.csv": "349b07910349676449620dc950bd261b211b40c137d85a94c05f4bb8bd29f30e"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261213T201606Z",
+        "operator_rows": 336,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 18
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "995cd5be9a75ff6c30f9feb5e66e5a4a019418eab1277724a5b95220081416ab",
+        "operator_fresh_core_sha256": "ad37a2505bbcc8c85b2c6eb2b67c1205274928ebfbcc2f6142aa64d03bc2f076",
+        "operator_file_hashes": {
+          "betsheet.csv": "995cd5be9a75ff6c30f9feb5e66e5a4a019418eab1277724a5b95220081416ab",
+          "betsheet_v1_model_only.csv": "a4d5185f1cb32dbac169b29f4d792230c01c7bd12d7deaa2bd504ebe37a8d0af",
+          "dual_model_bet_sheet.csv": "fbcfa823b26518ca983148aa2d882b132cf915ce5dae80b09ab0d767fe1e539a",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "147d0b20afce91f7d1ef32069db90445de0158851a1482334fb5fd37e82023c0",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "0576ee032a4f31ea88bbbc222fc1390bf8a64be4271711c598ab0f5225a525b0",
+          "inputs/board_capture.csv": "5f257a03bc691f5680ed6ade0df8b95c871d81a09ef04f6282233d5a407ec922",
+          "inputs/board_raw.csv": "5f257a03bc691f5680ed6ade0df8b95c871d81a09ef04f6282233d5a407ec922",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "e2a46e8d3687f0200db39940e4f391cf6c7b8687ece49a672d0b985564bfba25",
+          "inputs/nfelo_games.csv": "e821d0e440e76c2ba9eb01bc1b621866c929b2f640db471b1bfa6a8c2e4d09a9",
+          "inputs/nfelo_source.json": "24c2ddbc8d504aa84ff817c333f75610114fd527140d876da80f3a72db0914dc",
+          "manifest_model_only.json": "cdeba3571701a46f915776f7498d802307fd6c2ead48eb27bc5f24be27640cae",
+          "model_inputs_frozen_asof_fallback.csv": "379e8b5d1f9e242843a723deff80c09014f48d4a0a9c0db8ce698236cb5bcf6f",
+          "model_inputs_slate_boundary.csv": "cc9c19c558168515cd176eb9e03c18774056d76affc92518472de2285183752c"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261214T001606Z",
+        "operator_rows": 96,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 8
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "c7faad11aa02658256f41d67f6bfd0e5ebd890561595cbb768c8e1837a0e8654",
+        "operator_fresh_core_sha256": "cf94478d09dc2b5b582bb81d1b065ae603200be7d4950bd53a9ad9dc276fab5e",
+        "operator_file_hashes": {
+          "betsheet.csv": "c7faad11aa02658256f41d67f6bfd0e5ebd890561595cbb768c8e1837a0e8654",
+          "betsheet_v1_model_only.csv": "7ccf51863665d9a2ada6a8736323874d6e3b2ffe387ab62dd0b7d451b9435339",
+          "dual_model_bet_sheet.csv": "18c829e6b0a83aeda9fc8706cb85c407bdd2a95ea5b95bbfd783ea6154b0791f",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "7c333196ae7659f8294a7d4ae394c24ac8f4ac218ba90a5f5701a20004694f08",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "d160a2153768f72cb07e7b591a71bbbe4b86906cb5cca049a317916bf9ff416b",
+          "inputs/board_capture.csv": "85144fb830f30c60c1b4cfcd22d5dc985368e774d4a1c5361057486f8d00ee8f",
+          "inputs/board_raw.csv": "85144fb830f30c60c1b4cfcd22d5dc985368e774d4a1c5361057486f8d00ee8f",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "d54ef1c06893a746fb8846bab489466e5b51aa923bbc8017d8b3d9034cb457bf",
+          "inputs/nfelo_games.csv": "aa764f4e8c49cc575f109c2dc9813df6af15ebbaab865bbf39be5e533b8dd0be",
+          "inputs/nfelo_source.json": "0f819e665af9f93feeb36456f2f610842e436cb0fb546e27a1a43237e3d52381",
+          "manifest_model_only.json": "ebc8c8cc4f11a600871d71fa34c99b5c35d68e50d4ab82ba475163228d532c67",
+          "model_inputs_frozen_asof_fallback.csv": "4935eb83a1a5736fffb45893437e2b492b9773190233be41606cfa33fa040169",
+          "model_inputs_slate_boundary.csv": "7987562f9d5b59c341a01f3bb9eb283232170db061e08160f1b46bec3a3bc512"
+        },
+        "hash_strings_equal": false
+      },
+      {
+        "run_id": "20261214T133106Z",
+        "operator_rows": 24,
+        "operator_parity": false,
+        "operator_mismatches": {
+          "model_signal": 4
+        },
+        "operator_pins": 16,
+        "operator_recorded_core_sha256": "44b33d57d984dcaa1d55db525db26f7fbcba316fbaaf10185852fcc4547a19a7",
+        "operator_fresh_core_sha256": "a2f6dbc91d31211b7627568f48dab60409beeedbf62972a801ba3abd06c1b785",
+        "operator_file_hashes": {
+          "betsheet.csv": "44b33d57d984dcaa1d55db525db26f7fbcba316fbaaf10185852fcc4547a19a7",
+          "betsheet_v1_model_only.csv": "0ab347ab61e419d40e45cfd9fb0e8083559e76eb218498d73df9d4ada0c07cb8",
+          "dual_model_bet_sheet.csv": "e3336caf22964463579e688466dcafb2ed6ba982e9c2281828545d132f67cfdd",
+          "dual_model_bet_sheet_frozen_asof_fallback.csv": "9e6f33ec7e151dbfad04377ea25af4848b5491d5bec25acdc586401e11077e05",
+          "features_frozen_asof_fallback.csv": "05292cf8fb94f7e546b6677eed0b7f39e4b7bc8c6b9604227cb78c09584540c7",
+          "features_slate_boundary.csv": "f6545a01913183fa0c6b62c3822819d006f9c7eeb5405811725df33feaa45dc8",
+          "inputs/board.json": "c5639ec5bdad1fcb20534050f30e560828d079de2f774c4860a0b5e3eb28383c",
+          "inputs/board_capture.csv": "3edf7d2fc5c3d403543dc9d298f35fe9c23cae7cb5aa678f9d6fe5657fb3f9d3",
+          "inputs/board_raw.csv": "e0bc35b96f385783fc85b1ce89c7522cf88ec1d5c0b21190d96a3e2d3969491c",
+          "inputs/context/registry_roles.json": "9fbb67f31cfa5bf03542527ef405eb5c7b78c7da4cca2db10d8f727214567332",
+          "inputs/games_snapshot.csv": "2c7af8c0044a6c3c89605c19b91133aa0c75da4e45904d667986e1c8511654ac",
+          "inputs/nfelo_games.csv": "23d4dff9900b8df2b6013d43133bffc97e260cb9940c3669e306e6ee20903b8d",
+          "inputs/nfelo_source.json": "ada6e35b47d1a346207430398c04e19fda61f3eee079cc59e811ecce8ed120ad",
+          "manifest_model_only.json": "e5a5714cb0f5531c934abdcf8f18e3b475e14ff01a5aa49533fca88450685919",
+          "model_inputs_frozen_asof_fallback.csv": "d4f24be5d2ffb490141a7532350c5011680c307e080c69d9fc63ea397ebcf583",
+          "model_inputs_slate_boundary.csv": "4767973a467af69af7f8efb17519aba1f6b69d95f6afccf19c335030f2c6da57"
+        },
+        "hash_strings_equal": false
+      }
+    ],
+    "run_count": 12,
+    "total_model_only_pins": 188,
+    "total_operator_model_signal_mismatches": 478,
+    "independent_export_comparisons": 0,
+    "independent_frozen_rebuilds": 0,
+    "independent_zip_privacy_scan": "BLOCKED_MISSING_ZIP"
+  },
+  "source_excerpt_execution": {
+    "method": "Python 3.13 standalone copies of the inspected function bodies, using the archived selected row's relevant fields and synthetic counterexamples; not full package execution",
+    "target": [
+      "BOVADA:41145209440",
+      "NFL_REV2_CAL_20261024"
+    ],
+    "semantic_mutations_detected": 13,
+    "semantic_mutations_tested": 13,
+    "semantic_negative_cases": {
+      "same_nan": "EXACT",
+      "same_inf": "EXACT",
+      "numeric_identity_change": "EXACT",
+      "blank_keys": "EXACT",
+      "empty": "EXACT",
+      "missing_blank_field": "EXACT",
+      "model_signal_float_noise": "EXACT",
+      "model_signal_material_difference": "DIFFERENT",
+      "boolean_case": "EXACT"
+    },
+    "chronology": {
+      "missing_score_with_start": "VERIFIED",
+      "score_after_kickoff": "VERIFIED"
+    },
+    "expectation": {
+      "conditional_cash_ev": null,
+      "conditional_decisive_ev": 0.05,
+      "known_push_cash_ev": 0.046,
+      "unknown_push_cash_ev": null,
+      "moneyline_cash_ev": null,
+      "moneyline_decisive_ev": 0.05,
+      "invalid_simplex_status": "AVAILABLE",
+      "invalid_simplex_cash_ev": 1.6181818181818182,
+      "invalid_simplex_decisive_p": 9.000000000000002,
+      "wrong_basis_status": "AVAILABLE"
+    },
+    "guard_synthetic": {
+      "account_key": "REJECTED",
+      "raw_text": "ACCEPTED",
+      "nested_string": "ACCEPTED",
+      "private_path": "ACCEPTED",
+      "unknown_file_type": "ACCEPTED",
+      "authority_substring_bypass": "ACCEPTED"
+    },
+    "g1_arithmetic": {
+      "covered_realized": 90.91,
+      "covered_expected": 5,
+      "covered_residual": 85.91,
+      "uncovered_realized": -100,
+      "all_realized": -9.09
+    }
+  },
+  "ci": {
+    "contract_workflow": 49407422667,
+    "contract_conclusion": "failure",
+    "failure": "Shared package changes require docs/architecture.md",
+    "unit_and_offline_regression_tests": "skipped",
+    "golden_replay": "success",
+    "modeldata": "success",
+    "research_guard_workflow": 49407422830,
+    "research_guard": "success"
+  },
+  "account_reconciliation": "EXCLUDED",
+  "verdict": {
+    "C15": "PARTIAL_DEFECTS",
+    "C23": "BLOCKED_PRIVACY_DEFECTS",
+    "C16": "OPERATOR_RECEIPT_ONLY",
+    "C17": "BLOCKED_MISSING_EXPORTS"
+  },
+  "hash_method": "SHA-256 of exact base64-decoded GitHub file bytes; abc known-answer self-test passed"
+}
