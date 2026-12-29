@@ -102,7 +102,7 @@
     "source_sha256": "5fa1b98a34d194add48433ec0d68fd4bf1bde374348d9d09119100890b4db9f7",
     "bytes": 11122
   },
-  "acceptance_manifest_commit": "12392a43527e66304ab200288afacb3c748748dc",
+  "acceptance_manifest_commit": "04bfd11af16ef104f38ef06b93a159e3565e2117",
   "full_mixed_history_producer": "NOT_IMPLEMENTED",
   "full_composition_cases_passed": 0,
   "MC_01_MC_08": "FOUNDATION_VERIFIED_COMPOSITION_PENDING",
