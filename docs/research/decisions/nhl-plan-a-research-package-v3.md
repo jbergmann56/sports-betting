@@ -29,6 +29,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Day-0 historical controls.** Matched 6,111 ML, 2,489 PL and 1,635 OU pairs. The 2025 master holdout overlaps full-fit training. Only the separate historical rolling folds support prior-season comparisons. [Source reconciliation](2026-12-29-nhl-day0-price-lineage.md) · [Evaluation protocol](2026-12-29-nhl-day0-forward-protocol.md)
+
 - **Historical totals.** All 12 qualifying games matched the two archived forecasts without using test-season goals. Maximum absolute conditional Over error was 4.83e-11. Dated issuance remains unverified for all 12. [Replay and receipt search](2026-12-29-nhl-totals-receipt-replay.md)
 
 - **Current strength transition v1.** Using the regularized current rating from opening day or phasing it in over 49 days gave no reliable improvement. Of 42 early boards, 27 passed the stricter team and league clocks for these alternatives. Frozen coverage is unchanged. [Protocol](2026-12-29-nhl-v3-strength-protocol.md) · [Comparison, attribution and quote timing](2026-12-29-nhl-v3-strength-transition.md)

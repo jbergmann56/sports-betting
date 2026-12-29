@@ -1,0 +1,16 @@
+game_id,date,role,market,finding,workbook_row
+2021020191,2021-11-09,development,OU,workbook_over_archive_under,707
+2023020956,2024-03-02,development,OU,v13_only_historical_page,
+2023020957,2024-03-02,development,OU,v13_only_historical_page,
+2023020958,2024-03-02,development,OU,v13_only_historical_page,
+2023020959,2024-03-02,development,OU,v13_only_historical_page,
+2023020960,2024-03-02,development,OU,v13_only_historical_page,
+2023020961,2024-03-02,development,OU,v13_only_historical_page,
+2023020962,2024-03-02,development,OU,v13_only_historical_page,
+2023020963,2024-03-02,development,OU,v13_only_historical_page,
+2023020964,2024-03-02,development,OU,v13_only_historical_page,
+2023020965,2024-03-02,development,OU,v13_only_historical_page,
+2023020966,2024-03-02,development,OU,v13_only_historical_page,
+2023020967,2024-03-02,development,OU,v13_only_historical_page,
+2023020968,2024-03-02,development,OU,v13_only_historical_page,
+2024020057,2024-10-16,holdout_2025,OU,raw_line_differs_from_inferred,2630

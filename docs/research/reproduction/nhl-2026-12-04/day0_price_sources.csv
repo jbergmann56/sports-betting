@@ -1,0 +1,32 @@
+season_end,role,market,source,change_from_oct6,pl_link_to_ml,games
+2021,development,ML,SportsbookReview archive via flancast90; book unspecified,same_values_and_source,,527
+2021,development,ML,Workbook,same_values_and_source,,339
+2021,development,PL,SportsbookReview archive via flancast90; book unspecified,same_values_and_source,different_sources,52
+2021,development,PL,SportsbookReview archive via flancast90; book unspecified,same_values_and_source,same_row,527
+2021,development,PL,Workbook,same_values_and_source,different_rows,7
+2021,development,PL,Workbook,same_values_and_source,same_row,280
+2022,development,ML,SportsbookReview archive via flancast90; book unspecified,absent_before,,6
+2022,development,ML,SportsbookReview archive via flancast90; book unspecified,same_values_and_source,,46
+2022,development,ML,SportsbookReview dated multi-book page,values_changed,,1
+2022,development,ML,Workbook,same_values_and_source,,1259
+2022,development,OU,Workbook,incomplete_before,,1
+2022,development,OU,Workbook,same_values_and_source,,1261
+2022,development,PL,SportsbookReview archive via flancast90; book unspecified,absent_before,different_sources,2
+2022,development,PL,SportsbookReview archive via flancast90; book unspecified,absent_before,same_row,5
+2022,development,PL,SportsbookReview archive via flancast90; book unspecified,same_values_and_source,different_sources,28
+2022,development,PL,SportsbookReview archive via flancast90; book unspecified,same_values_and_source,same_row,43
+2022,development,PL,Workbook,same_values_and_source,different_rows,1
+2022,development,PL,Workbook,same_values_and_source,different_sources,4
+2022,development,PL,Workbook,same_values_and_source,same_row,1228
+2023,development,ML,SportsbookReview dated multi-book page,absent_before,,1010
+2023,development,ML,SportsbookReview dated multi-book page,same_values_new_source,,22
+2023,development,ML,SportsbookReview dated multi-book page,values_changed,,279
+2023,development,OU,Workbook,same_values_and_source,,301
+2023,development,PL,Workbook,same_values_and_source,different_sources,300
+2024,development,ML,SportsbookReview dated multi-book page,absent_before,,1310
+2024,development,OU,SportsbookReview dated multi-book totals page,absent_before,,13
+2025,holdout_2025,ML,SportsbookReview dated multi-book page,absent_before,,1275
+2025,holdout_2025,ML,SportsbookReview dated multi-book page,same_values_new_source,,1
+2025,holdout_2025,ML,SportsbookReview dated multi-book page,values_changed,,36
+2025,holdout_2025,OU,Workbook,same_values_and_source,,59
+2025,holdout_2025,PL,Workbook,same_values_and_source,different_sources,12

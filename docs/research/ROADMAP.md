@@ -281,3 +281,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verify alternative Bovada snapshots, price versions and exact original totals matches without changing frozen selection](decisions/2026-12-29-nhl-alternate-bovada-editions.md).
 
 [Rebuild 12 historical totals without test-season scores and audit eight additional games for dated delivery](decisions/2026-12-29-nhl-totals-receipt-replay.md).
+
+[Reconcile Day-0 controls with the three masters](decisions/2026-12-29-nhl-day0-price-lineage.md) and [predeclare the historical season-forward comparison](decisions/2026-12-29-nhl-day0-forward-protocol.md).
