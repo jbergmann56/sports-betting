@@ -1,0 +1,13 @@
+field,team_games,populated,missing,max_abs_difference,prefix_equal
+abbr,716,716,0,0,716
+back_to_back,716,684,32,0.0,716
+days_since_game,716,684,32,0.0,716
+ga_last10,716,684,32,0.0,716
+ga_last5,716,684,32,0.0,716
+games_before,716,716,0,0.0,716
+gf_last10,716,684,32,0.0,716
+gf_last5,716,684,32,0.0,716
+history_through,716,684,32,0,716
+pregame_srs,716,716,0,4.274358644806853e-15,716
+prior_season_srs,716,716,0,4.9404924595819466e-15,716
+srs_slope_7d,716,630,86,1.7208456881689926e-15,716

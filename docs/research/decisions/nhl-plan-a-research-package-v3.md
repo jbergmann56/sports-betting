@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Verified October histories and November features](2026-12-29-nhl-feature-vintage-results.md). The original October 27 V15 ten-game run used results through October 25. Flag Kings at Chicago as stale in any independent analysis. No future result entered the 716 November rebuild team records tested. The recovered 202-game file is history only. The October 29 forecast ledger remains missing.
+
 [October 29 forecast delivery and prior games](2026-12-29-nhl-oct29-forecast-results.md). All 57 printed selections with prices matched the corresponding user message. Of those, 37 fail against the other edition. No original receipts or forecast ledger recovered. The 25-game totals summary is consistent with earlier scores within rounding.
 
 [Whole-slate historical count comparison](2026-12-29-nhl-complete-clock-totals-results.md). Across 16 dates, EXP minus market conditional log loss was −.002806 with a clustered 95% interval from −.023103 to +.017490. None of four fixed variants justified a change. Historical forecast issuance remains unverified.

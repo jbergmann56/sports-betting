@@ -235,3 +235,7 @@ Consulted the Gambling cleanup (25 turns), progress (2), archived NHL Model (27)
 ## December 29, October 29 delivery and input history
 
 Reopened Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27) and NHL Bet Model Old (24). Used Gambling Model overview (98 turns) for the actual October 29 claims. [Verified the available game history and separate price editions](2026-12-29-nhl-oct29-forecast-results.md). The original 202 completed games can be accounted for. Neither a later reconstruction nor the reported pooled score supplies the missing 198 October 29 records. Preserve separate V15 joint, total, ML V3 and unscored PL V1 roles.
+
+## December 29, input cutoffs
+
+Reopened Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The original October 7 proposed rules still lack a complete executable dispatch. The [history and feature audit](2026-12-29-nhl-feature-vintage-results.md) separates the 184-game V15 history from the 187-game update, the 198-game October 28 input and 202-game October 29 history. The first ten-game October 27 V15 display must retain the stale Kings input as issued. Exclude the affected matchup from independent validation. Preserve the earlier 14-game comparison as historical fitting evidence.
