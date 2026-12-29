@@ -57,13 +57,13 @@ One slate date/week and one selected unique contract support **no meaningful clu
 
 ## Tests, failures and reproducibility
 
-[Code](../../../../scripts/research/nba_dec28_paper_supplement.py) finalcommit 49f20df04cb85a50f3ac2abe7fd50af02dd1c290; SHA256 55e473949e024beb3ee3e9c21546508c33f0cee2e3bac7554b2914f2b26ef451. Run qualify and controls with the six private pinned files plus saved selection/registration metadata; evaluate uses the private normalized input, exact published admission and unchanged final-feed bytes.
+[Code](../../../../scripts/research/nba_dec28_paper_supplement.py) finalcommit 49f20df04cb85a50f3ac2abe7fd50af02dd1c290; GitHub-byte SHA256 fa351bac162f40dec5992a0e408e9887630ea61e617eaebe38c48c09edb75b62; executed repeat-cache SHA256 55e473949e024beb3ee3e9c21546508c33f0cee2e3bac7554b2914f2b26ef451. Run qualify and controls with the six private pinned files plus saved selection/registration metadata; evaluate uses the private normalized input, exact published admission and unchanged final-feed bytes.
 
 - **22 new source rejection controls** passed, covering quote contracts/status/clocks, probabilities/EV, manifests, releases, original-tier matching, duplicate contracts and namespaces.
 - **3 bound-input rejections** passed for altered normalized bytes, admission and final-feed bytes.
 - **8 settlement regressions** passed for this newly integrated endpoint; these are existing rule checks, not eight new research cohorts.
 - **3 independent rational-arithmetic settlement checks** matched the three overlapping portfolio views.
-- Final GitHub-source repeat matched qualification, controls and return results exactly. The overlap-count addition changed no prior endpoint metrics. Repeats are reproducibility, not extra tests/games.
+- The GitHub-derived repeat cache reproduced qualification, controls and return results, but contained one additional trailing LF. A byte-exact GitHub-file repeat is unverified. The overlap-count addition changed no prior endpoint metrics. Repeats are reproducibility, not extra tests/games.
 
 Draft attempts rejected two unsupported schema assumptions: long database run ID versus short manifest ID, and provider-ID equality with ESPN ID. Exact source fields justified explicit namespace mappings; no evidence requirement was waived. A draft mutation targeted a broad row rather than the original-tier row and was corrected before the final22-control pass. A temporary extra trailing newline in the local copy of final evidence was removed only after confirming that removal restored the existing pinned bytes. None of these failed/draft attempts is claimed as a pass or new source evidence.
 
@@ -78,3 +78,8 @@ Current samples unchanged: **158 unique retrospective captures =65+89+4, unpoole
 Full39status:0complete/1inprogress/7partial/31pending. MOD-01inprogress;MOD-02–05/MOD-07–08/FEAT-01partial;MOD-06/MOD-09,FEAT-02–11,EXT-01–10,SIZE-01–09pending. The completed night remains8/9verifiedresearchcheckpoints with2AMunverified;thismanualwork addsnoslot. Lastactualsourceinventory remains6AM,no newmetadata scanclaimed.
 
 Next advance original executed fit/selection/nested provenance and authenticated actual prospective admissions before outcomes. No further threshold fitting or repeated tiny-cohort exploration is justified by these results. Reconcile later primary finals without recountingthefour. Update samePage/manualnotes/handoff while preservingtheclosednight andall39tasks;existinggoal/jobactive.
+
+
+## Source-byte correction after executor disconnection
+
+[Verified correction](https://github.com/jbergmann56/sports-betting/blob/13168c651905536baddad6f3c0e4c22a36a9c9e5/docs/research/nba/manual-20261229/SOURCE_BYTE_TRANSPORT_CORRECTION.md) distinguishes exact GitHub bytes from the executed cache's one extra trailing LF. Completed result objects are unchanged; byte-exact execution remains unverified. The executor subsequently reported offline, and a brief connection probe yielded no result. No post-disconnection local analysis or retry pass is claimed. On recovery restore exact fetched bytes/hash and repeat only these newly affected checks, justified by this byte-identity finding. Do not rerun old cohorts or count tests/games again.
