@@ -95,6 +95,11 @@ Standing decision:
 - [x] `tests/test_ncaafb_reproduce.py` (11 tests, stub worker): pass, last-digit tolerance, changed probability, changed input (stops before rescoring), other model archive, changed worker text, modified seal, results-only run, nothing written, CLI routing.
 - [ ] Reaches the PC with the next deploy. Research only: no score, tier, release, authorization or sizing change.
 
+## Runtime worktree retirement · December 28, 2026
+
+- [x] `scripts/retire_runtime_worktrees.ps1`: lists and, with `-Apply` and a typed `yes`, retires `runtime-*` worktrees that no scheduled task uses. It keeps the newest unused one as the rollback target and skips any with local changes. Junctions are removed first. Policy: `docs/engineering-policy.md#temporary-worktrees`. On 12/28 the PC had 5 locked runtimes while the disk was full; the tasks use `runtime-main-20261228c`.
+- PowerShell parser: 0 errors; the local-file filter was exercised in pwsh 7.4. Task Scheduler and git removal are exercised only by the real run.
+
 ## NFL · Phase 15 daily audits for v5 and the season closeout · December 28, 2026
 
 - [x] Phase 10/15 tools accepted only the v4 runtime SHA (`f9bbae6`), so every v5 day would fail and the 1/11 closeout would reject its reports. They now accept the v4 SHA or any clean, reviewed commit on main (same rule as #192). Reports record `DEPLOYED_OR_REVIEWED_MAIN_PER_RUN`.

@@ -34,3 +34,7 @@ Disable-ScheduledTask -TaskName 'Sports-Betting worktree cleanup'
 ```
 
 Unlock a checkout with `git worktree unlock` when appropriate. Re-enable the task with `Enable-ScheduledTask`. To recreate a retired checkout, use `git worktree add <path> <retained-branch>` from the primary checkout. For independent recovery, run `git clone --bare .\branch.bundle .\recovered.git` from the chosen archive folder, then `git -C .\recovered.git fsck --full`.
+
+## Runtime worktrees (2026-12-28)
+
+Redeploys create a new locked `runtime-main-<date>` worktree each time. The cleanup task keeps locked checkouts, so they pile up. `scripts/retire_runtime_worktrees.ps1` lists them; `-Apply` retires them after a typed `yes`. It only touches `runtime-*` worktrees and keeps any worktree a scheduled task names. It also keeps the newest unused one (`-Keep 1`) as the rollback target, and any worktree with local changes or files other than its `data`/`.venv` links and bytecode caches. Junctions are removed before `git worktree remove`, so the main checkout's data and environment are never touched. Commits stay in Git history.
