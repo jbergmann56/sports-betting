@@ -21,6 +21,8 @@ The [expanded snapshot inventory](2026-12-29-nhl-alternate-bovada-editions.md) s
 
 ## Frozen replay and segments
 
+[Across all editions](2026-12-29-nhl-edition-market-provenance.md), 360 unique structural matches span 189 games, with all three at a single capture for 40. Of 12 timing-qualified price-specific totals, six match the structural contract at the same capture. Keep the 357 original matches separate. No v0.1 issuance recovered.
+
 [Selected market evidence](2026-12-29-nhl-selected-market-provenance.md) joins 654 paired markets to their original archive receipts, side identities, contracts and timing. The 357 structural matches cover 189 games. Only 38 games have all three structural markets. One of four price-specific matches also matches structural totals. No dated issuance verified.
 
 The [moneyline and puck-line comparison](2026-12-29-nhl-ml-pl-editions-replay.md) reproduced 8,396 structural and 650 price-specific forecasts from the original archive. The V3 dataset changed 317 existing ML price pairs. Reproduce its archived book selections with the original floating-point rule. Exact tie resolution changes 818 selections. No V3 addition closes the original 2023–24 price-forecast gap.
@@ -32,6 +34,8 @@ Of 654 historical game-market targets, 436 match the structural forecast side an
 The October 6 release covers a different challenger registry. October 7 chat text documents two prospective composites, but the full dated definitions, endpoint and missing-input conventions, and dispatch order remain unavailable. No original v0.1 replay has been verified. After recovery, replay unchanged first. Only then apply the predeclared Champion-independent discovery protocol, chronological holdout, market-relative calibration, physical-game and calendar-block clustering, multiple-testing controls and A/B+/B/Lean/Pass research tiers. Historical quote availability alone authorizes none of those tiers. [Registry delivery chronology](2026-12-29-nhl-october-registry-delivery.md) · [Validation design](2026-11-28-nhl-history-and-segment-readiness.md)
 
 ## Independent modeling evidence and next decisions
+
+- **Seasonal calibration.** [Recency protocol](2026-12-29-nhl-count-recency-protocol.md) freezes three rate adjustments using past forecast errors before any new results.
 
 - **Tie variants at Bovada lines.** [Matched comparison](2026-12-29-nhl-count-tie-market-results.md) found no reliable advantage on 156 decisive games across 19 calendar weeks. The original 2024-25 source split is 91 complete-date and 13 partial-date boards. The 90 eligible games remain unchanged.
 

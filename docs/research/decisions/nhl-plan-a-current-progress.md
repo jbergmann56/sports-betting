@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 3:14 a.m. Central · Posted totals and replay evidence.** [The tie adjustment did not reliably beat Bovada](2026-12-29-nhl-count-tie-market-results.md) in 156 decisive games. [All 654 markets now link to both sides and receipts](2026-12-29-nhl-selected-market-provenance.md). Of 218 games, 189 have at least one structural match and 38 have all three. Zero have verified v0.1 issuance.
+**December 29, 3:21 a.m. Central · Archive coverage.** [All 792 market observations verified](2026-12-29-nhl-edition-market-provenance.md). Earlier captures add two puck lines and one total. Forty games have all three structural markets together at one capture, compared with 38 in the original selection. No additional games or eligible v0.1 forecasts.
 
-**Latest prospective check · December 29, 3:08:32 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 3:15:41 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **Alternate captures.** [Matched all 1,584 sides to their receipts](2026-12-29-nhl-edition-market-provenance.md). Only six games match structural and exact price totals at the same capture. Fixed the [seasonal and recency study](2026-12-29-nhl-count-recency-protocol.md).
 - **Bovada totals.** [Replayed both tie variants](2026-12-29-nhl-count-tie-market-results.md) on 175 games. Expanding binary log loss was 0.69473 versus market 0.69526. Corrected the 2024-25 starting board split to 91 complete and 13 partial. [Reconciled 357 structural matches and four price-specific matches](2026-12-29-nhl-selected-market-provenance.md) with one overlapping game-market.
 - **Regulation ties.** [Tested two research variants](2026-12-29-nhl-count-tie-results.md) without changing expected goals. Both improved historical count predictions in every season. Fixed the [archived Bovada comparison](2026-12-29-nhl-count-tie-market-protocol.md). The November 23 workbook had no earlier accessible revision.
 - **Final goal distributions.** [Checked 75 weeks of primary results](2026-12-29-nhl-count-distribution-results.md). Of 542 seven-goal games, 182 ended in overtime or shootouts. Fixed the [tie adjustment study](2026-12-29-nhl-count-tie-protocol.md). The November 23 workbook supplied no v0.1 definitions.
@@ -38,7 +39,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Extend the market provenance checks to alternate archived editions while preserving the original selection. Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Compare prior-season, pooled and 60-day recency adjustments against the original expanding tie model. Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -52,6 +53,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 3:14 a.m. Central · Posted totals and replay evidence.** [The tie adjustment did not reliably beat Bovada](2026-12-29-nhl-count-tie-market-results.md) in 156 decisive games. [All 654 markets now link to both sides and receipts](2026-12-29-nhl-selected-market-provenance.md). Of 218 games, 189 have at least one structural match and 38 have all three. Zero have verified v0.1 issuance.
 
 **December 29, 3:07 a.m. Central · Regulation ties.** [Both adjusted models reduced final goal count log loss by 0.06086](2026-12-29-nhl-count-tie-results.md) over 2,798 games. Six- and seven-goal errors fell below 0.5 percentage points, but the models underestimated regulation ties by about 4.2 points. No promotion.
 
