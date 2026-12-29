@@ -291,3 +291,7 @@ Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, dated workbook forecast fields
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact title NHL Data Clean remains unconfirmed. The [dated workbook audit](2026-12-29-nhl-workbook-forecast-results.md) distinguishes 2022 displayed ratings from 19 estimates in the later October 5, 2026 workbook payload. The 2022–23 selection season is previously inspected. The 13 dated November win-estimate cells are blank and the six October displays are inaccessible. No dated release attribution follows from the archived formulas.
+
+## December 29, training input lineage
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). NHL Data Clean remains an unconfirmed title. The [source and formula trace](2026-12-29-nhl-workbook-lookup-results.md) ties 301 workbook games in the 2022–23 development season to original six-track inputs fitted through 2021–22. Keep the worksheet estimate separate from both the original workbook price anchor and the subsequent SportsbookReview prices verified in V3 and Day-0. No evidence of authenticated forecast issuance.

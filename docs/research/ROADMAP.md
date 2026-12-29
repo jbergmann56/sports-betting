@@ -467,3 +467,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified the 2022–23 price sample, 22 workbook versions and two complete pregame workbooks](decisions/2026-12-29-nhl-schema-market-results.md). Next [trace the original forecast fields for 19 games](decisions/2026-12-29-nhl-workbook-forecast-protocol.md).
 
 [Reproduced 19 archived estimates and traced two lookup differences](decisions/2026-12-29-nhl-workbook-forecast-results.md). Next [audit the 301 workbook games and downstream dependencies](decisions/2026-12-29-nhl-workbook-lookup-protocol.md).
+
+[Reconciled 301 original games with 602 Day-0 market controls](decisions/2026-12-29-nhl-workbook-lookup-results.md). Next [check eight conflicting workbook price pairs](decisions/2026-12-29-nhl-workbook-conflict-protocol.md).
