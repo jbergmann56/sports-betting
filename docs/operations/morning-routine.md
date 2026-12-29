@@ -307,3 +307,24 @@ NCAAFB scheduled-run diagnostics (2026-12-25): the 12/24 and 12/25 scheduled run
 ## NBA ESPN BPI capture (2026-12-26)
 
 `morning NBA` now runs one more step, `espn_bpi`, right before `fetch`. It captures ESPN's public BPI Matchup Predictor for today and tomorrow (Central) into `data/captures/espn_bpi/<utc>/`, and the 4:30 intraday refresh does the same before its board. The log shows `[morning] NBA ESPN BPI: N/M games with a forecast -> <folder>`. A failure prints one line and the morning continues. The daily sheet then fills `ESPN BPI EV` for moneylines from that capture. Comparison only; see `docs/sports/nba.md`.
+
+## Disk-capacity preflight (2026-12-28)
+
+From 12/22 the scheduler PC's C: drive filled up: 1.3 GB free on the morning of 12/28, 300 MB by evening. Damage seen:
+- NBA frozen-replay certification checks failed with `[WinError 112] There is not enough space on the disk`.
+- The 12/28 NFL run wrote its sheet but not its input pin (`database or disk is full`).
+- Robocopy to `G:\My Drive` failed with ERROR 112.
+
+`gambling/ops/disk.py` now checks free space on the data folder's drive before scheduled writes:
+
+| Free space | What happens |
+|---|---|
+| Below 0.5 GB (`GAMBLING_DISK_BLOCK_GB`) | Refuses to start. Prints one `[disk] BLOCKED` line and exits **3** before writing anything, so nothing is left half-written. The run counts as failed, not as a clean certification day. |
+| Below 20 GB (`GAMBLING_DISK_WARN_GB`, the operating headroom target) | Prints a `[disk] LOW` warning and continues. |
+
+Where the check runs:
+- **Scheduled commands:** at process start, for `morning`, `daily`, `fetch`, `ingest`, `results`, `ncaafb-refresh`, `nhl morning` and `db backup`. The nested calls `morning` makes are not re-checked. The 4:30 PM NBA refresh (`python -m gambling.pipeline.nba_intraday`) is checked too.
+- **Batch files:** `morning_nba.bat` and `morning_nfl.bat` run `python -m gambling.ops.disk data "<step>"` before the Drive archive copies and the database backup, and skip those steps when it exits 3. Each check is appended to `data/logs/disk-preflight.jsonl`.
+- **Deploys:** `deploy_runtime_main.ps1` refuses below 2 GB free and warns below 20 GB.
+
+Finding the space: `scripts\disk_report.ps1` is read-only. It lists free space, known suspects (Google Drive's `DriveFS` cache, Temp folders, app data, `.worktrees`, `data`) and the largest folders and files. It saves the report under `data\reports\disk\` and deletes nothing.

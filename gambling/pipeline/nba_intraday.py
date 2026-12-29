@@ -221,5 +221,11 @@ def refresh(paths):
         print(out, result)
 
 
+def main() -> int:
+    from gambling.ops import disk
+    paths = default_paths()
+    return disk.preflight(paths.data_dir, "nba intraday") or refresh(paths)
+
+
 if __name__ == "__main__":
-    raise SystemExit(refresh(default_paths()))
+    raise SystemExit(main())

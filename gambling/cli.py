@@ -1447,8 +1447,26 @@ def cmd_sync(args, paths: Paths) -> int:
     return EXIT_CHECK_FAILED if report["issues"] else EXIT_OK
 
 
+# Scheduled commands that write runs, captures, pins or backups. At process start (not on the nested calls that
+# `morning` makes) they first pass the disk preflight (gambling/ops/disk.py, 2026-12-28).
+DISK_GUARDED = {"morning", "daily", "fetch", "ingest", "results", "ncaafb-refresh"}
+DISK_GUARDED_SUB = {("nhl", "morning"), ("db", "backup")}
+
+
+def _disk_guard(argv: list[str], paths: Paths | None) -> int:
+    if not argv or not (argv[0] in DISK_GUARDED or tuple(argv[:2]) in DISK_GUARDED_SUB):
+        return 0
+    from .ops import disk
+    return disk.preflight((paths or default_paths()).data_dir, " ".join(argv[:2]))
+
+
 def main(argv: list[str] | None = None, paths: Paths | None = None) -> int:
+    entry = argv is None
     argv = sys.argv[1:] if argv is None else list(argv)
+    if entry:
+        blocked = _disk_guard(argv, paths)
+        if blocked:
+            return blocked
     if len(argv) >= 2 and argv[0] == "nhl":
         from .betsheets.nhl.commands import TOOLS, run
 

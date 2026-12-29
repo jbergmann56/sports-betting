@@ -15,7 +15,11 @@ set RC=%ERRORLEVEL%
 echo exit %RC% >> "data\logs\morning_nfl.log"
 rem After the run (2026-12-23); none of these change the run's exit code or write the run folder.
 rem 1. Off-PC copy of the NFL run folders (adds/updates only, never deletes); skipped when G: is not available.
-if exist "G:\My Drive\Analytics\Gambling" robocopy "data\daily\NFL" "G:\My Drive\Analytics\Gambling\run_archive\daily\NFL" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\nfl-checks.log"
+rem Disk preflight (2026-12-28): below the block threshold the copy is skipped, not half-written.
+".venv\Scripts\python.exe" -m gambling.ops.disk data "NFL archive copy" >> "data\logs\morning_nfl.log" 2>&1
+set DISK=%ERRORLEVEL%
+if "%DISK%"=="3" echo [disk] NFL archive copy skipped>> "data\logs\morning_nfl.log"
+if not "%DISK%"=="3" if exist "G:\My Drive\Analytics\Gambling" robocopy "data\daily\NFL" "G:\My Drive\Analytics\Gambling\run_archive\daily\NFL" /E /XO /R:1 /W:5 /NFL /NDL /NP >> "data\logs\nfl-checks.log"
 rem 2. Read-only checks: re-verify the newest sealed run, and the seven-day schedule proof through yesterday.
 if "%NFL_MODE%"=="scheduled" (
   echo ==== %DATE% %TIME% NFL checks ==== >> "data\logs\nfl-checks.log"
