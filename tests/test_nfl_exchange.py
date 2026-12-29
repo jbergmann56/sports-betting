@@ -89,6 +89,23 @@ class ModelOnlyExchange(unittest.TestCase):
         inv = ex.inventory_store(self.store)
         self.assertEqual(inv["affected_runs"], [])
 
+    def test_cli_repin_writes_a_missed_pin_once(self):
+        """`python -m gambling.modeldata nfl-pin <run>` redoes a "PIN NOT WRITTEN" run (12/28 disk full)."""
+        import contextlib
+        import io
+        from gambling.modeldata.__main__ import main
+        db = self.root / f"{self.id()}-cli.sqlite"
+        open_store(db, migrate=True).con.close()
+        runs = []
+        for _ in range(2):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(["--db", str(db), "nfl-pin", str(self.run_dir)]), 0)
+            runs.append(json.loads(out.getvalue()))
+        first, second = runs
+        self.assertEqual((first["new_pins"], first["existing_pins"]), (first["files"], 0))
+        self.assertEqual((second["new_pins"], second["existing_pins"]), (0, first["files"]))
+
     def test_inventory_finds_earlier_raw_pins_with_account_values(self):
         with open(self.run_dir / "betsheet_v1.csv", newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
