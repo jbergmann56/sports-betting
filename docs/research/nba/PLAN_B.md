@@ -318,3 +318,12 @@ The [bounded lookup review](manual-20261228/FIT_SOURCE_LOOKUP_REVIEW.md) at f541
 The initial UTC creation cutoff excluded a known workbook uploadedOct8 03:19UTC,which isOct7 22:19Central. Unfiltered retry corrected scope. Library upload metadata isnotoriginal fit/selection timing;nonexhaustive search isnotabsence proof. Known workbook/secondary catalog/later betsheet/unrelated code didnotadvanceoriginal executed membership/selection,nested folds orhistoricaltiming. NamedGambling chats remain unaccessed.
 
 Manual05:05Central,not6AM. Latestverifiedscheduled5AM;sourceinventory lastobserved04:57:40unchanged;2AMunverified. At6AMrefresh scoped sources and reconcile same night,allmanualwork countedonce. Preserve all39statuses,2632historical/154retrospective(65+89unpooled)/fourpending/zerountouched andallfrozenreleases/PlanA. No newactualmetrics,tests,promotion oroperationalchange.
+
+
+## December29 manual fitting candidates — distinct research configuration
+
+The [05:12 candidate qualification](manual-20261228/DRIVE_FIT_LOOKUP_REVIEW.md) at 7f48f0dfb00a23009ed3794d3af6e809223870aa follows two empty connected Drive metadata queries with one new20-snippet Library continuation page (five files). Two concrete code sources,ablation.py v3 and reduced.py v1,were privately pinned and AST-audited without import/execution. Both specify logisticC0.1/ridgealpha100 versus frozenV27 C10/margin-alpha10/total-alpha1000. They read corrected_prior_day_features.csv and run feature variants;they do not establish original authoritative executed fit/selection records.
+
+ExactGitHub-source static-auditor repeat matches complete safe results. This is two source-file qualifications,not a new model cohort or synthetic test suite. No datasets/forecasts/generated ledgers/outcomes read;no fits,old inventories/cohort/audit/grade reruns. Raw private source code stays outside publicGit. Remaining Librarycursor is unexamined;no exhaustive absence claim.
+
+Originalexecution/nested/historicalavailability/prospective gates stayopen. Latestverifiedscheduled5AM;manual05:12not6AM. At6AMrefresh sources and reconcile same night,allmanualwork once,2AMunverified. All39statuses and2632historical/154retrospective(65+89unpooled)/fourpending/zerountouched unchanged. Preserve frozenreleases andPlanA;no operational,promotion,tier orsizingchange.
