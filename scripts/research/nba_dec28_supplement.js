@@ -36,4 +36,30 @@ function analyze(selectionText,finalEvidenceText){
  if(Math.abs(pairedMargin-result.delta_R3_minus_R4.margin_mae)>1e-12)throw Error("Independent paired-difference identity");
  return{classification:"FOUR_GAME_RESULTS_FEED_RETROSPECTIVE_SUPPLEMENT",n:4,slate_date:"2026-12-28",selection_sha256:SELECTION_SHA256,final_evidence_sha256:FINALS_SHA256,metrics:result,uncertainty:{calendar_dates:1,calendar_weeks:1,cluster_intervals:null,reason:"One cluster;no reliable interval orprimaryprospectiveconclusion"},decision:"DESCRIPTIVE_ONLY_NO_PROMOTION",source_provider_body_available:feed.primary_espn_raw_body_available,original_snapshot_regraded:false,previous_65_or_89_games_recomputed:false,prospective_admissions:0,certified_untouched_pairs:0,new_model_fits:0,new_scoring:0,actual_cash_PnL:null};
 }
-if(typeof module!=="undefined")module.exports={analyze};
+function parseCSV(t){const rows=[];let row=[],field="",quoted=false;for(let i=0;i<t.length;i++){const c=t[i];if(c==='"'){if(quoted&&t[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(!quoted&&(c===","||c==="\n"||c==="\r")){row.push(field);field="";if(c!==","){if(c==="\r"&&t[i+1]==="\n")i++;if(row.some(x=>x!==""))rows.push(row);row=[];}}else field+=c;}if(quoted)throw Error("CSV quotes");if(field||row.length){row.push(field);rows.push(row);}const h=rows.shift();if(new Set(h).size!==h.length)throw Error("duplicate CSV header");return rows.map(r=>{if(r.length!==h.length)throw Error("CSV width");return Object.fromEntries(h.map((k,i)=>[k,r[i]]));});}
+
+function buildSelection(publicSelectionText,r3Text,r4Text,quotesText){
+ const s=JSON.parse(publicSelectionText),digest=t=>sha256([...t].map(c=>{const n=c.charCodeAt(0);if(n>255)throw Error("Raw bytes required");return n;}));
+ if(digest(r3Text)!==s.source_pins["forecasts_r3.csv"]||digest(r4Text)!==s.source_pins["forecasts.csv"]||digest(quotesText)!==s.quotes_sha256)throw Error("Original source CSV pins");
+ const forecasts={R3:parseCSV(r3Text),R4:parseCSV(r4Text)},quotes=parseCSV(quotesText);
+ if(forecasts.R3.length!==12||forecasts.R4.length!==12||quotes.length!==24||s.records.length!==4)throw Error("Fixed four-game source scope");
+ const records=s.records.map(r=>{
+  const qs=quotes.filter(q=>q.sport==="NBA"&&q.description===r.away+" @ "+r.home&&q.live==="0"&&q.physical_game==="1");
+  if(qs.length!==6||new Set(qs.map(q=>q.event_id+"|"+q.start_utc)).size!==1||new Date(qs[0].start_utc).getTime()!==new Date(r.scheduled_tip).getTime())throw Error("Original physical source");
+  const predictions={};
+  for(const[label,release]of [["R3","NBA_AUTHORITATIVE_R3_20261029"],["R4","NBA_PREVIOUS_PRODUCTION_R4_20261030"]]){
+   const rr=forecasts[label].filter(x=>x.Date===r.slate_date&&x.Away===r.away&&x.Home===r.home);
+   if(rr.length!==3||rr.some(x=>x.Release!==release))throw Error("Paired source release");
+   const vals=[...new Set(rr.map(x=>JSON.stringify([Number(x.Structural_Home_Win_P),Number(x.Model_Home_Margin),Number(x.Predicted_Total)])))].map(JSON.parse);
+   if(vals.length!==1||vals[0].some(x=>!Number.isFinite(x)))throw Error("Structural source values");
+   if(JSON.stringify([...new Set(rr.map(x=>x.Frozen_UTC))])!==JSON.stringify(r.forecast_freezes[label]))throw Error("Original forecast freeze");
+   predictions[label]={p_home:vals[0][0],margin:vals[0][1],total:vals[0][2]};
+  }
+  return{slate_date:r.slate_date,away:r.away,home:r.home,official_event_id:r.official_event_id,official_competition_id:r.official_competition_id,scheduled_tip:r.scheduled_tip,book_physical_id:qs[0].event_id,predictions,forecast_freezes:r.forecast_freezes};
+ });
+ const privateSelection={scope:s.scope,recorded_before_new_final_query:s.recorded_before_new_final_query,source_run:s.source_run,snapshot_sha256:s.snapshot_sha256,source_pins:s.source_pins,quotes_sha256:s.quotes_sha256,pregame_scoreboard_sha256:s.pregame_scoreboard_sha256,records,actual_target_window_finals_read:s.actual_target_window_finals_read};
+ const privateText=JSON.stringify(privateSelection);
+ if(digest(privateText)!==SELECTION_SHA256||s.private_normalized_forecast_manifest_sha256!==SELECTION_SHA256)throw Error("Locked normalized reconstruction");
+ return privateText;
+}
+if(typeof module!=="undefined")module.exports={analyze,buildSelection};
