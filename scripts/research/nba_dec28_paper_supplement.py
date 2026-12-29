@@ -161,6 +161,7 @@ def evaluate(normalized, admission, final_bytes):
     groups = collections.defaultdict(list)
     coverage = collections.Counter()
     selected_games = set()
+    underlying_contracts = set()
     for r in rows:
         key = r["slate_date"], r["away"], r["home"]
         check(key in finals and finals[key]["status"] == "FINAL" and utc(finals[key]["scheduled_tip"]) == utc(r["tip"]), "final_identity")
@@ -171,13 +172,14 @@ def evaluate(normalized, admission, final_bytes):
         grade, profit = settle(r, finals[key]["away_score"], finals[key]["home_score"])
         groups[label].append((r["game"], grade, profit, 100 * r["ev"]))
         selected_games.add(key)
+        underlying_contracts.add((*key, r["market"], r["side"], r["line"], r["odds"]))
     result = []
     for label, n in sorted(coverage.items()):
         selected = groups[label]
         wins = collections.Counter(x[1] for x in selected)
         profit = sum(x[2] for x in selected)
         result.append({"labels": list(label), "available_rows": n, "selected_contracts": len(selected), "selected_games": len({x[0] for x in selected}), "wins": wins["win"], "losses": wins["loss"], "pushes": wins["push"], "hypothetical_risk": 100 * len(selected), "expected_paper_net": sum(x[3] for x in selected) if selected else None, "realized_paper_net": profit if selected else None, "hypothetical_ROI": profit / (100 * len(selected)) if selected else None, "interval": None})
-    return {"classification": "KNOWN_OUTCOME_FOUR_GAME_PAPER_SUPPLEMENT", "source_class": feed["source_class"], "source_admission_sha256": sha(canonical(admission)), "private_normalized_sha256": sha(normalized), "final_feed_sha256": FEED_PIN, "rows_checked": 49, "selected_contracts_across_separate_portfolios": sum(x["selected_contracts"] for x in result), "selected_unique_games": len(selected_games), "portfolios": result, "date_clusters": 1, "week_clusters": 1, "uncertainty": "No meaningful clustered interval with one slate;endpoint plan followed known outcomes.", "new_game_credit": 0, "new_finals_queried": 0, "previous_89_or_65_recomputed": False, "certified_untouched": 0, "actual_cash_PnL": None, "threshold": "fixed EV>0;no optimization", "decision": "DESCRIPTIVE_PAPER_ONLY_NO_PROMOTION"}
+    return {"classification": "KNOWN_OUTCOME_FOUR_GAME_PAPER_SUPPLEMENT", "source_class": feed["source_class"], "source_admission_sha256": sha(canonical(admission)), "private_normalized_sha256": sha(normalized), "final_feed_sha256": FEED_PIN, "rows_checked": 49, "selected_contracts_across_separate_portfolios": sum(x["selected_contracts"] for x in result), "selected_unique_games": len(selected_games), "selected_unique_underlying_contracts": len(underlying_contracts), "portfolios": result, "date_clusters": 1, "week_clusters": 1, "uncertainty": "No meaningful clustered interval with one slate;endpoint plan followed known outcomes.", "new_game_credit": 0, "new_finals_queried": 0, "previous_89_or_65_recomputed": False, "certified_untouched": 0, "actual_cash_PnL": None, "threshold": "fixed EV>0;no optimization", "decision": "DESCRIPTIVE_PAPER_ONLY_NO_PROMOTION"}
 
 
 def controls(root):
