@@ -1132,3 +1132,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Verify the five 6 p.m. NHL starts and late game at the 23:23 UTC checkpoint. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Record the final scheduled pregame check before five December 28 evening starts. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
 - [x] Record the five confirmed evening NHL cutoffs and the remaining Los Angeles–Vancouver enrollment window. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).
+- [x] Recheck the late NHL enrollment window at 00:53 UTC and preserve the six earlier cutoffs. [Run evidence](docs/research/decisions/2026-12-28-nhl-prospective-watch.md).

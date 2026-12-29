@@ -169,3 +169,11 @@ The live catalog had zero matching slate records among two NHL pipeline runs, 17
 Base cd0d8fa. [Official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261229T002402Z) retrieved 2026-12-29T00:24:03.090455+00:00, SHA-256 1c45b62be7d17e7c1cb7890a23af782c49dba788a7bde9ad9de075c3d4acfcd2. Full response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261229T002402Z.
 
 Seven identity and status checks and all 34 scoped NHL research tests passed.
+
+## Late game check · December 29, 00:53 UTC
+
+Los Angeles at Vancouver (2026020625) remains pregame for 02:30 UTC, or 8:30 p.m. Central on December 28. Six games remain closed and UNSCORED. All seven official IDs, ordered teams and scheduled starts matched. The [ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261229T005357Z.csv) preserves the six last pregame checks and updates the late game's check. [Official status](https://api-web.nhle.com/v1/score/2026-12-28?check=20261229T005357Z) retrieved 2026-12-29T00:53:57.825038+00:00, SHA-256 c83568da3a5d691a42eb2ed6eac43d73d701951a09ecd716700297b331a7accf. Full response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261229T005357Z. Base 7d64fc8.
+
+No new complete Day-0 OU V1/V15 Conditional Count V6 pair. Searches of dated repository data, Gambling and Downloads yielded no native export. Drive returned zero matches and recent betsheet delivery turns exposed zero attachments. The established SQLite queries matched zero of two NHL pipeline runs, 17 native registrations and 558 scores. Verified totals coverage remains 0/7 today and five pairs overall. Continue checking the late game before the cutoff. No holdout scoring. The historical v0.1 replay remains blocked.
+
+All seven identity and status checks and all 34 scoped NHL research tests passed.
