@@ -299,3 +299,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, archived row selection
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The title NHL Data Clean remains unconfirmed. The [2022–23 dispute audit](2026-12-29-nhl-workbook-conflict-results.md) confirmed the rebuild selected the first eligible pair in source row order for all 301 games. The 22 projected versions fail to establish unique pregame prices for any of the eight conflicts. Preserve the original row choice separately from bookmaker evidence and verified forecast issuance.
+
+## December 29, all-season source decisions
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact title NHL Data Clean remains unconfirmed. The [workbook and closing archive reconciliation](2026-12-29-nhl-workbook-duplicate-results.md) matched all 19,653 source decisions. Four pairs of distinct games in 2021–22 and one in 2022–23 supplied identical complete prices to all three historical price cohorts. No matched pregame evidence for those pairs. Distinguish equal numbers from identical events, preserve each physical game and retain the older 2023–24 forward gap.
