@@ -4,7 +4,7 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
-[All five annual winner fits, four calibration maps and ten goal regressions](2026-12-29-nhl-base-training-results.md) match within numerical precision. November 19 Week 8 used the 2025 estimator trained through June 2024. Separate [playoff training study](2026-12-29-nhl-postseason-training-protocol.md) planned.
+[All five annual winner fits, four calibration maps and ten goal regressions](2026-12-29-nhl-base-training-results.md) match within numerical precision. November 19 Week 8 used the 2025 estimator trained through June 2024. [Removing playoff games](2026-12-29-nhl-postseason-training-results.md) reduced totals error and increased side errors slightly across 2,624 regular games. The revised 2024–25 Over 6.5 forecast still averaged 4.05 percentage points high. Next [check matched markets](2026-12-29-nhl-postseason-market-protocol.md).
 
 [Stale-input sensitivity](2026-12-29-nhl-oct27-influence-results.md). No single game changed the six pooled rankings, but 17 of 84 equal-date omissions did. [The archived binary](2026-12-29-nhl-champion-binary.md) matches all 156 earlier research groups. No October 7 dispatch was recovered.
 

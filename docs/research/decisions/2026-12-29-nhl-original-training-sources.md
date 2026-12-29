@@ -247,3 +247,7 @@ Reviewed Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2
 ## December 29, annual training audit
 
 Reviewed Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). Cross-checked week priority, annual training boundaries and original validation roles against the [saved fits, initial master and November 19 Week 8 source](2026-12-29-nhl-base-training-results.md). The archived week convention changes 370 input assignments relative to elapsed weeks. All five training folds reproduce with the original convention. Preserve the distinction between the October 6 historical base, the later Week 8 research replay and the missing October 7 dispatcher.
+
+## December 29, postseason training comparison
+
+Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). Keep the archived chat's separate aggregate evaluation and the October 6 single-game training roster distinct. The [postseason comparison](2026-12-29-nhl-postseason-training-results.md) recovers the full original fit before removing playoff rows in a separately named research version. No historical season has regained holdout status.

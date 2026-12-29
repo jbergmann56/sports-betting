@@ -445,3 +445,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Checked 168 October omission comparisons](decisions/2026-12-29-nhl-oct27-influence-results.md) and [verified 156 groups directly in the stored binary](decisions/2026-12-29-nhl-champion-binary.md). Next [check training-year cutoffs](decisions/2026-12-29-nhl-base-training-protocol.md).
 
 [Verified five annual base fits and the November 19 Week 8 training cutoff](decisions/2026-12-29-nhl-base-training-results.md). Next [isolate the influence of playoff training games](decisions/2026-12-29-nhl-postseason-training-protocol.md).
+
+[Compared regular-only and original structural fits across 2,624 regular games](decisions/2026-12-29-nhl-postseason-training-results.md). Next [compare with verified Bovada contracts](decisions/2026-12-29-nhl-postseason-market-protocol.md).
