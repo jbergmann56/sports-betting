@@ -1,0 +1,231 @@
+{
+  "actual_thresholds_selected": 0,
+  "classification": "SYNTHETIC_DESIGN_CONTROLS_ONLY",
+  "controls": [
+    {
+      "case": "valid_fictional_design_remains_unauthenticated",
+      "id": "T01",
+      "passed": true
+    },
+    {
+      "case": "wrong_release",
+      "id": "T02",
+      "passed": true,
+      "rejection": "release_identity"
+    },
+    {
+      "case": "missing_grid",
+      "id": "T03",
+      "passed": true,
+      "rejection": "design_schema"
+    },
+    {
+      "case": "duplicate_grid",
+      "id": "T04",
+      "passed": true,
+      "rejection": "grid_unique_order_and_baseline"
+    },
+    {
+      "case": "infinite_grid",
+      "id": "T05",
+      "passed": true,
+      "rejection": "grid_value"
+    },
+    {
+      "case": "nan_grid",
+      "id": "T06",
+      "passed": true,
+      "rejection": "grid_value"
+    },
+    {
+      "case": "boolean_grid",
+      "id": "T07",
+      "passed": true,
+      "rejection": "grid_value"
+    },
+    {
+      "case": "negative_grid",
+      "id": "T08",
+      "passed": true,
+      "rejection": "grid_value"
+    },
+    {
+      "case": "missing_baseline",
+      "id": "T09",
+      "passed": true,
+      "rejection": "grid_unique_order_and_baseline"
+    },
+    {
+      "case": "fit_selection_overlap",
+      "id": "T10",
+      "passed": true,
+      "rejection": "fit_selection_overlap"
+    },
+    {
+      "case": "selection_evaluation_overlap",
+      "id": "T11",
+      "passed": true,
+      "rejection": "selection_evaluation_overlap"
+    },
+    {
+      "case": "fit_evaluation_overlap",
+      "id": "T12",
+      "passed": true,
+      "rejection": "fit_evaluation_overlap"
+    },
+    {
+      "case": "reserved_selection",
+      "id": "T13",
+      "passed": true,
+      "rejection": "nondevelopment_selection_or_fit"
+    },
+    {
+      "case": "prospective_selection",
+      "id": "T14",
+      "passed": true,
+      "rejection": "nondevelopment_selection_or_fit"
+    },
+    {
+      "case": "same_day_fit_selection",
+      "id": "T15",
+      "passed": true,
+      "rejection": "fit_selection_chronology"
+    },
+    {
+      "case": "evaluation_before_selection",
+      "id": "T16",
+      "passed": true,
+      "rejection": "selection_evaluation_chronology"
+    },
+    {
+      "case": "protected_window_selection",
+      "id": "T17",
+      "passed": true,
+      "rejection": "protected_fixed_rule_window"
+    },
+    {
+      "case": "protected_window_evaluation",
+      "id": "T18",
+      "passed": true,
+      "rejection": "protected_fixed_rule_window"
+    },
+    {
+      "case": "duplicate_game",
+      "id": "T19",
+      "passed": true,
+      "rejection": "duplicate_game"
+    },
+    {
+      "case": "unknown_game",
+      "id": "T20",
+      "passed": true,
+      "rejection": "unknown_game"
+    },
+    {
+      "case": "duplicate_membership",
+      "id": "T21",
+      "passed": true,
+      "rejection": "duplicate_phase_member"
+    },
+    {
+      "case": "noncanonical_key",
+      "id": "T22",
+      "passed": true,
+      "rejection": "canonical_game_key"
+    },
+    {
+      "case": "unassigned_game",
+      "id": "T23",
+      "passed": true,
+      "rejection": "unassigned_registry_game"
+    },
+    {
+      "case": "undeclared_metric",
+      "id": "T24",
+      "passed": true,
+      "rejection": "fixed_policy"
+    },
+    {
+      "case": "outcome_based_tie_rule",
+      "id": "T25",
+      "passed": true,
+      "rejection": "fixed_policy"
+    },
+    {
+      "case": "push_denominator_excluded",
+      "id": "T26",
+      "passed": true,
+      "rejection": "fixed_policy"
+    },
+    {
+      "case": "pooled_portfolios",
+      "id": "T27",
+      "passed": true,
+      "rejection": "fixed_policy"
+    },
+    {
+      "case": "full_fit_substitution",
+      "id": "T28",
+      "passed": true,
+      "rejection": "fixed_policy"
+    },
+    {
+      "case": "forged_pass_flag",
+      "id": "T29",
+      "passed": true,
+      "rejection": "design_schema"
+    },
+    {
+      "case": "forged_eligibility",
+      "id": "T30",
+      "passed": true,
+      "rejection": "design_schema"
+    },
+    {
+      "case": "integer_pass_for_boolean_policy",
+      "id": "T31",
+      "passed": true,
+      "rejection": "fixed_policy"
+    },
+    {
+      "case": "missing_execution_reference",
+      "id": "T32",
+      "passed": true,
+      "rejection": "missing_evidence_reference"
+    },
+    {
+      "case": "outcomes_in_design",
+      "id": "T33",
+      "passed": true,
+      "rejection": "design_schema"
+    }
+  ],
+  "fictional_design_result": {
+    "actual_game_evaluations": 0,
+    "actual_threshold_search_eligible": false,
+    "declared_grid_size": 3,
+    "declared_phase_counts": {
+      "evaluation": 1,
+      "fit": 1,
+      "selection": 1
+    },
+    "missing_upstream": [
+      "source-byte and execution authentication",
+      "OOF provenance and selection chronology",
+      "pregame quote availability",
+      "immutable actual selection record"
+    ],
+    "original_execution_verified": false,
+    "source_authentication_performed": false,
+    "status": "DESIGN_STRUCTURALLY_VALID_NOT_AUTHENTICATED",
+    "thresholds_selected": 0
+  },
+  "groups_passed": 33,
+  "new_actual_games": 0,
+  "reproduction": {
+    "saved_source_repeat_exact": true,
+    "source_sha256": "54adeedc4836592a9917057f4b53dad64762e221eef34e0f0de451cd7a7c270a",
+    "groups_passed": 33
+  },
+  "source_commit": "faf3b9248613ed3e7bae455ec0a9887be9ae230d"
+}
