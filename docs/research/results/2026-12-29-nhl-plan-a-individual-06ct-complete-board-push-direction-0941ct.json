@@ -1,0 +1,389 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:41:25.670Z",
+  "type": "Closing-slot A3 exact-line study supplement. Individual game totals only. No additional scheduled slot.",
+  "verified_head_before": "a98ec0959ae644e1480c48508481e150b4d6b244",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 150,
+  "reference_heads": {
+    "PR80": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "a98ec0959ae644e1480c48508481e150b4d6b244",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "a98ec0959ae644e1480c48508481e150b4d6b244",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "a98ec0959ae644e1480c48508481e150b4d6b244",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-complete-board-overlap-0937ct.json",
+      "commit": "a98ec0959ae644e1480c48508481e150b4d6b244",
+      "sha256": "b124327e89eed88586392bc2a25e6750fc4824703bb93329fdb90e22c7698d62"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "e9a12c1ba0be98bb309c2f5b7ca7f02811482dbe6cefbd429f2604185e100e2b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-lines-results.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "5f55bd89fb56222af7d3a18be36342cd72bfde2e77478caafe4519f524b70972"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-lines-protocol.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "2068c513a454b85257261f2157dc4662f4577203d6bee4f7bed0579b261ec6c9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_lines_forecasts.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "5fc9f6423d79683fe1200e9e7f0aa90bb6019af8ccdeed6a977ade8ec1acc2dd"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T151923Z.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "868da3da41ee247363655cc15023fa02b0cec14cdab1233e8c6ef1afb9050a33"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_lines_metrics.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "a8d0fd0f440da7e879d11e85fb9493147d1c24be55f62465f650ac7a7f6f1f14"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/mean_ratio_fits.csv",
+      "commit": "707e8ee94928b2d074005900eb626fc1053f8dbc",
+      "sha256": "15623bbb2629918b0436e72ca058855f10b81c7a6df3d0ebbc6c67c8de1ce542"
+    }
+  ],
+  "objective": "Attribute the complete-board historical model difference to push prediction and non-push direction separately at each original total. Check whether improved push calibration explains the total score change.",
+  "release": {
+    "baseline": "NHL-COUNT-TIE-OFFSET-v1",
+    "candidate": "NHL-COUNT-MEAN-RATIO-v1",
+    "conditional_reference": "Matched no-vig market on decisive outcomes only",
+    "feature_clock": "Prior-season mean correction from 1,400 games per training season, with prior training cutoffs 2023-06-14T02:56:00Z and 2024-06-25T02:54:00Z. Original forecast issue times before the quote are unverified for all 126.",
+    "native_comparisons": "Week 8 Structural remains lead for regular season Week 8+. Day-0 comparator. V15 for game totals only. No native score opened."
+  },
+  "population": {
+    "evaluated_games": 126,
+    "evaluated_dates": 21,
+    "decisive_games": 121,
+    "observed_pushes": 5,
+    "range_game_dates": [
+      "2023-11-28",
+      "2025-06-04"
+    ],
+    "quote_capture_range_utc": [
+      "2023-11-28T23:27:53Z",
+      "2025-05-31T17:38:38Z"
+    ],
+    "full_overlap_with_previous": "126/126 game-ID, market and exact-line matches. 125 share the earlier exact snapshot. The alternate snapshot was reconciled without changing model or market totals probabilities in the prior receipt.",
+    "new_games": 0,
+    "new_quotes": 0,
+    "native_grades": 0,
+    "inclusion": "Same exact lines, official finals, captured book records before the complete date's first scheduled and actual puck drops and all book starts, verified historical input readiness. Applies to two target seasons. Four training-only games are excluded by the original protocol."
+  },
+  "method": {
+    "contract": "Compare official final combined goals to the exact signed market total. Push equals the total. Half totals cannot push. Count each physical game once.",
+    "scores": "On all games use binary push Brier and push log loss for each model. On decisions use conditional Over probability p(Over)/(p(Over)+p(Under)) and compute Brier and log loss. Report no market push score because the original market has two priced sides. For a push, the three-way log loss equals push log loss. For a decision, joint negative log likelihood is non-push binary loss plus conditional direction loss. At group level joint loss = mean push loss + fraction of decisions × mean conditional log loss.",
+    "comparison": "Candidate minus offset, lower is better. Explore the original exact lines only. No interval or operational selection from the small subgroups."
+  },
+  "findings": [
+    {
+      "line": "5.5",
+      "games": 29,
+      "dates": 13,
+      "pushes": 0,
+      "decisions": 29,
+      "overs": 13,
+      "unders": 16,
+      "observed_push_rate": 0,
+      "observed_conditional_over_rate": 0.4482758620689655,
+      "models": {
+        "offset": {
+          "conditional_over_mean": 0.5549569334259907,
+          "conditional_brier": 0.2623933552743512,
+          "conditional_log_loss": 0.7181358314562594,
+          "expected_pushes": 0,
+          "push_mean": 0,
+          "push_brier": 0,
+          "push_log_loss": 0,
+          "joint_log_loss": 0.7181358314562594
+        },
+        "ratio": {
+          "conditional_over_mean": 0.5437500204561956,
+          "conditional_brier": 0.2623293804885424,
+          "conditional_log_loss": 0.7179978167312184,
+          "expected_pushes": 0,
+          "push_mean": 0,
+          "push_brier": 0,
+          "push_log_loss": 0,
+          "joint_log_loss": 0.7179978167312183
+        },
+        "market": {
+          "conditional_over_mean": 0.506713259395625,
+          "conditional_brier": 0.25245749398232226,
+          "conditional_log_loss": 0.6980920750299235
+        }
+      },
+      "delta": {
+        "push_brier": 0,
+        "push_log_loss": 0,
+        "direction_log_loss": -0.00013801472504093582,
+        "joint_log_loss": -0.00013801472504104684,
+        "offset_conditional_vs_market": 0.020043756426335824,
+        "direction_contribution_to_joint": -0.00013801472504093582
+      }
+    },
+    {
+      "line": "6.0",
+      "games": 48,
+      "dates": 17,
+      "pushes": 4,
+      "decisions": 44,
+      "overs": 23,
+      "unders": 21,
+      "observed_push_rate": 0.08333333333333333,
+      "observed_conditional_over_rate": 0.5227272727272727,
+      "models": {
+        "offset": {
+          "conditional_over_mean": 0.516560386593056,
+          "conditional_brier": 0.2493246169498719,
+          "conditional_log_loss": 0.6917925407454448,
+          "expected_pushes": 4.730306950945264,
+          "push_mean": 0.09854806147802635,
+          "push_brier": 0.07673006449831139,
+          "push_log_loss": 0.2888177165921041,
+          "joint_log_loss": 0.9229608789420952
+        },
+        "ratio": {
+          "conditional_over_mean": 0.5083359864620931,
+          "conditional_brier": 0.2537001143723079,
+          "conditional_log_loss": 0.7005634300666735,
+          "expected_pushes": 4.727993112589103,
+          "push_mean": 0.09849985651227298,
+          "push_brier": 0.07672073165389949,
+          "push_log_loss": 0.28876281275293103,
+          "joint_log_loss": 0.9309459569807154
+        },
+        "market": {
+          "conditional_over_mean": 0.5015765145175984,
+          "conditional_brier": 0.2519611379588725,
+          "conditional_log_loss": 0.697072479457363
+        }
+      },
+      "delta": {
+        "push_brier": -0.000009332844411902297,
+        "push_log_loss": -0.00005490383917305941,
+        "direction_log_loss": 0.008770889321228714,
+        "joint_log_loss": 0.007985078038620141,
+        "offset_conditional_vs_market": -0.00527993871191812,
+        "direction_contribution_to_joint": 0.008039981877792987
+      }
+    },
+    {
+      "line": "6.5",
+      "games": 44,
+      "dates": 14,
+      "pushes": 0,
+      "decisions": 44,
+      "overs": 20,
+      "unders": 24,
+      "observed_push_rate": 0,
+      "observed_conditional_over_rate": 0.45454545454545453,
+      "models": {
+        "offset": {
+          "conditional_over_mean": 0.4708203777317115,
+          "conditional_brier": 0.24869214749028778,
+          "conditional_log_loss": 0.6905281451858075,
+          "expected_pushes": 0,
+          "push_mean": 0,
+          "push_brier": 0,
+          "push_log_loss": 0,
+          "joint_log_loss": 0.6905281451858075
+        },
+        "ratio": {
+          "conditional_over_mean": 0.4676787572675266,
+          "conditional_brier": 0.2512967822480165,
+          "conditional_log_loss": 0.6957617845413101,
+          "expected_pushes": 0,
+          "push_mean": 0,
+          "push_brier": 0,
+          "push_log_loss": 0,
+          "joint_log_loss": 0.6957617845413101
+        },
+        "market": {
+          "conditional_over_mean": 0.4975077239612652,
+          "conditional_brier": 0.25318287252599125,
+          "conditional_log_loss": 0.699524832460416
+        }
+      },
+      "delta": {
+        "push_brier": 0,
+        "push_log_loss": 0,
+        "direction_log_loss": 0.005233639355502584,
+        "joint_log_loss": 0.005233639355502584,
+        "offset_conditional_vs_market": -0.00899668727460845,
+        "direction_contribution_to_joint": 0.005233639355502584
+      }
+    },
+    {
+      "line": "7.0",
+      "games": 5,
+      "dates": 3,
+      "pushes": 1,
+      "decisions": 4,
+      "overs": 2,
+      "unders": 2,
+      "observed_push_rate": 0.2,
+      "observed_conditional_over_rate": 0.5,
+      "models": {
+        "offset": {
+          "conditional_over_mean": 0.3487293694152396,
+          "conditional_brier": 0.26000207698587935,
+          "conditional_log_loss": 0.7128156339498823,
+          "expected_pushes": 1.0297464486582708,
+          "push_mean": 0.20594928973165416,
+          "push_brier": 0.1604542625874454,
+          "push_log_loss": 0.501783885012262,
+          "joint_log_loss": 1.0720363921721678
+        },
+        "ratio": {
+          "conditional_over_mean": 0.3591430552634911,
+          "conditional_brier": 0.25678817075088944,
+          "conditional_log_loss": 0.7061435347600161,
+          "expected_pushes": 1.0346438622805998,
+          "push_mean": 0.20692877245611996,
+          "push_brier": 0.16042009582055544,
+          "push_log_loss": 0.5016767765325213,
+          "joint_log_loss": 1.0665916043405341
+        },
+        "market": {
+          "conditional_over_mean": 0.4907697946379828,
+          "conditional_brier": 0.25409351962950544,
+          "conditional_log_loss": 0.7013284677791084
+        }
+      },
+      "delta": {
+        "push_brier": -0.000034166766889970335,
+        "push_log_loss": -0.00010710847974071402,
+        "direction_log_loss": -0.006672099189866221,
+        "joint_log_loss": -0.005444787831633713,
+        "offset_conditional_vs_market": 0.011487166170773944,
+        "direction_contribution_to_joint": -0.005337679351892976
+      }
+    },
+    {
+      "line": "all",
+      "games": 126,
+      "dates": 21,
+      "pushes": 5,
+      "decisions": 121,
+      "overs": 58,
+      "unders": 63,
+      "observed_push_rate": 0.03968253968253968,
+      "observed_conditional_over_rate": 0.4793388429752066,
+      "models": {
+        "offset": {
+          "conditional_over_mean": 0.5035820014653261,
+          "conditional_brier": 0.2525797788947663,
+          "conditional_log_loss": 0.6983414200744316,
+          "expected_pushes": 5.760053399603537,
+          "push_mean": 0.04571470952066299,
+          "push_brier": 0.03559773340362041,
+          "push_log_loss": 0.12993785572605007,
+          "joint_log_loss": 0.8005673146864166
+        },
+        "ratio": {
+          "conditional_over_mean": 0.4971072027965858,
+          "conditional_brier": 0.25499643114434345,
+          "conditional_log_loss": 0.7031803327850965,
+          "expected_pushes": 5.762636974869702,
+          "push_mean": 0.045735214086267476,
+          "push_brier": 0.035592822210237705,
+          "push_log_loss": 0.12991268964129596,
+          "joint_log_loss": 0.8051890409666661
+        },
+        "market": {
+          "conditional_over_mean": 0.5009708280503723,
+          "conditional_brier": 0.25259485839123447,
+          "conditional_log_loss": 0.6983493038955909
+        }
+      },
+      "delta": {
+        "push_brier": -0.000004911193382702017,
+        "push_log_loss": -0.000025166084754113527,
+        "direction_log_loss": 0.004838912710664944,
+        "joint_log_loss": 0.004621726280249483,
+        "offset_conditional_vs_market": -0.000007883821159349047,
+        "direction_contribution_to_joint": 0.004646892365003637
+      }
+    }
+  ],
+  "validation": {
+    "unique_ids": 126,
+    "unverified_issuance": 126,
+    "biggestFactorizationError": 3.3306690738754696e-16,
+    "biggestConditionalError": 1.1102230246251565e-16,
+    "biggestSumError": 2.220446049250313e-16,
+    "aggregate_conditional_loss_difference_from_prior": 1.1102230246251565e-16,
+    "identity": "Official total and categorical outcome agree on each row. All probabilities are normalized and all half-line push probabilities are zero. Joint loss, push loss and conditional component reconcile row by row and within each line."
+  },
+  "interpretation": "The pooled +0.004622 candidate joint loss difference comprises −0.000025 from push prediction and +0.004647 from non-push direction. Most of the pooled increase comes from conditional direction at 6.0 and 6.5. The candidate's small improvements at 5.5 and 7.0 do not establish performance across lines, and 7.0 has only four decisions. No change to model comparison hierarchy or endpoint enrollment follows.",
+  "plan": {
+    "a3_archival": "Original Dec 15 and Dec 16 Week 8 forecast bytes and the Dec 21 feature member remain required.",
+    "a3_external": "25/25 Dec 26–28 graded. Earlier Dec 21 comparison contains both specified IDs, 2026020588 and 2026020589. Eleven frozen December 29 external publisher matches await start and final checks.",
+    "a3_prospective": {
+      "latest_watch": {
+        "size": 11,
+        "unique": 11,
+        "future": 11,
+        "mismatch": 0,
+        "checked_utc": "2026-12-29T15:19:26.841625+00:00",
+        "first_scheduled_utc": "2026-12-30T00:00:00Z"
+      },
+      "dec29_frozen": 11,
+      "dec29_exact65": 6,
+      "combined_frozen": 16,
+      "combined_exact65": 10,
+      "dec29_feature_cutoff_utc": "2026-12-29T13:13:14+00:00",
+      "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+      "native_ordered_endpoint": "2027-01-17",
+      "native_exact65_endpoint": "2027-02-14",
+      "outcomes": "Sealed. Zero new native grades."
+    },
+    "a4": "Original approval, exposure, market timing and independent validation still required.",
+    "a5": "Original dated rules, v0.1 dispatch and time-matched forecasts and quotes still required."
+  },
+  "limits": "This repeats the same retrospective population. Exact line cells overlap in dates and contain as few as four decisions. No new independent out-of-sample or prospective results. Quote-time eligibility, market edge, return, cash and synchronization claims are unavailable.",
+  "delivery": {
+    "prior_commit_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52554338622
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52554338593
+      ]
+    ],
+    "verified_nine_current_night": true,
+    "preceding_06_CT": "Unresolved"
+  },
+  "next": "Verify 11 actual December 29 starts when available after the 18:00 CT first scheduled start, and grade the separate outside publishers only after eligible official finals. Wait for the original archival members and keep both prospective endpoints sealed."
+}
