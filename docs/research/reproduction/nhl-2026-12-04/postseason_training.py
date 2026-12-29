@@ -146,7 +146,7 @@ def compare(data,base,alt):
     return metrics,tests
 
 
-def run(path,save):
+def reproduce(path):
     if not __debug__:
         raise RuntimeError("Assertions required")
     a.local(a.HERE/"../../decisions/2026-12-29-nhl-postseason-training-protocol.md",DESIGN)
@@ -170,12 +170,19 @@ def run(path,save):
     assert alt.index.tolist()==data.loc[use & data.game_type.eq("R"),"game_id"].tolist()
     assert (regular[-1]["train_n"],regular[-1]["calibration_n"])==(5886,4804)
     metrics,tests = compare(data,base,alt)
+    reports = {}
     for label,items in (("folds",folds+regular),("metrics",metrics),("tests",tests)):
         for r in items:
             for k,v in r.items():
                 if isinstance(v,(float,np.floating)):
                     r[k] = f"{v:.12f}"
-        body = a.table(items)
+        reports[label] = a.table(items)
+    return master,base,alt,reports
+
+
+def run(path,save):
+    _,_,_,reports = reproduce(path)
+    for label,body in reports.items():
         if save:
             write_once("postseason_training_"+label,body)
         else:

@@ -251,3 +251,7 @@ Reviewed Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2
 ## December 29, postseason training comparison
 
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). Keep the archived chat's separate aggregate evaluation and the October 6 single-game training roster distinct. The [postseason comparison](2026-12-29-nhl-postseason-training-results.md) recovers the full original fit before removing playoff rows in a separately named research version. No historical season has regained holdout status.
+
+## December 29, postseason fits against Bovada
+
+Rechecked Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The historical cleanup and model history distinguish no-vig benchmarking from original delivery. [Verified 298 historical comparisons](2026-12-29-nhl-postseason-market-results.md) using the October 6 base and the separate regular-only diagnostic. Both series are reconstructions. The 2024–25 outcomes had been inspected and original forecast issuance remains unknown.

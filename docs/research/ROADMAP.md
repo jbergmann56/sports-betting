@@ -447,3 +447,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified five annual base fits and the November 19 Week 8 training cutoff](decisions/2026-12-29-nhl-base-training-results.md). Next [isolate the influence of playoff training games](decisions/2026-12-29-nhl-postseason-training-protocol.md).
 
 [Compared regular-only and original structural fits across 2,624 regular games](decisions/2026-12-29-nhl-postseason-training-results.md). Next [compare with verified Bovada contracts](decisions/2026-12-29-nhl-postseason-market-protocol.md).
+
+[Reverified 1,308 Bovada sides and compared both training samples at 298 matched markets](decisions/2026-12-29-nhl-postseason-market-results.md). Next [reconcile entries outside the historical URL filter](decisions/2026-12-29-nhl-archive-residual-protocol.md).
