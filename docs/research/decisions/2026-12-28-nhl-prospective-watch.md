@@ -193,3 +193,11 @@ Los Angeles–Vancouver (2026020625) remains pregame for 02:30 UTC. The [ledger]
 The latest betsheet conversation turns addressed implementation verification and exposed zero attachments. Dated local filenames and Drive yielded no native forecast export. Live SQLite filters matched zero of two NHL pipeline runs, 17 native model registrations and 558 NHL scores. Verified Day-0 OU V1/V15 Conditional Count V6 pairs remain 0/7 today and five overall. Six earlier games remain UNSCORED. The next scheduled check is 8:23 p.m. Central, before the 8:30 p.m. start. No native outcome scoring. Historical v0.1 remains blocked.
 
 All seven game identity and status checks and all 34 scoped NHL research tests passed.
+
+## Final scheduled check before Los Angeles–Vancouver · December 29, 02:24 UTC
+
+The [official feed](https://api-web.nhle.com/v1/score/2026-12-28?check=20261229T022403Z) listed game 2026020625 as PRE at 02:24:04 UTC, ahead of its 02:30 UTC scheduled start. Six earlier cutoffs remain closed and UNSCORED. All seven IDs, ordered teams and start times matched the prior ledger. The [new ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261229T022403Z.csv) preserves each last pregame check. Full response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261229T022403Z. SHA-256 115a2ff1ffebe3a80e4a60fe6dd15980f555dabc5c3b9392d66736bef2e02dea. Base dd88bc5.
+
+No complete Day-0 OU V1/V15 Conditional Count V6 pair was available in the checked sources. The dated local search found an archived schedule. Drive returned zero matches and recent betsheet turns exposed zero attachments. Live SQLite date and event filters matched zero of two NHL pipeline runs, 17 model registrations and 558 scores. Coverage remains 0/7 today and five verified pairs overall. Keep the late game's enrollment open until the official feed confirms play. On the next run record its cutoff or recheck any delay. No native outcome scoring. The historical v0.1 replay remains blocked.
+
+All seven game identity and status checks and all 34 scoped NHL research tests passed.
