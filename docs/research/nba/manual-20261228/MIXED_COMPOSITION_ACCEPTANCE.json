@@ -1,0 +1,223 @@
+{
+  "protocol": "NBA_MIXED_HISTORY_COMPOSITION_ACCEPTANCE_V1",
+  "night_id": "20261228",
+  "run_kind": "MANUAL_CONNECTED_REVIEW_AFTER_3AM",
+  "specification_commit": "f8ab04e18262ab4802ee1c882f4349209d2105bc",
+  "implementation_status": "NOT_IMPLEMENTED",
+  "execution_status": "NOT_RUN_EXECUTOR_OFFLINE",
+  "new_python_test_groups_passed": 0,
+  "proposed_acceptance_cases": [
+    {
+      "id": "MC-01",
+      "title": "All-ESPN compatibility",
+      "required_observation": "Refactored producer reproduces the existing history proof/assertion semantics on unchanged supported synthetic input; relevant 81-group regression passes after implementation changes.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-02",
+      "title": "Complete mixed history",
+      "required_observation": "Frozen-base, extension and ESPN rows all execute their proper source checks; exact full-row coverage; one typed history report, not three partial passes.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-03",
+      "title": "Original builder flags",
+      "required_observation": "Frozen-reference True/False flags remain byte/content-bound; ESPN builder still requires False/False; no coercion.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-04",
+      "title": "Score serialization",
+      "required_observation": "Only documented exact numeric-equivalent score formatting is tolerated; altered numeric scores or other reference fields fail.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-05",
+      "title": "Documented identities",
+      "required_observation": "Established Clippers alias is allowed only with unique identity; unsupported aliases/self-matchups/ambiguity fail.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-06",
+      "title": "Unsupported route",
+      "required_observation": "Unknown non-ESPN source blocks scope without a permanent candidate-rejection lock.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-07",
+      "title": "Coverage conservation",
+      "required_observation": "Every input identity appears exactly once in the checked union; missing, duplicate or overlapping row evidence prevents report emission.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-08",
+      "title": "Original history pin",
+      "required_observation": "Full mixed-history SHA/path must match selected snapshot input; an ESPN-only subset with a recomputed hash cannot masquerade as the original artifact.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-09",
+      "title": "Selected source/run",
+      "required_observation": "Wrong run ID, input path, snapshot fingerprint or run-clock binding fails before source authentication/report emission.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-10",
+      "title": "Base descriptor authority",
+      "required_observation": "Raw base bytes match approved repository/path/commit/blob/size/SHA policy; a caller-generated internally consistent descriptor cannot introduce a new authority.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-11",
+      "title": "Reference-policy version",
+      "required_observation": "Different reference policy, archive/member pin or provenance record changes bound candidate context and proof; unapproved references block scope.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-12",
+      "title": "Transitive code versions",
+      "required_observation": "Changes to mixed producer, partition, identity, base-lineage or extension-receipt code alter verifier manifest/digests; old expected versions fail.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-13",
+      "title": "Recorded availability cutoff",
+      "required_observation": "Reference/receipt recorded availability after scoring start blocks; no new independent timestamp/signature requirement.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-14",
+      "title": "Impossible reference chronology",
+      "required_observation": "Score-containing reference cannot claim availability before its own game dates; reject the current fictional pre-game reference-date pattern as full-source eligibility.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-15",
+      "title": "Prior slate and recency",
+      "required_observation": "Same/later slate rows, wrong history_last or age outside one to seven days fail while the existing boundary remains supported.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-16",
+      "title": "Extension original bytes",
+      "required_observation": "Altered archive, member, receipt metadata/body hash, source URL, selected event or score prevents the extension route from checking complete.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-17",
+      "title": "Extension scope",
+      "required_observation": "New non-ESPN rows outside the reviewed extension identities cannot borrow old 99-row evidence; no blanket label-based authentication.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-18",
+      "title": "Scoreboard execution",
+      "required_observation": "An identified capture prefix alone is insufficient: original body, parsed observation and matching pre-start metadata must actually be checked.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-19",
+      "title": "Known source conflicts",
+      "required_observation": "Applicable scoreboard conflict known by scoring start fails; later conflict metadata does not rewrite original eligibility/proof.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-20",
+      "title": "Candidate-context binding",
+      "required_observation": "Foreign candidate context, artifact links, history dates or reference-policy context cannot bind a valid report from another candidate.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-21",
+      "title": "Exact report semantics",
+      "required_observation": "Only after all row checks execute may the five existing history assertions be True with the correct history_last witness and proof digest.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-22",
+      "title": "No caller PASS reports",
+      "required_observation": "Payload accepts approved raw reference evidence, not supplied audit bodies or asserted route completion flags.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-23",
+      "title": "Unavailable evidence",
+      "required_observation": "Missing snapshot/reference/body or unsupported verifier scope blocks without lock; genuine source-content mismatch remains with the earliest capture.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-24",
+      "title": "Runtime interruption",
+      "required_observation": "Transport/SQLite/I/O interruptions propagate; no fabricated failure/pass, partial report or permanent decision.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-25",
+      "title": "Earliest capture and append",
+      "required_observation": "Changed flow payload/context API retains earliest-source selection, no later substitution, and immutable prior decisions/receipt clocks.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-26",
+      "title": "Outcome blindness",
+      "required_observation": "Fixtures/candidate payloads do not query target finals; only prior history sources are checked before private admission lock.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-27",
+      "title": "Combined-flow completeness",
+      "required_observation": "Integration produces all six reports/proofs for one shared context with no surviving placeholders; no real validation credit from fictional records.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    },
+    {
+      "id": "MC-28",
+      "title": "Research-only boundary",
+      "required_observation": "No frozen release, Plan A, registry, runtime, capture, tier or sizing changes; required repository/path checks pass.",
+      "status": "NOT_RUN",
+      "execution_evidence": null
+    }
+  ],
+  "prior_verified_partition_groups": 46,
+  "prior_verified_extension_content_groups": 56,
+  "prior_results_are_not_new_run_credit": true,
+  "fixture_temporal_findings": {
+    "base_fixture_calendar_days_before_game": 45,
+    "extension_fixture_calendar_days_before_game": 7
+  },
+  "connection_probe": {
+    "kind": "no_result_within_10_seconds"
+  },
+  "target_results_read": 0,
+  "actual_source_rows_rechecked": 0,
+  "new_model_evaluations": 0,
+  "new_history_reports": 0,
+  "new_admissions": 0,
+  "certified_untouched": 0
+}
