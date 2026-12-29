@@ -299,3 +299,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Check V13 home margin bias and shared errors](decisions/2026-12-29-nhl-gs-dependence-results.md), [verify 678 official dates against captured ML, PL and totals](decisions/2026-12-29-nhl-club-clock.md) and [specify the 13-date input comparison](decisions/2026-12-29-nhl-gs-bovada-protocol.md).
 
 [Compare V13 inputs on the 13 verified Bovada dates](decisions/2026-12-29-nhl-gs-bovada-results.md) and [trace October 27 Day-0, V15 and sizing evidence](decisions/2026-12-29-nhl-oct27-authority.md).
+
+[Trace October 27 Day-0 and V15 forecast communication and the October 29 posterior experiment](decisions/2026-12-29-nhl-oct27-delivery.md). [Freeze 11 MomentumNHL forecasts with version and full precision](decisions/2026-12-29-nhl-prospective-watch.md).

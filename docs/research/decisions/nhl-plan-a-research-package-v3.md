@@ -31,6 +31,10 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **October delivery update.** [The pregame chat](2026-12-29-nhl-oct27-delivery.md) dates both the ten-game BetUS summary and a separate eleven-game comparison. All 66 displayed selections matched the preceding user message. No independent bookmaker receipt or new prospective admission. The October 29 posterior was described as experimental.
+
+- **December 29 external forecasts.** [Both publishers now cover 11/11 games](2026-12-29-nhl-prospective-watch.md). MomentumNHL reports nhl-poisson-v2.2. Keep its original display and higher precision source values separate.
+
 - **V13 input comparison.** [Thirteen historical dates](2026-12-29-nhl-gs-bovada-results.md) showed lower average loss for the pooled comparator than either input edition. Eight of 86 games changed bins. Only seven weeks represented.
 
 - **Original model and Kelly evidence.** [Ten October 27, 2026 archived pairs](2026-12-29-nhl-oct27-authority.md) match the merged board and separate model outputs. The quoted source was BetUS with no independent timestamp. Zero new prospective records. Adjusted Kelly remains uncertified.
