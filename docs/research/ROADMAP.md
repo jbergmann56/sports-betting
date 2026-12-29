@@ -465,3 +465,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Eight games explain the PL comparison reversal](decisions/2026-12-29-nhl-pl-v1-timing-results.md). [Traced the 1,086 original blanks to market-specific training support](decisions/2026-12-29-nhl-gap-training-support.md). Next [audit the 2022–23 schema selection inputs](decisions/2026-12-29-nhl-schema-market-protocol.md).
 
 [Verified the 2022–23 price sample, 22 workbook versions and two complete pregame workbooks](decisions/2026-12-29-nhl-schema-market-results.md). Next [trace the original forecast fields for 19 games](decisions/2026-12-29-nhl-workbook-forecast-protocol.md).
+
+[Reproduced 19 archived estimates and traced two lookup differences](decisions/2026-12-29-nhl-workbook-forecast-results.md). Next [audit the 301 workbook games and downstream dependencies](decisions/2026-12-29-nhl-workbook-lookup-protocol.md).

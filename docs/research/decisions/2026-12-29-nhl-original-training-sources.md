@@ -287,3 +287,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, original 2022–23 price selection
 
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Retained the original 2021–22 season-end training labels, 2023 schema selection, 2024 forward validation and previously inspected 2025 test role. [All 902 workbook pairs and 22 earlier editions](2026-12-29-nhl-schema-market-results.md) were checked against the October 6 package. Fourteen priced totals pushes were excluded from selection. The dated October 24 and November 25 workbook versions cover every game before the first scheduled starts. Both still lack authenticated bookmaker and model issuance.
+
+## December 29, dated workbook forecast fields
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact title NHL Data Clean remains unconfirmed. The [dated workbook audit](2026-12-29-nhl-workbook-forecast-results.md) distinguishes 2022 displayed ratings from 19 estimates in the later October 5, 2026 workbook payload. The 2022–23 selection season is previously inspected. The 13 dated November win-estimate cells are blank and the six October displays are inaccessible. No dated release attribution follows from the archived formulas.
