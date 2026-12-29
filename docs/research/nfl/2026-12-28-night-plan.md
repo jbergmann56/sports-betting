@@ -1,0 +1,9 @@
+# NFL Plan B | December 28–29 Central
+
+Reconstructed opening for the December 28 night. 10 PM missed while paused. First available run targets the 11 PM slot. Carry this plan through December 29 at 6 AM. [Manual restart](2026-12-28-plan-b-restart.md), including six fold checks, and the manual [2024 sensitivity script](../../../scripts/research/nfl_2024_reconcile.py) at d69ecf4 are separate from scheduled work.
+
+1. B01/B02/B13. Test whether the two policies support a direct comparison in the October 28 NFL-JOINT-CAL-0.2 evaluation years 2023–25. Count overlap at game, market, selection, line, odds and common verified pregame cutoff in order. Require the same information horizon and game outcome. Keep 2021–22 development rows out. No head-to-head estimate without verified chronology. Describe any recorded matches separately.
+2. B02. Within each policy and year compare coherent with original decisive probabilities on the same contracts. Drop refunds, recheck outcomes and Brier values, report calibration bias, paired Brier difference and 95% percentile intervals from resampling weeks 10,000 times with seed 2911. Keep sparse cells descriptive. The hypothesis is a reduction in Brier loss. Never infer superiority from unequal samples.
+3. B11/B12. Record the manual 2024 line sensitivity result separately. Verify 2025 prior/current SRS against prior-week information, check historical revisions and identify any alternate original selection ledger before pooling seasons.
+4. B01/B10/B13. Check Phase 6 and authoritative modeldata for disjoint original prospective evidence, quote and feature timing and comparable nfelo. Check original 974-game attribution evidence if newly available. Do not fit to inspected outcomes.
+5. Record test results, source limitations, safe research evidence and the open work at each checkpoint. Reconcile nine slots at close. Keep the previous completed night visible until then. No production or allocation changes.
