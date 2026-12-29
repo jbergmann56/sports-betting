@@ -31,6 +31,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **V15 Count V6 training.** [All slopes and intercept reproduced](2026-12-29-nhl-v15-count-training.md) from season ends 2022 through 2025. Do not count 2025 as independent for this final binary. The 2,621-game seasonal candidate matches nine checks but fails to recover the archived forecast mean and variation. [Forward comparison protocol](2026-12-29-nhl-count-forward-protocol.md).
+
 - **Seasonal totals.** [October 28 replay](2026-12-29-nhl-oct28-seasonal.md) matched all 40 forecasts and the original V15 Count vector. The prior 198 games matched the NHL records. Day-0 had lower Brier and log loss than T0, T1 and T4 through T6 on one slate. The trend input is seven training standard deviations above center. No promotion.
 
 - **October training cohort.** [All three reported Brier differences reproduced](2026-12-29-nhl-october-kelly-cohort.md) from 42 paired game-market observations. Each ranking changes by date. Exclude all 14 games from independent validation of the posterior fitted to them. The V13 Kelly specification is verified but its approved implementation is missing.

@@ -27,3 +27,7 @@ Also consult [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-
 ## Seasonal totals estimation and forecast dates
 
 The [October 28 seasonal archive](2026-12-29-nhl-oct28-seasonal.md) stores fitted parameters and a pregame forecast file. The two training labels are 2023 and 2024. Preserve 2025 as previously inspected for T5 and T6. Use the season ending year, 2027 for the October 2026 slate. The 198 games through October 27 are inputs to current form, separate from coefficient estimation. The [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-97ca-49b504cbeaa4) reports the five pregame means in message 7b135cd6 and historical results in 33458362. Only the former were numerically verified here.
+
+## V15 Count V6 and seasonal calibration populations
+
+The [reconstruction](2026-12-29-nhl-v15-count-training.md) and [physical IDs](../reproduction/nhl-2026-12-04/count_v6_fit_membership.csv) separate three populations. The V13 master has 6,551 games. Its 5,599 games ending 2022 through 2025 reproduce the final V15 Count V6 parameters, including 1,398 labeled holdout_2025. Maintain the original label but exclude those games from independent tests of that binary. A 2,621-game subset of the enriched regular-season master matches seasonal training checks. It lacks the verified per-game means used to estimate the seasonal parameters. Do not assume the final V15 binary supplied those means.

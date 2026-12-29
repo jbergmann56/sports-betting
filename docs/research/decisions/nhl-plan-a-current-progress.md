@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 2:39 a.m. Central · Seasonal totals.** [Reproduced 40 forecast rows](2026-12-29-nhl-oct28-seasonal.md). T0 matched V15 within 1e-12. Day-0 had the lowest loss on this four-game slate. All four adjustments improved on V15 only in Calgary at Edmonton.
+**December 29, 2:47 a.m. Central · V15 training reconstruction.** [Reproduced all 13 fitted parameters](2026-12-29-nhl-v15-count-training.md) from 5,599 games. The final binary includes the 1,398 rows labeled holdout_2025. A separate 2,621-game candidate matches the seasonal training summaries except for the input goal forecasts.
 
-**Latest prospective check · December 29, 2:34:00 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 2:40:48 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **V15 training.** [Verified the Count V6 fit](2026-12-29-nhl-v15-count-training.md). The archive classifies 3,826 of 5,599 totals inputs as inferred. Fixed the [forward structural comparison](2026-12-29-nhl-count-forward-protocol.md) with verified Bovada evaluation boards.
 - **Seasonal calibration.** [Matched 198 prior results and all 40 forecast vectors](2026-12-29-nhl-oct28-seasonal.md). The trend models extrapolate well beyond their two training years. No model promotion.
 - **Adjusted Kelly.** [Verified the original V13 requirements and the 14-game training cohort](2026-12-29-nhl-october-kelly-cohort.md). The V15 totals Brier advantage falls from 0.0232 to 0.0029 with equal weight per date. No sizing decision.
 - **PuckCast.** [Verified 41 game-day and 11 preliminary forecasts](2026-12-29-nhl-puckcast-editions.md). The two publishers differed by 3.82 points on average using game-day coverage. Four of the five earlier slates were game-day editions. December 29 was preliminary.
@@ -33,7 +34,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Trace original V15 and seasonal estimation rows and check the training averages and variation. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Run the structural season-forward comparison under the fixed protocol. Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -47,6 +48,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 2:39 a.m. Central · Seasonal totals.** [Reproduced 40 forecast rows](2026-12-29-nhl-oct28-seasonal.md). T0 matched V15 within 1e-12. Day-0 had the lowest loss on this four-game slate. All four adjustments improved on V15 only in Calgary at Edmonton.
 
 **December 29, 2:32 a.m. Central · Kelly training evidence.** [Reproduced all three Brier comparisons](2026-12-29-nhl-october-kelly-cohort.md) on October 27 and 28. Every ranking reversed between dates. The 14 games were used to fit the experimental posterior. The solver and independent validation remain unverified.
 
