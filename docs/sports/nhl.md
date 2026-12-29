@@ -490,3 +490,22 @@ Both scheduled runs on 12/26 failed at intake, so no sheet was produced. #195 fi
 - Grand Salami `CAPTURED_COMPLETE_PAIRS_RESEARCH`;
 - 204 V11 rows, 35 positive (Week 8 Structural 21 Champion, Day-0 7, V15 5, Grand Salami 2 Research);
 - board VERIFIED, with cash read from account link run 8 (no sealed earlier NHL run, so no cash sample yet).
+
+## Partial-slate 4:30 PM refresh · owner decision 2026-12-28
+
+On 12/27 and 12/28 the 4:30 PM `nhl morning` failed with "invalid/non-pregame schedule". Afternoon games (PHI @ CHI and NYR @ STL on 12/27) had started, and the shared-capture intake required the whole slate to be pregame. On 2026-12-28 Berg approved Codex's recommendation (12/28 §1F) to score the games that are still pregame.
+
+**Intake (`capture_intake.prepare`).**
+- **Which schedules count as partial.** When the official schedule is a partial update (`partial_update: true`; `nhl morning` always passes `--allow-partial`), a game counts as excluded when the schedule marks it `STARTED`, or when it is `PRE` but its start is at or before the capture time. Its Bovada event (often live) is skipped and never freshly scored.
+- **What is recorded.** Each excluded game goes in `excluded_started` (game, start, reason `OFFICIAL_SCHEDULE_STARTED` or `SCHEDULED_START_BEFORE_CAPTURE`). The evidence and the capture receipt carry `slate_mode` `FULL` or `PARTIAL`.
+- **Unchanged.** Every other check (freshness, identity, periods, prices, pairing) is the same. A schedule without `partial_update` keeps the old full-slate rule.
+
+**Grand Salami.** On a `PARTIAL` slate it is not extracted (`BLOCKED_PARTIAL_SLATE_AFTER_FIRST_PUCK`), so it is never freshly scored after first puck. `partial_board` also blocks it on any incomplete slate. Earlier Grand Salami records stay as issued, with no repricing.
+
+**No eligible games.** When every game has started, the intake writes `NO_ELIGIBLE_PREGAME_GAMES` in its capture receipt (exit 4). `nhl morning` ends with that status and exit 0, and earlier runs of the date are untouched.
+
+**Scoring.** Unchanged: the V11 paste runner with `--allow-partial`. Started games' slots are kept as `BLOCKED_GAME_ALREADY_STARTED` rows; nothing is fabricated. One sealed delivery serves every view (#196).
+
+**Certification.** `scripts/nhl_certify_run.py` accepts `NO_ELIGIBLE_PREGAME_GAMES` and reports `slate_mode` (`FULL`, `PARTIAL` or `NONE`), so full-slate and partial-slate runs are counted apart. V11 stays CHALLENGER at $0.
+
+**Evidence.** On the real 12/27 4:30 PM capture and schedule (`tests/fixtures/nhl_capture_20261227_1630_partial/`), 5 of 7 games are accepted, 2 are excluded, 0 are rejected, and `partial_board` gives 5 complete games, no Grand Salami spec and 36 blocked slot rows. Tests are in `tests/test_nhl_capture_intake.py` (6 new), `tests/test_nhl_morning.py` and `tests/test_nhl_certify.py`.

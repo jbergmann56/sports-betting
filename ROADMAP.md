@@ -1,5 +1,10 @@
 # Migration roadmap — reproducibility before automation
 
+## NHL · partial-slate 4:30 PM refresh (owner decision 2026-12-28) · December 28, 2026
+
+- [x] The intake now scores the games still pregame when the official schedule is a partial update. Started games are excluded and recorded, Grand Salami is blocked on a partial slate, `NO_ELIGIBLE_PREGAME_GAMES` is a clean exit, and certification reports `slate_mode`. On the real 12/27 4:30 PM board, which failed live, 5/7 games are accepted and 2 excluded. See `docs/sports/nhl.md`.
+- [ ] Deploy; then the first partial-slate scheduled run on a day with afternoon games.
+
 ## Operations · disk-capacity preflight · December 28, 2026
 
 - [x] `gambling/ops/disk.py`: scheduled write commands refuse to start below 0.5 GB free (exit 3, no partial writes) and warn below 20 GB. It covers the CLI entry point, the NBA intraday refresh, the Drive copies and database backup in the batch files, and the deploy script (refuses below 2 GB). `scripts/disk_report.ps1` is a read-only usage report. Tests: `tests/test_ops_disk.py` (7). Details: `docs/operations/morning-routine.md`.

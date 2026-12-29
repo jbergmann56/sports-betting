@@ -5,7 +5,8 @@
 Read-only on the run folder. The report goes to ``data/daily/NHL/certification/<run_id>.json``, or to ``--report``.
 
 Checks:
-  receipt   ``morning_receipt.json`` status is COMPLETE*, or NO_GAMES
+  receipt   ``morning_receipt.json`` status is COMPLETE*, NO_GAMES or NO_ELIGIBLE_PREGAME_GAMES; the report
+            carries ``slate_mode`` (FULL, PARTIAL or NONE) so full- and partial-slate runs are counted apart
   native    every V11 output listed in ``native/daily_receipt.json`` still has its recorded SHA-256
   seal      ``link_receipt.json`` is INTACT (``gambling.accounts.nhl_rows``), so the run can link tickets
   master    the standard sheet exists and there is no ``master_sheet_failure.json``
@@ -122,9 +123,12 @@ def check(run_dir: Path, *, rescore=False, tol=1e-12, archive=None, actual_db=No
         rep["status"] = "FAIL"
         return rep
     st = morning.get("status", "")
-    c["receipt"] = {"status": "PASS" if st.startswith("COMPLETE") or st == "NO_GAMES" else "FAIL", "run_status": st,
+    quiet = ("NO_GAMES", "NO_ELIGIBLE_PREGAME_GAMES")   # nothing to score: no files to check
+    c["receipt"] = {"status": "PASS" if st.startswith("COMPLETE") or st in quiet else "FAIL", "run_status": st,
                     "error": morning.get("error")}
-    if st == "NO_GAMES":
+    # Full-slate and partial-slate runs are certified separately (owner decision 2026-12-28).
+    rep["slate_mode"] = morning.get("slate_mode") or ("NONE" if st in quiet else "FULL")
+    if st in quiet:
         rep["status"] = "PASS"
         return rep
     scored = run_dir / "capture" / "scored"
