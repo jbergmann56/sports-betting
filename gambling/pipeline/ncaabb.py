@@ -57,16 +57,54 @@ def pregame_check_time(slate_csv: Path, started: datetime) -> tuple[datetime, st
     return started, "RUN_STARTED_NO_QUOTE_TIME"
 
 
-def _add_cash(rows: list[dict], history_config: Optional[Path]) -> dict:
-    """Verified cash join, only when a history config is given; otherwise labelled unavailable."""
-    if history_config is None:
-        return {"status": "UNAVAILABLE", "reason": "no --ncaabb-history config given"}
-    from gambling.betsheets.ncaabb.verified_cash import add_cash     # lazy: only with the flag
+DEFAULT_HISTORY = Path("accounts") / "ncaabb.json"   # the standard NCAABB history config under the data folder
+CASH_COLUMNS = ("four_bets", "four_pnl", "year_bets", "year_pnl", "cash_as_of", "cash_start", "history_note")
+
+
+def default_history(data_dir: Optional[Path]) -> Optional[Path]:
+    """``<data>/accounts/ncaabb.json`` when it exists and names an existing accounts database, else None."""
+    if data_dir is None:
+        return None
+    cfg = Path(data_dir) / DEFAULT_HISTORY
     try:
-        info = add_cash(rows, Path(history_config))                  # mutates rows in place
+        accounts = json.loads(cfg.read_text(encoding="utf-8-sig")).get("accounts") if cfg.is_file() else None
+    except (OSError, ValueError):
+        return None
+    return cfg if accounts and Path(accounts).is_file() else None
+
+
+def _keep_columns(rows: list[dict], reason: str) -> None:
+    """Cash columns are always present; without verified history they are blank with the reason."""
+    for r in rows:
+        if not any(r.get(k) is not None for k in CASH_COLUMNS[:4]):
+            for k in CASH_COLUMNS:
+                r.setdefault(k, None)
+            if not r.get("history_note"):
+                r["history_note"] = "Verified cash unavailable: " + reason
+
+
+def _add_cash(rows: list[dict], history_config: Optional[Path], data_dir: Optional[Path] = None) -> dict:
+    """Verified cash join. An explicit ``--ncaabb-history`` failure blocks the run; the standard default
+    (``data/accounts/ncaabb.json``, used by the scheduled task) is labelled unavailable on failure instead, so the
+    columns stay with their reason and scoring continues."""
+    explicit = history_config is not None
+    config = Path(history_config) if explicit else default_history(data_dir)
+    if config is None:
+        reason = "no --ncaabb-history config given and no standard data/accounts/ncaabb.json"
+        _keep_columns(rows, reason)
+        return {"status": "UNAVAILABLE", "reason": reason}
+    from gambling.betsheets.ncaabb.verified_cash import add_cash     # lazy: only with a config
+    try:
+        info = add_cash(rows, config)                                 # mutates rows in place
     except Exception as exc:  # noqa: BLE001 -- an explicitly requested cash join must not fail silently
-        raise PipelineError(f"--ncaabb-history cash join failed: {type(exc).__name__}: {exc}") from exc
-    return {"status": "ADDED", **(info if isinstance(info, dict) else {"result": info})}
+        if explicit:
+            raise PipelineError(f"--ncaabb-history cash join failed: {type(exc).__name__}: {exc}") from exc
+        reason = f"standard history config failed: {type(exc).__name__}: {exc}"[:300]
+        _keep_columns(rows, reason)
+        return {"status": "UNAVAILABLE", "reason": reason, "config": "DEFAULT"}
+    _keep_columns(rows, "no eligible original V4 row")
+    out = {"status": "ADDED", **(info if isinstance(info, dict) else {"result": info})}
+    return out if explicit else dict(out, config="DEFAULT")
 
 
 def _load_comparisons(path: Optional[Path], pinned_sha256: Optional[str], quotes_csv: Path, slate: str):
@@ -134,7 +172,8 @@ def run_ncaabb_daily(
         current_season_label, prior_season_label, authority, python_executable, model_path,
         None, lambda frame: scored_inputs.append(frame.copy()),
     )
-    cash = _add_cash(rows, history_config)
+    cash = _add_cash(rows, history_config, out_root)
+    history_config = history_config or (default_history(out_root) if cash.get("config") == "DEFAULT" else None)
     comparisons = None
     if comparison_bundle is not None:
         from gambling.betsheets.ncaabb.capture_comparisons import ComparisonError, apply_comparisons
@@ -185,9 +224,10 @@ def run_ncaabb_daily(
             "srs_slope_28d not computed.",
             "Prior-season anchor is a zero-prior bootstrap, not the original historical "
             "NCAABB_DB_CLEAN_REBUILT_2021_2025.csv reconstruction (not present in this checkout).",
-            "Cash/accounts columns are only filled when --ncaabb-history CONFIG is given "
-            "(gambling.betsheets.ncaabb.verified_cash.add_cash); otherwise the manifest's "
-            "cash block says UNAVAILABLE.",
+            "Cash/accounts columns are filled from --ncaabb-history CONFIG, or else from the standard "
+            "data/accounts/ncaabb.json (gambling.betsheets.ncaabb.verified_cash.add_cash). Without "
+            "verified history the columns stay, blank, with the reason in history_note, and the "
+            "manifest's cash block says UNAVAILABLE.",
             "master_betsheet_pos_ev (item C) is a scoped-down first cut (2026-12-24): existing "
             "betsheet rows reshaped into the standard 24-column layout; T-Rank and any cash column "
             "without a verified history config are dash-with-reason placeholders.",

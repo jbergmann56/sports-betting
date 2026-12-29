@@ -415,3 +415,43 @@ class SheetIntegration(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HealthSummary(Base):
+    def test_31_summary_reports_receipts_and_pointers_without_paths_or_references(self):
+        from gambling.ops import health
+        data = self.d / "data"
+        (data / "daily" / "NHL" / "R9").mkdir(parents=True)
+        (data / "daily" / "NHL" / "NHL_current.json").write_text(json.dumps({
+            "run_dir": str(data / "daily" / "NHL" / "R9"), "published_utc": "2026-12-23T13:05:00+00:00",
+            "files": {"NHL_betsheet_current.csv": {"status": "REPLACED"}}}), encoding="utf-8")
+        f.record_run("NHL", slate_date="2026-12-23", run_id="R9", accounts_db=self.db, data_dir=data,
+                     run_dir=data / "daily" / "NHL" / "R9")
+        drive = self.d / "drive"
+        r = health.write(data, drive=drive, now=datetime(2026, 12, 23, 14, tzinfo=timezone.utc))
+        self.assertEqual(r["local"], "WRITTEN")
+        h = json.loads((drive / "health.json").read_text(encoding="utf-8"))
+        nhl = next(s for s in h["sports"] if s["sport"] == "NHL")
+        self.assertEqual((nhl["published_run"], nhl["run_id"], nhl["freshness_status"]), ("R9", "R9", "CURRENT"))
+        mlb = next(s for s in h["sports"] if s["sport"] == "MLB")
+        self.assertEqual(mlb["status"], "UNSUPPORTED")
+        nba = next(s for s in h["sports"] if s["sport"] == "NBA")
+        self.assertIn("no cash reconciliation receipt yet", nba["exceptions"])
+        text = (drive / "health.json").read_text(encoding="utf-8") + (drive / "cash_receipts" / "NHL_latest.json").read_text(encoding="utf-8")
+        self.assertNotIn(str(self.d), text)
+        for t in self.tickets:
+            self.assertNotIn(f'"{t["bovada_reference"]}"', text)
+        self.assertIn("| NHL | OK | R9 |", (drive / "health.md").read_text(encoding="utf-8"))
+
+    def test_32_pointer_to_a_different_run_than_the_receipt_is_flagged(self):
+        from gambling.ops import health
+        data = self.d / "data"
+        (data / "daily" / "NBA").mkdir(parents=True)
+        (data / "daily" / "NBA" / "NBA_current.json").write_text(json.dumps({
+            "run_dir": "OLD1", "published_utc": "2026-12-20T13:05:00+00:00", "files": {}}), encoding="utf-8")
+        f.record_run("NBA", slate_date="2026-12-23", run_id="NEW2", accounts_db=self.db, data_dir=data,
+                     run_dir=data / "runs" / "NEW2")
+        s = health.sport_health(data, "NBA", datetime(2026, 12, 23, 14, tzinfo=timezone.utc))
+        self.assertEqual(s["status"], "ATTENTION")
+        self.assertTrue(any("different runs" in e for e in s["exceptions"]))
+        self.assertTrue(any("h old" in e for e in s["exceptions"]))

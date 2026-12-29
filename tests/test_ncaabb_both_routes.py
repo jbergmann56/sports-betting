@@ -186,6 +186,28 @@ class CaptureCash(unittest.TestCase):
         self.assertEqual(rows[0]["four_bets"], 3)
         self.assertEqual(cash, {"status": "ADDED", "fingerprint": "f" * 64, "as_of": "2026-12-25"})
 
+    def test_without_any_config_columns_stay_blank_with_the_reason(self):
+        rows = [{"a": 1}]
+        cash = pipeline._add_cash(rows, None, Path(tempfile.mkdtemp()))
+        self.assertEqual(cash["status"], "UNAVAILABLE")
+        self.assertEqual([rows[0][k] for k in pipeline.CASH_COLUMNS[:6]], [None] * 6)
+        self.assertIn("ncaabb.json", rows[0]["history_note"])
+
+    def test_standard_config_is_used_by_default_and_its_failure_never_blocks(self):
+        data = Path(tempfile.mkdtemp())
+        (data / "accounts").mkdir()
+        (data / "accounts" / "accounts.sqlite").write_bytes(b"")
+        (data / "accounts" / "ncaabb.json").write_text(
+            json.dumps({"accounts": str(data / "accounts" / "accounts.sqlite")}), encoding="utf-8")
+        fake = types.SimpleNamespace(add_cash=mock.Mock(side_effect=ValueError("history moved")))
+        rows = [{"a": 1}]
+        with mock.patch.dict(sys.modules, {VERIFIED_CASH: fake}):
+            cash = pipeline._add_cash(rows, None, data)
+        fake.add_cash.assert_called_once_with(rows, data / "accounts" / "ncaabb.json")
+        self.assertEqual((cash["status"], cash["config"]), ("UNAVAILABLE", "DEFAULT"))
+        self.assertIn("history moved", rows[0]["history_note"])
+        self.assertIn("four_bets", rows[0])
+
     def test_failure_with_flag_is_blocked_not_silent(self):
         fake = types.SimpleNamespace(add_cash=mock.Mock(side_effect=ValueError("bad history")))
         with mock.patch.dict(sys.modules, {VERIFIED_CASH: fake}):

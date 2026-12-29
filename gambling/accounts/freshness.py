@@ -629,6 +629,9 @@ def record_run(sport: str, *, slate_date: Optional[str], run_id: Optional[str], 
         rec["receipt_path"] = str(day / name)
     except OSError as exc:
         rec["write_error"] = str(exc)
+    if data_dir:   # refresh the all-sport health summary (local + Drive operational_status); never raises
+        from gambling.ops import health
+        rec["health_summary"] = health.write(Path(data_dir))
     return rec
 
 
