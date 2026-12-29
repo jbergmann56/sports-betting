@@ -211,3 +211,7 @@ Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, season-forward home calibration
 
 Rechecked the cleanup (25 turns), progress (2), archived NHL Model (27) and NHL Bet Model Old (24) conversations for the original roles, chronology, market baseline and release boundaries. [The seasonal comparison](2026-12-29-nhl-day0-seasonal-results.md) uses the archived V13 games and prior-season Day-0 forecasts. The direct ML master documents the earlier physical-game coverage. Its 2025 test has already been examined. No Grand Salami outcomes, retrospective composite returns or prospective forecasts were used in fitting.
+
+## December 29, matched market calibration
+
+Revisited cleanup (25 turns), progress (2), archived NHL Model (27) and NHL Bet Model Old (24). The October cleanup names a no-vig market reference for that historical ML edition. The progress handoff separates observations from wagers. Neither changes the current release designation. [Applied the same calibration calendar](2026-12-29-nhl-day0-market-control-results.md) to the historical V13 no-vig market without feeding Day-0 estimates into the market fit. Preserved the historical roles and excluded the prospective sample.
