@@ -115,7 +115,12 @@ DRIVE_DAILY = Path(r"G:\My Drive\Analytics\Gambling\run_archive\daily")
 
 def mirror_drive(sport_dir: Path, sport: str, files: dict, wait: float = 1.0) -> dict:
     """Copy the fresh ``_current`` files to the Drive run-archive folder. Never raises."""
-    root = Path(os.environ["GAMBLING_DRIVE_DAILY"]) if os.environ.get("GAMBLING_DRIVE_DAILY") else DRIVE_DAILY
+    if os.environ.get("GAMBLING_DRIVE_DAILY"):
+        root = Path(os.environ["GAMBLING_DRIVE_DAILY"])
+    elif os.name == "nt":       # a Windows drive path is a relative folder name elsewhere: never write it there
+        root = DRIVE_DAILY
+    else:
+        return {"status": "NO_DRIVE_FOLDER"}
     if not root.exists():
         return {"status": "NO_DRIVE_FOLDER"}
     try:

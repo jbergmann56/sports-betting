@@ -58,6 +58,19 @@ def _publish_current(paths, sport: str, run_dir: Path) -> None:
         publish_quietly(paths.data_dir / "daily", sport, run_dir)
     except Exception as exc:  # a convenience copy must never fail a run
         print(f"  {sport} _current copy not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+    _refresh_health(paths, sport)
+
+
+def _refresh_health(paths, sport: str) -> None:
+    """Verify the published files and refresh the all-sport health summary (local + Drive). Never raises."""
+    try:
+        from .ops import health
+        r = health.write(Path(paths.data_dir), verify_sport=sport)
+        pub = r.get("publication") or {}
+        print(f"  {sport} publication check: {pub.get('status')} {'; '.join(pub.get('failures') or [])}".rstrip(),
+              file=sys.stderr, flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  {sport} health summary not written: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
 
 def _seal_ncaafb_run(run: Path) -> None:

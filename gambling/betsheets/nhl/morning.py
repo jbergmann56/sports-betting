@@ -306,6 +306,8 @@ def run(a) -> dict:
         receipt["steps"]["cash_receipt"] = record_run(
             "NHL", slate_date=date, run_id=run_id, accounts_db=accounts if accounts.is_file() else None,
             data_dir=data, run_dir=scored).get("freshness_status")
+        from gambling.ops import health   # verify the published files; refresh the health summary; never raises
+        receipt["steps"]["publication_check"] = (health.write(data, verify_sport="NHL").get("publication") or {}).get("status")
         receipt["status"] = "COMPLETE" if status == 0 else "COMPLETE_DELIVERY_RETRYABLE"
         return receipt
     except Exception as exc:

@@ -64,3 +64,6 @@ tmp/
 *.tmp
 # Already tracked files require a separate, backup-verified untracking PR.
 data/logs/
+
+# A Windows drive path is a relative folder name on Linux; never track one a test leaves behind
+G:*/
