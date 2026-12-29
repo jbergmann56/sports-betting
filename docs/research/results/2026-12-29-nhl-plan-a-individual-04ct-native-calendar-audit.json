@@ -1,0 +1,592 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+  "run_type": "04 CT work-mode addendum",
+  "scheduled_ct": "2026-12-29T04:00:00-06:00",
+  "run_date_ct": "2026-12-29",
+  "scope": "A3 A3.12 individual NHL games only. A3.11, A4 and A5 reported as existing status.",
+  "pr99": {
+    "state": "open",
+    "draft": true,
+    "branch": "research/nhl-plan-a-20261219",
+    "head_before": "c1c9607a7d66e4155f51d8d8019be3d23dd87b13",
+    "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+    "ahead": 90
+  },
+  "read_only_reference_heads": {
+    "pr80": "4b637506479684bea15c2e011bfe552264a9b206",
+    "pr94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "sources": [
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-workbook-line-provenance.json",
+      "commit": "c1c9607a7d66e4155f51d8d8019be3d23dd87b13",
+      "sha256": "c9905e392cbda86073f41471c25e63d1479f7b207c2b0277b3dbb9a862a5edcb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "51ed4850240fb6a25a9a75f3d72ff12481af08d3543c6e354576694891f8d258"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T094555Z.csv",
+      "commit": "4b637506479684bea15c2e011bfe552264a9b206",
+      "sha256": "148fb38beb907854fde542da342eeffdd2a5fb3ab249e8cd120218073388b00b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0247ct-closeout-identity.json",
+      "commit": "c1c9607a7d66e4155f51d8d8019be3d23dd87b13",
+      "sha256": "fe96978c2b2b75acd714102528a34c2b9074473298a75255d4b4d4565fc8e9a4"
+    }
+  ],
+  "objective": "Fill the February 14 6.5 study's schedule denominator and test whether UTC start-date grouping changes fixed ISO weeks or endpoint membership relative to official league date.",
+  "method": {
+    "baseline": "Previously frozen 186-row December 22 to January 17 schedule CSV plus five December 21 scheduled IDs preserved with the exact native pairs. The earlier 191-game ordered schedule is the overlap, included once.",
+    "extension": "Read the four NHL weekly schedules using the returned nextStartDate chain and keep only league date, season, game type, NHL ID, start UTC and schedule status for comparisons. Source views were FUT and OK and contained regular-season games only. Reconcile declared daily and weekly totals and canonical game IDs. Use league date for weekly and endpoint membership. Compare to the start timestamp's UTC calendar date as an error check.",
+    "projection_hash": "For each new source the SHA-256 covers UTF-8 JSON.stringify of its days array plus one newline. Each day object has league_date, count, and ascending ids in that order. These are hashes of the minimized schedule projection. Original HTTP body hashes are unavailable. Weekly source URLs, browser observation times and per-day IDs are kept for source reinspection.",
+    "chronology": "Schedule observations December 29 at 04:06 CT. Future games are planning opportunities. At close verify played date, teams, actual start, eligible pregame capture, exact releases, line and settled result. Record cancellations and schedule changes. A scheduled row alone does not enter a scoring sample."
+  },
+  "release_and_scoring": {
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "structural": "Week 8 Legacy SegmentChampion (research) remains the Week 8+ regular-season lead. Ordered prospective primary contrast is pre-registered V15 versus Day-0. Week 8 in that specific study is descriptive only.",
+    "admission": "First immutable complete same-game Day-0/V15 pair on exact full-game totals line with matching rules, feature history earlier than game date, and verified receipt before actual start. Retain quote cutoffs and release identity. Keep push separate from conditional direction by exact total.",
+    "ordered": "Through January 17, lower normalized ranked probability score is better. All four league-date weeks must have observations for the registered four-week interval.",
+    "exact_6_5": "Through February 14, equal-game Brier and observed Over rate minus forecast at exact 6.5. A single occupied week cannot supply interval. Preserve both endpoints sealed."
+  },
+  "results": {
+    "full_calendar_start": "2026-12-21",
+    "full_calendar_end": "2027-02-14",
+    "unique_regular_season_calendar_games": 344,
+    "ordered_calendar_overlap": 191,
+    "additional_calendar_games": 153,
+    "league_date_games_by_week": [
+      34,
+      55,
+      51,
+      51,
+      54,
+      51,
+      14,
+      34
+    ],
+    "naive_start_utc_date_games_by_week": [
+      30,
+      56,
+      52,
+      52,
+      53,
+      52,
+      15,
+      34
+    ],
+    "utc_date_differs_games": 280,
+    "utc_reassigns_week_games": 13,
+    "prior_cross_week_rows": [
+      {
+        "date": "2026-12-27",
+        "id": "2026020615",
+        "utc": "2026-12-28"
+      },
+      {
+        "date": "2026-12-27",
+        "id": "2026020616",
+        "utc": "2026-12-28"
+      },
+      {
+        "date": "2026-12-27",
+        "id": "2026020617",
+        "utc": "2026-12-28"
+      },
+      {
+        "date": "2026-12-27",
+        "id": "2026020618",
+        "utc": "2026-12-28"
+      },
+      {
+        "date": "2027-01-03",
+        "id": "2026020671",
+        "utc": "2027-01-04"
+      },
+      {
+        "date": "2027-01-03",
+        "id": "2026020672",
+        "utc": "2027-01-04"
+      },
+      {
+        "date": "2027-01-03",
+        "id": "2026020673",
+        "utc": "2027-01-04"
+      },
+      {
+        "date": "2027-01-10",
+        "id": "2026020722",
+        "utc": "2027-01-11"
+      },
+      {
+        "date": "2027-01-10",
+        "id": "2026020723",
+        "utc": "2027-01-11"
+      },
+      {
+        "date": "2027-01-17",
+        "id": "2026020775",
+        "utc": "2027-01-18"
+      }
+    ],
+    "new_cross_week_ids": [
+      2026020828,
+      2026020829,
+      2026020880
+    ],
+    "ordered_boundary_case": {
+      "game_id": 2026020775,
+      "league_date": "2027-01-17",
+      "scheduled_utc": "2027-01-18T00:00:00Z",
+      "explanation": "This physical game is inside the ordered schedule window by league date. UTC calendar truncation would exclude it. Eligibility still requires actual played date and all protocol gates."
+    },
+    "zero_new_calendar_dates": [
+      "2027-02-04",
+      "2027-02-05",
+      "2027-02-06",
+      "2027-02-07"
+    ],
+    "newly_verified_schedule_rows": 153,
+    "new_eligible_forecasts": 0,
+    "new_scored_games": 0,
+    "scheduled_through_dec28": 41,
+    "ordered_enrolled_through_dec28": 5,
+    "exact_6_5_enrolled_through_dec28": 4,
+    "occupied_enrollment_weeks_per_study": 1,
+    "dec29_native_latest_watch": {
+      "ct": "2026-12-29T03:46:04-06:00",
+      "enrolled": 0,
+      "scheduled": 11,
+      "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00"
+    },
+    "new_model_metric_deltas": null,
+    "actual_cash_metrics": null
+  },
+  "weekly_future_sources": [
+    {
+      "url": "https://api-web.nhle.com/v1/schedule/2027-01-18",
+      "observed_utc": "2026-12-29T10:06:12.722Z",
+      "source_declared_regular_games": 54,
+      "days": [
+        {
+          "league_date": "2027-01-18",
+          "count": 10,
+          "ids": [
+            2026020776,
+            2026020777,
+            2026020778,
+            2026020779,
+            2026020780,
+            2026020781,
+            2026020782,
+            2026020783,
+            2026020784,
+            2026020785
+          ]
+        },
+        {
+          "league_date": "2027-01-19",
+          "count": 6,
+          "ids": [
+            2026020786,
+            2026020787,
+            2026020788,
+            2026020789,
+            2026020790,
+            2026020791
+          ]
+        },
+        {
+          "league_date": "2027-01-20",
+          "count": 6,
+          "ids": [
+            2026020792,
+            2026020793,
+            2026020794,
+            2026020795,
+            2026020796,
+            2026020797
+          ]
+        },
+        {
+          "league_date": "2027-01-21",
+          "count": 10,
+          "ids": [
+            2026020798,
+            2026020799,
+            2026020800,
+            2026020801,
+            2026020802,
+            2026020803,
+            2026020804,
+            2026020805,
+            2026020806,
+            2026020807
+          ]
+        },
+        {
+          "league_date": "2027-01-22",
+          "count": 4,
+          "ids": [
+            2026020808,
+            2026020809,
+            2026020810,
+            2026020811
+          ]
+        },
+        {
+          "league_date": "2027-01-23",
+          "count": 12,
+          "ids": [
+            2026020812,
+            2026020813,
+            2026020814,
+            2026020815,
+            2026020816,
+            2026020817,
+            2026020818,
+            2026020819,
+            2026020820,
+            2026020821,
+            2026020822,
+            2026020823
+          ]
+        },
+        {
+          "league_date": "2027-01-24",
+          "count": 6,
+          "ids": [
+            2026020824,
+            2026020825,
+            2026020826,
+            2026020827,
+            2026020828,
+            2026020829
+          ]
+        }
+      ],
+      "day_game_id_projection_sha256": "e5b9c57d35ed635d84d37355cbbafec9b965513ac0b9eabc1c375ebbf3b7f0d4",
+      "metadata": "All rendered rows 20262027 regular season, schedule OK, future",
+      "utc_next_date_games": 39,
+      "utc_next_block_ids": [
+        2026020828,
+        2026020829
+      ]
+    },
+    {
+      "url": "https://api-web.nhle.com/v1/schedule/2027-01-25",
+      "observed_utc": "2026-12-29T10:06:19.097Z",
+      "source_declared_regular_games": 51,
+      "days": [
+        {
+          "league_date": "2027-01-25",
+          "count": 4,
+          "ids": [
+            2026020830,
+            2026020831,
+            2026020832,
+            2026020833
+          ]
+        },
+        {
+          "league_date": "2027-01-26",
+          "count": 12,
+          "ids": [
+            2026020834,
+            2026020835,
+            2026020836,
+            2026020837,
+            2026020838,
+            2026020839,
+            2026020840,
+            2026020841,
+            2026020842,
+            2026020843,
+            2026020844,
+            2026020845
+          ]
+        },
+        {
+          "league_date": "2027-01-27",
+          "count": 3,
+          "ids": [
+            2026020846,
+            2026020847,
+            2026020848
+          ]
+        },
+        {
+          "league_date": "2027-01-28",
+          "count": 12,
+          "ids": [
+            2026020849,
+            2026020850,
+            2026020851,
+            2026020852,
+            2026020853,
+            2026020854,
+            2026020855,
+            2026020856,
+            2026020857,
+            2026020858,
+            2026020859,
+            2026020860
+          ]
+        },
+        {
+          "league_date": "2027-01-29",
+          "count": 3,
+          "ids": [
+            2026020861,
+            2026020862,
+            2026020863
+          ]
+        },
+        {
+          "league_date": "2027-01-30",
+          "count": 14,
+          "ids": [
+            2026020864,
+            2026020865,
+            2026020866,
+            2026020867,
+            2026020868,
+            2026020869,
+            2026020870,
+            2026020871,
+            2026020872,
+            2026020873,
+            2026020874,
+            2026020875,
+            2026020876,
+            2026020877
+          ]
+        },
+        {
+          "league_date": "2027-01-31",
+          "count": 3,
+          "ids": [
+            2026020878,
+            2026020879,
+            2026020880
+          ]
+        }
+      ],
+      "day_game_id_projection_sha256": "31200404c7025699002a6ac4ca9c6b980d0acd85807c24c23618de10336e2a27",
+      "metadata": "All rendered rows 20262027 regular season, schedule OK, future",
+      "utc_next_date_games": 43,
+      "utc_next_block_ids": [
+        2026020880
+      ]
+    },
+    {
+      "url": "https://api-web.nhle.com/v1/schedule/2027-02-01",
+      "observed_utc": "2026-12-29T10:06:19.454Z",
+      "source_declared_regular_games": 14,
+      "days": [
+        {
+          "league_date": "2027-02-01",
+          "count": 3,
+          "ids": [
+            2026020881,
+            2026020882,
+            2026020883
+          ]
+        },
+        {
+          "league_date": "2027-02-02",
+          "count": 3,
+          "ids": [
+            2026020884,
+            2026020885,
+            2026020886
+          ]
+        },
+        {
+          "league_date": "2027-02-03",
+          "count": 8,
+          "ids": [
+            2026020887,
+            2026020888,
+            2026020889,
+            2026020890,
+            2026020891,
+            2026020892,
+            2026020893,
+            2026020894
+          ]
+        },
+        {
+          "league_date": "2027-02-04",
+          "count": 0,
+          "ids": []
+        },
+        {
+          "league_date": "2027-02-05",
+          "count": 0,
+          "ids": []
+        },
+        {
+          "league_date": "2027-02-06",
+          "count": 0,
+          "ids": []
+        },
+        {
+          "league_date": "2027-02-07",
+          "count": 0,
+          "ids": []
+        }
+      ],
+      "day_game_id_projection_sha256": "248f12cf7c9e46a103158c84dbefa0e6503ebd87ceb2aa759e8945fda7fbe687",
+      "metadata": "All rendered rows 20262027 regular season, schedule OK, future",
+      "utc_next_date_games": 12,
+      "utc_next_block_ids": []
+    },
+    {
+      "url": "https://api-web.nhle.com/v1/schedule/2027-02-08",
+      "observed_utc": "2026-12-29T10:06:19.830Z",
+      "source_declared_regular_games": 34,
+      "days": [
+        {
+          "league_date": "2027-02-08",
+          "count": 2,
+          "ids": [
+            2026020895,
+            2026020896
+          ]
+        },
+        {
+          "league_date": "2027-02-09",
+          "count": 4,
+          "ids": [
+            2026020897,
+            2026020898,
+            2026020899,
+            2026020900
+          ]
+        },
+        {
+          "league_date": "2027-02-10",
+          "count": 2,
+          "ids": [
+            2026020901,
+            2026020902
+          ]
+        },
+        {
+          "league_date": "2027-02-11",
+          "count": 4,
+          "ids": [
+            2026020903,
+            2026020904,
+            2026020905,
+            2026020906
+          ]
+        },
+        {
+          "league_date": "2027-02-12",
+          "count": 5,
+          "ids": [
+            2026020907,
+            2026020908,
+            2026020909,
+            2026020910,
+            2026020911
+          ]
+        },
+        {
+          "league_date": "2027-02-13",
+          "count": 15,
+          "ids": [
+            2026020912,
+            2026020913,
+            2026020914,
+            2026020915,
+            2026020916,
+            2026020917,
+            2026020918,
+            2026020919,
+            2026020920,
+            2026020921,
+            2026020922,
+            2026020923,
+            2026020924,
+            2026020925,
+            2026020926
+          ]
+        },
+        {
+          "league_date": "2027-02-14",
+          "count": 2,
+          "ids": [
+            2026020927,
+            2026020928
+          ]
+        }
+      ],
+      "day_game_id_projection_sha256": "8145e14bc70e67b78905470d29f472110b7c8af1fd4b1c80899bfd3c4fa18ad4",
+      "metadata": "All rendered rows 20262027 regular season, schedule OK, future",
+      "utc_next_date_games": 27,
+      "utc_next_block_ids": []
+    }
+  ],
+  "validation": [
+    "Every one of 28 new league dates matched its declared per-day count including four days with zero regular-season games. Four weekly totals reconciled.",
+    "344 unique NHL IDs across the eight weeks, with no overlaps among the five December 21 IDs, 186 prior schedule rows, and 153 newly observed rows.",
+    "All future rows were NHL regular season and had FUT and OK flags. No outcomes, prices, or scores consumed.",
+    "Independent UTC date rebinning confirms 13 cross-week schedule cases, including one across the ordered endpoint. No combined sample size across studies.",
+    "Compared anchored PR #99 lineage and pinned open draft and reference heads. Prior 04 CT receipt matched SHA-256 and both checks passed."
+  ],
+  "plan": {
+    "A3_11": "December 28 seven-game early external comparison closed in prior work. December 29 11 frozen publisher identities await actual starts and official finals before scoring. No new outcomes.",
+    "A3_12": "Calendar coverage now complete at the schedule snapshot for both fixed endpoints. Native evidence and outcomes remain pending. Original Dec 15 and Dec 16 refresh16 output hash and Dec 21 feature bytes remain unresolved. December 21 games 2026020588 and 2026020589 were resolved in the prior plan. Continue verifying fresh pregame native pairs, exact source chronology and exact lines.",
+    "A4": "Open pending original approval, exposure, market timing and independent validation evidence.",
+    "A5": "Open pending dated v0.1 rules, dispatch order, original quotes and verified timely issuance."
+  },
+  "decision": "Use official NHL league date for frozen schedule week and endpoint membership. Treat the 344 as a provisional schedule count. Do not alter enrollment counts or infer forecast performance.",
+  "next": "Verify new December 29 native pairs before each game starts, with first scheduled start 6 PM CT. Grade verified finals after matches and actual-start joins only where cohort allows. Retain the ordered and exact 6.5 outcome seals until their registered study endpoints close."
+}
