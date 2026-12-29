@@ -1,0 +1,61 @@
+{
+  "night": "20261228",
+  "run_kind": "MANUAL_GOAL_CONTINUATION_AFTER_1AM",
+  "latest_verified_scheduled_slot": "2026-12-29T01:00:00-06:00",
+  "source_metadata_refresh": "after 2026-12-29T02:02:32-06:00",
+  "scoped_searches": [
+    {
+      "scope": "backup_folders",
+      "count": 16,
+      "latest": "db_backup_20261228T160646Z",
+      "next_page_token": null
+    },
+    {
+      "scope": "NBA_run_date_folders",
+      "count": 23,
+      "latest": "2026-12-28",
+      "next_page_token": null
+    },
+    {
+      "scope": "newer_capture_folders",
+      "count": 0,
+      "latest": null,
+      "next_page_token": null
+    }
+  ],
+  "test_result": {
+    "certified_untouched_pairs": 0,
+    "check_groups_passed": 53,
+    "new_report_categories": 1,
+    "other_integration_reports": "FIVE_FICTIONAL",
+    "real_admissions": 0,
+    "real_reports": 0,
+    "registration_records": 8,
+    "source_and_seal_reports_executed": 2,
+    "sqlite_fixtures_created": 0,
+    "synthetic_games": 1,
+    "target_game_results_read": 0
+  },
+  "saved_source_repeat": {
+    "github_source_repeat": "PASS",
+    "groups": 53,
+    "modules": 14,
+    "real_reports": 0,
+    "target_game_results": 0
+  },
+  "producer_coverage": {
+    "before": 3,
+    "after": 4,
+    "total_categories": 6,
+    "classification": "SYNTHETIC_ONLY"
+  },
+  "actual_cohorts": {
+    "historical_pairs": 2632,
+    "graded_retrospective_captures": 154,
+    "prior_capture_games": 65,
+    "Dec15_27_capture_games": 89,
+    "pending_Dec28_finals": 4,
+    "certified_untouched_pairs": 0
+  },
+  "next": "history_availability producer, then feature_parity; fresh target sources before admission locks and finals"
+}
