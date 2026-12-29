@@ -159,3 +159,13 @@ The [NHL feed](https://api-web.nhle.com/v1/score/2026-12-28?check=20261228T23535
 No newly verified Day-0 OU V1/V15 Conditional Count V6 pair. Date and event searches matched zero of 2 NHL pipeline runs, 17 native registrations and 558 scores. Local dated export paths and Drive yielded no eligible file. Recent betsheet turns exposed zero attachments. Coverage remains 0/7 today and five pairs overall. At the next check record the cutoff individually for any game confirmed underway and continue watching any delayed starts and the late game. No native outcome scoring. Historical v0.1 replay remains blocked.
 
 Seven game identity and status checks and all 34 scoped NHL research tests passed.
+
+## Five evening cutoffs confirmed · December 29, 00:24 UTC
+
+DET–BUF, NSH–FLA, EDM–WSH, TBL–CAR, SJS–WPG had all started by 00:24:03 UTC. Each was PRE at 23:53:57 UTC. All five closed without a verified Day-0 OU V1/V15 Conditional Count V6 pair and are UNSCORED. Together with Vegas–Minnesota, six windows are closed. Los Angeles–Vancouver is still pregame, scheduled for 02:30 UTC (8:30 p.m. Central). The [game ledger](../reproduction/nhl-2026-12-04/prospective_enrollment_check_20261229T002402Z.csv) preserves each closed game's last pregame observation separately from this status check. Exact puck-drop times were not inferred. All ordered teams, game IDs and scheduled starts matched.
+
+The live catalog had zero matching slate records among two NHL pipeline runs, 17 NHL model registrations and 558 NHL scores. Local filenames were checked under both December 28 and 29; the additional hit was an archived schedule. Drive yielded no matching export and recent betsheet turns exposed zero attachments. Zero complete pairs verified today across seven games; five verified pairs overall. No holdout scores inspected. The v0.1 replay stays blocked. Continue checking the one open game before its scheduled start.
+
+Base cd0d8fa. [Official schedule](https://api-web.nhle.com/v1/score/2026-12-28?check=20261229T002402Z) retrieved 2026-12-29T00:24:03.090455+00:00, SHA-256 1c45b62be7d17e7c1cb7890a23af782c49dba788a7bde9ad9de075c3d4acfcd2. Full response and receipt in Gambling/outputs/NHL_WINDOW_CHECK_20261229T002402Z.
+
+Seven identity and status checks and all 34 scoped NHL research tests passed.
