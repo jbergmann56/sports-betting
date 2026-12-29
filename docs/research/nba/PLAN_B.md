@@ -23,7 +23,7 @@ GitHub records the plan, decisions and implementation handoffs. Use the existing
 
 | ID | Research task | Status |
 | --- | --- | --- |
-| MOD-01 | R3 versus R4 comparative backtesting | In progress — 93/93 selected December pairs source-verified; 154 retrospective grades, fixed-rule paper returns and pre-December release content checked. Future validation open |
+| MOD-01 | R3 versus R4 comparative backtesting | In progress — 158 unique retrospective captures (65 + 89 + 4, unpooled), separate 2,632 historical pairs; zero certified untouched. Original execution and prospective validation open |
 | MOD-02 | V3 broad-market profitability analysis | Partial — 89-game V3 probability and positive-EV paper-return diagnostics. Independent profitability open |
 | MOD-03 | Spread segment profitability research | Partial — Spread B grades and fixed-risk paper returns. Independent profitability open |
 | MOD-04 | Moneyline segment profitability research | Partial — Moneyline B+ grades and fixed-risk paper returns. Independent profitability open |
@@ -347,3 +347,14 @@ Newfour-game results:R3/R4marginMAE6.316422/7.332196,delta−1.015774;Brier0.135
 Populationnow65+89+4=158unique retrospectivecapturegames,threeunpooledsource cohorts;2,632historicalpairsseparate;zero certifieduntouched. Thefourare resolvedforfeed-supplementalresearch;originalsnapshotstilllacks theirfinals. Futureprimarysourceconfirmation reconcileswithoutnewgamecredit. No actualcash/ROI/Kellyanalysis.
 
 Originalfit/selection/nested/historicaltiming andactualDec29–Jan25prospectivegates remainopen;all39formalstatuses unchanged. Latestverifiedscheduled5AM,manualsupplementnot6AM,2AMunverified. At6AMrefreshscopedmetadataandreconcileallmanualresults once,samePage/bothheadings/lastnight/all39tasks. FrozenR3/R4/V3andPlanA unchanged;no refit,promotion,registry/runtime/capture/tier/sizingchange.
+
+
+## December 29 6 AM close — night20261228
+
+[Whole-night close](https://github.com/jbergmann56/sports-betting/blob/1f11f18b12adb00a0d2583f70d52afbdc71177f3/docs/research/nba/night-20261228/CLOSE_0600.md) verifies **8 of 9 research checkpoints**, retaining the unverified2AM slot. The actual6AM runtime began12:01:03UTC; its saved research evidence is distinct from eventual runtime delivery. Fresh metadata06:03:47Central is unchanged:16backups/latestDec28T160646Z;23NBAdatefolders/latestDec28;120capturefolders/117date-named/latest20261228T130344Z_d2f4a2;zero newer/no cursors. Latest model backup70,823,064bytes,modifiedDec28T16:07:09.451Z,hash unchanged. No payload,oldcohort or target-final query in closing slot.
+
+Opening65retrospective capture games increased **+93=89Dec15–27 snapshotgrades+4Dec28 feed-supplement** to158unique games,threeunpooledcohorts. Historical2,632pairs separate;certified untouched0. Four supplemental grades must not be counted again when later primary finals arrive. Original snapshot's four missing finals remain an image-specific fact, not four pending research grades. N4 R3/R4marginMAE6.316422/7.332196 (delta−1.015774),Brier0.135244/0.167641,logloss0.441989/0.516976;totalMAE16.527105both;ECE34.23/16.22pp. One date/week,no meaningful interval,winner orpromotion. Source classNBA_RESULTS_TOOL_FEED_SUPPLEMENT;originalESPN final bodies unavailable.
+
+Manual cross-language validation matched19scalar endpoints and20calibration rows to existingPython metrics,maximumdifference8.881784197001252e-16,withno additionalgame credit. [Decision reconciliation](manual-20261228/DECISION_RECONCILIATION_REVIEW.md) and [current MOD-01 decision](manual-20261229/MOD01_DECISION.md) retain original historicaltable/citations and exact open gates. Original fit/selection execution,nestedfold forecasts,historical feature/quote availability and genuine prospective sample remainopen. Synthetic flow/source checks are engineering,notmodel validation.
+
+N28-01discovery andN28-03syntheticcontract complete;N28-02originalexecution open;N28-04partial;N28-05nightlyclose complete. All39formalstatuses **0complete/1inprogress/7partial/31pending** unchanged. NextopeningDec29 22:00Central createsnight20261229plan fromthisclose:refreshscoped target sources,authenticate/normalize/bind/private-lock before admitted unique finals;otherwise advance one concrete originalexecution reference orindependenteligible gate. SamePagekeepsbothheadings,lastcompletednight20261228,datedmanualnotes andall39tasks. Goal/nightlyjobactive. FrozenR3/R4/V3,PlanA andoperations unchanged.
