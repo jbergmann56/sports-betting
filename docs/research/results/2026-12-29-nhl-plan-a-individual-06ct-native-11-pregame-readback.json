@@ -1,0 +1,481 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:32:17.189Z",
+  "type": "A3.12 same-slot continuation. Dec 29 native evidence admission check.",
+  "verified_head_before": "9657f72a71fc5c7eff1647cc66054402c199d694",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 126,
+  "reference_heads": {
+    "PR80": "082287838b6df9393cb871a14d10c90af6a7243e",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "research_objective": "Verify first frozen same-run native full-game totals on the Dec 29 schedule as candidates for the registered V15 versus Day-0 ordered-score and exact-6.5 calibration studies. Maintain the sealed outcome windows. Separately measure the possible absolute-error differences for the predeclared external goal point forecasts before any finals.",
+  "evidence": [
+    {
+      "commit": "9657f72a71fc5c7eff1647cc66054402c199d694",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v1-playoff-cutoff-sensitivity.json",
+      "sha256": "98436250aff8f0f39548ed9e5ff10217faee7b4235ca065f69791e5e995d3155"
+    },
+    {
+      "commit": "9657f72a71fc5c7eff1647cc66054402c199d694",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+      "sha256": "7d3440338924e9a79834bd18cc570498ea2dfd21a4942257c0b44bde25e95f38"
+    },
+    {
+      "commit": "9657f72a71fc5c7eff1647cc66054402c199d694",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "9657f72a71fc5c7eff1647cc66054402c199d694",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "9657f72a71fc5c7eff1647cc66054402c199d694",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "9657f72a71fc5c7eff1647cc66054402c199d694",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "9657f72a71fc5c7eff1647cc66054402c199d694",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "9657f72a71fc5c7eff1647cc66054402c199d694",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-ordered-score-sensitivity.json",
+      "sha256": "2d77a4e44766d3d4db87cf586183bb7baf59163446911a942c4e065f03808543"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/decisions/2026-12-29-nhl-native-freeze.md",
+      "sha256": "8032bb77c0940af53124d752b8e62dfa683782ebe63adc7cf0cd00a4f537dab9"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "4e4b7b78f4f4dbf5817b7b5e98d630e24dc3ee06a14f2733c8036b5c36c1f517"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "sha256": "3e7ab5f1373ebe1d242a36a9055474209402dd40d861849ef0282fa4d29ee385"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_sources.csv",
+      "sha256": "499ab2ded5f6097b281ed346bd8791ae2958b906af90181261c9ad9ded18d45d"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T132004Z.csv",
+      "sha256": "684958050b63630b66d9d6b50d2259e4810425d20db88fd162334e12800d7c92"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/decisions/2026-12-21-nhl-native-recovery.md",
+      "sha256": "b43d304fa5aff78caf72f69fc9ac44c2eecba4064d721192406198b5674f9716"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "commit": "082287838b6df9393cb871a14d10c90af6a7243e",
+      "path": "docs/research/decisions/2026-12-29-nhl-adaptive-earlier.md",
+      "sha256": "29c17180b66194b022092179a29e053ac4d168f003c123dfbbdf01992bbe0966"
+    }
+  ],
+  "native_verification": {
+    "counts": {
+      "6.0": 4,
+      "5.5": 1,
+      "6.5": 6
+    },
+    "starts": {
+      "2026-12-30T00:00:00Z": 5,
+      "2026-12-30T01:00:00Z": 2,
+      "2026-12-30T02:00:00Z": 2,
+      "2026-12-30T02:40:00Z": 1,
+      "2026-12-30T03:00:00Z": 1
+    },
+    "history": {
+      "2026-12-27": 11,
+      "2026-12-28": 6,
+      "2026-12-26": 4,
+      "2026-12-22": 1
+    },
+    "old_ids": [
+      "2026020585",
+      "2026020586",
+      "2026020587",
+      "2026020588",
+      "2026020589"
+    ],
+    "new_ids": [
+      "2026020626",
+      "2026020627",
+      "2026020628",
+      "2026020629",
+      "2026020630",
+      "2026020631",
+      "2026020632",
+      "2026020633",
+      "2026020634",
+      "2026020635",
+      "2026020636"
+    ],
+    "run": "NHL_V11_RESEARCH_2026-12-29_6796531045f2",
+    "as_of": "2026-12-29T13:13:14+00:00",
+    "received": "2026-12-29T13:13:35.475268+00:00",
+    "registered": "2026-12-29T13:13:54.025243+00:00",
+    "exclusive_date": "2026-12-29",
+    "releases": [
+      "NHL-OU-DAY0-V1-2026-10-25",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    ],
+    "manifest_sha256": "a97dfe6a8e1e4f85df5351da0d8f195d051e6d6abc892408379ad843c1886844",
+    "response_sha256": "9b040a78b957493e1bfb3c235ae01719e1cfd68768c36fa294d93958a3e92ea3",
+    "external_id_overlap": 11,
+    "external_totals_model_overlap_claim": false,
+    "max_probability_sum_error": 5.551115123125783e-16,
+    "pass_checks": 139,
+    "readback_observed_utc": "2026-12-29T13:29:08.617Z",
+    "first_start_utc": "2026-12-30T00:00:00Z",
+    "seconds_remote_readback_before_first_scheduled": 37851.383,
+    "raw_member_identity_status": "17 manifest ledger rows checked structurally, consistent with pinned report's 44 original member/reference tests. The original private bytes were verified upstream; this run verifies the immutable public evidence and all 11 rows, without independent raw file rematerialization.",
+    "rows": [
+      {
+        "id": "2026020626",
+        "market": "full-game totals",
+        "line": 6,
+        "away": "CBJ",
+        "home": "MTL",
+        "start_utc": "2026-12-30T00:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020627",
+        "market": "full-game totals",
+        "line": 5.5,
+        "away": "DAL",
+        "home": "OTT",
+        "start_utc": "2026-12-30T00:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020628",
+        "market": "full-game totals",
+        "line": 6,
+        "away": "NSH",
+        "home": "TBL",
+        "start_utc": "2026-12-30T00:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020629",
+        "market": "full-game totals",
+        "line": 6,
+        "away": "DET",
+        "home": "NYR",
+        "start_utc": "2026-12-30T00:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020630",
+        "market": "full-game totals",
+        "line": 6.5,
+        "away": "CAR",
+        "home": "PIT",
+        "start_utc": "2026-12-30T00:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020631",
+        "market": "full-game totals",
+        "line": 6,
+        "away": "VGK",
+        "home": "CHI",
+        "start_utc": "2026-12-30T01:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020632",
+        "market": "full-game totals",
+        "line": 6.5,
+        "away": "SJS",
+        "home": "CGY",
+        "start_utc": "2026-12-30T01:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020633",
+        "market": "full-game totals",
+        "line": 6.5,
+        "away": "STL",
+        "home": "COL",
+        "start_utc": "2026-12-30T02:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020634",
+        "market": "full-game totals",
+        "line": 6.5,
+        "away": "NJD",
+        "home": "UTA",
+        "start_utc": "2026-12-30T02:00:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020635",
+        "market": "full-game totals",
+        "line": 6.5,
+        "away": "PHI",
+        "home": "SEA",
+        "start_utc": "2026-12-30T02:40:00Z",
+        "actual_start": "PENDING"
+      },
+      {
+        "id": "2026020636",
+        "market": "full-game totals",
+        "line": 6.5,
+        "away": "TOR",
+        "home": "ANA",
+        "start_utc": "2026-12-30T03:00:00Z",
+        "actual_start": "PENDING"
+      }
+    ]
+  },
+  "prior_dec21_frozen_lines": {
+    "2026020585": 6.5,
+    "2026020586": 6.5,
+    "2026020587": 6,
+    "2026020588": 6.5,
+    "2026020589": 6.5
+  },
+  "native_coverage": {
+    "Dec29_frozen": [
+      11,
+      11
+    ],
+    "Dec29_fixed65": 6,
+    "Dec21_through28_frozen": [
+      5,
+      41
+    ],
+    "Dec21_through28_fixed65": 4,
+    "through_Dec29_frozen_pending_dispositions": [
+      16,
+      52
+    ],
+    "through_Dec29_fixed65_pending_dispositions": 10,
+    "ordered_occupied_weeks_pending": [
+      2,
+      4
+    ],
+    "exact65_occupied_weeks_pending": [
+      2,
+      8
+    ],
+    "newly_adjudicated": 0,
+    "graded": 0
+  },
+  "methodology": {
+    "native": "Read back the #80 commit and reconcile frozen IDs, ordered teams, scheduled UTC time, main line, exact releases and same-run metadata. Verify all signed three-outcome vectors sum to one, half-goal push is zero, feature history is strictly earlier than league date and the remote observation precedes the scheduled starts. Verify actual puck drop, first eligible receipt and NHL final plus overtime/shootout settlement at adjudication.",
+    "external": "Use the 11 original MomentumNHL displayed rates summed to a total and PuckCast embedded total, against the predeclared 58/9-goal baseline. Largest possible paired absolute-error difference equals the absolute forecast gap per fixture by triangle inequality. Enumerate integer final totals 1 through 12 to verify extrema and joint orderings; both tails are constant for differences beyond all forecast breakpoints. Retain funds-free, outcome-free readout. The eight visible PuckCast score-pair totals are a sensitivity only."
+  },
+  "registered_comparisons": {
+    "ordered": "Day-0 versus V15 using paired normalized ranked probability score, all exact main totals, December 21 through January 17. Historical comparison motivates V15 improvement. All four seven-day blocks needed for the registered descriptive interval.",
+    "fixed65": "Paired binary Brier and calibration at exact 6.5, eight ISO weeks ending February 14. Two distinct occupied weeks are a conditional minimum for a descriptive interval. Freeze first eligible pair and report after closure."
+  },
+  "external_goal_preflight": {
+    "point_forecasts": 11,
+    "baseline": 6.444444444444445,
+    "baseline_prior_games": 9,
+    "primary": {
+      "M_P": {
+        "absolute_mae_bound": 0.34545454545454546,
+        "signed_bias_difference": 0.24,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 5,
+          "known_max_abs_sum_goals": 2.28,
+          "missing_sum_abs_bound_goals": 1.52,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      },
+      "M_B": {
+        "absolute_mae_bound": 0.37303030303030305,
+        "signed_bias_difference": -0.19262626262626262,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 5,
+          "known_max_abs_sum_goals": 2.4633333333333334,
+          "missing_sum_abs_bound_goals": 1.64,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      },
+      "P_B": {
+        "absolute_mae_bound": 0.5409090909090909,
+        "signed_bias_difference": -0.43262626262626264,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 5,
+          "known_max_abs_sum_goals": 3.9922222222222223,
+          "missing_sum_abs_bound_goals": 1.9577777777777778,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      }
+    },
+    "visible_8": {
+      "M_V": {
+        "absolute_mae_bound": 0.3975,
+        "signed_bias_difference": 0.3225,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 4,
+          "known_max_abs_sum_goals": 1.96,
+          "missing_sum_abs_bound_goals": 1.22,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      },
+      "M_B": {
+        "absolute_mae_bound": 0.3661111111111111,
+        "signed_bias_difference": -0.22194444444444444,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 4,
+          "known_max_abs_sum_goals": 1.8888888888888888,
+          "missing_sum_abs_bound_goals": 1.04,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      },
+      "V_B": {
+        "absolute_mae_bound": 0.5583333333333333,
+        "signed_bias_difference": -0.5444444444444444,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 4,
+          "known_max_abs_sum_goals": 3.1777777777777776,
+          "missing_sum_abs_bound_goals": 1.288888888888889,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      }
+    },
+    "embedded_values_on_visible_8": {
+      "M_P": {
+        "absolute_mae_bound": 0.41875,
+        "signed_bias_difference": 0.31875,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 4,
+          "known_max_abs_sum_goals": 2.02,
+          "missing_sum_abs_bound_goals": 1.33,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      },
+      "M_B": {
+        "absolute_mae_bound": 0.3661111111111111,
+        "signed_bias_difference": -0.22194444444444444,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 4,
+          "known_max_abs_sum_goals": 1.8888888888888888,
+          "missing_sum_abs_bound_goals": 1.04,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      },
+      "P_B": {
+        "absolute_mae_bound": 0.5406944444444445,
+        "signed_bias_difference": -0.5406944444444445,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 4,
+          "known_max_abs_sum_goals": 3.1577777777777776,
+          "missing_sum_abs_bound_goals": 1.1677777777777778,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      }
+    },
+    "embedded_missing_3": {
+      "M_P": {
+        "absolute_mae_bound": 0.15,
+        "signed_bias_difference": 0.03,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 1,
+          "known_max_abs_sum_goals": 0.26,
+          "missing_sum_abs_bound_goals": 0.19,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      },
+      "M_B": {
+        "absolute_mae_bound": 0.3914814814814815,
+        "signed_bias_difference": -0.11444444444444445,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 1,
+          "known_max_abs_sum_goals": 0.5744444444444444,
+          "missing_sum_abs_bound_goals": 0.6,
+          "sign_can_be_resolved_in_some_theoretical_outcome": false
+        }
+      },
+      "P_B": {
+        "absolute_mae_bound": 0.5414814814814815,
+        "signed_bias_difference": -0.14444444444444443,
+        "first_start_group": {
+          "last_scheduled_group_utc": "2026-12-30T00:00:00Z",
+          "number_preceding_or_in_group": 1,
+          "known_max_abs_sum_goals": 0.8344444444444444,
+          "missing_sum_abs_bound_goals": 0.79,
+          "sign_can_be_resolved_in_some_theoretical_outcome": true
+        }
+      }
+    },
+    "all_strict_rankings_attainable": [
+      "B<M<P",
+      "B<P<M",
+      "M<B<P",
+      "M<P<B",
+      "P<B<M",
+      "P<M<B"
+    ],
+    "distinct_exact_contrast_states": 21987,
+    "outcomes_read": 0,
+    "interpretation": "All ranks are possible without a probability assumption. Bounds are mathematical, not intervals for expected performance. The first five scheduled games are not necessarily first five finals. Any postgame rating waits for verified clocks and NHL finals."
+  },
+  "decision": "Replace stale 0/11 with 11/11 frozen pregame Day-0/V15 candidates. Keep 16 cumulative candidates pending final admissibility and report the 10 at 6.5 separately. Do not count external and native forecasts on these 11 common IDs as additional games. The two Dec 21 requested IDs were already resolved for the external moneyline closeout. Their native totals remain sealed.",
+  "plan": {
+    "A3_forecasts": "Ready for pregame receipt verification on all 11 new IDs. Week 8 Structural remains the regular-season Week 8+ lead with Day-0 comparator and V15 totals only. Dec 15–16 original Week 8 and Dec 21 raw features still open.",
+    "A3_seasonal": "Previously completed retrospective day-50+ checks preserved.",
+    "A3_external": "Dec 26–28 closed 25 of 25. Dec 29 external 11 frozen; grade external-only when all actual clocks and official finals are eligible.",
+    "A3_prospective": "Two weeks provisionally populated per protocol. January 4 and January 11 ordered blocks still need eligible held pairs. Keep January 17 and February 14 sealed. No outcomes accessed.",
+    "A4": "Original approval, exposure, quote timing and independent validation outstanding.",
+    "A5": "Dated v0.1 dispatch and timely original issuance outstanding; holdout sealed."
+  },
+  "unavailable": "Prospective calibration, ranked probability score, Brier, MAE, eligible market-relative results, returns and actual cash are unavailable for today's candidates. No modeldata synchronization claim.",
+  "validation": "139 native admission checks passed, 11 unique IDs and zero overlap with the five December 21 IDs. Pinned native-pair byte hash matches the committed LF hash. No independent rematerialization of the 17 private chain members. Prior #99 path guard and contracts both passed.",
+  "next": "Maintain the 11 frozen forecasts, verify actual starts and matching settlement when due without reading native outcomes before endpoint, and separately grade the external-only panel after eligible official finals. Follow first scheduled start 18 CT."
+}
