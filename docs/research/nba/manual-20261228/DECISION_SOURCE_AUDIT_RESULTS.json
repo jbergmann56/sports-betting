@@ -224,9 +224,10 @@
     "new_game_evaluations": 0,
     "target_outcomes_read": 0
   },
-  "executor_status": "Recovery probe pending; Python evaluator expansion/repeat still unverified",
+  "executor_status": "OFFLINE: recovery probe failed before process creation, environment_offline409; Python evaluator expanded suite and saved-source repeat remain unverified",
   "new_real_games": 0,
   "certified_untouched_pairs": 0,
   "performance_values_recomputed_from_games": false,
-  "limitation": "Numbers checked against previously verified aggregate, not a new replay; no upstream training/selection or pregame authenticity certification."
+  "limitation": "Numbers checked against previously verified aggregate, not a new replay; no upstream training/selection or pregame authenticity certification.",
+  "github_source_repeat": "PASSED_FOR_JAVASCRIPT_TRACE_AUDIT_ONLY"
 }
