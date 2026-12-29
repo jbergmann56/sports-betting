@@ -1,0 +1,38 @@
+{
+  "classification": "EXACT_SOURCE_ORIGIN_LOOKUP_UNAVAILABLE",
+  "observed_at_utc": "2026-12-29T13:57:36.302Z",
+  "plan_commit": "d166b85c6c9e52bf40ed4b275e0bb4397b97ebe7",
+  "source_reference": {
+    "library_file_id": "libfile_855d9e8d800c819195b9e6f850ee1721",
+    "returned_version_id": "1",
+    "name": "nba_v27_1_independent_wf.py",
+    "source_origin_identifier_retained_privately": true
+  },
+  "request_count": 1,
+  "request_scope": "exact returned source-origin conversation only;original NBA V27 execution references",
+  "response": "Personal context is unavailable for this conversation.",
+  "error_code": "INVALID_ARGUMENT",
+  "conversation_content_read": false,
+  "original_execution_records_recovered": 0,
+  "additional_thread_queries": 0,
+  "absence_claim": false,
+  "new_model_tests": 0,
+  "new_data_rows": 0,
+  "new_outcome_queries": 0,
+  "new_game_credit": 0,
+  "new_source_inventory": false,
+  "goal_blocker_unchanged": true,
+  "no_progress_counter_reset": false,
+  "actual_populations": {
+    "retrospective_captures_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "total": 158,
+    "historical_pairs_separate": 2632,
+    "certified_untouched": 0
+  },
+  "decision": "STOP_THIS_RETRIEVAL_ROUTE_PENDING_ACCESS_CHANGE",
+  "next_task": "Restore original source/browser access;bounded verification of a concrete original record when accessible. Do not retry other conversation IDs as a workaround."
+}
