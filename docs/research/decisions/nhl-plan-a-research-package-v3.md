@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Original weeks.** [Traced the 149 inputs and verified remote pregame receipt](2026-12-29-nhl-week-source.md). Retain the original weeks and the 344 chronology exclusions. Replacing all week labels would alter 370 structural inputs.
+
 - **Second native date.** [All 11 December 29 pregame pairs captured](2026-12-29-nhl-native-freeze.md) with public-feed identifiers and native forecast hashes. Preserve pending actual starts and disposition. Do not grade the holdout.
 
 - **Earlier adaptive totals.** [Compared four seasons and reviewed 218 historical boards](2026-12-29-nhl-adaptive-earlier.md). The fixed comparison favored adaptation after Week 7. The market comparison did not support promotion. [Seven evidence tables](../reproduction/nhl-2026-12-04/test_adaptive_earlier.py) track 344 excluded targets and 82 matching 6.5 totals.

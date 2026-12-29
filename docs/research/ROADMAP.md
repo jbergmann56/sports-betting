@@ -371,3 +371,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compare four seasons of adaptive totals against the prior and historical market](decisions/2026-12-29-nhl-adaptive-earlier.md) and audit all 218 selected boards. Preserve timing exclusions and existing authority.
 
 [Preserve the first 11 December 29 native totals pairs before puck drop](decisions/2026-12-29-nhl-native-freeze.md). Outcomes remain sealed.
+
+[Verified the December 29 pregame file on GitHub and traced 149 conflicting games to the original workbook](decisions/2026-12-29-nhl-week-source.md). Preserve the original phase definitions.

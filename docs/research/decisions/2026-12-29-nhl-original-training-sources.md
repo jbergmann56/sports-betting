@@ -95,3 +95,7 @@ Reopened the three historical chats listed above. The Gambling settings export 1
 ## Earlier adaptive replication and conflicts
 
 Revisited the original three conversations. [Four-season replication](2026-12-29-nhl-adaptive-earlier.md) checked the V1 validation roles, the 6,551-game master and the official schedule. The original 2025 V2 archive remains separate from the 2022-24 specification-based results. All 149 conflicting inputs in the season ending 2022 carry recorded week labels. A separate reconstructed playoff round in 2024 starts on a date shared with the preceding round. Keep the original inputs as recorded.
+
+## Original workbook week definitions
+
+[Tracked 149 conflicting inputs](2026-12-29-nhl-week-source.md) through the original workbook and the source map to archived base features. Preserve recorded weeks, separate the 370 other phase-sensitive cases for weighting research and keep existing chronology exclusions. The three conversations listed above guided the archive review. None supplies pregame timestamps for the historical workbook markets.
