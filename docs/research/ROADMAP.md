@@ -265,3 +265,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Check the October 14, 15 and 23 market evidence and test inferred handicaps on 218 verified boards](decisions/2026-12-29-nhl-october-market-checks.md).
 
 [Reproduce the October 7 V3 moneyline hierarchy and verify all seven market comparisons on the forward season](decisions/2026-12-29-nhl-v3-ml-validation.md).
+
+[Recover the exact V3 schedule and replay BaseStructural, OffsetLinear and both market calibrators](decisions/2026-12-29-nhl-v3-offset-replay.md).
