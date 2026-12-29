@@ -1151,3 +1151,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Trace the October 6 challenger registry delivery and distinguish it from the October 7 composite proposal. [Chronology](docs/research/decisions/2026-12-29-nhl-october-registry-delivery.md).
 - [x] Consolidate and raw-verify the selected six-side bookmaker boards for all 218 recovered NHL games. [Ledger](docs/research/decisions/2026-12-29-nhl-selected-game-boards.md).
 - [x] Reconcile both discrepant secondary publisher finals with official club scores and ending periods. [Audit](docs/research/decisions/2026-12-29-nhl-pre2023-final-discrepancies.md).
+- [x] Consolidate the current NHL evidence and replay gates in [research package v3](docs/research/decisions/nhl-plan-a-research-package-v3.md) with pinned ledger identities.

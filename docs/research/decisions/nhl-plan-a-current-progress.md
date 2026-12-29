@@ -2,7 +2,7 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**Current research run · December 28, 10:36 p.m. Central.** All 1,009 pre-2023 gap-game finals agree with official records. Two publisher finals conflict, including one nonnumeric score. No original price was recovered. [Discrepancy audit](2026-12-29-nhl-pre2023-final-discrepancies.md).
+**Current research run · December 28 overnight.** Published the consolidated v3 evidence package and verified eight underlying ledger hashes and counts. [Current research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 28–29.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
@@ -31,7 +31,7 @@
 
 **Latest source check:** Local SQLite contains seven V11 research registrations beyond the shared snapshot. They cover Dec 14–18 and include superseded editions. They added zero verified Dec 22/26 Day-0/V15 pairs. The next V11 audit is to establish which editions were delivered before play.
 
-[Full research package](nhl-plan-a-research-package-v2.md) · [Prospective enrollment](2026-12-26-nhl-prospective-enrollment.md) · [Latest SQLite audit](2026-12-26-nhl-local-run-registrations.md) · [Five-game model comparison](2026-12-22-nhl-five-game-influence.md)
+[Current research package v3](nhl-plan-a-research-package-v3.md) · [Prospective enrollment](2026-12-26-nhl-prospective-enrollment.md) · [Latest SQLite audit](2026-12-26-nhl-local-run-registrations.md) · [Five-game model comparison](2026-12-22-nhl-five-game-influence.md)
 V11 follow-up: seven registrations contain eleven verified execution receipts, including eight successful offline runs and three failures. Exact delivery times remain unverified. [Receipt chronology](2026-12-26-nhl-v11-native-receipt-chronology.md)
 The Dec 22 morning delivery requested fresh prices. Its timestamp verifies a pregame status message, with zero forecast pairs attached. [Delivery evidence](2026-12-26-nhl-morning-delivery-evidence.md)
 The eight completed V11 attempts reduce to seven distinct forecast file pairs. December 14 duplicates can be counted once; the December 16–17 refreshes changed model probabilities. [Edition comparison](2026-12-26-nhl-v11-output-identities.md)

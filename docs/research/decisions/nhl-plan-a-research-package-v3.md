@@ -1,0 +1,30 @@
+# NHL Plan A research package v3
+
+Evidence cutoff is commit ce9570989a2697b5986028535cf0e6eb415a9ed7 on PR #80. This version updates the historical market inventory and replay eligibility. Existing probability and sizing authorizations stand. The [v2 package](nhl-plan-a-research-package-v2.md) preserves the earlier analyses and registered validation sequence. The [live progress page](nhl-plan-a-current-progress.md) records subsequent runs.
+
+## Historical data ready for research
+
+| Season | Games with a six-sided board | Games on complete dates | Games on partial dates |
+|---|---:|---:|---:|
+| 2022–23 | 21 | 4 | 17 |
+| 2023–24 | 93 | 73 | 20 |
+| 2024–25 | 104 | 91 | 13 |
+| Total | 218 | 168 | 50 |
+
+The selected boards contain 1,308 bookmaker sides covering 654 ML/PL/OU markets. They reconcile to 35 retained responses. Thirty of 678 league dates are complete. On those dates every selected board predates the first scheduled start. The other 17 dates use individual-game deadlines. Combining populations requires retaining each game’s selection rule. [Ledger and raw replay](2026-12-29-nhl-selected-game-boards.md)
+
+All 1,009 pre-2023 gap-game finals match the official club schedules. The original workbook still has 1,086 missing market fields. The secondary publisher’s two incorrect finals and its source limitations are recorded separately. [Result audit](2026-12-29-nhl-pre2023-final-discrepancies.md) · [Field-level disposition](2026-12-22-nhl-original-field-disposition.md)
+
+## Frozen replay and segments
+
+Of 654 historical game-market targets, 436 match the structural forecast side and line. Of these, 409 pass the two-team history clock rule, including season-opening cases subject to initialization checks. Of 28 available price-specific forecasts, ten totals match both line and prices. Four also pass the clock rule. Their source workbook confirms the prices; all four lack a dated forecast delivery at the selected quote. The four are a separate price-track comparison and must not be added to the structural count. [Structural reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Price tracks](2026-12-29-nhl-all-price-track-reconciliation.md) · [Workbook evidence](2026-12-29-nhl-four-workbook-delivery-leads.md)
+
+The October 6 release covers a different challenger registry. October 7 chat text documents two prospective composites, but the full dated definitions, endpoint and missing-input conventions, and dispatch order remain unavailable. No original v0.1 replay has been verified. After recovery, replay unchanged first. Only then apply the predeclared Champion-independent discovery protocol, chronological holdout, market-relative calibration, physical-game and calendar-block clustering, multiple-testing controls and A/B+/B/Lean/Pass research tiers. Historical quote availability alone authorizes none of those tiers. [Registry delivery chronology](2026-12-29-nhl-october-registry-delivery.md) · [Validation design](2026-11-28-nhl-history-and-segment-readiness.md)
+
+## Independent modeling evidence and next decisions
+
+- **Individual games.** All 32 prior-season strength ratings reproduced from 1,312 games. Five pregame Day-0 OU V1/V15 Conditional Count V6 pairs are verified for the fixed window through January 17. Keep native outcomes sealed until closeout. At the latest documented December 29 slate check, all 11 PuckCast moneylines were frozen and native enrollment was 0/11. Continue checking before the first December 29 starts at 6 p.m. Central. [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Study protocol](2026-12-20-nhl-prospective-ordered-totals.md) · [Enrollment evidence](2026-12-29-nhl-prospective-watch.md)
+- **Grand Salami.** Direct aggregate quote coverage remains sparse. The closest totals method changed by season on eight direct totals. Preserve the direct-price and constituent-line cohorts separately and verify settlement rules before assigning aggregate tiers. [Direct-cohort evaluation](2026-12-22-nhl-grand-salami-direct-cohorts.md)
+- **Adjusted Kelly.** The recovered V13 objective documents the method. Certifying sizing still requires calibrated uncertainty, dependence and prospective portfolio validation. Historical hypothetical results provide no cash P&L. [Method recovery](2026-12-06-nhl-adjusted-kelly-method-recovery.md)
+
+The [input manifest](../results/2026-12-29-nhl-package-v3-ledger-pins.json) pins eight historical ledger files by SHA-256 and row count. Immediate priorities are pregame enrollment and recovery of independently dated registry or forecast artifacts. Model promotion, sizing certification and production changes were not authorized by this review.
