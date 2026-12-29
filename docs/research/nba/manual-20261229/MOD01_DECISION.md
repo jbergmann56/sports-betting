@@ -65,8 +65,13 @@ MOD-01 remains **in progress**, not complete as a prospective comparison. Comple
 ## Verification and links
 
 - [PR #60](https://github.com/jbergmann56/sports-betting/pull/60)
-- [Same-day R3/R4 replay](https://github.com/jbergmann56/sports-betting/blob/a9f9df0315550bc8e347f44a66f393f0da2d3187/docs/research/nba/manual-20261228/SAME_DAY_R3_R4.md)
-- [Nested population review](https://github.com/jbergmann56/sports-betting/blob/b8639697603505ec9edabf2fe610719bb31c2a9c/docs/research/nba/manual-20261228/NESTED_POPULATION_REVIEW.md)
-- [Prospective source coverage review](https://github.com/jbergmann56/sports-betting/blob/aaac3c0314f6110068e1cd59687744263d1e11db/docs/research/nba/manual-20261228/PROSPECTIVE_SOURCE_COVERAGE_REVIEW.md)
+- [Same-day R3/R4 replay](https://github.com/jbergmann56/sports-betting/blob/6b6f310df3555f7dc56e8429afc7331547303ff9/docs/research/nba/manual-20261228/SAME_DAY_R3_R4.md)
+- [Nested population review](https://github.com/jbergmann56/sports-betting/blob/da83b02cdc98be07efe2fc87a9773c4ebbf1ee31/docs/research/nba/manual-20261228/NESTED_POPULATION_REVIEW.md)
+- [Prospective source coverage review](https://github.com/jbergmann56/sports-betting/blob/965ddac0d809565d82ab892c8d5031913d7ed6b2/docs/research/nba/manual-20261228/PROSPECTIVE_SOURCE_COVERAGE_REVIEW.md)
 
 No production model, tier, probability, sizing, registry, runtime or account data changed.
+
+
+## December29 source-trace verification
+
+Three original source URLs used file blob IDs as commit refs and returned GitHub404. The links above now use verified commits containing the exact same source documents. All eight comparison rows (40 numeric cells) match the saved TIMING_RESULTS.json within six-decimal rounding, maximum absolute difference4.971e-7; paired counts remain1,319+1,313=2,632 per release. No historical games or target outcomes were rerun/read. This is evidence trace verification, not new model validation. See [the source audit](../manual-20261228/DECISION_SOURCE_AUDIT_REVIEW.md). No decision, release role or operational behavior changes.
