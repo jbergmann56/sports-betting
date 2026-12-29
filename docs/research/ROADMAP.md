@@ -283,3 +283,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Rebuild 12 historical totals without test-season scores and audit eight additional games for dated delivery](decisions/2026-12-29-nhl-totals-receipt-replay.md).
 
 [Reconcile Day-0 controls with the three masters](decisions/2026-12-29-nhl-day0-price-lineage.md) and [predeclare the historical season-forward comparison](decisions/2026-12-29-nhl-day0-forward-protocol.md).
+
+[Evaluate archived Day-0 season-forward forecasts](decisions/2026-12-29-nhl-day0-forward-results.md) and [predeclare the comparison of shorter and expanded histories](decisions/2026-12-29-nhl-day0-training-window-protocol.md).

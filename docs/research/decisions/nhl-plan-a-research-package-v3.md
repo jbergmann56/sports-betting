@@ -29,6 +29,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Day-0 season-forward results.** No reliable advantage in 2,622 ML, 12 PL or 67 decisive OU games across the two comparison seasons. The historical forecasts had ML sum errors and half-line push errors. [Replay and market-relative calibration](2026-12-29-nhl-day0-forward-results.md) · [Training window protocol](2026-12-29-nhl-day0-training-window-protocol.md)
+
 - **Day-0 historical controls.** Matched 6,111 ML, 2,489 PL and 1,635 OU pairs. The 2025 master holdout overlaps full-fit training. Only the separate historical rolling folds support prior-season comparisons. [Source reconciliation](2026-12-29-nhl-day0-price-lineage.md) · [Evaluation protocol](2026-12-29-nhl-day0-forward-protocol.md)
 
 - **Historical totals.** All 12 qualifying games matched the two archived forecasts without using test-season goals. Maximum absolute conditional Over error was 4.83e-11. Dated issuance remains unverified for all 12. [Replay and receipt search](2026-12-29-nhl-totals-receipt-replay.md)
