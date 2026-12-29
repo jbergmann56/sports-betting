@@ -227,3 +227,7 @@ Rechecked Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, complete slate and issue-time audit
 
 Rechecked the Gambling cleanup (25 turns), progress (2), archived NHL Model (27) and NHL Bet Model Old (24) records. The October 6 package supplied the original physical game keys and weeks. The October 7 multi-book moneyline repair remains a different source. Retained the schema selection, development and inspected test years. The [new single-response ledger](2026-12-29-nhl-slate-receipt-results.md) uses archived Bovada prices exclusively and keeps capture time, response retrieval and unknown forecast issuance distinct. Neither the named October 6 challenger list nor the October 7 proposals fill the outstanding dispatch gap.
+
+## December 29, complete-slate totals calibration
+
+Consulted the Gambling cleanup (25 turns), progress (2), archived NHL Model (27) and NHL Bet Model Old (24). Kept original season roles and V13 game identity separate from later direct moneyline repairs. The [complete-slate comparison](2026-12-29-nhl-complete-clock-totals-results.md) uses the fixed expanding and seasonal count reconstructions fitted through prior seasons. The three-day calibration gap and each Bovada capture's input checks were reapplied. Season ending 2023 provided history only. No final V15 binary evaluated on its own training rows.
