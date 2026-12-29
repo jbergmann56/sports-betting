@@ -425,3 +425,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Historical Day-0 coverage comparison](decisions/2026-12-29-nhl-day0-coverage-results.md) found opposite directions in the two evaluation seasons. Keep current authority unchanged. Next [test the existing pair normalization on archived forecasts](decisions/2026-12-29-nhl-day0-pair-protocol.md).
 
 [Day-0 normalization](decisions/2026-12-29-nhl-day0-pair-results.md) preserved all team rankings with no statistically reliable improvement. Next [compare two chronological seasonal calibration rules](decisions/2026-12-29-nhl-day0-seasonal-protocol.md). No production change.
+
+[Seasonal Day-0 calibration](decisions/2026-12-29-nhl-day0-seasonal-results.md) found no reliable improvement in five tests. Next [match the calibration history for the market](decisions/2026-12-29-nhl-day0-market-control-protocol.md). No app or probability change.

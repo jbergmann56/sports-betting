@@ -207,3 +207,7 @@ Revisited the 25 cleanup turns, two progress turns and 27 archived NHL Model tur
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27) and [NHL Bet Model Old](https://chatgpt.com/c/6ac4f9bb-3918-83ea-8b87-5916eaaf1d5f) (24). The cleanup names the October 7 ML direct edition. The handoff emphasizes chronological market comparisons. The archived model's mutually exclusive aggregate outcomes are a separate calculation from the individual moneyline rule. The original composite descriptions remain insufficient for frozen replay.
 
 [Verified the later scorer's exact normalization](2026-12-29-nhl-day0-pair-results.md) on the earlier expanded folds at their archived precision. The 2025 season was already inspected. No new validation claim for the full later scorer.
+
+## December 29, season-forward home calibration
+
+Rechecked the cleanup (25 turns), progress (2), archived NHL Model (27) and NHL Bet Model Old (24) conversations for the original roles, chronology, market baseline and release boundaries. [The seasonal comparison](2026-12-29-nhl-day0-seasonal-results.md) uses the archived V13 games and prior-season Day-0 forecasts. The direct ML master documents the earlier physical-game coverage. Its 2025 test has already been examined. No Grand Salami outcomes, retrospective composite returns or prospective forecasts were used in fitting.

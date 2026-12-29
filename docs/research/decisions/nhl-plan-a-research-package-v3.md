@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Seasonal calibration of Day-0 moneylines](2026-12-29-nhl-day0-seasonal-results.md). In 2,622 historical games, weekly updates reduced loss by .000467 versus prior-only calibration (Holm p = .478) and .000105 versus the historical market (Holm p = 1). No reliable improvement. No promotion.
+
 [Historical Day-0 moneyline normalization](2026-12-29-nhl-day0-pair-results.md). Across 2,622 games, normalized loss was .657519 versus .657828 for the original home forecast and .657470 for the no-vig market. Neither contrast cleared Holm adjustment. Home wins were understated by 2.06 points. No release change.
 
 [Day-0 comparison by archive coverage](2026-12-29-nhl-day0-coverage-results.md). For 2023-24 and 2024-25, Day-0 minus market log loss was -0.001401 on 184 games with archived quotes and +0.000490 on the other 2,438. The gap reversed between seasons. The 95% interval of -0.005690 to +0.001907 allows either direction. All scores use the original historical V13 reference.
