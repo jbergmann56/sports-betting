@@ -107,3 +107,7 @@ Revisited the original three conversations. [Four-season replication](2026-12-29
 ## Switch to current-season information
 
 [Reproduced the original five fits before the elapsed-week diagnostic](2026-12-29-nhl-elapsed-phase-results.md). Only the 370 earlier training inputs differed. Across 2,798 later games the direct game inputs were identical. Retain the source convention. No forecast issuance or original authorization is established by this diagnostic.
+
+## Market fields across the original, V3 and V13
+
+[Full gap ledger and two contract exceptions](2026-12-29-nhl-gap-editions.md). Consulted the three named chats. All 53 hybrid V15 Count V6 training games have a blank original Over price. The 2021 Montreal at Tampa Bay mismatch is outside the fit. Seattle at Vegas in November 2021 contributed to the fit with a mixed-source V13 market. Retain its separate Bovada board.

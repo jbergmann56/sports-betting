@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Pre-2023 gap reconciliation.** [Compared all 1,086 fields across the original, V3 and V13](2026-12-29-nhl-gap-editions.md). The 57 later entries include a 5.0 price attached to 5.5 and one mixed-source control. No original or timed market additions.
+
 - **Elapsed weeks.** [Historical base comparison across ML, PL and OU](2026-12-29-nhl-elapsed-phase-results.md). In 2024–25 all three weekly intervals include zero. Retain original weeks.
 
 - **Historical inputs.** [Traced 740 team records to original season-forward samples](2026-12-29-nhl-week-inputs.md). The [elapsed-week diagnostic](2026-12-29-nhl-elapsed-phase-protocol.md) is frozen for retrospective comparison only.
