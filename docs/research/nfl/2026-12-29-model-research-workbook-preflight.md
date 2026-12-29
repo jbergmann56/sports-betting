@@ -1,0 +1,77 @@
+# NFL Plan B | recovered model-research workbook preflight | December 28–29, 2026 11 PM follow-up
+
+This is a research-only checkpoint for B01 and B13. It inspects a recovered workbook from the original Gambling/NFL Model evidence and does not change a frozen production model, tier, probability, sizing rule or registry.
+
+## Objective and hypothesis
+
+Objective: determine whether the recovered model-research workbook contains an admissible original 2024 selection/line ledger or authenticated Champion-versus-Nested-slope forecast pairs.
+
+Hypothesis: the workbook may preserve training, validation and quote provenance that can narrow the B01/B13 gap, but it will only support a paired comparison if the same game, market, side, line, price and pregame cutoff have both model outputs with an authenticated timestamp.
+
+## Sources accessed
+
+- Recovered workbook **NFL_MODEL_RESEARCH_AND_ALL_BETS_20261122.xlsx**, originating from the original NFL Model research artifacts.
+- The earlier Plan B restart, overlap and SRS chronology reports on this branch.
+- Original Gambling evidence associated with the NFL Model and NFL Data Clean conversations remains the governing source set. Exact full chat transcripts and exact titles are still unavailable through the current files surface. File origins and recovered excerpts are available and are distinguished from verified transcripts.
+
+Private Library identifiers and links are omitted from this public Git record.
+
+## Exact recovered coverage and gates
+
+The workbook's Inputs and Quotes tabs state:
+
+- Week 8+ only, 974 outer-test games covering 2018–2025.
+- Saved November 22 morning CT research replay.
+- Exact quote receipt time unavailable.
+- Research replay only. No production promotion.
+- The quote source is a saved November 22 morning Bovada board, with no verified point-in-time historical quote series.
+- The frozen Champion is NFL-v1.1-REV2-CAL-2026-10-24. The original slope policy is NFL-W8-FULL-SLOPE-2026-10-26.
+- Current research gate table evaluates 72 contracts. NFL_CALIBRATION_V2 has 6 joint-anchor conflict contracts; MARKET_ADJUSTED_V1 and SLOPE_INCREMENT_V2 have zero such conflicts. All candidate rows have zero prospective games and production authorization false.
+- Required prospective gate remains timestamped forecasts and quotes before kickoff, at least 400 unique prospective games over at least two seasons, same-contract paired loss confidence interval upper bound below zero, positive-policy ROI confidence interval lower bound above zero, calibration and exposure validation.
+
+The fit provenance tab reports 1,273 games in the frozen research fits, fit through 2024 with 2025 selected as the validation season. The recorded selected prior-season losses are:
+
+| Fit family | Loss | Validation season | Fit end |
+|---|---:|---:|---:|
+| Calibration | 0.7191009411 | 2025 | 2024 |
+| Market-adjusted | 0.6757929221 | 2025 | 2024 |
+| Market-only | 0.6753544604 | 2025 | 2024 |
+| Slope | 0.6756798043 | 2025 | 2024 |
+
+These are recovered workbook fit diagnostics, not a new independent replay and not actual cash performance.
+
+## Admissibility result
+
+The workbook contains model fits, a 974-game outer-test description and current 72-contract scoring, but it does not provide authenticated point-in-time quote receipt timestamps. The Quotes tab is dominated by current November 22 contracts and explicitly marks many rows as unscored or line-changed. I found no newly admissible original 2024 Champion-versus-Nested-slope pair with the complete matched key required by B01: game, market, side, line, price and pregame cutoff.
+
+Therefore:
+
+- B01 Champion replay versus Nested slope: unchanged, no authenticated paired sample added.
+- B13 walk-forward / disjoint prospective validation: unchanged, zero verified post-freeze prospective outcomes.
+- B06/B07/B09 attribution: unchanged, authenticated 974-game vectors and settlement cells remain missing.
+- Historical fit provenance improved, but it cannot substitute for an original run or prospective validation.
+
+## Tests and decision impact
+
+The workbook was inspected by tab and field, with explicit checks for coverage, quote timing, model identity, fit/validation boundaries and promotion gates. No outcomes were fitted or used to create a new forecast pair. The result supports preserving the existing frozen Champion and slope research artifacts while keeping all promotion and staking gates blocked.
+
+Next task at the midnight slot: perform a disjoint source check for any separate corrected 2025 SRS, revision or audit file that contains authenticated pregame clocks or same-contract paired probabilities. If none is present, carry this exact blocker forward and advance only a non-duplicative Plan B item.
+
+## Current Plan B status
+
+B01 Champion vs Nested slope — open; no admissible paired sample.
+B02 matched-contract calibration — open; no original probability pairs.
+B03 policy overlap — completed historical October check; no authenticated common clocks.
+B04 exclusions and line sensitivity — completed manual 2024 reconstruction and exclusions.
+B05 seasonal calibration — pending admissible pairs.
+B06 attribution vectors — blocked by authenticated 974-game vectors.
+B07 settlement cells — blocked by authenticated settlement cells.
+B08 SRS chronology — supported by recovered audit and direct Week 1–7 consistency check.
+B09 feature attribution — blocked by authenticated vectors.
+B10 frozen-rule provenance — recovered; exact transcript access gap remains.
+B11 feature availability — current file inventory and chronology checked; source times remain unverified.
+B12 quote/probability cutoff — blocked by missing receipt timestamps.
+B13 walk-forward / prospective validation — zero verified post-freeze outcomes.
+B14 production decision — blocked; no production change authorized.
+
+Checkpoint date: December 28, 2026 11 PM follow-up (Central). Next action: midnight scheduled slot.
