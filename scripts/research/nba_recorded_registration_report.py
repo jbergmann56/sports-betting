@@ -108,6 +108,7 @@ def produce(candidate,snapshot,original_copies,external_bytes,verifier_versions)
         witnesses={f:dict(value=candidate[f],artifact_sha256=candidate["evidence"][artifact],basis=basis)
             for f,(artifact,basis) in b.WITNESSES[kind].items()})).encode()
     return dict(private_report_bytes=report,private_proof_bytes=proof,
+        private_source_reports=source["private_report_bytes"],private_source_proofs=source["private_proof_bytes"],
         summary=dict(report_categories=1,registration_records=len(records),traced_reused_inputs=reused,
             source_and_seal_reports_reexecuted=2,real_certification_performed=False,certified_untouched=0),
         limitation="Verifies directly extracted recorded registrations and source provenance. Independent wall time, archival existence, feature/history truth and untouched certification remain external.")
