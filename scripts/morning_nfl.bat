@@ -27,5 +27,9 @@ if "%NFL_MODE%"=="scheduled" (
   call echo verify_run exit %%ERRORLEVEL%% >> "data\logs\nfl-checks.log"
   ".venv\Scripts\python.exe" -m scripts.verify_nfl_schedule --data data --through yesterday --commit MAIN > "data\logs\nfl-phase10-latest.json" 2>&1
   call echo verify_schedule exit %%ERRORLEVEL%% >> "data\logs\nfl-checks.log"
+  rem 3. Phase 15: audit each finished day without a report into the owner archive folder, outside data, and
+  rem    keep its closeout index. Copies ~20 MB a day; skipped below 2 GB free.
+  ".venv\Scripts\python.exe" -m scripts.nfl_operations daily data "%USERPROFILE%\Sports-Betting-Archives\nfl-phase15" >> "data\logs\nfl-checks.log" 2>&1
+  call echo phase15_daily exit %%ERRORLEVEL%% >> "data\logs\nfl-checks.log"
 )
 exit /b %RC%

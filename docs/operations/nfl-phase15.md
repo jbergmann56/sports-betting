@@ -66,3 +66,9 @@ opens an incident even when every expected slot is present. Two regression tests
 reproduced these failures at 26105ee. After correction, python -m unittest discover
 -s tests -p test_nfl_phase15.py passed all eleven tests. No historical score,
 EV, tier, authorization or actual P&L was changed.
+
+## Daily audits and v5 runs (2026-12-28)
+
+`python -m scripts.nfl_operations daily DATA ROOT` audits every finished day from December 19 through yesterday (Central) that has no report yet. Each day goes into `ROOT/<day>` and is recorded in `ROOT/index.json`, the closeout index. A day already indexed is never audited again. A folder with no index entry is left for review, not replaced. The command does nothing below 2 GB free, because each day copies about 20 MB of boards and captures. After each scheduled run, `morning_nfl.bat` runs it with `ROOT = %USERPROFILE%\Sports-Betting-Archives\nfl-phase15`, which is outside `data\`. The season closeout then reads `ROOT/index.json`.
+
+Runtime rule (decision 2026-12-26, #192): Phase 10 and Phase 15 accept a run from the original v4 runtime (`f9bbae6`) or from any clean, reviewed commit on main. Daily reports carry `runtime = DEPLOYED_OR_REVIEWED_MAIN_PER_RUN`, and each board keeps its own commit. Closeout accepts both v4 and per-run reports.
