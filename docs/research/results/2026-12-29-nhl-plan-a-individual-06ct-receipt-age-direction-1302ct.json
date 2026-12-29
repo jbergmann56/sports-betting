@@ -1,0 +1,1891 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T19:02:19.969Z",
+  "type": "A3 same-slot individual game total model sensitivity to 24-hour receipt age measured across every scheduled game.",
+  "verified_head_before": "e513466075051bc34c2a80289914102bd907b43c",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 175,
+  "reference_heads": {
+    "PR80": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "e513466075051bc34c2a80289914102bd907b43c",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "e513466075051bc34c2a80289914102bd907b43c",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "e513466075051bc34c2a80289914102bd907b43c",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "e513466075051bc34c2a80289914102bd907b43c",
+      "sha256": "d2dd6e05d8be1bb63c63d8d21a24e76fa4dc2c9e1166f28b1df13e6f92d4ff16"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "e513466075051bc34c2a80289914102bd907b43c",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-december-65-push-direction-1251ct.json",
+      "commit": "e513466075051bc34c2a80289914102bd907b43c",
+      "sha256": "c0ca9464904fab3834d53f84e1c80f4230c41a983bdac56825e8f53428ed513a"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-slate-receipt-results.md",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "0b256693a699f0ec92f16f7fb964b05ebc19e3c564eaa9a71bfc47611950a316"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-clock-totals-protocol.md",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "0e4d9c9f70f963adaf52f104ef583b94095d357aa42f1359e2196f4ef773bfa5"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/slate_receipt_clocks.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "fc78e64a85b8cca367d688bbf186a65153be74fe6877e90fd6735f88d23483be"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/slate_receipt_receipts.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "a8b7706a34fec5f95999a7441942a04f3d84997826a1d7cf30b57185a7791dc0"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/slate_receipt_latest_sides.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "6361294f30be84509bcff0468980d8e3a3eb0aee65f264bb6844332e2919d087"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/slate_receipt_limits.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "df42238cd508312f91a296f5d332fb8d5ccc0b5902757dcac8c2739930eef41a"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T184337Z.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "9c5b000c67c70807b2c0a3d4c45b924c23f32ba3e539404e8ce877a5bd291183"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-market-results.md",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "7e11fd563045621b58384f30d5a4ea13ddfcd93f556081ce4d4146801c389c0b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-market-protocol.md",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "2adb3d488ae3ee31953bbbbdaac61e812ed5f706c9c99917ae17616282dd5b48"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/selected_game_boards.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "11a4f17b90cf8e6d68317e279fc4b329c710a0ff1d4946c5b827c6357cfe65c5"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-early-quotes.md",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "4747936fbd303c2ff9aa1701e07fa21f84558ea243a22478d83da02c149401b0"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-complete-board-push-direction-0941ct.json",
+      "commit": "e513466075051bc34c2a80289914102bd907b43c",
+      "sha256": "5469be2aa78d2f0a266a56bd3450b8335bb3132b3571c0b403354906eab2cead"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_market_predictions.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "afc3baf44463d1278f387b71d2d4c9e805dff297dae571695fbb89c6a6fbffd9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_clock.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "628148ad7d3220c0f1c23247d43c856ce80052e19477212eccdc355f8292899e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_lines_forecasts.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "5fc9f6423d79683fe1200e9e7f0aa90bb6019af8ccdeed6a977ade8ec1acc2dd"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-lines-results.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "5f55bd89fb56222af7d3a18be36342cd72bfde2e77478caafe4519f524b70972"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-lines-protocol.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "2068c513a454b85257261f2157dc4662f4577203d6bee4f7bed0579b261ec6c9"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-complete-board-overlap-0937ct.json",
+      "commit": "e513466075051bc34c2a80289914102bd907b43c",
+      "sha256": "b124327e89eed88586392bc2a25e6750fc4824703bb93329fdb90e22c7698d62"
+    }
+  ],
+  "objective": "Determine whether the historical conditional-direction disadvantage of the fixed prior-season ratio correction versus its offset count baseline persists when the same archived book response must be within 24 hours of every scheduled start. Keep reported starts a separate descriptive age sensitivity. Examine individual totals and no aggregate market.",
+  "release": {
+    "baseline": "NHL-COUNT-TIE-OFFSET-v1",
+    "candidate": "NHL-COUNT-MEAN-RATIO-v1",
+    "official_policy": "Exploratory historical reconstructions. Day-0 remains the official comparison baseline for native research. V15 remains limited to game totals. The two variants here are standalone historical experiments.",
+    "cutoffs": "The ratio correction used the original preceding-season cutoff 2023-06-14T02:56Z for 2023–24 and 2024-06-25T02:54Z for 2024–25. The pinned forecast fixture records these cutoffs per game. Book capture timestamp is archive observation, distinct from retrieval and original forecast issuance. For date eligibility keep the exclusive first scheduled start deadline, same captured response before book and reported starts, and original team and league feature readiness for every covered game. Maximum age is inclusive. No inferred original forecast issue clock."
+  },
+  "population": {
+    "old_selection": 163,
+    "existing_full_coverage": 126,
+    "first_start_24h": 119,
+    "every_scheduled_24h": 117,
+    "every_reported_24h": 116,
+    "start": "2023-11-28",
+    "end": "2025-06-04",
+    "seasons": [
+      "2023–24",
+      "2024–25"
+    ],
+    "scope": "Fixed historic development and previously inspected holdout. Exclude 2022–23 training history, incomplete or infeasible responses, late captures and duplicate physical IDs. Under the 24-hour tests the latest eligible complete response per date is chosen using receipts and input readiness without looking at any outcome. Whole-response receipt is only a timing and completeness screen for individual total forecasts. Both strict samples are nested within the existing 126 games and contribute zero new games."
+  },
+  "method": [
+    "Read the new #80 date, response, whole-response clock and both-side tables, and independently reconcile all 163 existing candidate game forecasts and 326 original total quote IDs and terms to the archived selected boards and original clock rows. Treat archived EVEN odds as numerically equivalent to +100 for identity comparison.",
+    "Within evaluation seasons, require one response per date containing all scheduled games and all input checks. Reject after first scheduled start. Compare three rules, no age cap, 24 hours maximum age to every scheduled game, then the same maximum age to every reported start as a sensitivity. Preserve the old 24-hour age to first scheduled start as a separate benchmark. Timestamps use the same response as the input terms. Never import another response's age.",
+    "Match the pinned 126 reconstructed model rows to the new receipt ledger by NHL ID, exact total, date, response digest, original and alternate capture. The Colorado at Utah replacement has the same line and both prices, same market, both outcome and price IDs, and an independently matching input-clock row. Keep its changed archive response identity, with no claim that it was an issued original. All other 125 use the same original capture. Verify official final class stored in the previously checked fixture, one outcome per matched game. No new or sealed outcomes opened.",
+    "Score push occurrence on all included games and conditional direction on decisions. The latter uses observed-direction mass conditional on no push. Report conditional Brier and natural-log loss, joint natural-log loss and push Brier and log loss by exact total and pooled. Differences are Ratio minus Offset, lower is better. Omit each connected Monday-week group once, connecting weeks only if they share a response hash. Ranges describe sensitivity and do not establish independent inference. This is a model-to-model comparison without new price-based performance estimates."
+  ],
+  "coverage": {
+    "inherited_origin_checks": {
+      "old_original_forecasts": 163,
+      "old_original_sides": 326,
+      "complete_candidate_receipts": 44
+    },
+    "regimes": {
+      "no_age_limit": {
+        "selection": {
+          "ageBasis": "last_scheduled",
+          "limitSeconds": null,
+          "receiptRule": "Before first scheduled start; latest response with complete input checks per date; evaluate 2023–24 and 2024–25 only."
+        },
+        "eligible_receipts": 32,
+        "dates": 21,
+        "games": 126,
+        "overlap": 126,
+        "prior_without_same_date_inputs": 37,
+        "verified_issuance": 0,
+        "counts": {
+          "same_original_receipt": 125,
+          "unchanged_terms_distinct_verified_input_clock": 1
+        },
+        "by_season": {
+          "2023-24": {
+            "dates": 9,
+            "games": 55,
+            "counts": {
+              "same_original_receipt": 55
+            }
+          },
+          "2024-25": {
+            "dates": 12,
+            "games": 71,
+            "counts": {
+              "same_original_receipt": 70,
+              "unchanged_terms_distinct_verified_input_clock": 1
+            }
+          }
+        },
+        "alternate_or_missing": [
+          {
+            "id": "2024020564",
+            "date": "2024-12-27",
+            "season": "2024-25",
+            "receipt_sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+            "receipt_capture": "20241227215946",
+            "prior_snapshot": "3af406d9bc4a78ab1ac77db456cd2ff3f837f269292b15ce50f195d5f66aa169",
+            "prior_capture": "20241227222026",
+            "line": 6.5,
+            "same_line": true,
+            "same_prices": true,
+            "same_event_market": true,
+            "same_outcome_ids": true,
+            "same_price_ids": true,
+            "replacement_variant_clock": true,
+            "reason": "unchanged_terms_distinct_verified_input_clock"
+          }
+        ],
+        "receipts": [
+          {
+            "date": "2023-11-28",
+            "season": "2023-24",
+            "capture": "20231128232753",
+            "hash": "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc",
+            "first_lead": 1927,
+            "last_scheduled_lead": 12727,
+            "last_reported_lead": 13327,
+            "n": 10
+          },
+          {
+            "date": "2023-12-07",
+            "season": "2023-24",
+            "capture": "20231207233206",
+            "hash": "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c",
+            "first_lead": 1674,
+            "last_scheduled_lead": 14274,
+            "last_reported_lead": 15174,
+            "n": 13
+          },
+          {
+            "date": "2024-01-11",
+            "season": "2023-24",
+            "capture": "20240111230441",
+            "hash": "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1",
+            "first_lead": 3319,
+            "last_scheduled_lead": 14119,
+            "last_reported_lead": 14599,
+            "n": 13
+          },
+          {
+            "date": "2024-01-16",
+            "season": "2023-24",
+            "capture": "20240116232204",
+            "hash": "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d",
+            "first_lead": 2276,
+            "last_scheduled_lead": 9476,
+            "last_reported_lead": 10196,
+            "n": 8
+          },
+          {
+            "date": "2024-01-17",
+            "season": "2023-24",
+            "capture": "20240117233125",
+            "hash": "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2",
+            "first_lead": 1715,
+            "last_scheduled_lead": 1715,
+            "last_reported_lead": 2435,
+            "n": 2
+          },
+          {
+            "date": "2024-02-12",
+            "season": "2023-24",
+            "capture": "20240212033039",
+            "hash": "b5bc1fa023ec534648c268d40b3f375e82809dd613dc756af2b219858275aa5e",
+            "first_lead": 73761,
+            "last_scheduled_lead": 84561,
+            "last_reported_lead": 85401,
+            "n": 4
+          },
+          {
+            "date": "2024-04-25",
+            "season": "2023-24",
+            "capture": "20240425150052",
+            "hash": "89905b58f09eec3fb0d0b993a2c9052eff51237cb5e6a6645afe5b8d082e8a54",
+            "first_lead": 28748,
+            "last_scheduled_lead": 30548,
+            "last_reported_lead": 31148,
+            "n": 2
+          },
+          {
+            "date": "2024-05-17",
+            "season": "2023-24",
+            "capture": "20240517012022",
+            "hash": "d2fb156957665cfc69b883ac5e2d68d4c513f795c9ac0db930e021f98bdcfb1e",
+            "first_lead": 77978,
+            "last_scheduled_lead": 88778,
+            "last_reported_lead": 89378,
+            "n": 2
+          },
+          {
+            "date": "2024-06-15",
+            "season": "2023-24",
+            "capture": "20240615001705",
+            "hash": "baedd056dc58de4d2f9ee2ce4f08c1eddfd09153a0b699ebd34e2f2a2a8ec19e",
+            "first_lead": 85375,
+            "last_scheduled_lead": 85375,
+            "last_reported_lead": 86575,
+            "n": 1
+          },
+          {
+            "date": "2024-10-04",
+            "season": "2024-25",
+            "capture": "20241002162329",
+            "hash": "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14",
+            "first_lead": 174991,
+            "last_scheduled_lead": 174991,
+            "last_reported_lead": 175831,
+            "n": 1
+          },
+          {
+            "date": "2024-10-08",
+            "season": "2024-25",
+            "capture": "20241007181130",
+            "hash": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+            "first_lead": 94710,
+            "last_scheduled_lead": 114510,
+            "last_reported_lead": 115830,
+            "n": 3
+          },
+          {
+            "date": "2024-10-09",
+            "season": "2024-25",
+            "capture": "20241009181116",
+            "hash": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+            "first_lead": 17324,
+            "last_scheduled_lead": 28124,
+            "last_reported_lead": 29444,
+            "n": 5
+          },
+          {
+            "date": "2024-11-11",
+            "season": "2024-25",
+            "capture": "20241111105410",
+            "hash": "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878",
+            "first_lead": 23750,
+            "last_scheduled_lead": 57950,
+            "last_reported_lead": 58490,
+            "n": 6
+          },
+          {
+            "date": "2024-11-14",
+            "season": "2024-25",
+            "capture": "20241114083953",
+            "hash": "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be",
+            "first_lead": 55207,
+            "last_scheduled_lead": 66007,
+            "last_reported_lead": 66487,
+            "n": 10
+          },
+          {
+            "date": "2024-12-12",
+            "season": "2024-25",
+            "capture": "20241212234311",
+            "hash": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+            "first_lead": 1009,
+            "last_scheduled_lead": 11809,
+            "last_reported_lead": 12289,
+            "n": 14
+          },
+          {
+            "date": "2024-12-27",
+            "season": "2024-25",
+            "capture": "20241227215946",
+            "hash": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+            "first_lead": 7214,
+            "last_scheduled_lead": 19814,
+            "last_reported_lead": 20414,
+            "n": 8
+          },
+          {
+            "date": "2025-01-16",
+            "season": "2024-25",
+            "capture": "20250116225628",
+            "hash": "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04",
+            "first_lead": 3812,
+            "last_scheduled_lead": 14612,
+            "last_reported_lead": 15212,
+            "n": 13
+          },
+          {
+            "date": "2025-04-14",
+            "season": "2024-25",
+            "capture": "20250414070609",
+            "hash": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+            "first_lead": 57231,
+            "last_scheduled_lead": 68031,
+            "last_reported_lead": 68931,
+            "n": 6
+          },
+          {
+            "date": "2025-05-07",
+            "season": "2024-25",
+            "capture": "20250507124952",
+            "hash": "42f0f12e3d83308f1ddebc94db937599fbc999b63e7cdbcdc7b6e4a3bf614403",
+            "first_lead": 36608,
+            "last_scheduled_lead": 45608,
+            "last_reported_lead": 46988,
+            "n": 2
+          },
+          {
+            "date": "2025-05-08",
+            "season": "2024-25",
+            "capture": "20250507124952",
+            "hash": "42f0f12e3d83308f1ddebc94db937599fbc999b63e7cdbcdc7b6e4a3bf614403",
+            "first_lead": 123008,
+            "last_scheduled_lead": 132008,
+            "last_reported_lead": 133208,
+            "n": 2
+          },
+          {
+            "date": "2025-06-04",
+            "season": "2024-25",
+            "capture": "20250531173838",
+            "hash": "1aed9dc4a11081b0874123ed67220cc59cd7affe87b5c319ead85cce09febe80",
+            "first_lead": 368482,
+            "last_scheduled_lead": 368482,
+            "last_reported_lead": 369802,
+            "n": 1
+          }
+        ]
+      },
+      "scheduled24": {
+        "selection": {
+          "ageBasis": "last_scheduled",
+          "limitSeconds": 86400,
+          "receiptRule": "Before first scheduled start; latest response with complete input checks per date; evaluate 2023–24 and 2024–25 only."
+        },
+        "eligible_receipts": 17,
+        "dates": 16,
+        "games": 117,
+        "overlap": 117,
+        "prior_without_same_date_inputs": 46,
+        "verified_issuance": 0,
+        "counts": {
+          "same_original_receipt": 116,
+          "unchanged_terms_distinct_verified_input_clock": 1
+        },
+        "by_season": {
+          "2023-24": {
+            "dates": 8,
+            "games": 53,
+            "counts": {
+              "same_original_receipt": 53
+            }
+          },
+          "2024-25": {
+            "dates": 8,
+            "games": 64,
+            "counts": {
+              "same_original_receipt": 63,
+              "unchanged_terms_distinct_verified_input_clock": 1
+            }
+          }
+        },
+        "alternate_or_missing": [
+          {
+            "id": "2024020564",
+            "date": "2024-12-27",
+            "season": "2024-25",
+            "receipt_sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+            "receipt_capture": "20241227215946",
+            "prior_snapshot": "3af406d9bc4a78ab1ac77db456cd2ff3f837f269292b15ce50f195d5f66aa169",
+            "prior_capture": "20241227222026",
+            "line": 6.5,
+            "same_line": true,
+            "same_prices": true,
+            "same_event_market": true,
+            "same_outcome_ids": true,
+            "same_price_ids": true,
+            "replacement_variant_clock": true,
+            "reason": "unchanged_terms_distinct_verified_input_clock"
+          }
+        ],
+        "receipts": [
+          {
+            "date": "2023-11-28",
+            "season": "2023-24",
+            "capture": "20231128232753",
+            "hash": "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc",
+            "first_lead": 1927,
+            "last_scheduled_lead": 12727,
+            "last_reported_lead": 13327,
+            "n": 10
+          },
+          {
+            "date": "2023-12-07",
+            "season": "2023-24",
+            "capture": "20231207233206",
+            "hash": "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c",
+            "first_lead": 1674,
+            "last_scheduled_lead": 14274,
+            "last_reported_lead": 15174,
+            "n": 13
+          },
+          {
+            "date": "2024-01-11",
+            "season": "2023-24",
+            "capture": "20240111230441",
+            "hash": "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1",
+            "first_lead": 3319,
+            "last_scheduled_lead": 14119,
+            "last_reported_lead": 14599,
+            "n": 13
+          },
+          {
+            "date": "2024-01-16",
+            "season": "2023-24",
+            "capture": "20240116232204",
+            "hash": "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d",
+            "first_lead": 2276,
+            "last_scheduled_lead": 9476,
+            "last_reported_lead": 10196,
+            "n": 8
+          },
+          {
+            "date": "2024-01-17",
+            "season": "2023-24",
+            "capture": "20240117233125",
+            "hash": "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2",
+            "first_lead": 1715,
+            "last_scheduled_lead": 1715,
+            "last_reported_lead": 2435,
+            "n": 2
+          },
+          {
+            "date": "2024-02-12",
+            "season": "2023-24",
+            "capture": "20240212033039",
+            "hash": "b5bc1fa023ec534648c268d40b3f375e82809dd613dc756af2b219858275aa5e",
+            "first_lead": 73761,
+            "last_scheduled_lead": 84561,
+            "last_reported_lead": 85401,
+            "n": 4
+          },
+          {
+            "date": "2024-04-25",
+            "season": "2023-24",
+            "capture": "20240425150052",
+            "hash": "89905b58f09eec3fb0d0b993a2c9052eff51237cb5e6a6645afe5b8d082e8a54",
+            "first_lead": 28748,
+            "last_scheduled_lead": 30548,
+            "last_reported_lead": 31148,
+            "n": 2
+          },
+          {
+            "date": "2024-06-15",
+            "season": "2023-24",
+            "capture": "20240615001705",
+            "hash": "baedd056dc58de4d2f9ee2ce4f08c1eddfd09153a0b699ebd34e2f2a2a8ec19e",
+            "first_lead": 85375,
+            "last_scheduled_lead": 85375,
+            "last_reported_lead": 86575,
+            "n": 1
+          },
+          {
+            "date": "2024-10-09",
+            "season": "2024-25",
+            "capture": "20241009181116",
+            "hash": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+            "first_lead": 17324,
+            "last_scheduled_lead": 28124,
+            "last_reported_lead": 29444,
+            "n": 5
+          },
+          {
+            "date": "2024-11-11",
+            "season": "2024-25",
+            "capture": "20241111105410",
+            "hash": "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878",
+            "first_lead": 23750,
+            "last_scheduled_lead": 57950,
+            "last_reported_lead": 58490,
+            "n": 6
+          },
+          {
+            "date": "2024-11-14",
+            "season": "2024-25",
+            "capture": "20241114083953",
+            "hash": "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be",
+            "first_lead": 55207,
+            "last_scheduled_lead": 66007,
+            "last_reported_lead": 66487,
+            "n": 10
+          },
+          {
+            "date": "2024-12-12",
+            "season": "2024-25",
+            "capture": "20241212234311",
+            "hash": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+            "first_lead": 1009,
+            "last_scheduled_lead": 11809,
+            "last_reported_lead": 12289,
+            "n": 14
+          },
+          {
+            "date": "2024-12-27",
+            "season": "2024-25",
+            "capture": "20241227215946",
+            "hash": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+            "first_lead": 7214,
+            "last_scheduled_lead": 19814,
+            "last_reported_lead": 20414,
+            "n": 8
+          },
+          {
+            "date": "2025-01-16",
+            "season": "2024-25",
+            "capture": "20250116225628",
+            "hash": "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04",
+            "first_lead": 3812,
+            "last_scheduled_lead": 14612,
+            "last_reported_lead": 15212,
+            "n": 13
+          },
+          {
+            "date": "2025-04-14",
+            "season": "2024-25",
+            "capture": "20250414070609",
+            "hash": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+            "first_lead": 57231,
+            "last_scheduled_lead": 68031,
+            "last_reported_lead": 68931,
+            "n": 6
+          },
+          {
+            "date": "2025-05-07",
+            "season": "2024-25",
+            "capture": "20250507124952",
+            "hash": "42f0f12e3d83308f1ddebc94db937599fbc999b63e7cdbcdc7b6e4a3bf614403",
+            "first_lead": 36608,
+            "last_scheduled_lead": 45608,
+            "last_reported_lead": 46988,
+            "n": 2
+          }
+        ]
+      },
+      "reported24": {
+        "selection": {
+          "ageBasis": "last_reported",
+          "limitSeconds": 86400,
+          "receiptRule": "Before first scheduled start; latest response with complete input checks per date; evaluate 2023–24 and 2024–25 only."
+        },
+        "eligible_receipts": 16,
+        "dates": 15,
+        "games": 116,
+        "overlap": 116,
+        "prior_without_same_date_inputs": 47,
+        "verified_issuance": 0,
+        "counts": {
+          "same_original_receipt": 115,
+          "unchanged_terms_distinct_verified_input_clock": 1
+        },
+        "by_season": {
+          "2023-24": {
+            "dates": 7,
+            "games": 52,
+            "counts": {
+              "same_original_receipt": 52
+            }
+          },
+          "2024-25": {
+            "dates": 8,
+            "games": 64,
+            "counts": {
+              "same_original_receipt": 63,
+              "unchanged_terms_distinct_verified_input_clock": 1
+            }
+          }
+        },
+        "alternate_or_missing": [
+          {
+            "id": "2024020564",
+            "date": "2024-12-27",
+            "season": "2024-25",
+            "receipt_sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+            "receipt_capture": "20241227215946",
+            "prior_snapshot": "3af406d9bc4a78ab1ac77db456cd2ff3f837f269292b15ce50f195d5f66aa169",
+            "prior_capture": "20241227222026",
+            "line": 6.5,
+            "same_line": true,
+            "same_prices": true,
+            "same_event_market": true,
+            "same_outcome_ids": true,
+            "same_price_ids": true,
+            "replacement_variant_clock": true,
+            "reason": "unchanged_terms_distinct_verified_input_clock"
+          }
+        ],
+        "receipts": [
+          {
+            "date": "2023-11-28",
+            "season": "2023-24",
+            "capture": "20231128232753",
+            "hash": "09d7a5f1584e0f99e9e3d90dc9b4db467d1480c836c8676e3a8862ced243b7dc",
+            "first_lead": 1927,
+            "last_scheduled_lead": 12727,
+            "last_reported_lead": 13327,
+            "n": 10
+          },
+          {
+            "date": "2023-12-07",
+            "season": "2023-24",
+            "capture": "20231207233206",
+            "hash": "ec3e1710d96711c8a51628d69364da9c01c28e8fd8b019c13661ee5227c5133c",
+            "first_lead": 1674,
+            "last_scheduled_lead": 14274,
+            "last_reported_lead": 15174,
+            "n": 13
+          },
+          {
+            "date": "2024-01-11",
+            "season": "2023-24",
+            "capture": "20240111230441",
+            "hash": "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1",
+            "first_lead": 3319,
+            "last_scheduled_lead": 14119,
+            "last_reported_lead": 14599,
+            "n": 13
+          },
+          {
+            "date": "2024-01-16",
+            "season": "2023-24",
+            "capture": "20240116232204",
+            "hash": "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d",
+            "first_lead": 2276,
+            "last_scheduled_lead": 9476,
+            "last_reported_lead": 10196,
+            "n": 8
+          },
+          {
+            "date": "2024-01-17",
+            "season": "2023-24",
+            "capture": "20240117233125",
+            "hash": "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2",
+            "first_lead": 1715,
+            "last_scheduled_lead": 1715,
+            "last_reported_lead": 2435,
+            "n": 2
+          },
+          {
+            "date": "2024-02-12",
+            "season": "2023-24",
+            "capture": "20240212033039",
+            "hash": "b5bc1fa023ec534648c268d40b3f375e82809dd613dc756af2b219858275aa5e",
+            "first_lead": 73761,
+            "last_scheduled_lead": 84561,
+            "last_reported_lead": 85401,
+            "n": 4
+          },
+          {
+            "date": "2024-04-25",
+            "season": "2023-24",
+            "capture": "20240425150052",
+            "hash": "89905b58f09eec3fb0d0b993a2c9052eff51237cb5e6a6645afe5b8d082e8a54",
+            "first_lead": 28748,
+            "last_scheduled_lead": 30548,
+            "last_reported_lead": 31148,
+            "n": 2
+          },
+          {
+            "date": "2024-10-09",
+            "season": "2024-25",
+            "capture": "20241009181116",
+            "hash": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+            "first_lead": 17324,
+            "last_scheduled_lead": 28124,
+            "last_reported_lead": 29444,
+            "n": 5
+          },
+          {
+            "date": "2024-11-11",
+            "season": "2024-25",
+            "capture": "20241111105410",
+            "hash": "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878",
+            "first_lead": 23750,
+            "last_scheduled_lead": 57950,
+            "last_reported_lead": 58490,
+            "n": 6
+          },
+          {
+            "date": "2024-11-14",
+            "season": "2024-25",
+            "capture": "20241114083953",
+            "hash": "908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be",
+            "first_lead": 55207,
+            "last_scheduled_lead": 66007,
+            "last_reported_lead": 66487,
+            "n": 10
+          },
+          {
+            "date": "2024-12-12",
+            "season": "2024-25",
+            "capture": "20241212234311",
+            "hash": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+            "first_lead": 1009,
+            "last_scheduled_lead": 11809,
+            "last_reported_lead": 12289,
+            "n": 14
+          },
+          {
+            "date": "2024-12-27",
+            "season": "2024-25",
+            "capture": "20241227215946",
+            "hash": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+            "first_lead": 7214,
+            "last_scheduled_lead": 19814,
+            "last_reported_lead": 20414,
+            "n": 8
+          },
+          {
+            "date": "2025-01-16",
+            "season": "2024-25",
+            "capture": "20250116225628",
+            "hash": "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04",
+            "first_lead": 3812,
+            "last_scheduled_lead": 14612,
+            "last_reported_lead": 15212,
+            "n": 13
+          },
+          {
+            "date": "2025-04-14",
+            "season": "2024-25",
+            "capture": "20250414070609",
+            "hash": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+            "first_lead": 57231,
+            "last_scheduled_lead": 68031,
+            "last_reported_lead": 68931,
+            "n": 6
+          },
+          {
+            "date": "2025-05-07",
+            "season": "2024-25",
+            "capture": "20250507124952",
+            "hash": "42f0f12e3d83308f1ddebc94db937599fbc999b63e7cdbcdc7b6e4a3bf614403",
+            "first_lead": 36608,
+            "last_scheduled_lead": 45608,
+            "last_reported_lead": 46988,
+            "n": 2
+          }
+        ]
+      }
+    },
+    "verified_original_forecast_issuance": 0,
+    "new_games": 0,
+    "new_quotes": 0
+  },
+  "findings": {
+    "past_and_current": {
+      "no_age_limit": {
+        "scores": {
+          "n": 126,
+          "dates": 21,
+          "decisions": 121,
+          "overs": 58,
+          "pushes": 5,
+          "models": {
+            "offset": {
+              "cb": 0.2525797788947663,
+              "cl": 0.6983414200744316,
+              "pb": 0.03559773340362041,
+              "pl": 0.12993785572605004,
+              "joint": 0.8005673146864166,
+              "expected": 0.04571470952066299
+            },
+            "ratio": {
+              "cb": 0.25499643114434345,
+              "cl": 0.7031803327850965,
+              "pb": 0.035592822210237705,
+              "pl": 0.12991268964129596,
+              "joint": 0.8051890409666661,
+              "expected": 0.045735214086267476
+            }
+          },
+          "diffs": {
+            "cb": 0.002416652249577156,
+            "cl": 0.004838912710664944,
+            "pb": -0.000004911193382702017,
+            "pl": -0.00002516608475408577,
+            "joint": 0.004621726280249483,
+            "expected": 0.000020504565604484437
+          }
+        },
+        "by_exact_line": {
+          "6": {
+            "n": 48,
+            "dates": 17,
+            "decisions": 44,
+            "overs": 23,
+            "pushes": 4,
+            "models": {
+              "offset": {
+                "cb": 0.2493246169498719,
+                "cl": 0.6917925407454448,
+                "pb": 0.07673006449831139,
+                "pl": 0.2888177165921041,
+                "joint": 0.9229608789420952,
+                "expected": 0.09854806147802635
+              },
+              "ratio": {
+                "cb": 0.2537001143723079,
+                "cl": 0.7005634300666735,
+                "pb": 0.07672073165389949,
+                "pl": 0.288762812752931,
+                "joint": 0.9309459569807154,
+                "expected": 0.09849985651227298
+              }
+            },
+            "diffs": {
+              "cb": 0.004375497422435981,
+              "cl": 0.008770889321228714,
+              "pb": -0.000009332844411902297,
+              "pl": -0.00005490383917311492,
+              "joint": 0.007985078038620141,
+              "expected": -0.000048204965753362305
+            }
+          },
+          "7": {
+            "n": 5,
+            "dates": 3,
+            "decisions": 4,
+            "overs": 2,
+            "pushes": 1,
+            "models": {
+              "offset": {
+                "cb": 0.26000207698587935,
+                "cl": 0.7128156339498823,
+                "pb": 0.1604542625874454,
+                "pl": 0.501783885012262,
+                "joint": 1.0720363921721678,
+                "expected": 0.20594928973165416
+              },
+              "ratio": {
+                "cb": 0.25678817075088944,
+                "cl": 0.7061435347600161,
+                "pb": 0.16042009582055544,
+                "pl": 0.5016767765325213,
+                "joint": 1.0665916043405341,
+                "expected": 0.20692877245611996
+              }
+            },
+            "diffs": {
+              "cb": -0.003213906234989905,
+              "cl": -0.006672099189866221,
+              "pb": -0.000034166766889970335,
+              "pl": -0.00010710847974071402,
+              "joint": -0.005444787831633713,
+              "expected": 0.0009794827244657967
+            }
+          },
+          "5.5": {
+            "n": 29,
+            "dates": 13,
+            "decisions": 29,
+            "overs": 13,
+            "pushes": 0,
+            "models": {
+              "offset": {
+                "cb": 0.2623933552743512,
+                "cl": 0.7181358314562594,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.7181358314562594,
+                "expected": 0
+              },
+              "ratio": {
+                "cb": 0.2623293804885424,
+                "cl": 0.7179978167312183,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.7179978167312183,
+                "expected": 0
+              }
+            },
+            "diffs": {
+              "cb": -0.0000639747858088291,
+              "cl": -0.00013801472504104684,
+              "pb": 0,
+              "pl": 0,
+              "joint": -0.00013801472504104684,
+              "expected": 0
+            }
+          },
+          "6.5": {
+            "n": 44,
+            "dates": 14,
+            "decisions": 44,
+            "overs": 20,
+            "pushes": 0,
+            "models": {
+              "offset": {
+                "cb": 0.24869214749028778,
+                "cl": 0.6905281451858075,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.6905281451858075,
+                "expected": 0
+              },
+              "ratio": {
+                "cb": 0.2512967822480165,
+                "cl": 0.6957617845413101,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.6957617845413101,
+                "expected": 0
+              }
+            },
+            "diffs": {
+              "cb": 0.0026046347577287077,
+              "cl": 0.005233639355502584,
+              "pb": 0,
+              "pl": 0,
+              "joint": 0.005233639355502584,
+              "expected": 0
+            }
+          }
+        },
+        "blocks": 17,
+        "connectedWeeks": [
+          [
+            "2023-11-27"
+          ],
+          [
+            "2023-12-04"
+          ],
+          [
+            "2024-01-08"
+          ],
+          [
+            "2024-01-15"
+          ],
+          [
+            "2024-02-12"
+          ],
+          [
+            "2024-04-22"
+          ],
+          [
+            "2024-05-13"
+          ],
+          [
+            "2024-06-10"
+          ],
+          [
+            "2024-09-30"
+          ],
+          [
+            "2024-10-07"
+          ],
+          [
+            "2024-11-11"
+          ],
+          [
+            "2024-12-09"
+          ],
+          [
+            "2024-12-23"
+          ],
+          [
+            "2025-01-13"
+          ],
+          [
+            "2025-04-14"
+          ],
+          [
+            "2025-05-05"
+          ],
+          [
+            "2025-06-02"
+          ]
+        ],
+        "leave_one_response_linked_week_block_out": {
+          "cb": [
+            0.0019366197858400325,
+            0.0031152242113717254
+          ],
+          "cl": [
+            0.003875116603010431,
+            0.006241638370022007
+          ],
+          "pb": [
+            -0.000011569502755222338,
+            0.000011510067924082323
+          ],
+          "pl": [
+            -0.000044647591470298176,
+            0.00002838392699777703
+          ],
+          "joint": [
+            0.0036790759179651245,
+            0.005936533863327487
+          ]
+        }
+      },
+      "legacy_first24": {
+        "scores": {
+          "n": 119,
+          "dates": 17,
+          "decisions": 114,
+          "overs": 54,
+          "pushes": 5,
+          "models": {
+            "offset": {
+              "cb": 0.2524338617550419,
+              "cl": 0.6980477286897002,
+              "pb": 0.03751997246875205,
+              "pl": 0.13579015888539883,
+              "joint": 0.8045081510755314,
+              "expected": 0.046704847249007815
+            },
+            "ratio": {
+              "cb": 0.2548269335741688,
+              "cl": 0.7028434767511496,
+              "pb": 0.03751487757518891,
+              "pl": 0.1357640914362678,
+              "joint": 0.8090763296684612,
+              "expected": 0.04672707844972797
+            }
+          },
+          "diffs": {
+            "cb": 0.002393071819126902,
+            "cl": 0.004795748061449334,
+            "pb": -0.000005094893563137304,
+            "pl": -0.000026067449131028653,
+            "joint": 0.004568178592929795,
+            "expected": 0.000022231200720153332
+          }
+        },
+        "by_exact_line": {
+          "6": {
+            "n": 46,
+            "dates": 15,
+            "decisions": 42,
+            "overs": 21,
+            "pushes": 4,
+            "models": {
+              "offset": {
+                "cb": 0.24980590954786056,
+                "cl": 0.6927552535393712,
+                "pb": 0.07962185675748411,
+                "pl": 0.2967415104848077,
+                "joint": 0.9292571767598854,
+                "expected": 0.09843761682551432
+              },
+              "ratio": {
+                "cb": 0.25346197321178476,
+                "cl": 0.7000877061432964,
+                "pb": 0.07961239026836314,
+                "pl": 0.2966857173533318,
+                "joint": 0.9358962316580808,
+                "expected": 0.09838866246167456
+              }
+            },
+            "diffs": {
+              "cb": 0.0036560636639242083,
+              "cl": 0.0073324526039252325,
+              "pb": -0.000009466489120965593,
+              "pl": -0.000055793131475856406,
+              "joint": 0.0066390548981953845,
+              "expected": -0.00004895436383975382
+            }
+          },
+          "7": {
+            "n": 5,
+            "dates": 3,
+            "decisions": 4,
+            "overs": 2,
+            "pushes": 1,
+            "models": {
+              "offset": {
+                "cb": 0.26000207698587935,
+                "cl": 0.7128156339498823,
+                "pb": 0.1604542625874454,
+                "pl": 0.501783885012262,
+                "joint": 1.0720363921721678,
+                "expected": 0.20594928973165416
+              },
+              "ratio": {
+                "cb": 0.25678817075088944,
+                "cl": 0.7061435347600161,
+                "pb": 0.16042009582055544,
+                "pl": 0.5016767765325213,
+                "joint": 1.0665916043405341,
+                "expected": 0.20692877245611996
+              }
+            },
+            "diffs": {
+              "cb": -0.003213906234989905,
+              "cl": -0.006672099189866221,
+              "pb": -0.000034166766889970335,
+              "pl": -0.00010710847974071402,
+              "joint": -0.005444787831633713,
+              "expected": 0.0009794827244657967
+            }
+          },
+          "5.5": {
+            "n": 26,
+            "dates": 11,
+            "decisions": 26,
+            "overs": 12,
+            "pushes": 0,
+            "models": {
+              "offset": {
+                "cb": 0.261424344412141,
+                "cl": 0.7162002093977873,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.7162002093977873,
+                "expected": 0
+              },
+              "ratio": {
+                "cb": 0.26222164409107107,
+                "cl": 0.7177982937237222,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.7177982937237222,
+                "expected": 0
+              }
+            },
+            "diffs": {
+              "cb": 0.0007972996789300524,
+              "cl": 0.0015980843259348898,
+              "pb": 0,
+              "pl": 0,
+              "joint": 0.0015980843259348898,
+              "expected": 0
+            }
+          },
+          "6.5": {
+            "n": 42,
+            "dates": 12,
+            "decisions": 42,
+            "overs": 19,
+            "pushes": 0,
+            "models": {
+              "offset": {
+                "cb": 0.2487754946763204,
+                "cl": 0.6906964867102425,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.6906964867102425,
+                "expected": 0
+              },
+              "ratio": {
+                "cb": 0.2514274315044973,
+                "cl": 0.6960272122798987,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.6960272122798987,
+                "expected": 0
+              }
+            },
+            "diffs": {
+              "cb": 0.0026519368281769096,
+              "cl": 0.005330725569656192,
+              "pb": 0,
+              "pl": 0,
+              "joint": 0.005330725569656192,
+              "expected": 0
+            }
+          }
+        },
+        "blocks": 15,
+        "connectedWeeks": [
+          [
+            "2023-11-27"
+          ],
+          [
+            "2023-12-04"
+          ],
+          [
+            "2024-01-08"
+          ],
+          [
+            "2024-01-15"
+          ],
+          [
+            "2024-02-12"
+          ],
+          [
+            "2024-04-22"
+          ],
+          [
+            "2024-05-13"
+          ],
+          [
+            "2024-06-10"
+          ],
+          [
+            "2024-10-07"
+          ],
+          [
+            "2024-11-11"
+          ],
+          [
+            "2024-12-09"
+          ],
+          [
+            "2024-12-23"
+          ],
+          [
+            "2025-01-13"
+          ],
+          [
+            "2025-04-14"
+          ],
+          [
+            "2025-05-05"
+          ]
+        ],
+        "leave_one_response_linked_week_block_out": {
+          "cb": [
+            0.0018795594432222118,
+            0.0031372425579840324
+          ],
+          "cl": [
+            0.003765047331650284,
+            0.006290621466071067
+          ],
+          "pb": [
+            -0.000012215431878612182,
+            0.000012388261392728972
+          ],
+          "pl": [
+            -0.00004694601512947316,
+            0.00003090833946384208
+          ],
+          "joint": [
+            0.003562222518622482,
+            0.005963500323236892
+          ]
+        }
+      },
+      "scheduled24": {
+        "scores": {
+          "n": 117,
+          "dates": 16,
+          "decisions": 112,
+          "overs": 54,
+          "pushes": 5,
+          "models": {
+            "offset": {
+              "cb": 0.25165118966430094,
+              "cl": 0.6964774333809007,
+              "pb": 0.03808467993742491,
+              "pl": 0.137260971828166,
+              "joint": 0.8039744123295408,
+              "expected": 0.04669377021165754
+            },
+            "ratio": {
+              "cb": 0.25390587152477095,
+              "cl": 0.7009928982571741,
+              "pb": 0.038079726708875966,
+              "pl": 0.1372357937448306,
+              "joint": 0.8082717305380226,
+              "expected": 0.04671759006186899
+            }
+          },
+          "diffs": {
+            "cb": 0.002254681860470009,
+            "cl": 0.004515464876273412,
+            "pb": -0.000004953228548945643,
+            "pl": -0.000025178083335380963,
+            "joint": 0.004297318208481782,
+            "expected": 0.000023819850211451166
+          }
+        },
+        "by_exact_line": {
+          "6": {
+            "n": 45,
+            "dates": 14,
+            "decisions": 41,
+            "overs": 21,
+            "pushes": 4,
+            "models": {
+              "offset": {
+                "cb": 0.24900595236887543,
+                "cl": 0.6911530919207113,
+                "pb": 0.0811919164386998,
+                "pl": 0.3011247617518691,
+                "joint": 0.930842023279628,
+                "expected": 0.09852054813568133
+              },
+              "ratio": {
+                "cb": 0.252496559382214,
+                "cl": 0.698152384248988,
+                "pb": 0.08118283435190472,
+                "pl": 0.30107119967739066,
+                "joint": 0.9371655942153576,
+                "expected": 0.09847364833240163
+              }
+            },
+            "diffs": {
+              "cb": 0.003490607013338559,
+              "cl": 0.006999292328276674,
+              "pb": -0.000009082086795078603,
+              "pl": -0.00005356207447843042,
+              "joint": 0.006323570935729661,
+              "expected": -0.000046899803279695784
+            }
+          },
+          "7": {
+            "n": 5,
+            "dates": 3,
+            "decisions": 4,
+            "overs": 2,
+            "pushes": 1,
+            "models": {
+              "offset": {
+                "cb": 0.26000207698587935,
+                "cl": 0.7128156339498823,
+                "pb": 0.1604542625874454,
+                "pl": 0.501783885012262,
+                "joint": 1.0720363921721678,
+                "expected": 0.20594928973165416
+              },
+              "ratio": {
+                "cb": 0.25678817075088944,
+                "cl": 0.7061435347600161,
+                "pb": 0.16042009582055544,
+                "pl": 0.5016767765325213,
+                "joint": 1.0665916043405341,
+                "expected": 0.20692877245611996
+              }
+            },
+            "diffs": {
+              "cb": -0.003213906234989905,
+              "cl": -0.006672099189866221,
+              "pb": -0.000034166766889970335,
+              "pl": -0.00010710847974071402,
+              "joint": -0.005444787831633713,
+              "expected": 0.0009794827244657967
+            }
+          },
+          "5.5": {
+            "n": 25,
+            "dates": 10,
+            "decisions": 25,
+            "overs": 12,
+            "pushes": 0,
+            "models": {
+              "offset": {
+                "cb": 0.25948440443715376,
+                "cl": 0.712307231691279,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.712307231691279,
+                "expected": 0
+              },
+              "ratio": {
+                "cb": 0.25991975479644575,
+                "cl": 0.7131695918319668,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.7131695918319668,
+                "expected": 0
+              }
+            },
+            "diffs": {
+              "cb": 0.00043535035929198607,
+              "cl": 0.0008623601406878567,
+              "pb": 0,
+              "pl": 0,
+              "joint": 0.0008623601406878567,
+              "expected": 0
+            }
+          },
+          "6.5": {
+            "n": 42,
+            "dates": 12,
+            "decisions": 42,
+            "overs": 19,
+            "pushes": 0,
+            "models": {
+              "offset": {
+                "cb": 0.2487754946763204,
+                "cl": 0.6906964867102425,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.6906964867102425,
+                "expected": 0
+              },
+              "ratio": {
+                "cb": 0.2514274315044973,
+                "cl": 0.6960272122798987,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.6960272122798987,
+                "expected": 0
+              }
+            },
+            "diffs": {
+              "cb": 0.0026519368281769096,
+              "cl": 0.005330725569656192,
+              "pb": 0,
+              "pl": 0,
+              "joint": 0.005330725569656192,
+              "expected": 0
+            }
+          }
+        },
+        "blocks": 14,
+        "connectedWeeks": [
+          [
+            "2023-11-27"
+          ],
+          [
+            "2023-12-04"
+          ],
+          [
+            "2024-01-08"
+          ],
+          [
+            "2024-01-15"
+          ],
+          [
+            "2024-02-12"
+          ],
+          [
+            "2024-04-22"
+          ],
+          [
+            "2024-06-10"
+          ],
+          [
+            "2024-10-07"
+          ],
+          [
+            "2024-11-11"
+          ],
+          [
+            "2024-12-09"
+          ],
+          [
+            "2024-12-23"
+          ],
+          [
+            "2025-01-13"
+          ],
+          [
+            "2025-04-14"
+          ],
+          [
+            "2025-05-05"
+          ]
+        ],
+        "leave_one_response_linked_week_block_out": {
+          "cb": [
+            0.0017206488651320684,
+            0.002994269763169244
+          ],
+          "cl": [
+            0.003443382733579914,
+            0.00600080544637227
+          ],
+          "pb": [
+            -0.000012192992166801253,
+            0.000012883849052066493
+          ],
+          "pl": [
+            -0.0000463469894939339,
+            0.000033004564226196687
+          ],
+          "joint": [
+            0.003253024563310225,
+            0.005682917590034919
+          ]
+        }
+      },
+      "reported24": {
+        "scores": {
+          "n": 116,
+          "dates": 15,
+          "decisions": 111,
+          "overs": 53,
+          "pushes": 5,
+          "models": {
+            "offset": {
+              "cb": 0.25195753771361173,
+              "cl": 0.6970912387297761,
+              "pb": 0.038412996143782026,
+              "pl": 0.138444256068064,
+              "joint": 0.8054884586456944,
+              "expected": 0.047096302713482176
+            },
+            "ratio": {
+              "cb": 0.25430566431222584,
+              "cl": 0.7017944950031139,
+              "pb": 0.03840800021498697,
+              "pl": 0.13841886093228606,
+              "joint": 0.8099635932197483,
+              "expected": 0.047120327907229934
+            }
+          },
+          "diffs": {
+            "cb": 0.0023481265986141087,
+            "cl": 0.004703256273337786,
+            "pb": -0.000004995928795055449,
+            "pl": -0.00002539513577792807,
+            "joint": 0.004475134574053907,
+            "expected": 0.000024025193747757856
+          }
+        },
+        "by_exact_line": {
+          "6": {
+            "n": 45,
+            "dates": 14,
+            "decisions": 41,
+            "overs": 21,
+            "pushes": 4,
+            "models": {
+              "offset": {
+                "cb": 0.24900595236887543,
+                "cl": 0.6911530919207113,
+                "pb": 0.0811919164386998,
+                "pl": 0.3011247617518691,
+                "joint": 0.930842023279628,
+                "expected": 0.09852054813568133
+              },
+              "ratio": {
+                "cb": 0.252496559382214,
+                "cl": 0.698152384248988,
+                "pb": 0.08118283435190472,
+                "pl": 0.30107119967739066,
+                "joint": 0.9371655942153576,
+                "expected": 0.09847364833240163
+              }
+            },
+            "diffs": {
+              "cb": 0.003490607013338559,
+              "cl": 0.006999292328276674,
+              "pb": -0.000009082086795078603,
+              "pl": -0.00005356207447843042,
+              "joint": 0.006323570935729661,
+              "expected": -0.000046899803279695784
+            }
+          },
+          "7": {
+            "n": 5,
+            "dates": 3,
+            "decisions": 4,
+            "overs": 2,
+            "pushes": 1,
+            "models": {
+              "offset": {
+                "cb": 0.26000207698587935,
+                "cl": 0.7128156339498823,
+                "pb": 0.1604542625874454,
+                "pl": 0.501783885012262,
+                "joint": 1.0720363921721678,
+                "expected": 0.20594928973165416
+              },
+              "ratio": {
+                "cb": 0.25678817075088944,
+                "cl": 0.7061435347600161,
+                "pb": 0.16042009582055544,
+                "pl": 0.5016767765325213,
+                "joint": 1.0665916043405341,
+                "expected": 0.20692877245611996
+              }
+            },
+            "diffs": {
+              "cb": -0.003213906234989905,
+              "cl": -0.006672099189866221,
+              "pb": -0.000034166766889970335,
+              "pl": -0.00010710847974071402,
+              "joint": -0.005444787831633713,
+              "expected": 0.0009794827244657967
+            }
+          },
+          "5.5": {
+            "n": 24,
+            "dates": 9,
+            "decisions": 24,
+            "overs": 11,
+            "pushes": 0,
+            "models": {
+              "offset": {
+                "cb": 0.2612276481140851,
+                "cl": 0.7158056563594264,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.7158056563594264,
+                "expected": 0
+              },
+              "ratio": {
+                "cb": 0.2620193749080774,
+                "cl": 0.7173843390142212,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.7173843390142212,
+                "expected": 0
+              }
+            },
+            "diffs": {
+              "cb": 0.0007917267939923089,
+              "cl": 0.0015786826547947719,
+              "pb": 0,
+              "pl": 0,
+              "joint": 0.0015786826547947719,
+              "expected": 0
+            }
+          },
+          "6.5": {
+            "n": 42,
+            "dates": 12,
+            "decisions": 42,
+            "overs": 19,
+            "pushes": 0,
+            "models": {
+              "offset": {
+                "cb": 0.2487754946763204,
+                "cl": 0.6906964867102425,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.6906964867102425,
+                "expected": 0
+              },
+              "ratio": {
+                "cb": 0.2514274315044973,
+                "cl": 0.6960272122798987,
+                "pb": 0,
+                "pl": 0,
+                "joint": 0.6960272122798987,
+                "expected": 0
+              }
+            },
+            "diffs": {
+              "cb": 0.0026519368281769096,
+              "cl": 0.005330725569656192,
+              "pb": 0,
+              "pl": 0,
+              "joint": 0.005330725569656192,
+              "expected": 0
+            }
+          }
+        },
+        "blocks": 13,
+        "connectedWeeks": [
+          [
+            "2023-11-27"
+          ],
+          [
+            "2023-12-04"
+          ],
+          [
+            "2024-01-08"
+          ],
+          [
+            "2024-01-15"
+          ],
+          [
+            "2024-02-12"
+          ],
+          [
+            "2024-04-22"
+          ],
+          [
+            "2024-10-07"
+          ],
+          [
+            "2024-11-11"
+          ],
+          [
+            "2024-12-09"
+          ],
+          [
+            "2024-12-23"
+          ],
+          [
+            "2025-01-13"
+          ],
+          [
+            "2025-04-14"
+          ],
+          [
+            "2025-05-05"
+          ]
+        ],
+        "leave_one_response_linked_week_block_out": {
+          "cb": [
+            0.0018161666606529847,
+            0.0031088259882897096
+          ],
+          "cl": [
+            0.0036353513057300058,
+            0.006231013545797581
+          ],
+          "pb": [
+            -0.00001231137073152977,
+            0.000013008934965193925
+          ],
+          "pl": [
+            -0.00004679696026568814,
+            0.00003332499688858681
+          ],
+          "joint": [
+            0.0034343431259138413,
+            0.005898724431093072
+          ]
+        }
+      }
+    },
+    "cutoff_exclusions": {
+      "first24_to_scheduled24": [
+        {
+          "id": "2023030216",
+          "date": "2024-05-17",
+          "line": 5.5,
+          "settled": "under"
+        },
+        {
+          "id": "2023030236",
+          "date": "2024-05-17",
+          "line": 6,
+          "settled": "under"
+        }
+      ],
+      "scheduled24_to_reported24": [
+        {
+          "id": "2023030414",
+          "date": "2024-06-15",
+          "line": 5.5,
+          "settled": "over"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "games": 126,
+    "vector_err": 0,
+    "factorization_err": 1.1102230246251565e-16,
+    "decision": 121,
+    "over": 58,
+    "under": 63,
+    "push": 5,
+    "original_game_set_completely_reconciled": true,
+    "original_126_and_119_published_binary_losses_reproduced": true,
+    "matching_snapshot_rows": 126,
+    "matching_quote_sides_in_original_163": 326,
+    "new_receipt_clock_hash_cutoff_validated": true,
+    "prior_receipt_exact": true,
+    "pregame_watch": {
+      "n": 11,
+      "distinct": 11,
+      "future": 11,
+      "checked_utc": "2026-12-29T18:43:40.565901+00:00",
+      "earliest_scheduled_utc": "2026-12-30T00:00:00Z"
+    }
+  },
+  "decision": "The correction's conditional log-loss disadvantage changes from +0.004796 in the old 119-game first-start age sample to +0.004515 on the 117 scheduled-age games and +0.004703 on the 116 reported-age sensitivity. All block omissions leave a positive difference on the scheduled-age cohort. Push Brier differences are less than 0.000005 in magnitude there. At exact 6.0 and 6.5 both stricter samples retain worse conditional loss for the ratio correction. This is retrospective stability evidence for this fixed model pair without a new validation cohort or a model-role implication.",
+  "limitations": "Selective archival coverage across two previously inspected evaluation seasons. No independent holdout, newly verified issuance or newly fetched prices. Price-relative performance, returns, cash results and synchronization are unavailable. Native prospective outcomes remain sealed.",
+  "gates": {
+    "A3_history": "The complete published vectors corroborate the previously unresolved historical conditional comparison. #80 independently traced the native rows to the original archived files, including the selected December 15 and 16 receipts and native chunks. Exact raw archive bytes were not retrieved in this run. The missing December 21 features and four older fixture ZIPs remain original-file gaps. The #80 four-ZIP presence scan concerns separate archived objects, not the two selected native Week 8 filenames. This supplement narrows the timing sensitivity on previously scored historical games only.",
+    "A3_publisher": "25/25 Dec 26–28 publisher games already graded. The separate Dec 21 comparison includes 2026020588 and 2026020589. Dec 29 has 11 first-edition matches pending verified actual starts and eligible official finals.",
+    "A3_native": {
+      "watch": {
+        "n": 11,
+        "distinct": 11,
+        "future": 11,
+        "checked_utc": "2026-12-29T18:43:40.565901+00:00",
+        "earliest_scheduled_utc": "2026-12-30T00:00:00Z"
+      },
+      "candidates_dec29": 11,
+      "exact_65_dec29": 6,
+      "candidates_combined": 16,
+      "exact_65_combined": 10,
+      "native_cutoff_utc": "2026-12-29T13:13:14Z",
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "ordered_sealed_until": "2027-01-17",
+      "exact_65_sealed_until": "2027-02-14",
+      "new_scores_opened": 0
+    },
+    "A4": "Original approval, exposure, market timing and independent validation remain outstanding.",
+    "A5": "Dated rules, original dispatch, time-matched forecast issuance and original market receipts remain required."
+  },
+  "reporting": "The standing reporting requirement is documented in the pinned engineering policy and AGENTS.md. Closing-slot daytime continuation. All nine scheduled receipts for the December 28 night remain verified, and the preceding night's 06 CT gap remains. No other job credit.",
+  "next": "At the December 29 earliest scheduled 18:00 CT puck drop, wait for official actual-start evidence, verify all 11 frozen game identities and start clocks, then close the separate publisher comparison after eligible finals. Preserve the ordered native endpoint on January 17 and 6.5 endpoint on February 14. Original archive gates advance only with exact incoming bytes.",
+  "delivery": "After publication verify the exact bytes, SHA-256 and job key at the live PR head, one additive file only, and report CI separately."
+}
