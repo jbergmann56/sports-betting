@@ -431,3 +431,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Weekly market calibration matched Day-0 within .000030 log loss](decisions/2026-12-29-nhl-day0-market-control-results.md). No reliable advantage. Reconciled the five-year URL inventory. Next [unify the Week 8 scoring definitions](decisions/2026-12-29-nhl-week8-editions-protocol.md) for retrospective comparison only.
 
 [Week 8 comparison](decisions/2026-12-29-nhl-week8-editions-results.md) reconciled 63 games across two weeks. No promotion. Next [compare three matched totals forecasts](decisions/2026-12-29-nhl-december-three-model-protocol.md).
+
+[Compared Day-0, Week 8 and V15 on 65 matched totals](decisions/2026-12-29-nhl-december-three-model-results.md). No promotion. Checked seven Git histories and the registered source packages. Next [verify single-response historical slate availability](decisions/2026-12-29-nhl-slate-receipt-protocol.md).

@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Three-way December totals comparison](2026-12-29-nhl-december-three-model-results.md). Matched 65 of 66 games across nine dates. The ranking changed by week. On the 13 native totals at six, Day-0 had the lowest push error and V15 had the lowest conditional direction error on 12 decisions. No change to the champion.
+
 [Week 8 and Day-0, 63 unique games](2026-12-29-nhl-week8-editions-results.md). All 15 overlapping games matched by official ID. The four December 16 games had revised inputs. The second week's puck-line ranking changed and one total became a push. No promotion.
 
 [Market calibration control and five-year URL audit](2026-12-29-nhl-day0-market-control-results.md). Weekly Day-0 loss was .657366 against .657336 for the weekly market control. Neither seasonal approach showed reliable incremental accuracy. Matched all 64 response records and accounted for 1,221 URL exclusions.
