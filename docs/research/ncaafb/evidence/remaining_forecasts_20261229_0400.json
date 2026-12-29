@@ -1,0 +1,66 @@
+{
+  "date_conflicts": [
+    {
+      "event_id": "401645376",
+      "game_key": "2024|15|Memphis|Tulane",
+      "original_dates": [
+        "11/26/2024"
+      ],
+      "source_start_utc": "2024-11-29T00:30:00.000Z",
+      "source_week": "14"
+    }
+  ],
+  "evidence_state": "Unique event in bounded saved source pool; no pregame or exhaustive-schedule certification",
+  "game_keys": 114,
+  "grade_transitions": {
+    "-1->-1": 28,
+    "-1->1": 29,
+    "1->-1": 35,
+    "1->1": 36
+  },
+  "line_versions_per_key": {
+    "1": 106,
+    "2": 8
+  },
+  "linked_event_ids": 113,
+  "linked_game_keys": 113,
+  "named_master_coverage": {
+    "NCAAFB_DB_MASTER_2025_COMPLETE_2023SRS_REPAIRED.csv": {
+      "missing_scores": 129
+    },
+    "NCAAFB_DB_MASTER_2025_REPAIRED.csv": {
+      "missing_scores": 129
+    },
+    "NCAAFB_DB_MASTER_FINAL_AUDITED_2026.csv": {
+      "missing_scores": 129
+    }
+  },
+  "original_dates": {
+    "with_blank_original_date": 43,
+    "with_recorded_original_date": 86
+  },
+  "records": 129,
+  "saved_source_rows": 3801,
+  "sha256": {
+    "FINAL_EARLY_PROSPECTIVE_AUDIT.csv": "c8905134b2e0f281f56b3682b0ff5ea6bae12175f4aa61ec89d021ee0a4c760b",
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_DB_CLEAN_2025_SCORES_UPDATED.csv": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224",
+    "NCAAFB_DB_MASTER_2025_COMPLETE_2023SRS_REPAIRED.csv": "510b8c613778a7274ee24b66c7cadebf09d258999ab103d2a859b663dca76e37",
+    "NCAAFB_DB_MASTER_2025_REPAIRED.csv": "b7a531fad0cc53308d5beda377573495b6c7c285524db031b946071b658b6ca8",
+    "NCAAFB_DB_MASTER_FINAL_AUDITED_2026.csv": "608decd9dd5a10bb8030d18acdeac5b19d0099b574f5186818738e9d2af8bbe0",
+    "NCAAFB_HISTORICAL_FIXTURE_RECONCILIATION_20261118.zip": "285871d69b705dfeabc0e49779844887e36d520ae55084f5752a3c5c8cf1972e",
+    "NCAAFB_LATE_SEASON_CALIBRATION_RECONCILIATION_20261023.zip": "08f99bc2072fbece611586d3cd6aec35371fa80ec40ef943b5d3fee6a065f368",
+    "sources/sdv2024.csv": "3e4f3cab542657015ff73d1b527c41df58e6a17acf5fbe7d6fb518a1aabcac61"
+  },
+  "source_observed_utc": "2026-11-19T00:51:01.318304+00:00",
+  "source_url": "https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_2024.csv",
+  "status": {
+    "date_conflict": 1,
+    "source_pool_linked": 128
+  },
+  "weeks": {
+    "13": 43,
+    "14": 37,
+    "15": 49
+  }
+}
