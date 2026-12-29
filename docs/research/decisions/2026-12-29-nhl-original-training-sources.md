@@ -131,3 +131,7 @@ The Gambling cleanup chat lists NHL_DB_Gamble91.xlsx. [Traced the original rows 
 ## October 6 segment features versus the October 7 proposal
 
 [Traced 4,198 games to the original segment source and 251 dated price observations](2026-12-29-nhl-short-history-results.md). The early form_net_diff uses prior regular-season team means. In the three later seasons the archive has no direct blended-total field. Neither the October 6 gap nor the prior-season difference is verified as the intended v0.1 input. The separately named early-season models have no authority.
+
+## Expected total and gap recovered from the October 6-7 messages
+
+[Gap arithmetic, source message digests and independent history verification](2026-12-29-nhl-october-expected.md). The earlier package's fitted score forecast cannot replace this expected total. Preserve the distinction between the explicitly defined gap, the separately named blended-total condition, and the unverified v0.1 dispatcher. [Tie analysis](2026-12-29-nhl-tie-offset-results.md) uses separate season-forward fits.

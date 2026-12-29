@@ -37,6 +37,9 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Dated gap calculation.** [October 6-7 source messages and 2,958-game verification](2026-12-29-nhl-october-expected.md). The gap uses ten-game GF and GA. No registry replay or assumption about the third condition.
+- **Regulation ties.** [Season-forward calibration](2026-12-29-nhl-tie-offset-results.md) improved tie Brier, with no reliable gain for posted totals. [Fixed design](2026-12-29-nhl-tie-offset-protocol.md). No promotion.
+
 - **Early-season team inputs.** [Checked 288 short-history games and 251 historical price snapshots](2026-12-29-nhl-short-history-results.md). Both prior-season variants reversed direction by season. [Design](2026-12-29-nhl-short-history-protocol.md). The October 6 form field uses the prior regular season in weeks 1-7. It cannot supply the missing October 7 definition.
 
 - **Opener treatment.** [V2 and V15 dependencies and training comparison](2026-12-29-nhl-opener-results.md) under the [fixed design](2026-12-29-nhl-opener-protocol.md). Verified all 264 snapshots. The 147 eligible games had full histories. Excluding opener training rows showed no advantage. No change to authority.
