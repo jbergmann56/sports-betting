@@ -1,0 +1,209 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+  "checked_utc": "2026-12-29T08:47:50.693Z",
+  "scope": "PR #99 individual NHL A3.12 research only. No actual native outcomes read or admitted. Same 02 CT slot.",
+  "starting_head": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+  "heads": {
+    "80": "44a7bd4d7bb1f3198ea9a64dc72cd3c3b9d06e99",
+    "94": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+    "99": "b7836115747ffc4a5d8c24092e15343dbee0441c"
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "previous_verified": [
+    {
+      "commit": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0241ct-embedded-goals-source-correction.json",
+      "sha256": "f1d5d6354ad493638ca3798b49fde0e3b60bed01058d8557b18146c428c74555"
+    },
+    {
+      "commit": "ce2dcc55effc3056229460a59f79204d4a0ce62d",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0241ct-embedded-goals.json",
+      "sha256": "1e2f58e28ae83a4f055911fc381434bfa7d8e4993980e70d7cb67ce295ce80b1"
+    }
+  ],
+  "sources": [
+    {
+      "commit": "44a7bd4d7bb1f3198ea9a64dc72cd3c3b9d06e99",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "7146f1a640d4532c2003008bef3ad224a1d884121884e0b8149d3ff4c04fe322"
+    },
+    {
+      "commit": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+      "path": "scripts/research/nhl_plan_a_windows_20261221.py",
+      "sha256": "bf5420a0a042038944f7c2cc6656d3beacf3926c9f784916302f5a2610bbf383"
+    },
+    {
+      "commit": "44a7bd4d7bb1f3198ea9a64dc72cd3c3b9d06e99",
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082"
+    },
+    {
+      "commit": "44a7bd4d7bb1f3198ea9a64dc72cd3c3b9d06e99",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec21_native_totals_schedule.csv",
+      "sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e"
+    },
+    {
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    }
+  ],
+  "objective": "Test the registered ordered-totals and exact-6.5 closeout evaluators on synthetic inputs and archived schedule membership. Verify that one physical NHL game receives one score independent of CSV or JSON ID representation, without modifying the registered scoring algorithm or opening either endpoint.",
+  "status_current": "Ordered Day-0/V15 enrollment through December 28 is 5 of 41 scheduled games, all on one week, including four at exact 6.5. Dec 29 0 of 11 native pairs at latest #80 observation 02:34 CT. Eleven externally matched publisher games, including separately preserved preliminary and game-day PuckCast editions. Earliest Dec 29 scheduled start 18 CT. No change in observed or forecast population in this audit.",
+  "registered_rules": {
+    "ordered": {
+      "start": "2026-12-21",
+      "end": "2027-01-17",
+      "planned_calendar_games": 191,
+      "week_counts": [
+        34,
+        55,
+        51,
+        51
+      ],
+      "statistic": "V15 minus Day-0 game-weighted normalized ranked probability score. Four occupied calendar weeks required for the registered 256 ordered block draws."
+    },
+    "exact_6_5": {
+      "start": "2026-12-21",
+      "end": "2027-02-14",
+      "statistic": "V15 minus Day-0 binary Brier plus separate observed Over rate minus forecast comparisons. 10000 occupied-week draws using seed 20261219 if at least two weeks are occupied."
+    },
+    "calendar_note": "Frozen NHL league-date calendar snapshots. All 191 rows checked are schedule-only FUT entries at the earlier capture. They establish monitoring opportunity, not scoring eligibility or a forecast coverage claim. Week counts verified against exact official IDs. No January or February finals accessed."
+  },
+  "model_releases": [
+    "NHL-OU-DAY0-V1-2026-10-25",
+    "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+  ],
+  "chronology": "Original daily pregame capture, feature cutoffs and actual start/settlement verification remain with the pre-adjudication stage. The new guard takes only adjudicated rows after closure and leaves all registered endpoints, forecast release checks, metric formulas, bootstrap draws, input capture policy and eligibility unchanged.",
+  "defect": {
+    "mechanism": "Original research scorer compares Python dictionary key values directly. A CSV-compatible string and JSON-compatible integer of the same ten-digit NHL game ID are distinct for this check. Both representations can pass at the scorer boundary even though they refer to the same physical game.",
+    "synthetic_example": {
+      "first": "Use a synthetic game at 6.5 with observed Over and Day-0 p(Over) .4 vs V15 .6. The opposing conditional totals probability is the complement.",
+      "second": "Use a second synthetic game at 6.5 with observed Under and the same frozen pair of synthetic probabilities.",
+      "outcomes_accessed": "Synthetic only. No real outcomes used.",
+      "paired_reference": 0,
+      "mixed_id_duplicated_paired": -0.06666666666666665,
+      "clean_count": 2,
+      "invalid_count": 3
+    },
+    "registered_rule": "One score per official physical game. Archive format is not a distinct game identity. No evidence that a historic reported result used mixed-ID duplicates. The archived schedule normalized to 191 unique IDs."
+  },
+  "resolution": {
+    "artifact_path": "scripts/research/nhl_plan_a_individual_closeout_identity.py",
+    "sha256": "5b7dc5371bffae36559047fc499ce16a69b9b4ee5e0e90fedee09e1044ae038b",
+    "entry": "evaluate_adjudicated(rows, through=..., coverage_closed=..., ordered=...)",
+    "behavior": "Canonicalize official ten-digit ASCII numeric IDs from integer or string, reject duplicate canonical IDs before forwarding adjudicated rows to the existing locked scoring helper. Reject conflicting entries as well as identical duplicates. Resolve source edition conflicts upstream under the registered first-snapshot and tie-break rules. No CLI, DB, registry, packages, platform runtime or automated runner.",
+    "scorer_preserved": {
+      "commit": "b7836115747ffc4a5d8c24092e15343dbee0441c",
+      "path": "scripts/research/nhl_plan_a_windows_20261221.py",
+      "sha256": "bf5420a0a042038944f7c2cc6656d3beacf3926c9f784916302f5a2610bbf383"
+    }
+  },
+  "test_evidence": {
+    "pinned_scorer_checks": [
+      {
+        "study": "ordered",
+        "synthetic_paired_reference": 0,
+        "synthetic_paired_duplicated": -0.06666666666666665,
+        "distinct_true": 2,
+        "naive_count": 3,
+        "registered_bootstrap_draws": 256,
+        "interval_matches_reference": true
+      },
+      {
+        "study": "exact-6.5",
+        "synthetic_paired_reference": 0,
+        "synthetic_paired_duplicated": -0.06666666666666665,
+        "distinct_true": 2,
+        "naive_count": 3,
+        "registered_bootstrap_draws": 10000,
+        "interval_matches_reference": true
+      },
+      {
+        "checks": 50,
+        "checks_by_name": {
+          "Endpoint rejects one day before closure": 2,
+          "Endpoint rejects closure flag false": 2,
+          "Empty cohort withholds interval": 2,
+          "One occupied week withholds interval": 2,
+          "Exactly seven days uses second week": 2,
+          "Ordered needs all four weeks, exact 6.5 needs two": 2,
+          "Registered draw count": 2,
+          "Game-weighted paired contrast matches rational reference": 2,
+          "Quantiles match rational reference": 2,
+          "Every game contributes exactly once in normalized sample": 2,
+          "Ineligible row rejected": 2,
+          "Row after close rejected": 2,
+          "Row before first date rejected": 2,
+          "Boolean score rejected": 2,
+          "Negative score rejected": 2,
+          "Invalid line rejected": 2,
+          "Half-line false push rejected": 2,
+          "NaN probability rejected": 2,
+          "Non-unit mass rejected": 2,
+          "Same representation duplicate rejected": 2,
+          "Mixed representation duplicates pass the pre-adjudicated analyzer": 2,
+          "Mixed representation can change the synthetic score difference": 2,
+          "Canonical game IDs expose duplicate before grading": 2,
+          "Wrong exact total rejected": 1,
+          "Official archived schedule denominator and canonical ID uniqueness": 1,
+          "Four registered calendar weeks": 1,
+          "Calendar only; no final scores": 1
+        },
+        "scheduled_by_week": [
+          34,
+          55,
+          51,
+          51
+        ],
+        "schedule_n": 191
+      }
+    ],
+    "guard_checks": {
+      "checks": 38,
+      "original_formula_parity": true,
+      "quantile_and_draw_parity": true,
+      "mixed_duplicates_rejected": true,
+      "valid_unique_inputs_preserved": true
+    },
+    "description": "Fifty existing-scorer and official calendar checks on synthetic outcomes only. Thirty-eight adapter checks cover both cohorts, both ID orderings, conflicting and identical duplicates, invalid numeric formats, generator input, no data mutation, parity of scores/bootstrap on valid unique IDs, empty population, and closed-window gate. Rational arithmetic independently reproduces synthetic paired scores and full interval endpoints for both registered draw rules."
+  },
+  "plan": {
+    "A3_11": "Previously frozen December 29 publisher ledger remains open for actual finals; no new scoring or forecast substitution.",
+    "A3_12": "Closeout identity guard verified on synthetic fixtures. Seek exact Dec 16 game 2026020547 and missing Dec 15/16 Week 8 output files and Dec 21 feature bytes. Continue native exact-line enrollment before official starts, leaving both endpoints sealed until closure.",
+    "A4": "Original approval, exposure timing and independent validation evidence pending.",
+    "A5": "Original dated strategy definitions, dispatch and pregame issuance pending."
+  },
+  "unavailable": "New prospective scores, pricing/return comparisons, modeldata receipts, cash outcomes and decision to change any release unavailable.",
+  "next": "Use the identity guard after the fixed-window adjudication, keep all game and timing reasons in coverage, and continue recovery and pregame enrollment. No intermediate native score."
+}
