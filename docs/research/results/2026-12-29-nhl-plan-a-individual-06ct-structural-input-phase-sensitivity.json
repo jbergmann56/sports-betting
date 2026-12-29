@@ -1,0 +1,328 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:42:44.191Z",
+  "type": "A3.12 same-slot diagnostic of structural input sensitivity before any refit.",
+  "verified_head_before": "2199cd9ce81f49ff352c206e0e54554c01e622e4",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 128,
+  "reference_heads": {
+    "PR80": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "hypothesis": "Switching only the frozen 370 phase labels from the historical source weeks to elapsed weeks can change the relative team strength entering earlier training. Verify the size of the input movement and trace its exposure to the two later annual fits without grading or refitting.",
+  "source_files": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week-label-training-membership.json",
+      "commit": "2199cd9ce81f49ff352c206e0e54554c01e622e4",
+      "sha256": "e89b15cbe2f2a516e47daf0f9823e17ecd07c75bff45e99ef608d3ba38e0a3fc"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "2199cd9ce81f49ff352c206e0e54554c01e622e4",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "2199cd9ce81f49ff352c206e0e54554c01e622e4",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "2199cd9ce81f49ff352c206e0e54554c01e622e4",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "2199cd9ce81f49ff352c206e0e54554c01e622e4",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "2199cd9ce81f49ff352c206e0e54554c01e622e4",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-elapsed-phase-protocol.md",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "8734482070540d6d4acc72e9f21c97e50d6da4d635fb665946b0bfcaa9f97621"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "9ff207611f092f682edf4dee0e6e7005aa68a8950f20181dce30edc848bb97bd"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-week-inputs.md",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "c1fbcc03dda9aa71162e406cef88aac1de575e421b0b2c16ad2fbd080a1c3eae"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "cb8dbf02cfc41d17095fcade3dfdc14d12610d2813b4b48081509492ff51ff6c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T133220Z.csv",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "904227bb64c8ee3401c2501c56abcdc8bdecfb67a5b10803017dd8f1f1483db4"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/test_week_inputs.py",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "e131a861651b1a2936ff2525ead67224814dce4f3f3f03e8f82238d86183141e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/week_inputs.py",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "4825ec5bb3c90d7aac7763e1e5ece0d86cf5247bde4eb96bd670e09e112d19b3"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/week_inputs_folds.csv",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "f3cb4a47316cc5056713d115658de965a1e3cf76744da1c6fd59da227aab6e68"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/week_inputs_sides.csv",
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "sha256": "7f2d87badea07d0ec18e24bcbd96fd4075c043bfbd41234f88c0e9169576f0fb"
+    }
+  ],
+  "scope": "October 6 archived base training and calibration. This sensitivity does not apply to native issued Week 8 Structural, Day-0 or V15 coefficients. Week 8 Structural remains the regular-season Week 8+ lead, Day-0 comparator and V15 for totals only.",
+  "population": "370 regular-season games with one historically defined early/late transition, March 28 2021 through November 26 2022. Two team-side rows per game. The comparison uses 362 unique games with both prior ratings in the same connected component. Exclude seven pairs bridging prior schedule groups and one missing prior from the rating-gap summary; retain these games in training-membership counts. This is a selected perturbation ledger rather than a representative fixture sample.",
+  "chronology": "Both team histories end before their league game date. The archived date-based SRS source and recent-rate calculations are prior to the target game date. Exact historical issue and quote times are unavailable. December 29 native outcome windows are untouched.",
+  "methodology": "Use the signed home-minus-away SRS from the original week source, then calculate the same gap from the alternate time source. Compare signs outside 1e-8 and compute absolute and signed changes. Repeat for the sums of the two teams' goals-for and goals-against inputs, recognizing that these sums are features. Match through the signed fold ledger and count each shared base model sample once across six tracks. No probabilities derived from these inputs in this diagnostic.",
+  "findings": {
+    "checks": 1116,
+    "stats": {
+      "all": {
+        "games": 370,
+        "dates": [
+          "2021-03-28",
+          "2022-11-26"
+        ],
+        "flags": {
+          "disconnected prior components": 7,
+          "missing prior": 1,
+          "shared prior component": 362
+        },
+        "comparable_n": 362,
+        "strict_rating_order_reversals": 86,
+        "near_ties": 0,
+        "original_source": {
+          "prior": 360,
+          "recent": 10
+        },
+        "mean_signed_home_rating_gap_change": 0.017632275524861876,
+        "mean_abs_rating_gap_change": 0.5308869291712703,
+        "max_abs_rating_gap_change": 2.02337912,
+        "mean_abs_attack_input_sum_change": 0.6755632534806632,
+        "mean_abs_defence_input_sum_change": 0.7824001632872937
+      },
+      "by_year": {
+        "2021": {
+          "games": 339,
+          "dates": [
+            "2021-03-28",
+            "2021-05-15"
+          ],
+          "flags": {
+            "shared prior component": 339
+          },
+          "comparable_n": 339,
+          "strict_rating_order_reversals": 79,
+          "near_ties": 0,
+          "original_source": {
+            "prior": 339
+          },
+          "mean_signed_home_rating_gap_change": 0.008241697994100294,
+          "mean_abs_rating_gap_change": 0.5251205335693212,
+          "max_abs_rating_gap_change": 1.5834082400000002,
+          "mean_abs_attack_input_sum_change": 0.661691166460177,
+          "mean_abs_defence_input_sum_change": 0.7722015722418888
+        },
+        "2022": {
+          "games": 10,
+          "dates": [
+            "2021-11-28",
+            "2021-11-29"
+          ],
+          "flags": {
+            "disconnected prior components": 7,
+            "missing prior": 1,
+            "shared prior component": 2
+          },
+          "comparable_n": 2,
+          "strict_rating_order_reversals": 2,
+          "near_ties": 0,
+          "original_source": {
+            "recent": 10
+          },
+          "mean_signed_home_rating_gap_change": 0.19590402000000007,
+          "mean_abs_rating_gap_change": 0.38544078000000004,
+          "max_abs_rating_gap_change": 0.5813448000000001,
+          "mean_abs_attack_input_sum_change": 0.8178571400000005,
+          "mean_abs_defence_input_sum_change": 1.0982142799999997
+        },
+        "2023": {
+          "games": 21,
+          "dates": [
+            "2022-11-25",
+            "2022-11-26"
+          ],
+          "flags": {
+            "shared prior component": 21
+          },
+          "comparable_n": 21,
+          "strict_rating_order_reversals": 5,
+          "near_ties": 0,
+          "original_source": {
+            "prior": 21
+          },
+          "mean_signed_home_rating_gap_change": 0.1522447657142857,
+          "mean_abs_rating_gap_change": 0.6378250438095237,
+          "max_abs_rating_gap_change": 2.02337912,
+          "mean_abs_attack_input_sum_change": 0.885946573809524,
+          "mean_abs_defence_input_sum_change": 0.9169570266666667
+        }
+      }
+    },
+    "shares": [
+      {
+        "year": "2024",
+        "base": [
+          370,
+          4953
+        ],
+        "calibration": [
+          370,
+          3753
+        ],
+        "direct_target": [
+          0,
+          1400
+        ],
+        "paths": {
+          "ML_outcome": [
+            370,
+            3753
+          ],
+          "ML_price": [
+            370,
+            2644
+          ],
+          "PL_outcome": [
+            370,
+            3753
+          ],
+          "PL_price": [
+            370,
+            2641
+          ],
+          "OU_outcome": [
+            370,
+            3753
+          ],
+          "OU_price": [
+            29,
+            1570
+          ]
+        }
+      },
+      {
+        "year": "2025",
+        "base": [
+          370,
+          6353
+        ],
+        "calibration": [
+          370,
+          5153
+        ],
+        "direct_target": [
+          0,
+          1398
+        ],
+        "paths": {
+          "ML_outcome": [
+            370,
+            5153
+          ],
+          "ML_price": [
+            370,
+            2644
+          ],
+          "PL_outcome": [
+            370,
+            5153
+          ],
+          "PL_price": [
+            370,
+            2641
+          ],
+          "OU_outcome": [
+            370,
+            5153
+          ],
+          "OU_price": [
+            29,
+            1570
+          ]
+        }
+      }
+    ],
+    "watch": "2026-12-29T13:32:24.608886+00:00",
+    "rounding_band": 1e-8,
+    "exclusions": [
+      [
+        "2021020326",
+        "disconnected prior components"
+      ],
+      [
+        "2021020329",
+        "disconnected prior components"
+      ],
+      [
+        "2021020330",
+        "disconnected prior components"
+      ],
+      [
+        "2021020331",
+        "disconnected prior components"
+      ],
+      [
+        "2021020332",
+        "disconnected prior components"
+      ],
+      [
+        "2021020333",
+        "missing prior"
+      ],
+      [
+        "2021020335",
+        "disconnected prior components"
+      ],
+      [
+        "2021020336",
+        "disconnected prior components"
+      ]
+    ],
+    "max_archive_input_error": 5e-10
+  },
+  "interpretation": [
+    "The SRS ordering reverses in 86 of 362 comparable games. The mean absolute home-minus-away SRS input difference is 0.530887 units, the signed mean is +0.017632 and the maximum absolute difference is 2.023379. The offensive and defensive two-team input sums change by 0.675563 and 0.782400 in mean absolute terms.",
+    "All 370 changes reach the input history of both later fits and calibration pools. The 2023–24 base fit exposure is 370/4,953 and prior prediction calibration exposure is 370/3,753. For 2024–25 the corresponding fractions are 370/6,353 and 370/5,153. Neither test season has directly edited target features in this comparison.",
+    "The archived OU market-price path has 29 of these games among 1,570 training records. These are training membership counts. No eligible prices, return or cash metrics are established.",
+    "This is input sensitivity. The 86 sign flips do not identify a probability ranking, error change, model improvement or uncertainty interval. The 2021–22 within-component result has two games and is descriptive."
+  ],
+  "reproducibility": "1,116 checks passed in each of two identical computations, including stable pregame chronology, exact game-side joins, original-source identity and fold population consistency. The source ledgers are byte-pinned. The upstream rebuilt input precision was at most 5e-10. Both workflows passed on the preceding #99 receipt.",
+  "progress": {
+    "A3": "Historical label-source exposure quantified. Keep chronology exclusions and preserve original labels. Await #80 predeclared historical elapsed-phase refit as read-only evidence. No original Dec 15–16 Week 8 or Dec 21 exact feature object recovered.",
+    "external": "25/25 through Dec 28, including games 2026020588 and 2026020589. Dec 29 external 11 awaiting verified actual starts and official finals.",
+    "native": "Latest 07:32:24 CT #80 check retains all 11 frozen December 29 candidates, six at 6.5. Cumulative 16 and 10 respectively, actual starts and matching settlement pending. First scheduled start 18:00 CT. No new entries or grades. January 17 and February 14 endpoints sealed.",
+    "A4": "Original approval, exposure, timing and independent validation still needed.",
+    "A5": "Dated v0.1 dispatch and timely original issuance needed, holdout sealed."
+  },
+  "unavailable": "Calibration, discrimination, forecast loss, p values, pricing-dependent performance, returns, cash and synchronization metrics are unavailable for this input-only check.",
+  "next": "Keep the December 29 pairs frozen. Verify actual puck drops, and close the outside publisher-only benchmark when eligible official finals are available. Wait for the separately predeclared historical model comparison without opening either native outcome window."
+}
