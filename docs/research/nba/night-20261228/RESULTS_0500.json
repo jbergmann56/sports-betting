@@ -1,0 +1,77 @@
+{
+  "night_id": "20261228",
+  "scheduled_slot": "2026-12-29T05:00:00-06:00",
+  "source_checked_at": "2026-12-29T04:57:40-06:00",
+  "plan_commit": "90fdd5e16f3103a93f277c80f66ca260229810a2",
+  "scope": [
+    "Gambling/db_backups",
+    "Gambling/run_archive/daily/NBA/runs",
+    "Gambling/run_archive/captures"
+  ],
+  "method": "Connected metadata-only folder searches and paginated direct listings; source root ancestry verified. No database download, source-body or target-final query.",
+  "metadata": {
+    "backup_folders": 16,
+    "latest_backup": "db_backup_20261228T160646Z",
+    "NBA_run_date_folders": 23,
+    "latest_NBA_date": "2026-12-28",
+    "capture_folders_examined": 120,
+    "date_named_capture_folders": 117,
+    "latest_date_named_capture": "20261228T130344Z_d2f4a2",
+    "newer_date_named_captures": 0,
+    "continuation_tokens": 0
+  },
+  "model_backup": {
+    "name": "gambling.sqlite.xz",
+    "bytes": 70823064,
+    "modified_utc": "2026-12-28T16:07:09.451Z",
+    "folder": "db_backup_20261228T160646Z"
+  },
+  "query_notes": [
+    "Initial global folder-name queries were narrowed by verified parent ancestry.",
+    "Backup parent listed 18 direct items:16 matching backup folders;non-backup files excluded from model-source inventory and content reads.",
+    "Exact filtered model-file search returned no result;direct latest-backup folder listing verified the model file metadata instead.",
+    "All scoped folder inventories ended without continuation tokens.",
+    "The117date-named capture folders were compared on YYYYMMDD prefixes;three other names excluded."
+  ],
+  "carried_snapshot": {
+    "NBA_LIVE_manifests": 57,
+    "target_Dec29_Jan25_records": 0,
+    "evidence_class": "PRIOR_VERIFIED_SNAPSHOT_NOT_RESCANNED"
+  },
+  "new_target_records_derived": 0,
+  "real_admissions": 0,
+  "real_target_finals_read": 0,
+  "new_model_metrics": 0,
+  "manual_bridge": {
+    "review_commit": "5c9c05104bd4847d922df897e3ac90f6b468d5f9",
+    "test_commit": "2ebe3d0ed0e55562133c8cabad88dec18175413f",
+    "new_controls_previously_completed": 24,
+    "saved_repeat_exact": true,
+    "retrieved_source_files": 31,
+    "imported_modules": 29,
+    "fictional_graded_games": 1,
+    "real_evaluations": 0,
+    "evidence_class": "CARRIED_MANUAL_0453_SYNTHETIC_ONLY_NOT_NEW_5AM_TESTS"
+  },
+  "executor": {
+    "after_saved_bridge": "later source-reading command failed to start after45s recovery;no result claimed",
+    "recheck": "pwd succeeded during5AMrun;no old tests rerun"
+  },
+  "actual_populations": {
+    "historical_pairs": 2632,
+    "graded_retrospective": 154,
+    "unpooled": [
+      65,
+      89
+    ],
+    "pending_Dec28": 4,
+    "certified_untouched": 0
+  },
+  "formal_tracker": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31,
+    "total": 39
+  }
+}
