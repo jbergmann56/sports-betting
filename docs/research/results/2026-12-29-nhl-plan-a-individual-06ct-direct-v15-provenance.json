@@ -1,0 +1,222 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T12:34:15.792Z",
+  "kind": "A3.12 historical provenance supplement within the verified 06 CT slot. Count this slot once.",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "verified_head_before": "128e3d2760f9e8b84794154f08df41cf38f4e19f",
+  "commits_ahead_before": 118,
+  "reference_heads": {
+    "PR80": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-evidence-wait.json",
+      "commit": "128e3d2760f9e8b84794154f08df41cf38f4e19f",
+      "sha256": "95128c6f20f7ab297f5042911fdba6cbc5088c0693b4e8f42c6bc98a87f5daa0"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "128e3d2760f9e8b84794154f08df41cf38f4e19f",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "128e3d2760f9e8b84794154f08df41cf38f4e19f",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "128e3d2760f9e8b84794154f08df41cf38f4e19f",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "128e3d2760f9e8b84794154f08df41cf38f4e19f",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "128e3d2760f9e8b84794154f08df41cf38f4e19f",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-direct-v15.md",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "01b48b18ea05a6931c3d151c06534d7935ae028cacdf529a8aec7a7578ab08b7"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-direct-day0-protocol.md",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "14b8f4c713ced1b8b92a87a8fd5376d2b39bbc74139051ffe1b3c4337e7c096e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-direct-v15-protocol.md",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "8f1bb359f53252589de70a712765ad16a72dd18189aeedc8121098971f0b7186"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/direct_v15_games.csv",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "0cc8023fccc741e4d43b1fc6f5bb90d7935803b7d2bcc37cfff2095e9bd9cb3d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/direct_v15_coupons.csv",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "a516d991e0d2b602a892d31a9c3b9d28e25e1dfc2860097e29c055e847310557"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/direct_v15_sources_verified.csv",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "f767609706db69a992b9152b89a09bede134f4f4942d409941a482b1bd748390"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/direct_v15_metrics.csv",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "003878b9187984ab6260b6f3e53d312656af64bb87ff433426396c4986d199bd"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "eb130b6e4dada1fce5404afd0591cbf1da62e22d80d0d062ab4a47aa95f3d6b0"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "2ff5d886ed9b7dcb0ef67683be30cc8955cf10e98df81f3c48647c307a45a90c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T122058Z.csv",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "cab31adc146f5d46b626549da7e8ba17cfdcfe0544fcd489d2b4c5259ba36155"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/nov22_clocks.csv",
+      "commit": "c9b607f5ad87938d0ea27e682c630eba1d56f165",
+      "sha256": "85a40b6af01b265edd0a2a32c4c70d2c0abbffcbc80993d380f52e85b098a7db"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/nov_benchmark_games.csv",
+      "commit": "18080b09fadfec3f2642cf99c4e7cbeda12ea25e",
+      "sha256": "f99ee8010c26df8448a04dbd58799ada5250a1f87378f9e308b9c5e1e749ce21"
+    }
+  ],
+  "question": "Can the newly recovered November V15 values be linked to the previously known original quote records? Do they supply any verified issued Day-0 and V15 pair? Are nearby coupons interchangeable at both-sided contract and identifier level?",
+  "release": "Frozen NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, SHA-256 88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff. Day-0 comparator NHL-OU-DAY0-V1-2026-10-25. No verified Day-0 pair on these captures. Direct board is the reference observation for quote lineage.",
+  "population": "20 previously catalogued regular-season games on November 21, 22 and 24 (14, five and one). 40 recovered V15 values linked to 40 previously catalogued total sides. Recovered from separate workbook and model files. Prior direct quote ledger itself remains unscored. No new physical games. 19 overlap November moneyline study by physical ID only, with no cross-market pooling. Zero overlap with December 26–28 publisher comparison.",
+  "chronology": "Direct captures November 20 19:24:14.114810 UTC, November 22 13:20:13.274018 UTC and November 24 20:07:32.134870 UTC. Each before recorded book and official scheduled starts. Histories of 358, 372 and 384 strictly earlier games. Original forecast issue times are all unknown.",
+  "methods": "Check both sides in the prior quote ledger by NHL game ID, book event, market, exact total line, original observation time and official start. For coupon matches require both direct prices and both direct price IDs. This tests provenance only. Independently verify all 20 vector normalizations, half-line push zero and conditional Over conversion within 1e-12 in Python. No outcomes accessed for the independent analysis.",
+  "results": {
+    "unique_g": 20,
+    "recovered_v15_sides": 40,
+    "linked_old_total_sides": 40,
+    "max_mass_or_conditional_error": 0,
+    "late_book_or_schedule": 0,
+    "unknown_issue": 20,
+    "verified_native_pairs": 0,
+    "overlap_nov_ML_benchmark_ids": 19,
+    "overlap_dec_benchmark_ids": 0,
+    "per_line": {
+      "6.5": {
+        "games": 9,
+        "expected_pushes": 0,
+        "receipt_ids": [
+          "2026-11-20T19:24:14.114810+00:00",
+          "2026-11-22T13:20:13.274018+00:00"
+        ]
+      },
+      "6.0": {
+        "games": 9,
+        "expected_pushes": 1.4367100398438004,
+        "receipt_ids": [
+          "2026-11-20T19:24:14.114810+00:00",
+          "2026-11-22T13:20:13.274018+00:00",
+          "2026-11-24T20:07:32.134870+00:00"
+        ]
+      },
+      "5.5": {
+        "games": 2,
+        "expected_pushes": 0,
+        "receipt_ids": [
+          "2026-11-20T19:24:14.114810+00:00"
+        ]
+      }
+    },
+    "coupon_pair_diagnostics": {
+      "PL": {
+        "n": 15,
+        "match_terms": 15,
+        "match_terms_ids": 14
+      },
+      "ML": {
+        "n": 15,
+        "match_terms": 15,
+        "match_terms_ids": 14
+      },
+      "OU": {
+        "n": 15,
+        "match_terms": 13,
+        "match_terms_ids": 13
+      }
+    },
+    "nominal_compound_coupon_pairs": 45
+  },
+  "interpretation": "Recovered values advance arithmetic and provenance checks. No added issued pairs, independent observations or performance scores. Two of 15 nearby coupon totals differ on terms. All 30 ML/PL pairs match terms and two fail identifier equivalence, so do not substitute the coupon. The nine exact 6.0 games carry 1.4367100398438 expected pushes. All half-line push probabilities are zero.",
+  "coverage": {
+    "watch_utc": "2026-12-29T12:21:08.190455+00:00",
+    "dec29_native": 0,
+    "dec29_scheduled": 11,
+    "first_scheduled_ct": "18:00 America/Chicago",
+    "dec28_pairs": [
+      5,
+      41
+    ],
+    "dec28_exact65": 4
+  },
+  "plan": {
+    "A3_checklist": [
+      {
+        "item": "Forecast comparison for the frozen releases",
+        "status": "Retrospective synthesis complete for available matches. Prospective validation open.",
+        "readout": "Day-0 ML/PL/OU V1 versus Week 8 Structural as the regular-season Week 8+ lead. V15 Conditional Count V6 for totals only. Exact-line push and conditional splits in the prior 23 CT references and supplement. Keep 35 games matched over five dates, overlapping 65-game ordered sample and 88 descriptive history separate. Require timestamped, release-specific original matches to extend.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+        "completion_gate": "Original immutable pregame vectors, exact release, timing, contract and final for independent comparisons. December 15–16 Week 8 and December 21 native feature hashes outstanding."
+      },
+      {
+        "item": "Seasonal weights, recency and calibration",
+        "status": "Two reproducible day-50+ sensitivity studies complete",
+        "readout": "Same 2,937 games from 2023–24 through 2025–26. Home-win Brier improvement from prior-season strength 0.000780 pooled, with a reversal in 2025–26. Home margin by two improvement 0.000596, same sign all three folds. No clear totals shift. Generalization uncertain. Original Week 8 and archive labels preserved.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-seasonal-anchor-selected-market.json",
+        "completion_gate": "Verified retrospective day-50+ research and quote-clock diagnostics done. Cross-season score reversal remains part of the evidence. Any release change requires independent data."
+      },
+      {
+        "item": "External benchmarks",
+        "status": "Dec 26–28 ML closed 25 of 25. Dec 29 enrollment open.",
+        "readout": "Earlier 22-game native/external comparison restricted to matched ML data. External total-goal projection comparison available as point MAE. Matched publisher PL and exact-total probability vectors unavailable for this panel. The 26 November benchmark rows are a separate unverified-issuance archive.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+        "completion_gate": "Verify December 29 actual starts and official finals against frozen publisher snapshots. Earlier 25 games complete."
+      },
+      {
+        "item": "Prospective native, ordered totals and 6.5",
+        "status": "Open and sealed",
+        "readout": "Dec 21–28 native coverage 5/41, four at 6.5. January 17 ordered Day-0/V15 window and February 14 exact-6.5 window. Later closure and original versioned evidence required. Apply protocol sparse-window rules. No new scoring.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-closure-coverage.json",
+        "completion_gate": "Close on fixed endpoint dates and apply the original coverage and sparse-study rules. Distinct from proving a model advantage."
+      },
+      {
+        "item": "Research disposition",
+        "status": "Retain existing comparison lead. A3 evidence gates open.",
+        "readout": "Independent holdout, original exact-line forecast timestamps and actual market cutoffs remain needed for a new release decision. The #80 source audit reinforces blocking worksheet-derived puck-line quotes for pricing evaluation.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-ordered-score-sensitivity.json",
+        "completion_gate": "Current lead applies. Independent endpoint results and reproducibility gates govern any future decision."
+      }
+    ],
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed.",
+    "required_original_evidence": "December 15 and selected December 16 Week 8 output digests and December 21 feature digest, plus new same-run matched native receipts. Nothing on the pinned heads closes these.",
+    "direct_v15": "Historical forecast value recovery verified. Require original issue timestamps and paired Day-0 identity before any matched issued analysis. Keep remaining December file hashes and the two native endpoint seals."
+  },
+  "missing": "December 15 and 16 Week 8 originals, December 21 native features, independently issued Dec 29 same-run pairs and actual starts and finals. No eligible pricing performance, new calibration, returns, cash or synchronization result.",
+  "next": "Verify new original same-run exact-line Dec 29 pairs before each scheduled and actual start. Grade publishers only after verified official actual starts and finals. Follow independent #80 retrospective matched Day-0 work read-only. Jan 17 and Feb 14 native holdouts remain sealed."
+}
