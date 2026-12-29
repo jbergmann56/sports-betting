@@ -1,0 +1,785 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:48:29.652Z",
+  "scope": "A3.12 individual NHL puck-line evidence, retrospective. Same-slot addendum. No additional hourly receipt count.",
+  "heads": {
+    "PR99": "cdbeb4838b13a6a27bf2ad164377c60ad5c9e5b4",
+    "PR80": "6b25e1101e1ccc4d5a9d6dbab2b7d3ee56e360c3",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-recency-market-exact-lines.json",
+    "commit": "cdbeb4838b13a6a27bf2ad164377c60ad5c9e5b4",
+    "sha256": "71aa9413d52c51e837ea9887e48a9bd1c0286890f353f5307f76f43532d61753"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-02ct.json",
+      "commit": "cdbeb4838b13a6a27bf2ad164377c60ad5c9e5b4",
+      "sha256": "9b6b28efee03ba94fba5afe6668d2ece08bbe26f5cb74f041391e4497f87bc25"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0152ct.json",
+      "commit": "cdbeb4838b13a6a27bf2ad164377c60ad5c9e5b4",
+      "sha256": "4b6bbbbe827e7f5d7cefb1ab910aec77e84d93ab3cb32a562ae9221b250e1cf7"
+    },
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2327ct.json",
+      "commit": "cdbeb4838b13a6a27bf2ad164377c60ad5c9e5b4",
+      "sha256": "da272544caa9cb89a1eeac60fc7f48aaf996e9b57ba53b459a4ef785d84b4a5a"
+    },
+    {
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-80.json",
+      "commit": "cdbeb4838b13a6a27bf2ad164377c60ad5c9e5b4",
+      "sha256": "ae2fc84ea2a33f1994ca043c80b8702de2b970e4bf92c92f5bbceaf728db4c8c"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "cdbeb4838b13a6a27bf2ad164377c60ad5c9e5b4",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "cdbeb4838b13a6a27bf2ad164377c60ad5c9e5b4",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "6b25e1101e1ccc4d5a9d6dbab2b7d3ee56e360c3",
+      "sha256": "d651752859aae7c4aec39d7cb02879e6a5f7349c1e79a7d9765d29c08b623814"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T093855Z.csv",
+      "commit": "6b25e1101e1ccc4d5a9d6dbab2b7d3ee56e360c3",
+      "sha256": "a1d24694fa7f9a0dc7bbfea39794b9599b6b71a84df8ba60d9f7f70a44565964"
+    }
+  ],
+  "objective": "Compare the Week 8 Structural lead against Day-0 on all verified archival individual game puck lines before the December 2–19 panel, and test whether the result survives withholding a date or all games of one franchise. No pricing or contract return claim.",
+  "population": {
+    "dates": [
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01"
+    ],
+    "unique_scheduled_games": 17,
+    "paired_games": 16,
+    "excluded": "2026020443 Minnesota at Anaheim: no supported paired puck-line probabilities.",
+    "weeks": 2,
+    "no_new_games": true,
+    "overlap": "All 16 IDs precede December 2 and are disjoint from the original December 2–19 80-game panel and the existing December 14–18 35-game subset. Keep these historical cohorts separate."
+  },
+  "releases": {
+    "lead": "Week 8 Structural / Legacy SegmentChampion (research)",
+    "comparator": "NHL-PL-DAY0-V1-2026-10-25",
+    "v15": "Totals-only. No V15 puck-line forecasts or scores used.",
+    "chronology": "Earliest verified stable saved bytes and identical original snapshot digest per game. Archived role labels preserved. Compare official final away goal margin with the original signed away handicap. This comparison is retrospective; independent forecast delivery and original line capture clocks remain unavailable."
+  },
+  "method": [
+    "Match official physical ID, league date, ordered teams, signed away handicap ±1.5, exact Week 8 and Day-0 release and one archived snapshot digest. Check both vectors for zero push mass and unit sum. Validate selection and compute cover from final official goals plus away handicap.",
+    "Reproduce each archive's paired mean Brier and natural log loss. Combine only the distinct 16 archival matches using equal game weights, then report equal date weights, omission of each date and omission of all games involving each of 29 franchises. Keep signed line descriptive slices and do not claim independent replications."
+  ],
+  "results": {
+    "n": 16,
+    "excluded_dec1_pl": "2026020443",
+    "paired_by_date": {
+      "2026-11-29": {
+        "n": 2,
+        "away_covers": 1,
+        "day0": [
+          0.22545981656760083,
+          0.6437976234832596
+        ],
+        "week8": [
+          0.22483906096258466,
+          0.6427780986522926
+        ],
+        "delta": [
+          -0.0006207556050161905,
+          -0.0010195248309670668
+        ],
+        "lead_fewer": 1,
+        "difference_mean_forecast": 0.03014542533396461
+      },
+      "2026-11-30": {
+        "n": 6,
+        "away_covers": 5,
+        "day0": [
+          0.1699807003535938,
+          0.5258543217460874
+        ],
+        "week8": [
+          0.1538621093346991,
+          0.4929350916220671
+        ],
+        "delta": [
+          -0.01611859101889469,
+          -0.03291923012402026
+        ],
+        "lead_fewer": 3,
+        "difference_mean_forecast": 0.008072426308893663
+      },
+      "2026-12-01": {
+        "n": 8,
+        "away_covers": 5,
+        "day0": [
+          0.259237281649523,
+          0.7136918216112673
+        ],
+        "week8": [
+          0.2710009737821241,
+          0.7392886013689598
+        ],
+        "delta": [
+          0.01176369213260117,
+          0.025596779757692652
+        ],
+        "lead_fewer": 2,
+        "difference_mean_forecast": -0.0010559980899987054
+      }
+    },
+    "pooled_archive_equal_game": {
+      "n": 16,
+      "away_covers": 11,
+      "day0": [
+        0.22154388052830923,
+        0.6345159843958238
+      ],
+      "week8": [
+        0.2213036605118973,
+        0.6348422223742918
+      ],
+      "delta": [
+        -0.00024022001641194664,
+        0.000326237978467845
+      ],
+      "lead_fewer": 6,
+      "difference_mean_forecast": 0.006267338987581347
+    },
+    "equal_date_delta": [
+      -0.0016585514971032365,
+      -0.002780658399098225
+    ],
+    "omit_date": {
+      "2026-11-29": [
+        -0.00018585778946848323,
+        0.0005184898083871181
+      ],
+      "2026-11-30": [
+        0.009286802585077698,
+        0.02027351883996071
+      ],
+      "2026-12-01": [
+        -0.012244132165425064,
+        -0.024944303800756962
+      ]
+    },
+    "franchise_count": 29,
+    "omit_franchise_sign_flip_counts": [
+      9,
+      18
+    ],
+    "omit_franchise_ranges": [
+      [
+        -0.0023005200086909194,
+        0.004069729183386507
+      ],
+      [
+        -0.004258499268330118,
+        0.00920858427784238
+      ]
+    ],
+    "omit_franchise": {
+      "BOS": [
+        -0.00031363527059961177,
+        -0.00039341682390375436
+      ],
+      "BUF": [
+        -0.0009372186515312363,
+        -0.0011199922464057359
+      ],
+      "CAR": [
+        0.004069729183386507,
+        0.00920858427784238
+      ],
+      "CBJ": [
+        -0.000487499301025616,
+        -0.00017914237547137502
+      ],
+      "CGY": [
+        -0.000929026479734743,
+        -0.0011098813615501432
+      ],
+      "CHI": [
+        -0.0002777667596229714,
+        0.0003470328024674864
+      ],
+      "COL": [
+        -0.0022374296396349014,
+        -0.004258499268330118
+      ],
+      "DAL": [
+        0.0017038258145184568,
+        0.004380863771950242
+      ],
+      "DET": [
+        -0.000929026479734743,
+        -0.0011098813615501432
+      ],
+      "EDM": [
+        -0.0009372186515312363,
+        -0.0011199922464057359
+      ],
+      "FLA": [
+        -0.0022228850860550255,
+        -0.004185481874753283
+      ],
+      "LAK": [
+        0.0006620582172439474,
+        0.0024641733311427344
+      ],
+      "MIN": [
+        -0.0021181706572458484,
+        -0.003407386411525304
+      ],
+      "MTL": [
+        -0.0004726137358015155,
+        -0.00016329932913943245
+      ],
+      "NJD": [
+        -0.0023005200086909194,
+        -0.0037472181858486625
+      ],
+      "NSH": [
+        0.0006925105825736725,
+        0.0024974622572120574
+      ],
+      "NYI": [
+        -0.0022228850860550255,
+        -0.004185481874753283
+      ],
+      "NYR": [
+        0.004069729183386507,
+        0.00920858427784238
+      ],
+      "OTT": [
+        0.0006925105825736725,
+        0.0024974622572120574
+      ],
+      "PHI": [
+        -0.0004947854240366294,
+        -0.00018726058950197707
+      ],
+      "PIT": [
+        -0.000487499301025616,
+        -0.00017914237547137502
+      ],
+      "SEA": [
+        0.0017038258145184568,
+        0.004380863771950242
+      ],
+      "SJS": [
+        -0.0023005200086909194,
+        -0.0037472181858486625
+      ],
+      "TOR": [
+        -0.0004947854240366294,
+        -0.00018726058950197707
+      ],
+      "UTA": [
+        -0.0004726137358015155,
+        -0.00016329932913943245
+      ],
+      "VAN": [
+        -0.0001263722033673751,
+        0.0006424581556833318
+      ],
+      "VGK": [
+        0.0006620582172439474,
+        0.0024641733311427344
+      ],
+      "WPG": [
+        0.0016026869974249986,
+        0.004079270870860659
+      ],
+      "WSH": [
+        -0.002062650776884814,
+        -0.0032916826207155044
+      ]
+    },
+    "by_signed_line": {
+      "-1.5": {
+        "n": 7,
+        "away_covers": 4,
+        "day0": [
+          0.2917047070768392,
+          0.7799871134483528
+        ],
+        "week8": [
+          0.2866833902111335,
+          0.7708503866391124
+        ],
+        "delta": [
+          -0.005021316865705735,
+          -0.009136726809240285
+        ],
+        "lead_fewer": 4,
+        "difference_mean_forecast": 0.0036921883449189596
+      },
+      "1.5": {
+        "n": 9,
+        "away_covers": 7,
+        "day0": [
+          0.16697434876834155,
+          0.5213717729105236
+        ],
+        "week8": [
+          0.17045275963471365,
+          0.5290580946127643
+        ],
+        "delta": [
+          0.003478410866372111,
+          0.007686321702240835
+        ],
+        "lead_fewer": 2,
+        "difference_mean_forecast": 0.008270233931874316
+      }
+    },
+    "forecasts": [
+      {
+        "id": "2026020428",
+        "date": "2026-11-29",
+        "away": "MIN",
+        "home": "CHI",
+        "line": -1.5,
+        "goal_margin": -1,
+        "y": 0,
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196",
+        "day0": 0.439579139778456,
+        "week8": 0.4702753020566399,
+        "scores": {
+          "day0": [
+            0.19322982012836734,
+            0.5790672414048932
+          ],
+          "week8": [
+            0.22115885972446392,
+            0.6353978452332583
+          ]
+        },
+        "diff": [
+          0.027929039596096578,
+          0.05633060382836508
+        ]
+      },
+      {
+        "id": "2026020429",
+        "date": "2026-11-29",
+        "away": "VAN",
+        "home": "BOS",
+        "line": 1.5,
+        "goal_margin": -1,
+        "y": 1,
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196",
+        "day0": 0.4923684278860954,
+        "week8": 0.5219631162758407,
+        "scores": {
+          "day0": [
+            0.25768981300683436,
+            0.7085280055616262
+          ],
+          "week8": [
+            0.2285192622007054,
+            0.650158352071327
+          ]
+        },
+        "diff": [
+          -0.02917055080612896,
+          -0.05836965349029921
+        ]
+      },
+      {
+        "id": "2026020430",
+        "date": "2026-11-30",
+        "away": "OTT",
+        "home": "NSH",
+        "line": -1.5,
+        "goal_margin": 1,
+        "y": 0,
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "day0": 0.33967951211138636,
+        "week8": 0.31804243733664417,
+        "scores": {
+          "day0": [
+            0.11538217094822947,
+            0.4150299741112047
+          ],
+          "week8": [
+            0.10115099194703324,
+            0.38278784790850934
+          ]
+        },
+        "diff": [
+          -0.014231179001196234,
+          -0.03224212620269534
+        ]
+      },
+      {
+        "id": "2026020431",
+        "date": "2026-11-30",
+        "away": "CAR",
+        "home": "NYR",
+        "line": -1.5,
+        "goal_margin": 5,
+        "y": 1,
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "day0": 0.39740271419608225,
+        "week8": 0.45389192384212107,
+        "scores": {
+          "day0": [
+            0.36312348885824847,
+            0.9228051190032895
+          ],
+          "week8": [
+            0.2982340308448597,
+            0.7898961624911394
+          ]
+        },
+        "diff": [
+          -0.06488945801338875,
+          -0.13290895651215018
+        ]
+      },
+      {
+        "id": "2026020432",
+        "date": "2026-11-30",
+        "away": "CBJ",
+        "home": "PIT",
+        "line": 1.5,
+        "goal_margin": 2,
+        "y": 1,
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "day0": 0.6777019590577849,
+        "week8": 0.6723645372552249,
+        "scores": {
+          "day0": [
+            0.10387602719518979,
+            0.38904767609939794
+          ],
+          "week8": [
+            0.10734499644798288,
+            0.3969546193869541
+          ]
+        },
+        "diff": [
+          0.0034689692527930943,
+          0.007906943287556145
+        ]
+      },
+      {
+        "id": "2026020433",
+        "date": "2026-11-30",
+        "away": "PHI",
+        "home": "TOR",
+        "line": 1.5,
+        "goal_margin": -1,
+        "y": 1,
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "day0": 0.6674636971021065,
+        "week8": 0.6621262752995465,
+        "scores": {
+          "day0": [
+            0.11058039274499956,
+            0.40427027655060976
+          ],
+          "week8": [
+            0.11415865384295786,
+            0.41229899304862494
+          ]
+        },
+        "diff": [
+          0.0035782610979582935,
+          0.008028716498015176
+        ]
+      },
+      {
+        "id": "2026020434",
+        "date": "2026-11-30",
+        "away": "CHI",
+        "home": "WPG",
+        "line": 1.5,
+        "goal_margin": 1,
+        "y": 1,
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "day0": 0.5141075583208781,
+        "week8": 0.5437022467106234,
+        "scores": {
+          "day0": [
+            0.2360914648808989,
+            0.6653227779846399
+          ],
+          "week8": [
+            0.20820763965693279,
+            0.6093535225772155
+          ]
+        },
+        "diff": [
+          -0.027883825223966124,
+          -0.05596925540742437
+        ]
+      },
+      {
+        "id": "2026020435",
+        "date": "2026-11-30",
+        "away": "MTL",
+        "home": "UTA",
+        "line": 1.5,
+        "goal_margin": -1,
+        "y": 1,
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "day0": 0.698618750593212,
+        "week8": 0.693281328790652,
+        "scores": {
+          "day0": [
+            0.09083065749399656,
+            0.35865010672738246
+          ],
+          "week8": [
+            0.09407634326842815,
+            0.36631940431995946
+          ]
+        },
+        "diff": [
+          0.0032456857744315865,
+          0.007669297592577007
+        ]
+      },
+      {
+        "id": "2026020436",
+        "date": "2026-12-01",
+        "away": "CGY",
+        "home": "DET",
+        "line": 1.5,
+        "goal_margin": 2,
+        "y": 1,
+        "snapshot": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "day0": 0.6457127912300348,
+        "week8": 0.6317455998478186,
+        "scores": {
+          "day0": [
+            0.1255194262980129,
+            0.4374004696806122
+          ],
+          "week8": [
+            0.1356113032314429,
+            0.45926849775934986
+          ]
+        },
+        "diff": [
+          0.01009187693343,
+          0.021868028078737667
+        ]
+      },
+      {
+        "id": "2026020437",
+        "date": "2026-12-01",
+        "away": "SJS",
+        "home": "NJD",
+        "line": 1.5,
+        "goal_margin": -3,
+        "y": 0,
+        "snapshot": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "day0": 0.5032733221345292,
+        "week8": 0.5328680105242745,
+        "scores": {
+          "day0": [
+            0.25328403677232564,
+            0.6997153480927916
+          ],
+          "week8": [
+            0.2839483166400983,
+            0.761143428536007
+          ]
+        },
+        "diff": [
+          0.030664279867772648,
+          0.06142808044321546
+        ]
+      },
+      {
+        "id": "2026020438",
+        "date": "2026-12-01",
+        "away": "FLA",
+        "home": "NYI",
+        "line": -1.5,
+        "goal_margin": 3,
+        "y": 1,
+        "snapshot": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "day0": 0.32912389207722215,
+        "week8": 0.30748681730247984,
+        "scores": {
+          "day0": [
+            0.4500747521816147,
+            1.1113210274387897
+          ],
+          "week8": [
+            0.4795745082098489,
+            1.1793230632155745
+          ]
+        },
+        "diff": [
+          0.029499756028234236,
+          0.06800203577678476
+        ]
+      },
+      {
+        "id": "2026020439",
+        "date": "2026-12-01",
+        "away": "VAN",
+        "home": "WSH",
+        "line": 1.5,
+        "goal_margin": -3,
+        "y": 0,
+        "snapshot": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "day0": 0.44299158457908366,
+        "week8": 0.47258627296882894,
+        "scores": {
+          "day0": [
+            0.19624154400788743,
+            0.5851749306933721
+          ],
+          "week8": [
+            0.2233377853985685,
+            0.6397699776595902
+          ]
+        },
+        "diff": [
+          0.027096241390681064,
+          0.054595046966218086
+        ]
+      },
+      {
+        "id": "2026020440",
+        "date": "2026-12-01",
+        "away": "COL",
+        "home": "BOS",
+        "line": -1.5,
+        "goal_margin": 3,
+        "y": 1,
+        "snapshot": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "day0": 0.3240823532839803,
+        "week8": 0.3024452785092381,
+        "scores": {
+          "day0": [
+            0.45686466514212204,
+            1.12675761868485
+          ],
+          "week8": [
+            0.4865825894740544,
+            1.1958549153652873
+          ]
+        },
+        "diff": [
+          0.029717924331932377,
+          0.06909729668043729
+        ]
+      },
+      {
+        "id": "2026020441",
+        "date": "2026-12-01",
+        "away": "BUF",
+        "home": "EDM",
+        "line": 1.5,
+        "goal_margin": -1,
+        "y": 1,
+        "snapshot": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "day0": 0.6413138188960599,
+        "week8": 0.6273466275138437,
+        "scores": {
+          "day0": [
+            0.12865577651492854,
+            0.44423636480427997
+          ],
+          "week8": [
+            0.13887053602530594,
+            0.46625605615585153
+          ]
+        },
+        "diff": [
+          0.010214759510377397,
+          0.022019691351571558
+        ]
+      },
+      {
+        "id": "2026020442",
+        "date": "2026-12-01",
+        "away": "DAL",
+        "home": "SEA",
+        "line": -1.5,
+        "goal_margin": 2,
+        "y": 1,
+        "snapshot": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "day0": 0.4042353518852991,
+        "week8": 0.429443597474478,
+        "scores": {
+          "day0": [
+            0.35493551594323347,
+            0.9057580164682645
+          ],
+          "week8": [
+            0.32553460846286547,
+            0.8452648675444964
+          ]
+        },
+        "diff": [
+          -0.029400907480368,
+          -0.060493148923768114
+        ]
+      },
+      {
+        "id": "2026020444",
+        "date": "2026-12-01",
+        "away": "VGK",
+        "home": "LAK",
+        "line": -1.5,
+        "goal_margin": -1,
+        "y": 0,
+        "snapshot": "915f37227c8b92bde1dd313948ec79c5a5879508ba7705ccff8cf1a06775157d",
+        "day0": 0.32912389207722215,
+        "week8": 0.30748681730247984,
+        "scores": {
+          "day0": [
+            0.10832253633605897,
+            0.399170797027178
+          ],
+          "week8": [
+            0.09454814281480861,
+            0.3674280047155225
+          ]
+        },
+        "diff": [
+          -0.013774393521250358,
+          -0.0317427923116555
+        ]
+      }
+    ],
+    "original80_n": 80
+  },
+  "validation": {
+    "games": 16,
+    "canonical_one_pair_per_game": true,
+    "archive_plateau_reproduced_to": 1e-12,
+    "official_finals_reused": 16,
+    "new_native_outcomes": 0,
+    "no_price_or_earnings_used": true,
+    "pre_game_latest_source": "03:39:04 CT watch remains FUT for all 11 NHL games."
+  },
+  "finding": "Week 8 minus Day-0 is -0.000240 Brier and +0.000326 natural log loss on 16 games. Both signs reverse under date omission. Omitting one franchise reverses Brier in 9/29 omissions and log loss in 18/29. Both historical groups remain descriptive. The 35-game December 14–18 study remains a separate comparison, with a small Day-0 edge and no reliable paired difference. A sign on two weeks is not independent validation, a pricing claim or a reason to change a release.",
+  "plan": {
+    "A3_11": "11/11 frozen preliminary PuckCast and first MomentumNHL forecasts for December 29; later PuckCast sensitivity and fixed 50%. Grade after verified official finals and actual starts.",
+    "A3_12": "December 29 0/11 native pairs at 03:39:04 CT. First starts at 18 CT. 5/41 through Dec 28 with four exact 6.5. Jan 17 ordered and Feb 14 exact 6.5 endpoints remain sealed. Original Dec 15–16 outputs and Dec 21 feature bytes still missing. Named Dec 21 IDs resolved.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Original dated v0.1 payload, dispatch and timely issuance pending."
+  },
+  "next": "Preserve the Week 8 research lead and original historical labels. Seek timely same-line original December 29 native forecasts before starts; use newly recovered historical artifacts only after edition, release and cutoffs verify."
+}
