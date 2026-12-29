@@ -26,7 +26,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Tasks = @('Gambling NBA morning', 'Gambling NBA intraday', 'Gambling NBA closing observations', 'Gambling NBA Forecast Card', 'Gambling NFL',
-           'Gambling NHL morning', 'Gambling NHL overnight rehearsal')
+           'Gambling NHL morning', 'Gambling NHL overnight rehearsal', 'Gambling NCAABB')
 $WorktreeRoot = 'C:\Github\.worktrees\Sports-Betting'
 
 function Invoke-Native {

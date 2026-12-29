@@ -238,3 +238,20 @@ Review hardening includes rejecting imports newer than DQ, duplicate score drift
 ### Calendar check and comparison evidence • December 26
 
 The 6,154-game schedule (SHA-256 e5bf626653ae1604d49f1624bea3a3096853128c34d168430041cdb830704c0a) starts on November 1, 2026. Both paths agree for all 56 dates through December 26. Week 8 begins December 20. The previous manual November 2 anchor shifted Sundays. Keep those archived runs unchanged. An inferred December 20 rerun produced 99 Established V4 market rows for 33 games. Calendar agreement alone does not establish parity of the prior bootstrap, game eligibility, 28-day slopes or original time-linked predictions. Keep official manual intake blocked.
+
+## Scheduled task · `Gambling NCAABB` (owner decision 2026-12-28)
+
+Berg approved scheduling on 2026-12-28, on Codex's recommendation of the same day: 7:00 AM and 4:30 PM Central through 2027-03-14, the end of the regular season and conference tournaments (`scripts/betsheet_schedule.json`). V4 stays the champion as registered (migration 0016). Unsupported V5 and T-Rank fields stay unavailable, and nothing about authority changes.
+
+- **Runner, `scripts/morning_ncaabb.bat scheduled`:**
+  1. Waits until no NBA, NFL or NHL task is running, so only one task writes `gambling.sqlite` at a time.
+  2. Runs `fetch --sports NCAABB`. If the capture fails it stops, so no sheet is ever built from an older board.
+  3. Runs `ingest --all`.
+  4. Runs `daily NCAABB --date <today, Central>`, which uses the capture just taken.
+  - Log: `data\logs\morning_ncaabb.log`. The disk preflight applies (`docs/operations/morning-routine.md`).
+- **Install (Berg, on the PC).** Run these after a deploy, from the deployed runtime, so the task runs the same code as NBA, NFL and NHL:
+
+      powershell -ExecutionPolicy Bypass -File C:\Github\.worktrees\Sports-Betting\<runtime>\scripts\register_ncaabb_task.ps1
+
+  `deploy_runtime_main.ps1` now includes `Gambling NCAABB` in the tasks it moves, so later deploys carry it along.
+- **Still open:** the first populated-board scheduled run (its capture ID, row count and receipts go to Codex), cash columns (decision 2, option c), V5/T-Rank receipts, delivery parity and operating certification.

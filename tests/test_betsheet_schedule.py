@@ -46,6 +46,16 @@ class BetsheetSchedule(unittest.TestCase):
         nhl = (ROOT / "scripts/register_nhl_task.ps1").read_text(encoding="utf-8")
         self.assertIn("betsheet_schedule.json", nhl)
         self.assertIn("gambling nhl morning", (ROOT / "scripts/morning_nhl.bat").read_text(encoding="utf-8"))
+        self.assertEqual(CFG["sports"]["NCAABB"]["tasks"], {"Gambling NCAABB": ["7:00 AM", "4:30 PM"]})
+        self.assertEqual(CFG["sports"]["NCAABB"]["season"]["end"], "2027-03-14")
+        ncaabb = (ROOT / "scripts/register_ncaabb_task.ps1").read_text(encoding="utf-8")
+        self.assertIn("betsheet_schedule.json", ncaabb)
+        bat = (ROOT / "scripts/morning_ncaabb.bat").read_text(encoding="utf-8")
+        self.assertIn("gambling fetch --sports NCAABB", bat)
+        self.assertIn("gambling daily NCAABB --date %SLATE%", bat)
+        self.assertIn("'Gambling NHL morning'", bat)       # waits for the other database writers
+        deploy = (ROOT / "scripts/deploy_runtime_main.ps1").read_text(encoding="utf-8")
+        self.assertIn("'Gambling NCAABB'", deploy)        # the deploy moves it onto the shared runtime
         sched = (ROOT / "scripts/set_betsheet_schedule.ps1").read_text(encoding="utf-8")
         self.assertIn("betsheet_schedule.json", sched)
         self.assertIn("Disable-ScheduledTask", sched)

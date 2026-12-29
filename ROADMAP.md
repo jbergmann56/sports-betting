@@ -1,5 +1,10 @@
 # Migration roadmap — reproducibility before automation
 
+## NCAABB · scheduled task (owner decision 2026-12-28) · December 28, 2026
+
+- [x] `scripts/morning_ncaabb.bat` (waits for the other database writers; capture, then ingest, then `daily NCAABB`), `scripts/register_ncaabb_task.ps1` (7:00 AM and 4:30 PM Central through 2027-03-14, from `betsheet_schedule.json`). `deploy_runtime_main.ps1` now moves `Gambling NCAABB` too. Tests: `tests/test_betsheet_schedule.py`.
+- [ ] Berg registers the task from the deployed runtime; then the first populated-board scheduled run, followed by parity and certification.
+
 ## Operations · disk-capacity preflight · December 28, 2026
 
 - [x] `gambling/ops/disk.py`: scheduled write commands refuse to start below 0.5 GB free (exit 3, no partial writes) and warn below 20 GB. It covers the CLI entry point, the NBA intraday refresh, the Drive copies and database backup in the batch files, and the deploy script (refuses below 2 GB). `scripts/disk_report.ps1` is a read-only usage report. Tests: `tests/test_ops_disk.py` (7). Details: `docs/operations/morning-routine.md`.
