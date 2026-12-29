@@ -1,0 +1,444 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:41:20.744Z",
+  "scope": "A3.12 NHL individual totals only. Same-slot addendum. Count 03 CT once.",
+  "heads": {
+    "PR99": "8e6137d132fdcd05ccd8ba099f240b458d6f4396",
+    "PR80": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-publisher-closeout-readiness.json",
+    "commit": "8e6137d132fdcd05ccd8ba099f240b458d6f4396",
+    "sha256": "6b6d5c3577ea38d4d0535e937124d9aaa2fb06ddd10177f0f5efc79e2f5d0b64"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-market-results.md",
+      "commit": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+      "sha256": "7e11fd563045621b58384f30d5a4ea13ddfcd93f556081ce4d4146801c389c0b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+      "sha256": "1918ee1b10d54910c5451186a578975160fa6f676900e66f800c61a791e5fb6d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_market_bins.csv",
+      "commit": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+      "sha256": "2f82502e0b4748072ce8ff6d6caab1decdf2a45ad360e059b46e842baeebfd30"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_market_metrics.csv",
+      "commit": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+      "sha256": "dcdc0c35359bfb1c0744633fb059d07a58d9c7441afafc111caf6964844c8415"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_market_predictions.csv",
+      "commit": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+      "sha256": "afc3baf44463d1278f387b71d2d4c9e805dff297dae571695fbb89c6a6fbffd9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_market_pushes.csv",
+      "commit": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+      "sha256": "4dec1a03994918b15a9fd445be41e1d18ec3d04e4411bbb17bcaf6e9d53e20d2"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_market_tests.csv",
+      "commit": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+      "sha256": "0c3aa98b4b8acdc91b91a16a45415f864716e109bf708138d1272704e244ea54"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T092935Z.csv",
+      "commit": "b1536ae0c8df201a5a47ea7c5bc4ad52c1095d80",
+      "sha256": "24b8689e0cb2a2cb06043a383b22c56cbd62d88efe7eb46e5d67c2856687caa7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_clock.csv",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "628148ad7d3220c0f1c23247d43c856ce80052e19477212eccdc355f8292899e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-market-protocol.md",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "2adb3d488ae3ee31953bbbbdaac61e812ed5f706c9c99917ae17616282dd5b48"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_tie_market_predictions.csv",
+      "commit": "393d01636d29aa1739c0ad0b229c999fd8ead9c7",
+      "sha256": "3fa98901c2170d6abf0780aab03d1aa43176da7ac05fd0a2ed0f7c04178b85ba"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-03ct-exact-line-push.json",
+      "commit": "c6ff9c3a614eaa515d7faafa2fe4598c0727a2be",
+      "sha256": "a90d8c8f7dec9a87fc845560096be26fadc66969fc678fed298846f92aad211b"
+    }
+  ],
+  "objective": "Test whether the three fixed recency variants changed actual direction or joint loss at the historical posted totals, reconciling the full matched sample and isolating the 6.0 and 7.0 results. Preserve the distinction between a better unconditional average and game-level accuracy versus the historical market.",
+  "population": {
+    "historical_range": [
+      "2023-11-28",
+      "2025-06-04"
+    ],
+    "original_selected_boards": 218,
+    "descriptive_2023_not_in_primary": 21,
+    "failed_primary_timing": 34,
+    "primary": 163,
+    "primary_dates": 30,
+    "primary_weeks": 19,
+    "decisive": 156,
+    "pushes": 7,
+    "new_games": 0,
+    "role": "Season-end 2024 development and previously inspected 2025 holdout labels remain original. No live calibration."
+  },
+  "models": {
+    "parent": "NHL-COUNT-TIE-EXP-v1",
+    "variants": [
+      "NHL-COUNT-TIE-PRIOR-v1",
+      "NHL-COUNT-TIE-POOL-v1",
+      "NHL-COUNT-TIE-DECAY60-v1"
+    ],
+    "baseline": "Proportional no-vig Over at the matched original Bovada total for conditional direction. The unadjusted expanding tie model is the joint comparison. Two-way quotes supply no market push probability.",
+    "cutoffs": "Retain original league-date choice, original response before first scheduled game for complete dates and before game starts for partial dates, validated prior team inputs and recency clock. Time of actual forecast issuance remains unverified. The final V15 fitted binary is not this historical comparator."
+  },
+  "method": [
+    "Independently match all 163 rows to the earlier selected forecast and recency clock by official game ID, league date, exact line, UTC capture, response hash and bookmaker event and market IDs. Verify original market probability and unadjusted tie probabilities bit-for-bit. Half-line push is zero.",
+    "Use official finals previously verified for five 7.0 games. Recompute 7.0 log loss per forecast with four conditional decisions and five joint outcomes. Recover the 6.0 means by subtracting 7.0 contribution totals from the 73 whole-line games, dividing by 62 conditional or 68 joint. The market joint metric remains unavailable. No new price-dependent performance outside verified archived quotes.",
+    "Check that weighted whole- and half-line means give the published primary statistics. Use the source study's nine paired block tests, 19 occupied weeks and Holm correction. New exact line analyses are descriptive with no additional inferential tests."
+  ],
+  "results": {
+    "cohort_games": 163,
+    "forecast_models": 4,
+    "exact_selected_game_ids": 163,
+    "exact_quote_capture_ids": 163,
+    "old_parent_max_abs_errors": {
+      "probability": 0,
+      "conditional": 0,
+      "parent": 0,
+      "weighted_recon": 2.220446049250313e-16
+    },
+    "byModel": {
+      "market": {
+        "six": {
+          "n": 68,
+          "decisive": 62,
+          "obs": 0.5806451612903226,
+          "brier": 0.2512628615909265,
+          "binary": 0.6956760374083137,
+          "three": null
+        },
+        "seven": {
+          "n": 5,
+          "decisive": 4,
+          "obs": 0.5,
+          "brier": 0.25409351962950544,
+          "binary": 0.7013284677791084,
+          "three": null
+        },
+        "primary": {
+          "binary": 0.6952643565117903,
+          "three": null,
+          "brier": 0.25105432007263345
+        },
+        "half": {
+          "binary": 0.6947112380600823,
+          "three": null
+        },
+        "whole": {
+          "binary": 0.6960186089459376,
+          "three": null
+        }
+      },
+      "EXP": {
+        "six": {
+          "n": 68,
+          "decisive": 62,
+          "obs": 0.5806451612903226,
+          "brier": 0.24916795873403627,
+          "binary": 0.6914839452871779,
+          "three": 0.9314398977695253
+        },
+        "seven": {
+          "n": 5,
+          "decisive": 4,
+          "obs": 0.5,
+          "brier": 0.2595457203174126,
+          "binary": 0.711887759445619,
+          "three": 1.0714141684584741
+        },
+        "primary": {
+          "binary": 0.694731175014465,
+          "three": 0.8058496413944118,
+          "brier": 0.2507741890683667
+        },
+        "half": {
+          "binary": 0.696205640629656,
+          "three": 0.696205640629656
+        },
+        "whole": {
+          "binary": 0.6927205400846592,
+          "three": 0.9410271765838369
+        }
+      },
+      "PRIOR": {
+        "six": {
+          "n": 68,
+          "decisive": 62,
+          "obs": 0.5806451612903226,
+          "brier": 0.2544868662039385,
+          "binary": 0.702142526841452,
+          "three": 0.9411499998799134
+        },
+        "seven": {
+          "n": 5,
+          "decisive": 4,
+          "obs": 0.5,
+          "brier": 0.25662124315378565,
+          "binary": 0.7058249950573723,
+          "three": 1.066384950092774
+        },
+        "primary": {
+          "binary": 0.6987769213116716,
+          "three": 0.809712808727112,
+          "brier": 0.25279925917536594
+        },
+        "half": {
+          "binary": 0.696145145335792,
+          "three": 0.696145145335792
+        },
+        "whole": {
+          "binary": 0.7023657067333259,
+          "three": 0.9497277361958628
+        }
+      },
+      "POOL": {
+        "six": {
+          "n": 68,
+          "decisive": 62,
+          "obs": 0.5806451612903226,
+          "brier": 0.25427032772845487,
+          "binary": 0.7017042263565364,
+          "three": 0.9407716748880521
+        },
+        "seven": {
+          "n": 5,
+          "decisive": 4,
+          "obs": 0.5,
+          "brier": 0.25773364193447856,
+          "binary": 0.7080952452489369,
+          "three": 1.0681157848878702
+        },
+        "primary": {
+          "binary": 0.6984316385514777,
+          "three": 0.8093886221825549,
+          "brier": 0.2526304953507128
+        },
+        "half": {
+          "binary": 0.6957476955436618,
+          "three": 0.6957476955436616
+        },
+        "whole": {
+          "binary": 0.7020915608348637,
+          "three": 0.9494938742031082
+        }
+      },
+      "DECAY60": {
+        "six": {
+          "n": 68,
+          "decisive": 62,
+          "obs": 0.5806451612903226,
+          "brier": 0.2530074956780987,
+          "binary": 0.6991686705995379,
+          "three": 0.9385007783812152
+        },
+        "seven": {
+          "n": 5,
+          "decisive": 4,
+          "obs": 0.5,
+          "brier": 0.2609680822938824,
+          "binary": 0.7147634486591348,
+          "three": 1.0736606891343548
+        },
+        "primary": {
+          "binary": 0.697427728634629,
+          "three": 0.8084513538085192,
+          "brier": 0.2521283871172868
+        },
+        "half": {
+          "binary": 0.6954579366132694,
+          "three": 0.6954579366132694
+        },
+        "whole": {
+          "binary": 0.7001138086637559,
+          "three": 0.9477583065149918
+        }
+      }
+    },
+    "contributions": {
+      "PRIOR": {
+        "exact_6_conditional": 0.010658581554274016,
+        "exact_6_three_way": 0.009710102110388141,
+        "exact_7_conditional": -0.006062764388246711,
+        "exact_7_three_way": -0.005029218365700139,
+        "whole_contribution_to_binary_difference": 0.004080647428282048,
+        "half_contribution_to_binary_difference": -0.00003490113107537449
+      },
+      "POOL": {
+        "exact_6_conditional": 0.010220281069358461,
+        "exact_6_three_way": 0.00933177711852684,
+        "exact_7_conditional": -0.0037925141966821396,
+        "exact_7_three_way": -0.003298383570603969,
+        "whole_contribution_to_binary_difference": 0.003964662625086503,
+        "half_contribution_to_binary_difference": -0.0002641990880735604
+      },
+      "DECAY60": {
+        "exact_6_conditional": 0.007684725312359975,
+        "exact_6_three_way": 0.007060880611689857,
+        "exact_7_conditional": 0.0028756892135157752,
+        "exact_7_three_way": 0.0022465206758806033,
+        "whole_contribution_to_binary_difference": 0.0031279213219255367,
+        "half_contribution_to_binary_difference": -0.0004313677017614853
+      }
+    },
+    "paired_tests": [
+      {
+        "pair": "binary_PRIOR-EXP",
+        "n": "156",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.004045746297206538",
+        "low": "0.0005647265559526379",
+        "high": "0.007526766038460439",
+        "omit_min": "0.0029371304641891832",
+        "omit_max": "0.004950473614229031",
+        "p_raw": "0.025168303716314306",
+        "holm": "0.20858439381517993"
+      },
+      {
+        "pair": "binary_PRIOR-market",
+        "n": "156",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.0035125647998813436",
+        "low": "-0.011278265892707924",
+        "high": "0.01830339549247061",
+        "omit_min": "-0.0014231268268508506",
+        "omit_max": "0.006912295897314651",
+        "p_raw": "0.6238695597493853",
+        "holm": "1.0"
+      },
+      {
+        "pair": "three_PRIOR-EXP",
+        "n": "163",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.003863167332699996",
+        "low": "0.0005926306986765791",
+        "high": "0.007133703966723413",
+        "omit_min": "0.002794448187511788",
+        "omit_max": "0.004697717095544912",
+        "p_raw": "0.023176043757242214",
+        "holm": "0.20858439381517993"
+      },
+      {
+        "pair": "binary_POOL-EXP",
+        "n": "156",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.0037004635370127734",
+        "low": "0.00015823927889759741",
+        "high": "0.007242687795127949",
+        "omit_min": "0.002398903303774732",
+        "omit_max": "0.004556420821762155",
+        "p_raw": "0.04153866503277581",
+        "holm": "0.27901547814513544"
+      },
+      {
+        "pair": "binary_POOL-market",
+        "n": "156",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.003167282039687578",
+        "low": "-0.011481383878136674",
+        "high": "0.01781594795751183",
+        "omit_min": "-0.0018405917656862604",
+        "omit_max": "0.006395299492941885",
+        "p_raw": "0.6550760811426831",
+        "holm": "1.0"
+      },
+      {
+        "pair": "three_POOL-EXP",
+        "n": "163",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.003538980788142898",
+        "low": "0.00018297329234635232",
+        "high": "0.0068949882839394435",
+        "omit_min": "0.002283462054896602",
+        "omit_max": "0.00432997618510931",
+        "p_raw": "0.03985935402073364",
+        "holm": "0.27901547814513544"
+      },
+      {
+        "pair": "binary_DECAY60-EXP",
+        "n": "156",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.0026965536201639375",
+        "low": "-0.0020560162778309682",
+        "high": "0.007449123518158843",
+        "omit_min": "0.0008785597191093251",
+        "omit_max": "0.003519952245541555",
+        "p_raw": "0.2487253267720791",
+        "holm": "1.0"
+      },
+      {
+        "pair": "binary_DECAY60-market",
+        "n": "156",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.0021633721228387424",
+        "low": "-0.012833072784727074",
+        "high": "0.017159817030404558",
+        "omit_min": "-0.0030684847907636223",
+        "omit_max": "0.004806881626507128",
+        "p_raw": "0.7653061139752048",
+        "holm": "1.0"
+      },
+      {
+        "pair": "three_DECAY60-EXP",
+        "n": "163",
+        "weeks": "19",
+        "fragile": "False",
+        "mean": "0.0026017124141072554",
+        "low": "-0.0019637926744514233",
+        "high": "0.007167217502665934",
+        "omit_min": "0.000846780282965214",
+        "omit_max": "0.003384574433512459",
+        "p_raw": "0.24674377995382982",
+        "holm": "1.0"
+      }
+    ]
+  },
+  "verified_push_profile": {
+    "six": {
+      "games": 68,
+      "pushes": 6,
+      "decay60_expected": 7.500501703370511
+    },
+    "seven": {
+      "games": 5,
+      "pushes": 1,
+      "decay60_expected": 0.9544972793403961
+    }
+  },
+  "interpretation": "On exact 6.0, conditional loss rises relative to the tie parent by 0.01066 prior, 0.01022 pooled and 0.00768 decay; all three also raise joint loss. Half-line gains do not offset the whole-line loss on the full panel. No reliable market outperformance after Holm. Grouped mean recency bias improvement is not proof of game-level model benefit. No new eligible forecasts, returns or release decision.",
+  "plan": {
+    "A3_11": "11/11 first publisher pairs frozen; Grade after official start and final checks with the just-verified pure research scorer. Neutral 50% baseline and later PuckCast sensitivity preserved.",
+    "A3_12": "December 29 native 0/11 at 03:29:45 CT, earliest starts 18 CT. Native remains 5/41 through Dec 28, four exact 6.5. Original Dec 15–16 and Dec 21 feature bytes outstanding, selected Dec 16 refresh16 edition pinned. Jan 17 and Feb 14 endpoints sealed. Dec 21 named IDs resolved.",
+    "A4": "Approval, exposure, timing and independent evaluation pending.",
+    "A5": "Dated original v0.1 registry, dispatch and timely forecast evidence pending."
+  },
+  "next": "Prioritize December 29 first complete same-line native receipts before their scheduled starts and recover original historical output artifacts when a new source appears. Carry the exact 6.0 matched historical result and leave the native outcomes sealed."
+}
