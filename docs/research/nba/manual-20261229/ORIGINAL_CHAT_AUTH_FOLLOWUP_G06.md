@@ -39,3 +39,8 @@ Researchgoalwaitingauthentication;separatelyauthorizednightlyjobenabled/unchange
 ## Environment status update during this continuation
 
 The selected execution environment subsequently reported **reconnecting**. No local command depended on it or was started in this auth-only continuation. Previously completed exact-byte recovery remains verified and is not reopened. The active source-access blocker is still pending browser authentication. Continue connected reporting without claiming a new executor recovery/failure or rerunning completed checks.
+
+
+## Subsequent offline status
+
+The environment then reported **offline** and browser-control tools became unavailable. No additional browser/login attempt or local command was made. The prior live observation still showed pending authentication; current browser connectivity must recover before another live check. The existing handoff was preserved earlier, not reissued. Completed source-byte recovery remains verified. This subsequent transport change supplies no new model result and does not reopen completed checks.
