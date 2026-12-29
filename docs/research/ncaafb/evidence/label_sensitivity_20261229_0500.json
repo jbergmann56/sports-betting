@@ -1,0 +1,102 @@
+{
+  "all": {
+    "changed_records": 123,
+    "delta": -0.0003118089602958509,
+    "descriptive_game_bootstrap_95": [
+      -0.0012037797307618305,
+      0.0005800383047744313
+    ],
+    "game_equal_Brier_old": 0.2516046026780358,
+    "game_equal_Brier_repaired": 0.25129279371773994,
+    "game_keys": 1736,
+    "records": 1895
+  },
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261229,
+  "cells": {
+    "early_2022": {
+      "changed_records": 0,
+      "delta": 0.0,
+      "descriptive_game_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "game_equal_Brier_old": 0.2516012091164723,
+      "game_equal_Brier_repaired": 0.2516012091164723,
+      "game_keys": 459,
+      "records": 473
+    },
+    "early_2024": {
+      "changed_records": 0,
+      "delta": 0.0,
+      "descriptive_game_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "game_equal_Brier_old": 0.24989273382565258,
+      "game_equal_Brier_repaired": 0.24989273382565258,
+      "game_keys": 298,
+      "records": 320
+    },
+    "late_2021": {
+      "changed_records": 2,
+      "delta": 0.00033398227031322463,
+      "descriptive_game_bootstrap_95": [
+        0.0,
+        0.0008767606141057601
+      ],
+      "game_equal_Brier_old": 0.25739251715290035,
+      "game_equal_Brier_repaired": 0.2577264994232136,
+      "game_keys": 327,
+      "records": 327
+    },
+    "late_2022": {
+      "changed_records": 0,
+      "delta": 0.0,
+      "descriptive_game_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "game_equal_Brier_old": 0.25033436267540954,
+      "game_equal_Brier_repaired": 0.25033436267540954,
+      "game_keys": 283,
+      "records": 367
+    },
+    "late_2024": {
+      "changed_records": 121,
+      "delta": -0.0017629066597995167,
+      "descriptive_game_bootstrap_95": [
+        -0.0059841554818334435,
+        0.0024598451745338743
+      ],
+      "game_equal_Brier_old": 0.2488363762558958,
+      "game_equal_Brier_repaired": 0.24707346959609627,
+      "game_keys": 369,
+      "records": 408
+    }
+  },
+  "counts": {
+    "ambiguous_or_missing_price": 11,
+    "distinct_forecasts": 1939,
+    "included": 1895,
+    "push_excluded": 32,
+    "unlinked": 1
+  },
+  "interpretation": "Selected-side scalar verified by archived line/EV/price identity; no calibrated-probability or pregame certification",
+  "outcome_tiers_before_metric_exclusions": {
+    "October_audit": 13,
+    "fixture_overlay": 68,
+    "later_master": 52,
+    "primary_original_line": 1,
+    "saved_event_pool": 128,
+    "stored_original_scores": 1676
+  },
+  "sha256": {
+    "FINAL_EARLY_PROSPECTIVE_AUDIT.csv": "c8905134b2e0f281f56b3682b0ff5ea6bae12175f4aa61ec89d021ee0a4c760b",
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_DB_CLEAN_2025_SCORES_UPDATED.csv": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224",
+    "NCAAFB_DB_MASTER_FINAL_AUDITED_2026.csv": "608decd9dd5a10bb8030d18acdeac5b19d0099b574f5186818738e9d2af8bbe0",
+    "NCAAFB_HISTORICAL_FIXTURE_RECONCILIATION_20261118.zip": "285871d69b705dfeabc0e49779844887e36d520ae55084f5752a3c5c8cf1972e",
+    "NCAAFB_LATE_SEASON_CALIBRATION_RECONCILIATION_20261023.zip": "08f99bc2072fbece611586d3cd6aec35371fa80ec40ef943b5d3fee6a065f368"
+  }
+}
