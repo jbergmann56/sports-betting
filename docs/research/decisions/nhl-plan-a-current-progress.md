@@ -2,6 +2,27 @@
 
 **December 28, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
+**December 28, 11:01 p.m. Central · Price-specific totals.** All 360 archived conditional Over and push probabilities reproduced. Four of ten exact price matches pass team timing, and all four lack dated forecast receipts. The original archive has zero paired totals in 2023–24. Keep the mixed-source Seattle–Vegas repair out of training. [Results and sources](2026-12-29-nhl-price-totals-replay.md)
+
+**Latest prospective check · December 28, 10:54 p.m. Central.** All 11 December 29 games remain pregame. The live NHL catalogs again yielded zero matching runs or scores. MomentumNHL still showed seven December 28 cards. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+
+**Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
+
+**Night to date · December 28–29.** Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times. Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
+
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. The v0.1 replay stays blocked.
+
+| Workstream | Progress | Next step |
+|---|---|---|
+| Historical results and prices | Audited 1,086 missing fields across 1,009 pre-2023 games. Recovered 30 complete market dates covering 168 games and 504 two-sided ML/PL/OU markets across 2022–25. | Fill original gaps only when the source identifies the exact field and quote. |
+| Individual game models | Five verified pairs, all on Dec 21. The Dec 26 closeout added zero across 11 games. This includes the four requested games. Day-0 beat Week 8 on all five puck-line forecasts. MomentumNHL had the lowest mean moneyline Brier error that date. | Enroll additional dates. Evaluate V15 versus Day-0 after the Jan 17 window closes. Continue season weighting, recency and external comparisons on verified data. |
+| Grand Salami | Reconciled ten V14 example slates against 75 official finals. On eight archived direct totals the model closest to market differed by season. | Verify aggregate settlement rules and test spread, ML and totals distributions on independent dates. |
+| Frozen registry and segment discovery | **Blocked.** The original dated v0.1 definitions and dispatch order are missing. On 23 complete dates passing both timing screens, 256 historical contracts match the structural target, but forecast issuance at the quote remains unverified. | Recover original rules and eligible forecasts, replay unchanged, then run Champion-independent discovery with chronological holdout, calibration against market, game/date clustering and multiple-testing controls. Assign A/B+/B/Lean/Pass research tiers only after validation. |
+| Adjusted Kelly | V13 describes the joint method. Original uncertainty inputs, dependence assumptions and a numerical reference solution remain unverified. | Recover and replay the approved method, then test out-of-sample log growth and drawdowns before sizing certification. |
+| Release governance | Frozen releases and original authorizations preserved. No promotion or production change. | Version any statistical modification separately and hand off only after chronological validation and approval. |
+
+## Supporting analyses
+
 **December 28, 10:55 p.m. Central · Structural totals.** All 4,198 historical Over 6.5 probabilities reproduced without league strength. For the structural model alone, 78 totals pass the team timing screen. For comparison with both challengers, 64 also pass league timing. That gives 357 structural candidates and 343 shared candidates across markets. Original issuance remains unverified. [Model replay and evidence](2026-12-29-nhl-structural-totals-replay.md)
 
 **December 28, 10:50 p.m. Central · League-wide timing.** The original strength calculation included unfinished league games on 31 additional boards. After both checks, 343 of 409 previously matched contracts remain candidates (175 ML, 104 PL, 64 OU). Of 30 complete dates, 23 clear both checks across every game. Forecast issuance is still unverified. [Results, timing evidence and replay](2026-12-29-nhl-league-srs-clock.md) · [Research roadmap](../ROADMAP.md)
@@ -14,30 +35,13 @@
 
 **December 28 overnight · Evidence package.** Published the consolidated v3 evidence package and verified eight underlying ledger hashes and counts. [Current research package](nhl-plan-a-research-package-v3.md).
 
-**Night to date · December 28–29.** Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times. Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
-
-**Latest prospective check · December 28, 10:54 p.m. Central.** All 11 December 29 games remain pregame. The live NHL catalogs again yielded zero matching runs or scores. MomentumNHL still showed seven December 28 cards. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
-
 **Historical market ledger.** One six-sided bookmaker board is available for each of 218 games. All 1,308 sides were replayed against 35 raw responses. The ledger preserves separate complete-date and per-game cutoffs. [Data and reproduction](2026-12-29-nhl-selected-game-boards.md).
 
 **Registry recovery.** A dated October 6 delivery identifies the 12-row challenger registry more than 12 hours before the October 7 composite proposal. The full v0.1 dispatch remains missing. [Delivery chronology](2026-12-29-nhl-october-registry-delivery.md).
 
 **Historical initialization.** All 32 early-season team strength ratings reproduce from 1,312 prior-season games. Across 628 team/game observations the largest discrepancy was below 0.000000001 goals. The four price-match candidates still lack issuance receipts. [Replay and ledger](2026-12-29-nhl-early-season-srs-replay.md).
 
-**Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
-
 **December 26 closeout.** All 11 games are final. No native pregame pair was verified for this date. PuckCast favored the winner in 8/11 games. Mean home-win Brier was 0.22071 versus 0.25000 for a fixed 50% forecast. Mean natural log loss was 0.63197 versus 0.69315. [Run analysis and per-game evidence](2026-12-28-nhl-dec26-forecast-review.md)
-
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. The v0.1 replay stays blocked.
-
-| Workstream | Progress | Next step |
-|---|---|---|
-| Historical results and prices | Audited 1,086 missing fields across 1,009 pre-2023 games. Recovered 30 complete market dates covering 168 games and 504 two-sided ML/PL/OU markets across 2022–25. | Fill original gaps only when the source identifies the exact field and quote. |
-| Individual game models | Five verified pairs, all on Dec 21. The Dec 26 closeout added zero across 11 games. This includes the four requested games. Day-0 beat Week 8 on all five puck-line forecasts. MomentumNHL had the lowest mean moneyline Brier error that date. | Enroll additional dates. Evaluate V15 versus Day-0 after the Jan 17 window closes. Continue season weighting, recency and external comparisons on verified data. |
-| Grand Salami | Reconciled ten V14 example slates against 75 official finals. On eight archived direct totals the model closest to market differed by season. | Verify aggregate settlement rules and test spread, ML and totals distributions on independent dates. |
-| Frozen registry and segment discovery | **Blocked.** The original dated v0.1 definitions and dispatch order are missing. On 23 complete dates passing both timing screens, 256 historical contracts match the structural target, but forecast issuance at the quote remains unverified. | Recover original rules and eligible forecasts, replay unchanged, then run Champion-independent discovery with chronological holdout, calibration against market, game/date clustering and multiple-testing controls. Assign A/B+/B/Lean/Pass research tiers only after validation. |
-| Adjusted Kelly | V13 describes the joint method. Original uncertainty inputs, dependence assumptions and a numerical reference solution remain unverified. | Recover and replay the approved method, then test out-of-sample log growth and drawdowns before sizing certification. |
-| Release governance | Frozen releases and original authorizations preserved. No promotion or production change. | Version any statistical modification separately and hand off only after chronological validation and approval. |
 
 **Latest source check:** Local SQLite contains seven V11 research registrations beyond the shared snapshot. They cover Dec 14–18 and include superseded editions. They added zero verified Dec 22/26 Day-0/V15 pairs. The next V11 audit is to establish which editions were delivered before play.
 

@@ -92,12 +92,11 @@ def training_frame(raw, weeks):
     return records
 
 
-def total_forecasts(features, goals, seasons):
+def total_parameters(features, goals, seasons):
     """Standardized ridge with unpenalized intercept and prior-fold calibration."""
     raw = np.full(len(goals), np.nan)
     mean = np.full(len(goals), np.nan)
-    anchor = np.full(len(goals), np.nan)
-    edges = np.arange(42) - 0.5
+    sd = np.full(len(goals), np.nan)
     for year in range(2021, 2026):
         train = seasons < year
         test = seasons == year
@@ -114,10 +113,30 @@ def total_forecasts(features, goals, seasons):
             old = train & (seasons >= 2021)
             errors = goals[old] - raw[old]
         mean[test] = np.maximum(.1, raw[test] + errors.mean())
-        cdf = ndtr((edges - mean[test, None]) / errors.std(ddof=1))
-        masses = np.maximum(np.diff(cdf, axis=1), 1e-15)
-        anchor[test] = masses[:, 7:].sum(axis=1) / masses.sum(axis=1)
+        sd[test] = errors.std(ddof=1)
+    return mean, sd
+
+
+def total_forecasts(features, goals, seasons):
+    mean, sd = total_parameters(features, goals, seasons)
+    edges = np.arange(42) - 0.5
+    cdf = ndtr((edges - mean[:, None]) / sd[:, None])
+    masses = np.maximum(np.diff(cdf, axis=1), 1e-15)
+    anchor = masses[:, 7:].sum(axis=1) / masses.sum(axis=1)
     return mean, anchor
+
+
+def residual_adjustment(errors, fields):
+    """Rebuild the frozen hierarchical shrinkage and minimum-cell fallback."""
+    parent = shift = 0.
+    count = 0
+    for depth in range(len(fields) + 1):
+        values = errors.get(fields[:depth], ())
+        n = len(values)
+        parent = (sum(values) + 100 * parent) / (n + 100)
+        if n >= 50:
+            count, shift = n, parent
+    return count, shift
 
 
 def replay(package):
@@ -136,13 +155,7 @@ def replay(package):
             for key in ((), (phases[i],), (phases[i], bands[i])):
                 errors[key].append(float(goals[i] >= 7) - anchors[i])
         for i in np.flatnonzero(seasons == year):
-            parent = shift = 0.
-            count = 0
-            for key in ((), (phases[i],), (phases[i], bands[i])):
-                n = len(errors[key])
-                parent = (sum(errors[key]) + 100 * parent) / (n + 100)
-                if n >= 50:
-                    count, shift = n, parent
+            count, shift = residual_adjustment(errors, (phases[i], bands[i]))
             row = saved[ids[i]]
             assert row["phase"] == phases[i] and int(row["champion_evidence_n"]) == count
             assert int(row["prediction_fit_through_season"]) == year - 1
