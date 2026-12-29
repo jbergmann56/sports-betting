@@ -29,6 +29,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **2024-25 ML replication.** None of four pairings reproduced the week 8 reversal across 1,312 games. OffsetLinear recorded the lowest average loss in both phases. All eight paired intervals included zero. [Replication results](2026-12-29-nhl-ml-replication-results.md) · [Source selection audit protocol](2026-12-29-nhl-ml-source-mix-protocol.md)
+
 - **Moneylines on identical games.** The no-vig market had the lowest full-season loss on 1,310 regular games in 2023-24. No reliable V3 versus Day-0 difference. [Results and book sensitivity](2026-12-29-nhl-common-ml-results.md) · [Historical replication protocol](2026-12-29-nhl-ml-replication-protocol.md)
 
 - **Day-0 training history.** The expanded fit slightly lowered loss across all three markets. All three paired intervals included zero and the totals comparison changed direction without one disputed line. [Matched histories](2026-12-29-nhl-day0-training-window-results.md) · [Day-0 versus V3 protocol](2026-12-29-nhl-common-ml-protocol.md)
