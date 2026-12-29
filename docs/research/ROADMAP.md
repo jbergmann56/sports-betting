@@ -429,3 +429,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Seasonal Day-0 calibration](decisions/2026-12-29-nhl-day0-seasonal-results.md) found no reliable improvement in five tests. Next [match the calibration history for the market](decisions/2026-12-29-nhl-day0-market-control-protocol.md). No app or probability change.
 
 [Weekly market calibration matched Day-0 within .000030 log loss](decisions/2026-12-29-nhl-day0-market-control-results.md). No reliable advantage. Reconciled the five-year URL inventory. Next [unify the Week 8 scoring definitions](decisions/2026-12-29-nhl-week8-editions-protocol.md) for retrospective comparison only.
+
+[Week 8 comparison](decisions/2026-12-29-nhl-week8-editions-results.md) reconciled 63 games across two weeks. No promotion. Next [compare three matched totals forecasts](decisions/2026-12-29-nhl-december-three-model-protocol.md).

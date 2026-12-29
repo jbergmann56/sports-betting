@@ -215,3 +215,7 @@ Rechecked the cleanup (25 turns), progress (2), archived NHL Model (27) and NHL 
 ## December 29, matched market calibration
 
 Revisited cleanup (25 turns), progress (2), archived NHL Model (27) and NHL Bet Model Old (24). The October cleanup names a no-vig market reference for that historical ML edition. The progress handoff separates observations from wagers. Neither changes the current release designation. [Applied the same calibration calendar](2026-12-29-nhl-day0-market-control-results.md) to the historical V13 no-vig market without feeding Day-0 estimates into the market fit. Preserved the historical roles and excluded the prospective sample.
+
+## December 29, Week 8 edition audit
+
+Reopened the Gambling cleanup and progress histories (25 and 2 turns), the archived NHL Model (27) and NHL Bet Model Old (24). The October direct ML V3 cleanup records identify the legacy segmented challenger. The archived Grand Salami SRS comparison concerns a separate aggregate study. The older composite proposals still lack complete interval and dispatch definitions. For the [December comparison](2026-12-29-nhl-week8-editions-results.md), verified the legacy designation against native package 88002c603be3a74feb3b0f3e3d5b1fa891a0a45b7c369ee72a8ddb347c19f3e0 and Day-0 audit hash ae1f9c5bf3b26deb5b421a235c14bbb28a259429edfa198db422f05265107579. These previously inspected December 2026 samples remain retrospective. Saved Bovada terms cannot establish original quote timing.

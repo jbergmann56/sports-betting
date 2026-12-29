@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Week 8 and Day-0, 63 unique games](2026-12-29-nhl-week8-editions-results.md). All 15 overlapping games matched by official ID. The four December 16 games had revised inputs. The second week's puck-line ranking changed and one total became a push. No promotion.
+
 [Market calibration control and five-year URL audit](2026-12-29-nhl-day0-market-control-results.md). Weekly Day-0 loss was .657366 against .657336 for the weekly market control. Neither seasonal approach showed reliable incremental accuracy. Matched all 64 response records and accounted for 1,221 URL exclusions.
 
 [Seasonal calibration of Day-0 moneylines](2026-12-29-nhl-day0-seasonal-results.md). In 2,622 historical games, weekly updates reduced loss by .000467 versus prior-only calibration (Holm p = .478) and .000105 versus the historical market (Holm p = 1). No reliable improvement. No promotion.
