@@ -43,7 +43,9 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
-- **Training duration.** [Three seasonal window tests across 536 dates and 3,911 games](2026-12-29-nhl-gs-window-results.md). The two-year fit reproduces V13. No adjusted advantage for either duration. [V11 snapshot audit](2026-12-29-nhl-v11-selection.md) verifies the earlier 35-game comparison against full exports and four aggregate boards. [Next contract checks](2026-12-29-nhl-v11-gs-contract-protocol.md).
+- **Grand Salami reproduction.** [Verified the archived editions and reproduced four boards](2026-12-29-nhl-v11-boards.md). All 125 margin cells agree with the two-season reconstruction. No authenticated quote clock or original empirical total distribution. The registry search now covers 479 files. [Next V15 feature checks](2026-12-29-nhl-v11-feature-protocol.md).
+
+- **Training duration.** [Three seasonal window tests across 536 dates and 3,911 games](2026-12-29-nhl-gs-window-results.md). The two-year fit reproduces V13. No adjusted advantage for either duration. [V11 snapshot audit](2026-12-29-nhl-v11-selection.md) verifies the earlier 35-game comparison against full exports and four aggregate boards. [Contract verification design](2026-12-29-nhl-v11-gs-contract-protocol.md).
 
 - **Grand Salami historical comparison.** [Earlier test, cutoff review and three workbook revisions](2026-12-29-nhl-gs-earlier-results.md). Grouping beat pooled in two of four seasons after adjustment within each study. No reliable improvement over V13. [Training window design](2026-12-29-nhl-gs-window-protocol.md).
 

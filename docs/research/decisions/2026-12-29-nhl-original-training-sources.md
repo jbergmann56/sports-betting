@@ -169,3 +169,7 @@ Rechecked Gambling's Cleanup NHL Dataset Modeling and Continue NHL Model Progres
 ## December 29, training windows and archived snapshots
 
 Rechecked Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling and the separately archived NHL Model. [The two-year reproduction](2026-12-29-nhl-gs-window-results.md) keeps the earlier development labels, already inspected 2025 holdout and source changes explicit. [All five V11 individual snapshots from December 14-18](2026-12-29-nhl-v11-selection.md) contain only a selected subset. For comparable historical coverage use the original full per-model exports, verified by run, stage and digest. Repeated checkpoints do not add independent dates. The pasted GS boards remain unauthenticated.
+
+## December 29, archived training and transfer receipts
+
+Consulted Gambling's Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model. Matched [2,621 V3 observations and all five V11 margin groups](2026-12-29-nhl-v11-boards.md) with the V13 reconstruction using pinned runtime provenance. Keep the reconstructed margin and independent Poisson sum distinct from original empirical totals authority. The R4 transfers on December 23 identify the directory saved on December 14 and the December 16 and 17 refreshes. The summaries provide no bookmaker observation timestamp. No additional pregame eligibility follows.
