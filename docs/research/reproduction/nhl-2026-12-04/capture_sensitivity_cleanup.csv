@@ -1,0 +1,15 @@
+season,role,market,cleanup_source,cleanup_snapshot,sensitivity,contracts,cleanup_price_used
+2023-24,development,ML,SportsbookReview dated multi-book page,historical_latest_pregame_consistent,matched,2,0
+2023-24,development,ML,SportsbookReview dated multi-book page,historical_latest_pregame_consistent,no_pair,71,0
+2023-24,development,OU,UNAVAILABLE,UNAVAILABLE,matched,2,0
+2023-24,development,OU,UNAVAILABLE,UNAVAILABLE,no_pair,39,0
+2023-24,development,PL,UNAVAILABLE,UNAVAILABLE,matched,1,0
+2023-24,development,PL,UNAVAILABLE,UNAVAILABLE,no_pair,40,0
+2024-25,holdout_2025,ML,SportsbookReview dated multi-book page,historical_latest_pregame_consistent,matched,21,0
+2024-25,holdout_2025,ML,SportsbookReview dated multi-book page,historical_latest_pregame_consistent,no_pair,66,0
+2024-25,holdout_2025,ML,SportsbookReview dated multi-book page,opening_fallback,no_pair,3,0
+2024-25,holdout_2025,OU,UNAVAILABLE,UNAVAILABLE,matched,2,0
+2024-25,holdout_2025,OU,UNAVAILABLE,UNAVAILABLE,no_pair,18,0
+2024-25,holdout_2025,OU,Workbook,capture_time_unknown,matched,7,0
+2024-25,holdout_2025,PL,UNAVAILABLE,UNAVAILABLE,matched,10,0
+2024-25,holdout_2025,PL,UNAVAILABLE,UNAVAILABLE,no_pair,44,0

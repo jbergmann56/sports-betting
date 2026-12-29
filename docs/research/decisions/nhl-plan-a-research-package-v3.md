@@ -37,7 +37,9 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
-- **Original Bovada comparison.** [Three variants on 326 matched contracts](2026-12-29-nhl-anchor-market-results.md) produced no reliable gain over market. The holdout had already been inspected and only 6-8 linked groups per market qualified. Next [check earlier captures of unchanged contracts](2026-12-29-nhl-capture-sensitivity-protocol.md).
+- **Capture time and original training data.** [Reconciled all 326 contracts across 174 games with the Gambling master and compared 45 repeated contracts](2026-12-29-nhl-capture-sensitivity-results.md). The 2024-25 moneyline result on 21 games reversed with capture time. All three linked-group omissions eliminated the reversal. Keep the original price selection and forecast authority.
+
+- **Original Bovada comparison.** [Three variants on 326 matched contracts](2026-12-29-nhl-anchor-market-results.md) produced no reliable gain over market. The holdout had already been inspected and only 6-8 linked groups per market qualified. See the [earlier capture protocol](2026-12-29-nhl-capture-sensitivity-protocol.md).
 
 - **Seasonal calibration.** [Neither adjustment produced a reliable improvement](2026-12-29-nhl-anchor-season-results.md). [Shared captures](2026-12-29-nhl-edition-blocks.md) connect 27 historical game weeks into 24 groups across the full archive. All 326 comparisons cleared the additional timing screen. See the [fixed market comparison protocol](2026-12-29-nhl-anchor-market-protocol.md).
 
