@@ -229,6 +229,8 @@ Exceptions (disclosed, none breaks the dashboard rule):
 
 ## NBA intraday refresh (2026-12-18)
 
+From 12/29 the intraday run also records sealed slates and relinks when the link run is stale (`cli._refresh_links`, the morning step), before it scores. The Tuesday Bovada import lands after the 7:00 run, so the 4:30 PM sheet then shows cash through the new export instead of `RELINK_REQUIRED`. Never fatal; the result is in the run report as `links_rc`.
+
 Register from the operational checkout with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install_nba_intraday.ps1`.
 The separate **Gambling NBA intraday** task runs daily at 4:30 PM Central time during the regular season (noon and 5 PM until 2026-12-22) in the
 signed-in Windows session. It requests wake, skips missed slots and ignores overlapping

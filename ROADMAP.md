@@ -1660,3 +1660,5 @@ Merges `sport/nhl` (`796e036`, includes `feature/nhl-pasted-betsheet` `993a57a`)
   - Grand Salami accepts pregame status `U`. Board check in certification.
   - Results: Dec 22 (198/37) and Dec 17 against ChatGPT (150/26), exact on identical inputs.
 - 2026-12-26 NHL intake: alternate-ladder warnings no longer reject every game, and the Grand Salami rule is read from the event notes. The real 4:30 PM capture replays to 11 games, 204 rows, 35 positive, board VERIFIED. Tests: capture intake and Grand Salami 18 OK.
+
+- 2026-12-28: NBA intraday (4:30 PM) relinks before scoring, as the morning run does, so import-day sheets show current cash. `tests.test_nba_intraday`, `tests.test_cli_morning` 34 OK.
