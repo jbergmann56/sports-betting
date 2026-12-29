@@ -1144,3 +1144,4 @@ No model role, tier, probability, sizing, recorded score or P&L changed. Details
 - [x] Match structural forecast contracts to 50 partial-date NHL games and verify both team history clocks. [Audit](docs/research/decisions/2026-12-29-nhl-partial-date-forecast-contracts.md).
 - [x] Audit all 56 partial-date structural line mismatches for price-specific NHL forecasts and original timing evidence. [Results](docs/research/decisions/2026-12-29-nhl-partial-date-price-tracks.md).
 - [x] Complete structural contract and history-clock coverage for all 218 recovered NHL games. [Reconciliation](docs/research/decisions/2026-12-29-nhl-five-excluded-date-contracts.md).
+- [x] Reconcile all 28 price-specific forecasts to selected historical NHL quotes and isolate four time-evidence leads. [Audit](docs/research/decisions/2026-12-29-nhl-all-price-track-reconciliation.md).
