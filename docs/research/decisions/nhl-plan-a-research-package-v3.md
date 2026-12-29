@@ -17,6 +17,8 @@ All 1,009 pre-2023 gap-game finals match the official club schedules. The origin
 
 The [expanded snapshot inventory](2026-12-29-nhl-alternate-bovada-editions.md) supplements this selection. Across 39 original responses, it contains 264 snapshots of the same 218 games, including 32 newly indexed alternatives. Twenty games have an exact original workbook total and price pair somewhere in the archive. Twelve clear timing checks. All twelve lack verified forecast issuance. Preserve the original ten selected matches and four selected timing passes separately. No eligible replay games were added.
 
+[Official schedule and capture audit](2026-12-29-nhl-club-clock.md) reconciled 4,198 games and 678 dates. A separate same-response cohort contains 168 games across the same 30 dates. It differs from the original selection on Colorado at Utah, December 27, 2024. Use the documented edition for each analysis. No new games or eligible segment forecasts.
+
 ## Frozen replay and segments
 
 The [moneyline and puck-line comparison](2026-12-29-nhl-ml-pl-editions-replay.md) reproduced 8,396 structural and 650 price-specific forecasts from the original archive. The V3 dataset changed 317 existing ML price pairs. Reproduce its archived book selections with the original floating-point rule. Exact tie resolution changes 818 selections. No V3 addition closes the original 2023–24 price-forecast gap.
@@ -28,6 +30,8 @@ Of 654 historical game-market targets, 436 match the structural forecast side an
 The October 6 release covers a different challenger registry. October 7 chat text documents two prospective composites, but the full dated definitions, endpoint and missing-input conventions, and dispatch order remain unavailable. No original v0.1 replay has been verified. After recovery, replay unchanged first. Only then apply the predeclared Champion-independent discovery protocol, chronological holdout, market-relative calibration, physical-game and calendar-block clustering, multiple-testing controls and A/B+/B/Lean/Pass research tiers. Historical quote availability alone authorizes none of those tiers. [Registry delivery chronology](2026-12-29-nhl-october-registry-delivery.md) · [Validation design](2026-11-28-nhl-history-and-segment-readiness.md)
 
 ## Independent modeling evidence and next decisions
+
+- **V13 margin errors.** [Checked 5,563 game pairs on 178 dates](2026-12-29-nhl-gs-dependence-results.md). All three intervals included zero. No bias or dependence adjustment. [Price-source sensitivity protocol](2026-12-29-nhl-gs-bovada-protocol.md)
 
 - **V13 Grand Salami.** [Reconstructed the margin distribution on 178 dates](2026-12-29-nhl-gs-margin-results.md) and verified both clubs for every training and evaluation game. Ranked loss was 3.570 versus 3.621 pooled. All three adjusted p-values exceeded .40. Market timing remains unverified. [Bias and dependence protocol](2026-12-29-nhl-gs-dependence-protocol.md)
 

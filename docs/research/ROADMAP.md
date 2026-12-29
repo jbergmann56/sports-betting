@@ -295,3 +295,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verify 2,622 ML source selections and standardize book shares](decisions/2026-12-29-nhl-ml-source-mix-results.md) and [predeclare V13 Grand Salami margin validation](decisions/2026-12-29-nhl-gs-margin-protocol.md).
 
 [Evaluate reconstructed V13 Grand Salami margin distributions over 178 dates](decisions/2026-12-29-nhl-gs-margin-results.md) and [predeclare the residual dependence audit](decisions/2026-12-29-nhl-gs-dependence-protocol.md).
+
+[Check V13 home margin bias and shared errors](decisions/2026-12-29-nhl-gs-dependence-results.md), [verify 678 official dates against captured ML, PL and totals](decisions/2026-12-29-nhl-club-clock.md) and [specify the 13-date input comparison](decisions/2026-12-29-nhl-gs-bovada-protocol.md).
