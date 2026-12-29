@@ -357,3 +357,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verify November archived moneylines and Week 8 feature dates](decisions/2026-12-29-nhl-november-benchmark.md) under the [three-date audit protocol](decisions/2026-12-29-nhl-november-benchmark-protocol.md).
 
 [Recover V15 exports from verified November receipts](decisions/2026-12-29-nhl-direct-v15.md) under the [direct totals protocol](decisions/2026-12-29-nhl-direct-v15-protocol.md) and [fix the matched Day-0 comparison](decisions/2026-12-29-nhl-direct-day0-protocol.md).
+
+[Compare Day-0 with V15 on 20 verified historical boards](decisions/2026-12-29-nhl-direct-day0.md), verify the cumulative November evidence manifest and [define earlier November checks](decisions/2026-12-29-nhl-earlier-november-protocol.md).

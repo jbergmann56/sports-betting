@@ -71,3 +71,7 @@ Rechecked the three training sources listed above. [Benchmark reconstruction](20
 ## November direct capture evidence
 
 The three source conversations above were rechecked. [Direct V15 audit](2026-12-29-nhl-direct-v15.md) links three sets of scoring files in Gambling/score_tests to the three private workbooks and original full event feeds. The earlier 120 market sides are already counted. The standalone records supply 40 V15 scores with no verified paired issuance. [NHL Betsheet](https://chatgpt.com/c/6b05996f-a1a0-83ea-b06e-020aac2d9bf4) items 0051dbff and 2972a689 document the two November 24 chat boards and subsequent replay. Keep the archived reference board separate.
+
+## Matched November Day-0 comparison
+
+The three historical source threads above were checked again. [Matched comparison](2026-12-29-nhl-direct-day0.md) verified 22 archived Day-0 groups from 20,470 quote rows through 2025. Its November 2026 reconstructions are distinct from the 218 earlier games, 204 of which were in rollout training. The separate historical PuckCast benchmark contains 19 of these same 20 November games. Do not aggregate these counts as independent evidence.

@@ -1,0 +1,224 @@
+{
+  "base": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+  "directory": "docs/research/reproduction/nhl-2026-12-04",
+  "normalization": "LF",
+  "scope": "Additional analytical CSV outputs since 37f7dd3 through 5e94b8f and the matched Day-0 comparison. Excludes watch files. Cohorts overlap. Do not sum game or side counts.",
+  "parents": {
+    "2026-12-29-nhl-package-v3-ledger-pins.json": "2b44c3ef2eae389cc53a0e3f3eb17b774d2195caf3693f39ac475832f26bacde",
+    "2026-12-29-nhl-package-v3-seasonal-pins.json": "007652daebab0542f30ae068d62e3006127ae153d0d9de1e52488a2e25058a97"
+  },
+  "files": {
+    "anchor_market_bands.csv": {
+      "rows": 54,
+      "sha256": "716a18b322980239b73bdeb196ca8b447e19a51425338da13614aa87496be565"
+    },
+    "anchor_market_pairs.csv": {
+      "rows": 326,
+      "sha256": "79b2cf2195be4d63db9059fd9b5711ac36a136b6863b4018a50c34f2ac8cb419"
+    },
+    "anchor_market_summary.csv": {
+      "rows": 24,
+      "sha256": "0171c6d02940e52b9850235f5dbe2137d0a0e2851df7237b4985feb16f270f78"
+    },
+    "anchor_market_tests.csv": {
+      "rows": 9,
+      "sha256": "705dc346675a16c34700bb15ae482b6afa948550c0576244efacd487ed282555"
+    },
+    "capture_sensitivity_cleanup.csv": {
+      "rows": 14,
+      "sha256": "c9c406eb9155c6f98699092ea4b5ca89dedc2d1287b197fdd524782c807600ca"
+    },
+    "capture_sensitivity_decisions.csv": {
+      "rows": 138,
+      "sha256": "1ddb8311ed36e89b88b4e5eda975368cfc77ec51c449d98b3f9d7328db0ddbcb"
+    },
+    "capture_sensitivity_inventory.csv": {
+      "rows": 9,
+      "sha256": "6a8e98df99b8b4648ad362cef4e0581690b9f04ac8f36581c4243a6fab0b20b6"
+    },
+    "capture_sensitivity_lock.csv": {
+      "rows": 45,
+      "sha256": "6c90c15fc0b6f5995212f19f9e9b0676613775d6490eb38d33df8f1d4e5053a6"
+    },
+    "capture_sensitivity_pairs.csv": {
+      "rows": 45,
+      "sha256": "31f603eeb2c4b150d1a6de1793f92f3a88e67efa6ca9fb2b714872f8bf6f82e6"
+    },
+    "capture_sensitivity_summary.csv": {
+      "rows": 6,
+      "sha256": "2b05c9784d885d9fbf08fd5effbd2532114d4a2c10ac3d180d4b1680add3b05d"
+    },
+    "champion_registry_lineage_exceptions.csv": {
+      "rows": 2,
+      "sha256": "a1336ec768656f5f4d333791c6a3988dbfd6cfca5351a5ebe6dd568df61170a2"
+    },
+    "champion_registry_lineage_levels.csv": {
+      "rows": 16,
+      "sha256": "e9fdda9979abb0ffad38f00883e9d0b08b9e054b884a0c22b251b768fccb285c"
+    },
+    "champion_registry_lineage_matches.csv": {
+      "rows": 12,
+      "sha256": "f057a3ff1fedc8234c1244c1ce47ded698a8053ee69dd353c82746f1b02a0612"
+    },
+    "champion_registry_lineage_summary.csv": {
+      "rows": 6,
+      "sha256": "70c07afade329e3f4f94cda9bbcb2ad62b3ab71fe20d2ffe51a88ebb1f37ab83"
+    },
+    "day0_overlap_context.csv": {
+      "rows": 6,
+      "sha256": "a9a9f1edee3491e69c69e386c5d38a68d9902e6fef6ba7596f60ced7f0689a25"
+    },
+    "day0_overlap_observations.csv": {
+      "rows": 792,
+      "sha256": "3822c4e60f4602dd1289abdc615ffc6e4460a67a8f2d6dbd5a5c312613f51a90"
+    },
+    "day0_overlap_summary.csv": {
+      "rows": 15,
+      "sha256": "84a2f8e87068e2bb02d6c09864ca054f8faae97f8becab4d50c6bfef551b444f"
+    },
+    "direct_day0_games.csv": {
+      "rows": 60,
+      "sha256": "d50b20d978d63dab86218146fa05c968eea114d151b14ef1dde77a3e450f4b5a"
+    },
+    "direct_day0_metrics.csv": {
+      "rows": 35,
+      "sha256": "7a0cce00bd1debe10fb23b67718feffc2dd7f1713bf33e1caa35ec185a5d2fa9"
+    },
+    "direct_v15_coupons.csv": {
+      "rows": 90,
+      "sha256": "a516d991e0d2b602a892d31a9c3b9d28e25e1dfc2860097e29c055e847310557"
+    },
+    "direct_v15_games.csv": {
+      "rows": 20,
+      "sha256": "0cc8023fccc741e4d43b1fc6f5bb90d7935803b7d2bcc37cfff2095e9bd9cb3d"
+    },
+    "direct_v15_metrics.csv": {
+      "rows": 10,
+      "sha256": "003878b9187984ab6260b6f3e53d312656af64bb87ff433426396c4986d199bd"
+    },
+    "direct_v15_sources_verified.csv": {
+      "rows": 3,
+      "sha256": "f767609706db69a992b9152b89a09bede134f4f4942d409941a482b1bd748390"
+    },
+    "integer_totals_bins.csv": {
+      "rows": 48,
+      "sha256": "b59cb98e77269f1f6d8a68b6081b0b64db258a8b1793a535c7ee3ad3d5f2e8ba"
+    },
+    "integer_totals_fits.csv": {
+      "rows": 3,
+      "sha256": "baab9442ff6451a8d93dea6db233e027e5c87a7dbbdeedfd27be82814961f9c8"
+    },
+    "integer_totals_metrics.csv": {
+      "rows": 16,
+      "sha256": "e7d708fd5d4a07e218c9e49379f5f9e4dd10a36a5e18bfb6e9a2d077184ac452"
+    },
+    "integer_totals_predictions.csv": {
+      "rows": 175,
+      "sha256": "b338a4ed46af240218b232349fd7cdfa5295d8acb6542abc520804baa2c25565"
+    },
+    "integer_totals_pushes.csv": {
+      "rows": 24,
+      "sha256": "11f4080cc79a79b46f505778e082c2f080de9ed6f87f34de15f4079e612eafb9"
+    },
+    "integer_totals_tests.csv": {
+      "rows": 7,
+      "sha256": "26958a001e558895da8c5932b908403860be53ba1be59f9636080842868989bc"
+    },
+    "ml_book_identity_captures.csv": {
+      "rows": 264,
+      "sha256": "872b8ab8411530fbd864213d86c0644245d023293d7b2814492f3c047fd6d4b9"
+    },
+    "ml_book_identity_equal.csv": {
+      "rows": 135,
+      "sha256": "f3d019a6decb9f5aa0f8ecbcd753479cb498e8ad0cf6309cd1e6fae1a6eeb398"
+    },
+    "ml_book_identity_summary.csv": {
+      "rows": 5,
+      "sha256": "840d286f7550bdad1af739e0c0bbd62828c8fee52ef5723fc008a8de16fe0bf1"
+    },
+    "nov12_delivery_identity.csv": {
+      "rows": 66,
+      "sha256": "272405f6ccd9ca91908d3129409dcff3061bacb942432e6a39aca83bcf3813ec"
+    },
+    "nov19_changes.csv": {
+      "rows": 72,
+      "sha256": "311c661ad8843da68ca05e23a33c83ddcaadb765b96aa6b343ec1cc8311015eb"
+    },
+    "nov19_features.csv": {
+      "rows": 12,
+      "sha256": "dfa4e8e30e2983d3c03198e5e5da9961c0333f3256ef5f1ab4acd3c941e72a36"
+    },
+    "nov19_parity.csv": {
+      "rows": 3,
+      "sha256": "be6ffd4ef97077243b37a0868b01fe17cfaa7907dbef8a651528622cee9d24df"
+    },
+    "nov22_clocks.csv": {
+      "rows": 120,
+      "sha256": "85a40b6af01b265edd0a2a32c4c70d2c0abbffcbc80993d380f52e85b098a7db"
+    },
+    "nov22_comparison.csv": {
+      "rows": 30,
+      "sha256": "96a056fa8b2c05ade30d7cab83b8da95afb2d68864428822f631a4588bfa0cba"
+    },
+    "nov22_features.csv": {
+      "rows": 5,
+      "sha256": "55b54b27cbe003a160fcf57e69626bb3397320c01ad255fb4c38b6a063fcdf72"
+    },
+    "nov22_morning.csv": {
+      "rows": 6,
+      "sha256": "f088a54763f2c37ed6063827b5dde1fd30eb9711cd108125c0c66bc646685b96"
+    },
+    "nov_benchmark_cutoff.csv": {
+      "rows": 28,
+      "sha256": "106b2880caca8a95c6dfa4e54e7faf0ad2ede28e7c4bbbabb7490363552f371d"
+    },
+    "nov_benchmark_games.csv": {
+      "rows": 26,
+      "sha256": "f99ee8010c26df8448a04dbd58799ada5250a1f87378f9e308b9c5e1e749ce21"
+    },
+    "nov_benchmark_metrics.csv": {
+      "rows": 31,
+      "sha256": "ef4c8ccdbe9e05d914508e0176b0015716fbef6482a233ac29cda242a746d6c8"
+    },
+    "november_day0_differences.csv": {
+      "rows": 3,
+      "sha256": "88d6bfa4b44e416f4bd4dda1ed09fa83fc502d0632baab403436d8574de3bfc6"
+    },
+    "november_day0_exports.csv": {
+      "rows": 6,
+      "sha256": "45e7a7b299c5c9beaa078a72186a919e05c261315bcf91fc5d117ac4eb425d09"
+    },
+    "november_day0_nov6.csv": {
+      "rows": 78,
+      "sha256": "b628be5b6ebf9c3d27bc8ab83fb2897e679caa4043ee3752cd81b658834855a6"
+    },
+    "november_day0_pushes.csv": {
+      "rows": 7,
+      "sha256": "acbda0cf815552dfbe1c1da2f07b971c7717611a92ed1137e2d3b99265822f2a"
+    },
+    "november_linkage_links.csv": {
+      "rows": 558,
+      "sha256": "c3d006740389410d636e71183e18775013f5ef9375b01f5735d5f951876513e9"
+    },
+    "november_linkage_summary.csv": {
+      "rows": 7,
+      "sha256": "e259356e48d0e7e7e495b075bd0822cd5af7d5e0ac9f6916edc35b41b0d9469a"
+    },
+    "november_receipts_chat.csv": {
+      "rows": 27,
+      "sha256": "f7ae5a293986e6c39c6d84de76dd95d9511f8d9dddacdb697d9fb2fc4db0a61a"
+    },
+    "november_receipts_files.csv": {
+      "rows": 31,
+      "sha256": "f89e962a91fac1e32c6eb2fb46e0bf81ecd9fe5d3eff22e346445ab6e0890e45"
+    },
+    "november_receipts_games.csv": {
+      "rows": 59,
+      "sha256": "374b6fa35b74abf6c32347ff4ac7fa83f73383f5b18590f8798ea9a67bc5e1b6"
+    },
+    "november_receipts_sides.csv": {
+      "rows": 72,
+      "sha256": "619c869d360b25f0c0c837225e5f03061ee3f6629c8e1130a740e16621a49257"
+    }
+  }
+}
