@@ -439,3 +439,10 @@ No newsourceinventory/cohort/metrics/tests/games/finals. Counts158unpooledcaptur
 ### Subsequent G06 transport state
 
 [Latest G06 record](https://github.com/jbergmann56/sports-betting/blob/0cd14b6751cb7e41e63e33dabbf500aa6a7b7c27/docs/research/nba/manual-20261229/ORIGINAL_CHAT_AUTH_FOLLOWUP_G06.md) notes the environment subsequently went **offline** and browser-control tools became unavailable after the read-only pending-login observation. No additional login/browser/local command or model work. Current original-chat inspection requires connectivity and user authentication; completed exact-byte recovery remains verified and is not reopened. Page/handoff reflect this distinction;all39statuses/modelcounts/closednight unchanged.
+
+
+## Original evidence access G07 — blocked pending access
+
+[Blockedhandoff](https://github.com/jbergmann56/sports-betting/blob/d554d1b8bff7071b2be9043123e10a086e103666/docs/research/nba/manual-20261229/ORIGINAL_CHAT_ACCESS_BLOCKED_G07.md) records the third consecutive source-access-limitedcontinuation. LastliveG06state waslogin dialog;browsercontrolnowunavailable/environmentlastoffline,so no newstate wasobserved. No login/takeover/contextretry,sourceinventory,data,modeltest oroutcomequery. Originalchatsuninspected,notabsent. Restoreconnectivity/reuseexistinghandoff andcompleteusersign-inifstillneeded,thenboundedsourceverification.
+
+No stop_goalcontrolisexposed;blocked-stopcouldnotbeissuedorconfirmed. Currentworkblocked/requestedstoprecordedwithoutclaimingprogrammaticpause. Separatelyauthorizednightlyjobremainsenabled/unchanged,nextDec29 22:00Central. All39statuses/158unpooledcaptures/2632historical/0untouched/lastnight8of9with2AMgapunchanged;completedexact-byte recovery remainsverified. No modelprogress/refit/promotion/operationalchange. SamePagebothheadings/lastnight/manualnotes/all39taskspreserved.
