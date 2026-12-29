@@ -201,3 +201,9 @@ Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, Day-0 coverage and sampling
 
 Revisited the 25 cleanup turns, two progress turns and 27 archived NHL Model turns. The cleanup record identifies the October 7 direct ML V3 physical-game master and prior holdout. The progress handoff requires separate observations and chronological validation. The archived NHL Model record describes pending comparisons and the unresolved frozen rules. [Reproduced the rolling Day-0 fits and tested sampling differences](2026-12-29-nhl-day0-coverage-results.md) on unchanged V13 inputs. The 218 retained game IDs define coverage only. No prospective issuance inferred.
+
+## December 29, archived moneyline pairs
+
+Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27) and [NHL Bet Model Old](https://chatgpt.com/c/6ac4f9bb-3918-83ea-8b87-5916eaaf1d5f) (24). The cleanup names the October 7 ML direct edition. The handoff emphasizes chronological market comparisons. The archived model's mutually exclusive aggregate outcomes are a separate calculation from the individual moneyline rule. The original composite descriptions remain insufficient for frozen replay.
+
+[Verified the later scorer's exact normalization](2026-12-29-nhl-day0-pair-results.md) on the earlier expanded folds at their archived precision. The 2025 season was already inspected. No new validation claim for the full later scorer.

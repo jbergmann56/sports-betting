@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Historical Day-0 moneyline normalization](2026-12-29-nhl-day0-pair-results.md). Across 2,622 games, normalized loss was .657519 versus .657828 for the original home forecast and .657470 for the no-vig market. Neither contrast cleared Holm adjustment. Home wins were understated by 2.06 points. No release change.
+
 [Day-0 comparison by archive coverage](2026-12-29-nhl-day0-coverage-results.md). For 2023-24 and 2024-25, Day-0 minus market log loss was -0.001401 on 184 games with archived quotes and +0.000490 on the other 2,438. The gap reversed between seasons. The 95% interval of -0.005690 to +0.001907 allows either direction. All scores use the original historical V13 reference.
 
 [Coverage of all 12,594 game and market combinations](2026-12-29-nhl-market-coverage.md). Of 1,010 original price forecasts, 28 coincide with a paired Bovada observation. Four selected totals and 12 across all editions passed the input and price checks, all within the week of October 7, 2024. No issuance evidence. Ten V3 moneyline prices matched both sides numerically at other books. No substitution.
