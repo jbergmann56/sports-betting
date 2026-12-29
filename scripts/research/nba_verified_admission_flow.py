@@ -12,6 +12,7 @@ import nba_recorded_registration_report as r
 import nba_pinned_receipt_projection as origin
 import nba_provider_contract_report as provider
 import nba_history_availability_report as h
+import nba_mixed_history_availability as mixed
 import nba_feature_parity_report as f
 
 PROTOCOL="NBA_CHECKED_ADMISSION_FLOW_V1"
@@ -19,7 +20,7 @@ BLOBS={"manifest","features_R3","features_R4","forecasts_R3","forecasts_R4","cap
 class VerificationBlocked(RuntimeError):
     pass
 
-RESERVED={"audits","predictions","segments","normalization","report_binding","locked_at","decision_sha256","source_record_sha256"}
+RESERVED={"audits","predictions","segments","normalization","report_binding","locked_at","decision_sha256","source_record_sha256",mixed.CONTEXT_FIELD}
 
 def require(ok,message):
     if not ok:raise ValueError(message)
@@ -29,8 +30,12 @@ def versions():
         "binding":Path(b.__file__),"normalization":Path(n.__file__),"source_seal":Path(s.__file__),
         "registration":Path(r.__file__),"receipt_origin":Path(origin.__file__),"provider":Path(provider.__file__),
         "history":Path(h.__file__),"feature":Path(f.__file__),"margin":Path(f.margin.__file__),
-        "rolling":Path(f.rolling.__file__),"parameter":Path(f.parameter.__file__)}
+        "rolling":Path(f.rolling.__file__),"parameter":Path(f.parameter.__file__),
+        "history_mixed":Path(mixed.__file__),"history_partition":Path(mixed.partition.__file__),
+        "history_identity":Path(mixed.identity.__file__),"history_base":Path(mixed.base.__file__),
+        "history_extension":Path(mixed.extension.__file__)}
     manifest={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in sorted(modules.items())}
+    manifest["history_reference_policy"]=mixed.policy_digest()
     result={kind:b.digest(dict(protocol=PROTOCOL,category=kind,code_manifest=manifest)) for kind in a.AUDITS}
     return dict(private_code_manifest=manifest,expected_verifiers=result)
 
@@ -46,13 +51,14 @@ def base_ok(base,check_identity=True):
     require(not RESERVED.intersection(base),"caller audit/normalized/locked fields prohibited")
     if check_identity:a.identity(base)
 
-def verify_one(base,snapshot,blobs,original_copies,references,expected_verifiers):
+def verify_one(base,snapshot,blobs,original_copies,references,expected_verifiers,history_sources=None):
     base_ok(base);references_ok(references)
     bundle=versions();require(expected_verifiers==bundle["expected_verifiers"],"verifier code versions")
     require(isinstance(blobs,dict) and set(blobs)==BLOBS,"raw source set")
     require(isinstance(base.get("evidence"),dict) and set(base["evidence"])==BLOBS|{"snapshot"},"base source pin set")
     require(all(isinstance(blobs[k],bytes) and hashlib.sha256(blobs[k]).hexdigest()==base["evidence"][k] for k in BLOBS),"base source byte pins")
     candidate=deepcopy(base)
+    if history_sources is not None:candidate=mixed.attach_context(candidate)
     registration=r.extract(snapshot,candidate["evidence"]["snapshot"],candidate["run_id"])
     candidate["evidence"]["registration_evidence"]=hashlib.sha256(registration).hexdigest()
     counts=f.derive_team_counts(candidate,blobs["history"])
@@ -69,7 +75,9 @@ def verify_one(base,snapshot,blobs,original_copies,references,expected_verifiers
     reports["first_registration"]=registered["private_report_bytes"];proofs["first_registration"]=registered["private_proof_bytes"]
     provided=origin.produce_from_snapshot(candidate,{k:blobs[k] for k in ("provider","receipt_metadata","capture_quotes")},
         snapshot,expected_verifiers["provider_contracts"])
-    historical=h.produce(candidate,snapshot,blobs["history"],expected_verifiers["history_availability"])
+    historical=(h.produce(candidate,snapshot,blobs["history"],expected_verifiers["history_availability"])
+        if history_sources is None else mixed.produce(candidate,snapshot,blobs["history"],history_sources,
+                                                      expected_verifiers["history_availability"]))
     features=f.produce(candidate,{k:blobs[k] for k in (*n.FILES,"history")},references,expected_verifiers["feature_parity"])
     for kind,out in (("provider_contracts",provided),("history_availability",historical),("feature_parity",features)):
         reports[kind]=out["private_report_bytes"];proofs[kind]=out["private_proof_bytes"]
@@ -122,8 +130,10 @@ def verify_and_lock(records,snapshot,source_inputs,references,expected_verifiers
         if base["run_id"] not in source_inputs:raise VerificationBlocked("selected source payload unavailable")
         try:
             payload=source_inputs[base["run_id"]]
-            require(isinstance(payload,dict) and set(payload)=={"blobs","original_copies"},"selected source payload")
-            checked=verify_one(base,snapshot,payload["blobs"],payload["original_copies"],references,expected_verifiers)
+            require(isinstance(payload,dict) and set(payload) in ({"blobs","original_copies"},
+                {"blobs","original_copies","history_sources"}),"selected source payload")
+            checked=verify_one(base,snapshot,payload["blobs"],payload["original_copies"],references,expected_verifiers,
+                               history_sources=payload.get("history_sources"))
             prepared.append(checked["private_candidate"]);verified[ident]=checked
         except (h.UnsupportedHistory,f.UnsupportedFeatureBoundary,provider.UnsupportedEvidence) as error:
             raise VerificationBlocked("verifier scope unavailable: "+str(error)) from error
