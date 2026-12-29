@@ -54,10 +54,15 @@ Cases cover releases, grid values, schemas, overlapping phases, reserved/prospec
 
     python scripts/research/nba_threshold_design_contract.py --controls
 
-Code commit: faf3b9248613ed3e7bae455ec0a9887be9ae230d. An exact repeat using the GitHub-saved source matched the complete parsed result. Source SHA256: 54adeedc4836592a9917057f4b53dad64762e221eef34e0f0de451cd7a7c270a. The repeat is reproducibility, not 33 more groups. See [results](MOD06_DESIGN_RESULTS.json) at 1734ba08c07bddf5c406310a44a2558f5b00d759.
+Code commit: faf3b9248613ed3e7bae455ec0a9887be9ae230d. A repeat using a GitHub-derived cache matched the complete parsed result. That cache contained one additional trailing LF; a byte-exact GitHub-file repeat is unverified. GitHub-byte SHA256: 0fbaaf82efcf0884d5dcaf8ceccdb5922819b6196e798b070aff198498ce95bb; executed-cache SHA256: 54adeedc4836592a9917057f4b53dad64762e221eef34e0f0de451cd7a7c270a. The repeat is reproducibility, not 33 more groups. See [results](MOD06_DESIGN_RESULTS.json) at 1734ba08c07bddf5c406310a44a2558f5b00d759.
 
 ## Decision and next task
 
 The design substep is complete. **MOD-06 remains Pending:** no authenticated development OOF/priced cohort was admitted and no threshold comparison ran. Actual evidence remains 158 unique retrospective captures (65 + 89 + 4, unpooled), 2,632 historical pairs separately, and zero certified untouched pairs. No new error, calibration, return, ROI or cash metric is available from this iteration.
 
 The next MOD-06 implementation step requires verified original OOF schemas/bytes and pregame quote evidence before an adapter or optimizer. Do not substitute the full-fit ledger, retest unchanged fixtures, or optimize reviewed cohorts. MOD-01 original execution and genuine prospective admission remain first priority. Frozen R3/R4/V3, Plan A, registry, runtime, capture, tiers and sizing remain unchanged.
+
+
+## Source-byte correction after executor disconnection
+
+[Verified correction](https://github.com/jbergmann56/sports-betting/blob/13168c651905536baddad6f3c0e4c22a36a9c9e5/docs/research/nba/manual-20261229/SOURCE_BYTE_TRANSPORT_CORRECTION.md) distinguishes exact GitHub bytes from the executed cache's one extra trailing LF. Completed result objects are unchanged; byte-exact execution remains unverified. The executor subsequently reported offline, and a brief connection probe yielded no result. No post-disconnection local analysis or retry pass is claimed. On recovery restore exact fetched bytes/hash and repeat only these newly affected checks, justified by this byte-identity finding. Do not rerun old cohorts or count tests/games again.
