@@ -689,7 +689,14 @@ def signal_links(accounts_db: Path) -> Optional[dict]:
         if any(r["raw_status"] != "SETTLED" or r["raw_time"] != r["settled_utc"]
                or r["raw_net"] != r["net_pnl_cents"] or r["raw_stake"] != r["risk_cents"] for r in rows):
             return dict(meta_info, blocked="SETTLEMENT_MISMATCH")
-        return dict(meta_info, spans=spans, links=distinct_links(rows))
+        result = dict(meta_info, spans=spans, links=distinct_links(rows))
+    # Freshness and reconciliation against the newest backup and weekly export (gambling.accounts.freshness).
+    # A stale database or one that disagrees with the export never fills cash columns; scoring is unaffected.
+    from .freshness import blocking_reason
+    stale = blocking_reason(accounts_db)
+    if stale:
+        return dict(meta_info, blocked=stale)
+    return result
 
 
 __all__ = ["AGAINST_MODEL_CODES", "COLUMNS", "PASTE_COLUMNS", "LINKER", "REASON_CODES", "SIGNAL_CLASSES", "ev_at_price", "classify", "ev_bucket", "link_tickets", "load_sheet_rows", "load_tickets",

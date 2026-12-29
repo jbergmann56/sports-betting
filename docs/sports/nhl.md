@@ -528,3 +528,7 @@ When no `--momentum-html` is given, `nhl morning` now calls `momentum.fetch`. It
 On 2026-12-28 Berg asked to "scrape info from website" instead of setting `PUCKAPI_KEY`. PuckCast's Terms of Service, §8 Acceptable use, say users agree not to "scrape, harvest, resell, or redistribute PuckCast data or predictions without written permission". Their `robots.txt` also disallows `/api/`. So no website capture was built.
 
 PuckCast stays `UNAVAILABLE: PUCKAPI_KEY not set`. It can come back through their official PuckAPI with a key Berg sets, or through written permission from PuckCast. The December post-scoring join stays historical display evidence only (Codex §1B).
+
+## Cash-history freshness gate (2026-12-28)
+
+Cash columns now pass the shared freshness and reconciliation check (`gambling/accounts/freshness.py`). A stale accounts database or one that disagrees with the latest weekly export shows `STALE_DATABASE` or `RECONCILIATION_MISMATCH` instead of values, and scoring is unchanged. Each run writes a receipt to `data/reports/cash_receipts/NHL/`. See `docs/betsheets/tracked-cash.md`.

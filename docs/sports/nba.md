@@ -277,3 +277,6 @@ Why BPI: the D&T retrospective (`claude/2026-12-25-nba-dnt-retrospective-and-fre
 
 The 4:30 PM intraday run (`nba_intraday.refresh`) now runs the same links step as `morning NBA` before scoring. Before, a Tuesday import made after 7:00 AM left the 4:30 PM sheet's cash columns at `RELINK_REQUIRED` until the next morning. Test: `tests.test_nba_intraday::test_refresh_relinks_before_scoring`.
 
+## Cash-history freshness gate (2026-12-28)
+
+Cash columns now pass the shared freshness and reconciliation check (`gambling/accounts/freshness.py`). A stale accounts database or one that disagrees with the latest weekly export shows `STALE_DATABASE` or `RECONCILIATION_MISMATCH` instead of values, and scoring is unchanged. Each run writes a receipt to `data/reports/cash_receipts/NBA/`. See `docs/betsheets/tracked-cash.md`.

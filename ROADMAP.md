@@ -1,5 +1,13 @@
 # Migration roadmap — reproducibility before automation
 
+## Accounts · all-sport cash-history freshness and reconciliation · December 28, 2026
+
+- [x] `gambling/accounts/freshness.py` reads three sources, read-only: the accounts database, the newest valid backup (checked by hash and by its contents) and the newest valid weekly export (checksums verified; incomplete folders skipped). It reconciles tickets in integer cents and assigns a freshness status. `signal_links` and NCAABB `add_cash` withhold cash on `STALE_DATABASE` or `RECONCILIATION_MISMATCH`, and scoring is unaffected. NBA, NFL, NCAABB daily, the NHL morning/refresh and NCAAFB morning runs write receipts to `data/reports/cash_receipts/`, outside the sealed folders. Tests: `tests/test_accounts_freshness.py` (31).
+- [x] Real-data check (read-only snapshot, 12/28). The database, the 12/28 16:06Z backup and the 12/22 export agree on accounts run 8, with coverage to 2026-12-22 16:11Z. Every ticket matches (1,809 settled plus 1 open), with a 0¢ difference. Status `CURRENT`. Figures stay in the private receipts.
+- [x] **Reporting calendar.** The established accounting convention, complete Monday–Sunday CT weeks, is canonical for every view (`weekly_report.report_week`, `freshness.CANONICAL_BASIS`). The owner's NHL benchmark window (11/24–12/21) reproduces exactly on the labelled Tuesday–Monday comparison basis. Definition: `docs/betsheets/tracked-cash.md`.
+- [x] **Import numbering, clarified.** `import_runs.import_id` 5 and accounts run 8 are the same 12/22 import. Accounts run 8 is the data-quality `run_id`, the ID reported by `link_runs`, the weekly export and the sheets. Earlier text naming "import 5" refers to it.
+- [ ] Deploy, then confirm receipts from the next unattended NBA, NFL, NHL, NCAAFB and NCAABB runs. Expected from 12/30: an eight-day coverage warning until Tuesday's export is imported.
+
 ## NHL · partial-slate 4:30 PM refresh (owner decision 2026-12-28) · December 28, 2026
 
 - [x] The intake now scores the games still pregame when the official schedule is a partial update. Started games are excluded and recorded, Grand Salami is blocked on a partial slate, `NO_ELIGIBLE_PREGAME_GAMES` is a clean exit, and certification reports `slate_mode`. On the real 12/27 4:30 PM board, which failed live, 5/7 games are accepted and 2 excluded. See `docs/sports/nhl.md`.

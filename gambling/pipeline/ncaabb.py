@@ -211,4 +211,18 @@ def run_ncaabb_daily(
     (run_dir / "manifest.json").write_bytes(json.dumps(result, indent=2, default=str).encode("utf-8"))
     from gambling.pipeline import run_archive
     result["archive_sha256"] = run_archive.seal(run_dir, started)     # last: every file of the run, hashed
+    from gambling.accounts.freshness import record_run   # receipt outside the sealed folder; never fatal
+    result["cash_receipt"] = record_run("NCAABB", slate_date=slate, run_id=run_id, accounts_db=_ncaabb_accounts(
+        history_config, out_root), data_dir=out_root, run_dir=run_dir,
+        archive_sha256=result["archive_sha256"]).get("freshness_status")
     return result
+
+
+def _ncaabb_accounts(history_config: Optional[Path], data_dir: Path) -> Optional[Path]:
+    """The accounts database the NCAABB history config names, else the default ``data/accounts/accounts.sqlite``."""
+    try:
+        named = json.loads(Path(history_config).read_text(encoding="utf-8-sig")).get("accounts") if history_config else None
+    except (OSError, ValueError):
+        named = None
+    path = Path(named) if named else Path(data_dir) / "accounts" / "accounts.sqlite"
+    return path if path.is_file() else None

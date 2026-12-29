@@ -315,3 +315,7 @@ From 2026-12-26 05:19 UTC the postseason W8 model (`NCAAFB_POSTSEASON_W8_ACTIVE_
 - **Evidence against:** the December 20 evaluation kept the model in research; it is summarized in the decision record.
 
 NCAAFB master_betsheet_pos_ev lists signals positive in the previous run and not positive now as Signal Status REMOVED, values from the change record, other columns dashed (2026-12-26).
+
+## Cash-history freshness gate (2026-12-28)
+
+Cash columns now pass the shared freshness and reconciliation check (`gambling/accounts/freshness.py`). A stale accounts database or one that disagrees with the latest weekly export shows `STALE_DATABASE` or `RECONCILIATION_MISMATCH` instead of values, and scoring is unchanged. Each run writes a receipt to `data/reports/cash_receipts/NCAAFB/`. See `docs/betsheets/tracked-cash.md`.

@@ -255,3 +255,7 @@ Berg approved scheduling on 2026-12-28, on Codex's recommendation of the same da
 
   `deploy_runtime_main.ps1` now includes `Gambling NCAABB` in the tasks it moves, so later deploys carry it along.
 - **Still open:** the first populated-board scheduled run (its capture ID, row count and receipts go to Codex), cash columns (decision 2, option c), V5/T-Rank receipts, delivery parity and operating certification.
+
+## Cash-history freshness gate (2026-12-28)
+
+Cash columns now pass the shared freshness and reconciliation check (`gambling/accounts/freshness.py`). A stale accounts database or one that disagrees with the latest weekly export shows `STALE_DATABASE` or `RECONCILIATION_MISMATCH` instead of values, and scoring is unchanged. Each run writes a receipt to `data/reports/cash_receipts/NCAABB/`. See `docs/betsheets/tracked-cash.md`.

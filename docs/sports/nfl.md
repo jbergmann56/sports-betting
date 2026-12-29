@@ -253,3 +253,7 @@ The field-by-field reconciliation of ChatGPT's Nov 18 workbook audit is in `docs
 ### Weekly model-health notes (2026-12-26)
 
 `python -m scripts.research.nfl_weekly_health --scoring data/gambling.sqlite --accounts data/accounts/accounts.sqlite --since <date> --out data/reports/nfl-health/<date>.md` writes descriptive counts: positive-EV contracts per release, role, market and tier, and sheet-linked cash per release from the latest link run. It opens both databases read-only and does not grade models; model evaluation stays with ChatGPT. The report holds account figures, so it stays under `data/reports/`, which is not in Git.
+
+## Cash-history freshness gate (2026-12-28)
+
+Cash columns now pass the shared freshness and reconciliation check (`gambling/accounts/freshness.py`). A stale accounts database or one that disagrees with the latest weekly export shows `STALE_DATABASE` or `RECONCILIATION_MISMATCH` instead of values, and scoring is unchanged. Each run writes a receipt to `data/reports/cash_receipts/NFL/`. See `docs/betsheets/tracked-cash.md`.
