@@ -1,0 +1,1055 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T19:08:48.697Z",
+  "type": "A3 same-slot independent replay of four historical market contrasts and exact-line attribution of sensitivity to maximum archived quote age.",
+  "verified_head_before": "527b5bf67207f06aa6924fd38c41b408b6d873c8",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 176,
+  "reference_heads": {
+    "PR80": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "527b5bf67207f06aa6924fd38c41b408b6d873c8",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "527b5bf67207f06aa6924fd38c41b408b6d873c8",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "527b5bf67207f06aa6924fd38c41b408b6d873c8",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "527b5bf67207f06aa6924fd38c41b408b6d873c8",
+      "sha256": "d2dd6e05d8be1bb63c63d8d21a24e76fa4dc2c9e1166f28b1df13e6f92d4ff16"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "527b5bf67207f06aa6924fd38c41b408b6d873c8",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-receipt-age-direction-1302ct.json",
+      "commit": "527b5bf67207f06aa6924fd38c41b408b6d873c8",
+      "sha256": "01af03be7a9db3083d8be234dd583b0e65df2f0b754689ea6e38b10f48d67568"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-clock-totals-results.md",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "c5307d0428abc0612dfdc9290cfcf87a6f4752722b36772ab1dd637c09c28780"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_clock_totals_games.csv",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "9762bf26f8f9f64415eb61e04c28609304a32ba3587cdd7e4d80367d8d566528"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_clock_totals_summary.csv",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "6ada5072bb0baebf9156785a21f4f1edca37f7c4f8232651fab2d6a9f9b0221d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_clock_totals_eligibility.csv",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "a5cc9f24d11a13c8bf49903e2d9abfc06a814f7b4c995f3a53c0e2297a2d8f16"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_clock_totals_contrasts.csv",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "9f8b34e00638d42c4dc002b742fd97681b6849195e4173a054c80e8de74a4db1"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_clock_totals_blocks.csv",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "655d998ae5dbb87dec1a654e97e8c468b79029dba2325113eed5442dd49909c8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T185414Z.csv",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "5093a1f67fa4de51be980bd86ae68727de987fe435bd08be5a2a177df6b37890"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-protocol.md",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "944a5a423d95c4288e948e63c9902463612973c5b3e938fbe05fa8306aa44299"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-complete-clock-totals-protocol.md",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "0e4d9c9f70f963adaf52f104ef583b94095d357aa42f1359e2196f4ef773bfa5"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "658f8ca22667567466d79815462d62075b928331535ee47398ac6d0371a9372c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/complete_lines_forecasts.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "5fc9f6423d79683fe1200e9e7f0aa90bb6019af8ccdeed6a977ade8ec1acc2dd"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_market_predictions.csv",
+      "commit": "85229735d2337cc33b87ef848db71e8cb8b274b8",
+      "sha256": "afc3baf44463d1278f387b71d2d4c9e805dff297dae571695fbb89c6a6fbffd9"
+    }
+  ],
+  "objective": "Verify that the historical EXP comparison with the archived proportional market reproduces under strict response age and identify which exact totals account for the reversal when including older observations. This is a timing fragility diagnostic for individual game totals.",
+  "release": {
+    "baseline": "Proportional no-vig probability from original matched archived Bovada Over and Under prices on the same exact total.",
+    "versions": {
+      "EXP": "NHL-COUNT-TIE-EXP-v1",
+      "PRIOR": "NHL-COUNT-TIE-PRIOR-v1",
+      "POOL": "NHL-COUNT-TIE-POOL-v1",
+      "DECAY60": "NHL-COUNT-TIE-DECAY60-v1"
+    },
+    "feature_cutoff": "Prior-date team histories and at least three calendar days between each seasonal calibration input and the target date. Earlier 2022–23 season supplies history only.",
+    "quote_cutoff": "Exclusive first scheduled start, required source and input checks for the same response, no mixing book or receipt. Primary age at most 24 hours to every scheduled game. Repeat using reported start times as descriptive sensitivity. Original forecast issuance unavailable and original historical capture and archive retrieval are distinct.",
+    "roles": "Historical reconstructive forecasts only. Day-0 remains the approved native comparator and V15 remains game totals only. No production release or forecast role change."
+  },
+  "population": {
+    "primary_range": "2023-11-28 to 2025-05-07",
+    "no_age_range": "2023-11-28 to 2025-06-04",
+    "primary_dates": 16,
+    "primary_games": 117,
+    "primary_decisions": 112,
+    "primary_pushes": 5,
+    "older_dates": 5,
+    "older_games": 9,
+    "older_decisions": 9,
+    "unlimited_games": 126,
+    "unlimited_decisions": 121,
+    "reported_age_games": 116,
+    "legacy_market_selection": 163,
+    "season_policy": "Use season-ending 2024 development and previously inspected 2025 holdout as retrospective only. One physical game per exact original main total contract, identical market identity and archived response. No new physical games compared with the prior 126. Keep the earlier model pair's 117 as the same sample, with different forecast versions.",
+    "exclusions": {
+      "history_only": 21,
+      "included": 117,
+      "partial_date": 30,
+      "failed_individual_clock": 34,
+      "age": 9,
+      "incomplete_inputs": 7
+    }
+  },
+  "method": [
+    "Verify the published games CSV SHA-256. Join all 126 to the prior verified #99 membership, the #80 eligibility records and the earlier frozen seasonal probability table by NHL game ID, exact line, date, response SHA-256, original archive identity and model label. Confirm each pinned official settled class and goals against the previously matched score fixture. Use the 117-game age-capped view without reselecting receipts.",
+    "Compute no-vig Over mass from both matched prices, treating EVEN as +100. Recompute Over/Under conditional Brier and log loss on decisions. Verify push-occurrence Brier, expected pushes and full model log loss separately. The two-way market offers no push probability.",
+    "Replay the four fixed pairwise market contrasts using response-associated Monday weeks, G/(G−1) variance correction and two-sided t intervals with G−1 degrees of freedom. Verify printed endpoints and leave-one-block-out extrema. Read back #80 Holm-adjusted values from its pinned contrast ledger. Do not infer independence of adjacent weeks.",
+    "Partition the age-capped, unlimited and nine additional older decisions by exact line, computing each line's signed sum of EXP-minus-market conditional log losses divided by the total signed sum for the older decisions to describe attribution. Also calculate equal-date means for all ages. No inference, fitting or threshold selection from the small exact-line cells."
+  ],
+  "findings": {
+    "regimes": {
+      "scheduled24": {
+        "models": {
+          "market": {
+            "n": 117,
+            "days": 16,
+            "decisions": 112,
+            "overs": 54,
+            "pushes": 5,
+            "forecast": 0.5002533226611815,
+            "cb": 0.2530945200390951,
+            "cl": 0.6993499613674743,
+            "pb": null,
+            "pl": null,
+            "joint": null,
+            "expected": null,
+            "full": null
+          },
+          "EXP": {
+            "n": 117,
+            "days": 16,
+            "decisions": 112,
+            "overs": 54,
+            "pushes": 5,
+            "forecast": 0.5009692642624649,
+            "cb": 0.2516788945734621,
+            "cl": 0.6965438062226282,
+            "pb": 0.03817413773255337,
+            "pl": 0.1377276634349128,
+            "joint": 0.8045046403317879,
+            "expected": 5.919087512712992,
+            "full": 0.5390744608498
+          },
+          "PRIOR": {
+            "n": 117,
+            "days": 16,
+            "decisions": 112,
+            "overs": 54,
+            "pushes": 5,
+            "forecast": 0.4953260456164442,
+            "cb": 0.2537627047947856,
+            "cl": 0.7007209875588881,
+            "pb": 0.03816851118713233,
+            "pl": 0.13770319462368832,
+            "joint": 0.8084788408339061,
+            "expected": 5.922021495496999,
+            "full": 0.5428261125844976
+          },
+          "POOL": {
+            "n": 117,
+            "days": 16,
+            "decisions": 112,
+            "overs": 54,
+            "pushes": 5,
+            "forecast": 0.4931779932769822,
+            "cb": 0.2538066671259092,
+            "cl": 0.7008069299106906,
+            "pb": 0.03816905621450429,
+            "pl": 0.13770811784929565,
+            "joint": 0.8085660336612384,
+            "expected": 5.921484217933926,
+            "full": 0.5428987320517378
+          },
+          "DECAY60": {
+            "n": 117,
+            "days": 16,
+            "decisions": 112,
+            "overs": 54,
+            "pushes": 5,
+            "forecast": 0.4888101347644755,
+            "cb": 0.25332464410386246,
+            "cl": 0.6998481366097157,
+            "pb": 0.038175276455830985,
+            "pl": 0.13773478935967637,
+            "joint": 0.8076748859433359,
+            "expected": 5.917916584852047,
+            "full": 0.5420776393518861
+          }
+        },
+        "exp_minus_market": {
+          "delta": -0.0028061551448464233,
+          "se": 0.009394928819344292,
+          "N": 112,
+          "G": 14,
+          "ci": [
+            -0.023102664895840105,
+            0.017490354606147257
+          ],
+          "omitRange": [
+            -0.010968212462522092,
+            0.00007544951573644226
+          ],
+          "equalDateDelta": -0.009616446690380084
+        },
+        "season": {
+          "2024": {
+            "mkt": {
+              "n": 53,
+              "days": 8,
+              "decisions": 50,
+              "overs": 19,
+              "pushes": 3,
+              "forecast": 0.5034992542138415,
+              "cb": 0.2543910997311835,
+              "cl": 0.7019410956432549,
+              "pb": null,
+              "pl": null,
+              "joint": null,
+              "expected": null,
+              "full": null
+            },
+            "exp": {
+              "n": 53,
+              "days": 8,
+              "decisions": 50,
+              "overs": 19,
+              "pushes": 3,
+              "forecast": 0.48922237474582003,
+              "cb": 0.25240079920289515,
+              "cl": 0.6979778592284464,
+              "pb": 0.048667000584816746,
+              "pl": 0.16574705019609448,
+              "joint": 0.8242167287134967,
+              "expected": 2.9403977106389823,
+              "full": 0.5487804535048157
+            }
+          },
+          "2025": {
+            "mkt": {
+              "n": 64,
+              "days": 8,
+              "decisions": 62,
+              "overs": 35,
+              "pushes": 2,
+              "forecast": 0.49763563592516546,
+              "cb": 0.25204889125515284,
+              "cl": 0.6972603369515227,
+              "pb": null,
+              "pl": null,
+              "joint": null,
+              "expected": null,
+              "full": null
+            },
+            "exp": {
+              "n": 64,
+              "days": 8,
+              "decisions": 62,
+              "overs": 35,
+              "pushes": 2,
+              "forecast": 0.5104425622597594,
+              "cb": 0.25109671342069334,
+              "cl": 0.6953873118630971,
+              "pb": 0.029484735683022737,
+              "pl": 0.11452410877330924,
+              "joint": 0.7881805671406847,
+              "expected": 2.9786898020740087,
+              "full": 0.5310366856823648
+            }
+          }
+        }
+      },
+      "reported24": {
+        "models": {
+          "market": {
+            "n": 116,
+            "days": 15,
+            "decisions": 111,
+            "overs": 53,
+            "pushes": 5,
+            "forecast": 0.5003532105787268,
+            "cb": 0.2530237353830501,
+            "cl": 0.6992084847883901,
+            "pb": null,
+            "pl": null,
+            "joint": null,
+            "expected": null,
+            "full": null
+          },
+          "EXP": {
+            "n": 116,
+            "days": 15,
+            "decisions": 111,
+            "overs": 53,
+            "pushes": 5,
+            "forecast": 0.5006043835588018,
+            "cb": 0.25205213845856295,
+            "cl": 0.697292257381359,
+            "pb": 0.03850322512679952,
+            "pl": 0.13891497087831722,
+            "joint": 0.8061515275104799,
+            "expected": 5.919087512712992,
+            "full": 0.5400966747652766
+          },
+          "PRIOR": {
+            "n": 116,
+            "days": 15,
+            "decisions": 111,
+            "overs": 53,
+            "pushes": 5,
+            "forecast": 0.49483686671753996,
+            "cb": 0.25422148837273745,
+            "cl": 0.7016417241382763,
+            "pb": 0.03849755007667658,
+            "pl": 0.13889029112906492,
+            "joint": 0.8102888375027605,
+            "expected": 5.922021495496999,
+            "full": 0.544008445837086
+          },
+          "POOL": {
+            "n": 116,
+            "days": 15,
+            "decisions": 111,
+            "overs": 53,
+            "pushes": 5,
+            "forecast": 0.4927815692592301,
+            "cb": 0.25416347158723,
+            "cl": 0.7015221268176062,
+            "pb": 0.03849809980256036,
+            "pl": 0.13889525679627235,
+            "joint": 0.8101793609062228,
+            "expected": 5.921484217933926,
+            "full": 0.5438857664328856
+          },
+          "DECAY60": {
+            "n": 116,
+            "days": 15,
+            "decisions": 111,
+            "overs": 53,
+            "pushes": 5,
+            "forecast": 0.4885461104827006,
+            "cb": 0.2535148536048949,
+            "cl": 0.7002291601689701,
+            "pb": 0.03850437366665711,
+            "pl": 0.13892215823346668,
+            "joint": 0.8089690270158433,
+            "expected": 5.917916584852047,
+            "full": 0.5427470778033805
+          }
+        },
+        "exp_minus_market": {
+          "delta": -0.0019162274070315926,
+          "se": 0.009441001311125203,
+          "N": 111,
+          "G": 13,
+          "ci": [
+            -0.02248640218858033,
+            0.018653947374517147
+          ],
+          "omitRange": [
+            -0.010043519385177491,
+            0.0010920853513167329
+          ],
+          "equalDateDelta": -0.0034850008669192484
+        },
+        "season": {
+          "2024": {
+            "mkt": {
+              "n": 52,
+              "days": 7,
+              "decisions": 49,
+              "overs": 18,
+              "pushes": 3,
+              "forecast": 0.5037917744260902,
+              "cb": 0.25425721162651194,
+              "cl": 0.7016734881738149,
+              "pb": null,
+              "pl": null,
+              "joint": null,
+              "expected": null,
+              "full": null
+            },
+            "exp": {
+              "n": 52,
+              "days": 7,
+              "decisions": 49,
+              "overs": 18,
+              "pushes": 3,
+              "forecast": 0.48815607581473325,
+              "cb": 0.25326104360852025,
+              "cl": 0.699702596608547,
+              "pb": 0.04960290444221707,
+              "pl": 0.16893449346909628,
+              "joint": 0.8282696325809963,
+              "expected": 2.9403977106389823,
+              "full": 0.551247430559629
+            }
+          },
+          "2025": {
+            "mkt": {
+              "n": 64,
+              "days": 8,
+              "decisions": 62,
+              "overs": 35,
+              "pushes": 2,
+              "forecast": 0.49763563592516546,
+              "cb": 0.25204889125515284,
+              "cl": 0.6972603369515227,
+              "pb": null,
+              "pl": null,
+              "joint": null,
+              "expected": null,
+              "full": null
+            },
+            "exp": {
+              "n": 64,
+              "days": 8,
+              "decisions": 62,
+              "overs": 35,
+              "pushes": 2,
+              "forecast": 0.5104425622597594,
+              "cb": 0.25109671342069334,
+              "cl": 0.6953873118630971,
+              "pb": 0.029484735683022737,
+              "pl": 0.11452410877330924,
+              "joint": 0.7881805671406847,
+              "expected": 2.9786898020740087,
+              "full": 0.5310366856823648
+            }
+          }
+        }
+      },
+      "unlimited": {
+        "models": {
+          "market": {
+            "n": 126,
+            "days": 21,
+            "decisions": 121,
+            "overs": 58,
+            "pushes": 5,
+            "forecast": 0.5009708280503723,
+            "cb": 0.25259485839123447,
+            "cl": 0.6983493038955908,
+            "pb": null,
+            "pl": null,
+            "joint": null,
+            "expected": null,
+            "full": null
+          },
+          "EXP": {
+            "n": 126,
+            "days": 21,
+            "decisions": 121,
+            "overs": 58,
+            "pushes": 5,
+            "forecast": 0.5027218160423398,
+            "cb": 0.2527376472212383,
+            "cl": 0.6986707132879553,
+            "pb": 0.035737036542112764,
+            "pl": 0.1306723794693695,
+            "joint": 0.8016180644522474,
+            "expected": 6.249961093974222,
+            "full": 0.5389695389930307
+          },
+          "PRIOR": {
+            "n": 126,
+            "days": 21,
+            "decisions": 121,
+            "overs": 58,
+            "pushes": 5,
+            "forecast": 0.49666059746887914,
+            "cb": 0.2549766266433422,
+            "cl": 0.7031573736921143,
+            "pb": 0.0357315745245727,
+            "pl": 0.13064844486019708,
+            "joint": 0.8059027481677037,
+            "expected": 6.252758966890523,
+            "full": 0.5429663926392843
+          },
+          "POOL": {
+            "n": 126,
+            "days": 21,
+            "decisions": 121,
+            "overs": 58,
+            "pushes": 5,
+            "forecast": 0.49435022627868447,
+            "cb": 0.2548581421296732,
+            "cl": 0.7029142898315596,
+            "pb": 0.03573243381821674,
+            "pl": 0.13065482069581494,
+            "joint": 0.805675686327709,
+            "expected": 6.2524240264441975,
+            "full": 0.5427414218546482
+          },
+          "DECAY60": {
+            "n": 126,
+            "days": 21,
+            "decisions": 121,
+            "overs": 58,
+            "pushes": 5,
+            "forecast": 0.4902308843718655,
+            "cb": 0.25411531005748783,
+            "cl": 0.7014293332142563,
+            "pb": 0.03573862419028611,
+            "pl": 0.13068169883912678,
+            "joint": 0.804276534703611,
+            "expected": 6.249093126825556,
+            "full": 0.5414483831916067
+          }
+        },
+        "exp_minus_market": {
+          "delta": 0.00032140939236437264,
+          "se": 0.008921097641312489,
+          "N": 121,
+          "G": 17,
+          "ci": [
+            -0.018590472772322036,
+            0.01923329155705078
+          ],
+          "omitRange": [
+            -0.0067840103804703514,
+            0.003280002852620629
+          ],
+          "equalDateDelta": 0.000022224402093978406
+        },
+        "season": {
+          "2024": {
+            "mkt": {
+              "n": 55,
+              "days": 9,
+              "decisions": 52,
+              "overs": 19,
+              "pushes": 3,
+              "forecast": 0.5033646675133091,
+              "cb": 0.25426275515169683,
+              "cl": 0.7016841273213402,
+              "pb": null,
+              "pl": null,
+              "joint": null,
+              "expected": null,
+              "full": null
+            },
+            "exp": {
+              "n": 55,
+              "days": 9,
+              "decisions": 52,
+              "overs": 19,
+              "pushes": 3,
+              "forecast": 0.491493097564731,
+              "cb": 0.2542643770987495,
+              "cl": 0.7017209087379069,
+              "pb": 0.04711777246908955,
+              "pl": 0.1618411367883575,
+              "joint": 0.8252863595951059,
+              "expected": 3.050517894096136,
+              "full": 0.5508997853964914
+            }
+          },
+          "2025": {
+            "mkt": {
+              "n": 71,
+              "days": 12,
+              "decisions": 69,
+              "overs": 39,
+              "pushes": 2,
+              "forecast": 0.4991667751217822,
+              "cb": 0.25133789271668316,
+              "cl": 0.6958361036327071,
+              "pb": null,
+              "pl": null,
+              "joint": null,
+              "expected": null,
+              "full": null
+            },
+            "exp": {
+              "n": 71,
+              "days": 12,
+              "decisions": 69,
+              "overs": 39,
+              "pushes": 2,
+              "forecast": 0.5111840386631467,
+              "cb": 0.25158706818311394,
+              "cl": 0.6963720152677015,
+              "pb": 0.026920973500088485,
+              "pl": 0.10652756746170265,
+              "joint": 0.7832834696232716,
+              "expected": 3.1994431998780843,
+              "full": 0.5297277988213356
+            }
+          }
+        }
+      },
+      "aged_out": {
+        "models": {
+          "market": {
+            "n": 9,
+            "days": 5,
+            "decisions": 9,
+            "overs": 4,
+            "pushes": 0,
+            "forecast": 0.5098997840047466,
+            "cb": 0.24637684677341362,
+            "cl": 0.6858966775788153,
+            "pb": null,
+            "pl": null,
+            "joint": null,
+            "expected": null,
+            "full": null
+          },
+          "EXP": {
+            "n": 9,
+            "days": 5,
+            "decisions": 9,
+            "overs": 4,
+            "pushes": 0,
+            "forecast": 0.5245313493030053,
+            "cb": 0.2659132357268987,
+            "cl": 0.725138890100914,
+            "pb": 0.0040547210663849295,
+            "pl": 0.038953687917305996,
+            "joint": 0.7640925780182201,
+            "expected": 0.33087358126122934,
+            "full": 0.537605554855029
+          },
+          "PRIOR": {
+            "n": 9,
+            "days": 5,
+            "decisions": 9,
+            "overs": 4,
+            "pushes": 0,
+            "forecast": 0.5132683538547347,
+            "cb": 0.2700832096476023,
+            "cl": 0.733476845572265,
+            "pb": 0.004051397911297355,
+            "pl": 0.03893669793481089,
+            "joint": 0.7724135435070759,
+            "expected": 0.33073747139352305,
+            "full": 0.5447900333515084
+          },
+          "POOL": {
+            "n": 9,
+            "days": 5,
+            "decisions": 9,
+            "overs": 4,
+            "pushes": 0,
+            "forecast": 0.5089380147443119,
+            "cb": 0.267943164398736,
+            "cl": 0.7291392132912623,
+            "pb": 0.004056342666478604,
+            "pl": 0.03896195770056601,
+            "joint": 0.7681011709918284,
+            "expected": 0.3309398085102718,
+            "full": 0.5406963892924828
+          },
+          "DECAY60": {
+            "n": 9,
+            "days": 5,
+            "decisions": 9,
+            "overs": 4,
+            "pushes": 0,
+            "forecast": 0.5079113239304976,
+            "cb": 0.26395470859149295,
+            "cl": 0.721106446515206,
+            "pb": 0.004062144738202862,
+            "pl": 0.03899152207198252,
+            "joint": 0.7600979685871885,
+            "expected": 0.3311765419735091,
+            "full": 0.5332680531079748
+          }
+        },
+        "exp_minus_market": {
+          "delta": 0.039242212522098724,
+          "se": 0.023690767459830498,
+          "N": 9,
+          "G": 5,
+          "ci": null,
+          "omitRange": [
+            0.02187220832814161,
+            0.052418533210452055
+          ],
+          "equalDateDelta": 0.030865971898010974
+        },
+        "season": {
+          "2024": {
+            "mkt": {
+              "n": 2,
+              "days": 1,
+              "decisions": 2,
+              "overs": 0,
+              "pushes": 0,
+              "forecast": 0.5,
+              "cb": 0.2510541406645303,
+              "cl": 0.695259919273475,
+              "pb": null,
+              "pl": null,
+              "joint": null,
+              "expected": null,
+              "full": null
+            },
+            "exp": {
+              "n": 2,
+              "days": 1,
+              "decisions": 2,
+              "overs": 0,
+              "pushes": 0,
+              "forecast": 0.5482611680375051,
+              "cb": 0.30085382449510817,
+              "cl": 0.7952971464744236,
+              "pb": 0.006063227402318593,
+              "pl": 0.0583344314833278,
+              "joint": 0.8536315779577514,
+              "expected": 0.1101201834571537,
+              "full": 0.6070620805258978
+            }
+          },
+          "2025": {
+            "mkt": {
+              "n": 7,
+              "days": 4,
+              "decisions": 7,
+              "overs": 4,
+              "pushes": 0,
+              "forecast": 0.5127282937203884,
+              "cb": 0.2450404770902374,
+              "cl": 0.6832214656660555,
+              "pb": null,
+              "pl": null,
+              "joint": null,
+              "expected": null,
+              "full": null
+            },
+            "exp": {
+              "n": 7,
+              "days": 4,
+              "decisions": 7,
+              "overs": 4,
+              "pushes": 0,
+              "forecast": 0.5177514010931483,
+              "cb": 0.25593021036455316,
+              "cl": 0.705093673994197,
+              "pb": 0.0034808621132610255,
+              "pl": 0.03341633261272835,
+              "joint": 0.7385100066069253,
+              "expected": 0.2207533978040756,
+              "full": 0.5177608332347808
+            }
+          }
+        }
+      }
+    },
+    "exact_line": {
+      "6": {
+        "scheduled24": {
+          "games": 45,
+          "decisions": 41,
+          "obsPush": 4,
+          "expExpectedPush": 4.9626381460801126,
+          "conditionalBrierDelta": -0.00341182765614359,
+          "conditionalLogDelta": -0.0068323425057567055,
+          "conditionalLogContribution": -0.2801260427360249,
+          "meanOverEXP": 0.51668347745944,
+          "meanOverMarket": 0.49973349733195854,
+          "dates": 14
+        },
+        "reported24": {
+          "games": 45,
+          "decisions": 41,
+          "obsPush": 4,
+          "expExpectedPush": 4.9626381460801126,
+          "conditionalBrierDelta": -0.00341182765614359,
+          "conditionalLogDelta": -0.0068323425057567055,
+          "conditionalLogContribution": -0.2801260427360249,
+          "meanOverEXP": 0.51668347745944,
+          "meanOverMarket": 0.49973349733195854,
+          "dates": 14
+        },
+        "unlimited": {
+          "games": 48,
+          "decisions": 44,
+          "obsPush": 4,
+          "expExpectedPush": 5.293511727341344,
+          "conditionalBrierDelta": -0.0026250858075706207,
+          "conditionalLogDelta": -0.005257023904139402,
+          "conditionalLogContribution": -0.23130905178213368,
+          "meanOverEXP": 0.5167771356711889,
+          "meanOverMarket": 0.5015765145175984,
+          "dates": 17
+        },
+        "aged_out": {
+          "games": 3,
+          "decisions": 3,
+          "obsPush": 0,
+          "expExpectedPush": 0.33087358126122934,
+          "conditionalBrierDelta": 0.00812705278959261,
+          "conditionalLogDelta": 0.01627233031796016,
+          "conditionalLogContribution": 0.04881699095388048,
+          "meanOverEXP": 0.518057131231758,
+          "meanOverMarket": 0.5267644160546783,
+          "dates": 3
+        }
+      },
+      "7": {
+        "scheduled24": {
+          "games": 5,
+          "decisions": 4,
+          "obsPush": 1,
+          "expExpectedPush": 0.9564493666328775,
+          "conditionalBrierDelta": 0.005452200687907138,
+          "conditionalLogDelta": 0.010559291666510595,
+          "conditionalLogContribution": 0.04223716666604238,
+          "meanOverEXP": 0.3508834215917219,
+          "meanOverMarket": 0.4907697946379828,
+          "dates": 3
+        },
+        "reported24": {
+          "games": 5,
+          "decisions": 4,
+          "obsPush": 1,
+          "expExpectedPush": 0.9564493666328775,
+          "conditionalBrierDelta": 0.005452200687907138,
+          "conditionalLogDelta": 0.010559291666510595,
+          "conditionalLogContribution": 0.04223716666604238,
+          "meanOverEXP": 0.3508834215917219,
+          "meanOverMarket": 0.4907697946379828,
+          "dates": 3
+        },
+        "unlimited": {
+          "games": 5,
+          "decisions": 4,
+          "obsPush": 1,
+          "expExpectedPush": 0.9564493666328775,
+          "conditionalBrierDelta": 0.005452200687907138,
+          "conditionalLogDelta": 0.010559291666510595,
+          "conditionalLogContribution": 0.04223716666604238,
+          "meanOverEXP": 0.3508834215917219,
+          "meanOverMarket": 0.4907697946379828,
+          "dates": 3
+        },
+        "aged_out": {
+          "games": 0,
+          "decisions": 0,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": null,
+          "conditionalLogDelta": null,
+          "conditionalLogContribution": 0,
+          "meanOverEXP": null,
+          "meanOverMarket": null,
+          "dates": 0
+        }
+      },
+      "5.5": {
+        "scheduled24": {
+          "games": 25,
+          "decisions": 25,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": 0.0073150432646965635,
+          "conditionalLogDelta": 0.014840093898613738,
+          "conditionalLogContribution": 0.37100234746534344,
+          "meanOverEXP": 0.5601627062293908,
+          "meanOverMarket": 0.5070018191363236,
+          "dates": 10
+        },
+        "reported24": {
+          "games": 24,
+          "decisions": 24,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": 0.009732453131259977,
+          "conditionalLogDelta": 0.01969127006281801,
+          "conditionalLogContribution": 0.4725904815076323,
+          "meanOverEXP": 0.5609415263902373,
+          "meanOverMarket": 0.5077449881081016,
+          "dates": 9
+        },
+        "unlimited": {
+          "games": 29,
+          "decisions": 29,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": 0.011344726353691825,
+          "conditionalLogDelta": 0.022924246199504283,
+          "conditionalLogContribution": 0.6648031397856242,
+          "meanOverEXP": 0.5603972194357577,
+          "meanOverMarket": 0.506713259395625,
+          "dates": 13
+        },
+        "aged_out": {
+          "games": 4,
+          "decisions": 4,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": 0.03653024565991242,
+          "conditionalLogDelta": 0.07345019808007136,
+          "conditionalLogContribution": 0.29380079232028544,
+          "meanOverEXP": 0.5618629269755506,
+          "meanOverMarket": 0.5049097610162583,
+          "dates": 3
+        }
+      },
+      "6.5": {
+        "scheduled24": {
+          "games": 42,
+          "decisions": 42,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": -0.005317857205191956,
+          "conditionalLogDelta": -0.01065244875281346,
+          "conditionalLogContribution": -0.4474028476181653,
+          "meanOverEXP": 0.46468889712993783,
+          "meanOverMarket": 0.4976470021543337,
+          "dates": 12
+        },
+        "reported24": {
+          "games": 42,
+          "decisions": 42,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": -0.005317857205191956,
+          "conditionalLogDelta": -0.01065244875281346,
+          "conditionalLogContribution": -0.4474028476181653,
+          "meanOverEXP": 0.46468889712993783,
+          "meanOverMarket": 0.4976470021543337,
+          "dates": 12
+        },
+        "unlimited": {
+          "games": 44,
+          "decisions": 44,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": -0.004955105523752779,
+          "conditionalLogDelta": -0.009928198140759847,
+          "conditionalLogContribution": -0.4368407181934333,
+          "meanOverEXP": 0.46445665276333997,
+          "meanOverMarket": 0.4975077239612652,
+          "dates": 14
+        },
+        "aged_out": {
+          "games": 2,
+          "decisions": 2,
+          "obsPush": 0,
+          "expExpectedPush": 0,
+          "conditionalBrierDelta": 0.0026626797864694185,
+          "conditionalLogDelta": 0.00528106471236145,
+          "conditionalLogContribution": 0.0105621294247229,
+          "meanOverEXP": 0.4595795210647861,
+          "meanOverMarket": 0.49458288190682553,
+          "dates": 2
+        }
+      }
+    },
+    "older_aggregate_contribution": 0.3531799126988888,
+    "older_contribution_by_exact_line": {
+      "6": 0.04881699095388048,
+      "7": 0,
+      "5.5": 0.29380079232028544,
+      "6.5": 0.0105621294247229
+    },
+    "older_contribution_share_exact_5_5": 0.8318728833561145,
+    "folded_sensitivity_if_adding_four_older_5_5_only": -0.00017662572329753411
+  },
+  "validation": {
+    "score_and_interval_max_errors": {
+      "vectorMass": 0,
+      "upstreamMarket": 0,
+      "priorVector": 0,
+      "conditionalIdentity": 2.220446049250313e-16,
+      "summary": 4.440892098500626e-16,
+      "ci95": 1.734723475976807e-17,
+      "leaveOneBlock": 1.431146867680866e-17
+    },
+    "legacy_fixture_outcomes_verified": 126,
+    "model_vectors_match_earlier_forecast_table": 126,
+    "scheduled24_overlap_earlier_checkpoint": 117,
+    "reported24_overlap_earlier_checkpoint": 116,
+    "holms_primary_values_verified_in_pinned_source": true,
+    "receipt_watch": {
+      "n": 11,
+      "state": "FUT",
+      "lastCheck": "2026-12-29T18:54:20.055295+00:00",
+      "earliest": "2026-12-30T00:00:00Z",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T185414Z.csv",
+      "sha256": "5093a1f67fa4de51be980bd86ae68727de987fe435bd08be5a2a177df6b37890"
+    },
+    "prior_verified_receipt_exact_bytes": true
+  },
+  "decision": "The age-capped EXP minus market conditional log loss is −0.002806 on 112 decisions, with 95% interval [−0.023103, +0.017490]. The 126-game unrestricted-age comparison adds nine decisions, whose average difference is +0.039242. Four older 5.5 decisions supply 83.2% of their summed disadvantage. At all ages the result is +0.000321. Within strict ages, EXP improves on the historical market at exact 6.0 and 6.5 and trails at 5.5 and 7.0. Small cells and sample sensitivity permit descriptive attribution only. No change is supported.",
+  "limitations": "All model probabilities here are reconstructed on previously examined seasons. Limits also select dates and contract mix, so they cannot identify a causal age effect. Confirmed archive terms do not establish issued forecasts, offer persistence or availability at issue. No pricing-dependent return, actual cash, synchronization, fresh holdout or native prospective outcome metrics are available.",
+  "gates": {
+    "A3_history": "The complete published vectors corroborate the previously unresolved historical conditional comparison. #80 independently traced the native rows to the original archived files, including the selected December 15 and 16 receipts and native chunks. Exact raw archive bytes were not retrieved in this run. The missing December 21 features and four older fixture ZIPs remain original-file gaps. The #80 four-ZIP presence scan concerns separate archived objects, not the two selected native Week 8 filenames. This supplement narrows the timing sensitivity on previously scored historical games only. This run independently verified the new 117-game seasonal market replay and attributed the age sensitivity on the same underlying archive. No new raw archive members were recovered.",
+    "A3_publisher": "25/25 Dec 26–28 publisher games already graded. The separate Dec 21 comparison includes 2026020588 and 2026020589. Dec 29 has 11 first-edition matches pending verified actual starts and eligible official finals.",
+    "A3_native": {
+      "watch": {
+        "n": 11,
+        "state": "FUT",
+        "lastCheck": "2026-12-29T18:54:20.055295+00:00",
+        "earliest": "2026-12-30T00:00:00Z",
+        "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T185414Z.csv",
+        "sha256": "5093a1f67fa4de51be980bd86ae68727de987fe435bd08be5a2a177df6b37890"
+      },
+      "candidates_dec29": 11,
+      "exact_65_dec29": 6,
+      "candidates_combined": 16,
+      "exact_65_combined": 10,
+      "native_cutoff_utc": "2026-12-29T13:13:14Z",
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "ordered_sealed_until": "2027-01-17",
+      "exact_65_sealed_until": "2027-02-14",
+      "new_scores_opened": 0
+    },
+    "A4": "Original approval, exposure, market timing and independent validation remain outstanding.",
+    "A5": "Dated rules, original dispatch, time-matched forecast issuance and original market receipts remain required."
+  },
+  "next": "Retain 18:00 CT scheduled first start and verify the December 29 actual starts only when official observations exist. Verify separate publisher finals afterward. Keep the January 17 ordered and February 14 exact 6.5 native endpoints sealed. Continue exact original archive recovery only on changed evidence.",
+  "reporting": "Existing canonical reporting policy is already committed. Daytime continuation of verified 06 CT close. All nine Dec 28 night receipts remain verified, and the previous night's 06 CT gap remains. No other job work credited.",
+  "delivery": "Write one additive research file, then verify exact bytes, SHA-256, same key and live PR head. Report CI status separately."
+}
