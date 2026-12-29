@@ -241,3 +241,14 @@ The result is PARTITION_MAPPED_NOT_AUTHENTICATED, full_history_report_eligible=F
 Next compose the checked mixed-history producer with the existing selected-run/snapshot/history pin contract and route-specific checks: dated frozen-base lineage with explicit reference semantics, original extension/archive receipts and ESPN raw/parsed/conflict evidence. Every supplied row must be covered before a history report is emitted. Partition completeness alone is insufficient; preserve recorded-clock and external archival limits without a new trusted-time requirement. Test composition with synthetic raw inputs first; keep UnsupportedHistory until integration is verified.
 
 Latest scheduled 3 AM / night20261228; 2 AM unverified; this is manual continuation. All39 task statuses and 2,632historical /154retrospective(65+89unpooled)/fourpending/zerountouched unchanged. Original fitting/selection and nested execution remain open. Frozen R3/R4/V3 and Plan A preserved.
+
+
+## December 29 connected composition review — acceptance registered, not executed
+
+The [composition review](manual-20261228/MIXED_COMPOSITION_REVIEW.md) at e912cfd0a0dc67e8e0404125524247dc30244eaf defines the next mixed-history implementation and 28 acceptance cases, all NOT_RUN. It identifies three integration requirements: retain the original whole-history snapshot pin when checking an ESPN subset; bind newly executed helper modules and reference policy to verifier/context; and keep positive routing fixtures separate from full source-eligibility fixtures. The current fictional base/extension availability dates precede their game dates by 45/7 calendar days. Earlier 46 routing passes remain valid because no authentication/report/admission is emitted.
+
+Nine code modules/scripts plus PR-merge CI workflow/logs were reviewed. No Python tests, actual rows, provider bodies, inventories or target outcomes were executed/read. Standard CI's tests-directory discovery is not a substitute for direct research-suite execution. No workflow or implementation code changed.
+
+Executor remains last reported offline; a brief read-only probe returned no result. Next recheck connection, implement the composer and MC-01–MC-28, then run relevant changed-code history/flow regressions and exact GitHub-source repeat. Preserve UnsupportedHistory until execution is verified. No user input needed on recovery; connected contract review remains eligible meanwhile.
+
+Same night20261228, latest scheduled3AM,2AMunverified; manual review is not4AM. All39 formal statuses, 2,632 historical /154 retrospective(65+89unpooled)/fourpending/zerountouched unchanged. Prior 10,295 base matches /99 score pairs /24 bodies remain verified once. Original fit/selection/nested and actual prospective gates stay open. Frozen releases and Plan A unchanged.
