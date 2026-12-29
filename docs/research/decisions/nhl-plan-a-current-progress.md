@@ -2,15 +2,13 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 5:58 a.m. Central · V15 replay.** [All three November 6 displays and all ten November 22 V15 sides reproduced](2026-12-29-nhl-nov22-parity.md). Changing the price input alone recreated the earlier discrepancy. Verified 372 prior scores, including all 144 manually entered games. No new prospective pairs.
+**December 29, 6:09 a.m. Central · November 19 archives.** [Reconciled 72 market sides and 24 V15 replay rows](2026-12-29-nhl-nov19-recovery.md). The original ledger left V15 unscored. The recovered November 6 comparison used all three later price pairs. No new native pairs.
 
-**Latest prospective check · December 29, 5:48:34 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 6:00:28 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
-**Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
+**Previous night · December 28–29, 10 p.m. to 6 a.m. Central.**
 
-**Night to date · December 28–29.**
-
-**Overnight summary through 5:59 a.m. Central.** Day-0 remains champion. We reproduced the [November 6 V15 displays](2026-12-29-nhl-nov22-parity.md) and all [six November Day-0 score exports](2026-12-29-nhl-integer-totals-results.md). No reliable totals winner emerged in 163 historical games. The [external forecasts](2026-12-29-nhl-momentum-editions.md) agreed on 38 of 41 favorites. [Grand Salami estimates](2026-12-29-nhl-gs-empirical-mean-results.md) still averaged 0.83 goals high. [Kelly inputs](2026-12-29-nhl-october-kelly-cohort.md) and the [v0.1 rules](2026-12-29-nhl-champion-registry-lineage.md) remain incomplete. No model or sizing change. The five prospective pairs remain sealed.
+Day-0 remains champion. We reproduced the [November 6 V15 displays](2026-12-29-nhl-nov22-parity.md) and all [six November Day-0 score exports](2026-12-29-nhl-integer-totals-results.md). No reliable totals winner emerged in 163 historical games. The [external forecasts](2026-12-29-nhl-momentum-editions.md) agreed on 38 of 41 favorites. [Grand Salami estimates](2026-12-29-nhl-gs-empirical-mean-results.md) still averaged 0.83 goals high. [Kelly inputs](2026-12-29-nhl-october-kelly-cohort.md) and the [v0.1 rules](2026-12-29-nhl-champion-registry-lineage.md) remain incomplete. No model or sizing change. The five prospective pairs remain sealed.
 
 - **V15 forecast history.** [November 6 and 22 verification](2026-12-29-nhl-nov22-parity.md) resolves the three displayed discrepancies. The afternoon price control missed by 0.20-0.94 points. Reconciled 120 later Bovada sides. All 240 private score records were unscored. No more seven-goal totals.
 - **Day-0 and integer lines.** [Recovered November 11 board and score file contents by exact hash](2026-12-29-nhl-integer-totals-results.md). The frozen push calculation at seven pools 27 games with 450 half lines. On five season-forward sevens, Day-0 expected 0.11 pushes, tie-adjusted count 0.96 and one occurred. Only three weeks. [Protocol](2026-12-29-nhl-integer-totals-protocol.md).
@@ -60,7 +58,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Trace the November 19 API attachment and check the original market IDs. November 6 display precision is verified. Original unrounded output and morning bookmaker receipt remain missing. Verify the [October 28 Phase 2 package and historical goal forecasts](2026-12-29-nhl-day0-overlap.md) if Library access recovers. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Check the November 21 and 23 archives for additional quote and model timestamps. November 19 still needs the raw response and receipt time. November 6 display precision is verified. Original unrounded output and morning bookmaker receipt remain missing. Verify the [October 28 Phase 2 package and historical goal forecasts](2026-12-29-nhl-day0-overlap.md) if Library access recovers. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -74,6 +72,10 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
+
+**December 29, 5:58 a.m. Central · V15 replay.** [All three November 6 displays and all ten November 22 V15 sides reproduced](2026-12-29-nhl-nov22-parity.md). Changing the price input alone recreated the earlier discrepancy. Verified 372 prior scores, including all 144 manually entered games. No new prospective pairs.
 
 **December 29, 5:47 a.m. Central · Season-forward totals.** [Reproduced all six November score files and tested Day-0 against the count models and market](2026-12-29-nhl-integer-totals-results.md). Day-0 had the lowest error on 156 decisive totals. The tie-adjusted model led when including pushes. None of seven comparisons was conclusive. Keep Day-0.
 

@@ -59,3 +59,7 @@ The [22-row audit and complete track chronology](2026-12-29-nhl-workbook-formula
 ## V15 reconstruction and November 19 source lead
 
 [November 6 and 22 parity report](2026-12-29-nhl-nov22-parity.md) supersedes the earlier count-only finding for the recovered staging history. All 372 rows were verified and the first 261 reproduce the November 6 morning displays using the matching chat prices. This does not prove original file identity. [NHL Betsheet OLD](https://chatgpt.com/c/6afdbaed-7a00-83ea-98a5-12a8db688a02) items 997e0b2f, 8a4e337f and c08d690d give the failed parity claim, earlier November 22 board and replay package respectively. Follow item b4dd3cff for the November 19 user-supplied API attachment. Preserve the earlier Nov19 web board as a distinct observation.
+
+## November 19 recovered source archives
+
+Rechecked the three original project conversations above. [November 19 recovery](2026-12-29-nhl-nov19-recovery.md) locates three archives under NHL_BETSHEET_AUTHORITY_V11/source_archives. Use the saved 346 prior games only through November 18 for these November 19 inputs. The Phase 1/2 execution report matches the Gambling settings export after newline normalization. The [NHL Betsheet OLD](https://chatgpt.com/c/6afdbaed-7a00-83ea-98a5-12a8db688a02) November 19 API-derived rows recover IDs but lack an independent receipt. The original pasted response has a reported hash. The later V15 file is a retrospective comparison, ineligible for the native holdout.

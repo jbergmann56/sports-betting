@@ -37,6 +37,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **November 19 recovery.** [Verified two saved copies and all 72 derived sides](2026-12-29-nhl-nov19-recovery.md). The original V15 rows are unscored and the later replay reproduces 24 sides. The failed November 6 archive used the later prices in all three games. No new eligible pair or model decision.
+
 - **V15 reconstruction.** [Matched the November 6 morning forecast displays, November 22 V15 distributions and 372 prior games](2026-12-29-nhl-nov22-parity.md). Using only the later prices as a separate control reproduces the earlier 0.20-0.94 point discrepancies. Keep the morning feed and unrounded generation unverified. No native pairs added.
 
 - **Day-0 totals and push risk.** [Verified November score files and compared 163 prior-season refits at archived thresholds](2026-12-29-nhl-integer-totals-results.md). The new NHL-DAY0-OU-PRIOR-SEASONS-v1 comparison is retrospective. Recovered November 11 score contents, with no new issued pairs. All seven tests were inconclusive. Keep Day-0 unchanged.
