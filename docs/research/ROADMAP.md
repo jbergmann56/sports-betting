@@ -457,3 +457,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified eight more live fixture IDs and reconciled the original puck-line sample](decisions/2026-12-29-nhl-live-identity-results.md). Next [check how many original puck-line selections could have used retained quotes](decisions/2026-12-29-nhl-pl-cohort-protocol.md).
 
 [Bounded V2/V3 puck-line coverage and checked all 272 pregame observations](decisions/2026-12-29-nhl-pl-selection-results.md). Next [trace V1 training evidence and exact home handicap coverage](decisions/2026-12-29-nhl-pl-v1-protocol.md).
+
+[Reconciled PL V1 training and the full 1,398-game file](decisions/2026-12-29-nhl-pl-v1-results.md). Next [compare the fixed PL challenger forecasts against Anchor and co-observed markets](decisions/2026-12-29-nhl-pl-v1-validation-protocol.md).

@@ -271,3 +271,7 @@ Revisited Gambling's Cleanup NHL Dataset Modeling (25 turns) and Continue NHL Mo
 ## December 29, historical PL selection bounds
 
 Revisited Gambling's Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Retained the original analysis week and original 2025 holdout role. The [selection calculation](2026-12-29-nhl-pl-selection-results.md) uses V2 message b949ca2e-2f3b-4049-bcb5-eed0f538ac8c (49, 40, 21 selections and 44 described as observed), V3 message 0ad394d5-bef5-4b63-bcfa-683fed213127 (56, 40, 22 and 50 observed), and comparison ef30bdf1-2e8c-4c4b-af39-cf873d576581 (21, 10, four same-side agreements and one opposite-side overlap). No game labels recovered from these counts. The October 22 description in message 6fee4655-8928-4a6d-8a5e-421789b2e2b4 predates the October 26 authority switch. Preserve the original record and current registered roles separately.
+
+## December 29, V1 historical release
+
+Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The October 7 [PL V1 release](2026-12-29-nhl-pl-v1-results.md) identifies Anchor as its home minus 1.5 probability champion after the 2023 specification season and 2024 forward gate. Reconciled the 2025 historical test against the original research archive and the later V9 copy. The 59 games with source weeks are distinct from the 12 workbook PL price pairs. The archived V2 and V3 comparisons and the later Day-0 designation remain separate.

@@ -1,0 +1,9 @@
+field,rows,equal,rounding,max_difference
+anchor_probability_home_minus_1_5,1398,1398,0,0E-10
+legacy_segment_probability_home_minus_1_5,1398,1396,2,5E-11
+offset_probability_home_minus_1_5,1398,1397,1,4E-11
+gradient_probability_home_minus_1_5,1398,1396,2,5E-11
+rate_benchmark_probability_home_minus_1_5,1398,1398,0,0E-10
+strength_diff,1398,1254,144,5E-11
+slope_diff,1398,822,576,5E-11
+forecast_gap,1398,1379,19,5E-11
