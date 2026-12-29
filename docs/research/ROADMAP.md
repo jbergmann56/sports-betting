@@ -253,3 +253,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 ## League strength timing
 
 [Reproduce historical ratings and test input availability at each quote](decisions/2026-12-29-nhl-league-srs-clock.md).
+
+[Replay all 4,198 historical structural totals and distinguish market-specific timing from common challenger coverage](decisions/2026-12-29-nhl-structural-totals-replay.md).
