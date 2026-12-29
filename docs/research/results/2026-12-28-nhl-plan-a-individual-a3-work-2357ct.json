@@ -1,0 +1,199 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|23-CT",
+  "checkpoint": "A3 supplemental synthetic fixture execution. Same 23 CT slot.",
+  "scope": "Individual NHL A3 research. Synthetic data only.",
+  "checked_utc": "2026-12-29T05:57:33.568Z",
+  "previous": {
+    "commit": "1c58cf24345ae89d2986247959a1660e59146441",
+    "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2355ct.json",
+    "sha256": "eaec7603422cd2e4f4fd91bd080332c671dc7b945dc2a25613ca73417878cb92",
+    "blob": "757e8c56a8c753d8da11cfeb6993d4b11f6fea10",
+    "verified": true
+  },
+  "heads": {
+    "80": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "updated_at": "2026-12-29T05:49:18Z"
+    },
+    "94": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "e442d9cf36d3cc426bd085b2f262160d2547567a",
+      "updated_at": "2026-12-29T05:02:30Z"
+    },
+    "99": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "1c58cf24345ae89d2986247959a1660e59146441",
+      "updated_at": "2026-12-29T05:47:53Z"
+    }
+  },
+  "source": {
+    "path": "scripts/research/nhl_plan_a_windows_20261221.py",
+    "commit": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+    "blob": "e1a505c7ed38d60935e199d0adee5330b13eeaec",
+    "sha256": "bf5420a0a042038944f7c2cc6656d3beacf3926c9f784916302f5a2610bbf383"
+  },
+  "fixtures": "499a800617df2178c17a4ed403d838e7bafc695b7f4cdf94d733b46e430a985a",
+  "methods": "After executor recovery, ran the pinned Python evaluator on four synthetic positive fixtures with through and coverage_closed set per their own registration. Replayed all 11 invalid cases, including premature close and a half-line with nonzero push mass. Verified all model means, block sizes, paired differences and omission tests against the independent reference to 1e-12. Two-week exact 6.5 seeded interval execution also reproduced the exact support endpoints. Same-day real results in neither study were evaluated.",
+  "runtime": "Python 3.12.16",
+  "results": {
+    "results": {
+      "ordered_full": {
+        "n": 5,
+        "block_sizes": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "interval": [
+          -0.06640000000000007,
+          0.025937499999999947
+        ],
+        "draws": 256,
+        "leave_one_out": [
+          -0.025100000000000067,
+          -0.05726250000000002,
+          -0.026875000000000038,
+          -0.02570000000000003
+        ],
+        "by_week": [
+          -0.048125,
+          0.05749999999999994,
+          -0.06405000000000005,
+          -0.06875000000000006
+        ],
+        "paired": -0.03431000000000006,
+        "model_means": [
+          0.24000000000000005,
+          0.20568999999999998
+        ],
+        "omit_range": [
+          -0.05726250000000002,
+          -0.025100000000000067
+        ]
+      },
+      "ordered_sparse": {
+        "n": 4,
+        "block_sizes": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "interval": null,
+        "draws": 0,
+        "leave_one_out": [
+          -0.06640000000000007,
+          -0.05500000000000002,
+          -0.05343333333333333
+        ],
+        "by_week": [
+          -0.048125,
+          null,
+          -0.06405000000000005,
+          -0.06875000000000006
+        ],
+        "paired": -0.05726250000000002,
+        "model_means": [
+          0.22437500000000002,
+          0.1671125
+        ],
+        "omit_range": [
+          -0.06640000000000007,
+          -0.05343333333333333
+        ]
+      },
+      "exact_one_week": {
+        "n": 1,
+        "block_sizes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "interval": null,
+        "draws": 0,
+        "leave_one_out": [],
+        "by_week": [
+          -0.03750000000000005,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "paired": -0.03750000000000005,
+        "model_means": [
+          0.16000000000000003,
+          0.12249999999999998
+        ],
+        "observed_minus_forecast": [
+          0.4,
+          0.35
+        ]
+      },
+      "exact_two_weeks": {
+        "n": 3,
+        "block_sizes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "interval": [
+          -0.0865,
+          -0.03750000000000005
+        ],
+        "draws": 10000,
+        "leave_one_out": [
+          -0.0865,
+          -0.03750000000000005
+        ],
+        "by_week": [
+          -0.03750000000000005,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          -0.0865
+        ],
+        "paired": -0.07016666666666668,
+        "model_means": [
+          0.21666666666666667,
+          0.1465
+        ],
+        "observed_minus_forecast": [
+          0.18000000000000002,
+          0.17
+        ],
+        "omit_range": [
+          -0.0865,
+          -0.03750000000000005
+        ]
+      }
+    },
+    "rejections": 11
+  },
+  "results_compact_json_sha256": "6a2f57a73b2c829bea7821a72dde8c13d73ce4f7933a11f12bcbcb5ffd04aa14",
+  "status": "Synthetic execution verified. This resolves the executor limitation in the previous supplement. No change to actual sample sizes or decision. The current prospective windows remain sealed.",
+  "next": "Preserve original complete native Day-0/V15 pairs and December 29 publisher editions before eligible starts. Continue from the fixed totals protocol and prior coverage counts."
+}
