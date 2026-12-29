@@ -1,0 +1,13 @@
+# NHL Grand Salami mean-matched empirical distribution protocol v1
+
+December 29, 2026, 3:53 a.m. Central. The [slate decomposition](2026-12-29-nhl-gs-count-dependence-results.md) found a larger contribution from game-level dispersion than from the cross-game term. Test whether changing the shape of the distribution helps while preserving every structural mean. This question was motivated by previously inspected data. Results are exploratory. No promotion, price test, sizing or access to prospective outcomes.
+
+## Locked design
+
+Consult the [Gambling source and training map](2026-12-29-nhl-original-training-sources.md). Reproduce the [prior schedule, inputs and score ledgers](2026-12-29-nhl-gs-count-results.md) and clock checks. Keep season ending 2023 as initialization, 2024 development, 2025 previously inspected holdout. Use every physical game and official goal including the shootout decision. Expect 2,798 games on 456 league dates and 75 Monday-start calendar weeks. Stop on any membership or score mismatch. Keep the historical EXP features, pre-date clocks and prior-season fits fixed. Do not center or shrink means, estimate a joint dependence parameter, retune by subgroup or change authorization.
+
+Define one research variant NHL-GS-EMP-MEAN-v1. Use the previous completed season's all-game, unsmoothed final-goal frequency p(k) as in the empirical benchmark. For each game with expanding mean m choose the unique real b satisfying sum(k q(k)) = m, where q(k) is proportional to p(k) exp(b k). Solve with a stable normalizer and bracketed monotone root search. Preserve zeros. Fail on means outside the open support range, numerical failures or a mean error above 1e-10. Independently check the fitted probabilities using the constant adjacent log-ratio slope on positive support and an alternate root solver. Convolve once per game, verify normalization, summed means and variances, and independent cumulative scores.
+
+## Fixed comparisons
+
+Use equally weighted dates and full ranked probability score over integer thresholds. Compare the variant minus the unchanged tie, Poisson and unadjusted prior empirical baselines in one family of three two-sided tests. Use calendar-week clustered t intervals with intact dates and G/(G−1) variance adjustment, Holm at 5%, nonestimable tests p=1 for correction only, leave-one-week-out ranges and fragile flag below 12 weeks. Report mean bias, variance, mean squared error, 5th–95th integer coverage, width, separate tail misses and predicted vs observed odd-total frequencies. Show season, phase and 1–3, 4–7, 8+ game summaries without further tests. No inference about aggregate settlement, V13/V14 equivalence or trading performance.

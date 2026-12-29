@@ -31,3 +31,7 @@ The [October 28 seasonal archive](2026-12-29-nhl-oct28-seasonal.md) stores fitte
 ## V15 Count V6 and seasonal calibration populations
 
 The [reconstruction](2026-12-29-nhl-v15-count-training.md) and [physical IDs](../reproduction/nhl-2026-12-04/count_v6_fit_membership.csv) separate three populations. The V13 master has 6,551 games. Its 5,599 games ending 2022 through 2025 reproduce the final V15 Count V6 parameters, including 1,398 labeled holdout_2025. Maintain the original label but exclude those games from independent tests of that binary. A 2,621-game subset of the enriched regular-season master matches seasonal training checks. It lacks the verified per-game means used to estimate the seasonal parameters. Do not assume the final V15 binary supplied those means.
+
+## October 2024 workbook totals and derived puck lines
+
+The [expanded historical source check](2026-12-29-nhl-edition-24h-workbook.md) traces 20 captures across 12 games to literal T/U cells. On those rows Q inherits shared formula 1057 with blank R inputs. Keep cached +1.5 separate from observed odds. O/P numerically match several markets and the mapping is ambiguous. Neither duplicate values nor matching prices date a forecast.
