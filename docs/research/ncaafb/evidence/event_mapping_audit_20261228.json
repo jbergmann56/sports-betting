@@ -1,0 +1,38 @@
+{
+  "audit_rows": 35,
+  "board_rows": 35,
+  "cohort_rows": 48,
+  "event_espn_participant_start_matches": 35,
+  "evidence_type": "RETROSPECTIVE_SOURCE_DIAGNOSTIC",
+  "frozen_changes": 0,
+  "independent_pregame_certifications": 0,
+  "listed_rows": 35,
+  "new_probability_rows": 0,
+  "receipt_sha256": "613e0d0b2abe427863593daaa0063e57c4aa0f282fb906feb456b308c81422a6",
+  "reference_discrepancies": [
+    {
+      "board_reference": "34935995",
+      "espn_id": "401874342",
+      "matchup": "BYU (#8) @ Georgia (#1)",
+      "saved_event_id": "35146798",
+      "start_utc": "2027-01-01T21:00:00+00:00",
+      "status": "REFERENCE_ALIAS_UNEXPLAINED"
+    }
+  ],
+  "reference_equal_rows": 34,
+  "source_bytes": {
+    "audit": 9299,
+    "board": 17627,
+    "cohort": 3595
+  },
+  "source_hashes": {
+    "audit": "e908984b60c2e831e9b60a89f19d99d110c07d06e536daec0c2ebe7e72f689d2",
+    "board": "ad5b1760ea0a0a3c12587b5314770343f9521b14ec70b0f96a74df9b593b9c4c",
+    "cohort": "1bc4d982f95745799913ecbc7204a13df23fd7005224804f9b47b7c17d9e958f"
+  },
+  "tests": {
+    "distinct_methods": 4,
+    "passed": 4,
+    "skipped": 0
+  }
+}

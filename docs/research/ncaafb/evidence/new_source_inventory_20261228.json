@@ -1,0 +1,26 @@
+{
+  "root_entries": 33,
+  "root_next_page_token": null,
+  "latest_date_folder": "2026-12-27",
+  "date_folder_id": "1h3-U-fR8uMim4bq9oiiJFhi5BB2cmwlt",
+  "run": "20261227T133004Z_aaff41b1",
+  "run_folder": "1tlXl84ibBrsDT6gVTzekxU8xBvlp8Qqw",
+  "children": [
+    {
+      "name": "original_r13",
+      "id": "1m_iQ6aZ34v7_VvEgHl2ACb2BhjZV8nle"
+    },
+    {
+      "name": "daily_betsheet",
+      "id": "1avjb9zo2-3G48Rj1WdMoJ4f-ZcRSt10x"
+    }
+  ],
+  "original_child_listing": {
+    "files": []
+  },
+  "daily_child_listing": {
+    "files": []
+  },
+  "new_verified_finals": 0,
+  "source_bytes_recovered": false
+}
