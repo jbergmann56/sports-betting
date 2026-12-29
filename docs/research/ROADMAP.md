@@ -441,3 +441,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reconciled October 29 displays against two price editions and verified 202 prior games](decisions/2026-12-29-nhl-oct29-forecast-results.md). No new eligible rows. Next [audit subsequent feature revisions](decisions/2026-12-29-nhl-feature-vintage-protocol.md).
 
 [Recovered four history files and October 27 V15 inputs and checked 716 team records](decisions/2026-12-29-nhl-feature-vintage-results.md). Next [test how the stale Kings input affects the original comparisons](decisions/2026-12-29-nhl-oct27-influence-protocol.md).
+
+[Checked 168 October omission comparisons](decisions/2026-12-29-nhl-oct27-influence-results.md) and [verified 156 groups directly in the stored binary](decisions/2026-12-29-nhl-champion-binary.md). Next [check training-year cutoffs](decisions/2026-12-29-nhl-base-training-protocol.md).

@@ -4,6 +4,8 @@ The original eight-ledger inventory is pinned at commit ce9570989a2697b598602853
 
 ## Historical data ready for research
 
+[Stale-input sensitivity](2026-12-29-nhl-oct27-influence-results.md). No single game changed the six pooled rankings, but 17 of 84 equal-date omissions did. [The archived binary](2026-12-29-nhl-champion-binary.md) matches all 156 earlier research groups. No October 7 dispatch was recovered.
+
 [Verified October histories and November features](2026-12-29-nhl-feature-vintage-results.md). The original October 27 V15 ten-game run used results through October 25. Flag Kings at Chicago as stale in any independent analysis. No future result entered the 716 November rebuild team records tested. The recovered 202-game file is history only. The October 29 forecast ledger remains missing.
 
 [October 29 forecast delivery and prior games](2026-12-29-nhl-oct29-forecast-results.md). All 57 printed selections with prices matched the corresponding user message. Of those, 37 fail against the other edition. No original receipts or forecast ledger recovered. The 25-game totals summary is consistent with earlier scores within rounding.

@@ -239,3 +239,7 @@ Reopened Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2
 ## December 29, input cutoffs
 
 Reopened Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The original October 7 proposed rules still lack a complete executable dispatch. The [history and feature audit](2026-12-29-nhl-feature-vintage-results.md) separates the 184-game V15 history from the 187-game update, the 198-game October 28 input and 202-game October 29 history. The first ten-game October 27 V15 display must retain the stale Kings input as issued. Exclude the affected matchup from independent validation. Preserve the earlier 14-game comparison as historical fitting evidence.
+
+## December 29, stale input sensitivity and stored registry
+
+Reviewed Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2), archived NHL Model (27), NHL Bet Model Old (24) and Gambling Model overview (98). The [October 27 sensitivity study](2026-12-29-nhl-oct27-influence-results.md) preserves both the historical fitting roster and the separate later 11-game display. The [direct binary verification](2026-12-29-nhl-champion-binary.md) confirms the earlier registry and manifest without identifying either October 7 composite.
