@@ -1,0 +1,597 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|05-CT",
+  "slot_ct": "2026-12-29T05:00:00-06:00",
+  "checked_utc": "2026-12-29T11:10:21.074Z",
+  "record_kind": "A3 work-mode supplement to the verified 05 CT receipt. Count this slot once.",
+  "scope": "Individual NHL games only. Research evaluation, no operational action.",
+  "head_before": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead": 106,
+  "reference_heads": {
+    "PR80_read_only": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-capture-sensitivity.json",
+    "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+    "sha256": "acc2c6effe896d4880f07ddccb2045b57782981c199841f66786f1c5d9908c08"
+  },
+  "source_sha256": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-capture-sensitivity.json",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "acc2c6effe896d4880f07ddccb2045b57782981c199841f66786f1c5d9908c08"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-dec16-edition-route-correction.json",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "21b532eabf97ee6ec5a4aaa223df9684c6f2c6e0d511db1e4cc710107544dd0f"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+      "commit": "d4fa66bc97b1b0c7d42bee8691ce0e9db97860f1",
+      "sha256": "7d3440338924e9a79834bd18cc570498ea2dfd21a4942257c0b44bde25e95f38"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-capture-sensitivity-freeze.json",
+      "commit": "0ee07f2167909c1b91d1995a3ce07682932f8bbc",
+      "sha256": "80786f4df2041a3cfc6656ad30851b8f024b1b84e058e5fe18c0fbbe1635db73"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "a71566b624fa54710b5b81d90f1e885557903673",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "a71566b624fa54710b5b81d90f1e885557903673",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "docs/research/results/2026-12-22-nhl-plan-a-individual-06ct.json",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "sha256": "d872ec41c383a1b04808b5ee035e6f599d4769062fa6d681d821d19823fec59a"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/anchor_market_pairs.csv",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "79b2cf2195be4d63db9059fd9b5711ac36a136b6863b4018a50c34f2ac8cb419"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/capture_sensitivity_decisions.csv",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "1ddb8311ed36e89b88b4e5eda975368cfc77ec51c449d98b3f9d7328db0ddbcb"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/capture_sensitivity_inventory.csv",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "6a8e98df99b8b4648ad362cef4e0581690b9f04ac8f36581c4243a6fab0b20b6"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/capture_sensitivity_lock.csv",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "6c90c15fc0b6f5995212f19f9e9b0676613775d6490eb38d33df8f1d4e5053a6"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/capture_sensitivity_pairs.csv",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "31f603eeb2c4b150d1a6de1793f92f3a88e67efa6ca9fb2b714872f8bf6f82e6"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_pairs.csv",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-anchor-market-results.md",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "edca45f8d51e2f8afa962ca4414aef38273b6a7e744a3d59aebb08a5fac8dde1"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-capture-sensitivity-protocol.md",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "6f245df79e517ddd8f356388fa625d3ddc22f1562546ddc3c0c25e1b3c54b686"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-capture-sensitivity-results.md",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "dc5f1cceb77606439d3ce6cc5dcf5e6f72a59055be237334cfa9aafa5d2ad409"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "ea9bc7fb9e62c8a392fc5a6195631c624526b3804994ee50b57a2dd10b297f88"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T105343Z.csv",
+      "commit": "4121fa8ce3bc343b16226234d2d537bd7b099daa",
+      "sha256": "c713fca12351bdf9887bd273826ce9ce1536c0998db662f445fcbd637d3570c6"
+    }
+  ],
+  "objective": "Does the 21-game historical ML reversal survive a fixed denominator when every contract uses its earliest eligible archived observation? Could any selection across the recorded alternatives change the sign of the full-panel forecast minus market gap?",
+  "design": "Exploratory sensitivity after inspecting earlier results. The 45 matched earlier captures were frozen by #99 before its original paired scoring. This supplement fixes all 326 historical contracts, including 281 with just one eligible observation. Only the archived benchmark varies. A single game can support multiple markets, with one contribution per market. No new games, independent test or issuance proof.",
+  "population": {
+    "unique_games": 174,
+    "contracts": 326,
+    "original_observations": 792,
+    "earlier_observations": 138,
+    "eligible_earlier": 62,
+    "earliest_replacements": 45,
+    "additional_eligible_editions": 17,
+    "no_prior_capture": 277,
+    "no_eligible_prior": 4,
+    "dates": [
+      "2023-11-28",
+      "2023-12-02",
+      "2023-12-07",
+      "2023-12-08",
+      "2024-01-04",
+      "2024-01-10",
+      "2024-01-11",
+      "2024-01-16",
+      "2024-01-17",
+      "2024-01-18",
+      "2024-02-12",
+      "2024-03-10",
+      "2024-03-11",
+      "2024-04-25",
+      "2024-04-26",
+      "2024-05-16",
+      "2024-05-17",
+      "2024-06-15",
+      "2024-10-04",
+      "2024-10-08",
+      "2024-10-09",
+      "2024-10-10",
+      "2024-10-11",
+      "2024-11-11",
+      "2024-11-14",
+      "2024-12-12",
+      "2024-12-14",
+      "2024-12-27",
+      "2024-12-28",
+      "2025-01-16",
+      "2025-01-17",
+      "2025-04-14",
+      "2025-05-07",
+      "2025-05-08",
+      "2025-06-04"
+    ],
+    "season_roles": "2023–24 historical forward validation and 2024–25 inspected test. Exclude 2022–23 inventory and native endpoints.",
+    "targets": "Home moneyline, home -1.5 puck line and Over 6.5 only. No integer lines. Zero legal push probability, direction is unconditional."
+  },
+  "chronology": "Annual historical fit ends before evaluation season. Features prior to game date. NHL-ANCHOR-PRIOR-v1 calibrates the archived Anchor_probability intercept from last season. NHL-ANCHOR-UPDATE-v1 assigns 100 games to the prior season and incorporates current results after seven calendar days. Require valid team and applicable league history, additional calibration gap >86400 seconds, original capture strictly before scheduled and book deadline. Independent issuance unverified. Historical outcomes cross-checked by #80 against its cleanup master. No new external grades.",
+  "reproduction": [
+    "Parse the pinned CSVs with quoted fields and keep one anchor_market_pairs row per game_id and market. Verify exact side, handicap, book event, market, both selections, price IDs, receipt capture and SHA-256 against edition_market_pairs. Join the same frozen release columns and historical outcome. Sort matching EARLIEST and LATER_ELIGIBLE decisions by early_capture_utc and retain all 62 for the sensitivity range.",
+    "Normalize both original implied probabilities by their sum. EVEN = 0.5. For American a>0 use 100/(100+a), otherwise -a/(100-a). Natural log loss = -log(probability assigned to the observed class). Subtract market loss from each fixed forecast loss. Negative favors forecast. Average within season and market only.",
+    "Use original selected quote or replace with earliest eligible when available. The replacement effect equals the sum of 45 paired changes within the applicable cells divided by each full cell count. Aggregate independently calculated model losses and compare against the #99 freeze and #80 scored rows.",
+    "For the relaxed range, subtract each row's maximum and minimum eligible market losses from that row's forecast loss and average the two endpoints separately. These outcome-dependent limits allow incompatible separate quote choices within shared captures. They are stress bounds only. For omission sensitivity, remove each entire linked acquisition block in turn and recompute the earliest-available gap on retained games."
+  ],
+  "full_panel": [
+    {
+      "season": "2023-24",
+      "market": "ML",
+      "n": 73,
+      "earlier": 2,
+      "eligible_alternates": 2,
+      "dates": 14,
+      "blocks": 10,
+      "selected_loss": 0.6421515497369586,
+      "earliest_available_loss": 0.6434313556825378,
+      "market_change": 0.0012798059455791932,
+      "anchor": {
+        "mean_loss": 0.6607928762026493,
+        "selected": 0.018641326465691072,
+        "earliest_available": 0.0173615205201118,
+        "relaxed_range": [
+          0.0173615205201118,
+          0.018641326465691072
+        ],
+        "omit_one_block_earliest": [
+          0.009666600251368371,
+          0.02574318299922301
+        ]
+      },
+      "prior": {
+        "mean_loss": 0.6611903290765567,
+        "selected": 0.019038779339598317,
+        "earliest_available": 0.017758973394019047,
+        "relaxed_range": [
+          0.017758973394019047,
+          0.019038779339598317
+        ],
+        "omit_one_block_earliest": [
+          0.012085756113778923,
+          0.02473296630889491
+        ]
+      },
+      "update": {
+        "mean_loss": 0.6622738853088594,
+        "selected": 0.020122335571900983,
+        "earliest_available": 0.018842529626321713,
+        "relaxed_range": [
+          0.018842529626321713,
+          0.020122335571900983
+        ],
+        "omit_one_block_earliest": [
+          0.00923466419937907,
+          0.02754152529728282
+        ]
+      }
+    },
+    {
+      "season": "2023-24",
+      "market": "PL",
+      "n": 41,
+      "earlier": 1,
+      "eligible_alternates": 1,
+      "dates": 10,
+      "blocks": 8,
+      "selected_loss": 0.7119509369507695,
+      "earliest_available_loss": 0.7128754787460156,
+      "market_change": 0.0009245417952461477,
+      "anchor": {
+        "mean_loss": 0.7147779789173239,
+        "selected": 0.0028270419665540687,
+        "earliest_available": 0.0019025001713079482,
+        "relaxed_range": [
+          0.0019025001713079482,
+          0.0028270419665540687
+        ],
+        "omit_one_block_earliest": [
+          -0.006132111463940286,
+          0.014315389744549753
+        ]
+      },
+      "prior": {
+        "mean_loss": 0.744897885162842,
+        "selected": 0.0329469482120723,
+        "earliest_available": 0.032022406416826174,
+        "relaxed_range": [
+          0.032022406416826174,
+          0.0329469482120723
+        ],
+        "omit_one_block_earliest": [
+          0.019089360031907178,
+          0.041016836189510096
+        ]
+      },
+      "update": {
+        "mean_loss": 0.7397129736193644,
+        "selected": 0.027762036668594735,
+        "earliest_available": 0.0268374948733486,
+        "relaxed_range": [
+          0.0268374948733486,
+          0.027762036668594735
+        ],
+        "omit_one_block_earliest": [
+          0.014343344456187093,
+          0.035664973164542056
+        ]
+      }
+    },
+    {
+      "season": "2023-24",
+      "market": "OU",
+      "n": 41,
+      "earlier": 2,
+      "eligible_alternates": 2,
+      "dates": 13,
+      "blocks": 7,
+      "selected_loss": 0.6959040270168189,
+      "earliest_available_loss": 0.6958644463633569,
+      "market_change": -0.000039580653461990245,
+      "anchor": {
+        "mean_loss": 0.6882285589741136,
+        "selected": -0.007675468042705447,
+        "earliest_available": -0.007635887389243522,
+        "relaxed_range": [
+          -0.008190652586319848,
+          -0.007120702845629121
+        ],
+        "omit_one_block_earliest": [
+          -0.01579554821396688,
+          -0.0010094450006532395
+        ]
+      },
+      "prior": {
+        "mean_loss": 0.6874634965751417,
+        "selected": -0.008440530441677212,
+        "earliest_available": -0.008400949788215286,
+        "relaxed_range": [
+          -0.008955714985291612,
+          -0.007885765244600886
+        ],
+        "omit_one_block_earliest": [
+          -0.01725496562222462,
+          -0.0014389184178163232
+        ]
+      },
+      "update": {
+        "mean_loss": 0.6919741095705435,
+        "selected": -0.00392991744627552,
+        "earliest_available": -0.003890336792813595,
+        "relaxed_range": [
+          -0.004445101989889921,
+          -0.0033751522491991945
+        ],
+        "omit_one_block_earliest": [
+          -0.011952882706785503,
+          0.002380568674194359
+        ]
+      }
+    },
+    {
+      "season": "2024-25",
+      "market": "ML",
+      "n": 90,
+      "earlier": 21,
+      "eligible_alternates": 30,
+      "dates": 16,
+      "blocks": 8,
+      "selected_loss": 0.6685422785777588,
+      "earliest_available_loss": 0.6675323781693399,
+      "market_change": -0.0010099004084189733,
+      "anchor": {
+        "mean_loss": 0.6638595118983335,
+        "selected": -0.004682766679425242,
+        "earliest_available": -0.0036728662710063227,
+        "relaxed_range": [
+          -0.007164544063301397,
+          -0.0014379422947881754
+        ],
+        "omit_one_block_earliest": [
+          -0.009642536842145664,
+          0.0008976022040341358
+        ]
+      },
+      "prior": {
+        "mean_loss": 0.6668255960455098,
+        "selected": -0.0017166825322486971,
+        "earliest_available": -0.0007067821238297769,
+        "relaxed_range": [
+          -0.004198459916124843,
+          0.0015281418523883736
+        ],
+        "omit_one_block_earliest": [
+          -0.005669371285362605,
+          0.005419528926010589
+        ]
+      },
+      "update": {
+        "mean_loss": 0.666917716847035,
+        "selected": -0.0016245617307236566,
+        "earliest_available": -0.0006146613223047412,
+        "relaxed_range": [
+          -0.0041063391145998085,
+          0.0016202626539134055
+        ],
+        "omit_one_block_earliest": [
+          -0.0056402974357235005,
+          0.00460645335978756
+        ]
+      }
+    },
+    {
+      "season": "2024-25",
+      "market": "PL",
+      "n": 54,
+      "earlier": 10,
+      "eligible_alternates": 14,
+      "dates": 14,
+      "blocks": 8,
+      "selected_loss": 0.6860049025370364,
+      "earliest_available_loss": 0.6865118201495203,
+      "market_change": 0.0005069176124838926,
+      "anchor": {
+        "mean_loss": 0.6987288453804555,
+        "selected": 0.01272394284341892,
+        "earliest_available": 0.012217025230934863,
+        "relaxed_range": [
+          0.011337392845123242,
+          0.013442501489527747
+        ],
+        "omit_one_block_earliest": [
+          -0.004677253566970455,
+          0.020140503432749216
+        ]
+      },
+      "prior": {
+        "mean_loss": 0.6892930020171554,
+        "selected": 0.003288099480119028,
+        "earliest_available": 0.002781181867634971,
+        "relaxed_range": [
+          0.001901549481823347,
+          0.0040066581262278534
+        ],
+        "omit_one_block_earliest": [
+          -0.012190509306939023,
+          0.012154801681043074
+        ]
+      },
+      "update": {
+        "mean_loss": 0.6949057977684577,
+        "selected": 0.008900895231420966,
+        "earliest_available": 0.008393977618936909,
+        "relaxed_range": [
+          0.007514345233125287,
+          0.009619453877529794
+        ],
+        "omit_one_block_earliest": [
+          -0.005157032758510148,
+          0.018885939325179436
+        ]
+      }
+    },
+    {
+      "season": "2024-25",
+      "market": "OU",
+      "n": 27,
+      "earlier": 9,
+      "eligible_alternates": 13,
+      "dates": 13,
+      "blocks": 6,
+      "selected_loss": 0.6918055243507354,
+      "earliest_available_loss": 0.6918618185881832,
+      "market_change": 0.000056294237447795936,
+      "anchor": {
+        "mean_loss": 0.7060659624470601,
+        "selected": 0.014260438096324638,
+        "earliest_available": 0.01420414385887683,
+        "relaxed_range": [
+          0.010938045410548328,
+          0.01719574363444145
+        ],
+        "omit_one_block_earliest": [
+          0.0060542932236711255,
+          0.029630659208002442
+        ]
+      },
+      "prior": {
+        "mean_loss": 0.7038870537114469,
+        "selected": 0.01208152936071157,
+        "earliest_available": 0.012025235123263762,
+        "relaxed_range": [
+          0.008759136674935261,
+          0.015016834898828381
+        ],
+        "omit_one_block_earliest": [
+          0.0004801090266819454,
+          0.03764119943958358
+        ]
+      },
+      "update": {
+        "mean_loss": 0.7063453703373473,
+        "selected": 0.014539845986611946,
+        "earliest_available": 0.014483551749164138,
+        "relaxed_range": [
+          0.011217453300835636,
+          0.017475151524728758
+        ],
+        "omit_one_block_earliest": [
+          0.0003025746516039096,
+          0.04154840342595311
+        ]
+      }
+    }
+  ],
+  "inspected_ml_partition": [
+    {
+      "has_earlier": true,
+      "n": 21,
+      "selected": -0.0021095006357677794,
+      "earliest": 0.00221864397174185
+    },
+    {
+      "has_earlier": false,
+      "n": 69,
+      "selected": -0.005465934605755778,
+      "earliest": -0.005465934605755778
+    }
+  ],
+  "inspected_ml_omit_one": [
+    {
+      "excluded_block": "2024-09-30",
+      "n": 74,
+      "selected": -0.004952969868873666,
+      "earliest": -0.005077190026867946
+    },
+    {
+      "excluded_block": "2024-11-11",
+      "n": 74,
+      "selected": -0.010870794095628139,
+      "earliest": -0.009642536842145676
+    },
+    {
+      "excluded_block": "2024-12-09",
+      "n": 71,
+      "selected": -0.008828460411236555,
+      "earliest": -0.0075483049639449755
+    },
+    {
+      "excluded_block": "2024-12-23",
+      "n": 75,
+      "selected": -0.00043684217528958754,
+      "earliest": 0.0008976022040341299
+    },
+    {
+      "excluded_block": "2025-01-13",
+      "n": 77,
+      "selected": -0.0022690247507290463,
+      "earliest": -0.0010886216759536922
+    },
+    {
+      "excluded_block": "2025-04-14",
+      "n": 84,
+      "selected": -0.001852815862118923,
+      "earliest": -0.000770779710241515
+    },
+    {
+      "excluded_block": "2025-05-05",
+      "n": 86,
+      "selected": -0.0033079080174731722,
+      "earliest": -0.0022510354970347738
+    },
+    {
+      "excluded_block": "2025-06-02",
+      "n": 89,
+      "selected": -0.005671562860600426,
+      "earliest": -0.004650315256581298
+    }
+  ],
+  "tests": {
+    "prior_selected_and_earlier_loss_identities": 180,
+    "max_abs_difference": 3.3306690738754696e-16,
+    "prior_freeze_keys_matched": 45,
+    "all_prior_lock_rows_equal_decisions": true,
+    "receipt_joins": 388,
+    "within_cell_dilution_checks": 6,
+    "repeat_computation_equal": true,
+    "initial_parser_check": "The first comparison stopped at an EVEN quote. Explicit even-money handling then reproduced the normalized fair probabilities for all 326 selected contracts."
+  },
+  "finding": "The sign reversal on 21 inspected ML games disappears on the full 90 because the remaining 69 favor the historical anchor by 0.005466 mean log loss. The anchor remains ahead for every archived-capture selection in the full cohort, even under independent row-by-row bounds. Removing the 15-game block labeled 2024-12-23 changes the earliest-available gap to +0.000898. Sample composition still matters. Both calibrated ML variants have timing bounds crossing zero. Timing stress does not establish generalization or a new release decision.",
+  "plan": {
+    "A3_11": "2026020588 and 2026020589 resolved in the verified December 22 record. December 29 frozen external panel 11/11 ML and goal-count pairs on the same games. Official actual starts and finals pending. First start 18 CT. No new grading.",
+    "A3_12": "Week 8 Structural leads regular-season Week 8+ research with Day-0 comparator and V15 Conditional Count V6 for game totals only. Retain historical labels. Current season, prior season, recency and calibration comparisons have historical results. Exact issued native records and independent future evidence remain required. December 29 native 0/11 at 04:53:52 CT. Through December 28 ordered 5/41 and four 6.5 pairs in one occupied week. January 17 and February 14, 2027 closes remain sealed. Apply registered sparse-week rules.",
+    "original_inputs": "Targeted Drive and Library filename searches for refresh16, bb08fff7b892 and dated December 29 NHL files supplied zero qualifying originals. Missing December 15 and selected December 16 Week 8 vectors and December 21 feature bytes. Prior digest targets in pinned edition correction.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed."
+  },
+  "unavailable": "New native calibration, paired prospective loss, return and actual cash metrics unavailable. Independent production synchronization unverified. No new application proposal.",
+  "next": "Verify release-specific native receipts and same-line quotations before each scheduled December 29 start. Grade the frozen external panel after official actual starts and finals. Continue native coverage only until each registered endpoint closes and adjudication is complete."
+}
