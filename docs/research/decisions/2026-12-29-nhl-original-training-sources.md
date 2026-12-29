@@ -295,3 +295,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, training input lineage
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). NHL Data Clean remains an unconfirmed title. The [source and formula trace](2026-12-29-nhl-workbook-lookup-results.md) ties 301 workbook games in the 2022–23 development season to original six-track inputs fitted through 2021–22. Keep the worksheet estimate separate from both the original workbook price anchor and the subsequent SportsbookReview prices verified in V3 and Day-0. No evidence of authenticated forecast issuance.
+
+## December 29, archived row selection
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The title NHL Data Clean remains unconfirmed. The [2022–23 dispute audit](2026-12-29-nhl-workbook-conflict-results.md) confirmed the rebuild selected the first eligible pair in source row order for all 301 games. The 22 projected versions fail to establish unique pregame prices for any of the eight conflicts. Preserve the original row choice separately from bookmaker evidence and verified forecast issuance.
