@@ -29,6 +29,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Moneyline source audit.** [Reproduced 2,622 choices](2026-12-29-nhl-ml-source-mix-results.md). Holding bookmaker shares fixed across both seasons did not restore the week 8 reversal in 2024-25. Only 33 choices were uniquely closest to the median. Next, [test V13 Grand Salami margins](2026-12-29-nhl-gs-margin-protocol.md) across the season.
+
 - **2024-25 ML replication.** None of four pairings reproduced the week 8 reversal across 1,312 games. OffsetLinear recorded the lowest average loss in both phases. All eight paired intervals included zero. [Replication results](2026-12-29-nhl-ml-replication-results.md) · [Source selection audit protocol](2026-12-29-nhl-ml-source-mix-protocol.md)
 
 - **Moneylines on identical games.** The no-vig market had the lowest full-season loss on 1,310 regular games in 2023-24. No reliable V3 versus Day-0 difference. [Results and book sensitivity](2026-12-29-nhl-common-ml-results.md) · [Historical replication protocol](2026-12-29-nhl-ml-replication-protocol.md)

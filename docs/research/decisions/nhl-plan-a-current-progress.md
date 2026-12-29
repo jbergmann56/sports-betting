@@ -2,14 +2,15 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 1:21 a.m. Central · Historical test season.** [None of four 2024-25 comparisons](2026-12-29-nhl-ml-replication-results.md) repeated the switch in relative performance after week 7. OffsetLinear had the lowest average error in both phases. All eight confidence intervals included zero. Keep current model authority.
+**December 29, 1:29 a.m. Central · Moneyline source audit.** [All 2,622 historical selections matched](2026-12-29-nhl-ml-source-mix-results.md). Fixing each bookmaker's share across both seasons preserved the week 8 reversal in four of four 2023-24 comparisons and zero of four in 2024-25. Keep existing probability authority.
 
-**Latest prospective check · December 29, 1:17:17 a.m. Central.** All 11 December 29 games remain pregame. The live NHL catalogs again yielded zero matching runs or scores. MomentumNHL still showed seven December 28 cards. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 1:23:09 a.m. Central.** All 11 December 29 games remain pregame. The live NHL catalogs again yielded zero matching runs or scores. MomentumNHL still showed seven December 28 cards. All 11 PuckCast moneyline forecasts are frozen. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **Bookmaker selection.** [Verified 15,714 source observations](2026-12-29-nhl-ml-source-mix-results.md). Only 33 games had one closest book. Set the [Grand Salami distribution protocol](2026-12-29-nhl-gs-margin-protocol.md) for 178 regular-season dates.
 - **Replication.** [Checked 1,312 games and 140 exclusions](2026-12-29-nhl-ml-replication-results.md). Removing 474 DraftKings selections restored the pattern on the remaining games. Set the [source audit](2026-12-29-nhl-ml-source-mix-protocol.md) to separate selection mix from within-book differences.
 - **Moneylines.** [Compared V3 with both Day-0 research histories](2026-12-29-nhl-common-ml-results.md) across 28 calendar weeks. Set the [separate historical replication protocol](2026-12-29-nhl-ml-replication-protocol.md).
 - **Training history.** [Reproduced 44 shorter-window fits and 5,412 forecasts](2026-12-29-nhl-day0-training-window-results.md) and matched both histories on identical markets. Set the [common moneyline protocol](2026-12-29-nhl-common-ml-protocol.md).
@@ -24,7 +25,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Audit bookmaker selection and phase differences using all 2,622 regular games across both years. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. Check V13 Grand Salami margin forecasts against a pooled distribution on 178 historical dates. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -38,6 +39,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 1:21 a.m. Central · Historical test season.** [None of four 2024-25 comparisons](2026-12-29-nhl-ml-replication-results.md) repeated the switch in relative performance after week 7. OffsetLinear had the lowest average error in both phases. All eight confidence intervals included zero. Keep current model authority.
 
 **December 29, 1:15 a.m. Central · Moneyline comparison.** [Matched all 1,310 eligible regular games](2026-12-29-nhl-common-ml-results.md) from 2023-24. The market had the lowest full-season error. Day-0 led V3 in weeks 1-7 and V3 led later. The order depended on which bookmakers were included. No reliable full-season difference or model change.
 
