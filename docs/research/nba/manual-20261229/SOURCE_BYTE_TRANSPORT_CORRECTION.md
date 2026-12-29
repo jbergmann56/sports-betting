@@ -1,3 +1,5 @@
+**Current resolution — 12/29/2026, 07:00:24 Central:** the executor recovered after the recorded interruption. Exact GitHub bytes were copied and hash-verified before execution; all four bounded repeat outputs matched prior authorities. Byte-exact post-publication repeat is now **VERIFIED**, with no new games/control credit. Earlier failed-to-return probes remain historical, not retroactive passes. [Recovery evidence](https://github.com/jbergmann56/sports-betting/blob/1b5425df67469fb6600b05f3ddb0ebd2d83cbb7b/docs/research/nba/manual-20261229/EXACT_BYTE_RECOVERY_REVIEW.md).
+
 # Source-repeat byte identity and transport correction
 
 Manual follow-up after the December29 paper-endpoint analysis and verified Page refresh. The execution environment was subsequently reported **offline**. A brief pwd probe returned no result before its waiting cell was terminated; it supplied no analysis or recovery evidence. No post-disconnection local repeat was started or claimed.
@@ -27,3 +29,8 @@ A connected, read-only functional checksum comparison verified this mapping agai
 When the executor is connected, first inspect the existing scripts/results to avoid repeating an interrupted command. Restore each cache using the **exact fetched GitHub bytes**, verify its SHA256 against the GitHub column above, then repeat only these two new scripts' bounded checks/results. This newly discovered byte-identity mismatch is the explicit new-failure justification for that repeat. Do not rerun old65/89cohorts,93-pairaudits,structuralmetrics orother completed suites. Record repeat-only credit,nevernew games.
 
 Until recovery, keep the repeat pending and continue independent connected evidence work where available. Preserve night20261228's8/9closing ledger/2AMgap andall39formalstatuses. Do not infer that the executor interruption invalidates already completed arithmetic; do not turn an unavailable retry into a pass.
+
+
+## Dated recovery resolution
+
+The recovery above closes REC-01 only. Original fit/selection/nested/availability and actual prospective gates remain open; all39formalstatuses and sample counts are unchanged. The old newline-cache checksums/blocked attempts remain evidence of what happened then. No programmatic goal stop was issued; external recovery restored meaningful work. Do not repeat the now verified bounded checks without another changed input or new failure.
