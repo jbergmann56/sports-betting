@@ -79,3 +79,7 @@ The three historical source threads above were checked again. [Matched compariso
 ## Earlier November comparison
 
 Rechecked Cleanup NHL Dataset Modeling, Continue NHL Model Progress and archived NHL Model. The [November 7 and 12 comparison](2026-12-29-nhl-earlier-november.md) uses 23 regular season games in November 2026, after the October Day-0 and V15 releases. Retain the original historical master and training splits separately. These two Bovada captures are retrospective checks using the saved Day-0 exports and reconstructed V15 inputs. The chats provide provenance leads. No conversation supplies the missing exact score issuance times or proves historical input availability.
+
+## Original V2 totals and later Day-0 coefficients
+
+Reopened the three conversations above. [V2 comparison and training attribution](2026-12-29-nhl-day0-totals-attribution.md) reconciles the two copies of the October 7 authority scores with the normalized workbook map and all 1,635 frozen OU control games. Keep the original 2025 holdout role and the subsequent training role on all 59 priced entries. Repeated copies provide content verification only. The two pre-2023 control games found among selected Bovada totals differ in price. Do not assign them the archive times.
