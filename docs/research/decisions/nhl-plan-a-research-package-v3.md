@@ -35,6 +35,8 @@ The October 6 release covers a different challenger registry. October 7 chat tex
 
 ## Independent modeling evidence and next decisions
 
+- **Original model build.** [Five annual fits and 18 archived summaries](2026-12-29-nhl-structural-anchor-results.md) reproduced. No reliable adjustment gain over the game forecasts. [All 2,353 original pre-2023 results](2026-12-29-nhl-publisher-orientation.md) agree with both clubs. The publisher's totals layout cannot establish missing prices. Next [compare seasonal intercepts](2026-12-29-nhl-anchor-season-protocol.md).
+
 - **Post-selection calibration.** [326 matches against original Bovada prices](2026-12-29-nhl-structural-calibration-results.md) yielded no consistent gain. Confirmed the three Day-0 scoring registrations. Next [compare with the two archived baselines](2026-12-29-nhl-structural-anchor-protocol.md).
 
 - **Forecast history.** [22 ambiguous rows and 13,604 forecast records](2026-12-29-nhl-workbook-formula-chronology.md) establish which records represent schema selection. [Mean-matched empirical distributions](2026-12-29-nhl-gs-empirical-mean-results.md) did not reliably improve on structural baselines. Next [compare the 326 post-selection contracts](2026-12-29-nhl-structural-calibration-protocol.md).

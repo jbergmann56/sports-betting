@@ -2,14 +2,16 @@
 
 **December 29, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 29, 4:20 a.m. Central · Historical calibration.** [Compared 326 original Bovada markets across 174 games](2026-12-29-nhl-structural-calibration-results.md). Moneyline and puck line favored the structural model in 2024-25, totals favored the market. All three reversed from 2023-24 and none showed reliable improvement. Day-0 remains unchanged.
+**December 29, 4:32 a.m. Central · Original training and calibration.** [Reproduced five annual fits and compared 2,798 games](2026-12-29-nhl-structural-anchor-results.md). Moneyline beat the prior season's home-win rate. No adjustment reliably improved on the underlying game forecast. [Checked all 2,353 pre-2023 games](2026-12-29-nhl-publisher-orientation.md). Original scores confirmed, zero price repairs.
 
-**Latest prospective check · December 29, 4:10:03 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
+**Latest prospective check · December 29, 4:21:36 a.m. Central.** All 11 December 29 games remain pregame. Frozen PuckCast and [MomentumNHL](../reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv) probabilities cover 11/11 games each. The publishers favor different teams only in Dallas at Ottawa. Native totals coverage remains 0/11 for December 29 and five verified pairs overall. First starts are **6 p.m. Central December 29**. [Latest checks and ledger](2026-12-29-nhl-prospective-watch.md).
 
 **Previous night · December 27–28, 10 p.m.–6 a.m. Central.** No completed analysis was verified on PR #80 during this window. The earlier watch had expired. The December 26 closeout below was completed during the daytime on December 28.
 
 **Night to date · December 28–29.**
 
+- **Original training.** [Reproduced 18 model summaries](2026-12-29-nhl-structural-anchor-results.md). Only ML against the previous season's constant rate passed Holm (p=0.0271). Fixed the [seasonal adjustment comparison](2026-12-29-nhl-anchor-season-protocol.md).
+- **Pre-2023 controls.** [Compared 1,347 labeled totals pairs](2026-12-29-nhl-publisher-orientation.md). A third publisher score discrepancy sits outside the gap list. Both row orientations occur. The 1,086 missing market fields remain unresolved.
 - **Structural calibration.** [Reproduced 12,594 probabilities and checked 326 matched prices](2026-12-29-nhl-structural-calibration-results.md). All adjusted p-values were 0.9264. Confirmed three Day-0 registrations and the previous 411-file catalog fingerprint. No complete v0.1 registry located.
 - **Forecast lineage.** [Traced 22 ambiguous games through 57 captures, the original model and later repairs](2026-12-29-nhl-workbook-formula-chronology.md). Separated the selection season. Fixed the [326-contract calibration test](2026-12-29-nhl-structural-calibration-protocol.md).
 - **Grand Salami shape.** [Reweighted 2,798 game distributions](2026-12-29-nhl-gs-empirical-mean-results.md). Mean bias remained +0.83 goals per date. No difference passed Holm correction.
@@ -46,7 +48,7 @@
 - **Replays.** Reproduced 8,396 structural and 650 price-specific ML/PL forecasts, then verified the later book selections. Reproduced 360 price-specific forecasts and isolated one mixed-source training row in the later master. Verified the three-season structural totals replay and isolated 14 matches that only clear the structural totals screen. Replayed the original strength inputs and checked 105 official game end times.
 - **Coverage.** Verified 1,308 bookmaker sides across 218 games, reconciled 654 structural forecast contracts, traced four exact-price workbook candidates and reproduced all 32 early-season strength ratings. Dated chat evidence identifies the October 6 registry as the earlier challenger release. The v0.1 dispatch and pre-quote forecast issuance remain open. [Market boards](2026-12-29-nhl-selected-game-boards.md) · [Contract reconciliation](2026-12-29-nhl-five-excluded-date-contracts.md) · [Delivery audit](2026-12-29-nhl-four-workbook-delivery-leads.md) · [Strength replay](2026-12-29-nhl-early-season-srs-replay.md) · [Registry chronology](2026-12-29-nhl-october-registry-delivery.md).
 
-**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. [Check whether the historical structural adjustment improves on its two baselines across 2,798 games](2026-12-29-nhl-structural-anchor-protocol.md). Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
+**Next checkpoint.** Capture Day-0 and V15 on matching totals before upcoming starts within the January 17 validation window. [Compare prior-season and current-season calibration across ML, PL and OU](2026-12-29-nhl-anchor-season-protocol.md). Seek the original historical seasonal goal forecasts. Continue looking for the original October 29 posterior files. The v0.1 replay stays blocked.
 
 | Workstream | Progress | Next step |
 |---|---|---|
@@ -60,6 +62,8 @@
 **Historical comparisons and training.** Start with the [original training sources](2026-12-29-nhl-original-training-sources.md), including Cleanup NHL Dataset Modeling and Continue NHL Model Progress in Gambling, plus the archived NHL Model conversation. Verify the cited files, editions, cutoffs and original test groups before comparing results.
 
 ## Supporting analyses
+
+**December 29, 4:20 a.m. Central · Historical calibration.** [Compared 326 original Bovada markets across 174 games](2026-12-29-nhl-structural-calibration-results.md). Moneyline and puck line favored the structural model in 2024-25, totals favored the market. All three reversed from 2023-24 and none showed reliable improvement. Day-0 remains unchanged.
 
 **December 29, 4:08 a.m. Central · Forecast history and calibration.** [All 22 ambiguous workbook puck lines were excluded](2026-12-29-nhl-workbook-formula-chronology.md). Verified chronology labels across 13,604 records. [Narrower Grand Salami intervals](2026-12-29-nhl-gs-empirical-mean-results.md) missed eight more dates than the tie model. No reliable improvement.
 
