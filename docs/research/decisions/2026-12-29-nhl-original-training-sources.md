@@ -315,3 +315,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, market margin and forecast comparisons
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact title NHL Data Clean remains unconfirmed. Reverified the original model package, five chronological fits, 18 summaries and 326 dated Bovada contracts against the [three market references](2026-12-29-nhl-anchor-margin-results.md). Preserved 2022–23 initialization, 2023–24 descriptive comparisons and already inspected 2024–25 test roles. No contemporary forecast issuance inferred from later reconstruction.
+
+## December 29, single-club influence
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Verified the five earlier-season fits, original Bovada captures and season roles for [1,656 club exclusions](2026-12-29-nhl-anchor-club-results.md). The 2022–23 initialization and inspected 2023–24 and 2024–25 samples remain unchanged. None of the exclusions refits the models or establishes historical issuance.

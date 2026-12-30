@@ -699,3 +699,20 @@ GitHub returned HTTP 200 at **13:27:28 UTC (7:27:28 a.m. Central)** on December 
 Read-only NHL catalog still shows 0/2 pipeline matches, 1/18 model registrations and 0/558 direct scores. Reverified 17 original source files and all 11 first pairs. The later 20261229T223134Z run in data/daily/NHL/runs/2026-12-29 has 22 Day-0 totals rows and 22 V15 rows, but morning_receipt.json marks the run FAILED with a UTF-8 decoding error. Receipt SHA-256 8648f351c88f4f49cafeff3a7cd0b5eb0dd1ebc16d02f68f384efd45beed22b2. No separate proof of delivery from this later export. Preserve the complete earlier registration. No operational edits.
 
 Gambling/outputs/NHL_WINDOW_CHECK_20261230T021129Z holds full [status](https://api-web.nhle.com/v1/score/2026-12-29?check=20261230T021129Z) at 02:11:30.515219 UTC, SHA-256 fa5dbc9d13ecde15ceb23ea7000619a8d41ade3c16a852f092267e9fd501fe2c, plus schedule receipts at 02:11:31.045177, 02:11:54.897907 and 02:11:54.918256 UTC. [Reproduction and hashes](../reproduction/nhl-2026-12-04/dec29_clock.py). All 150 IDs and starts through January 17 match the prior schedule. No reschedules. [December 30 opening check](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T021412Z.csv) at 8:14 p.m. Central found no verified pair in the dated files, daily runs or catalog for the five games. Earliest start December 30 at 3 p.m. Central. Continue checking before play. [Historical analysis](2026-12-29-nhl-anchor-margin-results.md).
+
+## December 29, 8:41:32 p.m. Central
+
+[December 29 check](../reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261230T024129Z.csv). All 11 first Day-0 OU V1 and V15 Conditional Count V6 pairs remain frozen with independent GitHub receipt by 13:27:28 UTC. Reverified the 44 catalog references and 17 source files, same ledger hash 83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8. Nine starts previously verified. Both late games were PRE. Philadelphia at Seattle was past the scheduled 8:40 cutoff. Preserved its 8:11:31 p.m. last eligible check. Toronto at Anaheim was checked again before 9 p.m. No retrospective enrollment. No missed forecast cutoff identified. Keep original pending fields separate from the [start verification ledger](../reproduction/nhl-2026-12-04/dec29_starts_0211.csv). No outcomes graded.
+
+[December 30 check](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T024129Z.csv). All five games FUT. No matches in the 2 pipeline runs, 18 model registrations or 558 direct scores, dated NHL daily folders or Gambling exports. December 29 still matched one registration only. The later failed export remains excluded. Checked recent [morning delivery](https://chatgpt.com/c/6b2a73fa-7478-83e8-9f0c-cae18170f5a9) and [betsheet](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) conversation evidence. No verified additional pair. Next first start December 30 at 3 p.m. Central.
+
+All 150 IDs, ordered teams, scheduled starts and OK schedule states matched through January 17. Full receipts in Gambling/outputs/NHL_WINDOW_CHECK_20261230T024129Z. UTC times on December 30 and SHA-256 follow.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [December 29 status](https://api-web.nhle.com/v1/score/2026-12-29?check=20261230T024129Z) | 02:41:30.370946 | c914aa4d63802873f16fffa770183aae4743ef7f7d7a8c9f35cf36c0315afb54 |
+| [December 29 schedule](https://api-web.nhle.com/v1/schedule/2026-12-29?check=20261230T024129Z) | 02:41:30.913213 | 5607f45fbee0780ac3f7635c97295ca6bdac3332b6eaeb654031570e3c882e7b |
+| [January 5 schedule](https://api-web.nhle.com/v1/schedule/2027-01-05?check=20261230T024129Z) | 02:41:31.464865 | 3bd8097abe5b12cce508c8f3aa8b9abc3f5a0e236c947e443458696a9e923a69 |
+| [January 12 schedule](https://api-web.nhle.com/v1/schedule/2027-01-12?check=20261230T024129Z) | 02:41:32.069916 | 8b5b02f09c56a2820c7238e34c46b74b8c86a585f033535f3b365b51b6c19dad |
+
+[Historical analysis, commands and decision](2026-12-29-nhl-anchor-club-results.md).
