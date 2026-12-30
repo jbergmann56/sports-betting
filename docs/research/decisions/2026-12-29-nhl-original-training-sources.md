@@ -379,3 +379,7 @@ Reopened Cleanup NHL Dataset Modeling, Continue NHL Model Progress and archived 
 ## December 30, 4:12 a.m. Central
 
 Reopened Cleanup NHL Dataset Modeling, Continue NHL Model Progress and archived NHL Model. Exact NHL Data Clean title remains unconfirmed. [Forecast ranking analysis](2026-12-30-nhl-goal-order-results.md) reproduced all three V15 comparison ledgers. Only 16 pregame means per forecast qualified. December 21 raw sides and publisher training cutoffs remain unverified. No reuse of the historical fit cohort, reconstructed forecasts, V14 authority or change to original holdout labels.
+
+## December 30, 4:42 a.m. Central
+
+Reopened Gambling’s Cleanup NHL Dataset Modeling and Continue NHL Model Progress and the archived NHL Model conversation. The exact NHL Data Clean title is unconfirmed. [Historical error decomposition](2026-12-30-nhl-count-market-dates-results.md) kept 41 development games ending 2024 and 27 previously inspected holdout_2025 games. Verified prior-season cutoffs, all count tables, archived Bovada 6.5 sides and league dates. UTC capture dates differ from league dates in 20 games. These season-forward research reconstructions remain distinct from final V6 training and original issuance. V14 recovery claims supply no individual OU forecasts.

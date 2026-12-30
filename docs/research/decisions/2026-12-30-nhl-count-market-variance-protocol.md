@@ -1,0 +1,7 @@
+# What drives lower within-date error on the archived Over 6.5 contracts?
+
+December 30 · Follow-up to [the historical error split](2026-12-30-nhl-count-market-dates-results.md). Apply the [original training and cohort rules](2026-12-29-nhl-original-training-sources.md). Reverify the contract and count sources and reproduce all three parent tables before analyzing. Use the same 41 and 27 historical games, four unchanged chronological count variants and proportional no-vig market. Preserve the original split and keep native holdout outcomes sealed.
+
+For each method and season, center both probability and outcome on their respective league-date means. Decompose game-weighted within-date Brier error into outcome variance plus forecast variance minus twice forecast/outcome covariance, with population divisors. Reconcile totals and model-minus-market differences within 1e−12. Report how much of each difference reflects dispersion versus alignment. Singletons contribute zero. Show dates with a single outcome separately from dates with both outcomes, keeping their weights explicit.
+
+Repeat dropping each covered week with all its games. Show ranges, undefined denominators and sign reversals for both contributions and their sum. For the mixed-outcome dates also drop each such date and report whether one date controls the direction. Descriptive only. Do not scale, fit or choose forecasts, change cuts or test new hypotheses. No cash, sizing, promotion or v0.1 conclusions.
