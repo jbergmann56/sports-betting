@@ -1,0 +1,32 @@
+{
+  "raw_forecasts": 1687,
+  "distinct_complete_forecasts": 1123,
+  "exact_duplicate_rows": 564,
+  "counts": {
+    "ONE_STORED_STATE": 1093,
+    "MULTIPLE_STORED_STATES": 30
+  },
+  "byyear": {
+    "2021": {
+      "ONE_STORED_STATE": 333
+    },
+    "2022": {
+      "ONE_STORED_STATE": 365,
+      "MULTIPLE_STORED_STATES": 6
+    },
+    "2024": {
+      "ONE_STORED_STATE": 395,
+      "MULTIPLE_STORED_STATES": 24
+    }
+  },
+  "one_source_row_forecasts": 534,
+  "one_state_multiple_source_rows": 559,
+  "multiple_state_game_keys": 17,
+  "executed_runtime_bindings_certified": 0,
+  "independent_timing_certified": false,
+  "interpretation": "Candidate stored-state coverage only. ONE_STORED_STATE is not an executed fit or calibration membership receipt.",
+  "source_sha256": {
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_DB_CLEAN.csv": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23"
+  }
+}
