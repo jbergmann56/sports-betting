@@ -491,3 +491,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified date-level contributions to all 18 Brier scores](decisions/2026-12-29-nhl-anchor-dates-results.md). Next [check same-day ranking against identical outcomes](decisions/2026-12-29-nhl-anchor-ranking-protocol.md).
 
 [Verified same-day ranking on full schedules and matching Bovada contracts](decisions/2026-12-29-nhl-anchor-ranking-results.md). Next [compare fixed count variants](decisions/2026-12-29-nhl-count-ranking-protocol.md).
+
+[Compared four goal-count variants with the historical Over 6.5 forecast](decisions/2026-12-29-nhl-count-ranking-results.md). Next [test the preceding season’s Over 6.5 rate](decisions/2026-12-29-nhl-count-frequency-protocol.md).

@@ -339,3 +339,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, same-day ranking
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Rechecked five annual fits and 2022–23 initialization. Verified all seasonal forecasts and 326 selected Bovada matches for the [same-day ranking analysis](2026-12-29-nhl-anchor-ranking-results.md). Kept both already inspected seasons separate and original price identities intact. No inferred issuance.
+
+## December 29, 11:42 p.m. Central
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact NHL Data Clean title remains unconfirmed. Rechecked five original fits, all 18 archived means and the 2022–23 initialization before [comparing Over 6.5 forecasts](2026-12-29-nhl-count-ranking-results.md). The four later count models use prior seasons for fitting. Neither inspected evaluation season qualifies as a fresh holdout. No inferred issuance.
