@@ -375,3 +375,7 @@ Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 30, 3:42 a.m. Central
 
 Reopened Cleanup NHL Dataset Modeling, Continue NHL Model Progress and archived NHL Model. The exact NHL Data Clean title remains unconfirmed. Kept the cleanup master, V6 fit cohort and V14 statistics separate from [issued V15 means](2026-12-30-nhl-goal-v15-results.md). The December 21 ledger links the original export but lacks explicit means. Kept its original enrollment and excluded the date from this descriptive comparison. Verified December 29 and 30 against their original files with exclusive day cutoffs. No substitute fit or later rebuild.
+
+## December 30, 4:12 a.m. Central
+
+Reopened Cleanup NHL Dataset Modeling, Continue NHL Model Progress and archived NHL Model. Exact NHL Data Clean title remains unconfirmed. [Forecast ranking analysis](2026-12-30-nhl-goal-order-results.md) reproduced all three V15 comparison ledgers. Only 16 pregame means per forecast qualified. December 21 raw sides and publisher training cutoffs remain unverified. No reuse of the historical fit cohort, reconstructed forecasts, V14 authority or change to original holdout labels.
