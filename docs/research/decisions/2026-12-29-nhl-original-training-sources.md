@@ -351,3 +351,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 30, 12:42 a.m. Central
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact NHL Data Clean title remains unconfirmed. Reverified the original anchor, five annual fits, both club records, prior frequencies and the [regular-season and playoff breakdown](2026-12-30-nhl-count-phase-results.md). Preserve 2022–23 initialization, 2023–24 forward validation and the previously inspected 2024–25 final test. No bookmaker data used for this historical comparison. The new December 30 export is separate prospective evidence.
+
+## December 30, 1:12 a.m. Central
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title remains unconfirmed. Reproduced the historical anchor fits and all 68 captured Bovada Over 6.5 identities against both club feeds. Preserved 41 development games in forward validation and 27 games from the previously inspected 2025 final test. [The coverage study](2026-12-30-nhl-count-market-results.md) uses frozen research estimates. No historical model issuance inferred from quote times.

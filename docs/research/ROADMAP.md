@@ -497,3 +497,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Checked four NHL Over 6.5 models against the prior season’s rate](decisions/2026-12-30-nhl-count-frequency-results.md). No reliable improvement. Next [separate regular-season and playoff contributions](decisions/2026-12-30-nhl-count-phase-protocol.md).
 
 [Preserved five more NHL forecast pairs](decisions/2026-12-29-nhl-prospective-watch.md) and [separated playoff effects on Over 6.5](decisions/2026-12-30-nhl-count-phase-results.md). Next [check archived Bovada coverage against full schedules](decisions/2026-12-30-nhl-count-market-protocol.md).
+
+[Checked archived NHL Over 6.5 coverage against 2,798 games](decisions/2026-12-30-nhl-count-market-results.md). Reverified five pregame pairs. Next [compare December 30 external editions](decisions/2026-12-30-nhl-external-editions-protocol.md).

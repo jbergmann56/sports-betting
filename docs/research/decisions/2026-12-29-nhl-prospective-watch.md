@@ -864,3 +864,22 @@ All 139 future games through January 17 matched original IDs, teams, states and 
 | [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T064216Z) | 06:42:19.904588 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
 
 [Phase analysis and commands](2026-12-30-nhl-count-phase-results.md).
+
+## December 30, 1:12–1:16 a.m. Central · reverified five frozen pairs
+
+[Five pregame checks](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T071227Z.csv) SHA-256 332cfc7a3f70ea1c335d92a0d92ed696097d4920fcfc4d59c24a414e65422aab. At 07:12:30 UTC all five were FUT, with no changes to the first checks. All 139 remaining games through January 17 matched original IDs, ordered teams, schedule states and starts. First deadline Washington at the Islanders at 3 p.m. Central. No missed cutoff this run. Earlier monitoring gaps remain recorded.
+
+No new date match among two NHL pipeline runs, 18 model registrations or 558 scores, no daily folder and no later delivery thread update. Verified all 17 delivered source hashes, rechecked the native export and 11 December 29 pairs. Retain all five [original December 30 pairs](../reproduction/nhl-2026-12-04/dec30_export_pairs.csv). [GitHub checks](https://github.com/jbergmann56/sports-betting/actions/runs/52697754225) for a154acc545b6e4f0ce3f3210688ca2dba81b27ff started at 06:49:26–27 UTC, before every scheduled start. All four passed. Independent time evidence in Gambling/outputs/NHL_DEC30_PAIR_FREEZE_20261230T064313Z/github_checks.json, SHA-256 da1d228a00c30cb67cd9df43564e39732d0d5d4a383abe47fd8e0db75a64f02c. No authenticated bookmaker receipt for the pasted lines. Actual starts and settlement checks remain pending. All 21 outcomes sealed.
+
+Raw league responses in Gambling/outputs/NHL_WINDOW_CHECK_20261230T071227Z. December 30 UTC.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261230T071227Z) | 07:12:28.093159 | 0ddc67f2b4791f6694278640e511a17c611b8e6e799cf778fba2dabfd3a65c92 |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261230T071227Z) | 07:12:28.775307 | 203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0 |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261230T071227Z) | 07:12:29.523069 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T071227Z) | 07:12:30.237947 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+
+[Five preliminary PuckCast moneylines](../reproduction/nhl-2026-12-04/puckcast_dec30_preliminary_ml.csv) SHA-256 30e9771a868898a2b7597e7d60d6d6f1213a359d538f439e49eec4375f39a614. [Dated page](https://puckcast.ai/predictions/2026-12-30) v2.0.0 showed December 29, 2:17 p.m. ET. Retrieved 07:14:59.000807 UTC, 5637fcab5ca878d424a0d5e12ba887a0e40549a28b554de4d971c0e9c44eb0ad. NHL confirmation at 07:14:59.523596 matched the score hash above. Private NHL_DEC30_PUCKCAST_20261230T071458Z/receipts.json fe5907f1d57b5b0f58f01183344470e087033c8b13e6315e794a4f4ec094328a copied byte-for-byte as captures.json. Reproduce with puckcast_editions.method, load_page for day 30 and forecast per official ID in the export, using ordered away/home card keys. Verified IDs, cards, starts, model favorite and complementary probabilities. Initial preview failed to display a Unicode arrow. Escaped display succeeded from the preserved source. Separate preliminary and game-day forecasts.
+
+[MomentumNHL](https://www.renenunez.dev/nhl/games) at 07:15:45.797336 UTC still contained December 29 projection IDs only. No December 30 forecast admitted. Source 48ee679a6e906a56abb1a73e391a20b3b417e0378fb5262b947348fa3071111e, official schedule at 07:15:46.331950 UTC 2d52f4677ddfb539975063555f06d66e3ce761fb60306eb00d301f701ccd22ed, receipt NHL_DEC30_MOMENTUM_20261230T071543Z/receipts.json cd3e2b97d0623802ea7bb288980947de40c62c21562b2b2fb20bcd3b6d32afd8. [Historical comparison, decision and checks](2026-12-30-nhl-count-market-results.md).
