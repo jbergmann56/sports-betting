@@ -1,0 +1,63 @@
+{
+  "night": "20261229",
+  "slot": "2300",
+  "nominal_slot_central": "2026-12-29T23:00:00-06:00",
+  "source_check_clock_utc": "2026-12-30T04:57:05Z",
+  "source_check_clock_central": "2026-12-29T22:57:05-06:00",
+  "plan_commit": "3eee87856daebabf0d62ab42e49078ec14353712",
+  "method": "Three direct-root metadata listings, page_size 200, complete without cursors; one known-model metadata read. No source bodies.",
+  "roots": [
+    {
+      "root": "Gambling/db_backups",
+      "entries": 18,
+      "folders": 16,
+      "date_named": 16,
+      "latest": "db_backup_20261228T160646Z",
+      "next_page_token": null,
+      "newer": []
+    },
+    {
+      "root": "Gambling/run_archive/daily/NBA/runs",
+      "entries": 23,
+      "folders": 23,
+      "date_named": 23,
+      "latest": "2026-12-28",
+      "next_page_token": null,
+      "newer": []
+    },
+    {
+      "root": "Gambling/run_archive/captures",
+      "entries": 120,
+      "folders": 120,
+      "date_named": 117,
+      "latest": "20261228T130344Z_d2f4a2",
+      "next_page_token": null,
+      "newer": []
+    }
+  ],
+  "known_model": {
+    "bytes": "70823064",
+    "modified": "2026-12-28T16:07:09.451Z",
+    "provider_sha256": "e116ca07db0cf654c9f01aae53395a608403fdf9d76e374d831eca061badc66f"
+  },
+  "excluded": {
+    "non_model_backup_files_unopened": 2,
+    "non_date_capture_folders_unopened": 3
+  },
+  "new_date_named_sources": 0,
+  "body_inventory": "CARRIED_NOT_RESCANNED: prior 57 LIVE / zero target-window records",
+  "new_model_tests": 0,
+  "new_admissions": 0,
+  "new_final_queries": 0,
+  "new_game_credit": 0,
+  "populations": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "certified_untouched": 0
+  },
+  "decision": "NO_NEW_ELIGIBLE_INPUTS; original execution/timing and prospective admission gates remain open"
+}
