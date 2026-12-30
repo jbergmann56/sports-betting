@@ -529,3 +529,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 30 at 4:46 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-later-forecasts) preserved four later native forecasts and eight timestamped quote sides separately. No change to the 21 sealed pairs.
 
 [December 30, 5:15 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-before-buffalo-at-florida) rechecked all four evening games and verified the later run against SQLite. No additional eligible pair or missed cutoff.
+
+[December 30, 5:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-buffalo-pregame) confirmed Buffalo at Florida was still pregame with 14 minutes remaining and checked the other three upcoming starts. No additional eligible pair or missed cutoff.
