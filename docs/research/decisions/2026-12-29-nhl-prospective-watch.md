@@ -1145,3 +1145,51 @@ Private evidence in Gambling/outputs/NHL_WINDOW_CHECK_20261230T223059Z. SHA-256 
 | update_receipt.json | 22:32:40.597660 | 10942712979d998c516f68b09def6e12f56d81463d2d4ed6bcc38758a3a7b13d |
 | failure_2026-12-14.json | 22:32:40.597660 | 3c7bb254a96252db1031b6cda85ea82ca490baf1302f6cf150f82dffab6fcda6 |
 | NHL_current.json | 22:32:40.598656 | 1ba727de7963cf34493d3b21d503da71e81701aa3587c210f9c3eeca010a8b71 |
+
+## December 30 later forecasts
+
+**December 30, 2026 Central · 16:45:27 trigger · 16:45:39 schedule check · 16:46:10 pair receipts · 16:50:59 analysis recorded.** [PR #80](https://github.com/jbergmann56/sports-betting/pull/80) started at 430b7eb30e7d79c28909aeb6603db939c75577a6, main a49a4a255f3df1a775e8b55cc466081980d8decd. Determine whether new observations add eligible games before puck drop. Compare only forecasts issued for the same game and total, without outcomes.
+
+**Four later pairs, zero additions.** The [registered December 21–January 17 study](2026-12-20-nhl-prospective-ordered-totals.md) admits one earliest qualifying same-run pair per physical game. The [original five](../reproduction/nhl-2026-12-04/dec30_export_pairs.csv), SHA-256 cb3e0fd8a4d3bc78d61cf995da3cbba9eac205ba6ecc25066e0b1bc63046f239, were frozen by 06:43:26 UTC. No substitutions. The [new capture](../reproduction/nhl-2026-12-04/dec30_later_editions.csv) is excluded from primary grading. Its independent timestamped quote evidence cannot authenticate the earlier pasted prices.
+
+| Game | Official start CT | First → later total | Later minus first Day-0 Over, pp | Later minus first V15 Over, pp |
+|---|---|---|---:|---:|
+| Buffalo at Florida | 6 p.m. | 6.5 → 6.5 | +1.52 | +0.45 |
+| Edmonton at Boston | 6:30 p.m. | 6.5 → 6 | Different contract | Different contract |
+| Seattle at Vancouver | 8:30 p.m. | 6.5 → 6.5 | +1.52 | +0.45 |
+| Toronto at Los Angeles | 9 p.m. | 6.5 → 6.5 | +2.10 | +0.62 |
+
+For the three unchanged totals the unweighted mean shift, computed as 100 times the difference in archived Over probabilities, was **+1.71 percentage points for Day-0 and +0.51 for V15**. Edmonton at Boston now has nonzero push mass at six goals, 10.91% and 15.97% respectively. Team history dates matched across versions and preceded December 30. These paired snapshots on one date cannot establish a cause, calibration gain or uncertainty across dates. No inferential testing or selection. Leave outcomes sealed. The one primary ranked probability score contrast and four weekly blocks remain reserved for closeout. No grading, cash P&L, Kelly or promotions.
+
+**Source reconciliation.** A new local registration since the last check brought the count to 19 NHL model runs. One dated match, no dated matches among two pipeline runs or 558 direct scores. Read-only main gambling.sqlite SHA-256 15fdaab63a25f682bc4cecd04b822324389c6ebe0a19cef35e4116301fdb960f. The earlier failed attempt remains separate. Run NHL_V11_RESEARCH_2026-12-30_06edafc3d7a9 registered at 22:33:06.325662 UTC under NHL_V11_BETSHEET_AUTHORITY_20261128 with 44 registered inputs. Saved [19 relevant sources](../reproduction/nhl-2026-12-04/dec30_later_sources.csv) from SQLite and compared the 18 non-manifest files bytewise to daily/NHL/runs/2026-12-30/20261230T223133Z/capture/scored. Local and Drive NHL_current.json match, SHA-256 2f1bf92c5d8dba4716a47db95936f5b5a2f4e785d75c8aec7638f1efa5318666. No additional Gambling export. Direct reads of [Create NHL Betsheet](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) and [morning delivery](https://chatgpt.com/c/6b2a73fa-7478-83e8-9f0c-cae18170f5a9) unavailable. Later chat activity unknown.
+
+NHL-OU-DAY0-V1-2026-10-25 received 22:46:10.702167 UTC and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 received 22:46:10.705687 UTC. Verified frozen artifact hashes, pregame features, both quote sides, full-game line and probability vectors including exact zeros. The run reported 636 prior games with December 30 exclusive. Its eight external matches are MomentumNHL moneyline sides, outside this totals audit. PuckCast unavailable in this run.
+
+**Timing controls.** The full Bovada response contained 12 events. Four matched the later slate by event, ordered teams, period, quote and price IDs. Preserved distinct book starts ten minutes later than NHL scheduled starts in all four cases. Enforced the earlier NHL schedule for the pregame check. Source snapshot 22:32:15 UTC, received 22:32:48.686189 UTC. Saved-input research only. The new board explicitly excluded Washington at the Islanders as started. Its last pregame check remains 06:42 Central and its [earlier gap](#december-30-afternoon-watch) stays open in the record. All 139 scheduled IDs through January 17 matched, no new missed deadline. [Five ledger rows](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T224536Z.csv) retain first checks and advance only four pregame times. Total 21 sealed, 17 starts confirmed.
+
+**Reproduction.** The first replay exposed line-ending normalization of private evidence, a December 29 date check and the EVEN price representation. The [new verifier](../reproduction/nhl-2026-12-04/dec30_later.py) hashes raw private bytes, checks December 30 explicitly and matches EVEN to the archived +100. No edits to prior evidence. From the reproduction directory with OUTPUTS set to the private Gambling outputs path and DATA to the main data directory, then from the repository root for discovery, 1,080 tests passed.
+
+~~~text
+python dec29_native.py OUTPUTS DATA                            11 original pairs
+python dec30_export.py OUTPUTS                                5 original pairs
+python -m unittest test_dec30_later test_dec30_first_start -q 15 passed, included below
+python -m unittest discover -s docs/research/reproduction/nhl-2026-12-04 -p "test_*.py" -q    1036 passed
+python -m unittest discover -s scripts/research -p "test_nhl*.py" -q    34 passed
+python -m unittest discover -s tests -p "test_nhl*registry*audit.py" -q    10 passed
+python dec30_later.py OUTPUTS --save                          5 checks, 4 excluded pairs, 19 sources
+~~~
+
+**Next.** Recheck before Buffalo at Florida at 6 Central. Verify actual starts and settlement terms independently. Keep Day-0 and the daily app unchanged. Missing original rules and issuance still block v0.1 and discovery. [Overnight dependence study](2026-12-30-nhl-kelly-dependence-protocol.md) remains planned.
+
+Private originals in Gambling/outputs/NHL_WINDOW_CHECK_20261230T224536Z. Receipt index SHA-256 5ea14695ba3730b5d80d5d3ce47bfa413bf2a96a9d29a6708d08bd73a8a8574f. Native index c5069d122763c03b20997f085c20ece804cb243cbc43abef4cc223bd6a8c282c. Bovada body 65a3528b1ddc62f55ba6ddbe9de6a8e4391ae97c9b9fb83ce7a5340167167a86 and metadata bcd991e077256614a5267233e46535003140c317a0316dec6dbb3f71b7cbc2e5.
+
+| Evidence | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261230T224536Z) | 22:45:37.653479 | 30199f5df9865a703d6da10db05869f7931b3622183c553bb5e0a8a0121be931 |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261230T224536Z) | 22:45:38.247935 | eb8b2b06f163cb459e1eff8a78c760440b49e509f6df87f3691f3423540e63f2 |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261230T224536Z) | 22:45:38.827932 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T224536Z) | 22:45:39.429000 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+| [GS020637.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020637.HTM) | 22:45:40.016153 | 1408625e9416d70423eef5ff724390146874fa12cd6050a878752c59c45ba4d1 |
+| dec30_slate_enrollment_20261230T224536Z.csv | Derived | 9cd33c204e4605b025fd51c620d2a1ab802cb4e41896e163aed5b5e4e16dc8be |
+| dec30_later_editions.csv | Derived | 0ad485941d8725c6340e9bb0679e5443b550c2b51eca69b34d512200cef7bca2 |
+| dec30_later_sources.csv | Derived | ccb093112fa748ea2e553538802a78017a48d9d18924723d4b1727db210a5532 |

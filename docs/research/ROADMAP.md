@@ -525,3 +525,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 30 afternoon watch](decisions/2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) confirmed the first start and documented a missed near-start check. All 21 pairs remain sealed, four starts pending.
 
 [December 30, 4:31 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-evening-recheck) rechecked the four late starts. A failed daily history refresh produced no forecast. All 21 pairs remain sealed.
+
+[December 30 at 4:46 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-later-forecasts) preserved four later native forecasts and eight timestamped quote sides separately. No change to the 21 sealed pairs.
