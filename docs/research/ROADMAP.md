@@ -481,3 +481,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compared three margin methods on 326 original contracts and verified nine starts](decisions/2026-12-29-nhl-anchor-margin-results.md). Next [check single-club influence](decisions/2026-12-29-nhl-anchor-club-protocol.md).
 
 [Checked 1,656 single-club exclusions and two upcoming slates](decisions/2026-12-29-nhl-anchor-club-results.md). Next [test selection of archived games](decisions/2026-12-29-nhl-anchor-coverage-protocol.md).
+
+[Verified 11 pregame starts and compared 326 market matches to full seasons](decisions/2026-12-29-nhl-anchor-coverage-results.md). Next [attribute same-day gaps to eligibility reasons](decisions/2026-12-29-nhl-anchor-eligibility-protocol.md).

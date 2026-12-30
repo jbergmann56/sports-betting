@@ -319,3 +319,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, single-club influence
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Verified the five earlier-season fits, original Bovada captures and season roles for [1,656 club exclusions](2026-12-29-nhl-anchor-club-results.md). The 2022–23 initialization and inspected 2023–24 and 2024–25 samples remain unchanged. None of the exclusions refits the models or establishes historical issuance.
+
+## December 29, coverage of archived comparisons
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Verified the five annual fits, preserved 2022–23 initialization and matched all 326 selected Bovada comparisons to the [2,798 games across two inspected seasons](2026-12-29-nhl-anchor-coverage-results.md). A game outside that selection need not lack bookmaker prices. No inferred delivery or model changes.

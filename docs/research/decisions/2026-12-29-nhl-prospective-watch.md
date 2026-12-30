@@ -716,3 +716,20 @@ All 150 IDs, ordered teams, scheduled starts and OK schedule states matched thro
 | [January 12 schedule](https://api-web.nhle.com/v1/schedule/2027-01-12?check=20261230T024129Z) | 02:41:32.069916 | 8b5b02f09c56a2820c7238e34c46b74b8c86a585f033535f3b365b51b6c19dad |
 
 [Historical analysis, commands and decision](2026-12-29-nhl-anchor-club-results.md).
+
+## December 29, 9:11 p.m. Central
+
+[All 11 actual start times](../reproduction/nhl-2026-12-04/dec29_starts_0311.csv) verified. SHA-256 4bbc3041eb727c50031fdb14abaa31fcb44e9feb2f175394f65782c58eeb0553. The [Philadelphia at Seattle report](https://www.nhl.com/scores/htmlreports/20262027/GS020635.HTM) records 8:48 p.m. Central. [Toronto at Anaheim](https://www.nhl.com/scores/htmlreports/20262027/GS020636.HTM) started at 9:08. Reverified the earlier nine reports and preserved all individual request times, receipt times and hashes. The GitHub receipt at 13:27:28 UTC on December 29 preceded every game by over ten hours. No missed forecast cutoff identified. The gap in checks from 4:35 to 8:11 p.m. remains documented. The new start ledger resolves pending start fields in the [frozen enrollment record](../reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261230T031124Z.csv). No settlement or grading.
+
+All 44 catalog references and 17 original files verified, preserving all 11 Day-0 OU V1 and V15 Conditional Count V6 pairs. Ledger SHA-256 83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8. Still one December 29 registration among 18 and zero matching pipeline runs among two and direct scores among 558. Both local run folders unchanged. No newer delivery in the morning or betsheet chat listings. The later failed local export remains excluded. [December 30](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T031124Z.csv) remains FUT for all five games. No dated registration, export or eligible delivery. First start 3 p.m. Central. Continue checking before play.
+
+All 150 IDs, ordered teams, scheduled starts and OK schedule states matched through January 17. Full receipts in Gambling/outputs/NHL_WINDOW_CHECK_20261230T031124Z. UTC times on December 30 and SHA-256 follow.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [December 29 status](https://api-web.nhle.com/v1/score/2026-12-29?check=20261230T031124Z) | 03:11:24.756184 | 87b6a040995de5690342a6e214769fb2842368f6ce1522ada76180ec59350670 |
+| [December 29 schedule](https://api-web.nhle.com/v1/schedule/2026-12-29?check=20261230T031124Z) | 03:11:25.240791 | ac60263a635786aa0f015335869a8c1f72c43b790e7b6977f321643d71a2b99f |
+| [January 5 schedule](https://api-web.nhle.com/v1/schedule/2027-01-05?check=20261230T031124Z) | 03:11:25.747218 | 3bd8097abe5b12cce508c8f3aa8b9abc3f5a0e236c947e443458696a9e923a69 |
+| [January 12 schedule](https://api-web.nhle.com/v1/schedule/2027-01-12?check=20261230T031124Z) | 03:11:26.214112 | 8b5b02f09c56a2820c7238e34c46b74b8c86a585f033535f3b365b51b6c19dad |
+
+[Historical analysis, commands and decision](2026-12-29-nhl-anchor-coverage-results.md).
