@@ -485,3 +485,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified 11 pregame starts and compared 326 market matches to full seasons](decisions/2026-12-29-nhl-anchor-coverage-results.md). Next [attribute same-day gaps to eligibility reasons](decisions/2026-12-29-nhl-anchor-eligibility-protocol.md).
 
 [Classified all 264 same-date exclusions](decisions/2026-12-29-nhl-anchor-eligibility-results.md). Next [decompose full-season probability errors](decisions/2026-12-29-nhl-anchor-brier-protocol.md).
+
+[Reproduced all 18 Brier scores and 675 week exclusions](decisions/2026-12-29-nhl-anchor-brier-results.md). Next [separate within-date and between-date performance](decisions/2026-12-29-nhl-anchor-dates-protocol.md).

@@ -750,3 +750,20 @@ All 150 IDs, ordered teams, scheduled starts and OK schedule states matched thro
 | [January 12 schedule](https://api-web.nhle.com/v1/schedule/2027-01-12?check=20261230T034125Z) | 03:41:27.619082 | 8b5b02f09c56a2820c7238e34c46b74b8c86a585f033535f3b365b51b6c19dad |
 
 [Historical analysis, commands and decision](2026-12-29-nhl-anchor-eligibility-results.md).
+
+## December 29, 10:11:26 p.m. Central
+
+[December 30 check](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T041124Z.csv) SHA-256 3fd2e8153db9284130ea1e78930106541adca9ea6baaa88fa8d984e0394d83c4. All five games remain FUT. No new pair in the two pipeline runs, 18 registrations, 558 direct scores or dated exports. The two betsheet conversations have no new delivery. No missed cutoff this run. First game is Washington at the Islanders at 3 p.m. Central December 30.
+
+Reverified all 44 December 29 catalog references, 17 source files and original 11 Day-0 V1/V15 V6 pairs, ledger SHA-256 83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8. All [11 actual starts](../reproduction/nhl-2026-12-04/dec29_starts_0311.csv) were verified earlier. The afternoon check gap remains recorded. All 16 prospective pairs remain sealed.
+
+All 150 IDs, ordered teams, scheduled starts and OK schedule states matched through January 17. Full receipts in Gambling/outputs/NHL_WINDOW_CHECK_20261230T041124Z. UTC times on December 30 and SHA-256 follow.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [December 29 status](https://api-web.nhle.com/v1/score/2026-12-29?check=20261230T041124Z) | 04:11:24.732334 | a3e306417a7cb722ffde401aadb537cefd6ad5518677f0e5b23d341339abb367 |
+| [December 29 schedule](https://api-web.nhle.com/v1/schedule/2026-12-29?check=20261230T041124Z) | 04:11:25.261251 | 9b51f048f9fc7caf85126f7e140e9699e257acb34c5b7f280bad68b19bc27712 |
+| [January 5 schedule](https://api-web.nhle.com/v1/schedule/2027-01-05?check=20261230T041124Z) | 04:11:25.823136 | 3bd8097abe5b12cce508c8f3aa8b9abc3f5a0e236c947e443458696a9e923a69 |
+| [January 12 schedule](https://api-web.nhle.com/v1/schedule/2027-01-12?check=20261230T041124Z) | 04:11:26.368254 | 8b5b02f09c56a2820c7238e34c46b74b8c86a585f033535f3b365b51b6c19dad |
+
+[Historical analysis, commands and decision](2026-12-29-nhl-anchor-brier-results.md).

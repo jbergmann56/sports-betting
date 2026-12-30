@@ -327,3 +327,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, original eligibility checks
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Rechecked the five annual fits and 2022–23 initialization. Reconciled [590 game-market records](2026-12-29-nhl-anchor-eligibility-results.md) across the two inspected seasons to selected Bovada receipts and original input timing. Five exclusions failed timing and line checks together. Preserved all 326 eligible contracts. No historical delivery inferred.
+
+## December 29, full-season probability calibration
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Verified five original annual fits and the 2022–23 initialization. Reproduced [18 Brier scores](2026-12-29-nhl-anchor-brier-results.md) on the two previously inspected seasons including playoffs. All forecasts retained with their original timing and no bookmaker selection. No verified historical delivery inferred.
