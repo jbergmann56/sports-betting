@@ -733,3 +733,20 @@ All 150 IDs, ordered teams, scheduled starts and OK schedule states matched thro
 | [January 12 schedule](https://api-web.nhle.com/v1/schedule/2027-01-12?check=20261230T031124Z) | 03:11:26.214112 | 8b5b02f09c56a2820c7238e34c46b74b8c86a585f033535f3b365b51b6c19dad |
 
 [Historical analysis, commands and decision](2026-12-29-nhl-anchor-coverage-results.md).
+
+## December 29, 9:41:27 p.m. Central
+
+[December 30 check](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T034125Z.csv) SHA-256 450aac8b8f2c68aaea4b6be4ae14ede7ebc49b51dee191003c80432fcc01d311. Zero verified pairs in five games. All five pregame, first scheduled start at 3 p.m. Central. No December 30 matches among two NHL pipeline runs, 18 model registrations and 558 direct scores using date and event IDs. No dated NHL run or Gambling export and no newer morning or betsheet chat activity. No additions or missed cutoffs this check.
+
+December 29 still has one matching registration. Reproduced all 44 catalog checks, 17 source entries, 11 Day-0 V1/V15 V6 pairs and [11 official starts](../reproduction/nhl-2026-12-04/dec29_starts_0311.csv). Pair SHA-256 83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8, starts 4bbc3041eb727c50031fdb14abaa31fcb44e9feb2f175394f65782c58eeb0553. Kept first and last eligible checks intact. The earlier 4:35–8:11 p.m. gap remains recorded. All 16 pairs remain sealed.
+
+All 150 IDs, ordered teams, scheduled starts and OK schedule states matched through January 17. Full receipts in Gambling/outputs/NHL_WINDOW_CHECK_20261230T034125Z. UTC times on December 30 and SHA-256 follow.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [December 29 status](https://api-web.nhle.com/v1/score/2026-12-29?check=20261230T034125Z) | 03:41:26.102784 | 69fdcafc7b5ce16ccdd9751895f23f2cbdedee9386cf77f94fafa0cf7c3a2a97 |
+| [December 29 schedule](https://api-web.nhle.com/v1/schedule/2026-12-29?check=20261230T034125Z) | 03:41:26.658985 | 5515b943c8607238b2c4ca6c5ee7189bad1294a50bc7e8bad0017bfe63c4ce85 |
+| [January 5 schedule](https://api-web.nhle.com/v1/schedule/2027-01-05?check=20261230T034125Z) | 03:41:27.112126 | 3bd8097abe5b12cce508c8f3aa8b9abc3f5a0e236c947e443458696a9e923a69 |
+| [January 12 schedule](https://api-web.nhle.com/v1/schedule/2027-01-12?check=20261230T034125Z) | 03:41:27.619082 | 8b5b02f09c56a2820c7238e34c46b74b8c86a585f033535f3b365b51b6c19dad |
+
+[Historical analysis, commands and decision](2026-12-29-nhl-anchor-eligibility-results.md).

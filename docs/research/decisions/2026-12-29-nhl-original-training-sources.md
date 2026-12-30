@@ -323,3 +323,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, coverage of archived comparisons
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Verified the five annual fits, preserved 2022–23 initialization and matched all 326 selected Bovada comparisons to the [2,798 games across two inspected seasons](2026-12-29-nhl-anchor-coverage-results.md). A game outside that selection need not lack bookmaker prices. No inferred delivery or model changes.
+
+## December 29, original eligibility checks
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Rechecked the five annual fits and 2022–23 initialization. Reconciled [590 game-market records](2026-12-29-nhl-anchor-eligibility-results.md) across the two inspected seasons to selected Bovada receipts and original input timing. Five exclusions failed timing and line checks together. Preserved all 326 eligible contracts. No historical delivery inferred.
