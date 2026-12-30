@@ -1,0 +1,494 @@
+{
+  "source_sha256": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23",
+  "candidate_ledger_sha256": "5fdfa470d6f4127ce5aaea2a72b15c9502c2710e545703514361e8f2aaaa8706",
+  "ambiguous_forecasts": 30,
+  "candidate_groups": 17,
+  "all_blank_date_time_groups": 17,
+  "same_spread_price_groups": 17,
+  "differing_moneyline_price_groups": 3,
+  "equivalent_declared_tuple_groups": 5,
+  "equivalent_declared_tuple_forecasts": 6,
+  "distinct_declared_tuple_forecasts": 24,
+  "interpretation": "Equivalence is conditional on the retrieved difference-only specification, not an original runtime receipt.",
+  "groups": [
+    {
+      "game_key": "2022|9|South Alabama|Arkansas State",
+      "source_indexes0": [
+        2126,
+        2168
+      ],
+      "forecast_indexes0": [
+        402
+      ],
+      "differing_safe_fields": {
+        "Away SRS": [
+          "5.4",
+          "10.1"
+        ],
+        "Home SRS": [
+          "-4.6",
+          "0.1"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": true,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2022|13|Nebraska|Iowa",
+      "source_indexes0": [
+        2547,
+        2608
+      ],
+      "forecast_indexes0": [
+        823
+      ],
+      "differing_safe_fields": {
+        "Away SRS": [
+          "-3.5",
+          "-3.47"
+        ],
+        "Home SRS": [
+          "8.0",
+          "8.03"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": true,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2022|13|Western Kentucky|Florida Atlantic",
+      "source_indexes0": [
+        2561,
+        2621
+      ],
+      "forecast_indexes0": [
+        837
+      ],
+      "differing_safe_fields": {
+        "Away SRS": [
+          "-0.5",
+          "-0.54"
+        ],
+        "Home SRS": [
+          "-5.8",
+          "-5.84"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": true,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2022|13|Wake Forest|Duke",
+      "source_indexes0": [
+        2577,
+        2637
+      ],
+      "forecast_indexes0": [
+        853,
+        913
+      ],
+      "differing_safe_fields": {
+        "Away SRS": [
+          "10.7",
+          "10.66"
+        ],
+        "Home SRS": [
+          "6.2",
+          "6.16"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": true,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2022|13|Louisiana|Texas State",
+      "source_indexes0": [
+        2582,
+        2641
+      ],
+      "forecast_indexes0": [
+        858
+      ],
+      "differing_safe_fields": {
+        "Away SRS": [
+          "-0.9",
+          "-0.92"
+        ],
+        "Home SRS": [
+          "-7.8",
+          "-7.82"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": true,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Rutgers|Maryland",
+      "source_indexes0": [
+        3953,
+        4006
+      ],
+      "forecast_indexes0": [
+        1271,
+        1319
+      ],
+      "differing_safe_fields": {
+        "Away Odds": [
+          "185",
+          "155"
+        ],
+        "Home Odds": [
+          "-225",
+          "-180"
+        ],
+        "Away Slope": [
+          "2.0",
+          "-1.3"
+        ],
+        "Home Slope": [
+          "-3.3",
+          "-4.8"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": false,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Arizona State|Kansas State",
+      "source_indexes0": [
+        3954,
+        4007
+      ],
+      "forecast_indexes0": [
+        1272,
+        1320
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "5.1",
+          "2.1"
+        ],
+        "Home Slope": [
+          "-0.7",
+          "-3.5"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Boise State|San Jose State",
+      "source_indexes0": [
+        3955,
+        4008
+      ],
+      "forecast_indexes0": [
+        1273,
+        1321
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "-1.5",
+          "-1.9"
+        ],
+        "Home Slope": [
+          "0.4",
+          "-1.1"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Southern Mississippi|Texas State",
+      "source_indexes0": [
+        3957,
+        4010
+      ],
+      "forecast_indexes0": [
+        1274,
+        1322
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "-2.4",
+          "-0.2"
+        ],
+        "Home Slope": [
+          "-1.2",
+          "2.0"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Oregon|Wisconsin",
+      "source_indexes0": [
+        3958,
+        4011
+      ],
+      "forecast_indexes0": [
+        1275,
+        1323
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "-0.6",
+          "1.2"
+        ],
+        "Home Slope": [
+          "-2.8",
+          "-4.0"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Tennessee|Georgia",
+      "source_indexes0": [
+        3959,
+        4012
+      ],
+      "forecast_indexes0": [
+        1276,
+        1324
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "-1.4",
+          "0.3"
+        ],
+        "Home Slope": [
+          "0.2",
+          "-2.0"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Cincinnati|Iowa State",
+      "source_indexes0": [
+        3961,
+        4013
+      ],
+      "forecast_indexes0": [
+        1278,
+        1325
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "-3.9",
+          "-1.6"
+        ],
+        "Home Slope": [
+          "-0.8",
+          "-3.9"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|UAB|Memphis",
+      "source_indexes0": [
+        3962,
+        4014
+      ],
+      "forecast_indexes0": [
+        1279,
+        1326
+      ],
+      "differing_safe_fields": {
+        "Away Odds": [
+          "450",
+          "525"
+        ],
+        "Home Odds": [
+          "-650",
+          "-800"
+        ],
+        "Away Slope": [
+          "-0.1",
+          "1.2"
+        ],
+        "Home Slope": [
+          "1.9",
+          "-4.5"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": false,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Wake Forest|North Carolina",
+      "source_indexes0": [
+        3963,
+        4015
+      ],
+      "forecast_indexes0": [
+        1280,
+        1327
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "-1.9",
+          "-0.6"
+        ],
+        "Home Slope": [
+          "-4.1",
+          "4.7"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Washington State|New Mexico",
+      "source_indexes0": [
+        3964,
+        4016
+      ],
+      "forecast_indexes0": [
+        1281,
+        1328
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "-6.0",
+          "-1.7"
+        ],
+        "Home Slope": [
+          "3.3",
+          "0.6"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|Kansas|BYU",
+      "source_indexes0": [
+        3965,
+        4017
+      ],
+      "forecast_indexes0": [
+        1282,
+        1329
+      ],
+      "differing_safe_fields": {
+        "Away Slope": [
+          "1.5",
+          "2.6"
+        ],
+        "Home Slope": [
+          "-1.7",
+          "-1.9"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": true,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    },
+    {
+      "game_key": "2024|13|San Diego State|Nevada-Las Vegas",
+      "source_indexes0": [
+        3966,
+        4018
+      ],
+      "forecast_indexes0": [
+        1283,
+        1330
+      ],
+      "differing_safe_fields": {
+        "Away Odds": [
+          "800",
+          "900"
+        ],
+        "Home Odds": [
+          "-1600",
+          "-1900"
+        ],
+        "Away Slope": [
+          "-3.3",
+          "-0.6"
+        ],
+        "Home Slope": [
+          "-0.4",
+          "-1.4"
+        ]
+      },
+      "all_date_time_blank": true,
+      "spread_prices_same": true,
+      "moneyline_prices_same": false,
+      "declared_difference_tuple_equivalent": false,
+      "independent_capture_time_established": false,
+      "original_probability_binding_established": false
+    }
+  ]
+}
