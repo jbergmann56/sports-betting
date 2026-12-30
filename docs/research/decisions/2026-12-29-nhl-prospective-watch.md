@@ -883,3 +883,20 @@ Raw league responses in Gambling/outputs/NHL_WINDOW_CHECK_20261230T071227Z. Dece
 [Five preliminary PuckCast moneylines](../reproduction/nhl-2026-12-04/puckcast_dec30_preliminary_ml.csv) SHA-256 30e9771a868898a2b7597e7d60d6d6f1213a359d538f439e49eec4375f39a614. [Dated page](https://puckcast.ai/predictions/2026-12-30) v2.0.0 showed December 29, 2:17 p.m. ET. Retrieved 07:14:59.000807 UTC, 5637fcab5ca878d424a0d5e12ba887a0e40549a28b554de4d971c0e9c44eb0ad. NHL confirmation at 07:14:59.523596 matched the score hash above. Private NHL_DEC30_PUCKCAST_20261230T071458Z/receipts.json fe5907f1d57b5b0f58f01183344470e087033c8b13e6315e794a4f4ec094328a copied byte-for-byte as captures.json. Reproduce with puckcast_editions.method, load_page for day 30 and forecast per official ID in the export, using ordered away/home card keys. Verified IDs, cards, starts, model favorite and complementary probabilities. Initial preview failed to display a Unicode arrow. Escaped display succeeded from the preserved source. Separate preliminary and game-day forecasts.
 
 [MomentumNHL](https://www.renenunez.dev/nhl/games) at 07:15:45.797336 UTC still contained December 29 projection IDs only. No December 30 forecast admitted. Source 48ee679a6e906a56abb1a73e391a20b3b417e0378fb5262b947348fa3071111e, official schedule at 07:15:46.331950 UTC 2d52f4677ddfb539975063555f06d66e3ce761fb60306eb00d301f701ccd22ed, receipt NHL_DEC30_MOMENTUM_20261230T071543Z/receipts.json cd3e2b97d0623802ea7bb288980947de40c62c21562b2b2fb20bcd3b6d32afd8. [Historical comparison, decision and checks](2026-12-30-nhl-count-market-results.md).
+
+## December 30, 1:42 a.m. Central · five pairs and external forecasts
+
+[Five pregame checks](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T074222Z.csv), SHA-256 7a423f264dafa02aa12b382e47ae0aa9a5cb8d69918f8a4eb23f1f1ce9b9fc2a. At 07:42:24 UTC all five were FUT with first checks preserved. No changes in 139 remaining IDs, ordered teams, starts or schedule status through January 17. First deadline Washington at the Islanders at 3 p.m. Central. No missed cutoff this check. Earlier gaps remain documented.
+
+No December 30 daily folder or new delivery chat activity. No matches among two NHL pipeline runs, 18 model registrations and 558 direct scores. All 17 source files match [the original export](../reproduction/nhl-2026-12-04/dec30_export_sources.csv) and the earlier GitHub timestamps still precede the scheduled starts. Reproduced all five December 30 pairs and 11 December 29 pairs. No replacements. Pasted lines lack authenticated bookmaker timestamps. All 21 pairs remain sealed with actual starts and settlement terms for December 30 still pending.
+
+[Game-day moneyline comparison](2026-12-30-nhl-external-editions-results.md). First PuckCast game-day receipt at 07:42:33 UTC, five paired games, no changes to the preliminary probabilities. Two MomentumNHL receipts at 07:42:37 and 07:42:49 had December 29 IDs only. [Publisher and league timestamps and hashes](../reproduction/nhl-2026-12-04/dec30_editions_sources.csv).
+
+League checks in Gambling/outputs/NHL_WINDOW_CHECK_20261230T074222Z. December 30 UTC.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261230T074222Z) | 07:42:22.757101 | 2d52f4677ddfb539975063555f06d66e3ce761fb60306eb00d301f701ccd22ed |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261230T074222Z) | 07:42:23.400544 | 203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0 |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261230T074222Z) | 07:42:23.937323 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T074222Z) | 07:42:24.559677 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
