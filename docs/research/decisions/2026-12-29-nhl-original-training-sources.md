@@ -331,3 +331,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 29, full-season probability calibration
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Verified five original annual fits and the 2022–23 initialization. Reproduced [18 Brier scores](2026-12-29-nhl-anchor-brier-results.md) on the two previously inspected seasons including playoffs. All forecasts retained with their original timing and no bookmaker selection. No verified historical delivery inferred.
+
+## December 29, within-date forecast comparison
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title remains unconfirmed. Verified the five earlier-season fits, 2022–23 initialization, 18 full-season Brier scores and 675 weekly exclusions before the [456-date comparison](2026-12-29-nhl-anchor-dates-results.md). No contemporary issuance inferred. Neither inspected season was treated as new holdout data.
