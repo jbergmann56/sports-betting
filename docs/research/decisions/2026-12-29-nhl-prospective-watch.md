@@ -835,3 +835,32 @@ All 139 remaining games from December 30 through January 17 matched original IDs
 | [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T061216Z) | 06:12:18.966007 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
 
 [Historical rate comparison, evidence and decision](2026-12-30-nhl-count-frequency-results.md).
+
+## December 30, 12:42–12:43 a.m. Central · five new pairs
+
+[Initial catalog check](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T064216Z.csv) at 06:42:20 UTC, SHA-256 c0bc2b97445416448b9a1d09f2d8875a3b07751e700cd9b92c40c2fcbcfa5f63. None of two pipeline runs, 18 model registrations or 558 NHL direct scores matched. No December 30 daily folder. The new Gambling export NHL_20261230_0024/scored and [betsheet delivery](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) resolved all five games. A stale external page message in scoring.log concerned a December 29 page. No external forecast was substituted.
+
+[Superseding check](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T064326Z.csv) at 06:43:26 UTC, SHA-256 b9b0fd874628e2ac2c35747a0737e49874141bf19e187a6dbca6514c70cb0e63. First checks preserved. No missed start this run. [Pairs](../reproduction/nhl-2026-12-04/dec30_export_pairs.csv) cb3e0fd8a4d3bc78d61cf995da3cbba9eac205ba6ecc25066e0b1bc63046f239 and [17 sources](../reproduction/nhl-2026-12-04/dec30_export_sources.csv) 4dd77db61aecddcc0db870b41bd94cf415341fbfaf3388a317d6835fb1594e7f. Private snapshot Gambling/outputs/NHL_DEC30_PAIR_FREEZE_20261230T064313Z. The 16-file received.json manifest has SHA-256 d98f68d8d2dd49db42c21469bb7a9af053c915b42db09e2d4dfdd320bd0fefbc. Separate delivery.csv matched daily and board receipts at revision 80855113fb35a5da, SHA-256 316c76edc22f927e4ee8e0e02893ef30fbcdf5722461f8f2be3068c20f66ed01.
+
+| NHL ID | Game | Total | Scheduled Central |
+|---|---|---:|---|
+| 2026020637 | WSH at NYI | 6 | 3 p.m. |
+| 2026020638 | BUF at FLA | 6.5 | 6 p.m. |
+| 2026020639 | EDM at BOS | 6.5 | 6:30 p.m. |
+| 2026020640 | SEA at VAN | 6.5 | 8:30 p.m. |
+| 2026020641 | TOR at LAK | 6.5 | 9 p.m. |
+
+The run started at 06:26:03 UTC and the board was created at 06:28:52. Separate research observations of Day-0 OU V1 and V15 Conditional Count V6 occurred at 06:43:13.767605 and 06:43:13.769829 UTC. These are file receipt times. Pasted Bovada quotes lack independent bookmaker timestamps and bookmaker IDs. The local event strings are separate from official IDs. No price, financial return or live authority is certified. The [registered study](2026-12-20-nhl-prospective-ordered-totals.md) permits forecast accuracy capture. Retain earliest verified pairs. Check actual starts and full-game OT/SO convention before grading at closeout. No retrospective replacements.
+
+[Verification](../reproduction/nhl-2026-12-04/dec30_export.py) checked both official feeds, both sides and all three releases, exact line and start, complementary probability vectors, integer push treatment and the 90 original scoring rows against the delivered ledger by unique contract and release. Week 8 remains descriptive. History through December 27–29 only. Checked dates alone in the historical results file. No target outcomes examined. Reverified the 11 December 29 pairs. All 21 pairs remain sealed.
+
+All 139 future games through January 17 matched original IDs, teams, states and starts. Raw sources in Gambling/outputs/NHL_WINDOW_CHECK_20261230T064216Z, December 30 UTC.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261230T064216Z) | 06:42:17.619438 | 39b301a23bfa558b5f5111398594e6ab9fc2549460c437d9d70d1d0e1f2b9d64 |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261230T064216Z) | 06:42:18.355061 | 203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0 |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261230T064216Z) | 06:42:19.132535 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T064216Z) | 06:42:19.904588 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+
+[Phase analysis and commands](2026-12-30-nhl-count-phase-results.md).

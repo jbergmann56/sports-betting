@@ -347,3 +347,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 30, 12:12 a.m. Central
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. Reproduced five original fits and 18 archived summaries. For [the frequency comparison](2026-12-30-nhl-count-frequency-results.md), the 2022–23 and 2023–24 official records reproduce both archived benchmark rates across every game. Keep 2023–24 as forward validation and 2024–25 as the previously inspected final test. Later count variants do not establish historical issuance.
+
+## December 30, 12:42 a.m. Central
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact NHL Data Clean title remains unconfirmed. Reverified the original anchor, five annual fits, both club records, prior frequencies and the [regular-season and playoff breakdown](2026-12-30-nhl-count-phase-results.md). Preserve 2022–23 initialization, 2023–24 forward validation and the previously inspected 2024–25 final test. No bookmaker data used for this historical comparison. The new December 30 export is separate prospective evidence.
