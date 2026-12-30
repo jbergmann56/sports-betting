@@ -1,0 +1,585 @@
+{
+  "source_sha256": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23",
+  "updated_sha256": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224",
+  "prior_evidence_sha256": "b8d41ac813532b23fcb8f269e0df78ce80907e1a7df953153939a30b17a36155",
+  "source_rows": 4572,
+  "ordered_safe_feature_projection_identical_to_score_updated": true,
+  "target_cells": 10,
+  "cells_with_two_distinct_stored_slope_pairs": 10,
+  "total_candidate_edges": 40,
+  "uniquely_bound_probability_rows": 0,
+  "independent_timing_certified": false,
+  "interpretation": "Stored slope alternatives exist; no causal p-to-slope explanation or fit/chronology certification.",
+  "cells": [
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|UAB|Memphis",
+        "Away",
+        14.0,
+        -11.8,
+        -2.2
+      ],
+      "archived_p_min": 0.5094459450984863,
+      "archived_p_max": 0.5749013522116361,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3962,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "UAB",
+            "Home": "Memphis",
+            "Away Line": "14.0",
+            "Away SRS": "-9.2",
+            "Home SRS": "2.6",
+            "Spread Diff": "-2.2",
+            "Away Slope": "-0.1",
+            "Home Slope": "1.9"
+          },
+          "stored_slope_pair": [
+            -0.1,
+            1.9
+          ]
+        },
+        {
+          "source_csv_index0": 4014,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "UAB",
+            "Home": "Memphis",
+            "Away Line": "14.0",
+            "Away SRS": "-9.2",
+            "Home SRS": "2.6",
+            "Spread Diff": "-2.2",
+            "Away Slope": "1.2",
+            "Home Slope": "-4.5"
+          },
+          "stored_slope_pair": [
+            1.2,
+            -4.5
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Washington State|New Mexico",
+        "Home",
+        10.5,
+        22.1,
+        -11.6
+      ],
+      "archived_p_min": 0.5244729169360938,
+      "archived_p_max": 0.5837169619023606,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3964,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Washington State",
+            "Home": "New Mexico",
+            "Away Line": "-10.5",
+            "Away SRS": "7.4",
+            "Home SRS": "-14.7",
+            "Spread Diff": "-11.6",
+            "Away Slope": "-6.0",
+            "Home Slope": "3.3"
+          },
+          "stored_slope_pair": [
+            -6.0,
+            3.3
+          ]
+        },
+        {
+          "source_csv_index0": 4016,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Washington State",
+            "Home": "New Mexico",
+            "Away Line": "-10.5",
+            "Away SRS": "7.4",
+            "Home SRS": "-14.7",
+            "Spread Diff": "-11.6",
+            "Away Slope": "-1.7",
+            "Home Slope": "0.6"
+          },
+          "stored_slope_pair": [
+            -1.7,
+            0.6
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Cincinnati|Iowa State",
+        "Away",
+        9.5,
+        -4.699999999999999,
+        -4.8
+      ],
+      "archived_p_min": 0.4923654099556166,
+      "archived_p_max": 0.5385892290300373,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3961,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Cincinnati",
+            "Home": "Iowa State",
+            "Away Line": "9.5",
+            "Away SRS": "6.4",
+            "Home SRS": "11.1",
+            "Spread Diff": "-4.8",
+            "Away Slope": "-3.9",
+            "Home Slope": "-0.8"
+          },
+          "stored_slope_pair": [
+            -3.9,
+            -0.8
+          ]
+        },
+        {
+          "source_csv_index0": 4013,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Cincinnati",
+            "Home": "Iowa State",
+            "Away Line": "9.5",
+            "Away SRS": "6.4",
+            "Home SRS": "11.1",
+            "Spread Diff": "-4.8",
+            "Away Slope": "-1.6",
+            "Home Slope": "-3.9"
+          },
+          "stored_slope_pair": [
+            -1.6,
+            -3.9
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Tennessee|Georgia",
+        "Away",
+        10.0,
+        -3.799999999999999,
+        -6.2
+      ],
+      "archived_p_min": 0.5024235381413648,
+      "archived_p_max": 0.535802013462407,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3959,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Tennessee",
+            "Home": "Georgia",
+            "Away Line": "10.0",
+            "Away SRS": "13.6",
+            "Home SRS": "17.4",
+            "Spread Diff": "-6.2",
+            "Away Slope": "-1.4",
+            "Home Slope": "0.2"
+          },
+          "stored_slope_pair": [
+            -1.4,
+            0.2
+          ]
+        },
+        {
+          "source_csv_index0": 4012,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Tennessee",
+            "Home": "Georgia",
+            "Away Line": "10.0",
+            "Away SRS": "13.6",
+            "Home SRS": "17.4",
+            "Spread Diff": "-6.2",
+            "Away Slope": "0.3",
+            "Home Slope": "-2.0"
+          },
+          "stored_slope_pair": [
+            0.3,
+            -2.0
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Oregon|Wisconsin",
+        "Away",
+        -14.0,
+        15.1,
+        -1.1
+      ],
+      "archived_p_min": 0.5351668922654532,
+      "archived_p_max": 0.560647916806209,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3958,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Oregon",
+            "Home": "Wisconsin",
+            "Away Line": "-14.0",
+            "Away SRS": "21.1",
+            "Home SRS": "6.0",
+            "Spread Diff": "-1.1",
+            "Away Slope": "-0.6",
+            "Home Slope": "-2.8"
+          },
+          "stored_slope_pair": [
+            -0.6,
+            -2.8
+          ]
+        },
+        {
+          "source_csv_index0": 4011,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Oregon",
+            "Home": "Wisconsin",
+            "Away Line": "-14.0",
+            "Away SRS": "21.1",
+            "Home SRS": "6.0",
+            "Spread Diff": "-1.1",
+            "Away Slope": "1.2",
+            "Home Slope": "-4.0"
+          },
+          "stored_slope_pair": [
+            1.2,
+            -4.0
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Rutgers|Maryland",
+        "Away",
+        5.5,
+        1.7999999999999998,
+        -7.3
+      ],
+      "archived_p_min": 0.5416495827944932,
+      "archived_p_max": 0.5569321120770907,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3953,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Rutgers",
+            "Home": "Maryland",
+            "Away Line": "5.5",
+            "Away SRS": "3.9",
+            "Home SRS": "2.1",
+            "Spread Diff": "-7.3",
+            "Away Slope": "2.0",
+            "Home Slope": "-3.3"
+          },
+          "stored_slope_pair": [
+            2.0,
+            -3.3
+          ]
+        },
+        {
+          "source_csv_index0": 4006,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Rutgers",
+            "Home": "Maryland",
+            "Away Line": "5.5",
+            "Away SRS": "3.9",
+            "Home SRS": "2.1",
+            "Spread Diff": "-7.3",
+            "Away Slope": "-1.3",
+            "Home Slope": "-4.8"
+          },
+          "stored_slope_pair": [
+            -1.3,
+            -4.8
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Kansas|BYU",
+        "Away",
+        2.5,
+        -9.0,
+        6.5
+      ],
+      "archived_p_min": 0.5672595790396314,
+      "archived_p_max": 0.5781699613090486,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3965,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Kansas",
+            "Home": "BYU",
+            "Away Line": "2.5",
+            "Away SRS": "4.9",
+            "Home SRS": "13.9",
+            "Spread Diff": "6.5",
+            "Away Slope": "1.5",
+            "Home Slope": "-1.7"
+          },
+          "stored_slope_pair": [
+            1.5,
+            -1.7
+          ]
+        },
+        {
+          "source_csv_index0": 4017,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Kansas",
+            "Home": "BYU",
+            "Away Line": "2.5",
+            "Away SRS": "4.9",
+            "Home SRS": "13.9",
+            "Spread Diff": "6.5",
+            "Away Slope": "2.6",
+            "Home Slope": "-1.9"
+          },
+          "stored_slope_pair": [
+            2.6,
+            -1.9
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Boise State|San Jose State",
+        "Home",
+        13.5,
+        17.3,
+        -3.8
+      ],
+      "archived_p_min": 0.4961123932976816,
+      "archived_p_max": 0.5055438353958505,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3955,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Boise State",
+            "Home": "San Jose State",
+            "Away Line": "-13.5",
+            "Away SRS": "13.6",
+            "Home SRS": "-3.7",
+            "Spread Diff": "-3.8",
+            "Away Slope": "-1.5",
+            "Home Slope": "0.4"
+          },
+          "stored_slope_pair": [
+            -1.5,
+            0.4
+          ]
+        },
+        {
+          "source_csv_index0": 4008,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Boise State",
+            "Home": "San Jose State",
+            "Away Line": "-13.5",
+            "Away SRS": "13.6",
+            "Home SRS": "-3.7",
+            "Spread Diff": "-3.8",
+            "Away Slope": "-1.9",
+            "Home Slope": "-1.1"
+          },
+          "stored_slope_pair": [
+            -1.9,
+            -1.1
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Southern Mississippi|Texas State",
+        "Away",
+        26.5,
+        -20.4,
+        -6.1
+      ],
+      "archived_p_min": 0.5049279070071632,
+      "archived_p_max": 0.5134991013317106,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3957,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Southern Mississippi",
+            "Home": "Texas State",
+            "Away Line": "26.5",
+            "Away SRS": "-16.4",
+            "Home SRS": "4.0",
+            "Spread Diff": "-6.1",
+            "Away Slope": "-2.4",
+            "Home Slope": "-1.2"
+          },
+          "stored_slope_pair": [
+            -2.4,
+            -1.2
+          ]
+        },
+        {
+          "source_csv_index0": 4010,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Southern Mississippi",
+            "Home": "Texas State",
+            "Away Line": "26.5",
+            "Away SRS": "-16.4",
+            "Home SRS": "4.0",
+            "Spread Diff": "-6.1",
+            "Away Slope": "-0.2",
+            "Home Slope": "2.0"
+          },
+          "stored_slope_pair": [
+            -0.2,
+            2.0
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    },
+    {
+      "original_identity": [
+        "2024",
+        "2024|13|Arizona State|Kansas State",
+        "Away",
+        8.0,
+        -3.9,
+        -4.1
+      ],
+      "archived_p_min": 0.5673871266885319,
+      "archived_p_max": 0.569070056435501,
+      "probability_variants": 2,
+      "matching_source_rows": 2,
+      "distinct_stored_slope_pairs": 2,
+      "candidates": [
+        {
+          "source_csv_index0": 3954,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Arizona State",
+            "Home": "Kansas State",
+            "Away Line": "8.0",
+            "Away SRS": "7.0",
+            "Home SRS": "10.9",
+            "Spread Diff": "-4.1",
+            "Away Slope": "5.1",
+            "Home Slope": "-0.7"
+          },
+          "stored_slope_pair": [
+            5.1,
+            -0.7
+          ]
+        },
+        {
+          "source_csv_index0": 4007,
+          "stored_fields": {
+            "year": "2024",
+            "week": "13",
+            "Away": "Arizona State",
+            "Home": "Kansas State",
+            "Away Line": "8.0",
+            "Away SRS": "7.0",
+            "Home SRS": "10.9",
+            "Spread Diff": "-4.1",
+            "Away Slope": "2.1",
+            "Home Slope": "-3.5"
+          },
+          "stored_slope_pair": [
+            2.1,
+            -3.5
+          ]
+        }
+      ],
+      "p_to_slope_binding": "UNRESOLVED_NO_ORIGINAL_ROW_INDEX_OR_RUNTIME",
+      "pairwise_candidate_edges": 4
+    }
+  ]
+}
