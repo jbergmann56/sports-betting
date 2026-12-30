@@ -311,3 +311,7 @@ Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 29, original sources and independently matched pregame prices
 
 Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). The exact title NHL Data Clean remains unconfirmed. Reconciled [852 observations on 714 distinct game-market pairs](2026-12-29-nhl-price-origin-results.md) to earlier workbook and closing prices. The 15 matching 2021–22 training markets and 20 matching 2024–25 test totals belong to workbook records. Only four test matches used the selected capture with prior games complete. No verified forecast receipt.
+
+## December 29, market margin and forecast comparisons
+
+Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact title NHL Data Clean remains unconfirmed. Reverified the original model package, five chronological fits, 18 summaries and 326 dated Bovada contracts against the [three market references](2026-12-29-nhl-anchor-margin-results.md). Preserved 2022–23 initialization, 2023–24 descriptive comparisons and already inspected 2024–25 test roles. No contemporary forecast issuance inferred from later reconstruction.
