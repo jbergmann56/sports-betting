@@ -25,7 +25,7 @@ The export is reconciled ticket by ticket, in integer cents, over the export's o
 | `STALE_DATABASE` | A backup or export holds a newer import or coverage than the database | Unavailable, with this status |
 | `STALE_ATTRIBUTION` | The latest link run is for an older import (shown by `signal_links` as `RELINK_REQUIRED`) | Unavailable |
 | `RECONCILIATION_MISMATCH` | The database and export disagree on any ticket or cent | Unavailable, with this status |
-| `SOURCE_UNAVAILABLE` | The database is missing or unreadable, or the check itself failed | Dash; scoring continues |
+| `SOURCE_UNAVAILABLE` | The accounts database is missing, unreadable or fails its integrity check, or the check itself failed (fail closed since 2026-12-29) | Withheld with this status; scoring continues |
 | `INCOMPLETE_COVERAGE`, `NO_SETTLED_TICKETS`, `UNSUPPORTED` | Per-sport window results; `UNSUPPORTED` covers MLB (no pipeline) and NHL Grand Salami (no strict links) | Blank with reason |
 
 Nothing is imported, relinked, restored or merged automatically. A stale database is reported for the owner's normal Tuesday import, and a cash problem never stops scoring. An unreachable backup or export only adds a warning, because the database stays authoritative. A coverage end more than eight days old warns that a weekly export may be missing.
@@ -46,3 +46,9 @@ For the 2026-12-22 import, the four weeks are 2026-11-23 to 2026-12-20.
 **Account cash view.** The receipt's account cash counts every settled single ticket of the sport once, whether attributed or not; open and multi-leg tickets are excluded but counted. It uses the canonical calendar. As a **research comparison only**, the receipt also carries `LAST_COMPLETE_DAY`: four 7-day blocks ending on the last complete day before the cutoff, which are Tuesday–Monday for Tuesday exports. For the 2026-12-22 import that is 2026-11-24 to 2026-12-21. The owner's NHL benchmark used that window and reproduces exactly on it. The two windows differ by one day at each end: the canonical window includes Monday 11/23 and excludes Monday 12/21.
 
 Real cash figures and the comparison by sport are private. They are in each run's receipt (`data/reports/cash_receipts/`) and the owner's project notes, never in this repository. The attributed sheet columns (`cash_windows.windows`, original pre-bet links only) already use the canonical calendar.
+
+**Corrections of 2026-12-29 (Codex review of `a49a4a2`).**
+
+- A failed assessment now withholds cash as `SOURCE_UNAVAILABLE`, the same status the receipt records; before, it fell back to showing cash. Unreachable optional backups or exports still only warn.
+- Real Drive backups, exports and publication folders are used by default only for the operational data folder on the scheduler machine (`gambling.ops.operational`). Tests and replays in temporary folders never read or write them unless `GAMBLING_DB_BACKUPS`, `GAMBLING_PNL_WEEKLY`, `GAMBLING_DRIVE_DAILY` or `GAMBLING_OPERATIONAL_STATUS` is set deliberately.
+- Import and link run IDs are not hardcoded anywhere. Link run 9 (accounts run 8) superseded link run 8 on 2026-12-29; only directory references changed.

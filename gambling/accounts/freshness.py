@@ -48,9 +48,10 @@ DEFAULT_BACKUPS = Path(r"G:\My Drive\Analytics\Gambling\db_backups")
 DEFAULT_EXPORTS = Path(r"G:\My Drive\Analytics\Gambling\pnl_weekly")
 EXPORT_FILES = ("MANIFEST.json", "tickets.csv", "ticket_sheet_links.csv", "segment_pnl.csv", "unattributed.csv",
                 "lookback_pnl.csv")
-# Statuses that replace a sheet's cash values. An unreadable database already blocks inside signal_links itself;
-# SOURCE_UNAVAILABLE of the backup or export only warns, because the database stays authoritative.
-BLOCKING = ("STALE_DATABASE", "RECONCILIATION_MISMATCH")
+# Statuses that replace a sheet's cash values. SOURCE_UNAVAILABLE means the authoritative accounts database could not
+# be assessed (missing, unreadable, failed integrity check, or the check itself raised): cash is withheld, fail closed.
+# An unreachable optional backup or weekly export is only a warning and never produces SOURCE_UNAVAILABLE.
+BLOCKING = ("STALE_DATABASE", "RECONCILIATION_MISMATCH", "SOURCE_UNAVAILABLE")
 SUPPORTED = ("NBA", "NFL", "NHL", "NCAAFB", "NCAABB")
 UNSUPPORTED = {"MLB": "no MLB pipeline in this repository", "NHL Grand Salami": "aggregate wagers have no strict "
                "ticket links; cash stays unavailable (nhl_cash.GS_UNAVAILABLE)"}
@@ -521,19 +522,27 @@ def cached_assess(accounts_db: Path, **kw) -> dict:
     except OSError:
         key = (str(p), None, None)
     if key not in _MEMO:
-        _MEMO[key] = assess(p, backups=kw.get("backups", default_backups()),
-                            exports=kw.get("exports", default_exports()), cache=kw.get("cache", _cache_for(p)))
+        _MEMO[key] = assess(p, backups=kw.get("backups", default_backups(p)),
+                            exports=kw.get("exports", default_exports(p)), cache=kw.get("cache", _cache_for(p)))
     return _MEMO[key]
 
 
-def default_backups() -> Optional[Path]:
+def default_backups(accounts_db: Optional[Path] = None) -> Optional[Path]:
+    """``GAMBLING_DB_BACKUPS``, else the Drive backups folder, only for the operational accounts database."""
+    from gambling.ops import operational
     v = os.environ.get("GAMBLING_DB_BACKUPS")
-    return Path(v) if v else (DEFAULT_BACKUPS if os.name == "nt" and DEFAULT_BACKUPS.exists() else None)
+    if v:
+        return Path(v)
+    return DEFAULT_BACKUPS if operational(accounts_db) and DEFAULT_BACKUPS.exists() else None
 
 
-def default_exports() -> Optional[Path]:
+def default_exports(accounts_db: Optional[Path] = None) -> Optional[Path]:
+    """``GAMBLING_PNL_WEEKLY``, else the Drive weekly-export folder, only for the operational accounts database."""
+    from gambling.ops import operational
     v = os.environ.get("GAMBLING_PNL_WEEKLY")
-    return Path(v) if v else (DEFAULT_EXPORTS if os.name == "nt" and DEFAULT_EXPORTS.exists() else None)
+    if v:
+        return Path(v)
+    return DEFAULT_EXPORTS if operational(accounts_db) and DEFAULT_EXPORTS.exists() else None
 
 
 def _cache_for(accounts_db: Path) -> Path:
@@ -541,11 +550,14 @@ def _cache_for(accounts_db: Path) -> Path:
 
 
 def blocking_reason(accounts_db: Path) -> Optional[str]:
-    """The status that must replace cash values on a sheet, or None. Never raises."""
+    """The status that must replace cash values on a sheet, or None. Never raises, and never stops scoring.
+
+    Fails closed: if the assessment itself raises, cash is withheld as SOURCE_UNAVAILABLE, the same status
+    ``record_run`` writes to the run's receipt."""
     try:
         v = cached_assess(accounts_db)
-    except Exception as exc:  # noqa: BLE001 - a broken check must not stop a sheet
-        return None if os.environ.get("GAMBLING_FRESHNESS_STRICT") != "1" else f"SOURCE_UNAVAILABLE: {exc}"
+    except Exception:  # noqa: BLE001 - withhold cash, keep scoring
+        return "SOURCE_UNAVAILABLE"
     return v["freshness_status"] if v["freshness_status"] in BLOCKING else None
 
 
@@ -568,9 +580,10 @@ def record_run(sport: str, *, slate_date: Optional[str], run_id: Optional[str], 
     """Write one cash reconciliation receipt for a sheet run. Never raises; never blocks the run.
 
     Written to ``<receipts>/<SPORT>/<slate>/<run_id>.json`` and ``<receipts>/<SPORT>/latest.json``."""
+    from gambling.ops import run_identity
     from gambling.pipeline.common import git_commit
     rec = dict(version=VERSION, sport=sport, slate_date=slate_date, run_id=run_id,
-               run_folder=Path(run_dir).name if run_dir else None, run_archive_sha256=archive_sha256,
+               run_folder=run_identity(run_dir) if run_dir else None, run_archive_sha256=archive_sha256,
                run_mode=mode or os.environ.get("GAMBLING_RUN_MODE", "unknown"),
                generated_at_utc=datetime.now(timezone.utc).isoformat(), application_commit=None,
                cash_check_executed=False)
@@ -645,8 +658,8 @@ def main(argv=None) -> int:
     ap.add_argument("--sport", action="append", default=None)
     ap.add_argument("--basis", default=CANONICAL_BASIS, choices=sorted(WEEK_BASES))
     a = ap.parse_args(argv)
-    v = assess(Path(a.accounts_db), backups=Path(a.backups) if a.backups else default_backups(),
-               exports=Path(a.exports) if a.exports else default_exports(),
+    v = assess(Path(a.accounts_db), backups=Path(a.backups) if a.backups else default_backups(Path(a.accounts_db)),
+               exports=Path(a.exports) if a.exports else default_exports(Path(a.accounts_db)),
                cache=_cache_for(Path(a.accounts_db)))
     out = {k: v[k] for k in ("freshness_status", "reconciliation_status", "database", "backup", "weekly_export",
                              "reconciliation", "warnings")}

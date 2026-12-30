@@ -138,6 +138,13 @@ def ensure_archive(path: Path) -> Path:
     return path
 
 
+def data_root(data_dir) -> Path:
+    """The data folder as an absolute path. V11 steps run with the staged engine as their working directory, so a
+    relative ``data`` (as the scheduled task passes) made their path arguments point inside the engine: the 12/29
+    paper archive failed with FileNotFoundError and the settle steps saw no state."""
+    return Path(data_dir).resolve()
+
+
 def v11(engine: Path, *args) -> dict:
     p = subprocess.run([sys.executable, *args], cwd=engine, capture_output=True, text=True, timeout=300)
     if p.returncode:
@@ -155,7 +162,7 @@ def run(a) -> dict:
     date = a.date or today_ct()
     started = dt.datetime.now(dt.timezone.utc)
     run_id = started.strftime("%Y%m%dT%H%M%SZ")
-    data = Path(a.data_dir)
+    data = data_root(a.data_dir)
     runs_root = data / "daily" / "NHL" / "runs"
     out = runs_root / date / run_id
     out.mkdir(parents=True, exist_ok=False)

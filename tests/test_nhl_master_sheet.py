@@ -41,6 +41,15 @@ class MasterSheet(unittest.TestCase):
         self.assertAlmostEqual(ou["P(loss)"], 0.45)
         self.assertEqual(ou["Look-back Cash P&L (research)"], 12.5)
 
+    def test_rows_print_the_accounts_and_link_run_behind_their_cash(self):
+        actual = {"run_id": 9, "sheet_links": {"accounts_run_id": 9, "link_run_id": 10, "links": [], "spans": []},
+                  "tickets": None, "tickets_cutoff": None}
+        sheet = ms.build([row()], score_time_utc="2026-12-18T19:18:41Z", actual=actual)
+        self.assertEqual((sheet[0]["Cash import"], sheet[0]["Cash link run"]), (9, 10))
+        self.assertLess(ms.LABELS.index("4W Window CT"), ms.LABELS.index("Cash import"))
+        without = ms.build([row()], score_time_utc="2026-12-18T19:18:41Z")
+        self.assertEqual((without[0]["Cash import"], without[0]["Cash link run"]), (ms.DASH, ms.DASH))
+
     def test_signal_status_against_previous_run(self):
         prev = [row(), row(selection="NYR", internal_ev="0.03"), row(game="DET @ PHI", selection="DET")]
         cur = [row(), row(selection="NYR", internal_ev="0.04"), row(game="ANA @ MIN", selection="MIN"),

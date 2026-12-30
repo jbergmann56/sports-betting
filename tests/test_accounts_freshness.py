@@ -137,8 +137,14 @@ class Base(unittest.TestCase):
         self.exports.mkdir()
         self.backups.mkdir()
         f._MEMO.clear()
+        # P1-3: never read operational Drive backups/exports or publish to operational Drive folders from a test
+        self.isolate = mock.patch.dict(os.environ, {
+            "GAMBLING_DB_BACKUPS": str(self.d / "no-backups"), "GAMBLING_PNL_WEEKLY": str(self.d / "no-exports"),
+            "GAMBLING_DRIVE_DAILY": str(self.d / "no-drive"), "GAMBLING_OPERATIONAL_STATUS": str(self.d / "no-status")})
+        self.isolate.start()
 
     def tearDown(self):
+        self.isolate.stop()
         f._MEMO.clear()
         self.tmp.cleanup()
 
@@ -385,12 +391,48 @@ class SheetIntegration(Base):
             links = signal_links(self.db)
         self.assertNotIn("blocked", links)
 
-    def test_29_a_broken_check_never_blocks_the_sheet(self):
+    def test_29_a_failed_assessment_withholds_cash_and_the_receipt_agrees(self):
+        # P0-4 (Codex, 12/29): this returned None (fail open) before the correction
         with mock.patch.object(f, "assess", side_effect=RuntimeError("boom")):
-            self.assertIsNone(f.blocking_reason(self.db))
+            self.assertEqual(f.blocking_reason(self.db), "SOURCE_UNAVAILABLE")
             rec = f.record_run("NBA", slate_date="2026-12-23", run_id="R2", accounts_db=self.db, data_dir=self.d)
         self.assertEqual(rec["freshness_status"], "SOURCE_UNAVAILABLE")
         self.assertTrue(Path(rec["receipt_path"]).is_file())
+
+    def test_29b_unreadable_database_withholds_cash(self):
+        bad = self.d / "garbage.sqlite"
+        bad.write_bytes(b"not a database" * 100)
+        self.assertEqual(f.blocking_reason(bad), "SOURCE_UNAVAILABLE")
+
+    def test_29c_failed_integrity_check_withholds_cash(self):
+        real = f.inspect_db
+        with mock.patch.object(f, "inspect_db", side_effect=lambda p: dict(real(p), integrity="*** page 3 corrupt")):
+            self.assertEqual(f.blocking_reason(self.db), "SOURCE_UNAVAILABLE")
+
+    def test_29d_unreachable_optional_sources_do_not_withhold_cash(self):
+        self.assertIsNone(f.blocking_reason(self.db))           # backup/export paths do not exist here
+
+    def test_29e_withheld_cash_shows_the_same_status_on_the_sheet(self):
+        from gambling.accounts import cash_windows
+        from gambling.accounts.sheet_links import signal_links
+        with mock.patch.object(f, "assess", side_effect=RuntimeError("boom")):
+            links = signal_links(self.db)
+        self.assertEqual(links["blocked"], "SOURCE_UNAVAILABLE")
+        w = cash_windows.windows({"run_id": 1, "sheet_links": links}, ("R", "Total", "S"), CUTOFF)
+        self.assertEqual((w["4w_status"], w["ytd_status"]), ("SOURCE_UNAVAILABLE", "SOURCE_UNAVAILABLE"))
+
+    def test_29f_operational_defaults_never_apply_to_a_temporary_folder(self):
+        from gambling import ops
+        from gambling.config import default_paths
+        with mock.patch.object(ops, "_windows", return_value=True):
+            self.assertFalse(ops.operational(self.db))
+            self.assertTrue(ops.operational(default_paths().data_dir / "accounts" / "accounts.sqlite"))
+        with mock.patch.dict(os.environ, {}, clear=False):
+            for k in ("GAMBLING_DB_BACKUPS", "GAMBLING_PNL_WEEKLY"):
+                os.environ.pop(k, None)
+            with mock.patch.object(ops, "_windows", return_value=True):
+                self.assertIsNone(f.default_backups(self.db))
+                self.assertIsNone(f.default_exports(self.db))
 
     def test_30_receipt_is_written_outside_the_run_folder_with_the_required_fields(self):
         run = self.d / "runs" / "NHL" / "R3"
@@ -441,7 +483,9 @@ class HealthSummary(Base):
         self.assertNotIn(str(self.d), text)
         for t in self.tickets:
             self.assertNotIn(f'"{t["bovada_reference"]}"', text)
-        self.assertIn("| NHL | OK | R9 |", (drive / "health.md").read_text(encoding="utf-8"))
+        # P1-1: a pointer and receipt without a passed publication check of this run are not "OK"
+        self.assertIn("| NHL | ATTENTION | R9 |", (drive / "health.md").read_text(encoding="utf-8"))
+        self.assertIn("publication not verified yet", nhl["exceptions"])
 
     def test_32_pointer_to_a_different_run_than_the_receipt_is_flagged(self):
         from gambling.ops import health
