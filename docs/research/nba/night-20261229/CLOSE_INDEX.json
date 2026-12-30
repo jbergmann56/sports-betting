@@ -1,0 +1,87 @@
+{
+  "night": "20261229",
+  "scheduled_slots": 9,
+  "verified_research_checkpoints": 9,
+  "prior_runtime_completed": 8,
+  "closing_runtime_at_inspection": "in_progress; delivery not claimed complete",
+  "missing_failed_unverified_research_slots": [],
+  "previous_night_gap": "night20261228 0200 remains unverified",
+  "slots": [
+    {
+      "slot": "2200",
+      "observed": "2026-12-29 21:57:17 America/Chicago",
+      "report_commit": "17f375759ea640e5b0dd6ca0c0af2bff423ca168",
+      "report_path": "docs/research/nba/night-20261229/CHECKPOINT_2200.md",
+      "status": "verified availability checkpoint;model blocked"
+    },
+    {
+      "slot": "2300",
+      "observed": "2026-12-29T22:57:05-06:00",
+      "report_commit": "676385234c5f9170217bc1b465a7e11e3a19b4ad",
+      "report_path": "docs/research/nba/night-20261229/CHECKPOINT_2300.md",
+      "status": "verified availability checkpoint;model blocked"
+    },
+    {
+      "slot": "0000",
+      "observed": "2026-12-30T00:05:12-06:00",
+      "report_commit": "227e0e9738e85f9742fd30bb48463e66e6f0a1a0",
+      "report_path": "docs/research/nba/night-20261229/CHECKPOINT_0000.md",
+      "status": "verified availability checkpoint;model blocked"
+    },
+    {
+      "slot": "0100",
+      "observed": "2026-12-30T01:05:35-06:00",
+      "report_commit": "7df682824ef35e3f42b261762dc26fcde7794505",
+      "report_path": "docs/research/nba/night-20261229/CHECKPOINT_0100.md",
+      "status": "verified availability checkpoint;model blocked"
+    },
+    {
+      "slot": "0200",
+      "observed": "2026-12-30T01:59:37-06:00",
+      "report_commit": "b1d3da5f3daa1b4e4c81ca564f05ea36dca571bd",
+      "report_path": "docs/research/nba/night-20261229/CHECKPOINT_0200.md",
+      "status": "verified availability checkpoint;model blocked"
+    },
+    {
+      "slot": "0300",
+      "observed": "2026-12-30T02:57:15-06:00",
+      "report_commit": "23142a8a952d006630f9e40f930d458a1b211590",
+      "report_path": "docs/research/nba/night-20261229/CHECKPOINT_0300.md",
+      "status": "verified availability checkpoint;model blocked"
+    },
+    {
+      "slot": "0400",
+      "observed": "2026-12-30T04:04:21-06:00",
+      "report_commit": "d2ed77c1a56b4239c74c6594c2ad3639d3f4f5d7",
+      "report_path": "docs/research/nba/night-20261229/CHECKPOINT_0400.md",
+      "status": "verified availability checkpoint;model blocked"
+    },
+    {
+      "slot": "0500",
+      "observed": "2026-12-30T05:01:05-06:00",
+      "report_commit": "237f07a91df99eb7aaac6873e9da504550d527d3",
+      "report_path": "docs/research/nba/night-20261229/CHECKPOINT_0500.md",
+      "status": "verified availability checkpoint;model blocked"
+    },
+    {
+      "slot": "0600",
+      "observed": "2026-12-30T06:02:03-06:00",
+      "report_commit": "15e5bb552d49607b0c259f61d9344892058bc3a8",
+      "report_path": "docs/research/nba/night-20261229/CLOSE_0600.md",
+      "status": "verified closing evidence; runtime delivery inprogress at inspection"
+    }
+  ],
+  "new_model_tests": 0,
+  "new_admissions": 0,
+  "new_final_queries": 0,
+  "new_games": 0,
+  "formal_tasks_completed": 0,
+  "plan_status": {
+    "N29_01": "availability cycle complete;no new inputs",
+    "N29_02": "blocked original records/access",
+    "N29_03": "blocked candidates/eligibility",
+    "N29_04": "G15 reporting repaired;no independent newevidence",
+    "N29_05": "night close reconciled"
+  },
+  "next": "original execution/timing and authenticated pre-outcome prospective admission"
+}
