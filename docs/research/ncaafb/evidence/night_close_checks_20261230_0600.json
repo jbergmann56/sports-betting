@@ -1,0 +1,138 @@
+{
+  "night_date": "2026-12-29",
+  "close_slot_chicago": "2026-12-30T06:00:00-06:00",
+  "verified_prior_slots": [
+    {
+      "slot": "22:00",
+      "commit": "0f5030aac8bc913f4932a707a303b317a6e7d2db",
+      "report": "ORIGINAL_MEMBERSHIP_20261229_2200.md",
+      "report_sha256": "08dc402e114667c0151d8caf16c004f82e3897a452451625eba2bfadfc621343",
+      "test": "test_ncaafb_original_membership.py",
+      "test_sha256": "d7548b0710b316221d4f817e02768a3acdb0c7d80e158d7523e3f9f6f0768ea6",
+      "distinct_methods": [
+        "test_ncaafb_original_membership.py::MembershipTests::test_exact_indexes_and_expanding_membership",
+        "test_ncaafb_original_membership.py::MembershipTests::test_duplicate_game_cannot_inflate_calibration",
+        "test_ncaafb_original_membership.py::MembershipTests::test_missing_member_and_changed_source_identity_rejected",
+        "test_ncaafb_original_membership.py::MembershipTests::test_older_sensitivity_probability_cannot_replace_primary_fold",
+        "test_ncaafb_original_membership.py::MembershipTests::test_legacy_count_scope_is_checked_separately"
+      ]
+    },
+    {
+      "slot": "23:00",
+      "commit": "f01a7c3ac99df0c9dc2c2391b4f62934f3b3792b",
+      "report": "FORECAST_IDENTITY_20261229_2300.md",
+      "report_sha256": "fe890ebe92748a5e30e19a1f01974902b39105fae3d0131089974ac2d1b149d0",
+      "test": "test_ncaafb_forecast_identity.py",
+      "test_sha256": "ed5830e8eb172d4088a6200ef4b884cd769ec1efd262102611079a3133c10345",
+      "distinct_methods": [
+        "test_ncaafb_forecast_identity.py::IdentityTests::test_exact_duplicates_do_not_inflate",
+        "test_ncaafb_forecast_identity.py::IdentityTests::test_quote_and_side_variants_are_separate",
+        "test_ncaafb_forecast_identity.py::IdentityTests::test_identical_visible_inputs_with_different_p_are_exposed",
+        "test_ncaafb_forecast_identity.py::IdentityTests::test_missing_probability_is_excluded_not_filled"
+      ]
+    },
+    {
+      "slot": "00:00",
+      "commit": "78e4c5fa41253f0466d0237bcd2fc999c0287e86",
+      "report": "SLOPE_LINEAGE_20261230_0000.md",
+      "report_sha256": "96af489b36985c4a85deffe5cd968e710032e42391d4efa25c28616a633c47c4",
+      "test": "test_ncaafb_slope_lineage.py",
+      "test_sha256": "6884f327e31eba9e20bec3e3335ff613480c7073f7ce6718cbc2adf37d0b20d6",
+      "distinct_methods": [
+        "test_ncaafb_slope_lineage.py::LineageTests::test_original_utf8_bom_preserves_year_header",
+        "test_ncaafb_slope_lineage.py::LineageTests::test_two_source_rows_do_not_create_probability_binding",
+        "test_ncaafb_slope_lineage.py::LineageTests::test_duplicate_source_rows_keep_one_slope_pair",
+        "test_ncaafb_slope_lineage.py::LineageTests::test_wrong_quote_or_team_does_not_match",
+        "test_ncaafb_slope_lineage.py::LineageTests::test_missing_nonfinite_slopes_are_excluded"
+      ]
+    },
+    {
+      "slot": "01:00",
+      "commit": "4456faad887d1d79956b152b0c482ccb66641d00",
+      "report": "LATE_INPUT_COVERAGE_20261230_0100.md",
+      "report_sha256": "eb2af30f157815d770249ba4d2ed4b5fd9aa97d22c192bf17ad8299c4fb4a158",
+      "test": "test_ncaafb_late_input_coverage.py",
+      "test_sha256": "ff17f36ca9a6e74052c9a120558faa90dac963d8bb486f024f3ee78047da7931",
+      "distinct_methods": [
+        "test_ncaafb_late_input_coverage.py::CoverageTests::test_duplicate_observations_are_not_extra_states_or_forecasts",
+        "test_ncaafb_late_input_coverage.py::CoverageTests::test_different_slopes_remain_ambiguous",
+        "test_ncaafb_late_input_coverage.py::CoverageTests::test_missing_source_is_not_filled",
+        "test_ncaafb_late_input_coverage.py::CoverageTests::test_srs_offsets_are_distinct_even_with_equal_difference",
+        "test_ncaafb_late_input_coverage.py::CoverageTests::test_year_conflict_is_invalid"
+      ]
+    },
+    {
+      "slot": "02:00",
+      "commit": "3b722d9947da80894ae1cb0bb002cf3ebcf9e2ad",
+      "report": "AMBIGUOUS_INPUT_DIFFERENCES_20261230_0200.md",
+      "report_sha256": "d5bbfe095498b4ff8df85dfe4128a8f2f853f685c0dc0676e75f50665cde8c20",
+      "test": "test_ncaafb_ambiguous_input_differences.py",
+      "test_sha256": "5ad0c2e5e4d67cff8dbae59be354d4e55682de01036477605db5945456509473",
+      "distinct_methods": [
+        "test_ncaafb_ambiguous_input_differences.py::DifferenceTests::test_common_srs_offset_preserves_declared_differences",
+        "test_ncaafb_ambiguous_input_differences.py::DifferenceTests::test_sentinel_transition_is_not_equivalent",
+        "test_ncaafb_ambiguous_input_differences.py::DifferenceTests::test_changed_slope_difference_remains_distinct",
+        "test_ncaafb_ambiguous_input_differences.py::DifferenceTests::test_moneyline_change_does_not_change_spread_price",
+        "test_ncaafb_ambiguous_input_differences.py::DifferenceTests::test_dates_never_establish_independent_capture"
+      ]
+    },
+    {
+      "slot": "03:00",
+      "commit": "30cf1ee105ac911f37cf1b9d547888acc6953c01",
+      "report": "SINGLE_STATE_COHORT_20261230_0300.md",
+      "report_sha256": "736dc3764c0ec80bf80822b2474bc00cd1d1853d07c295806a309de8b52d1707",
+      "test": "test_ncaafb_single_state_cohort.py",
+      "test_sha256": "81d19d4eab22d34e2bf7cdbe984b40737be8c97e4b291f2672f64c9b26249f64",
+      "distinct_methods": [
+        "test_ncaafb_single_state_cohort.py::CohortTests::test_same_quote_market_is_normalized",
+        "test_ncaafb_single_state_cohort.py::CohortTests::test_opponent_price_conflict_excluded",
+        "test_ncaafb_single_state_cohort.py::CohortTests::test_ev_probability_identity_conflict_excluded",
+        "test_ncaafb_single_state_cohort.py::CohortTests::test_push_is_not_binary_loss",
+        "test_ncaafb_single_state_cohort.py::CohortTests::test_missing_outcome_is_not_filled"
+      ]
+    },
+    {
+      "slot": "04:00",
+      "commit": "f3a3285b0faccb5d301fe2f0a4dd746e7e303fa7",
+      "report": "FROZEN_PAIRED_COMPARISON_20261230_0400.md",
+      "report_sha256": "04710453104df6b737166d9f9a3bdfc0b0c099ec8155676bd891fb479a1c4cb8",
+      "test": "test_ncaafb_frozen_paired_comparison.py",
+      "test_sha256": "5cee8aa24cf6971bbe62230d9eee31cc837a59c5fddc271cf49d2abae51b036c",
+      "distinct_methods": [
+        "test_ncaafb_frozen_paired_comparison.py::PairedTests::test_known_binary_errors",
+        "test_ncaafb_frozen_paired_comparison.py::PairedTests::test_record_and_key_weighting_differ",
+        "test_ncaafb_frozen_paired_comparison.py::PairedTests::test_losses_are_averaged_not_probabilities",
+        "test_ncaafb_frozen_paired_comparison.py::PairedTests::test_identical_forecasts_have_zero_paired_intervals",
+        "test_ncaafb_frozen_paired_comparison.py::PairedTests::test_tampered_cohort_and_nonbinary_outcome_fail"
+      ]
+    },
+    {
+      "slot": "05:00",
+      "commit": "f72088d412bed01770450e40ffb8380876f7b8db",
+      "report": "WEEK_BLOCK_SENSITIVITY_20261230_0500.md",
+      "report_sha256": "faee4defb5096b712cdc7c29c18973218a97c978e9203db283e942ee3b6466c3",
+      "test": "test_ncaafb_week_block_sensitivity.py",
+      "test_sha256": "ac15d6902721087bee2c58b48985282143a87c19fe82cc5ddbe8bd701d3ecb9f",
+      "distinct_methods": [
+        "test_ncaafb_week_block_sensitivity.py::WeekBlockTests::test_denominator_uses_all_sampled_keys",
+        "test_ncaafb_week_block_sensitivity.py::WeekBlockTests::test_original_year_key_shares_are_fixed",
+        "test_ncaafb_week_block_sensitivity.py::WeekBlockTests::test_one_week_block_keeps_all_keys_together",
+        "test_ncaafb_week_block_sensitivity.py::WeekBlockTests::test_original_postseason_labels_are_preserved",
+        "test_ncaafb_week_block_sensitivity.py::WeekBlockTests::test_identical_model_market_has_zero_interval"
+      ]
+    }
+  ],
+  "distinct_unit_methods": 39,
+  "closing_new_unit_methods": 0,
+  "failed_missing_unverified_prior_report_slots": [],
+  "frozen_cohort_sha256": "a93b703e77149c9575bf87c147d43102f8a100adcdf033f456639f50e03664e8",
+  "records": 1075,
+  "original_keys": 963,
+  "coverage_conservation_checks_pass": true,
+  "numerical_invariance_pass": true,
+  "max_absolute_numerical_difference": 7.834444898380255e-15,
+  "independent_flattened_key_model_brier": 0.25174564055758847,
+  "independent_flattened_key_market_brier": 0.25015784745096614,
+  "performance_experiments_rerun": 0,
+  "prior_night_tests_counted": 0
+}
