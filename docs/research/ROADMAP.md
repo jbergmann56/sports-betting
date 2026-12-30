@@ -513,3 +513,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compared three forecasts across 65 game pairs and repeated the analysis omitting each game](decisions/2026-12-30-nhl-goal-order-results.md). Next [measure daily and game-level historical errors against the market](decisions/2026-12-30-nhl-count-market-dates-protocol.md).
 
 [Separated daily and within-date Brier errors for 68 historical Over 6.5 contracts](decisions/2026-12-30-nhl-count-market-dates-results.md). Next [identify the contributions of forecast dispersion and alignment](decisions/2026-12-30-nhl-count-market-variance-protocol.md).
+
+[Attributed the historical within-date error gap to forecast variation and alignment with outcomes](decisions/2026-12-30-nhl-count-market-variance-results.md). Next [compare with other games and dates](decisions/2026-12-30-nhl-count-market-coverage-protocol.md).
