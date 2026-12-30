@@ -517,3 +517,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Attributed the historical within-date error gap to forecast variation and alignment with outcomes](decisions/2026-12-30-nhl-count-market-variance-results.md). Next [compare with other games and dates](decisions/2026-12-30-nhl-count-market-coverage-protocol.md).
 
 [Compared within-date performance on 68 verified games, 134 other games on shared dates and 2,596 on other dates](decisions/2026-12-30-nhl-count-market-coverage-results.md). Next [calculate simultaneous intervals across 24 comparisons](decisions/2026-12-30-nhl-count-coverage-intervals-protocol.md).
+
+[Computed weekly clustered intervals for 24 comparisons with multiplicity control](decisions/2026-12-30-nhl-count-coverage-intervals-results.md). Next [trace Adjusted Kelly inputs and approval evidence](decisions/2026-12-30-nhl-kelly-inputs-protocol.md).

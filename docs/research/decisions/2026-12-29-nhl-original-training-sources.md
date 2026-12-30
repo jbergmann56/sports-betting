@@ -391,3 +391,7 @@ Revisited Gambling’s Cleanup NHL Dataset Modeling and Continue NHL Model Progr
 ## December 30, 5:42 a.m. Central
 
 Reopened Gambling’s Cleanup NHL Dataset Modeling and Continue NHL Model Progress and the archived NHL Model chat. Exact NHL Data Clean title remains unconfirmed. [Coverage analysis](2026-12-30-nhl-count-market-coverage-results.md) retained all 1,400 development games ending 2024 and 1,398 previously inspected holdout_2025 games. The prior-season cutoffs apply to the chronological research series only. No prices imputed to the 2,730 games outside verified archived Bovada 6.5 contracts. No new evidence of original historical issuance or change to V15, V14 or earlier training roles.
+
+## December 30, 6:12 a.m. Central
+
+Reopened Gambling’s Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model. Exact NHL Data Clean title remains unconfirmed. [Uncertainty analysis](2026-12-30-nhl-count-coverage-intervals-results.md) reverified all 2,798 historical cases, prior-season cutoffs and 68 archived Bovada 6.5 contracts. The other-date groups exclude 102 development and 100 previously inspected holdout_2025 games on those league dates. No original issuance, approval or new independent validation inferred from the chronological reconstructions.
