@@ -1,0 +1,72 @@
+{
+  "records": 1075,
+  "original_keys": 963,
+  "year_blocks": {
+    "2021": {
+      "original_keys": 327,
+      "fixed_key_share": 0.3395638629283489,
+      "original_week_blocks": 8,
+      "keys_by_original_week": {
+        "9": 51,
+        "10": 52,
+        "11": 51,
+        "12": 62,
+        "13": 64,
+        "14": 10,
+        "90": 34,
+        "91": 3
+      }
+    },
+    "2022": {
+      "original_keys": 278,
+      "fixed_key_share": 0.28868120456905505,
+      "original_week_blocks": 5,
+      "keys_by_original_week": {
+        "9": 46,
+        "10": 54,
+        "11": 62,
+        "12": 60,
+        "13": 56
+      }
+    },
+    "2024": {
+      "original_keys": 358,
+      "fixed_key_share": 0.37175493250259606,
+      "original_week_blocks": 9,
+      "keys_by_original_week": {
+        "10": 52,
+        "11": 47,
+        "12": 50,
+        "13": 36,
+        "14": 60,
+        "15": 65,
+        "90": 9,
+        "91": 5,
+        "92": 34
+      }
+    }
+  },
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261230,
+  "brier_delta_model_minus_market": 0.0015877931066223003,
+  "logloss_delta_model_minus_market": 0.003213489178972408,
+  "descriptive_week_block_brier_delta_95": [
+    -0.0007520994600568292,
+    0.004141571849833925
+  ],
+  "descriptive_week_block_logloss_delta_95": [
+    -0.0014969431993041742,
+    0.008364180378545008
+  ],
+  "interpretation": "Within-year original-week clusters with fixed original year-key shares. Stored week labels are not calendar/timing certification; years are not resampled.",
+  "frozen_cohort_sha256": "a93b703e77149c9575bf87c147d43102f8a100adcdf033f456639f50e03664e8",
+  "prior_comparison_sha256": "473e2e8761ad95e0fe4a392a42ac5b37cd2ff1f29e7ab785ce44903f22c25616",
+  "prior_key_brier_delta_95": [
+    -0.0010991261660871561,
+    0.004193380810787589
+  ],
+  "prior_key_logloss_delta_95": [
+    -0.002203949587698053,
+    0.008459893573088859
+  ]
+}
