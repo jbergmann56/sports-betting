@@ -900,3 +900,20 @@ League checks in Gambling/outputs/NHL_WINDOW_CHECK_20261230T074222Z. December 30
 | [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261230T074222Z) | 07:42:23.400544 | 203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0 |
 | [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261230T074222Z) | 07:42:23.937323 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
 | [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T074222Z) | 07:42:24.559677 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+
+## December 30, 2:12 a.m. Central · first verified MomentumNHL edition
+
+[Five pregame checks](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T081219Z.csv) at 08:12:22 UTC, SHA-256 edf23916c96f78d9a2d97c208d65eaa9f6e2a36c3ceff5efba9bae22f67ad91d. All FUT with first checks preserved. All 139 upcoming games through January 17 matched on ID, ordered teams, start and schedule state. Next deadline Washington at the Islanders at 3 p.m. Central. No cutoff missed this run. Earlier gaps remain recorded.
+
+No later delivery chat activity, December 30 daily folder or date matches among two NHL pipeline runs, 18 model registrations and 558 direct scores. Verified all 17 original export hashes and GitHub timing. Reproduced the five December 30 pairs and 11 December 29 pairs. All 21 remain sealed. No verified bookmaker receipts for pasted lines. December 30 actual starts and contract checks remain pending.
+
+[MomentumNHL first edition](../reproduction/nhl-2026-12-04/momentum_dec30_pregame.csv) received 08:12:28.149756 UTC, 727bb1013c8e36c75fa220e2ec25fa43da6522f993a9aefee7dd05c51ab8481b. Five pregame IDs verified twice. No duplicate enrollment. [Analysis, source receipts and comparison with PuckCast](2026-12-30-nhl-external-goals-results.md).
+
+Private league responses in Gambling/outputs/NHL_WINDOW_CHECK_20261230T081219Z, December 30 UTC.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261230T081219Z) | 08:12:20.801032 | 5da3388b7ba98a0285949046d72973b70d1952c01bfcc91c7873dc4c75a330d1 |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261230T081219Z) | 08:12:21.467154 | 203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0 |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261230T081219Z) | 08:12:22.013648 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T081219Z) | 08:12:22.563096 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |

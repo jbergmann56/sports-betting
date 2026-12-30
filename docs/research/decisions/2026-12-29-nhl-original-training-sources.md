@@ -359,3 +359,7 @@ Reread Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) 
 ## December 30, 1:42 a.m. Central
 
 Rechecked Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. The [December 30 external comparison](2026-12-30-nhl-external-editions-results.md) uses the frozen research export’s Day-0 ML V1 and Week 8 release rows and two pregame PuckCast editions. V15 has no issued moneyline here. No historical rebuild or reclassification, no outcomes and no added holdout games from duplicate editions.
+
+## December 30, 2:12 a.m. Central
+
+Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. [Compared the five December 30 external projections](2026-12-30-nhl-external-goals-results.md) with the native export using the original feature cutoff and release identities. Kept the first MomentumNHL edition, its later verification and each PuckCast edition separate. No historical refit, outcome check or inferred price.

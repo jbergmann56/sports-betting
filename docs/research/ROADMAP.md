@@ -501,3 +501,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Checked archived NHL Over 6.5 coverage against 2,798 games](decisions/2026-12-30-nhl-count-market-results.md). Reverified five pregame pairs. Next [compare December 30 external editions](decisions/2026-12-30-nhl-external-editions-protocol.md).
 
 [Verified December 30 Day-0 and Week 8 against two pregame PuckCast editions](decisions/2026-12-30-nhl-external-editions-results.md). Next [compare external goal projections and recheck MomentumNHL](decisions/2026-12-30-nhl-external-goals-protocol.md).
+
+[Verified the first December 30 MomentumNHL edition and checked five totals](decisions/2026-12-30-nhl-external-goals-results.md). Next [measure the effect of missing score displays on six slates](decisions/2026-12-30-nhl-goal-display-protocol.md).
