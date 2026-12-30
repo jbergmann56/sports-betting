@@ -1,0 +1,74 @@
+{
+  "artifact_metadata": [
+    {
+      "filename": "SPREAD_MODEL_EARLY_CALIBRATION.csv",
+      "sha256": "d2af9d917397bb4df12230cef19cd0467711fdc240a03239d7ed132478f58c67",
+      "bytes": 187,
+      "rows": 6,
+      "columns": [
+        "band",
+        "Bets",
+        "Unique_games",
+        "Mean predicted EV %",
+        "Actual ROI %"
+      ],
+      "has_game_identifiers": false,
+      "original_execution_receipt": false
+    },
+    {
+      "filename": "SPREAD_MODEL_EARLY_NESTED.csv",
+      "sha256": "bab273597041338ac1ca91b4e5d483c85350bdd82281327e8de76d9f3257a033",
+      "bytes": 191,
+      "rows": 2,
+      "columns": [
+        "test_year",
+        "spec",
+        "threshold",
+        "bets",
+        "unique_games",
+        "roi",
+        "ROI_pct"
+      ],
+      "has_game_identifiers": false,
+      "original_execution_receipt": false
+    },
+    {
+      "filename": "SPREAD_MODEL_WEEK8_CALIBRATION.csv",
+      "sha256": "eb1da4e8b5c1321f7a1e983dae30b913e4b58c34903da33115cd68a454e566b1",
+      "bytes": 193,
+      "rows": 6,
+      "columns": [
+        "band",
+        "Bets",
+        "Unique_games",
+        "Mean predicted EV %",
+        "Actual ROI %"
+      ],
+      "has_game_identifiers": false,
+      "original_execution_receipt": false
+    },
+    {
+      "filename": "SPREAD_MODEL_WEEK8_NESTED.csv",
+      "sha256": "89449f7a6acd16cd7abeb049275bf140ff22ec7ad56ddd465c94600fe5e5b35f",
+      "bytes": 286,
+      "rows": 3,
+      "columns": [
+        "test_year",
+        "spec",
+        "threshold",
+        "bets",
+        "unique_games",
+        "roi",
+        "ROI_pct"
+      ],
+      "has_game_identifiers": false,
+      "original_execution_receipt": false
+    }
+  ],
+  "classification": "original saved aggregate exports, not row indexes; reported performance not revalidated",
+  "retrieved_message_dates_utc": [
+    "2026-08-30T04:31:09Z",
+    "2026-08-30T04:33:10Z"
+  ],
+  "exact_source_chat_titles_verified": false
+}

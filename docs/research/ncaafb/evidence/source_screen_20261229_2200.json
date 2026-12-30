@@ -1,0 +1,31 @@
+{
+  "night_date": "2026-12-29",
+  "scheduled_slot_chicago": "2026-12-29T22:00:00-06:00",
+  "checked_at_utc": "2026-12-30T04:06:29Z",
+  "root": {
+    "id": "1SZk8SBfj3OB-SzwR3L951sm5m1Sd-RNk",
+    "entries": 27,
+    "next_page_token": null,
+    "latest_dated_child": "2026-12-27"
+  },
+  "children": [
+    {
+      "id": "1m_iQ6aZ34v7_VvEgHl2ACb2BhjZV8nle",
+      "accessible_children": 0,
+      "next_page_token": null
+    },
+    {
+      "id": "1avjb9zo2-3G48Rj1WdMoJ4f-ZcRSt10x",
+      "accessible_children": 0,
+      "next_page_token": null
+    },
+    {
+      "id": "1Nc89MGtNXcfNYbDRufShFqo1RVAEDBb1",
+      "accessible_children": 0,
+      "next_page_token": null
+    }
+  ],
+  "new_admissions": 0,
+  "source_chat_title_verified": false,
+  "independent_clocks_verified": false
+}

@@ -1,0 +1,1158 @@
+{
+  "feature_rows": 1857,
+  "selected_rows": 66,
+  "primary_rows": 41,
+  "older_sensitivity_rows": 25,
+  "excluded_high_z_rows": 89,
+  "membership": [
+    {
+      "year": 2021,
+      "game_id": "401282113",
+      "selected_csv_index0": 0,
+      "feature_csv_index0": 1,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2021,
+      "game_id": "401282141",
+      "selected_csv_index0": 1,
+      "feature_csv_index0": 26,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 12,
+      "grade": "W"
+    },
+    {
+      "year": 2021,
+      "game_id": "401282273",
+      "selected_csv_index0": 2,
+      "feature_csv_index0": 76,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 13,
+      "grade": "W"
+    },
+    {
+      "year": 2021,
+      "game_id": "401282700",
+      "selected_csv_index0": 3,
+      "feature_csv_index0": 115,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 13,
+      "grade": "L"
+    },
+    {
+      "year": 2021,
+      "game_id": "401282757",
+      "selected_csv_index0": 4,
+      "feature_csv_index0": 133,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 10,
+      "grade": "W"
+    },
+    {
+      "year": 2021,
+      "game_id": "401301040",
+      "selected_csv_index0": 5,
+      "feature_csv_index0": 210,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 11,
+      "grade": "W"
+    },
+    {
+      "year": 2021,
+      "game_id": "401309575",
+      "selected_csv_index0": 6,
+      "feature_csv_index0": 233,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2021,
+      "game_id": "401309635",
+      "selected_csv_index0": 7,
+      "feature_csv_index0": 268,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 10,
+      "grade": "L"
+    },
+    {
+      "year": 2021,
+      "game_id": "401309878",
+      "selected_csv_index0": 8,
+      "feature_csv_index0": 285,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2022,
+      "game_id": "401404018",
+      "selected_csv_index0": 9,
+      "feature_csv_index0": 390,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401404098",
+      "selected_csv_index0": 10,
+      "feature_csv_index0": 425,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401404107",
+      "selected_csv_index0": 11,
+      "feature_csv_index0": 434,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 10,
+      "grade": "L"
+    },
+    {
+      "year": 2022,
+      "game_id": "401404140",
+      "selected_csv_index0": 12,
+      "feature_csv_index0": 457,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2022,
+      "game_id": "401411173",
+      "selected_csv_index0": 13,
+      "feature_csv_index0": 538,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 13,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401415247",
+      "selected_csv_index0": 14,
+      "feature_csv_index0": 548,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401415260",
+      "selected_csv_index0": 15,
+      "feature_csv_index0": 561,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 11,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401415638",
+      "selected_csv_index0": 16,
+      "feature_csv_index0": 574,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401415664",
+      "selected_csv_index0": 17,
+      "feature_csv_index0": 599,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 13,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401416628",
+      "selected_csv_index0": 18,
+      "feature_csv_index0": 608,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401426353",
+      "selected_csv_index0": 19,
+      "feature_csv_index0": 633,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2022,
+      "game_id": "401426358",
+      "selected_csv_index0": 20,
+      "feature_csv_index0": 638,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2022,
+      "game_id": "401426588",
+      "selected_csv_index0": 21,
+      "feature_csv_index0": 668,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401426594",
+      "selected_csv_index0": 22,
+      "feature_csv_index0": 674,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2022,
+      "game_id": "401426601",
+      "selected_csv_index0": 23,
+      "feature_csv_index0": 681,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 10,
+      "grade": "L"
+    },
+    {
+      "year": 2022,
+      "game_id": "401426606",
+      "selected_csv_index0": 24,
+      "feature_csv_index0": 686,
+      "primary_csv_index0": null,
+      "membership": "older_sensitivity_only",
+      "week": 11,
+      "grade": "L"
+    },
+    {
+      "year": 2023,
+      "game_id": "401525872",
+      "selected_csv_index0": 25,
+      "feature_csv_index0": 728,
+      "primary_csv_index0": 0,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401520344",
+      "selected_csv_index0": 26,
+      "feature_csv_index0": 729,
+      "primary_csv_index0": 1,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2023,
+      "game_id": "401524036",
+      "selected_csv_index0": 27,
+      "feature_csv_index0": 751,
+      "primary_csv_index0": 2,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2023,
+      "game_id": "401524038",
+      "selected_csv_index0": 28,
+      "feature_csv_index0": 752,
+      "primary_csv_index0": 3,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401525538",
+      "selected_csv_index0": 29,
+      "feature_csv_index0": 785,
+      "primary_csv_index0": 4,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401524040",
+      "selected_csv_index0": 30,
+      "feature_csv_index0": 800,
+      "primary_csv_index0": 5,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401524039",
+      "selected_csv_index0": 31,
+      "feature_csv_index0": 805,
+      "primary_csv_index0": 6,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401525884",
+      "selected_csv_index0": 32,
+      "feature_csv_index0": 818,
+      "primary_csv_index0": 7,
+      "membership": "primary_calibration",
+      "week": 10,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401520364",
+      "selected_csv_index0": 33,
+      "feature_csv_index0": 833,
+      "primary_csv_index0": 8,
+      "membership": "primary_calibration",
+      "week": 10,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401525883",
+      "selected_csv_index0": 34,
+      "feature_csv_index0": 838,
+      "primary_csv_index0": 9,
+      "membership": "primary_calibration",
+      "week": 10,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401532437",
+      "selected_csv_index0": 35,
+      "feature_csv_index0": 869,
+      "primary_csv_index0": 10,
+      "membership": "primary_calibration",
+      "week": 11,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401531916",
+      "selected_csv_index0": 36,
+      "feature_csv_index0": 914,
+      "primary_csv_index0": 11,
+      "membership": "primary_calibration",
+      "week": 11,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401532620",
+      "selected_csv_index0": 37,
+      "feature_csv_index0": 954,
+      "primary_csv_index0": 12,
+      "membership": "primary_calibration",
+      "week": 12,
+      "grade": "L"
+    },
+    {
+      "year": 2023,
+      "game_id": "401532624",
+      "selected_csv_index0": 38,
+      "feature_csv_index0": 972,
+      "primary_csv_index0": 13,
+      "membership": "primary_calibration",
+      "week": 12,
+      "grade": "W"
+    },
+    {
+      "year": 2023,
+      "game_id": "401531924",
+      "selected_csv_index0": 39,
+      "feature_csv_index0": 1045,
+      "primary_csv_index0": 14,
+      "membership": "primary_calibration",
+      "week": 13,
+      "grade": "L"
+    },
+    {
+      "year": 2024,
+      "game_id": "401628395",
+      "selected_csv_index0": 40,
+      "feature_csv_index0": 1065,
+      "primary_csv_index0": 15,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2024,
+      "game_id": "401628401",
+      "selected_csv_index0": 41,
+      "feature_csv_index0": 1071,
+      "primary_csv_index0": 16,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2024,
+      "game_id": "401628524",
+      "selected_csv_index0": 42,
+      "feature_csv_index0": 1119,
+      "primary_csv_index0": 17,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2024,
+      "game_id": "401628527",
+      "selected_csv_index0": 43,
+      "feature_csv_index0": 1122,
+      "primary_csv_index0": 18,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "L"
+    },
+    {
+      "year": 2024,
+      "game_id": "401628531",
+      "selected_csv_index0": 44,
+      "feature_csv_index0": 1126,
+      "primary_csv_index0": 19,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "L"
+    },
+    {
+      "year": 2024,
+      "game_id": "401628535",
+      "selected_csv_index0": 45,
+      "feature_csv_index0": 1130,
+      "primary_csv_index0": 20,
+      "membership": "primary_calibration",
+      "week": 10,
+      "grade": "L"
+    },
+    {
+      "year": 2024,
+      "game_id": "401629035",
+      "selected_csv_index0": 46,
+      "feature_csv_index0": 1173,
+      "primary_csv_index0": 21,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "L"
+    },
+    {
+      "year": 2024,
+      "game_id": "401629037",
+      "selected_csv_index0": 47,
+      "feature_csv_index0": 1175,
+      "primary_csv_index0": 22,
+      "membership": "primary_calibration",
+      "week": 11,
+      "grade": "L"
+    },
+    {
+      "year": 2024,
+      "game_id": "401636923",
+      "selected_csv_index0": 48,
+      "feature_csv_index0": 1251,
+      "primary_csv_index0": 23,
+      "membership": "primary_calibration",
+      "week": 12,
+      "grade": "L"
+    },
+    {
+      "year": 2024,
+      "game_id": "401643736",
+      "selected_csv_index0": 49,
+      "feature_csv_index0": 1305,
+      "primary_csv_index0": 24,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2024,
+      "game_id": "401643738",
+      "selected_csv_index0": 50,
+      "feature_csv_index0": 1307,
+      "primary_csv_index0": 25,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2024,
+      "game_id": "401643744",
+      "selected_csv_index0": 51,
+      "feature_csv_index0": 1313,
+      "primary_csv_index0": 26,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2024,
+      "game_id": "401643763",
+      "selected_csv_index0": 52,
+      "feature_csv_index0": 1332,
+      "primary_csv_index0": 27,
+      "membership": "primary_calibration",
+      "week": 13,
+      "grade": "W"
+    },
+    {
+      "year": 2024,
+      "game_id": "401643773",
+      "selected_csv_index0": 53,
+      "feature_csv_index0": 1342,
+      "primary_csv_index0": 28,
+      "membership": "primary_calibration",
+      "week": 14,
+      "grade": "W"
+    },
+    {
+      "year": 2024,
+      "game_id": "401645349",
+      "selected_csv_index0": 54,
+      "feature_csv_index0": 1423,
+      "primary_csv_index0": 29,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2024,
+      "game_id": "401645362",
+      "selected_csv_index0": 55,
+      "feature_csv_index0": 1436,
+      "primary_csv_index0": 30,
+      "membership": "primary_calibration",
+      "week": 11,
+      "grade": "W"
+    },
+    {
+      "year": 2025,
+      "game_id": "401752745",
+      "selected_csv_index0": 56,
+      "feature_csv_index0": 1464,
+      "primary_csv_index0": 31,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2025,
+      "game_id": "401752883",
+      "selected_csv_index0": 57,
+      "feature_csv_index0": 1519,
+      "primary_csv_index0": 32,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2025,
+      "game_id": "401752885",
+      "selected_csv_index0": 58,
+      "feature_csv_index0": 1521,
+      "primary_csv_index0": 33,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "L"
+    },
+    {
+      "year": 2025,
+      "game_id": "401754578",
+      "selected_csv_index0": 59,
+      "feature_csv_index0": 1586,
+      "primary_csv_index0": 34,
+      "membership": "primary_calibration",
+      "week": 10,
+      "grade": "L"
+    },
+    {
+      "year": 2025,
+      "game_id": "401754581",
+      "selected_csv_index0": 60,
+      "feature_csv_index0": 1589,
+      "primary_csv_index0": 35,
+      "membership": "primary_calibration",
+      "week": 10,
+      "grade": "W"
+    },
+    {
+      "year": 2025,
+      "game_id": "401756926",
+      "selected_csv_index0": 61,
+      "feature_csv_index0": 1624,
+      "primary_csv_index0": 36,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "L"
+    },
+    {
+      "year": 2025,
+      "game_id": "401761632",
+      "selected_csv_index0": 62,
+      "feature_csv_index0": 1746,
+      "primary_csv_index0": 37,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "W"
+    },
+    {
+      "year": 2025,
+      "game_id": "401761635",
+      "selected_csv_index0": 63,
+      "feature_csv_index0": 1749,
+      "primary_csv_index0": 38,
+      "membership": "primary_calibration",
+      "week": 9,
+      "grade": "W"
+    },
+    {
+      "year": 2025,
+      "game_id": "401761641",
+      "selected_csv_index0": 64,
+      "feature_csv_index0": 1755,
+      "primary_csv_index0": 39,
+      "membership": "primary_calibration",
+      "week": 10,
+      "grade": "L"
+    },
+    {
+      "year": 2025,
+      "game_id": "401762486",
+      "selected_csv_index0": 65,
+      "feature_csv_index0": 1786,
+      "primary_csv_index0": 40,
+      "membership": "primary_calibration",
+      "week": 8,
+      "grade": "W"
+    }
+  ],
+  "folds": [
+    {
+      "test_year": 2023,
+      "train_keys": [],
+      "test_keys": [
+        [
+          2023,
+          "401525872"
+        ],
+        [
+          2023,
+          "401520344"
+        ],
+        [
+          2023,
+          "401524036"
+        ],
+        [
+          2023,
+          "401524038"
+        ],
+        [
+          2023,
+          "401525538"
+        ],
+        [
+          2023,
+          "401524040"
+        ],
+        [
+          2023,
+          "401524039"
+        ],
+        [
+          2023,
+          "401525884"
+        ],
+        [
+          2023,
+          "401520364"
+        ],
+        [
+          2023,
+          "401525883"
+        ],
+        [
+          2023,
+          "401532437"
+        ],
+        [
+          2023,
+          "401531916"
+        ],
+        [
+          2023,
+          "401532620"
+        ],
+        [
+          2023,
+          "401532624"
+        ],
+        [
+          2023,
+          "401531924"
+        ]
+      ],
+      "train_n": 0,
+      "train_w": 0,
+      "train_l": 0,
+      "test_n": 15,
+      "test_w": 11,
+      "archived_fold_p": [
+        0.5
+      ],
+      "same_fold_overlap": 0
+    },
+    {
+      "test_year": 2024,
+      "train_keys": [
+        [
+          2023,
+          "401525872"
+        ],
+        [
+          2023,
+          "401520344"
+        ],
+        [
+          2023,
+          "401524036"
+        ],
+        [
+          2023,
+          "401524038"
+        ],
+        [
+          2023,
+          "401525538"
+        ],
+        [
+          2023,
+          "401524040"
+        ],
+        [
+          2023,
+          "401524039"
+        ],
+        [
+          2023,
+          "401525884"
+        ],
+        [
+          2023,
+          "401520364"
+        ],
+        [
+          2023,
+          "401525883"
+        ],
+        [
+          2023,
+          "401532437"
+        ],
+        [
+          2023,
+          "401531916"
+        ],
+        [
+          2023,
+          "401532620"
+        ],
+        [
+          2023,
+          "401532624"
+        ],
+        [
+          2023,
+          "401531924"
+        ]
+      ],
+      "test_keys": [
+        [
+          2024,
+          "401628395"
+        ],
+        [
+          2024,
+          "401628401"
+        ],
+        [
+          2024,
+          "401628524"
+        ],
+        [
+          2024,
+          "401628527"
+        ],
+        [
+          2024,
+          "401628531"
+        ],
+        [
+          2024,
+          "401628535"
+        ],
+        [
+          2024,
+          "401629035"
+        ],
+        [
+          2024,
+          "401629037"
+        ],
+        [
+          2024,
+          "401636923"
+        ],
+        [
+          2024,
+          "401643736"
+        ],
+        [
+          2024,
+          "401643738"
+        ],
+        [
+          2024,
+          "401643744"
+        ],
+        [
+          2024,
+          "401643763"
+        ],
+        [
+          2024,
+          "401643773"
+        ],
+        [
+          2024,
+          "401645349"
+        ],
+        [
+          2024,
+          "401645362"
+        ]
+      ],
+      "train_n": 15,
+      "train_w": 11,
+      "train_l": 4,
+      "test_n": 16,
+      "test_w": 9,
+      "archived_fold_p": [
+        0.5538461538461539
+      ],
+      "same_fold_overlap": 0
+    },
+    {
+      "test_year": 2025,
+      "train_keys": [
+        [
+          2023,
+          "401525872"
+        ],
+        [
+          2023,
+          "401520344"
+        ],
+        [
+          2023,
+          "401524036"
+        ],
+        [
+          2023,
+          "401524038"
+        ],
+        [
+          2023,
+          "401525538"
+        ],
+        [
+          2023,
+          "401524040"
+        ],
+        [
+          2023,
+          "401524039"
+        ],
+        [
+          2023,
+          "401525884"
+        ],
+        [
+          2023,
+          "401520364"
+        ],
+        [
+          2023,
+          "401525883"
+        ],
+        [
+          2023,
+          "401532437"
+        ],
+        [
+          2023,
+          "401531916"
+        ],
+        [
+          2023,
+          "401532620"
+        ],
+        [
+          2023,
+          "401532624"
+        ],
+        [
+          2023,
+          "401531924"
+        ],
+        [
+          2024,
+          "401628395"
+        ],
+        [
+          2024,
+          "401628401"
+        ],
+        [
+          2024,
+          "401628524"
+        ],
+        [
+          2024,
+          "401628527"
+        ],
+        [
+          2024,
+          "401628531"
+        ],
+        [
+          2024,
+          "401628535"
+        ],
+        [
+          2024,
+          "401629035"
+        ],
+        [
+          2024,
+          "401629037"
+        ],
+        [
+          2024,
+          "401636923"
+        ],
+        [
+          2024,
+          "401643736"
+        ],
+        [
+          2024,
+          "401643738"
+        ],
+        [
+          2024,
+          "401643744"
+        ],
+        [
+          2024,
+          "401643763"
+        ],
+        [
+          2024,
+          "401643773"
+        ],
+        [
+          2024,
+          "401645349"
+        ],
+        [
+          2024,
+          "401645362"
+        ]
+      ],
+      "test_keys": [
+        [
+          2025,
+          "401752745"
+        ],
+        [
+          2025,
+          "401752883"
+        ],
+        [
+          2025,
+          "401752885"
+        ],
+        [
+          2025,
+          "401754578"
+        ],
+        [
+          2025,
+          "401754581"
+        ],
+        [
+          2025,
+          "401756926"
+        ],
+        [
+          2025,
+          "401761632"
+        ],
+        [
+          2025,
+          "401761635"
+        ],
+        [
+          2025,
+          "401761641"
+        ],
+        [
+          2025,
+          "401762486"
+        ]
+      ],
+      "train_n": 31,
+      "train_w": 20,
+      "train_l": 11,
+      "test_n": 10,
+      "test_w": 5,
+      "archived_fold_p": [
+        0.5555555555555556
+      ],
+      "same_fold_overlap": 0
+    }
+  ],
+  "legacy_all_season_folds": [
+    {
+      "year": 2021,
+      "train_n": 0,
+      "archived_p": 0.5
+    },
+    {
+      "year": 2022,
+      "train_n": 9,
+      "archived_p": 0.4915254237288136
+    },
+    {
+      "year": 2023,
+      "train_n": 25,
+      "archived_p": 0.52
+    },
+    {
+      "year": 2024,
+      "train_n": 40,
+      "archived_p": 0.5555555555555556
+    },
+    {
+      "year": 2025,
+      "train_n": 56,
+      "archived_p": 0.5566037735849056
+    }
+  ],
+  "cross_fold_test_to_later_training": [
+    {
+      "earlier_test_year": 2023,
+      "later_train_for_year": 2024,
+      "overlapping_keys": 15
+    },
+    {
+      "earlier_test_year": 2023,
+      "later_train_for_year": 2025,
+      "overlapping_keys": 15
+    },
+    {
+      "earlier_test_year": 2024,
+      "later_train_for_year": 2025,
+      "overlapping_keys": 16
+    }
+  ],
+  "high_z_rows": 155,
+  "lower_z_feature_rows": 1702,
+  "closure_manifest": {
+    "entries": 173,
+    "matched": 173,
+    "missing": []
+  },
+  "archives": {
+    "NCAAFB_CALIBRATION_CLOSURE_20261023.zip": {
+      "sha256": "87ba4bed5ed5aa90e11d073fe12d01972914f743d2dd07a1ce8d5ecd80433ea2",
+      "bytes": 980993,
+      "members": 176
+    },
+    "NCAAFB_VALIDATION_SUPPORT.zip": {
+      "sha256": "69a56985605ffe36b04ca3a71c7d301c32e2aecd65561172b5b46991a5374b5a",
+      "bytes": 992968,
+      "members": 19
+    }
+  },
+  "member_sha256": {
+    "audit/final_selected.csv": "3619a4fed8a90f2c8f44c95710cf72fd10ee763facdfe9df88d8b44797238b5a",
+    "audit/all_final_features.csv": "a5b0af6a75b1bd45acd03bd6c4c0ba92e138dc45ecd9105bb9a179991514e34c",
+    "audit/final_folds.csv": "f935724c859ff8ca5f4d67f889bd945668fbfadf68d09c4635b21338a0cbb6c5",
+    "audit/final_markets.py": "c8fa29e8ceced0d896e74e2d108b5e93cd1fc47e1c65ac9a207809f1a49f9f0c",
+    "audit/all_seasons.py": "3117e3bbf8945b93c4c1f0da8693f1507bd119edcaa8e0f1c8c460d8105ed5b3",
+    "audit/replay.py": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015",
+    "support/historical_primary.csv": "ba899be8d5a4bb709c339846f5bdc12bb763b37ee10b17152c599dfce6e62f03",
+    "support/analyze.py": "9807529a4546fb16df48995ee3e7b22fa1caa0efbd64e5ec675b2cb1d4c686e5",
+    "support/verification.json": "11738ceb1cb72f43ecd1101131a5e0a8c66d9020fe2075d91d03c802928b9f6e",
+    "support/results.json": "5f67c343f7d05db656889c9df75d528e89a22dcc6d1027d0e41fe725485391e8"
+  },
+  "archived_execution_self_report": {
+    "primary_rows": 41,
+    "unique_primary_ids": true,
+    "historical_high_z_rows": 155,
+    "slate_rows": 56,
+    "priced_slate_rows": 52,
+    "candidate_count": 4,
+    "joint_weights_sum": 0.999999999999994,
+    "joint_optimizer_success": true,
+    "stale_intermediate_metadata_recomputed": true,
+    "prospective_outcomes_not_fabricated": true
+  },
+  "independent_execution_receipt": null,
+  "original_august_fit_membership_resolved": false,
+  "p7_2023_tuple_membership_resolved": false,
+  "pregame_chronology_certified": false,
+  "new_probabilities_or_fits": 0
+}
