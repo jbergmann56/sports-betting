@@ -493,3 +493,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified same-day ranking on full schedules and matching Bovada contracts](decisions/2026-12-29-nhl-anchor-ranking-results.md). Next [compare fixed count variants](decisions/2026-12-29-nhl-count-ranking-protocol.md).
 
 [Compared four goal-count variants with the historical Over 6.5 forecast](decisions/2026-12-29-nhl-count-ranking-results.md). Next [test the preceding season’s Over 6.5 rate](decisions/2026-12-29-nhl-count-frequency-protocol.md).
+
+[Checked four NHL Over 6.5 models against the prior season’s rate](decisions/2026-12-30-nhl-count-frequency-results.md). No reliable improvement. Next [separate regular-season and playoff contributions](decisions/2026-12-30-nhl-count-phase-protocol.md).
