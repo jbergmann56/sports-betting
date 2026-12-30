@@ -523,3 +523,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified V13 and the NHL net return convention. The joint inputs and approval remain missing](decisions/2026-12-30-nhl-kelly-inputs-results.md). Next [audit same-game market dependence](decisions/2026-12-30-nhl-kelly-dependence-protocol.md).
 
 [December 30 afternoon watch](decisions/2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) confirmed the first start and documented a missed near-start check. All 21 pairs remain sealed, four starts pending.
+
+[December 30, 4:31 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-evening-recheck) rechecked the four late starts. A failed daily history refresh produced no forecast. All 21 pairs remain sealed.

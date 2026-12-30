@@ -2,9 +2,9 @@
 
 **December 30, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 30, 3:47 p.m. Central · 21 forecast pairs sealed, 17 actual starts confirmed.** [Washington at the Islanders started at 3:08 p.m.](../reproduction/nhl-2026-12-04/dec30_starts_2147.csv) The pair was independently recorded over 14 hours earlier. **Missed near-start check** during a 9-hour, 5-minute gap after 6:42 a.m. No new enrollment or price substitution. [Run analysis and evidence](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**December 30, 4:31 p.m. Central · 21 forecast pairs sealed, 17 actual starts confirmed.** [Rechecked all four remaining games](2026-12-29-nhl-prospective-watch.md#december-30-evening-recheck). All four have frozen Day-0 and V15 forecasts at 6.5. A new daily run failed to retrieve historical results and issued no forecasts. No new missed cutoff. The earlier [Washington–Islanders monitoring gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) remains recorded. Live chat access was unavailable.
 
-**Next deadline is Buffalo at Florida at 6 p.m. Central.** Recheck the [four remaining frozen pairs](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T214706Z.csv) before their 6, 6:30, 8:30 and 9 p.m. starts and verify actual times afterward. All 139 games through January 17 match the schedule. Pasted prices lack authenticated bookmaker times. Keep outcomes sealed through enrollment close.
+**Next deadline is Buffalo at Florida at 6 p.m. Central.** Recheck the [four remaining frozen pairs](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T223059Z.csv) before their 6, 6:30, 8:30 and 9 p.m. starts and verify actual times afterward. All 139 games through January 17 match the schedule. Pasted prices lack authenticated bookmaker times. Keep outcomes sealed through enrollment close.
 
 **Plan.** Keep Day-0 and the daily app unchanged. Original rules and issuance history still block v0.1 and dependent discovery. [Kelly net returns verified](2026-12-30-nhl-kelly-inputs-results.md), joint inputs and approval missing. Sizing remains blocked. [Next overnight analysis covers same-game dependence](2026-12-30-nhl-kelly-dependence-protocol.md). [Research package](nhl-plan-a-research-package-v3.md).
 
