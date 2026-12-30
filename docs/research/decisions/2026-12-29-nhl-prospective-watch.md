@@ -784,3 +784,20 @@ All 150 IDs, ordered teams, scheduled starts and OK schedule states matched thro
 | [January 12 schedule](https://api-web.nhle.com/v1/schedule/2027-01-12?check=20261230T044124Z) | 04:41:26.759225 | 8b5b02f09c56a2820c7238e34c46b74b8c86a585f033535f3b365b51b6c19dad |
 
 [Historical analysis, commands and decision](2026-12-29-nhl-anchor-dates-results.md).
+
+## December 29, 11:13:34 p.m. Central
+
+[December 30 check](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T051331Z.csv) SHA-256 96f89e89d3690dfc8fe4714e5103e6e2c078e62e902e494a372946583024487f. Five games pregame and 0/5 verified pairs. First scheduled start Washington at the Islanders at 3 p.m. Central. Preserved first checks for all games. No matches in the two pipeline runs, 18 model registrations or 558 direct NHL scores. No new December 30 folder, Gambling export or updated betsheet delivery chat. No missed cutoff this check.
+
+The December 29 native evidence still matches all 44 catalog references, 17 source entries and the 11 frozen Day-0 V1/V15 V6 pairs. Ledger SHA-256 83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8. Earlier monitoring gap documented. [All 11 actual starts](../reproduction/nhl-2026-12-04/dec29_starts_0311.csv) previously verified. Sixteen forecast pairs remain sealed.
+
+All 139 remaining games from December 30 through January 17 matched original IDs, ordered teams, schedule states and starts. Raw responses and individual receipts in Gambling/outputs/NHL_WINDOW_CHECK_20261230T051331Z. December 30 UTC.
+
+| Source | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261230T051331Z) | 05:13:32.561112 | c42aa3b6ee70f6466651c52ba903a0ad6216caa57a4e82bbe6bd74a36195687a |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261230T051331Z) | 05:13:33.268715 | 203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0 |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261230T051331Z) | 05:13:34.016382 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T051331Z) | 05:13:34.781551 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+
+[Historical ranking, evidence and decision](2026-12-29-nhl-anchor-ranking-results.md).

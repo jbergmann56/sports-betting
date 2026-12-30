@@ -489,3 +489,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Reproduced all 18 Brier scores and 675 week exclusions](decisions/2026-12-29-nhl-anchor-brier-results.md). Next [separate within-date and between-date performance](decisions/2026-12-29-nhl-anchor-dates-protocol.md).
 
 [Verified date-level contributions to all 18 Brier scores](decisions/2026-12-29-nhl-anchor-dates-results.md). Next [check same-day ranking against identical outcomes](decisions/2026-12-29-nhl-anchor-ranking-protocol.md).
+
+[Verified same-day ranking on full schedules and matching Bovada contracts](decisions/2026-12-29-nhl-anchor-ranking-results.md). Next [compare fixed count variants](decisions/2026-12-29-nhl-count-ranking-protocol.md).
