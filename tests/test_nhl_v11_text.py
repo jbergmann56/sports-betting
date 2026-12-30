@@ -48,3 +48,18 @@ class V11Text(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DataRoot(unittest.TestCase):
+    def test_relative_data_folder_becomes_absolute_for_v11_steps(self):
+        import os
+        from gambling.betsheets.nhl.morning import data_root
+        with tempfile.TemporaryDirectory() as d:
+            cwd = os.getcwd()
+            os.chdir(d)
+            try:
+                root = data_root("data")
+                self.assertTrue(root.is_absolute())
+                self.assertEqual(root, (Path(d) / "data").resolve())
+            finally:
+                os.chdir(cwd)

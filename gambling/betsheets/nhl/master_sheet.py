@@ -31,7 +31,7 @@ STANDARD = ["Date", "Game Time CT", "Matchup", "Selection", "Market", "Model", "
 NHL_ADDITIONS = ["P(win)", "P(push)", "P(loss)", "Line", "American Odds", "MomentumNHL EV", "Paper P&L units",
                  "Paper P&L per Bet", "Paper Bet Count", "Paper Coverage", "Quote Source", "Quote Status",
                  "Score Time CT", "Contract ID", "Display Role", "4W Bets", "4W Cash P&L", "4W Window CT",
-                 "Agreeing Models", "Opposing Signals", "Previous Odds", "Previous EV (same handicap)", "Movement"]
+                 "Cash import", "Cash link run", "Agreeing Models", "Opposing Signals", "Previous Odds", "Previous EV (same handicap)", "Movement"]
 LABELS = STANDARD + NHL_ADDITIONS
 MARKETS = {"ML": "Moneyline", "PL": "Puck Line", "OU": "Total"}
 KELLY_BASIS = "NHL policy: no validated joint slate-level solver (Adjusted Kelly not computed)"
@@ -134,6 +134,8 @@ def build(rows: list[dict], *, previous: Optional[list[dict]] = None, pnl_curren
             "Display Role": x["display_role"], "4W Bets": c.get("4w_bets") or None,
             "4W Cash P&L": c.get("4w_pnl") if c.get("4w_bets") else None,
             "4W Window CT": f"{c['4w_start_ct']} to {c['4w_end_ct']}" if c.get("4w_start_ct") else None,
+            # the accounts run and link run behind this row's cash (2026-12-30: checked against the cash receipt)
+            "Cash import": c.get("import_id"), "Cash link run": c.get("link_run_id"),
             "Agreeing Models": ", ".join(x["agree"]) or None, "Opposing Signals": "; ".join(x["oppose"]) or None,
             "Previous Odds": x["prev_odds"], "Previous EV (same handicap)": x["prev_ev"], "Movement": x["movement"],
         }
