@@ -503,3 +503,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Verified December 30 Day-0 and Week 8 against two pregame PuckCast editions](decisions/2026-12-30-nhl-external-editions-results.md). Next [compare external goal projections and recheck MomentumNHL](decisions/2026-12-30-nhl-external-goals-protocol.md).
 
 [Verified the first December 30 MomentumNHL edition and checked five totals](decisions/2026-12-30-nhl-external-goals-results.md). Next [measure the effect of missing score displays on six slates](decisions/2026-12-30-nhl-goal-display-protocol.md).
+
+[Measured the effect of missing PuckCast scores on six dates](decisions/2026-12-30-nhl-goal-display-results.md). Next [audit full slates for Grand Salami aggregate comparisons](decisions/2026-12-30-nhl-goal-slate-protocol.md).

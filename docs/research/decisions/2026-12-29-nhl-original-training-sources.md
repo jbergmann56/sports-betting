@@ -363,3 +363,7 @@ Rechecked Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (
 ## December 30, 2:12 a.m. Central
 
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. [Compared the five December 30 external projections](2026-12-30-nhl-external-goals-results.md) with the native export using the original feature cutoff and release identities. Kept the first MomentumNHL edition, its later verification and each PuckCast edition separate. No historical refit, outcome check or inferred price.
+
+## December 30, 2:42 a.m. Central
+
+Reopened Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title remains unconfirmed. [The six-date coverage comparison](2026-12-30-nhl-goal-display-results.md) used 46 verified pregame publisher pairs, each with its own receipt before the scheduled start. Only the MomentumNHL inputs for December 28 included market fields. No inferred bookmaker, historical model release, change of original holdout status or use of results.
