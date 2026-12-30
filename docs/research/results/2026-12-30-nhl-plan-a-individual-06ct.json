@@ -1,0 +1,1381 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-29|PR99|06-CT",
+  "scheduled_ct": "2026-12-30T06:00:00-06:00",
+  "scope": "Individual NHL games, A3–A5 statistical research.",
+  "pinned_heads": {
+    "80": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+    "94": "99a09915d6064f06c6e94b14f1a755d0c3c0988b",
+    "99": "8fe212e3ee926aafca34beed6f7423bec483c67f"
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead": 204,
+  "previous": {
+    "slot": "04",
+    "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+    "ci": [
+      {
+        "id": 52727192544,
+        "name": "Research path guard",
+        "conclusion": "success"
+      },
+      {
+        "id": 52727192568,
+        "name": "Verify repository contracts",
+        "conclusion": "success"
+      }
+    ],
+    "path": "docs/research/results/2026-12-30-nhl-plan-a-individual-04ct.json",
+    "key": "nhl-plan-a-individual|2026-12-29|PR99|04-CT",
+    "sha256": "65f9778f43c8536586689af30d0b3a7a86dfae2d419c55d358c30cb261e60023"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-night.md",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "1afa5bacb1216d59447ea65fdbc847c6131d1f905da7276acd7fdb8a1b0b1233"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-22ct.json",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "98f64b77ae1f10615c3c40a088bdf498573c6ed438fd3e8a5077a2f86337b0eb"
+    },
+    {
+      "path": "docs/research/results/2026-12-30-nhl-plan-a-individual-00ct.json",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "4b937dfe26ab15be7c78e2adb43c4b331ea0ea0f447e1301f38458b316f0a574"
+    },
+    {
+      "path": "docs/research/results/2026-12-30-nhl-plan-a-individual-03ct.json",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "a6498535d831f449f1172049b8693b90f494cd04e8594be294383bf74eeb7edd"
+    },
+    {
+      "path": "docs/research/results/2026-12-30-nhl-plan-a-individual-04ct.json",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "65f9778f43c8536586689af30d0b3a7a86dfae2d419c55d358c30cb261e60023"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "16498cf970329a4539434d08cdc62a61c3f5b5f4c87e1bd7d668e22e868e2ff3"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-30-nhl-count-market-coverage-results.md",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "d89c5ee991921659be1e27fad1a5ebacc2b38544a05610026af1e01095c1ee1e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-30-nhl-count-market-dates-results.md",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "281671558c77aa63db81adb3604fd4aac52165352caa229a121728cf46e5a91b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-30-nhl-count-market-variance-results.md",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "59d437d48a9462ba1baf06ae659e604e532743d4f59108f41ebea05331768873"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-30-nhl-goal-order-results.md",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "e16060d437141fd43d8805ad61cdf41750d0f005c2386bc271e1f30728e989e6"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_market_coverage_scores.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "d78c609c5e97a783a380bb2ea37d3241fc0b8978e5e6aafe39fd4d72871f5cbf"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T111217Z.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "ae72f52fc6f7bf56f1c09162ba6777fd8c5ec127a86d745ff614941aa9345897"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T114218Z.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "d5b93ae2e2151cc85f32dd375b3957a0491ce66ec811e7af90fbdeb0557e9fa9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_ranking_games.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "aa8b79e9ea7564255456546312d33bae0bc1fb72d149a8c543e7135661f01baf"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/anchor_market_pairs.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "79b2cf2195be4d63db9059fd9b5711ac36a136b6863b4018a50c34f2ac8cb419"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_market_coverage.py",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "4648b24356ff9b9e31d13c95331dfa6011c09a376727e41ff4a795cd30b0029d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_export_pairs.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "cb3e0fd8a4d3bc78d61cf995da3cbba9eac205ba6ecc25066e0b1bc63046f239"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/goal_v15_games.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "aef06e980620e91599603e8e8e070d41eedcdaf23e86e5d0d731d0f82572869c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_sources.csv",
+      "commit": "dcb27a7f6969d1d87f9162408dd0cd9e42209866",
+      "sha256": "499ab2ded5f6097b281ed346bd8791ae2958b906af90181261c9ad9ded18d45d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    }
+  ],
+  "crosscheck": {
+    "changes": [
+      {
+        "pr": 80,
+        "commits": 4,
+        "paths": 37
+      },
+      {
+        "pr": 94,
+        "commits": 1,
+        "paths": 1
+      },
+      {
+        "pr": 99,
+        "commits": 1,
+        "paths": 1
+      }
+    ],
+    "overlap": "All 16 #80 V15 expected-goal comparison rows match existing #99 enrollment by game ID, matchup, main game total market, exact line, release and forecast-file timestamp and digest. Zero extra independent observations. Five December 21 games lack verified explicit means and remain in native probability enrollment. Historical rows are reused only within the historical comparison. #94 status only, zero progress credited."
+  },
+  "research": {
+    "objective": "A3 retrospective sensitivity. Does game differentiation still reduce Brier error after removing playoffs from #80's recently inspected historical cohort?",
+    "baseline": "For each variant, assign every game the mean forecast probability for the same season, date and coverage group. Compare game-weighted Brier against that variant's own mean. The outcome is at least seven official final goals. Exact 6.5 has no push. Only the verified subgroup has original 6.5 market evidence.",
+    "methods": "Independently reproduce the 748 #80 coverage rows with direct Brier differences and the within-date forecast-variance minus twice forecast/outcome covariance identity. Match archived market records by game ID, date, week, phase, exact 6.5, both sides and clock chronology. Retain historical development and previously inspected holdout labels. Repeat for regular-season games and recompute mean within each date and group. Omit one whole league week at a time. Game totals and filed historical outcomes come from the pinned #80 research CSV. This audit did not re-fetch the historical raw match or quote bodies.",
+    "models": [
+      "NHL-COUNT-STRUCT-EXP-v1",
+      "NHL-COUNT-STRUCT-ONE-v1",
+      "NHL-COUNT-TIE-EXP-v1",
+      "NHL-COUNT-TIE-ONE-v1"
+    ],
+    "chronology": "2023-24 development trained through 2022-23. Previously inspected 2024-25 holdout_2025 trained through 2023-24 in these four chronological replays. Input histories exclude each target league date. All matched quote capture clocks strictly precede the feature cutoff and scheduled starts. Unmatched outcomes use the same fixed 6.5 statistical threshold with no original line or price inferred. The final V15 fit uses different training membership.",
+    "range": "Historical parent 2023-10-10 through 2025-06-17, 2798 unique games and 68 verified contract identities. Regular season 2023-10-10 through 2024-04-18 and 2024-10-04 through 2025-04-17, 1312 per year, with 67 verified contracts after excluding one playoff quote.",
+    "sample": {
+      "games": 2798,
+      "contracts": 68,
+      "season_phase": {
+        "2024": {
+          "R": 1312,
+          "P": 88
+        },
+        "2025": {
+          "R": 1312,
+          "P": 86
+        }
+      },
+      "date_range": [
+        "2023-10-10",
+        "2025-06-17"
+      ]
+    },
+    "all_phases": [
+      {
+        "year": "2024",
+        "coverage": "verified",
+        "model": "STRUCT_EXP",
+        "n": 41,
+        "dates": 13,
+        "weeks": 8,
+        "delta": -0.0003869895518188767,
+        "min": -0.001106695399801659,
+        "max": 0.0002335232360552329,
+        "reversals": 2
+      },
+      {
+        "year": "2024",
+        "coverage": "verified",
+        "model": "STRUCT_ONE",
+        "n": 41,
+        "dates": 13,
+        "weeks": 8,
+        "delta": -0.00023535036336568444,
+        "min": -0.001065274548900213,
+        "max": 0.0009632937360111917,
+        "reversals": 2
+      },
+      {
+        "year": "2024",
+        "coverage": "verified",
+        "model": "TIE_EXP",
+        "n": 41,
+        "dates": 13,
+        "weeks": 8,
+        "delta": -0.00039417097634774446,
+        "min": -0.0011224482529843842,
+        "max": 0.00023513811604254468,
+        "reversals": 2
+      },
+      {
+        "year": "2024",
+        "coverage": "verified",
+        "model": "TIE_ONE",
+        "n": 41,
+        "dates": 13,
+        "weeks": 8,
+        "delta": -0.0002405601219086418,
+        "min": -0.0010799141517166477,
+        "max": 0.0009732598983045165,
+        "reversals": 2
+      },
+      {
+        "year": "2024",
+        "coverage": "same_date",
+        "model": "STRUCT_EXP",
+        "n": 61,
+        "dates": 11,
+        "weeks": 8,
+        "delta": -0.0024111801107175837,
+        "min": -0.0032897251488657976,
+        "max": -0.0007101890145009384,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "same_date",
+        "model": "STRUCT_ONE",
+        "n": 61,
+        "dates": 11,
+        "weeks": 8,
+        "delta": -0.0022194944030970655,
+        "min": -0.002875037769594412,
+        "max": -0.0006499920695296927,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "same_date",
+        "model": "TIE_EXP",
+        "n": 61,
+        "dates": 11,
+        "weeks": 8,
+        "delta": -0.0024415523235952973,
+        "min": -0.0033308851150170267,
+        "max": -0.0007198431286027028,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "same_date",
+        "model": "TIE_ONE",
+        "n": 61,
+        "dates": 11,
+        "weeks": 8,
+        "delta": -0.002246385837282397,
+        "min": -0.0029106142075436972,
+        "max": -0.0006567645917380272,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "other_date",
+        "model": "STRUCT_EXP",
+        "n": 1298,
+        "dates": 219,
+        "weeks": 38,
+        "delta": -0.0006307807392592403,
+        "min": -0.0007963451025324503,
+        "max": -0.00048836775920732,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "other_date",
+        "model": "STRUCT_ONE",
+        "n": 1298,
+        "dates": 219,
+        "weeks": 38,
+        "delta": -0.0008996904590686803,
+        "min": -0.001072136121108596,
+        "max": -0.0007367851811100832,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "other_date",
+        "model": "TIE_EXP",
+        "n": 1298,
+        "dates": 219,
+        "weeks": 38,
+        "delta": -0.0006365063782568124,
+        "min": -0.000804154212723103,
+        "max": -0.0004925450588564108,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "other_date",
+        "model": "TIE_ONE",
+        "n": 1298,
+        "dates": 219,
+        "weeks": 38,
+        "delta": -0.0009088014611951542,
+        "min": -0.0010831389617705104,
+        "max": -0.0007441511325636686,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "full",
+        "model": "STRUCT_EXP",
+        "n": 1400,
+        "dates": 232,
+        "weeks": 38,
+        "delta": -0.0007494050264603237,
+        "min": -0.0009074295679290614,
+        "max": -0.0006205786860351481,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "full",
+        "model": "STRUCT_ONE",
+        "n": 1400,
+        "dates": 232,
+        "weeks": 38,
+        "delta": -0.000987672035576541,
+        "min": -0.001150754698608919,
+        "max": -0.0008190948647822087,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "full",
+        "model": "TIE_EXP",
+        "n": 1400,
+        "dates": 232,
+        "weeks": 38,
+        "delta": -0.0007569062182911724,
+        "min": -0.0009169313511687789,
+        "max": -0.000626691347748757,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "full",
+        "model": "TIE_ONE",
+        "n": 1400,
+        "dates": 232,
+        "weeks": 38,
+        "delta": -0.000998013358661344,
+        "min": -0.0011628963939328185,
+        "max": -0.0008276346607136792,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "verified",
+        "model": "STRUCT_EXP",
+        "n": 27,
+        "dates": 13,
+        "weeks": 7,
+        "delta": -0.0007650093660243072,
+        "min": -0.0013283100026955906,
+        "max": -0.00011699961620090654,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "verified",
+        "model": "STRUCT_ONE",
+        "n": 27,
+        "dates": 13,
+        "weeks": 7,
+        "delta": -0.0010424730947884637,
+        "min": -0.0012699903945033772,
+        "max": -0.0007930164921448977,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "verified",
+        "model": "TIE_EXP",
+        "n": 27,
+        "dates": 13,
+        "weeks": 7,
+        "delta": -0.0007753700796719352,
+        "min": -0.0013457926360746883,
+        "max": -0.00011928132791297341,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "verified",
+        "model": "TIE_ONE",
+        "n": 27,
+        "dates": 13,
+        "weeks": 7,
+        "delta": -0.0010563840851411223,
+        "min": -0.0012867595629316164,
+        "max": -0.0008051058461403012,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "same_date",
+        "model": "STRUCT_EXP",
+        "n": 73,
+        "dates": 12,
+        "weeks": 6,
+        "delta": -0.002193589913591481,
+        "min": -0.00413555411205589,
+        "max": 0.0010577347363485146,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "same_date",
+        "model": "STRUCT_ONE",
+        "n": 73,
+        "dates": 12,
+        "weeks": 6,
+        "delta": -0.0018598299100139083,
+        "min": -0.0031393462062038104,
+        "max": 0.0005263324975586201,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "same_date",
+        "model": "TIE_EXP",
+        "n": 73,
+        "dates": 12,
+        "weeks": 6,
+        "delta": -0.002231092467760261,
+        "min": -0.004204951758849665,
+        "max": 0.0010736619113328276,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "same_date",
+        "model": "TIE_ONE",
+        "n": 73,
+        "dates": 12,
+        "weeks": 6,
+        "delta": -0.0018872465045044352,
+        "min": -0.0031854027624961226,
+        "max": 0.0005331557159023712,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "other_date",
+        "model": "STRUCT_EXP",
+        "n": 1298,
+        "dates": 211,
+        "weeks": 37,
+        "delta": -0.000018778677194954266,
+        "min": -0.000182262197001554,
+        "max": 0.00012370616229976487,
+        "reversals": 12
+      },
+      {
+        "year": "2025",
+        "coverage": "other_date",
+        "model": "STRUCT_ONE",
+        "n": 1298,
+        "dates": 211,
+        "weeks": 37,
+        "delta": -0.00010355692156824843,
+        "min": -0.00022573584855098425,
+        "max": 0.00003960922672437694,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "other_date",
+        "model": "TIE_EXP",
+        "n": 1298,
+        "dates": 211,
+        "weeks": 37,
+        "delta": -0.00001664718463341531,
+        "min": -0.00018213672699925022,
+        "max": 0.00012790216892540702,
+        "reversals": 12
+      },
+      {
+        "year": "2025",
+        "coverage": "other_date",
+        "model": "TIE_ONE",
+        "n": 1298,
+        "dates": 211,
+        "weeks": 37,
+        "delta": -0.00010393204782687264,
+        "min": -0.0002281115592413474,
+        "max": 0.00004166251033295989,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "full",
+        "model": "STRUCT_EXP",
+        "n": 1398,
+        "dates": 224,
+        "weeks": 37,
+        "delta": -0.000127903127636627,
+        "min": -0.0002821211630842508,
+        "max": 0.0000017207039867345624,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "full",
+        "model": "STRUCT_ONE",
+        "n": 1398,
+        "dates": 224,
+        "weeks": 37,
+        "delta": -0.00022487481841051852,
+        "min": -0.00034112039920143866,
+        "max": -0.00009703195798197958,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "full",
+        "model": "TIE_EXP",
+        "n": 1398,
+        "dates": 224,
+        "weeks": 37,
+        "delta": -0.00012755945004432452,
+        "min": -0.00028368100325135246,
+        "max": 0.0000038076352960973807,
+        "reversals": 2
+      },
+      {
+        "year": "2025",
+        "coverage": "full",
+        "model": "TIE_ONE",
+        "n": 1398,
+        "dates": 224,
+        "weeks": 37,
+        "delta": -0.00022700883857350337,
+        "min": -0.00034515217677972144,
+        "max": -0.00009698593638306776,
+        "reversals": 0
+      }
+    ],
+    "regular_only": [
+      {
+        "year": "2024",
+        "coverage": "verified",
+        "model": "STRUCT_EXP",
+        "n": 41,
+        "dates": 13,
+        "weeks": 8,
+        "delta": -0.0003869895518188767,
+        "min": -0.001106695399801659,
+        "max": 0.0002335232360552329,
+        "reversals": 2
+      },
+      {
+        "year": "2024",
+        "coverage": "verified",
+        "model": "STRUCT_ONE",
+        "n": 41,
+        "dates": 13,
+        "weeks": 8,
+        "delta": -0.00023535036336568444,
+        "min": -0.001065274548900213,
+        "max": 0.0009632937360111917,
+        "reversals": 2
+      },
+      {
+        "year": "2024",
+        "coverage": "verified",
+        "model": "TIE_EXP",
+        "n": 41,
+        "dates": 13,
+        "weeks": 8,
+        "delta": -0.00039417097634774446,
+        "min": -0.0011224482529843842,
+        "max": 0.00023513811604254468,
+        "reversals": 2
+      },
+      {
+        "year": "2024",
+        "coverage": "verified",
+        "model": "TIE_ONE",
+        "n": 41,
+        "dates": 13,
+        "weeks": 8,
+        "delta": -0.0002405601219086418,
+        "min": -0.0010799141517166477,
+        "max": 0.0009732598983045165,
+        "reversals": 2
+      },
+      {
+        "year": "2024",
+        "coverage": "same_date",
+        "model": "STRUCT_EXP",
+        "n": 61,
+        "dates": 11,
+        "weeks": 8,
+        "delta": -0.0024111801107175837,
+        "min": -0.0032897251488657976,
+        "max": -0.0007101890145009384,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "same_date",
+        "model": "STRUCT_ONE",
+        "n": 61,
+        "dates": 11,
+        "weeks": 8,
+        "delta": -0.0022194944030970655,
+        "min": -0.002875037769594412,
+        "max": -0.0006499920695296927,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "same_date",
+        "model": "TIE_EXP",
+        "n": 61,
+        "dates": 11,
+        "weeks": 8,
+        "delta": -0.0024415523235952973,
+        "min": -0.0033308851150170267,
+        "max": -0.0007198431286027028,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "same_date",
+        "model": "TIE_ONE",
+        "n": 61,
+        "dates": 11,
+        "weeks": 8,
+        "delta": -0.002246385837282397,
+        "min": -0.0029106142075436972,
+        "max": -0.0006567645917380272,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "other_date",
+        "model": "STRUCT_EXP",
+        "n": 1210,
+        "dates": 170,
+        "weeks": 28,
+        "delta": -0.0005196579089039725,
+        "min": -0.0006923650845256579,
+        "max": -0.00036337544035150107,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "other_date",
+        "model": "STRUCT_ONE",
+        "n": 1210,
+        "dates": 170,
+        "weeks": 28,
+        "delta": -0.0008080411156093191,
+        "min": -0.0009891174850927122,
+        "max": -0.0006291055851976293,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "other_date",
+        "model": "TIE_EXP",
+        "n": 1210,
+        "dates": 170,
+        "weeks": 28,
+        "delta": -0.0005238740230199214,
+        "min": -0.0006987490605950851,
+        "max": -0.00036588371026468166,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "other_date",
+        "model": "TIE_ONE",
+        "n": 1210,
+        "dates": 170,
+        "weeks": 28,
+        "delta": -0.0008158303610899545,
+        "min": -0.000998877616517553,
+        "max": -0.0006349643225491699,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "full",
+        "model": "STRUCT_EXP",
+        "n": 1312,
+        "dates": 183,
+        "weeks": 28,
+        "delta": -0.0006548778256553093,
+        "min": -0.0008196897051346951,
+        "max": -0.0005146660057428208,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "full",
+        "model": "STRUCT_ONE",
+        "n": 1312,
+        "dates": 183,
+        "weeks": 28,
+        "delta": -0.0009090490730360418,
+        "min": -0.0010799960910341893,
+        "max": -0.0007254535013829733,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "full",
+        "model": "TIE_EXP",
+        "n": 1312,
+        "dates": 183,
+        "weeks": 28,
+        "delta": -0.0006611059409179905,
+        "min": -0.0008280008713118982,
+        "max": -0.000519376111034088,
+        "reversals": 0
+      },
+      {
+        "year": "2024",
+        "coverage": "full",
+        "model": "TIE_ONE",
+        "n": 1312,
+        "dates": 183,
+        "weeks": 28,
+        "delta": -0.000918253919522421,
+        "min": -0.0010910759341349085,
+        "max": -0.0007326840975631544,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "verified",
+        "model": "STRUCT_EXP",
+        "n": 26,
+        "dates": 12,
+        "weeks": 6,
+        "delta": -0.0007944328031790882,
+        "min": -0.0013886877300908448,
+        "max": -0.00012315749073779636,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "verified",
+        "model": "STRUCT_ONE",
+        "n": 26,
+        "dates": 12,
+        "weeks": 6,
+        "delta": -0.0010825682138187892,
+        "min": -0.0013368319942140812,
+        "max": -0.000834754202257787,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "verified",
+        "model": "TIE_EXP",
+        "n": 26,
+        "dates": 12,
+        "weeks": 6,
+        "delta": -0.0008051920058131635,
+        "min": -0.0014069650286235378,
+        "max": -0.000125559292539972,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "verified",
+        "model": "TIE_ONE",
+        "n": 26,
+        "dates": 12,
+        "weeks": 6,
+        "delta": -0.0010970142422619346,
+        "min": -0.001354483750454333,
+        "max": -0.0008474798380424224,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "same_date",
+        "model": "STRUCT_EXP",
+        "n": 72,
+        "dates": 11,
+        "weeks": 5,
+        "delta": -0.0022240564401691406,
+        "min": -0.004223544625078356,
+        "max": 0.001075074650059146,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "same_date",
+        "model": "STRUCT_ONE",
+        "n": 72,
+        "dates": 11,
+        "weeks": 5,
+        "delta": -0.0018856608809863238,
+        "min": -0.0032061408063358064,
+        "max": 0.0005349608991579417,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "same_date",
+        "model": "TIE_EXP",
+        "n": 72,
+        "dates": 11,
+        "weeks": 5,
+        "delta": -0.0022620798631458206,
+        "min": -0.004294418817548593,
+        "max": 0.0010912629262727102,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "same_date",
+        "model": "TIE_ONE",
+        "n": 72,
+        "dates": 11,
+        "weeks": 5,
+        "delta": -0.0019134582615114412,
+        "min": -0.0032531772893577425,
+        "max": 0.000541895973540115,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "other_date",
+        "model": "STRUCT_EXP",
+        "n": 1214,
+        "dates": 166,
+        "weeks": 28,
+        "delta": -0.0000809814604353472,
+        "min": -0.0002115182572034063,
+        "max": 0.00006901988662310342,
+        "reversals": 3
+      },
+      {
+        "year": "2025",
+        "coverage": "other_date",
+        "model": "STRUCT_ONE",
+        "n": 1214,
+        "dates": 166,
+        "weeks": 28,
+        "delta": -0.00013704864018541265,
+        "min": -0.0002443212212833969,
+        "max": 0.000014968099405395136,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "other_date",
+        "model": "TIE_EXP",
+        "n": 1214,
+        "dates": 166,
+        "weeks": 28,
+        "delta": -0.00007990497277176239,
+        "min": -0.0002125275993101387,
+        "max": 0.00007226291840818476,
+        "reversals": 3
+      },
+      {
+        "year": "2025",
+        "coverage": "other_date",
+        "model": "TIE_ONE",
+        "n": 1214,
+        "dates": 166,
+        "weeks": 28,
+        "delta": -0.00013817510770813992,
+        "min": -0.0002470679891296094,
+        "max": 0.00001641196660625373,
+        "reversals": 1
+      },
+      {
+        "year": "2025",
+        "coverage": "full",
+        "model": "STRUCT_EXP",
+        "n": 1312,
+        "dates": 178,
+        "weeks": 28,
+        "delta": -0.00017795515647483056,
+        "min": -0.0003113672100406046,
+        "max": -0.0000410741251467929,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "full",
+        "model": "STRUCT_ONE",
+        "n": 1312,
+        "dates": 178,
+        "weeks": 28,
+        "delta": -0.00025207472872342077,
+        "min": -0.0003554863164649205,
+        "max": -0.00011662862173886338,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "full",
+        "model": "TIE_EXP",
+        "n": 1312,
+        "dates": 178,
+        "weeks": 28,
+        "delta": -0.0001784799437706781,
+        "min": -0.000313647778979774,
+        "max": -0.00003976388623427908,
+        "reversals": 0
+      },
+      {
+        "year": "2025",
+        "coverage": "full",
+        "model": "TIE_ONE",
+        "n": 1312,
+        "dates": 178,
+        "weeks": 28,
+        "delta": -0.0002547717770905967,
+        "min": -0.00035973887420520705,
+        "max": -0.00011702006792755121,
+        "reversals": 0
+      }
+    ],
+    "interpretation": "All four variants lower Brier versus their own daily means on full regular-season samples. The 2024-25 change remains negative on every one-week omission in the full regular-season set, but at least one omission reverses each variant on regular-season dates without a verified 6.5 contract. Results are sensitive to coverage and reuse a previously inspected cohort. Independent accuracy, price advantage and statistical significance are not established."
+  },
+  "live": {
+    "assertions": 66,
+    "latest": "2026-12-30T11:42:20.758301+00:00",
+    "same_watch": 5,
+    "first_start": "2026-12-30T21:00:00Z",
+    "overlap": 16,
+    "raw": [
+      {
+        "kind": "score",
+        "url": "https://api-web.nhle.com/v1/score/2026-12-30",
+        "sha256": "8663607ed5943d8f6c82d5f31d0004a5b228b795a2e89dd6720c28ef47537a36",
+        "checked": "2026-12-30T11:56:51.048366+00:00",
+        "games": [
+          [
+            "2026020637",
+            "WSH",
+            "NYI",
+            "2026-12-30T21:00:00Z",
+            "FUT",
+            "OK",
+            2
+          ],
+          [
+            "2026020638",
+            "BUF",
+            "FLA",
+            "2026-12-31T00:00:00Z",
+            "FUT",
+            "OK",
+            2
+          ],
+          [
+            "2026020639",
+            "EDM",
+            "BOS",
+            "2026-12-31T00:30:00Z",
+            "FUT",
+            "OK",
+            2
+          ],
+          [
+            "2026020640",
+            "SEA",
+            "VAN",
+            "2026-12-31T02:30:00Z",
+            "FUT",
+            "OK",
+            2
+          ],
+          [
+            "2026020641",
+            "TOR",
+            "LAK",
+            "2026-12-31T03:00:00Z",
+            "FUT",
+            "OK",
+            2
+          ]
+        ]
+      },
+      {
+        "kind": "schedule",
+        "url": "https://api-web.nhle.com/v1/schedule/2026-12-30",
+        "sha256": "203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0",
+        "checked": "2026-12-30T11:56:51.140529+00:00",
+        "games": [
+          [
+            "2026020637",
+            "WSH",
+            "NYI",
+            "2026-12-30T21:00:00Z",
+            "FUT",
+            "OK",
+            2
+          ],
+          [
+            "2026020638",
+            "BUF",
+            "FLA",
+            "2026-12-31T00:00:00Z",
+            "FUT",
+            "OK",
+            2
+          ],
+          [
+            "2026020639",
+            "EDM",
+            "BOS",
+            "2026-12-31T00:30:00Z",
+            "FUT",
+            "OK",
+            2
+          ],
+          [
+            "2026020640",
+            "SEA",
+            "VAN",
+            "2026-12-31T02:30:00Z",
+            "FUT",
+            "OK",
+            2
+          ],
+          [
+            "2026020641",
+            "TOR",
+            "LAK",
+            "2026-12-31T03:00:00Z",
+            "FUT",
+            "OK",
+            2
+          ]
+        ]
+      }
+    ],
+    "cutoff": "First scheduled December 30 start 15:00 CT, 21:00 UTC. Keep exclusive league-date feature cutoff and require start chronology. Dec 30 original bookmaker quote clocks and settlement terms remain unavailable. NHL shows five FUT. All 21 pairs remain frozen, with 16 earlier actual starts and 0/5 today.",
+    "releases": "Day-0 comparator NHL-OU-DAY0-V1-2026-10-25. NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 game totals only. Week 8 Structural leads regular-season Week 8+ research under the historical Legacy SegmentChampion (research) label, descriptive here.",
+    "by_line": [
+      {
+        "line": "5.5",
+        "dec21": 0,
+        "dec29": 1,
+        "dec30": 0
+      },
+      {
+        "line": "6",
+        "dec21": 1,
+        "dec29": 4,
+        "dec30": 1
+      },
+      {
+        "line": "6.5",
+        "dec21": 4,
+        "dec29": 6,
+        "dec30": 4
+      }
+    ],
+    "ordered_end": "2027-01-17",
+    "exact_6_5_end": "2027-02-14",
+    "push": "At integer 6.0 evaluate push separately and Over conditional on no push. Exact half-lines have zero legal push. Native outcome access and interim scores remain sealed."
+  },
+  "overnight": {
+    "opening": "docs/research/plans/2026-12-29-nhl-plan-a-individual-night.md",
+    "verified_prior": [
+      {
+        "slot": "22",
+        "commit": "e18e08a8a7eaf99387f3645c19d8dbb0e8013951",
+        "ci": [
+          {
+            "id": 52676658758,
+            "name": "Verify repository contracts",
+            "conclusion": "success"
+          },
+          {
+            "id": 52676658771,
+            "name": "Research path guard",
+            "conclusion": "success"
+          }
+        ],
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-22ct.json",
+        "key": "nhl-plan-a-individual|2026-12-29|PR99|22-CT",
+        "sha256": "98f64b77ae1f10615c3c40a088bdf498573c6ed438fd3e8a5077a2f86337b0eb"
+      },
+      {
+        "slot": "00",
+        "commit": "f6299b7b306315a43a5da073c9201e0a4452636a",
+        "ci": [
+          {
+            "id": 52691907160,
+            "name": "Research path guard",
+            "conclusion": "success"
+          },
+          {
+            "id": 52691907154,
+            "name": "Verify repository contracts",
+            "conclusion": "success"
+          }
+        ],
+        "path": "docs/research/results/2026-12-30-nhl-plan-a-individual-00ct.json",
+        "key": "nhl-plan-a-individual|2026-12-29|PR99|00-CT",
+        "sha256": "4b937dfe26ab15be7c78e2adb43c4b331ea0ea0f447e1301f38458b316f0a574"
+      },
+      {
+        "slot": "03",
+        "commit": "65993fd1de59d0bff87c4eb4c8f9b758580decca",
+        "ci": [
+          {
+            "id": 52717395508,
+            "name": "Research path guard",
+            "conclusion": "success"
+          },
+          {
+            "id": 52717395692,
+            "name": "Verify repository contracts",
+            "conclusion": "success"
+          }
+        ],
+        "path": "docs/research/results/2026-12-30-nhl-plan-a-individual-03ct.json",
+        "key": "nhl-plan-a-individual|2026-12-29|PR99|03-CT",
+        "sha256": "a6498535d831f449f1172049b8693b90f494cd04e8594be294383bf74eeb7edd"
+      },
+      {
+        "slot": "04",
+        "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+        "ci": [
+          {
+            "id": 52727192544,
+            "name": "Research path guard",
+            "conclusion": "success"
+          },
+          {
+            "id": 52727192568,
+            "name": "Verify repository contracts",
+            "conclusion": "success"
+          }
+        ],
+        "path": "docs/research/results/2026-12-30-nhl-plan-a-individual-04ct.json",
+        "key": "nhl-plan-a-individual|2026-12-29|PR99|04-CT",
+        "sha256": "65f9778f43c8536586689af30d0b3a7a86dfae2d419c55d358c30cb261e60023"
+      }
+    ],
+    "missing": [
+      "23-CT",
+      "01-CT",
+      "02-CT",
+      "05-CT"
+    ],
+    "expected_after_verified_close": "5/9 receipts",
+    "plan": [
+      {
+        "item": "A3 timing",
+        "disposition": "Verified 11 December 29 actual starts and 10/10 December 30 teams’ latest history dates. Eight distinct prior games. Tightest prior-game finish was 67.23 minutes before file arrival. Dec 30 actual starts unavailable until games begin. Feature extraction time and exact quote clocks unverified."
+      },
+      {
+        "item": "A3 validation",
+        "disposition": "Graded Dec 29 pregame publishers on 11 distinct official finals, with eight visible goal pairs tracked separately. Added five Dec 30 native pairs, four at 6.5 and one at 6.0. Frozen total 21 across three dates, 14 at 6.5. Fixed endpoints remain sealed. Regular-season historical replay completed this slot."
+      },
+      {
+        "item": "A3 original evidence",
+        "disposition": "Dec 21 IDs 2026020588 and 2026020589 already numerically reproduced, with zero Structural discrepancy and V15 errors below 2e-16 on these two. Original feature CSV and bookmaker times still absent. Need Dec 15–16 original Week 8 forecasts. Retain 35 matched and 65 retrospective games separately. No new seasonal or independent native evaluation. Recent saved-file title checks yielded zero new matches, with the limits of that search."
+      },
+      {
+        "item": "A4",
+        "disposition": "Original approval, exposure, market timing, and independent validation still required."
+      },
+      {
+        "item": "A5",
+        "disposition": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required."
+      }
+    ],
+    "publisher_prior": {
+      "n": 11,
+      "dates": 1,
+      "sources": {
+        "slot": "00",
+        "commit": "f6299b7b306315a43a5da073c9201e0a4452636a",
+        "ci": [
+          {
+            "id": 52691907160,
+            "name": "Research path guard",
+            "conclusion": "success"
+          },
+          {
+            "id": 52691907154,
+            "name": "Verify repository contracts",
+            "conclusion": "success"
+          }
+        ],
+        "path": "docs/research/results/2026-12-30-nhl-plan-a-individual-00ct.json",
+        "key": "nhl-plan-a-individual|2026-12-29|PR99|00-CT",
+        "sha256": "4b937dfe26ab15be7c78e2adb43c4b331ea0ea0f447e1301f38458b316f0a574"
+      },
+      "moneyline": {
+        "expected": 11,
+        "verified": 11,
+        "missing": [],
+        "home_wins": 6,
+        "late_game_day_sensitivity": [],
+        "scores": {
+          "momentum_home": {
+            "brier": 0.23130863636363638,
+            "log_loss": 0.6544914205659194
+          },
+          "preliminary_home": {
+            "brier": 0.2331593027272727,
+            "log_loss": 0.6568171694824383
+          },
+          "game_day_home": {
+            "brier": 0.22809560636363635,
+            "log_loss": 0.6472805293615906
+          },
+          "neutral": {
+            "brier": 0.25,
+            "log_loss": 0.6931471805599453
+          }
+        },
+        "differences": {
+          "momentum_home_minus_preliminary_home": {
+            "brier": -0.0018506663636363163,
+            "log_loss": -0.0023257489165189327
+          },
+          "momentum_home_minus_neutral": {
+            "brier": -0.018691363636363617,
+            "log_loss": -0.03865575999402593
+          },
+          "preliminary_home_minus_neutral": {
+            "brier": -0.0168406972727273,
+            "log_loss": -0.036330011077506996
+          },
+          "momentum_home_minus_game_day_home": {
+            "brier": 0.0032130300000000334,
+            "log_loss": 0.007210891204328718
+          },
+          "game_day_home_minus_preliminary_home": {
+            "brier": -0.00506369636363635,
+            "log_loss": -0.00953664012084765
+          },
+          "game_day_home_minus_neutral": {
+            "brier": -0.02190439363636365,
+            "log_loss": -0.04586665119835465
+          }
+        }
+      },
+      "goals": {
+        "expected": 11,
+        "verified": 11,
+        "missing": [],
+        "primary": {
+          "games": 11,
+          "metrics": {
+            "momentum": {
+              "mean_absolute_error": 1.6136363636363635,
+              "mean_forecast_minus_final": -1.2027272727272729
+            },
+            "puckcast": {
+              "mean_absolute_error": 1.9063636363636363,
+              "mean_forecast_minus_final": -1.4427272727272729
+            },
+            "baseline": {
+              "mean_absolute_error": 1.535353535353535,
+              "mean_forecast_minus_final": -1.01010101010101
+            }
+          },
+          "paired_mae_differences": {
+            "momentum_minus_puckcast": -0.2927272727272727,
+            "momentum_minus_baseline": 0.07828282828282851,
+            "puckcast_minus_baseline": 0.37101010101010123
+          }
+        },
+        "display": {
+          "games": 8,
+          "metrics": {
+            "momentum": {
+              "mean_absolute_error": 1.7774999999999999,
+              "mean_forecast_minus_final": -1.2774999999999999
+            },
+            "puckcast": {
+              "mean_absolute_error": 2.15,
+              "mean_forecast_minus_final": -1.6
+            },
+            "baseline": {
+              "mean_absolute_error": 1.6666666666666665,
+              "mean_forecast_minus_final": -1.0555555555555554
+            }
+          },
+          "paired_mae_differences": {
+            "momentum_minus_puckcast": -0.37250000000000005,
+            "momentum_minus_baseline": 0.11083333333333334,
+            "puckcast_minus_baseline": 0.4833333333333334
+          }
+        }
+      }
+    }
+  },
+  "verification": {
+    "historical_assertions": 13302,
+    "live_assertions": 66,
+    "negative_controls": [
+      "invalid binary target",
+      "duplicate forecast ID",
+      "wrong phase",
+      "wrong line",
+      "late quote",
+      "altered parent score"
+    ],
+    "reporting": "Canonical docs/engineering-policy.md already contains the full recurring reporting requirement. Preserve it."
+  },
+  "unavailable": "No December 30 forecast grading yet. No interim native accuracy, calibration or uncertainty. No contemporaneous price-dependent performance, realized cash or modeldata sync evidence. No formal intervals for historical phase sensitivity.",
+  "next": "Confirm December 30 actual starts and full-game settlement for the five frozen candidates. Score the independent publishers after verified finals, preserve both native endpoints, and continue original December 15–16 Structural forecast and December 21 feature and quote provenance recovery.",
+  "checked_utc": "2026-12-30 12:00:11 UTC"
+}
