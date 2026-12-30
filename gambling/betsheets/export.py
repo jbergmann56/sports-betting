@@ -30,9 +30,16 @@ def _cell(v):
 
 
 def _private_columns(rows):
+    """Account-cash columns appended after the shared contract columns. NBA carries the shared 4W/YTD window
+    columns; NCAABB carries its verified-cash columns (gambling.betsheets.ncaabb.verified_cash.CASH_FIELDS), which
+    the pipeline always sets, blank with a reason when history is unavailable (2026-12-29: before this they were
+    computed but never written to betsheet.csv/.xlsx, so the published NCAABB sheet had no cash columns)."""
     from gambling.accounts.cash_windows import FIELDS
     if rows and rows[0].get("sport") == "NBA" and "nba_cash_4w_status" in rows[0]:
         return ["nba_cash_" + name for name in FIELDS]
+    if rows and rows[0].get("sport") == "NCAABB" and any("four_bets" in r for r in rows):
+        from gambling.betsheets.ncaabb.verified_cash import CASH_FIELDS
+        return list(CASH_FIELDS)
     return []
 
 

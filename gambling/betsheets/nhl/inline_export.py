@@ -8,8 +8,8 @@ NUMBER = PERCENT | {'line','american_odds','odds','actual_pnl_usd','actual_pnl_p
 DIAGNOSTICS = [('Comparison','comparison.csv'),('External Benchmarks','external_benchmarks.csv'),('Day0 Diagnostics','day0_all.csv'),('Week8 Diagnostics','week8_all.csv'),('V15 Totals','v15_all.csv'),('Actual Wagers','actual_ledger.csv'),('Actual Segment P&L','actual_segment_pnl.csv'),('Paper Signals','paper_ledger.csv'),('Paper Segment P&L','paper_segment_pnl.csv'),('Pregame Features','pregame_features.csv'),('Chronology Features','chronology_features.csv'),('V15 Features','v15_features.csv'),('Base Forecasts','base_forecasts.csv')]
 
 def read(path):
-    with Path(path).open(newline='',encoding='utf-8-sig') as f:
-        r=csv.DictReader(f); return r.fieldnames,list(r)
+    from .v11_text import read_csv    # frozen V11 CSVs may be cp1252 (em dash 0x97)
+    return read_csv(path)
 
 def value(k,v):
     if v is None or v=='': return None

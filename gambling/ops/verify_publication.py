@@ -36,7 +36,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PureWindowsPath
 from typing import Optional
 
-from gambling.ops import operational, run_identity
+from gambling.ops import RUN_STAMP, operational, run_identity
 
 VERSION = "gambling.ops.verify_publication/2"
 CASH_HINTS = ("cash", "4w", "ytd", "four_", "year_")
@@ -45,7 +45,8 @@ IMPORT_COLUMNS = ("nba_cash_import_id", "nfl_cash_import_id", "nhl_cash_import_i
 LINK_COLUMNS = ("nba_cash_link_run_id", "nfl_cash_link_run_id", "nhl_cash_link_run_id", "Cash link run",
                 "cash_link_run_id")
 # (workbook, CSV it must equal) per sport; NCAAFB publishes its combined workbook beside all.csv
-PAIRS = {"NCAAFB": ("betsheet_current.xlsx", "betsheet_all_current.csv")}
+PAIRS = {"NCAAFB": ("betsheet_current.xlsx", "betsheet_all_current.csv"),
+         "NHL": ("betsheet_pos_ev_current.xlsx", "betsheet_pos_ev_current.csv")}   # NHL publishes no all-rows workbook
 DEFAULT_PAIR = ("betsheet_all_current.xlsx", "betsheet_all_current.csv")
 
 
@@ -325,9 +326,10 @@ def verify(data_dir: Path, sport: str, *, drive_daily: Optional[Path] = None, no
         out["checks"]["receipt"] = "UNVERIFIABLE"
         out["unverifiable"].append("no cash receipt for this sport yet")
     else:
-        rid = receipt.get("run_folder")
-        if rid == "daily_betsheet":                  # older NCAAFB receipts stored the publish folder's name
-            rid = receipt.get("run_id") or rid
+        rid = run_identity(receipt.get("run_folder"))
+        if not RUN_STAMP.match(rid or "") and receipt.get("run_id"):
+            # older receipts stored a sub-folder's name (NCAAFB daily_betsheet, NHL scored, an NBA slate day)
+            rid = run_identity(receipt["run_id"]) or rid
         same_run = rid == out["published_run"]
         out["checks"]["receipt"] = "PASS" if same_run else "FAIL"
         if not same_run:

@@ -80,8 +80,8 @@ def qualification(r: dict) -> str:
 
 
 def read_rows(path: Path) -> list[dict]:
-    with open(path, newline="", encoding="utf-8-sig") as fh:
-        return list(csv.DictReader(fh))
+    from .v11_text import read_csv    # frozen V11 CSVs may be cp1252 (em dash 0x97)
+    return read_csv(path)[1]
 
 
 def build(rows: list[dict], *, previous: Optional[list[dict]] = None, pnl_current_to: Optional[str] = None,

@@ -1,5 +1,19 @@
 # Migration roadmap — reproducibility before automation
 
+## Production · first unattended runs on `a49a4a2` · December 29, 2026 (verified 23:10 CT)
+
+All scheduled tasks ran `runtime-main-20261228d`, which contains PR #206. The Tuesday import landed: accounts run 9, link run 10, weekly export `2026-12-29`, backup `db_backup_20261229T130703Z`. Every receipt today reads `CURRENT` / `MATCHED`, with 0 missing tickets and a 0¢ difference.
+
+- [x] **NFL** 7:30 (`20261229T133107Z`): exit 0, sealed (61 files intact). The pointer names the run. Publication check PASS on every layer, including mounted Drive.
+- [x] **NBA** 7:00 (`20261229T130617Z`) and 16:30 (`20261229T223010Z`): exit 0, sealed and intact; the morning relink happened (link run 10). The deployed check said FAIL "receipt is for run 2026-12-29". **Code fix (PR #210):** an NBA board writes its slate one folder below the run, and `run_identity` now resolves it. With the corrected check the 16:30 run passes every layer except Drive, which cannot be reached from the Linux shell; its workbook matches its CSV on 23 cash columns × 108 rows, with IDs 9/10 equal to the receipt.
+- [x] **NHL** 7:00 (`20261229T131321Z`): `scripts.nhl_certify_run` PASS. This is the first sealed, priced scheduled board, so 1 of the 3 certification runs. It finished `COMPLETE_DELIVERY_RETRYABLE` because the V11 paper archive step hit `FileNotFoundError`.
+- [ ] **NHL** 16:30 (`20261229T223134Z`): FAILED, unsealed. V11 scored the slate, but `run_paste` read its cp1252 output (an em dash, byte 0x97) as UTF-8. **Code fix (PR #210):** `gambling/betsheets/nhl/v11_text.py` reads frozen V11 CSVs as UTF-8, then cp1252, strictly; the frozen runtime is unchanged.
+- [ ] **NHL:** the receipt `run_folder` named `scored`; `run_identity` now resolves `<run>/capture/scored`. The positive-EV workbook is now compared with its CSV. The NHL sheets print no import or link-run columns, so their IDs stay `UNVERIFIABLE` (open item).
+- [ ] **NCAABB** 7:00 and 16:30 (`20261229T131459Z`, `20261229T223304Z`): its first scheduled runs; exit 0, sealed. The default history config was used (`cash: VERIFIED`, config `DEFAULT`). The published sheet still had **no cash columns**. **Code fix (PR #210):** the shared writer (`export._private_columns`) appended extra cash columns only for NBA, so the NCAABB fields were computed but never written.
+- [ ] **NCAAFB** 7:30: the log stops at "results fetch 2026-12-26 through 2026-12-28" (13:30:02Z, 402 bytes). No run, no receipt; the current copy is still 12/28 (33 h old). Needs the task's last result and whether the process is still running (owner).
+- [ ] **Drive:** all 10 checked mounted copies hash-equal the local ones, `operational_status` included. The cloud still holds 12/27–12/28 versions: Google Drive for desktop has uploaded nothing since 12/28 16:10Z (owner).
+- [ ] **Disk:** 4.3 GB free at 23:10 CT, down from 8.6 GB at 01:15 CT.
+
 ## Accounts · verification corrections after Codex review of `a49a4a2` · December 29, 2026
 
 - [x] Codex conditional acceptance: the reconciliation and calendar pass. Four P0 and three P1 publication-verification defects were found, and each is now covered by a regression test that fails on `a49a4a2` and passes here (72 targeted tests: 26 failed or errored before, 0 after).

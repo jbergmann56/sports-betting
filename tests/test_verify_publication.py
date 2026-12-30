@@ -60,7 +60,8 @@ class VerifyPublication(unittest.TestCase):
         self.tmp.cleanup()
 
     def publish(self, run):
-        return current_copy.publish(self.d / "daily", "NBA", run, wait=0)
+        # publication time pinned before NOW, so results never depend on the wall clock
+        return current_copy.publish(self.d / "daily", "NBA", run, wait=0, now_utc="2026-12-29T13:00:00+00:00")
 
     def test_consistent_publication_passes_every_layer(self):
         run = make_run(self.d)
@@ -324,3 +325,51 @@ class WindowsDefaultsStayOnWindows(unittest.TestCase):
                 self.assertEqual(list(Path(r"G:\My Drive\Analytics\Gambling").iterdir()), [])
             finally:
                 os.chdir(cwd)
+
+
+class FoundIn20261229Runs(unittest.TestCase):
+    """Defects seen in the first unattended runs on a49a4a2 (12/29)."""
+
+    def test_nba_board_slate_folder_and_nhl_scored_folder_resolve_to_their_run(self):
+        from gambling.ops import run_identity
+        self.assertEqual(run_identity(r"C:\x\data\daily\NBA\runs\2026-12-29\20261229T223010Z\2026-12-29"),
+                         "20261229T223010Z")
+        self.assertEqual(run_identity(r"data\daily\NHL\runs\2026-12-29\20261229T131321Z\capture\scored"),
+                         "20261229T131321Z")
+        self.assertEqual(run_identity(r"C:\x\data\daily\NFL\2026-W17\20261229T133107Z"), "20261229T133107Z")
+
+    def test_receipt_stored_with_the_slate_folder_name_matches_its_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            run = make_run(d, "20261229T223010Z")
+            with mock.patch.dict(os.environ, {"GAMBLING_DRIVE_DAILY": str(d / "none")}):
+                current_copy.publish(d / "daily", "NBA", run, wait=0)
+            r_dir = d / "reports" / "cash_receipts" / "NBA"
+            r_dir.mkdir(parents=True)
+            (r_dir / "latest.json").write_text(json.dumps({"run_folder": "2026-12-29", "run_id": "20261229T223010Z",
+                                                           "accounts_import_id": 8, "accounts_link_run_id": 8}),
+                                               encoding="utf-8")
+            r = verify(d, "NBA", now=NOW)
+            self.assertEqual((r["checks"]["receipt"], r["receipt_run"]), ("PASS", "20261229T223010Z"))
+
+    def test_nhl_positive_ev_workbook_is_compared_with_its_csv(self):
+        from gambling.ops.verify_publication import PAIRS
+        self.assertEqual(PAIRS["NHL"], ("betsheet_pos_ev_current.xlsx", "betsheet_pos_ev_current.csv"))
+
+    def test_ncaabb_cash_columns_are_written_to_the_published_sheet(self):
+        from gambling.betsheets.export import write_csv, write_excel
+        from gambling.betsheets.ncaabb.verified_cash import CASH_FIELDS
+        from gambling.scoring.sheet import COLUMNS
+        row = {c: None for c in COLUMNS}
+        row.update(sport="NCAABB", four_bets=2, four_pnl=1.5, year_bets=None, year_pnl=None, cash_as_of="2026-12-29",
+                   cash_start="2026-09-20", history_note="Verified cash unavailable: no eligible original V4 row")
+        with tempfile.TemporaryDirectory() as d:
+            write_csv([row], Path(d) / "betsheet.csv")
+            header = (Path(d) / "betsheet.csv").read_text(encoding="utf-8").splitlines()[0].split(",")
+            self.assertEqual(header[-len(CASH_FIELDS):], list(CASH_FIELDS))
+            write_excel([row], Path(d) / "betsheet.xlsx")
+            from openpyxl import load_workbook
+            ws = load_workbook(Path(d) / "betsheet.xlsx", read_only=True).worksheets[0]
+            cells = [str(v) for r in ws.iter_rows(values_only=True, max_row=5) for v in r if v is not None]
+            self.assertIn("four_bets", cells)
+            self.assertIn("history_note", cells)

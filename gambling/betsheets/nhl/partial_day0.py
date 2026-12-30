@@ -12,8 +12,8 @@ MODEL = 'Day-0 Champion'
 
 
 def read(path):
-    with Path(path).open(newline='', encoding='utf-8-sig') as f:
-        return list(csv.DictReader(f))
+    from .v11_text import read_csv    # frozen V11 CSVs may be cp1252 (em dash 0x97)
+    return read_csv(path)[1]
 
 
 def load_frozen(root):

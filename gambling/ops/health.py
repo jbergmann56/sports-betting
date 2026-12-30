@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from gambling.ops import run_identity
+from gambling.ops import RUN_STAMP, run_identity
 
 VERSION = "gambling.ops.health/2"
 SPORTS = ("NBA", "NFL", "NHL", "NCAAFB", "NCAABB", "MLB")
@@ -97,9 +97,9 @@ def sport_health(data_dir: Path, sport: str, now: datetime) -> dict:
         exceptions.append("no current-copy pointer")
     elif (out.get("published_age_hours") or 0) > STALE_HOURS:
         exceptions.append(f"current copy is {out['published_age_hours']} h old")
-    receipt_run = receipt.get("run_folder") if receipt else None
-    if receipt_run == "daily_betsheet":            # older NCAAFB receipts stored the publish folder's name
-        receipt_run = receipt.get("run_id") or receipt_run
+    receipt_run = run_identity(receipt.get("run_folder")) if receipt else None
+    if receipt and not RUN_STAMP.match(receipt_run or "") and receipt.get("run_id"):
+        receipt_run = run_identity(receipt["run_id"]) or receipt_run   # older receipts stored a sub-folder's name
     if receipt:
         out["receipt_run"] = receipt_run
     if current and receipt and out.get("published_run") and receipt_run and out["published_run"] != receipt_run:

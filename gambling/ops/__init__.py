@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path, PureWindowsPath
 
 
@@ -28,14 +29,25 @@ def _windows() -> bool:
     return os.name == "nt"
 
 
+RUN_STAMP = re.compile(r"^\d{8}T\d{6}Z")
+SLATE_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SUBFOLDERS = ("daily_betsheet", "scored", "capture")
+
+
 def run_identity(path_text) -> str:
-    """The run a publication belongs to: the run folder's name, written on Windows or POSIX. NCAAFB publishes from
-    ``<run>/daily_betsheet``, so that folder resolves to its parent run (also for older records that stored
-    ``daily_betsheet``, when the full path is known)."""
+    """The run a publication belongs to: the run folder's name, written on Windows or POSIX.
+
+    Sheets are written below the run folder in some sports, and those sub-folders resolve to their run:
+    NCAAFB ``<run>/daily_betsheet``; NHL ``<run>/capture/scored``; an NBA board's slate folder ``<run>/<YYYY-MM-DD>``.
+    A path's last ``<stamp>`` folder (``YYYYMMDDTHHMMSSZ...``) wins when present."""
     t = str(path_text or "")
     if not t:
         return ""
     p = PureWindowsPath(t) if "\\" in t else Path(t)
-    if p.name == "daily_betsheet":
+    parts = [x for x in p.parts if x not in ("\\", "/")]
+    for name in reversed(parts):
+        if RUN_STAMP.match(name):
+            return name
+    while p.name in SUBFOLDERS or (SLATE_DAY.match(p.name) and RUN_STAMP.match(p.parent.name)):
         p = p.parent
     return p.name
