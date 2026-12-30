@@ -1,0 +1,1076 @@
+forecast_index0,game_key,test_year,side,team_line,source_indexes0,outcome_tier,selected_price,opponent_price,archived_probability,market_no_vig_decisive,repaired_outcome
+0,2021|9|South Florida|East Carolina,2021,Away,9.5,857,stored_original_scores,-110.0,-110.0,0.5232561113284321,0.5,0
+1,2021|9|Troy|Coastal Carolina,2021,Away,19.0,858,stored_original_scores,-110.0,-110.0,0.56359679867866,0.5,1
+2,2021|9|Navy|Tulsa,2021,Away,10.0,859,stored_original_scores,-110.0,-110.0,0.567298354789025,0.5,1
+3,2021|9|Nevada-Las Vegas|Nevada,2021,Away,20.5,860,stored_original_scores,-110.0,-110.0,0.5574506534871669,0.5,0
+4,2021|9|Fresno State|San Diego State,2021,Away,1.0,861,stored_original_scores,-115.0,-105.0,0.5197208642776935,0.5108342361863488,1
+5,2021|9|Washington|Stanford,2021,Home,-2.5,862,stored_original_scores,-110.0,-110.0,0.5044170111836839,0.5,0
+6,2021|9|Bowling Green|Buffalo,2021,Away,13.5,863,stored_original_scores,-105.0,-115.0,0.5669147773994553,0.4891657638136511,1
+7,2021|9|UCF|Temple,2021,Home,10.5,864,stored_original_scores,-110.0,-110.0,0.5529264816547197,0.5,0
+8,2021|9|Cincinnati|Tulane,2021,Home,24.5,865,stored_original_scores,-110.0,-110.0,0.5347777403114755,0.5,1
+9,2021|9|Indiana|Maryland,2021,Away,4.0,866,stored_original_scores,-105.0,-115.0,0.4949895928778899,0.4891657638136511,1
+10,2021|9|Iowa|Wisconsin,2021,Away,3.5,867,stored_original_scores,-115.0,-105.0,0.5932047337834865,0.5108342361863488,0
+11,2021|9|Massachusetts|Liberty,2021,Away,36.0,868,stored_original_scores,-110.0,-110.0,0.562325902874918,0.5,0
+12,2021|9|Miami (FL)|Pitt,2021,Away,10.0,869,stored_original_scores,-115.0,-105.0,0.5299463905558929,0.5108342361863488,1
+13,2021|9|Michigan|Michigan State,2021,Away,-4.5,870,stored_original_scores,-105.0,-115.0,0.5397988227538008,0.4891657638136511,0
+14,2021|9|Rutgers|Illinois,2021,Away,-1.5,871,stored_original_scores,-110.0,-110.0,0.5669764287447691,0.5,1
+15,2021|9|Texas State|Louisiana,2021,Away,20.5,872,stored_original_scores,-105.0,-115.0,0.5376953658020184,0.4891657638136511,0
+16,2021|9|Texas|Baylor,2021,Away,2.5,873,stored_original_scores,-110.0,-110.0,0.6128308152312871,0.5,0
+17,2021|9|Virginia Tech|Georgia Tech,2021,Away,4.0,874,stored_original_scores,-110.0,-110.0,0.5403852560833112,0.5,1
+18,2021|9|Iowa State|West Virginia,2021,Home,7.0,875,stored_original_scores,-110.0,-110.0,0.5453250875494928,0.5,1
+19,2021|9|North Texas|Rice,2021,Away,2.5,876,stored_original_scores,-105.0,-115.0,0.5441212047182592,0.4891657638136511,1
+20,2021|9|Hawaii|Utah State,2021,Away,5.5,877,stored_original_scores,-110.0,-110.0,0.5449507093608487,0.5,0
+21,2021|9|Missouri|Vanderbilt,2021,Away,-16.0,878,stored_original_scores,-105.0,-115.0,0.5033826125319325,0.4891657638136511,0
+22,2021|9|Washington State|Arizona State,2021,Away,15.0,879,stored_original_scores,-110.0,-110.0,0.5027416195626816,0.5,1
+23,2021|9|Boston College|Syracuse,2021,Away,5.5,880,stored_original_scores,-110.0,-110.0,0.5870225700368591,0.5,0
+24,2021|9|Colorado|Oregon,2021,Away,24.0,881,stored_original_scores,-110.0,-110.0,0.5617028084140053,0.5,0
+25,2021|9|Florida International|Marshall,2021,Away,21.5,882,stored_original_scores,-110.0,-110.0,0.5616672645806703,0.5,0
+27,2021|9|Georgia|Florida,2021,Home,14.5,884,stored_original_scores,-115.0,-105.0,0.5275869839627336,0.5108342361863488,0
+28,2021|9|Louisiana Tech|Old Dominion,2021,Away,-5.5,885,stored_original_scores,-115.0,-105.0,0.5341173038112529,0.5108342361863488,0
+29,2021|9|Minnesota|Northwestern,2021,Away,-7.5,886,stored_original_scores,-110.0,-110.0,0.5097142785739924,0.5,1
+30,2021|9|Purdue|Nebraska,2021,Away,7.5,887|888,stored_original_scores,-110.0,-110.0,0.5196114932446999,0.5,1
+32,2021|9|Southern Mississippi|Middle Tennessee State,2021,Away,13.5,889,stored_original_scores,-110.0,-110.0,0.5627466849042423,0.5,0
+33,2021|9|Texas Christian|Kansas State,2021,Away,3.5,890,stored_original_scores,-115.0,-105.0,0.5317793534445638,0.5108342361863488,0
+34,2021|9|Texas Tech|Oklahoma,2021,Away,20.0,891,stored_original_scores,-110.0,-110.0,0.584971319966002,0.5,0
+35,2021|9|Louisiana-Monroe|Appalachian State,2021,Away,27.5,892,stored_original_scores,-105.0,-115.0,0.5505977242303882,0.4891657638136511,0
+36,2021|9|Charlotte|Western Kentucky,2021,Away,18.0,893,stored_original_scores,-110.0,-110.0,0.591513213140956,0.5,0
+37,2021|9|Duke|Wake Forest,2021,Away,16.5,894,stored_original_scores,-110.0,-110.0,0.5651432698689903,0.5,0
+38,2021|9|Wyoming|San Jose State,2021,Away,3.0,895,stored_original_scores,-110.0,-110.0,0.5490352719820286,0.5,0
+39,2021|9|Arkansas State|South Alabama,2021,Home,-9.5,896,stored_original_scores,-110.0,-110.0,0.500605642913029,0.5,1
+40,2021|9|Georgia State|Georgia Southern,2021,Home,5.0,897,stored_original_scores,-110.0,-110.0,0.5444642504175383,0.5,0
+41,2021|9|UTEP|Florida Atlantic,2021,Away,12.0,898,stored_original_scores,-110.0,-110.0,0.5186299144183967,0.5,1
+42,2021|9|Arizona|USC,2021,Away,21.0,899,stored_original_scores,-110.0,-110.0,0.5496751609296423,0.5,1
+43,2021|9|Boise State|Colorado State,2021,Away,-2.5,900,stored_original_scores,-115.0,-105.0,0.5431259164793479,0.5108342361863488,1
+44,2021|9|Kansas|Oklahoma State,2021,Away,30.5,901,stored_original_scores,-110.0,-110.0,0.5746273873032554,0.5,0
+45,2021|9|Kentucky|Mississippi State,2021,Away,-1.0,902,stored_original_scores,-115.0,-105.0,0.5125361006924772,0.5108342361863488,0
+46,2021|9|Ole Miss|Auburn,2021,Away,3.0,903,stored_original_scores,-115.0,-105.0,0.5293703219292635,0.5108342361863488,0
+47,2021|9|Oregon State|California,2021,Away,-1.5,904,stored_original_scores,-110.0,-110.0,0.5706271330002034,0.5,0
+48,2021|9|SMU|Houston,2021,Away,0.0,905,stored_original_scores,-110.0,-110.0,0.5479294341326961,0.5,0
+49,2021|9|Louisville|North Carolina State,2021,Home,-7.0,906,stored_original_scores,100.0,-120.0,0.4886588456026295,0.4782608695652174,1
+50,2021|9|North Carolina|Notre Dame,2021,Away,3.5,907,stored_original_scores,-110.0,-110.0,0.5532757973012067,0.5,0
+51,2021|9|Penn State|Ohio State,2021,Away,18.5,908,stored_original_scores,-105.0,-115.0,0.594630944198706,0.4891657638136511,1
+52,2021|9|UCLA|Utah,2021,Away,6.5,909,stored_original_scores,-110.0,-110.0,0.5870152805462037,0.5,0
+53,2021|10|Georgia State|Louisiana,2021,Away,13.5,910,stored_original_scores,-110.0,-110.0,0.5694372476686609,0.5,1
+54,2021|10|Virginia Tech|Boston COllege,2021,Home,3.0,911,stored_original_scores,-110.0,-110.0,0.5426572052452754,0.5,1
+55,2021|10|Utah|Stanford,2021,Home,7.5,912,stored_original_scores,-105.0,-115.0,0.5320147418360883,0.4891657638136511,0
+56,2021|10|Army|Air Force,2021,Away,2.5,913,stored_original_scores,-105.0,-115.0,0.5102847028776749,0.4891657638136511,1
+57,2021|10|Illinois|Minnesota,2021,Away,14.5,914,stored_original_scores,-110.0,-110.0,0.569950927787367,0.5,1
+58,2021|10|Kansas State|Kansas,2021,Home,24.0,915,stored_original_scores,-110.0,-110.0,0.5036600422459101,0.5,0
+59,2021|10|Liberty|Ole Miss,2021,Away,9.5,916,stored_original_scores,-110.0,-110.0,0.5665842493988007,0.5,0
+60,2021|10|Louisiana Tech|UAB,2021,Away,13.5,917,stored_original_scores,-115.0,-105.0,0.5608912320610764,0.5108342361863488,0
+61,2021|10|Missouri|Georgia,2021,Away,39.0,918,stored_original_scores,-110.0,-110.0,0.6127386359662138,0.5,1
+62,2021|10|Ohio State|Nebraska,2021,Home,15.0,919,stored_original_scores,-110.0,-110.0,0.521345020741192,0.5,1
+63,2021|10|Pitt|Duke,2021,Home,21.0,920,stored_original_scores,-105.0,-115.0,0.528009119078813,0.4891657638136511,0
+64,2021|10|SMU|Memphis,2021,Away,-4.5,921,stored_original_scores,-110.0,-110.0,0.5387455674052172,0.5,0
+65,2021|10|Wake Forest|North Carolina,2021,Away,2.5,922,stored_original_scores,-105.0,-115.0,0.5302288225952183,0.4891657638136511,0
+66,2021|10|Georgia Tech|Miami (FL),2021,Away,10.5,923,stored_original_scores,-110.0,-110.0,0.5900484183216453,0.5,1
+67,2021|10|Appalachian State|Arkansas State,2021,Home,21.0,924,stored_original_scores,-105.0,-115.0,0.4975135193277428,0.4891657638136511,0
+68,2021|10|California|Arizona,2021,Home,12.0,925,stored_original_scores,-110.0,-110.0,0.5532232601858339,0.5,1
+69,2021|10|North Texas|Southern Mississippi,2021,Home,4.5,926,stored_original_scores,-105.0,-115.0,0.4914316183668894,0.4891657638136511,0
+70,2021|10|Temple|East Carolina,2021,Away,16.0,927,stored_original_scores,-110.0,-110.0,0.6017225923147023,0.5,0
+71,2021|10|Louisiana-Monroe|Texas State,2021,Home,-3.5,928,stored_original_scores,-110.0,-110.0,0.5055990188447113,0.5,1
+72,2021|10|Auburn|Texas A&M,2021,Away,5.0,929,stored_original_scores,-110.0,-110.0,0.5235468439239684,0.5,0
+73,2021|10|Baylor|Texas Christian,2021,Home,7.0,930,stored_original_scores,-115.0,-105.0,0.5555261930277784,0.5108342361863488,1
+74,2021|10|Colorado State|Wyoming,2021,Home,3.5,931,stored_original_scores,-115.0,-105.0,0.5497469367657177,0.5108342361863488,1
+75,2021|10|Michigan State|Purdue,2021,Away,-3.0,932,stored_original_scores,-110.0,-110.0,0.5500160569538649,0.5,0
+76,2021|10|Middle Tennessee State|Western Kentucky,2021,Away,16.5,933,stored_original_scores,-105.0,-115.0,0.5687987309665525,0.4891657638136511,0
+77,2021|10|Navy|Notre Dame,2021,Away,21.0,934,stored_original_scores,-110.0,-110.0,0.5667612881414638,0.5,0
+78,2021|10|Oklahoma State|West Virginia,2021,Away,-3.5,935,stored_original_scores,-110.0,-110.0,0.5390976052064838,0.5,1
+79,2021|10|Penn State|Maryland,2021,Away,-10.0,936,stored_original_scores,-110.0,-110.0,0.520028769976982,0.5,1
+80,2021|10|Rice|Charlotte,2021,Away,6.0,937,stored_original_scores,-105.0,-115.0,0.5096412844213628,0.4891657638136511,0
+81,2021|10|South Alabama|Troy,2021,Away,4.0,938,stored_original_scores,-110.0,-110.0,0.5130723629759248,0.5,0
+82,2021|10|Tulsa|Cincinnati,2021,Away,22.5,939,stored_original_scores,-110.0,-110.0,0.5359262294138283,0.5,1
+83,2021|10|Wisconsin|Rutgers,2021,Home,13.0,940,stored_original_scores,-105.0,-115.0,0.5617325639257544,0.4891657638136511,0
+84,2021|10|Mississippi State|Arkansas,2021,Home,-4.5,941,stored_original_scores,-110.0,-110.0,0.5045570583536427,0.5,0
+85,2021|10|North Carolina State|Florida State,2021,Away,-2.5,942,stored_original_scores,-115.0,-105.0,0.5220889412840701,0.5108342361863488,1
+86,2021|10|Tulane|UCF,2021,Away,13.0,943,stored_original_scores,-110.0,-110.0,0.5617872419346416,0.5,1
+87,2021|10|Utah State|New Mexico State,2021,Home,18.5,944,stored_original_scores,-105.0,-115.0,0.5134579991062093,0.4891657638136511,0
+89,2021|10|Marshall|Florida Atlantic,2021,Away,-1.5,946,stored_original_scores,-110.0,-110.0,0.5117771212468127,0.5,1
+90,2021|10|Boise State|Fresno State,2021,Away,5.0,947,stored_original_scores,-105.0,-115.0,0.5635519492865515,0.4891657638136511,1
+91,2021|10|Iowa|Northwestern,2021,Away,-12.0,948,stored_original_scores,-115.0,-105.0,0.5553584689229534,0.5108342361863488,0
+92,2021|10|LSU|Alabama,2021,Away,28.5,949,stored_original_scores,-105.0,-115.0,0.5880418873604025,0.4891657638136511,1
+93,2021|10|Old Dominion|Florida International,2021,Away,-3.0,950,stored_original_scores,-110.0,-110.0,0.523567545057114,0.5,1
+94,2021|10|Oregon State|Colorado,2021,Home,10.5,951,stored_original_scores,-105.0,-115.0,0.4992888172580975,0.4891657638136511,1
+95,2021|10|Tennessee|Kentucky,2021,Away,1.0,952,stored_original_scores,-105.0,-115.0,0.5287066976066626,0.4891657638136511,1
+96,2021|10|Nevada-Las Vegas|New Mexico,2021,Away,2.0,953,stored_original_scores,-105.0,-115.0,0.5240946315902907,0.4891657638136511,1
+97,2021|10|Clemson|Louisville,2021,Away,-4.0,954,stored_original_scores,-110.0,-110.0,0.5342206582546905,0.5,1
+98,2021|10|Florida|South Carolina,2021,Home,18.0,955,stored_original_scores,-110.0,-110.0,0.5035418133502594,0.5,1
+99,2021|10|Houston|South Florida,2021,Home,13.0,956,stored_original_scores,-105.0,-115.0,0.5106652105926786,0.4891657638136511,1
+100,2021|10|Indiana|Michigan,2021,Away,20.0,957,stored_original_scores,-110.0,-110.0,0.5500193755818943,0.5,0
+101,2021|10|Oregon|Washington,2021,Away,-7.0,958,stored_original_scores,-110.0,-110.0,0.5205045768023004,0.5,1
+102,2021|10|Texas|Iowa State,2021,Away,6.5,959,stored_original_scores,-110.0,-110.0,0.5729623734828934,0.5,0
+103,2021|10|San Jose State|Nevada,2021,Away,10.0,960,stored_original_scores,-105.0,-115.0,0.5290352737227952,0.4891657638136511,1
+104,2021|10|UTSA|UTEP,2021,Home,11.5,961,stored_original_scores,-110.0,-110.0,0.5209100669097403,0.5,0
+105,2021|10|USC|Arizona State,2021,Away,8.5,962,stored_original_scores,-110.0,-110.0,0.5027409103518813,0.5,0
+107,2021|11|Akron|Western Michigan,2021,Away,25.5,964,stored_original_scores,-105.0,-115.0,0.5505159751888012,0.4891657638136511,1
+108,2021|11|Buffalo|Miami (OH),2021,Away,7.0,965,stored_original_scores,-105.0,-115.0,0.523172862572722,0.4891657638136511,0
+109,2021|11|Ohio|Eastern Michigan,2021,Away,6.5,966,stored_original_scores,-105.0,-115.0,0.5243614597612722,0.4891657638136511,1
+110,2021|11|Ball State|Northern Illinois,2021,Away,-2.5,967,stored_original_scores,-110.0,-110.0,0.5166613912746121,0.5,0
+111,2021|11|Toledo|Bowling Green,2021,Home,10.0,968,stored_original_scores,-110.0,-110.0,0.5029634575944151,0.5,0
+112,2021|11|Kent State|Central Michigan,2021,Away,3.0,969,stored_original_scores,-115.0,-105.0,0.5327803400813087,0.5108342361863488,0
+113,2021|11|North Carolina|Pitt,2021,Away,6.5,970,stored_original_scores,-110.0,-110.0,0.5039231946099743,0.5,0
+114,2021|11|Cincinnati|South Florida,2021,Away,-23.5,971,stored_original_scores,-110.0,-110.0,0.5309032289125389,0.5,0
+115,2021|11|Wyoming|Boise State,2021,Away,14.0,972,stored_original_scores,-115.0,-105.0,0.5911206022341166,0.5108342361863488,1
+116,2021|11|East Carolina|Memphis,2021,Away,5.0,976,stored_original_scores,-110.0,-110.0,0.5113394791574009,0.5,1
+117,2021|11|Houston|Temple,2021,Home,24.5,977,stored_original_scores,-110.0,-110.0,0.5836009498076613,0.5,0
+118,2021|11|Syracuse|Louisville,2021,Away,3.0,986,stored_original_scores,-110.0,-110.0,0.5207003017296936,0.5,0
+119,2021|11|West Virginia|Kansas State,2021,Away,6.0,987,stored_original_scores,-110.0,-110.0,0.5361282571924118,0.5,0
+120,2021|11|Georgia State|Coastal Carolina,2021,Away,11.0,988,stored_original_scores,-110.0,-110.0,0.522169585129188,0.5,1
+121,2021|11|Utah|Arizona,2021,Away,-24.5,989,stored_original_scores,-110.0,-110.0,0.5036706168477739,0.5,0
+122,2021|11|Western Kentucky|Rice,2021,Home,19.0,990,stored_original_scores,-110.0,-110.0,0.5259696810968263,0.5,0
+123,2021|11|South Alabama|Appalachian State,2021,Away,22.0,991,stored_original_scores,-110.0,-110.0,0.6140192128159053,0.5,0
+124,2021|11|Georgia Southern|Texas State,2021,Away,2.0,992,stored_original_scores,-110.0,-110.0,0.5217471315885369,0.5,1
+125,2021|11|Boston College|Georgia Tech,2021,Away,1.0,993,stored_original_scores,-110.0,-110.0,0.5222366636248488,0.5,1
+126,2021|11|Charlotte|Louisiana Tech,2021,Away,7.0,994,stored_original_scores,-110.0,-110.0,0.5488449484536779,0.5,0
+127,2021|11|Duke|Virginia Tech,2021,Away,11.0,995,stored_original_scores,-105.0,-115.0,0.5471956036526737,0.4891657638136511,0
+128,2021|11|Florida Atlantic|Old Dominion,2021,Away,-7.0,996,stored_original_scores,-105.0,-115.0,0.5321483725106219,0.4891657638136511,0
+129,2021|11|Florida International|Middle Tennessee State,2021,Away,10.0,997,stored_original_scores,-105.0,-115.0,0.5599867529819134,0.4891657638136511,0
+130,2021|11|Georgia|Tennessee,2021,Home,20.0,998,stored_original_scores,-110.0,-110.0,0.5212780633230276,0.5,0
+131,2021|11|Iowa State|Texas Tech,2021,Home,10.5,999,stored_original_scores,-110.0,-110.0,0.52537913335806,0.5,1
+132,2021|11|Miami (FL)|Florida State,2021,Home,3.0,1000,stored_original_scores,-115.0,-105.0,0.5122912472659953,0.5108342361863488,1
+133,2021|11|Minnesota|Iowa,2021,Away,4.0,1001,stored_original_scores,-105.0,-115.0,0.4974142142655941,0.4891657638136511,0
+134,2021|11|Purdue|Ohio State,2021,Away,20.5,1002,stored_original_scores,-110.0,-110.0,0.5631142228854017,0.5,0
+135,2021|11|Southern Mississippi|UTSA,2021,Away,33.0,1003,stored_original_scores,-110.0,-110.0,0.6302734265868866,0.5,1
+136,2021|11|UAB|Marshall,2021,Away,4.5,1004,stored_original_scores,-105.0,-115.0,0.5757768057350958,0.4891657638136511,1
+137,2021|11|Louisiana|Troy,2021,Away,-6.5,1005,stored_original_scores,-110.0,-110.0,0.5171396512348854,0.5,1
+138,2021|11|Hawaii|Nevada-Las Vegas,2021,Away,-3.5,1006,stored_original_scores,-110.0,-110.0,0.5264902465201923,0.5,0
+139,2021|11|Maryland|Michigan State,2021,Away,12.0,1007,stored_original_scores,-110.0,-110.0,0.5463149233070567,0.5,0
+140,2021|11|South Carolina|Missouri,2021,Away,-1.5,1008,stored_original_scores,-110.0,-110.0,0.5092523599698516,0.5,0
+141,2021|11|UTEP|North Texas,2021,Away,-1.0,1009,stored_original_scores,-110.0,-110.0,0.5611414243113975,0.5,0
+142,2021|11|Tulsa|Tulane,2021,Away,-3.0,1010,stored_original_scores,-105.0,-115.0,0.5027599444059131,0.4891657638136511,1
+143,2021|11|Arkansas State|Louisiana-Monroe,2021,Away,3.0,1011,stored_original_scores,-105.0,-115.0,0.5094355613151198,0.4891657638136511,1
+144,2021|11|Stanford|Oregon State,2021,Away,13.0,1012,stored_original_scores,-115.0,-105.0,0.5452981831842955,0.5108342361863488,0
+145,2021|11|Air Force|Colorado State,2021,Away,-2.5,1013,stored_original_scores,-115.0,-105.0,0.5195768354138559,0.5108342361863488,1
+146,2021|11|Arizona State|Washington,2021,Away,-6.0,1014,stored_original_scores,-105.0,-115.0,0.5274334522812302,0.4891657638136511,0
+147,2021|11|Kentucky|Vanderbilt,2021,Home,21.5,1015,stored_original_scores,-105.0,-115.0,0.5022990547928112,0.4891657638136511,1
+148,2021|11|New Mexico|Fresno State,2021,Away,24.5,1016,stored_original_scores,-110.0,-110.0,0.5579546167097171,0.5,0
+149,2021|11|Texas A&M|Ole Miss,2021,Home,2.5,1017,stored_original_scores,-105.0,-115.0,0.5129789331824849,0.4891657638136511,1
+151,2021|11|Kansas|Texas,2021,Away,31.0,1019,stored_original_scores,-110.0,-110.0,0.5386554306751118,0.5,1
+152,2021|11|North Carolina State|Wake Forest,2021,Away,2.0,1020,stored_original_scores,-115.0,-105.0,0.5204946486627829,0.5108342361863488,0
+153,2021|11|Notre Dame|Virginia,2021,Home,7.5,1021,stored_original_scores,-105.0,-115.0,0.4987019800901053,0.4891657638136511,0
+154,2021|11|Texas Christian|Oklahoma State,2021,Away,12.0,1022,stored_original_scores,-110.0,-110.0,0.5623286761627396,0.5,0
+155,2021|11|Colorado|UCLA,2021,Away,18.0,1023,stored_original_scores,-110.0,-110.0,0.5467248208331441,0.5,0
+156,2021|11|Nevada|San Diego State,2021,Away,3.0,1024,stored_original_scores,-115.0,-105.0,0.521927535082643,0.5108342361863488,1
+157,2021|11|Utah State|San Jose State,2021,Away,4.5,1025,stored_original_scores,-110.0,-110.0,0.5267564611089427,0.5,1
+158,2021|11|Washington State|Oregon,2021,Away,13.0,1026,stored_original_scores,-110.0,-110.0,0.5469989573264278,0.5,0
+159,2021|12|Toledo|Ohio,2021,Away,-7.0,1027,stored_original_scores,-110.0,-110.0,0.54692269077095,0.5,1
+160,2021|12|Western Michigan|Eastern Michigan,2021,Away,-5.0,1028,stored_original_scores,-115.0,-105.0,0.5214492932391463,0.5108342361863488,1
+161,2021|12|Bowling Green|Miami (OH),2021,Away,17.0,1029,stored_original_scores,-110.0,-110.0,0.5557674983046113,0.5,0
+162,2021|12|Northern Illinois|Buffalo,2021,Away,1.5,1030,stored_original_scores,-110.0,-110.0,0.5194239116649506,0.5,1
+163,2021|12|Central Michigan|Ball State,2021,Home,1.5,1031,stored_original_scores,-110.0,-110.0,0.5136423792646587,0.5,0
+164,2021|12|Louisville|Duke,2021,Home,19.5,1032,stored_original_scores,-105.0,-115.0,0.536497642439319,0.4891657638136511,0
+165,2021|12|Southern Mississippi|Louisiana Tech,2021,Away,16.5,1033,stored_original_scores,-110.0,-110.0,0.5749798118581942,0.5,1
+166,2021|12|Memphis|Houston,2021,Away,2.0,1034,stored_original_scores,-110.0,-110.0,0.5238649860631565,0.5,0
+167,2021|12|Arizona|Washington State,2021,Away,14.0,1035,stored_original_scores,-110.0,-110.0,0.521130136562544,0.5,0
+168,2021|12|Air force|Nevada,2021,Away,9.5,1036,stored_original_scores,-110.0,-110.0,0.5561873619740564,0.5,1
+169,2021|12|San Diego State|Nevada-Las Vegas,2021,Away,-11.0,1037,stored_original_scores,-110.0,-110.0,0.531612072588061,0.5,0
+170,2021|12|Florida Atlantic|Western Kentucky,2021,Away,10.5,1038,stored_original_scores,-110.0,-110.0,0.5937125505409329,0.5,0
+171,2021|12|Florida State|Boston College,2021,Away,2.0,1039,stored_original_scores,-110.0,-110.0,0.5359531881313117,0.5,1
+172,2021|12|Iowa State|Oklahoma,2021,Away,3.5,1040,stored_original_scores,-110.0,-110.0,0.5291095874929135,0.5,0
+173,2021|12|Kent State|Akron,2021,Away,-13.5,1041,stored_original_scores,-110.0,-110.0,0.508229398217011,0.5,1
+174,2021|12|Massachusetts|Army,2021,Away,37.0,1042,stored_original_scores,-110.0,-110.0,0.6302793074677999,0.5,1
+175,2021|12|Michigan State|Ohio State,2021,Away,18.0,1043,stored_original_scores,-105.0,-115.0,0.5738909515441084,0.4891657638136511,0
+176,2021|12|New Mexico State|Kentucky,2021,Away,36.0,1044,stored_original_scores,-110.0,-110.0,0.5592582158815574,0.5,0
+177,2021|12|Purdue|Northwestern,2021,Home,11.0,1045,stored_original_scores,-110.0,-110.0,0.5159116280504227,0.5,0
+178,2021|12|Rutgers|Penn State,2021,Away,18.0,1046,stored_original_scores,-105.0,-115.0,0.554160798592715,0.4891657638136511,0
+179,2021|12|South Florida|Tulane,2021,Away,5.5,1047,stored_original_scores,-110.0,-110.0,0.544803721735787,0.5,0
+180,2021|12|Texas|West Virginia,2021,Away,3.0,1048,stored_original_scores,-120.0,100.0,0.5622196097869702,0.5217391304347826,0
+181,2021|12|Wake Forest|Clemson,2021,Away,4.0,1049,stored_original_scores,-110.0,-110.0,0.5471575457610588,0.5,0
+182,2021|12|Texas State|Coastal Carolina,2021,Away,24.0,1050,stored_original_scores,-110.0,-110.0,0.5545571735202143,0.5,1
+183,2021|12|Arkansas State|Georgia State,2021,Away,16.5,1051,stored_original_scores,-110.0,-110.0,0.5543733573080257,0.5,1
+184,2021|12|Illinois|Iowa,2021,Away,12.5,1052,stored_original_scores,-110.0,-110.0,0.5193834146433352,0.5,1
+185,2021|12|Georgia Tech|Notre Dame,2021,Away,17.5,1053,stored_original_scores,-110.0,-110.0,0.5887840355233939,0.5,0
+186,2021|12|Washington|Colorado,2021,Home,6.5,1054,stored_original_scores,-105.0,-115.0,0.4961105111452654,0.4891657638136511,1
+187,2021|12|Appalachian State|Troy,2021,Home,10.0,1055,stored_original_scores,-115.0,-105.0,0.5159301392868074,0.5108342361863488,0
+188,2021|12|Arkansas|Alabama,2021,Away,21.0,1056,stored_original_scores,-115.0,-105.0,0.5437414777015478,0.5108342361863488,1
+189,2021|12|East Carolina|Navy,2021,Home,4.0,1057,stored_original_scores,-110.0,-110.0,0.5046984808400214,0.5,1
+190,2021|12|Marshall|Charlotte,2021,Home,14.5,1058,stored_original_scores,-110.0,-110.0,0.5397086250230937,0.5,0
+191,2021|12|Michigan|Maryland,2021,Away,-15.5,1059,stored_original_scores,-110.0,-110.0,0.5052928144903098,0.5,1
+192,2021|12|Minnesota|Indiana,2021,Home,7.5,1060,stored_original_scores,-110.0,-110.0,0.5031508138605454,0.5,0
+193,2021|12|Nebraska|Wisconsin,2021,Away,10.0,1061,stored_original_scores,-110.0,-110.0,0.5763136324727522,0.5,1
+194,2021|12|Old Dominion|Middle Tennessee State,2021,Home,-4.0,1062,stored_original_scores,-105.0,-115.0,0.4903066289371436,0.4891657638136511,0
+195,2021|12|SMU|Cincinnati,2021,Away,10.0,1063,stored_original_scores,-110.0,-110.0,0.5245012987573072,0.5,0
+196,2021|12|UAB|UTSA,2021,Away,4.5,1064,stored_original_scores,-110.0,-110.0,0.5212740031814145,0.5,1
+197,2021|12|Virginia|Pitt,2021,Away,14.5,1065,stored_original_scores,-110.0,-110.0,0.5592409051547635,0.5,1
+198,2021|12|BYU|Georgia Southern,2021,Home,20.0,1066,stored_original_scores,-110.0,-110.0,0.527372133141244,0.5,1
+199,2021|12|Connecticut|UCF,2021,Away,30.5,1067,stored_original_scores,-110.0,-110.0,0.5696956208162427,0.5,0
+200,2021|12|Florida|Missouri,2021,Away,-9.0,1068,stored_original_scores,-105.0,-115.0,0.5656357622388292,0.4891657638136511,0
+201,2021|12|Kansas|Texas Christian,2021,Away,21.0,1069,stored_original_scores,-110.0,-110.0,0.5361663977115412,0.5,1
+202,2021|12|Rice|UTEP,2021,Away,9.0,1070,stored_original_scores,-105.0,-115.0,0.5358477146144948,0.4891657638136511,0
+203,2021|12|Syracuse|North Carolina State,2021,Away,11.5,1071,stored_original_scores,-110.0,-110.0,0.5650579960432446,0.5,0
+204,2021|12|Temple|Tulsa,2021,Away,22.0,1072,stored_original_scores,-110.0,-110.0,0.6013437488670645,0.5,0
+205,2021|12|UCLA|USC,2021,Away,-3.5,1073,stored_original_scores,-110.0,-110.0,0.5036241554463413,0.5,1
+206,2021|12|Louisiana|Liberty,2021,Away,4.5,1074,stored_original_scores,-115.0,-105.0,0.5155561506827911,0.5108342361863488,1
+207,2021|12|Baylor|Kansas State,2021,Away,1.0,1075,stored_original_scores,-115.0,-105.0,0.5446088614609176,0.5108342361863488,1
+208,2021|12|Auburn|South Carolina,2021,Away,-7.5,1076,stored_original_scores,-110.0,-110.0,0.5298955129528232,0.5,0
+209,2021|12|California|Stanford,2021,Home,2.0,1077,stored_original_scores,-110.0,-110.0,0.5149968655668535,0.5,0
+210,2021|12|North Texas|Florida International,2021,Home,10.5,1078,stored_original_scores,-110.0,-110.0,0.5469742350763711,0.5,0
+211,2021|12|Oregon|Utah,2021,Away,3.0,1079,stored_original_scores,-105.0,-115.0,0.5250880316296807,0.4891657638136511,0
+212,2021|12|South Alabama|Tennessee,2021,Away,28.0,1080,stored_original_scores,-110.0,-110.0,0.5790611326289017,0.5,0
+213,2021|12|Vanderbilt|Ole Miss,2021,Away,36.0,1081,stored_original_scores,-110.0,-110.0,0.5817992927306185,0.5,1
+214,2021|12|Virginia Tech|Miami (FL),2021,Away,7.5,1082,stored_original_scores,-110.0,-110.0,0.5386860338499729,0.5,0
+215,2021|12|Oklahoma State|Texas Tech,2021,Home,10.0,1083,stored_original_scores,-110.0,-110.0,0.5177547793306345,0.5,0
+216,2021|12|Wyoming|Utah State,2021,Away,5.5,1084,stored_original_scores,-110.0,-110.0,0.5519608101984679,0.5,1
+217,2021|12|New Mexico|Boise State,2021,Away,27.0,1085,stored_original_scores,-110.0,-110.0,0.5983323835529867,0.5,0
+218,2021|12|Louisiana-Monroe|LSU,2021,Away,29.0,1086,stored_original_scores,-110.0,-110.0,0.6033955242338848,0.5,1
+219,2021|12|Arizona State|Oregon State,2021,Away,-3.0,1087,stored_original_scores,-110.0,-110.0,0.5059828587055484,0.5,0
+220,2021|12|Colorado State|Hawaii,2021,Away,-3.0,1088,stored_original_scores,-105.0,-115.0,0.5185322840273588,0.4891657638136511,0
+221,2021|13|Buffalo|Ball State,2021,Away,6.5,1089,stored_original_scores,-110.0,-110.0,0.5271249405942792,0.5,0
+222,2021|13|Western Michigan|Northern Illinois,2021,Away,-6.0,1090,stored_original_scores,-105.0,-115.0,0.5188007475289461,0.4891657638136511,1
+223,2021|13|Fresno State|San Jose State,2021,Home,7.0,1091,stored_original_scores,-105.0,-115.0,0.4901021174117461,0.4891657638136511,0
+224,2021|13|Ole Miss|Mississippi State,2021,Away,2.5,1092,stored_original_scores,-110.0,-110.0,0.5298462098751686,0.5,1
+225,2021|13|Boise State|San Diego State,2021,Away,-3.0,1093,stored_original_scores,-110.0,-110.0,0.5026042444971818,0.5,0
+226,2021|13|Eastern Michigan|Central Michigan,2021,Away,8.5,1094,stored_original_scores,-115.0,-105.0,0.5894247967357668,0.5108342361863488,0
+227,2021|13|Kansas State|Texas,2021,Home,-3.0,1095,stored_original_scores,-105.0,-115.0,0.5111329788234478,0.4891657638136511,1
+228,2021|13|Ohio|Bowling Green,2021,Home,6.5,1096,stored_original_scores,-110.0,-110.0,0.5459597400172846,0.5,1
+229,2021|13|Utah State|New Mexico,2021,Home,17.0,1097,stored_original_scores,-110.0,-110.0,0.5103072908261388,0.5,0
+230,2021|13|Iowa|Nebraska,2021,Away,3.5,1098,stored_original_scores,-115.0,-105.0,0.5334986673756835,0.5108342361863488,1
+231,2021|13|UTEP|UAB,2021,Away,13.5,1099,stored_original_scores,-105.0,-115.0,0.5655491581855584,0.4891657638136511,0
+232,2021|13|Cincinnati|East Carolina,2021,Away,-14.0,1100,stored_original_scores,-110.0,-110.0,0.5155115742415972,0.5,1
+233,2021|13|Coastal Carolina|South Alabama,2021,Home,15.0,1101,stored_original_scores,-110.0,-110.0,0.510522530940408,0.5,1
+234,2021|13|Missouri|Arkansas,2021,Away,14.5,1102,stored_original_scores,-110.0,-110.0,0.5203100151126547,0.5,0
+235,2021|13|South Florida|UCF,2021,Away,17.5,1103,stored_original_scores,-110.0,-110.0,0.5520760493286629,0.5,1
+236,2021|13|Nevada-Las Vegas|Air Force,2021,Away,18.0,1104,stored_original_scores,-115.0,-105.0,0.521741698376222,0.5108342361863488,0
+237,2021|13|Colorado|Utah,2021,Away,24.0,1105,stored_original_scores,-115.0,-105.0,0.5630719689982031,0.5108342361863488,1
+238,2021|13|Texas Christian|Iowa State,2021,Away,15.0,1106,stored_original_scores,-110.0,-110.0,0.5634802716266378,0.5,0
+239,2021|13|North Carolina|North Carolina State,2021,Away,6.5,1107,stored_original_scores,-115.0,-105.0,0.5490809192581622,0.5108342361863488,1
+240,2021|13|Washington State|Washington,2021,Away,-1.0,1108,stored_original_scores,-110.0,-110.0,0.5226726916548408,0.5,1
+241,2021|13|Akron|Toledo,2021,Away,29.0,1109,stored_original_scores,-115.0,-105.0,0.5802919036686643,0.5108342361863488,0
+242,2021|13|Army|Liberty,2021,Home,-3.5,1110,stored_original_scores,-105.0,-115.0,0.490524393658603,0.4891657638136511,0
+244,2021|13|Georgia|Georgia Tech,2021,Home,36.0,1112,stored_original_scores,-110.0,-110.0,0.5492414086976205,0.5,1
+245,2021|13|Houston|Connecticut,2021,Home,32.5,1113,stored_original_scores,-110.0,-110.0,0.5413787820100555,0.5,1
+246,2021|13|Maryland|Rutgers,2021,Away,-1.5,1114,stored_original_scores,-110.0,-110.0,0.51787088472132,0.5,1
+247,2021|13|Miami (OH)|Kent State,2021,Away,-1.5,1115,stored_original_scores,-105.0,-115.0,0.5239394542677743,0.4891657638136511,0
+248,2021|13|Navy|Temple,2021,Home,13.0,1116,stored_original_scores,-110.0,-110.0,0.5239064645112331,0.5,0
+249,2021|13|Ohio State|Michigan,2021,Home,7.5,1117,stored_original_scores,-105.0,-115.0,0.5153812125036006,0.4891657638136511,1
+250,2021|13|Texas Tech|Baylor,2021,Away,14.5,1118,stored_original_scores,-115.0,-105.0,0.5498554869903886,0.5108342361863488,1
+251,2021|13|Wake Forest|Boston College,2021,Away,-5.5,1119,stored_original_scores,-110.0,-110.0,0.5588486940837419,0.5,1
+252,2021|13|Miami (FL)|Duke,2021,Home,21.0,1120,stored_original_scores,-110.0,-110.0,0.537837474252717,0.5,0
+253,2021|13|Louisiana Tech|Rice,2021,Away,-4.0,1121,stored_original_scores,-110.0,-110.0,0.5147515334691142,0.5,0
+254,2021|13|Charlotte|Old Dominion,2021,Away,9.5,1122,stored_original_scores,-110.0,-110.0,0.5732661415970746,0.5,0
+255,2021|13|Texas State|Arkansas State,2021,Away,2.0,1123,stored_original_scores,-110.0,-110.0,0.5393682284523885,0.5,1
+256,2021|13|Troy|Georgia State,2021,Away,6.5,1124,stored_original_scores,-105.0,-115.0,0.5477545619256678,0.4891657638136511,0
+257,2021|13|UTSA|North Texas,2021,Away,-10.0,1125,stored_original_scores,-105.0,-115.0,0.5369813044393411,0.4891657638136511,0
+258,2021|13|Georgia Southern|Appalachian State,2021,Away,24.5,1126,stored_original_scores,-110.0,-110.0,0.5766906367664841,0.5,1
+259,2021|13|Florida International|Southern Mississippi,2021,Away,13.0,1127,stored_original_scores,-110.0,-110.0,0.5787227086632113,0.5,0
+260,2021|13|Hawaii|Wyoming,2021,Away,10.5,1128,stored_original_scores,-110.0,-110.0,0.5652403653310948,0.5,1
+261,2021|13|Massachusetts|New Mexico State,2021,Away,7.0,1129,stored_original_scores,-115.0,-105.0,0.5611236324106142,0.5108342361863488,0
+262,2021|13|Alabama|Auburn,2021,Home,20.5,1130,stored_original_scores,-110.0,-110.0,0.5246795777306263,0.5,1
+263,2021|13|Indiana|Purdue,2021,Away,15.0,1131,stored_original_scores,-105.0,-115.0,0.5745183732960317,0.4891657638136511,0
+264,2021|13|Northwestern|Illinois,2021,Away,6.5,1132,stored_original_scores,-110.0,-110.0,0.547166424088049,0.5,0
+265,2021|13|Oregon State|Oregon,2021,Away,7.0,1133,stored_original_scores,-115.0,-105.0,0.5231811722399635,0.5108342361863488,0
+266,2021|13|Penn State|Michigan State,2021,Home,4.0,1134,stored_original_scores,-105.0,-115.0,0.5216630327158938,0.4891657638136511,1
+267,2021|13|Western Kentucky|Marshall,2021,Away,1.5,1135,stored_original_scores,-110.0,-110.0,0.5176542217667963,0.5,1
+268,2021|13|Vanderbilt|Tennessee,2021,Away,31.5,1136,stored_original_scores,-110.0,-110.0,0.578847536281287,0.5,1
+269,2021|13|Virginia Tech|Virginia,2021,Away,7.0,1137,stored_original_scores,-115.0,-105.0,0.5348292894644726,0.5108342361863488,1
+270,2021|13|Arizona|Arizona State,2021,Away,20.0,1138,stored_original_scores,-110.0,-110.0,0.5343653387469781,0.5,0
+271,2021|13|Tulsa|SMU,2021,Home,-6.5,1139,stored_original_scores,-110.0,-110.0,0.5061084421621251,0.5,0
+272,2021|13|Louisiana-Monroe|Louisiana,2021,Away,21.5,1140,stored_original_scores,-110.0,-110.0,0.5993627315448986,0.5,1
+273,2021|13|Wisconsin|Minnesota,2021,Home,7.0,1141,stored_original_scores,-110.0,-110.0,0.5095180583043083,0.5,1
+274,2021|13|Middle Tennessee State|Florida Atlantic,2021,Away,3.5,1142,stored_original_scores,-105.0,-115.0,0.5035654738107942,0.4891657638136511,1
+275,2021|13|Texas A&M|LSU,2021,Away,-6.5,1143,stored_original_scores,-110.0,-110.0,0.5100664439675742,0.5,0
+276,2021|13|West Virginia|Kansas,2021,Away,-15.5,1144,stored_original_scores,-110.0,-110.0,0.525049954882383,0.5,0
+277,2021|13|Clemson|South Carolina,2021,Away,-11.0,1145,stored_original_scores,-115.0,-105.0,0.5119590760720294,0.5108342361863488,1
+278,2021|13|Kentucky|Louisville,2021,Away,3.0,1146,stored_original_scores,-115.0,-105.0,0.5526892145686275,0.5108342361863488,1
+279,2021|13|Oklahoma|Oklahoma State,2021,Away,4.5,1147,stored_original_scores,-110.0,-110.0,0.5658538733703667,0.5,1
+280,2021|13|Pitt|Syracuse,2021,Home,12.5,1148,stored_original_scores,-110.0,-110.0,0.5244263835606533,0.5,0
+281,2021|13|Tulane|Memphis,2021,Away,6.0,1149,stored_original_scores,-110.0,-110.0,0.5211591593133906,0.5,1
+282,2021|13|Notre Dame|Stanford,2021,Home,20.5,1150,stored_original_scores,-105.0,-115.0,0.5536464481049412,0.4891657638136511,0
+283,2021|13|Nevada|Colorado State,2021,Away,-4.0,1151,stored_original_scores,-105.0,-115.0,0.5057437950551393,0.4891657638136511,1
+284,2021|13|BYU|USC,2021,Home,7.0,1152,stored_original_scores,-110.0,-110.0,0.5038370249342841,0.5,1
+285,2021|13|California|UCLA,2021,Away,6.5,1153,stored_original_scores,-115.0,-105.0,0.5523579601152488,0.5108342361863488,0
+286,2021|14|Western Kentucky|UTSA,2021,Home,3.5,1154,stored_original_scores,-110.0,-110.0,0.5022926140142395,0.5,1
+287,2021|14|Oregon|Utah,2021,Away,2.5,1155,stored_original_scores,-110.0,-110.0,0.5451330603245517,0.5,0
+288,2021|14|Baylor|Oklahoma State,2021,Away,6.0,1156,stored_original_scores,-105.0,-115.0,0.5611455906993923,0.4891657638136511,1
+289,2021|14|Utah State|San Diego State,2021,Away,6.0,1157,stored_original_scores,-105.0,-115.0,0.5365581125830499,0.4891657638136511,1
+290,2021|14|Appalachian State|Louisiana,2021,Away,-3.0,1158,stored_original_scores,-110.0,-110.0,0.5229772223400132,0.5,0
+291,2021|14|Georgia|Alabama,2021,Home,6.5,1159,stored_original_scores,-105.0,-115.0,0.4961976537945914,0.4891657638136511,1
+292,2021|14|Houston|Cincinnati,2021,Away,10.5,1160,stored_original_scores,-110.0,-110.0,0.5283662867645512,0.5,0
+293,2021|14|Iowa|Michigan,2021,Away,12.5,1161,stored_original_scores,-110.0,-110.0,0.5425636468064527,0.5,0
+294,2021|14|Wake Forest|Pitt,2021,Away,3.5,1162,stored_original_scores,-110.0,-110.0,0.5582208939806235,0.5,0
+295,2021|14|USC|California,2021,Away,4.5,1163,stored_original_scores,-110.0,-110.0,0.5507794029989221,0.5,0
+296,2021|90|Navy|Army,2021,Away,7.0,1164|1202,stored_original_scores,-105.0,-115.0,0.5301183263155074,0.4891657638136511,1
+297,2021|90|Toledo|Middle Tennessee State,2021,Home,10.0,1165|1203,stored_original_scores,-110.0,-110.0,0.5051683793278612,0.5,1
+298,2021|90|Coastal Carolina|Northern Illinois,2021,Away,-10.5,1166|1204,stored_original_scores,-110.0,-110.0,0.5038199977695922,0.5,0
+299,2021|90|Appalachian State|Western Kentucky,2021,Away,1.0,1167|1205,stored_original_scores,-110.0,-110.0,0.5267480541760275,0.5,0
+300,2021|90|UTEP|Fresno State,2021,Away,12.5,1168|1206,stored_original_scores,-105.0,-115.0,0.5537191869065876,0.4891657638136511,1
+301,2021|90|UAB|BYU,2021,Away,6.0,1169|1207,stored_original_scores,-109.0,-111.0,0.5224456005094315,0.4978354041300489,1
+302,2021|90|Eastern Michigan|Liberty,2021,Away,10.0,1170|1208,stored_original_scores,-112.0,-108.0,0.5303308678553681,0.5043297540699688,0
+303,2021|90|Oregon State|Utah State,2021,Home,7.0,1171|1209,stored_original_scores,-111.0,-109.0,0.5036275499971186,0.5021645958699511,1
+304,2021|90|Marshall|Louisiana,2021,Away,4.0,1172|1210,stored_original_scores,-108.0,-112.0,0.5427849746102844,0.4956702459300312,0
+305,2021|90|Tulsa|Old Dominion,2021,Home,9.0,1173|1211,stored_original_scores,-110.0,-110.0,0.5093689209889606,0.5,0
+306,2021|90|Wyoming|Kent State,2021,Home,3.0,1174|1212,stored_original_scores,-105.0,-115.0,0.4993679431656944,0.4891657638136511,1
+307,2021|90|San Diego State|UTSA,2021,Away,-2.5,1175|1213,stored_original_scores,-110.0,-110.0,0.521803654031883,0.5,1
+308,2021|90|Missouri|Army,2021,Away,4.0,1176|1214,stored_original_scores,-110.0,-110.0,0.5028235965594913,0.5,1
+309,2021|90|Miami (OH)|North Texas,2021,Away,-2.5,1177|1215,stored_original_scores,-110.0,-110.0,0.5429003800465683,0.5,1
+310,2021|90|UCF|Florida,2021,Away,7.0,1178|1216,stored_original_scores,-110.0,-110.0,0.5041049767963971,0.5,1
+311,2021|90|Ball State|Georgia State,2021,Away,6.0,1179|1217,stored_original_scores,-110.0,-110.0,0.5584512063240871,0.5,0
+312,2021|90|Western Michigan|Nevada,2021,Away,-7.0,1180|1218,stored_original_scores,-105.0,-115.0,0.5175301841818778,0.4891657638136511,1
+313,2021|90|Houston|Auburn,2021,Home,-2.0,1181|1219,stored_original_scores,-110.0,-110.0,0.5097678054308694,0.5,0
+314,2021|90|Louisville|Air Force,2021,Home,1.5,1182|1220,stored_original_scores,-110.0,-110.0,0.5047997634032847,0.5,1
+315,2021|90|Texas Tech|Mississippi State,2021,Away,9.5,1183|1221,stored_original_scores,-103.0,-117.0,0.5398580010730469,0.48481627695110846,0
+316,2021|90|West Virginia|Minnesota,2021,Away,5.0,1184|1222,stored_original_scores,-110.0,-110.0,0.5309110161108722,0.5,0
+317,2021|90|Maryland|Virginia Tech,2021,Away,-3.5,1185|1223,stored_original_scores,-109.0,-111.0,0.5121412322334,0.4978354041300489,1
+318,2021|90|Iowa State|Clemson,2021,Away,1.5,1186|1224,stored_original_scores,-108.0,-112.0,0.5303791292147477,0.4956702459300312,0
+319,2021|90|Oregon|Oklahoma,2021,Away,4.5,1187|1225,stored_original_scores,-108.0,-112.0,0.5305324547643037,0.4956702459300312,0
+320,2021|90|South Carolina|North Carolina,2021,Away,9.0,1188|1226,stored_original_scores,-105.0,-115.0,0.5149937089038376,0.4891657638136511,0
+321,2021|90|Purdue|Tennessee,2021,Away,5.0,1189|1227,stored_original_scores,-106.0,-114.0,0.5287381570397544,0.49133599029630914,1
+322,2021|90|Pitt|Michigan State,2021,Away,2.5,1190|1228,stored_original_scores,-103.0,-117.0,0.503530223387173,0.48481627695110846,0
+323,2021|90|Arizona State|Wisconsin,2021,Away,6.0,1191|1229,stored_original_scores,-110.0,-110.0,0.5456532260706664,0.5,0
+324,2021|90|Rutgers|Wake Forest,2021,Away,15.0,1192|1230,stored_original_scores,-110.0,-110.0,0.5327780012664166,0.5,0
+325,2021|91|Cincinnati|Alabama,2021,Away,13.5,1193|1231,stored_original_scores,-105.0,-115.0,0.5337032010898158,0.4891657638136511,0
+326,2021|91|Georgia|Michigan,2021,Away,-7.5,1194|1232,stored_original_scores,-110.0,-110.0,0.5143161698051959,0.5,1
+327,2021|90|Arkansas|Penn State,2021,Away,1.0,1195|1233,stored_original_scores,-110.0,-110.0,0.5348478606344502,0.5,1
+329,2021|90|Oklahoma State|Notre Dame,2021,Away,2.0,1197|1235,stored_original_scores,-110.0,-110.0,0.5081212263459383,0.5,1
+330,2021|90|Utah|Ohio State,2021,Away,6.5,1198|1236,stored_original_scores,-110.0,-110.0,0.5373085859350646,0.5,1
+331,2021|90|Baylor|Ole Miss,2021,Away,1.0,1199|1237,stored_original_scores,-110.0,-110.0,0.5241648990438666,0.5,1
+332,2021|90|LSU|Kansas State,2021,Away,3.5,1200|1238,later_master,-105.0,-115.0,0.5341381580138673,0.4891657638136511,0
+333,2021|91|Georgia|Alabama,2021,Home,2.5,1201,later_master,-105.0,-115.0,0.5204679431823449,0.4891657638136511,0
+371,2022|9|Utah|Washington State,2022,Home,7.5,2095|2184,stored_original_scores,-110.0,-110.0,0.5024995321079283,0.5,1
+372,2022|9|Virginia Tech|North Carolina State,2022,Away,13.5,2096|2185,stored_original_scores,-110.0,-110.0,0.5224948324652028,0.5,1
+373,2022|9|Louisiana|Southern Mississippi,2022,Away,-2.5,2097|2186,stored_original_scores,-110.0,-110.0,0.5361500948596234,0.5,0
+374,2022|9|East Carolina|BYU,2022,Home,-3.0,2098|2187,stored_original_scores,-110.0,-110.0,0.5149586451614074,0.5,0
+375,2022|9|Louisiana Tech|Florida International,2022,Away,-6.0,2099|2188,stored_original_scores,-110.0,-110.0,0.5471497950692342,0.5,0
+376,2022|9|Ohio State|Penn State,2022,Home,16.0,2100,stored_original_scores,-110.0,-110.0,0.508069857106147,0.5,0
+377,2022|9|Arkansas|Auburn,2022,Away,-3.5,2101,stored_original_scores,-110.0,-110.0,0.503729914496697,0.5,1
+378,2022|9|Boston College|Connecticut,2022,Away,-7.5,2102,stored_original_scores,-110.0,-110.0,0.5109025922961431,0.5,0
+379,2022|9|Georgia Tech|Florida State,2022,Away,23.0,2103,stored_original_scores,-110.0,-110.0,0.5611068612969758,0.5,0
+380,2022|9|Miami (OH)|Akron,2022,Away,-8.0,2104,stored_original_scores,-110.0,-110.0,0.5199924251458375,0.5,1
+381,2022|9|Notre Dame|Syracuse,2022,Away,1.5,2105,stored_original_scores,-110.0,-110.0,0.5333126676661794,0.5,1
+382,2022|9|Oklahoma|Iowa State,2022,Away,-1.5,2106,stored_original_scores,-110.0,-110.0,0.509735348416938,0.5,1
+383,2022|9|South Florida|Houston,2022,Away,17.5,2107,stored_original_scores,-110.0,-110.0,0.5370886325720019,0.5,1
+384,2022|9|Texas Christian|West Virginia,2022,Away,-7.5,2108,stored_original_scores,-105.0,-115.0,0.489504865359141,0.4891657638136511,1
+385,2022|9|Toledo|Eastern Michigan,2022,Away,-6.5,2109,stored_original_scores,-110.0,-110.0,0.5042016359933338,0.5,0
+386,2022|9|Miami (FL)|Virginia,2022,Away,-3.0,2110,stored_original_scores,-110.0,-110.0,0.5368550959071133,0.5,0
+387,2022|9|Charlotte|Rice,2022,Away,15.5,2111,stored_original_scores,-110.0,-110.0,0.5206295907149187,0.5,1
+388,2022|9|Rutgers|Minnesota,2022,Away,14.0,2112,stored_original_scores,-120.0,100.0,0.5218130039781442,0.5217391304347826,0
+389,2022|9|Old Dominion|Georgia State,2022,Away,3.5,2113,stored_original_scores,-110.0,-110.0,0.5024926963213971,0.5,0
+390,2022|9|Cincinnati|UCF,2022,Away,1.5,2114,stored_original_scores,-110.0,-110.0,0.5007180195513098,0.5,0
+391,2022|9|Florida|Georgia,2022,Away,23.0,2115,stored_original_scores,-110.0,-110.0,0.5473514785735588,0.5,1
+392,2022|9|Illinois|Nebraska,2022,Away,-7.5,2116,stored_original_scores,-110.0,-110.0,0.5111125105250608,0.5,1
+393,2022|9|New Mexico State|Massachusetts,2022,Away,-1.5,2117,stored_original_scores,-105.0,-115.0,0.4958486872422286,0.4891657638136511,1
+394,2022|9|North Texas|Western Kentucky,2022,Away,10.0,2118,stored_original_scores,-110.0,-110.0,0.5378284366369579,0.5,1
+395,2022|9|Northwestern|Iowa,2022,Away,11.0,2119,stored_original_scores,-110.0,-110.0,0.5292285066249527,0.5,0
+396,2022|9|Oklahoma State|Kansas State,2022,Away,1.5,2120,stored_original_scores,-110.0,-110.0,0.5169077562944168,0.5,0
+397,2022|9|Oregon|California,2022,Home,17.0,2121,stored_original_scores,-110.0,-110.0,0.5252784521308687,0.5,0
+398,2022|9|SMU|Tulsa,2022,Away,-1.0,2122,stored_original_scores,-105.0,-115.0,0.5250170824966947,0.4891657638136511,1
+399,2022|9|Temple|Navy,2022,Away,14.5,2123,stored_original_scores,-110.0,-110.0,0.5429166395324915,0.5,1
+400,2022|9|Wake Forest|Louisville,2022,Away,-3.0,2124,stored_original_scores,-115.0,-105.0,0.5176361013389502,0.5108342361863488,0
+401,2022|9|Missouri|South Carolina,2022,Away,3.5,2125,stored_original_scores,-115.0,-105.0,0.5304537371790072,0.5108342361863488,1
+403,2022|9|Coastal Carolina|Marshall,2022,Away,2.5,2127,stored_original_scores,-110.0,-110.0,0.5470361938813837,0.5,1
+404,2022|9|Colorado State|Boise State,2022,Away,25.0,2128,stored_original_scores,-110.0,-110.0,0.5561668164812593,0.5,0
+405,2022|9|Kentucky|Tennessee,2022,Away,11.5,2129,stored_original_scores,-110.0,-110.0,0.5238941470529368,0.5,0
+406,2022|9|UAB|Florida Atlantic,2022,Away,-4.5,2130,stored_original_scores,-110.0,-110.0,0.5295727059345048,0.5,0
+407,2022|9|USC|Arizona,2022,Home,14.5,2131,stored_original_scores,-105.0,-115.0,0.496786788123926,0.4891657638136511,1
+408,2022|9|Arizona State|Colorado,2022,Away,-13.5,2132,stored_original_scores,-110.0,-110.0,0.5165334931450127,0.5,0
+409,2022|9|Baylor|Texas Tech,2022,Away,2.0,2133,stored_original_scores,-110.0,-110.0,0.5247192506578261,0.5,1
+410,2022|9|Michigan State|Michigan,2022,Away,22.5,2134,stored_original_scores,-110.0,-110.0,0.5604849550958486,0.5,1
+411,2022|9|Ole Miss|Texas A&M,2022,Away,-2.0,2135,stored_original_scores,-115.0,-105.0,0.5202572357061891,0.5108342361863488,1
+412,2022|9|Pitt|North Carolina,2022,Away,3.0,2136,stored_original_scores,-110.0,-110.0,0.5356504310736456,0.5,0
+413,2022|9|Middle Tennessee State|UTEP,2022,Away,2.5,2137,stored_original_scores,-105.0,-115.0,0.5437803857542757,0.4891657638136511,1
+414,2022|9|Nevada|San Jose State,2022,Away,24.5,2138,stored_original_scores,-110.0,-110.0,0.5415444644396049,0.5,1
+415,2022|9|San Diego State|Fresno State,2022,Away,10.0,2139,stored_original_scores,-110.0,-110.0,0.547050294957558,0.5,1
+416,2022|9|Stanford|UCLA,2022,Away,16.5,2140,stored_original_scores,-110.0,-110.0,0.5254115824049285,0.5,0
+417,2022|9|Wyoming|Hawaii,2022,Away,-11.5,2141,stored_original_scores,-110.0,-110.0,0.5226939633853223,0.5,0
+418,2022|9|Arkansas|Auburn,2022,Away,-3.5,2142,stored_original_scores,-110.0,-110.0,0.503654635329551,0.5,1
+419,2022|9|Boston College|Connecticut,2022,Away,-7.5,2143,stored_original_scores,-110.0,-110.0,0.5109346368865678,0.5,0
+420,2022|9|Georgia Tech|Florida State,2022,Away,23.0,2144,stored_original_scores,-110.0,-110.0,0.5615458462051285,0.5,0
+421,2022|9|Miami (OH)|Akron,2022,Away,-8.0,2145,stored_original_scores,-110.0,-110.0,0.5200675876033549,0.5,1
+422,2022|9|Notre Dame|Syracuse,2022,Away,1.5,2146,stored_original_scores,-110.0,-110.0,0.5335919359084573,0.5,1
+423,2022|9|Ohio State|Penn State,2022,Home,16.0,2147,stored_original_scores,-110.0,-110.0,0.5082301139082602,0.5,0
+424,2022|9|Oklahoma|Iowa State,2022,Away,-1.5,2148,stored_original_scores,-110.0,-110.0,0.5094100025153097,0.5,1
+425,2022|9|South Florida|Houston,2022,Away,17.5,2149,stored_original_scores,-110.0,-110.0,0.5368446579898645,0.5,1
+426,2022|9|Texas Christian|West Virginia,2022,Home,7.5,2150,stored_original_scores,-115.0,-105.0,0.5109597888626178,0.5108342361863488,0
+427,2022|9|Toledo|Eastern Michigan,2022,Away,-6.5,2151,stored_original_scores,-110.0,-110.0,0.5040333330461687,0.5,0
+428,2022|9|Miami (FL)|Virginia,2022,Away,-3.0,2152,stored_original_scores,-110.0,-110.0,0.5371611274907837,0.5,0
+429,2022|9|Charlotte|Rice,2022,Away,15.5,2153,stored_original_scores,-110.0,-110.0,0.5200966218079008,0.5,1
+430,2022|9|Rutgers|Minnesota,2022,Home,-14.0,2154,stored_original_scores,100.0,-120.0,0.4783581351509377,0.4782608695652174,1
+431,2022|9|Old Dominion|Georgia State,2022,Away,3.5,2155,stored_original_scores,-110.0,-110.0,0.5020118079363189,0.5,0
+432,2022|9|Cincinnati|UCF,2022,Away,1.5,2156,stored_original_scores,-110.0,-110.0,0.5001120308941629,0.5,0
+433,2022|9|Florida|Georgia,2022,Away,23.0,2157,stored_original_scores,-110.0,-110.0,0.5471798453615005,0.5,1
+434,2022|9|Illinois|Nebraska,2022,Away,-7.5,2158,stored_original_scores,-110.0,-110.0,0.5111205215328635,0.5,1
+435,2022|9|New Mexico State|Massachusetts,2022,Away,-1.5,2159,stored_original_scores,-105.0,-115.0,0.4953838547688449,0.4891657638136511,1
+436,2022|9|North Texas|Western Kentucky,2022,Away,10.0,2160,stored_original_scores,-110.0,-110.0,0.5377996906655919,0.5,1
+437,2022|9|Northwestern|Iowa,2022,Away,11.0,2161,stored_original_scores,-110.0,-110.0,0.5289840224162715,0.5,0
+438,2022|9|Oklahoma State|Kansas State,2022,Away,1.5,2162,stored_original_scores,-110.0,-110.0,0.5168196919192427,0.5,0
+439,2022|9|Oregon|California,2022,Home,17.0,2163,stored_original_scores,-110.0,-110.0,0.5257980659916426,0.5,0
+440,2022|9|SMU|Tulsa,2022,Away,-1.0,2164,stored_original_scores,-105.0,-115.0,0.5253177391123792,0.4891657638136511,1
+441,2022|9|Temple|Navy,2022,Away,14.5,2165,stored_original_scores,-110.0,-110.0,0.5427160293474871,0.5,1
+442,2022|9|Wake Forest|Louisville,2022,Away,-3.0,2166,stored_original_scores,-115.0,-105.0,0.5175111648992738,0.5108342361863488,0
+443,2022|9|Missouri|South Carolina,2022,Away,3.5,2167,stored_original_scores,-115.0,-105.0,0.530762012872478,0.5108342361863488,1
+445,2022|9|Coastal Carolina|Marshall,2022,Away,2.5,2169,stored_original_scores,-110.0,-110.0,0.5475763330190726,0.5,1
+446,2022|9|Colorado State|Boise State,2022,Away,25.0,2170,stored_original_scores,-110.0,-110.0,0.5562934341105295,0.5,0
+447,2022|9|Kentucky|Tennessee,2022,Away,11.5,2171,stored_original_scores,-110.0,-110.0,0.5238430254532818,0.5,0
+448,2022|9|UAB|Florida Atlantic,2022,Away,-4.5,2172,stored_original_scores,-110.0,-110.0,0.5297435655628473,0.5,0
+449,2022|9|USC|Arizona,2022,Home,14.5,2173,stored_original_scores,-105.0,-115.0,0.4967627442154119,0.4891657638136511,1
+450,2022|9|Arizona State|Colorado,2022,Away,-13.5,2174,stored_original_scores,-110.0,-110.0,0.5168377228033504,0.5,0
+451,2022|9|Baylor|Texas Tech,2022,Away,2.0,2175,stored_original_scores,-110.0,-110.0,0.5249479706192269,0.5,1
+452,2022|9|Michigan State|Michigan,2022,Away,22.5,2176,stored_original_scores,-110.0,-110.0,0.5607692517283693,0.5,1
+453,2022|9|Ole Miss|Texas A&M,2022,Away,-2.0,2177,stored_original_scores,-115.0,-105.0,0.5203212498829559,0.5108342361863488,1
+454,2022|9|Pitt|North Carolina,2022,Away,3.0,2178,stored_original_scores,-110.0,-110.0,0.5359295176870198,0.5,0
+455,2022|9|Middle Tennessee State|UTEP,2022,Away,2.5,2179,stored_original_scores,-105.0,-115.0,0.544241652217835,0.4891657638136511,1
+456,2022|9|Nevada|San Jose State,2022,Away,24.5,2180,stored_original_scores,-110.0,-110.0,0.5412053076996369,0.5,1
+457,2022|9|San Diego State|Fresno State,2022,Away,10.0,2181,stored_original_scores,-110.0,-110.0,0.5473839216756972,0.5,1
+458,2022|9|Stanford|UCLA,2022,Away,16.5,2182,stored_original_scores,-110.0,-110.0,0.5250918013460325,0.5,0
+459,2022|9|Wyoming|Hawaii,2022,Away,-12.0,2183,stored_original_scores,-110.0,-110.0,0.5224191588557623,0.5,0
+465,2022|10|Duke|Boston College,2022,Away,-10.5,2189|2243,stored_original_scores,-110.0,-110.0,0.5065476097087036,0.5,0
+466,2022|10|Massachusetts|Connecticut,2022,Away,15.5,2190|2244,stored_original_scores,-110.0,-110.0,0.5471625583288617,0.5,0
+467,2022|10|Oregon State|Washington,2022,Away,4.0,2191|2245,stored_original_scores,-105.0,-115.0,0.5029812355221595,0.4891657638136511,1
+468,2022|10|Air Force|Army,2022,Away,-7.0,2192|2246,stored_original_scores,-115.0,-105.0,0.5327262346106449,0.5108342361863488,0
+469,2022|10|Iowa|Purdue,2022,Home,-3.5,2193|2247,stored_original_scores,-105.0,-115.0,0.489864206952202,0.4891657638136511,0
+470,2022|10|Kentucky|Missouri,2022,Away,0.0,2194|2248,stored_original_scores,-110.0,-110.0,0.5081495388870387,0.5,1
+471,2022|10|North Carolina|Virginia,2022,Away,-7.0,2195|2249,stored_original_scores,-115.0,-105.0,0.5202621729445049,0.5108342361863488,0
+472,2022|10|Ohio State|Northwestern,2022,Home,38.0,2196|2250,stored_original_scores,-110.0,-110.0,0.5230704024607538,0.5,1
+473,2022|10|Florida|Texas A&M,2022,Away,2.5,2197|2251,stored_original_scores,-110.0,-110.0,0.5153618540360457,0.5,1
+474,2022|10|Maryland|Wisconsin,2022,Away,5.0,2198|2252,stored_original_scores,-110.0,-110.0,0.5366935592524751,0.5,0
+475,2022|10|Minnesota|Nebraska,2022,Away,-14.5,2199|2253,stored_original_scores,-110.0,-110.0,0.5181240352648848,0.5,0
+476,2022|10|Texas Tech|Texas Christian,2022,Away,8.0,2200|2254,stored_original_scores,-110.0,-110.0,0.5288869701905649,0.5,0
+477,2022|10|Tulane|Tulsa,2022,Away,-7.0,2201|2255,stored_original_scores,-110.0,-110.0,0.5113829388480364,0.5,1
+478,2022|10|Western Kentucky|Charlotte,2022,Home,15.0,2202|2256,stored_original_scores,-110.0,-110.0,0.5195768195250212,0.5,0
+479,2022|10|Georgia Tech|Virginia Tech,2022,Away,3.5,2203|2257,stored_original_scores,-115.0,-105.0,0.5391617009197244,0.5108342361863488,1
+480,2022|10|Marshall|Old Dominion,2022,Away,-3.5,2204|2258,stored_original_scores,-110.0,-110.0,0.5209111228454139,0.5,1
+481,2022|10|South Florida|Temple,2022,Away,-3.5,2205|2259,stored_original_scores,-105.0,-115.0,0.5036177776905798,0.4891657638136511,0
+482,2022|10|Baylor|Oklahoma,2022,Away,3.0,2206|2260,stored_original_scores,-105.0,-115.0,0.5271373943967824,0.4891657638136511,1
+483,2022|10|Georgia State|Southern Mississippi,2022,Away,2.5,2207|2261,stored_original_scores,-110.0,-110.0,0.5385170076195364,0.5,1
+484,2022|10|Middle Tennessee State|Louisiana Tech,2022,Away,-2.5,2208|2262,stored_original_scores,-110.0,-110.0,0.5149295883481553,0.5,0
+485,2022|10|UCF|Memphis,2022,Away,-3.0,2209|2263,stored_original_scores,-110.0,-110.0,0.5226274387353131,0.5,1
+486,2022|10|Michigan State|Illinois,2022,Away,16.0,2210|2264,stored_original_scores,-110.0,-110.0,0.541642436481847,0.5,1
+487,2022|10|New Mexico|Utah State,2022,Away,14.5,2211|2265,stored_original_scores,-110.0,-110.0,0.5448841512259961,0.5,0
+488,2022|10|Oklahoma State|Kansas,2022,Home,-1.5,2212|2266,stored_original_scores,-105.0,-115.0,0.4986008446142931,0.4891657638136511,1
+489,2022|10|Oregon|Colorado,2022,Home,31.0,2213,stored_original_scores,-110.0,-110.0,0.5115929523864877,0.5,0
+490,2022|10|Penn State|Indiana,2022,Away,-13.5,2214|2267,stored_original_scores,-110.0,-110.0,0.516488667521011,0.5,1
+491,2022|10|Syracuse|Pitt,2022,Away,4.0,2215|2268,stored_original_scores,-110.0,-110.0,0.5085491179809324,0.5,0
+492,2022|10|Tennessee|Georgia,2022,Away,8.5,2216|2269,stored_original_scores,-110.0,-110.0,0.5305158949175915,0.5,0
+493,2022|10|UTSA|UAB,2022,Home,-0.0,2217|2270,stored_original_scores,-110.0,-110.0,0.5021519658729314,0.5,0
+494,2022|10|Washington State|Stanford,2022,Away,-4.0,2218|2271,stored_original_scores,-110.0,-110.0,0.5288662148501561,0.5,1
+495,2022|10|West Virginia|Iowa State,2022,Away,7.5,2219|2272,stored_original_scores,-115.0,-105.0,0.5428161964093593,0.5108342361863488,0
+496,2022|10|Florida International|North Texas,2022,Away,22.0,2220|2273,stored_original_scores,-110.0,-110.0,0.5383829580570083,0.5,0
+497,2022|10|Liberty|Arkansas,2022,Away,14.5,2221|2274,stored_original_scores,-110.0,-110.0,0.5394809138040103,0.5,1
+498,2022|10|Navy|Cincinnati,2022,Away,18.5,2222|2275,stored_original_scores,-115.0,-105.0,0.5492917906539817,0.5108342361863488,1
+499,2022|10|South Alabama|Georgia Southern,2022,Away,-3.5,2223|2276,stored_original_scores,-110.0,-110.0,0.5385337553662161,0.5,1
+500,2022|10|Texas State|Louisiana-Monroe,2022,Away,2.5,2224|2277,stored_original_scores,-110.0,-110.0,0.5043302470302441,0.5,1
+501,2022|10|Troy|Louisiana,2022,Away,-3.5,2225|2278,stored_original_scores,-110.0,-110.0,0.5008013965345763,0.5,1
+502,2022|10|Alabama|LSU,2022,Away,-13.5,2226|2279,stored_original_scores,-110.0,-110.0,0.5135691136692524,0.5,0
+503,2022|10|BYU|Boise State,2022,Away,8.0,2227|2280,stored_original_scores,-110.0,-110.0,0.5610898946781437,0.5,1
+504,2022|10|Houston|SMU,2022,Away,3.5,2228|2281,stored_original_scores,-115.0,-105.0,0.5214697422036286,0.5108342361863488,0
+505,2022|10|Texas|Kansas State,2022,Away,-2.5,2229|2282,stored_original_scores,-115.0,-105.0,0.5242058598358326,0.5108342361863488,1
+506,2022|10|Nevada-Las Vegas|San Diego State,2022,Away,6.0,2230|2283,stored_original_scores,-115.0,-105.0,0.5598686830367594,0.5108342361863488,1
+507,2022|10|Michigan|Rutgers,2022,Home,26.0,2231|2284,stored_original_scores,-110.0,-110.0,0.5252932405876038,0.5,0
+508,2022|10|Auburn|Mississippi State,2022,Away,12.5,2232|2285,stored_original_scores,-110.0,-110.0,0.5227274620473699,0.5,1
+509,2022|10|Arizona|Utah,2022,Away,17.5,2233|2286,stored_original_scores,-110.0,-110.0,0.5490273349372893,0.5,0
+510,2022|10|Clemson|Notre Dame,2022,Away,-4.0,2234|2287,stored_original_scores,-110.0,-110.0,0.5086714220780929,0.5,0
+511,2022|10|Florida State|Miami (FL),2022,Home,7.5,2235|2288,stored_original_scores,-110.0,-110.0,0.5026646268065191,0.5,0
+512,2022|10|James Madison|Louisville,2022,Away,7.0,2236|2289,stored_original_scores,-115.0,-105.0,0.5647000553653067,0.5108342361863488,0
+513,2022|10|South Carolina|Vanderbilt,2022,Away,-6.5,2237|2290,stored_original_scores,-110.0,-110.0,0.5091249224940293,0.5,1
+514,2022|10|Wake Forest|North Carolina State,2022,Home,3.0,2238|2291,stored_original_scores,-105.0,-115.0,0.499219725618272,0.4891657638136511,1
+515,2022|10|California|USC,2022,Away,21.5,2239|2292,stored_original_scores,-110.0,-110.0,0.5632225904155752,0.5,1
+516,2022|10|UCLA|Arizona State,2022,Away,-11.0,2240|2293,stored_original_scores,-110.0,-110.0,0.5093684233379432,0.5,1
+517,2022|10|Colorado State|San Jose State,2022,Away,24.0,2241|2294,stored_original_scores,-110.0,-110.0,0.528866729963099,0.5,1
+518,2022|10|Hawaii|Fresno State,2022,Away,27.0,2242|2295,stored_original_scores,-110.0,-110.0,0.5622187616534268,0.5,0
+572,2022|11|Colorado|USC,2022,Away,34.0,2296,stored_original_scores,-110.0,-110.0,0.550376576236135,0.5,0
+573,2022|11|Fresno State|Nevada-Las Vegas,2022,Home,9.5,2297|2361,stored_original_scores,-113.0,-107.0,0.5090692830790771,0.5064960374171755,1
+574,2022|11|East Carolina|Cincinnati,2022,Away,5.0,2298|2362,stored_original_scores,-115.0,-105.0,0.515292926578235,0.5108342361863488,1
+575,2022|11|Georgia Southern|Louisiana,2022,Away,3.5,2299|2363,stored_original_scores,-115.0,-105.0,0.5201494767941127,0.5108342361863488,0
+576,2022|11|Northern Illinois|Western Michigan,2022,Away,-1.0,2300|2364,stored_original_scores,-110.0,-110.0,0.5347024695556473,0.5,1
+577,2022|11|Buffalo|Central Michigan,2022,Away,2.0,2301|2365,stored_original_scores,-110.0,-110.0,0.5192670863419001,0.5,0
+578,2022|11|Kent State|Bowling Green,2022,Away,-2.5,2302|2366,stored_original_scores,-116.0,-104.0,0.5251908093311791,0.5130072840790842,1
+579,2022|11|Eastern Michigan|Akron,2022,Away,-6.5,2303|2358,stored_original_scores,-110.0,-110.0,0.5027814721239395,0.5,0
+580,2022|11|Ohio|Miami (OH),2022,Away,-2.5,2304|2359,stored_original_scores,-110.0,-110.0,0.5048048206963681,0.5,1
+581,2022|11|Ball State|Toledo,2022,Away,11.0,2305|2360,stored_original_scores,-110.0,-110.0,0.5267532633334417,0.5,1
+582,2022|11|Indiana|Ohio State,2022,Away,40.0,2306,stored_original_scores,-110.0,-110.0,0.5795554511277843,0.5,0
+583,2022|11|LSU|Arkansas,2022,Away,-4.0,2307|2367,stored_original_scores,-105.0,-115.0,0.4989648788961404,0.4891657638136511,0
+584,2022|11|Liberty|Connecticut,2022,Away,-13.5,2308|2368,stored_original_scores,-110.0,-110.0,0.5002022169450377,0.5,0
+585,2022|11|Missouri|Tennessee,2022,Away,19.5,2309|2369,stored_original_scores,-110.0,-110.0,0.5294416993140483,0.5,0
+586,2022|11|Notre Dame|Navy,2022,Home,17.0,2310|2370,stored_original_scores,-110.0,-110.0,0.5347382583190505,0.5,1
+587,2022|11|Oklahoma|West Virginia,2022,Home,8.0,2311|2371,stored_original_scores,-110.0,-110.0,0.5080303238907635,0.5,1
+588,2022|11|Pitt|Virginia,2022,Away,-5.5,2312|2372,stored_original_scores,-110.0,-110.0,0.514150013069309,0.5,1
+589,2022|11|Purdue|Illinois,2022,Away,6.5,2313|2373,stored_original_scores,-110.0,-110.0,0.5391118352405146,0.5,1
+590,2022|11|Rutgers|Michigan State,2022,Away,10.0,2314|2374,stored_original_scores,-110.0,-110.0,0.5427079270284597,0.5,1
+591,2022|11|SMU|South Florida,2022,Home,17.5,2315|2375,stored_original_scores,-110.0,-110.0,0.5124830874534337,0.5,0
+592,2022|11|Vanderbilt|Kentucky,2022,Away,17.5,2316|2376,stored_original_scores,-110.0,-110.0,0.5363647613211054,0.5,1
+593,2022|11|Virginia Tech|Duke,2022,Away,9.5,2317|2377,stored_original_scores,-110.0,-110.0,0.5378079709394662,0.5,0
+594,2022|11|James Madison|Old Dominion,2022,Away,-7.0,2318|2378,stored_original_scores,-105.0,-115.0,0.524435950188387,0.4891657638136511,1
+595,2022|11|Louisiana-Monroe|Georgia State,2022,Away,13.5,2319|2379,stored_original_scores,-110.0,-110.0,0.5696994929029433,0.5,1
+596,2022|11|Rice|Western Kentucky,2022,Away,13.0,2320|2380,stored_original_scores,-105.0,-115.0,0.5567998361313031,0.4891657638136511,0
+597,2022|11|Massachusetts|Arkansas State,2022,Away,17.0,2321|2381,stored_original_scores,-110.0,-110.0,0.5233339596793004,0.5,1
+598,2022|11|Temple|Houston,2022,Away,19.5,2322|2382,stored_original_scores,-110.0,-110.0,0.5364463470856297,0.5,1
+599,2022|11|Alabama|Ole Miss,2022,Home,11.5,2323|2383,stored_original_scores,-105.0,-115.0,0.5092010673630722,0.4891657638136511,1
+600,2022|11|Appalachian State|Marshall,2022,Away,-1.0,2324|2384,stored_original_scores,-110.0,-110.0,0.5348508175723535,0.5,0
+601,2022|11|Arizona State|Washington State,2022,Away,9.5,2325|2385,stored_original_scores,-110.0,-110.0,0.5499025137744329,0.5,0
+602,2022|11|Army|Troy,2022,Away,9.0,2326|2386,stored_original_scores,-115.0,-105.0,0.5132753778310045,0.5108342361863488,1
+603,2022|11|Boston College|North Carolina State,2022,Away,18.5,2327|2387,stored_original_scores,-110.0,-110.0,0.5403972310995935,0.5,1
+604,2022|11|UCF|Tulane,2022,Away,1.5,2328|2388,stored_original_scores,-110.0,-110.0,0.534490228832131,0.5,1
+605,2022|11|Charlotte|Middle Tennessee State,2022,Away,10.5,2329|2389,stored_original_scores,-110.0,-110.0,0.5170314343591362,0.5,1
+606,2022|11|Iowa State|Oklahoma State,2022,Away,-1.5,2330|2390,stored_original_scores,-110.0,-110.0,0.5012585546346581,0.5,0
+607,2022|11|Louisiana Tech|UTSA,2022,Away,17.5,2331|2391,stored_original_scores,-110.0,-110.0,0.5390806346304177,0.5,0
+608,2022|11|Louisville|Clemson,2022,Home,-7.0,2332|2392,stored_original_scores,-105.0,-115.0,0.5039373976802553,0.4891657638136511,1
+609,2022|11|Maryland|Penn State,2022,Away,10.5,2333|2393,stored_original_scores,-110.0,-110.0,0.5563774476614491,0.5,0
+610,2022|11|Miami (FL)|Georgia Tech,2022,Away,1.0,2334|2394,stored_original_scores,-110.0,-110.0,0.524395307672296,0.5,1
+611,2022|11|Nebraska|Michigan,2022,Away,30.5,2335,stored_original_scores,-110.0,-110.0,0.5650108392493882,0.5,0
+612,2022|11|New Mexico|Air Force,2022,Away,21.0,2336|2395,stored_original_scores,-110.0,-110.0,0.552697384998461,0.5,0
+613,2022|11|North Texas|UAB,2022,Home,-6.0,2337|2396,stored_original_scores,-105.0,-115.0,0.5136809469305457,0.4891657638136511,1
+614,2022|11|Northwestern|Minnesota,2022,Away,17.0,2338|2397,stored_original_scores,-110.0,-110.0,0.5211743210502052,0.5,0
+615,2022|11|Wisconsin|Iowa,2022,Away,1.0,2339|2398,stored_original_scores,-110.0,-110.0,0.5138893931086645,0.5,0
+616,2022|11|South Carolina|Florida,2022,Away,8.5,2340|2399,stored_original_scores,-110.0,-110.0,0.5333878225967222,0.5,0
+617,2022|11|Texas State|South Alabama,2022,Away,16.5,2341|2400,stored_original_scores,-110.0,-110.0,0.5460989106204689,0.5,0
+618,2022|11|Florida Atlantic|Florida International,2022,Away,-15.5,2342|2401,stored_original_scores,-110.0,-110.0,0.5185296432384984,0.5,1
+619,2022|11|Georgia|Mississippi State,2022,Home,16.5,2343|2402,stored_original_scores,-110.0,-110.0,0.5234974199342093,0.5,0
+620,2022|11|Kansas State|Baylor,2022,Away,2.5,2344|2403,stored_original_scores,-105.0,-115.0,0.5374014257564668,0.4891657638136511,1
+621,2022|11|Kansas|Texas Tech,2022,Away,3.5,2345|2404,stored_original_scores,-110.0,-110.0,0.5182639941474413,0.5,0
+622,2022|11|Washington|Oregon,2022,Away,12.5,2346|2405,stored_original_scores,-110.0,-110.0,0.5436879097578631,0.5,1
+623,2022|11|Wyoming|Colorado State,2022,Away,-8.5,2347|2406,stored_original_scores,-115.0,-105.0,0.5213800961251583,0.5108342361863488,0
+624,2022|11|North Carolina|Wake Forest,2022,Away,4.0,2348|2407,stored_original_scores,-110.0,-110.0,0.5024795226967929,0.5,1
+625,2022|11|Southern Mississippi|Coastal Carolina,2022,Away,4.5,2349|2408,stored_original_scores,-110.0,-110.0,0.5417311895663325,0.5,1
+626,2022|11|Texas Christian|Texas,2022,Away,7.5,2350|2409,stored_original_scores,-115.0,-105.0,0.5210638051155291,0.5108342361863488,1
+627,2022|11|Texas A&M|Auburn,2022,Away,1.5,2351|2410,stored_original_scores,-110.0,-110.0,0.5336270516600875,0.5,0
+628,2022|11|California|Oregon State,2022,Away,13.5,2352|2411,stored_original_scores,-110.0,-110.0,0.5263759705085781,0.5,0
+629,2022|11|Stanford|Utah,2022,Away,24.0,2353|2412,stored_original_scores,-110.0,-110.0,0.5578239682412575,0.5,0
+630,2022|11|Boise State|Nevada,2022,Home,21.0,2354|2413,stored_original_scores,-110.0,-110.0,0.5074110575162417,0.5,0
+631,2022|11|Arizona|UCLA,2022,Away,20.0,2355|2414,stored_original_scores,-110.0,-110.0,0.5380783098692046,0.5,1
+632,2022|11|San Jose State|San Diego State,2022,Away,-2.5,2356|2415,stored_original_scores,-115.0,-105.0,0.5309223841276566,0.5108342361863488,0
+633,2022|11|Utah State|Hawaii,2022,Away,-10.5,2357,stored_original_scores,-110.0,-110.0,0.5024394597766035,0.5,0
+692,2022|11|Utah State|Hawaii,2022,Away,-10.5,2416,stored_original_scores,-110.0,-110.0,0.5026607246222939,0.5,0
+693,2022|12|Bowling Green|Toledo,2022,Away,14.5,2417|2478,stored_original_scores,-115.0,-105.0,0.5174370932493317,0.5108342361863488,1
+694,2022|12|Ohio|Ball State,2022,Home,10.5,2418|2479,stored_original_scores,-110.0,-110.0,0.5114656760839166,0.5,0
+695,2022|12|Eastern Michigan|Kent State,2022,Away,7.5,2419|2480,stored_original_scores,-115.0,-105.0,0.5216733451292334,0.5108342361863488,1
+696,2022|12|Miami (OH)|Northern Illinois,2022,Away,0.0,2420|2481,stored_original_scores,-110.0,-110.0,0.5087280362546667,0.5,1
+697,2022|12|Western Michigan|Central Michigan,2022,Away,10.0,2421|2482,stored_original_scores,-110.0,-110.0,0.520602880951911,0.5,1
+698,2022|12|SMU|Tulane,2022,Away,3.5,2422|2483,stored_original_scores,-110.0,-110.0,0.5224599193224533,0.5,0
+699,2022|12|South Florida|Tulsa,2022,Away,13.0,2423|2484,stored_original_scores,-105.0,-115.0,0.5419070203905275,0.4891657638136511,1
+700,2022|12|San Diego State|New Mexico,2022,Home,14.5,2424|2485,stored_original_scores,-110.0,-110.0,0.5159926387083671,0.5,0
+701,2022|12|Navy|UCF,2022,Away,15.5,2425|2486,stored_original_scores,-110.0,-110.0,0.5309056623916703,0.5,1
+702,2022|12|Connecticut|Army,2022,Away,10.0,2426|2487,stored_original_scores,-105.0,-115.0,0.5417466524370661,0.4891657638136511,0
+703,2022|12|Duke|Pitt,2022,Away,7.0,2427|2488,stored_original_scores,-110.0,-110.0,0.5163260634586717,0.5,1
+704,2022|12|Florida|Vanderbilt,2022,Home,14.0,2428|2489,stored_original_scores,-110.0,-110.0,0.5059637287914662,0.5,1
+705,2022|12|Illinois|Michigan,2022,Away,17.5,2429|2490,stored_original_scores,-110.0,-110.0,0.5543144700336713,0.5,1
+706,2022|12|Indiana|Michigan State,2022,Away,10.5,2430|2491,stored_original_scores,-110.0,-110.0,0.5502462183311105,0.5,1
+707,2022|12|Massachusetts|Texas A&M,2022,Away,32.5,2431,stored_original_scores,-110.0,-110.0,0.5497873232353817,0.5,1
+708,2022|12|Northwestern|Purdue,2022,Away,17.5,2432|2492,stored_original_scores,-110.0,-110.0,0.507540087922549,0.5,1
+709,2022|12|Texas Christian|Baylor,2022,Away,-2.5,2433|2493,stored_original_scores,-110.0,-110.0,0.5352888758020118,0.5,0
+710,2022|12|Louisiana|Florida State,2022,Away,24.0,2434|2494,stored_original_scores,-110.0,-110.0,0.5631310385769955,0.5,0
+711,2022|12|Virginia Tech|Liberty,2022,Away,10.0,2435|2495,stored_original_scores,-110.0,-110.0,0.5398407465874239,0.5,1
+712,2022|12|Wisconsin|Nebraska,2022,Home,10.0,2436|2496|2536,stored_original_scores,-105.0,-115.0,0.5132826407563967,0.4891657638136511,1
+713,2022|12|UTSA|Rice,2022,Home,13.5,2437|2497,stored_original_scores,-110.0,-110.0,0.5267658941701198,0.5,0
+714,2022|12|Georgia State|James Madison,2022,Home,-9.0,2438|2498,stored_original_scores,-110.0,-110.0,0.5190102421179258,0.5,0
+715,2022|12|Houston|East Carolina,2022,Away,6.0,2439|2499,stored_original_scores,-110.0,-110.0,0.5402622248316586,0.5,1
+716,2022|12|Kansas State|West Virginia,2022,Home,7.5,2440|2500,stored_original_scores,-110.0,-110.0,0.507644428663842,0.5,0
+717,2022|12|Washington State|Arizona,2022,Away,-4.0,2441|2501,stored_original_scores,-105.0,-115.0,0.5039322205785285,0.4891657638136511,1
+718,2022|12|Oregon State|Arizona State,2022,Home,7.0,2442|2502,stored_original_scores,-105.0,-115.0,0.4937961589773703,0.4891657638136511,0
+719,2022|12|Boston College|Notre Dame,2022,Away,20.0,2443|2503,stored_original_scores,-110.0,-110.0,0.5751814575899049,0.5,0
+720,2022|12|Old Dominion|Appalachian State,2022,Away,16.0,2444|2504,stored_original_scores,-110.0,-110.0,0.5472433200198605,0.5,1
+721,2022|12|Florida Atlantic|Middle Tennessee State,2022,Away,-6.0,2445|2505,stored_original_scores,-110.0,-110.0,0.5048920913511147,0.5,0
+722,2022|12|Georgia|Kentucky,2022,Home,22.5,2446|2506,stored_original_scores,-110.0,-110.0,0.5291024947520703,0.5,1
+723,2022|12|Louisiana Tech|Charlotte,2022,Away,-2.5,2447|2507,stored_original_scores,-110.0,-110.0,0.5152386753314732,0.5,0
+724,2022|12|Miami (FL)|Clemson,2022,Away,19.0,2448|2508,stored_original_scores,-110.0,-110.0,0.5447682483281341,0.5,0
+725,2022|12|North Carolina State|Louisville,2022,Away,4.0,2449|2509,stored_original_scores,-110.0,-110.0,0.5488632290965978,0.5,0
+726,2022|12|Ohio State|Maryland,2022,Home,27.0,2450|2510,stored_original_scores,-110.0,-110.0,0.5273418752070991,0.5,1
+727,2022|12|Penn State|Rutgers,2022,Home,19.0,2451|2511,stored_original_scores,-110.0,-110.0,0.5195613398673591,0.5,0
+728,2022|12|South Alabama|Southern Mississippi,2022,Away,-7.5,2452|2512,stored_original_scores,-110.0,-110.0,0.5014805746854353,0.5,0
+729,2022|12|Texas|Kansas,2022,Away,-10.0,2453|2513,stored_original_scores,-110.0,-110.0,0.5155446901171792,0.5,1
+730,2022|12|Louisiana-Monroe|Troy,2022,Away,15.0,2454|2514,stored_original_scores,-110.0,-110.0,0.5458312984712502,0.5,0
+731,2022|12|Cincinnati|Temple,2022,Away,-17.0,2455|2515,stored_original_scores,-110.0,-110.0,0.5032197353039771,0.5,1
+732,2022|12|Florida International|UTEP,2022,Away,14.0,2456|2516,stored_original_scores,-110.0,-110.0,0.5299005381446641,0.5,0
+733,2022|12|Iowa|Minnesota,2022,Home,-3.0,2457|2517,stored_original_scores,-105.0,-115.0,0.4931986439574469,0.4891657638136511,0
+734,2022|12|Western Kentucky|Auburn,2022,Away,5.5,2458|2518,stored_original_scores,-110.0,-110.0,0.5293151806006988,0.5,0
+735,2022|12|Arkansas State|Texas State,2022,Away,6.0,2459|2519,stored_original_scores,-115.0,-105.0,0.5433295168972782,0.5108342361863488,1
+736,2022|12|Georgia Tech|North Carolina,2022,Away,21.5,2460|2520,stored_original_scores,-110.0,-110.0,0.5652327002190433,0.5,1
+737,2022|12|Stanford|California,2022,Away,5.0,2461|2521,stored_original_scores,-110.0,-110.0,0.5436689620226014,0.5,0
+738,2022|12|Marshall|Georgia Southern,2022,Home,7.0,2462|2522,stored_original_scores,-110.0,-110.0,0.5025175053155827,0.5,0
+739,2022|12|Boise State|Wyoming,2022,Home,14.0,2463|2523,stored_original_scores,-110.0,-110.0,0.5078869037641788,0.5,1
+740,2022|12|Tennessee|South Carolina,2022,Home,22.5,2464|2524,stored_original_scores,-110.0,-110.0,0.5049483198819344,0.5,1
+741,2022|12|Texas Tech|Iowa State,2022,Away,3.5,2465|2525,stored_original_scores,-110.0,-110.0,0.5321445599410582,0.5,1
+742,2022|12|Ole Miss|Arkansas,2022,Away,-2.0,2466|2526,stored_original_scores,-110.0,-110.0,0.5313723255281138,0.5,0
+743,2022|12|New Mexico State|Missouri,2022,Away,29.0,2467,stored_original_scores,-110.0,-110.0,0.5549197547108461,0.5,0
+744,2022|12|Oklahoma State|Oklahoma,2022,Away,7.0,2468|2527,stored_original_scores,-105.0,-115.0,0.5442053131236867,0.4891657638136511,0
+746,2022|12|USC|UCLA,2022,Away,-2.0,2470|2529,stored_original_scores,-115.0,-105.0,0.5249474453964428,0.5108342361863488,1
+747,2022|12|Colorado State|Air Force,2022,Away,21.5,2471|2530,stored_original_scores,-110.0,-110.0,0.5438871252136767,0.5,1
+748,2022|12|Colorado|Washington,2022,Away,31.0,2472,stored_original_scores,-110.0,-110.0,0.5583917820339248,0.5,0
+749,2022|12|UAB|LSU,2022,Away,15.0,2473|2531,stored_original_scores,-110.0,-110.0,0.568251838667275,0.5,0
+750,2022|12|San Jose State|Utah State,2022,Away,1.5,2474|2532,stored_original_scores,-110.0,-110.0,0.5318426434183166,0.5,0
+751,2022|12|Fresno State|Nevada,2022,Home,22.5,2475|2533,stored_original_scores,-110.0,-110.0,0.515812878191972,0.5,0
+752,2022|12|Utah|Oregon,2022,Away,-2.5,2476|2534,stored_original_scores,-110.0,-110.0,0.5253826100654088,0.5,0
+753,2022|12|Nevada-Las Vegas|Hawaii,2022,Away,-11.0,2477|2535,stored_original_scores,-110.0,-110.0,0.5088395440727824,0.5,0
+813,2022|13|Mississippi State|Ole Miss,2022,Away,2.0,2537|2598,stored_original_scores,-110.0,-110.0,0.5253765422710838,0.5,1
+814,2022|13|Baylor|Texas,2022,Away,9.0,2538,stored_original_scores,-110.0,-110.0,0.5409752544150763,0.5,0
+815,2022|13|Central Michigan|Eastern Michigan,2022,Away,0.0,2539,stored_original_scores,-110.0,-110.0,0.5248213897863534,0.5,0
+816,2022|13|Toledo|Western Michigan,2022,Away,-8.0,2540,stored_original_scores,-110.0,-110.0,0.5197939297099546,0.5,0
+817,2022|13|Tulane|Cincinnati,2022,Away,1.0,2541,stored_original_scores,-110.0,-110.0,0.5237061010032622,0.5,1
+818,2022|13|Utah State|Boise State,2022,Away,17.0,2542,stored_original_scores,-110.0,-110.0,0.5331699129363382,0.5,0
+819,2022|13|Arizona State|Arizona,2022,Away,4.0,2543,stored_original_scores,-110.0,-110.0,0.5344263411331854,0.5,1
+820,2022|13|Arkansas|Missouri,2022,Away,-3.5,2544,stored_original_scores,-110.0,-110.0,0.5130450519569056,0.5,0
+821,2022|13|North Carolina State|North Carolina,2022,Away,6.5,2545,stored_original_scores,-110.0,-110.0,0.5335216045653897,0.5,1
+822,2022|13|New Mexico|Colorado State,2022,Away,7.0,2546,stored_original_scores,-110.0,-110.0,0.5498533398756154,0.5,0
+824,2022|13|UCLA|California,2022,Away,-11.0,2548,stored_original_scores,-110.0,-110.0,0.5202983796211379,0.5,0
+825,2022|13|Florida|Florida State,2022,Away,10.0,2549,stored_original_scores,-115.0,-105.0,0.5389183319182743,0.5108342361863488,1
+826,2022|13|Wyoming|Fresno State,2022,Away,15.0,2550,stored_original_scores,-110.0,-110.0,0.5487004285781893,0.5,0
+827,2022|13|Army|Massachusetts,2022,Home,20.0,2551,stored_original_scores,-110.0,-110.0,0.5100942384403971,0.5,0
+828,2022|13|Coastal Carolina|James Madison,2022,Away,14.5,2552,stored_original_scores,-110.0,-110.0,0.5324054809901501,0.5,0
+829,2022|13|Georgia State|Marshall,2022,Away,6.0,2553,stored_original_scores,-110.0,-110.0,0.5292573977275166,0.5,1
+830,2022|13|Georgia Tech|Georgia,2022,Away,35.5,2554,stored_original_scores,-110.0,-110.0,0.5710174554751363,0.5,1
+831,2022|13|Michigan|Ohio State,2022,Away,8.0,2555,stored_original_scores,-110.0,-110.0,0.5184835506756269,0.5,1
+832,2022|13|New Mexico State|Liberty,2022,Away,24.0,2556,stored_original_scores,-110.0,-110.0,0.534338059661479,0.5,1
+833,2022|13|Old Dominion|South Alabama,2022,Away,15.5,2557,stored_original_scores,-110.0,-110.0,0.5494033552671725,0.5,1
+834,2022|13|Rutgers|Maryland,2022,Away,14.0,2558,stored_original_scores,-105.0,-115.0,0.5263341352109767,0.4891657638136511,0
+835,2022|13|South Carolina|Clemson,2022,Away,14.5,2559,stored_original_scores,-110.0,-110.0,0.5272000522171405,0.5,1
+836,2022|13|West Virginia|Oklahoma State,2022,Away,8.5,2560,stored_original_scores,-110.0,-110.0,0.5167926031883968,0.5,1
+838,2022|13|East Carolina|Temple,2022,Away,-10.0,2562,stored_original_scores,-110.0,-110.0,0.5316124164573047,0.5,0
+839,2022|13|Kent State|Buffalo,2022,Away,4.0,2563,stored_original_scores,-110.0,-110.0,0.5130752882702833,0.5,1
+840,2022|13|Akron|Northern Illinois,2022,Away,10.0,2564,stored_original_scores,-110.0,-110.0,0.5328410133766103,0.5,1
+841,2022|13|Rice|North Texas,2022,Away,14.0,2565,stored_original_scores,-110.0,-110.0,0.5430744252386708,0.5,1
+842,2022|13|Louisville|Kentucky,2022,Away,3.0,2566,stored_original_scores,-110.0,-110.0,0.5150300855636375,0.5,0
+844,2022|13|Hawaii|San Jose State,2022,Away,15.5,2568,stored_original_scores,-110.0,-110.0,0.5173114819538385,0.5,1
+845,2022|13|Illinois|Northwestern,2022,Away,-14.5,2569,stored_original_scores,-110.0,-110.0,0.5200031178196177,0.5,1
+846,2022|13|Memphis|SMU,2022,Away,4.0,2570,stored_original_scores,-110.0,-110.0,0.5230099356476993,0.5,1
+847,2022|13|Minnesota|Wisconsin,2022,Away,3.0,2571|2631,stored_original_scores,-110.0,-110.0,0.5248977492604319,0.5,1
+848,2022|13|Oregon|Oregon State,2022,Away,-3.0,2572,stored_original_scores,-110.0,-110.0,0.5262622835873376,0.5,0
+849,2022|13|Purdue|Indiana,2022,Away,-10.0,2573,stored_original_scores,-115.0,-105.0,0.5146622651475519,0.5108342361863488,1
+850,2022|13|Troy|Arkansas State,2022,Home,13.5,2574,stored_original_scores,-110.0,-110.0,0.5059512287975629,0.5,0
+851,2022|13|UAB|Louisiana Tech,2022,Home,17.5,2575,stored_original_scores,-110.0,-110.0,0.5036693813283031,0.5,1
+852,2022|13|UTEP|UTSA,2022,Away,17.0,2576,stored_original_scores,-110.0,-110.0,0.5444435836025134,0.5,1
+854,2022|13|Iowa State|Texas Christian,2022,Away,10.0,2578,stored_original_scores,-110.0,-110.0,0.5309221543186584,0.5,0
+855,2022|13|Michigan State|Penn State,2022,Away,19.5,2579,stored_original_scores,-110.0,-110.0,0.5500386013561183,0.5,1
+856,2022|13|Utah|Colorado,2022,Home,29.5,2580,stored_original_scores,-110.0,-110.0,0.520639380294647,0.5,0
+857,2022|13|Southern Mississippi|Louisiana-Monroe,2022,Away,-3.0,2581,stored_original_scores,-110.0,-110.0,0.5319541835427561,0.5,1
+859,2022|13|Appalachian State|Georgia Southern,2022,Away,-5.0,2583,stored_original_scores,-110.0,-110.0,0.5046174173135209,0.5,0
+860,2022|13|Middle Tennessee State|Florida International,2022,Home,19.5,2584,stored_original_scores,-110.0,-110.0,0.523469768448105,0.5,1
+861,2022|13|Nevada|Nevada-Las Vegas,2022,Away,12.5,2585,stored_original_scores,-110.0,-110.0,0.5267538609750679,0.5,1
+862,2022|13|UCF|South Florida,2022,Home,20.0,2586,stored_original_scores,-110.0,-110.0,0.5125230644641845,0.5,1
+863,2022|13|LSU|Texas A&M,2022,Home,10.0,2587,stored_original_scores,-110.0,-110.0,0.5104052852525265,0.5,1
+864,2022|13|Notre Dame|USC,2022,Away,4.0,2588|2647,stored_original_scores,-110.0,-110.0,0.51684370347718,0.5,0
+865,2022|13|Oklahoma|Texas Tech,2022,Away,-2.0,2589|2648,stored_original_scores,-110.0,-110.0,0.5262056629186692,0.5,0
+866,2022|13|Syracuse|Boston College,2022,Away,-10.0,2590|2649,stored_original_scores,-115.0,-105.0,0.5357260707633307,0.5108342361863488,0
+867,2022|13|Tennessee|Vanderbilt,2022,Away,-14.0,2591|2650,stored_original_scores,-105.0,-115.0,0.5249666474847869,0.4891657638136511,1
+868,2022|13|Tulsa|Houston,2022,Away,12.5,2592|2651,stored_original_scores,-110.0,-110.0,0.5350396292797519,0.5,1
+869,2022|13|Kansas|Kansas State,2022,Away,11.5,2593|2652,stored_original_scores,-110.0,-110.0,0.5437172010600553,0.5,0
+870,2022|13|Pitt|Miami (FL),2022,Home,5.5,2594|2653,stored_original_scores,-110.0,-110.0,0.5037463163828062,0.5,0
+871,2022|13|Air Force|San Diego State,2022,Away,-2.0,2595|2654,stored_original_scores,-110.0,-110.0,0.5300277308138166,0.5,1
+872,2022|13|Washington|Washington State,2022,Away,-2.0,2596|2655,stored_original_scores,-110.0,-110.0,0.5190952833972643,0.5,1
+873,2022|13|BYU|Stanford,2022,Home,6.0,2597|2656,stored_original_scores,-110.0,-110.0,0.5020885935215511,0.5,0
+875,2022|13|Baylor|Texas,2022,Away,9.0,2599,stored_original_scores,-110.0,-110.0,0.540897205690315,0.5,0
+876,2022|13|Central Michigan|Eastern Michigan,2022,Away,0.0,2600,stored_original_scores,-110.0,-110.0,0.5248527424013205,0.5,0
+877,2022|13|Toledo|Western Michigan,2022,Away,-8.0,2601,stored_original_scores,-110.0,-110.0,0.5198096201465329,0.5,0
+878,2022|13|Tulane|Cincinnati,2022,Away,1.0,2602,stored_original_scores,-110.0,-110.0,0.523690421221341,0.5,1
+879,2022|13|Utah State|Boise State,2022,Away,17.0,2603,stored_original_scores,-110.0,-110.0,0.5331386209596684,0.5,0
+880,2022|13|Arizona State|Arizona,2022,Away,4.0,2604,stored_original_scores,-110.0,-110.0,0.5344889029288722,0.5,1
+881,2022|13|Arkansas|Missouri,2022,Away,-3.5,2605,stored_original_scores,-110.0,-110.0,0.5130293475564239,0.5,0
+882,2022|13|North Carolina State|North Carolina,2022,Away,6.5,2606,stored_original_scores,-110.0,-110.0,0.5334590262433451,0.5,1
+883,2022|13|New Mexico|Colorado State,2022,Away,7.0,2607,stored_original_scores,-110.0,-110.0,0.5498688986813283,0.5,0
+885,2022|13|UCLA|California,2022,Away,-11.0,2609,stored_original_scores,-110.0,-110.0,0.5204238918155697,0.5,0
+886,2022|13|Florida|Florida State,2022,Away,10.0,2610,stored_original_scores,-115.0,-105.0,0.5389808108033378,0.5108342361863488,1
+887,2022|13|Wyoming|Fresno State,2022,Away,15.0,2611,stored_original_scores,-110.0,-110.0,0.5485758975557432,0.5,0
+888,2022|13|Army|Massachusetts,2022,Home,20.0,2612,stored_original_scores,-110.0,-110.0,0.510062821041176,0.5,0
+889,2022|13|Coastal Carolina|James Madison,2022,Away,14.5,2613,stored_original_scores,-110.0,-110.0,0.5323585334808862,0.5,0
+890,2022|13|Georgia State|Marshall,2022,Away,6.0,2614,stored_original_scores,-110.0,-110.0,0.5291164439087015,0.5,1
+891,2022|13|Michigan|Ohio State,2022,Away,8.0,2615,stored_original_scores,-110.0,-110.0,0.5185463248197744,0.5,1
+892,2022|13|New Mexico State|Liberty,2022,Away,24.0,2616,stored_original_scores,-110.0,-110.0,0.5344006229849468,0.5,1
+893,2022|13|Old Dominion|South Alabama,2022,Away,15.5,2617,stored_original_scores,-110.0,-110.0,0.5493099835560612,0.5,1
+894,2022|13|Rutgers|Maryland,2022,Away,14.0,2618,stored_original_scores,-105.0,-115.0,0.5262244334978622,0.4891657638136511,0
+895,2022|13|South Carolina|Clemson,2022,Away,14.5,2619,stored_original_scores,-110.0,-110.0,0.5271843836123618,0.5,1
+896,2022|13|West Virginia|Oklahoma State,2022,Away,8.5,2620,stored_original_scores,-110.0,-110.0,0.5167612084047928,0.5,1
+898,2022|13|East Carolina|Temple,2022,Away,-10.0,2622,stored_original_scores,-110.0,-110.0,0.5315498068975408,0.5,0
+899,2022|13|Kent State|Buffalo,2022,Away,4.0,2623,stored_original_scores,-110.0,-110.0,0.5130595839194179,0.5,1
+900,2022|13|Akron|Northern Illinois,2022,Away,10.0,2624,stored_original_scores,-110.0,-110.0,0.5327940712224232,0.5,1
+901,2022|13|Rice|North Texas,2022,Away,14.0,2625,stored_original_scores,-110.0,-110.0,0.5430588267431321,0.5,1
+902,2022|13|Louisville|Kentucky,2022,Away,3.0,2626,stored_original_scores,-110.0,-110.0,0.514935879724343,0.5,0
+904,2022|13|Hawaii|San Jose State,2022,Away,15.5,2628,stored_original_scores,-110.0,-110.0,0.517342874378101,0.5,1
+905,2022|13|Illinois|Northwestern,2022,Away,-14.5,2629,stored_original_scores,-110.0,-110.0,0.5200658772347904,0.5,1
+906,2022|13|Memphis|SMU,2022,Away,4.0,2630,stored_original_scores,-110.0,-110.0,0.5229785719511906,0.5,1
+908,2022|13|Oregon|Oregon State,2022,Away,-3.0,2632,stored_original_scores,-110.0,-110.0,0.5261995962556543,0.5,0
+909,2022|13|Purdue|Indiana,2022,Away,-10.0,2633,stored_original_scores,-115.0,-105.0,0.5147407726397275,0.5108342361863488,1
+910,2022|13|Troy|Arkansas State,2022,Home,13.5,2634,stored_original_scores,-110.0,-110.0,0.506014080136914,0.5,0
+911,2022|13|UAB|Louisiana Tech,2022,Home,17.5,2635,stored_original_scores,-110.0,-110.0,0.5036222385806475,0.5,1
+912,2022|13|UTEP|UTSA,2022,Away,17.0,2636,stored_original_scores,-110.0,-110.0,0.5443812192219052,0.5,1
+914,2022|13|Iowa State|Texas Christian,2022,Away,10.0,2638,stored_original_scores,-110.0,-110.0,0.530828223350348,0.5,0
+915,2022|13|Michigan State|Penn State,2022,Away,19.5,2639,stored_original_scores,-110.0,-110.0,0.5501630597510778,0.5,1
+916,2022|13|Southern Mississippi|Louisiana-Monroe,2022,Away,-3.0,2640,stored_original_scores,-110.0,-110.0,0.5319385326113553,0.5,1
+918,2022|13|Appalachian State|Georgia Southern,2022,Away,-5.0,2642,stored_original_scores,-110.0,-110.0,0.5045231346831509,0.5,0
+919,2022|13|Middle Tennessee State|Florida International,2022,Home,19.5,2643,stored_original_scores,-110.0,-110.0,0.5234227268618319,0.5,1
+920,2022|13|Nevada|Nevada-Las Vegas,2022,Away,12.5,2644,stored_original_scores,-110.0,-110.0,0.526706850464191,0.5,1
+921,2022|13|UCF|South Florida,2022,Home,20.0,2645,stored_original_scores,-110.0,-110.0,0.5125387696783741,0.5,1
+922,2022|13|LSU|Texas A&M,2022,Home,10.0,2646,stored_original_scores,-110.0,-110.0,0.5105309508233471,0.5,1
+933,2024|10|Liberty|Kennesaw State,2024,Away,-25.0,3611|3665,stored_original_scores,-110.0,-110.0,0.5250808266688964,0.5,0
+934,2024|10|Middle Tennessee State|Jacksonville State,2024,Home,-20.5,3612|3666,stored_original_scores,-115.0,-105.0,0.5488402036832345,0.5108342361863488,1
+935,2024|10|Georgia Southern|Old Dominion,2024,Away,-1.0,3613,stored_original_scores,-105.0,-115.0,0.549600302809563,0.4891657638136511,0
+936,2024|10|Syracuse|Pitt,2024,Away,6.0,3614|3668,stored_original_scores,-110.0,-110.0,0.5148227100805283,0.5,0
+938,2024|10|Boise State|Nevada-Las Vegas,2024,Away,-4.0,3616,stored_original_scores,-120.0,100.0,0.547718165335771,0.5217391304347826,1
+939,2024|10|Rutgers|USC,2024,Home,-14.5,3617|3671,stored_original_scores,-110.0,-110.0,0.5258991040075975,0.5,1
+940,2024|10|Buffalo|Ohio,2024,Away,6.5,3618|3672,stored_original_scores,-115.0,-105.0,0.5390582709500756,0.5108342361863488,0
+941,2024|10|Charlotte|Memphis,2024,Away,18.5,3619|3673,stored_original_scores,-110.0,-110.0,0.5612667571928767,0.5,1
+942,2024|10|Georgia Tech|Virginia Tech,2024,Away,11.0,3620|3674,stored_original_scores,-110.0,-110.0,0.5042874193528593,0.5,0
+943,2024|10|Nebraska|Ohio State,2024,Home,-25.5,3621|3675,stored_original_scores,-110.0,-110.0,0.5061199975059818,0.5,0
+944,2024|10|North Carolina|Virginia,2024,Away,4.0,3622|3676,stored_original_scores,-110.0,-110.0,0.5210356362316839,0.5,1
+945,2024|10|Notre Dame|Navy,2024,Away,-13.5,3623|3677,stored_original_scores,-105.0,-115.0,0.5929251602392912,0.4891657638136511,1
+946,2024|10|Oklahoma|Ole Miss,2024,Home,-20.5,3624|3678,stored_original_scores,-110.0,-110.0,0.5529453559657351,0.5,0
+947,2024|10|Tulane|North Texas,2024,Away,-7.5,3625|3679,stored_original_scores,-110.0,-110.0,0.5300137694313828,0.5,1
+948,2024|10|Washington|Indiana,2024,Home,-6.5,3626|3680,stored_original_scores,-115.0,-105.0,0.5263277534651771,0.5108342361863488,1
+949,2024|10|Arkansas|Mississippi State,2024,Away,-7.0,3627|3681,stored_original_scores,100.0,-120.0,0.490193389981832,0.4782608695652174,1
+950,2024|10|Georgia State|Appalachian State,2024,Away,8.0,3628|3682,stored_original_scores,-110.0,-110.0,0.5382632917861843,0.5,1
+951,2024|10|Central Michigan|Miami (OH),2024,Home,-12.5,3629|3683,stored_original_scores,-110.0,-110.0,0.5451313653458558,0.5,1
+952,2024|10|Temple|East Carolina,2024,Away,7.0,3630|3684,stored_original_scores,-115.0,-105.0,0.5492754305154536,0.5108342361863488,0
+953,2024|10|BYU|UCF,2024,Away,2.5,3631,stored_original_scores,-115.0,-105.0,0.5114105583752793,0.5108342361863488,1
+954,2024|10|Bowling Green|Toledo,2024,Away,2.5,3632|3686,stored_original_scores,100.0,-120.0,0.5285216162732841,0.4782608695652174,1
+955,2024|10|Eastern Michigan|Akron,2024,Home,3.0,3633|3687,stored_original_scores,-110.0,-110.0,0.5053096283437588,0.5,1
+956,2024|10|Illinois|Oregon,2024,Home,-21.5,3634|3688,stored_original_scores,-105.0,-115.0,0.5256970198305537,0.4891657638136511,1
+957,2024|10|Kent State|Western Michigan,2024,Home,-17.0,3635|3689,stored_original_scores,-110.0,-110.0,0.5114542134010696,0.5,1
+958,2024|10|Maryland|Minnesota,2024,Home,-4.0,3636|3690,stored_original_scores,-110.0,-110.0,0.5276657024538701,0.5,1
+959,2024|10|Missouri|Alabama,2024,Away,16.5,3637,stored_original_scores,-105.0,-115.0,0.5382914803258385,0.4891657638136511,0
+960,2024|10|Northern Illinois|Ball State,2024,Away,-12.5,3638|3692,stored_original_scores,-110.0,-110.0,0.5114658040890989,0.5,0
+961,2024|10|Northwestern|Iowa,2024,Away,14.0,3639|3693,stored_original_scores,-110.0,-110.0,0.5573185974277695,0.5,0
+962,2024|10|Oklahoma State|Baylor,2024,Home,-6.5,3640|3694,stored_original_scores,-115.0,-105.0,0.5140812529436123,0.5108342361863488,1
+963,2024|10|Rice|Connecticut,2024,Away,6.5,3641|3695,stored_original_scores,-110.0,-110.0,0.6096962399467909,0.5,0
+964,2024|10|Southern Mississippi|James Madison,2024,Away,24.5,3642|3696,stored_original_scores,-110.0,-110.0,0.544532213175196,0.5,1
+965,2024|10|Texas Tech|Texas Christian,2024,Home,-7.0,3643|3697,stored_original_scores,-105.0,-115.0,0.5008975235610272,0.4891657638136511,0
+966,2024|10|UTSA|Tulsa,2024,Away,-8.0,3644|3698,stored_original_scores,-110.0,-110.0,0.5481597401744494,0.5,0
+968,2024|10|Oregon State|California,2024,Away,9.5,3646|3700,stored_original_scores,-105.0,-115.0,0.4965518932156788,0.4891657638136511,0
+969,2024|10|Texas|Vanderbilt,2024,Home,18.5,3647|3701,stored_original_scores,-110.0,-110.0,0.5140347623543409,0.5,1
+970,2024|10|New Mexico|Colorado State,2024,Away,6.5,3648|3702,stored_original_scores,100.0,-120.0,0.5685809560513109,0.4782608695652174,0
+971,2024|10|Louisiana-Monroe|South Alabama,2024,Away,7.0,3649|3703,stored_original_scores,-105.0,-115.0,0.5133746073668772,0.4891657638136511,0
+972,2024|10|Florida State|Miami (FL),2024,Away,21.0,3650|3704,stored_original_scores,-110.0,-110.0,0.5218097036676783,0.5,0
+973,2024|10|Troy|Arkansas State,2024,Home,-7.5,3651|3705,stored_original_scores,-110.0,-110.0,0.5108904193585984,0.5,0
+974,2024|10|Utah State|Wyoming,2024,Home,-2.0,3652|3706,stored_original_scores,-110.0,-110.0,0.5035053749095904,0.5,0
+975,2024|10|Utah|Houston,2024,Home,3.5,3653|3707,stored_original_scores,-115.0,-105.0,0.512577336309072,0.5108342361863488,1
+976,2024|10|West Virginia|Arizona,2024,Away,5.5,3654,stored_original_scores,-115.0,-105.0,0.5491956828032571,0.5108342361863488,1
+977,2024|10|LSU|Texas A&M,2024,Away,2.5,3655|3709,stored_original_scores,-105.0,-115.0,0.4901397864553317,0.4891657638136511,0
+978,2024|10|Michigan State|Michigan,2024,Away,3.0,3656,stored_original_scores,-110.0,-110.0,0.5548585929677444,0.5,0
+979,2024|10|Penn State|Wisconsin,2024,Home,6.5,3657|3711,stored_original_scores,-110.0,-110.0,0.5465563302236986,0.5,0
+980,2024|10|Auburn|Kentucky,2024,Away,2.5,3658|3712,stored_original_scores,-105.0,-115.0,0.5841418650431767,0.4891657638136511,1
+981,2024|10|Kansas|Kansas State,2024,Away,9.5,3659,stored_original_scores,-110.0,-110.0,0.5397941447681508,0.5,1
+982,2024|10|SMU|Duke,2024,Away,-10.5,3660,stored_original_scores,-110.0,-110.0,0.5660449851879364,0.5,0
+983,2024|10|San Jose State|Fresno State,2024,Home,-5.0,3661|3715,stored_original_scores,-110.0,-110.0,0.5117998512172278,0.5,1
+984,2024|10|Cincinnati|Colorado,2024,Away,6.0,3662,stored_original_scores,-110.0,-110.0,0.5293388392443374,0.5,0
+985,2024|10|Washington State|San Diego State,2024,Home,14.0,3663|3717,stored_original_scores,-110.0,-110.0,0.519917929102567,0.5,1
+986,2024|10|Nevada|Hawaii,2024,Away,-2.5,3664|3718,stored_original_scores,-110.0,-110.0,0.5428340310425541,0.5,0
+989,2024|10|Georgia Southern|Old Dominion,2024,Away,2.5,3667,stored_original_scores,-110.0,-110.0,0.5436592333575008,0.5,0
+992,2024|10|Boise State|Nevada-Las Vegas,2024,Away,-3.5,3670,stored_original_scores,-105.0,-115.0,0.5468696445423188,0.4891657638136511,1
+1007,2024|10|BYU|UCF,2024,Away,-2.0,3685,stored_original_scores,-115.0,-105.0,0.5191088584951523,0.5108342361863488,1
+1013,2024|10|Missouri|Alabama,2024,Away,13.5,3691,stored_original_scores,-105.0,-115.0,0.5433942438359831,0.4891657638136511,0
+1030,2024|10|West Virginia|Arizona,2024,Away,3.0,3708,stored_original_scores,-105.0,-115.0,0.5534314738540023,0.4891657638136511,1
+1032,2024|10|Michigan State|Michigan,2024,Away,5.5,3710,stored_original_scores,-110.0,-110.0,0.5506253470667465,0.5,0
+1035,2024|10|Kansas|Kansas State,2024,Away,11.0,3713,stored_original_scores,-110.0,-110.0,0.5372408498211547,0.5,1
+1036,2024|10|SMU|Duke,2024,Away,-12.5,3714,stored_original_scores,-110.0,-110.0,0.5694068617403265,0.5,0
+1038,2024|10|Cincinnati|Colorado,2024,Away,5.5,3716,stored_original_scores,-110.0,-110.0,0.5301919859307064,0.5,0
+1041,2024|11|Jacksonville State|Liberty,2024,Away,2.5,3719|3767,stored_original_scores,-110.0,-110.0,0.5932615612631666,0.5,1
+1042,2024|11|Kennesaw State|Western Kentucky,2024,Away,23.5,3720|3768,stored_original_scores,-105.0,-115.0,0.5984447606669614,0.4891657638136511,1
+1043,2024|11|New Mexico State|Florida International,2024,Away,9.5,3721|3769,stored_original_scores,-110.0,-110.0,0.5349320501126419,0.5,0
+1044,2024|11|Louisiana|Texas State,2024,Away,3.5,3722|3770,stored_original_scores,100.0,-120.0,0.537199819139576,0.4782608695652174,1
+1045,2024|11|Louisiana Tech|Sam Houston,2024,Away,9.5,3723|3771,stored_original_scores,-105.0,-115.0,0.5774934395163441,0.4891657638136511,1
+1046,2024|11|Tulane|Charlotte,2024,Away,-16.5,3724|3772,stored_original_scores,-110.0,-110.0,0.5041656943620234,0.5,1
+1047,2024|11|Georgia State|Connecticut,2024,Away,7.5,3725|3773,stored_original_scores,-110.0,-110.0,0.5647671198867162,0.5,1
+1048,2024|11|South Florida|Florida Atlantic,2024,Away,-2.5,3726|3774,stored_original_scores,-115.0,-105.0,0.551813413392528,0.5108342361863488,1
+1049,2024|11|San Diego State|Boise State,2024,Away,23.0,3727|3775,stored_original_scores,-110.0,-110.0,0.5474313093526347,0.5,0
+1050,2024|11|Air Force|Army,2024,Away,23.0,3728|3776,stored_original_scores,-110.0,-110.0,0.5284790235606356,0.5,1
+1051,2024|11|Buffalo|Akron,2024,Home,1.0,3729|3777,stored_original_scores,-115.0,-105.0,0.5134430837796001,0.5108342361863488,0
+1052,2024|11|Duke|Miami (FL),2024,Home,-20.0,3730|3778,stored_original_scores,-110.0,-110.0,0.515622341477072,0.5,1
+1053,2024|11|Memphis|UTSA,2024,Home,7.0,3731|3779,stored_original_scores,-105.0,-115.0,0.507852360964367,0.4891657638136511,1
+1054,2024|11|Minnesota|Illinois,2024,Away,-3.0,3732|3780,stored_original_scores,-110.0,-110.0,0.5713526383280528,0.5,1
+1055,2024|11|Ole Miss|Arkansas,2024,Home,7.0,3733|3781,stored_original_scores,-110.0,-110.0,0.5150711348947632,0.5,0
+1056,2024|11|Northwestern|Purdue,2024,Home,1.0,3734|3782,stored_original_scores,-110.0,-110.0,0.5138368438443863,0.5,0
+1057,2024|11|Ohio State|Penn State,2024,Home,3.5,3735|3783,stored_original_scores,-110.0,-110.0,0.5147462511209844,0.5,0
+1058,2024|11|Stanford|North Carolina State,2024,Home,-9.5,3736|3784,stored_original_scores,-110.0,-110.0,0.5323856159312828,0.5,1
+1059,2024|11|Toledo|Eastern Michigan,2024,Away,-9.0,3737|3785,stored_original_scores,-110.0,-110.0,0.5389125588810011,0.5,0
+1060,2024|11|Virginia Tech|Syracuse,2024,Away,-4.0,3738|3786,stored_original_scores,-110.0,-110.0,0.5698971998655901,0.5,0
+1061,2024|11|Vanderbilt|Auburn,2024,Home,-6.5,3739|3787,stored_original_scores,-115.0,-105.0,0.5209315836648503,0.5108342361863488,0
+1062,2024|11|Old Dominion|Appalachian State,2024,Away,-3.0,3740|3788,stored_original_scores,-105.0,-115.0,0.5423727756383524,0.4891657638136511,0
+1063,2024|11|Tulsa|UAB,2024,Away,3.0,3741|3789,stored_original_scores,-105.0,-115.0,0.5472528147580591,0.4891657638136511,0
+1064,2024|11|Arizona|UCF,2024,Home,-6.0,3742|3790,stored_original_scores,-110.0,-110.0,0.5088790826225704,0.5,1
+1065,2024|11|Florida|Georgia,2024,Away,17.0,3743|3791,stored_original_scores,-115.0,-105.0,0.556883624945198,0.5108342361863488,1
+1066,2024|11|Indiana|Michigan State,2024,Away,-7.5,3744|3792,stored_original_scores,-105.0,-115.0,0.5240991195363388,0.4891657638136511,1
+1067,2024|11|Kansas State|Houston,2024,Away,-13.0,3745|3793,stored_original_scores,-110.0,-110.0,0.5387265196327704,0.5,0
+1068,2024|11|Middle Tennessee State|UTEP,2024,Home,-3.0,3746|3794,stored_original_scores,-110.0,-110.0,0.5306398030928035,0.5,0
+1069,2024|11|North Carolina|Florida State,2024,Away,-2.0,3747|3795,stored_original_scores,-110.0,-110.0,0.5439314827622664,0.5,1
+1070,2024|11|Oregon|Michigan,2024,Away,-15.5,3748|3796,stored_original_scores,-110.0,-110.0,0.5682630120199416,0.5,1
+1071,2024|11|Texas Tech|Iowa State,2024,Home,-14.0,3749|3797,stored_original_scores,-105.0,-115.0,0.5183918993041814,0.4891657638136511,0
+1072,2024|11|UCLA|Nebraska,2024,Away,6.0,3750|3798,stored_original_scores,-105.0,-115.0,0.5858829732891389,0.4891657638136511,1
+1073,2024|11|Louisiana-Monroe|Marshall,2024,Home,-10.0,3751|3799,stored_original_scores,-115.0,-105.0,0.5482994363756424,0.5108342361863488,0
+1074,2024|11|Coastal Carolina|Troy,2024,Home,4.5,3752|3800,stored_original_scores,-110.0,-110.0,0.5053441869091286,0.5,1
+1075,2024|11|Navy|Rice,2024,Home,10.5,3753|3801,stored_original_scores,-110.0,-110.0,0.5555926085302134,0.5,1
+1076,2024|11|Wyoming|New Mexico,2024,Home,-7.5,3754|3802,stored_original_scores,-105.0,-115.0,0.5442773093431624,0.4891657638136511,0
+1077,2024|11|Massachusetts|Mississippi State,2024,Away,18.0,3755|3803,stored_original_scores,-110.0,-110.0,0.526372626442453,0.5,0
+1078,2024|11|Arizona State|Oklahoma State,2024,Away,-3.0,3756|3804,stored_original_scores,-105.0,-115.0,0.5135965310878529,0.4891657638136511,1
+1079,2024|11|Hawaii|Fresno State,2024,Away,13.5,3757|3805,stored_original_scores,-105.0,-115.0,0.4932403665398046,0.4891657638136511,1
+1080,2024|11|Georgia Southern|South Alabama,2024,Home,-6.5,3758|3806,stored_original_scores,-105.0,-115.0,0.5603524833328593,0.4891657638136511,0
+1081,2024|11|Louisville|Clemson,2024,Home,-10.5,3759|3807,stored_original_scores,-110.0,-110.0,0.5037780197839692,0.5,0
+1082,2024|11|Texas A&M|South Carolina,2024,Away,-2.5,3760|3808,stored_original_scores,-110.0,-110.0,0.5211584170389916,0.5,0
+1083,2024|11|USC|Washington,2024,Away,-2.5,3761|3809,stored_original_scores,-115.0,-105.0,0.5889706697588454,0.5108342361863488,0
+1084,2024|11|Wisconsin|Iowa,2024,Away,3.0,3762|3810,stored_original_scores,-110.0,-110.0,0.5558963120332858,0.5,0
+1085,2024|11|Kentucky|Tennessee,2024,Home,-16.5,3763|3811,stored_original_scores,-110.0,-110.0,0.5703280350944772,0.5,0
+1086,2024|11|Colorado State|Nevada,2024,Away,-2.0,3764|3812,stored_original_scores,-110.0,-110.0,0.5529603783765925,0.5,1
+1087,2024|11|Pitt|SMU,2024,Away,7.5,3765|3813,stored_original_scores,-115.0,-105.0,0.5420837309167981,0.5108342361863488,0
+1137,2024|12|Bowling Green|Central Michigan,2024,Home,13.5,3815|3865,stored_original_scores,-105.0,-115.0,0.507428446147802,0.4891657638136511,1
+1138,2024|12|Miami (OH)|Ball State,2024,Away,-12.0,3816|3866,stored_original_scores,-110.0,-110.0,0.5470784667035075,0.5,0
+1139,2024|12|Northern Illinois|Western Michigan,2024,Away,-2.5,3817|3867,stored_original_scores,-110.0,-110.0,0.527793253252817,0.5,1
+1140,2024|12|Ohio|Kent State,2024,Away,-17.5,3818|3868,stored_original_scores,-110.0,-110.0,0.5743122003342818,0.5,1
+1141,2024|12|Appalachian State|Coastal Carolina,2024,Away,1.0,3819|3869,stored_original_scores,-110.0,-110.0,0.554922140808173,0.5,0
+1142,2024|12|Florida Atlantic|East Carolina,2024,Away,7.5,3820|3870,stored_original_scores,-110.0,-110.0,0.5130975403512043,0.5,0
+1143,2024|12|California|Wake Forest,2024,Away,-7.0,3821|3871,stored_original_scores,-110.0,-110.0,0.5191115049215044,0.5,1
+1144,2024|12|Iowa|UCLA,2024,Away,-6.5,3822|3872,stored_original_scores,-110.0,-110.0,0.5282381299036968,0.5,0
+1145,2024|12|Rice|Memphis,2024,Away,9.0,3823|3873,stored_original_scores,-110.0,-110.0,0.5101513449771343,0.5,1
+1146,2024|12|New Mexico|San Diego State,2024,Away,3.0,3824|3874,stored_original_scores,-110.0,-110.0,0.5920914708392286,0.5,1
+1147,2024|12|Florida|Texas,2024,Away,21.5,3825|3875,stored_original_scores,-110.0,-110.0,0.5380659159788207,0.5,0
+1148,2024|12|Georgia|Ole Miss,2024,Away,-2.5,3826|3876,stored_original_scores,-110.0,-110.0,0.5493821755204216,0.5,0
+1149,2024|12|Miami (FL)|Georgia Tech,2024,Away,-11.0,3827|3877,stored_original_scores,-110.0,-110.0,0.5053997592938994,0.5,0
+1150,2024|12|Minnesota|Rutgers,2024,Away,-6.0,3828|3878,stored_original_scores,-110.0,-110.0,0.5129175469442401,0.5,0
+1151,2024|12|Navy|South Florida,2024,Home,3.5,3829|3879,stored_original_scores,-115.0,-105.0,0.5140126711952434,0.5108342361863488,0
+1152,2024|12|Purdue|Ohio State,2024,Away,37.5,3830,stored_original_scores,-110.0,-110.0,0.5216113459166154,0.5,0
+1153,2024|12|Syracuse|Boston College,2024,Away,2.5,3831|3880,stored_original_scores,-110.0,-110.0,0.5222349029166587,0.5,0
+1154,2024|12|Texas State|Louisiana-Monroe,2024,Away,-7.0,3832|3881,stored_original_scores,-110.0,-110.0,0.549898732749273,0.5,1
+1155,2024|12|West Virginia|Cincinnati,2024,Away,4.5,3833|3882,stored_original_scores,-110.0,-110.0,0.5307204705268952,0.5,1
+1156,2024|12|Liberty|Middle Tennessee State,2024,Away,-10.5,3834|3883,stored_original_scores,-110.0,-110.0,0.5489726164203175,0.5,1
+1157,2024|12|Connecticut|UAB,2024,Away,-6.5,3835|3884,stored_original_scores,-105.0,-115.0,0.5010004642966935,0.4891657638136511,1
+1158,2024|12|Marshall|Southern Mississippi,2024,Away,-14.0,3836|3885,stored_original_scores,-105.0,-115.0,0.550838078223409,0.4891657638136511,1
+1159,2024|12|Army|North Texas,2024,Away,-5.5,3837|3886,stored_original_scores,-115.0,-105.0,0.5374084380982016,0.5108342361863488,1
+1160,2024|12|Clemson|Virginia Tech,2024,Away,-6.5,3838|3887,stored_original_scores,-110.0,-110.0,0.5260580292374842,0.5,1
+1161,2024|12|Duke|North Carolina State,2024,Away,3.0,3839|3888,stored_original_scores,-105.0,-115.0,0.5015492200227679,0.4891657638136511,1
+1162,2024|12|Georgia State|James Madison,2024,Away,16.5,3840|3889,stored_original_scores,-110.0,-110.0,0.5588788505453138,0.5,0
+1163,2024|12|Iowa State|Kansas,2024,Home,3.0,3841|3890,stored_original_scores,-115.0,-105.0,0.5172140250673867,0.5108342361863488,1
+1164,2024|12|Michigan|Indiana,2024,Away,14.0,3842|3891,stored_original_scores,-115.0,-105.0,0.5739722948755807,0.5108342361863488,1
+1165,2024|12|San Jose State|Oregon State,2024,Away,2.5,3843|3892,stored_original_scores,100.0,-120.0,0.5581286233575038,0.4782608695652174,1
+1166,2024|12|Colorado|Texas Tech,2024,Away,-5.0,3844,stored_original_scores,-105.0,-115.0,0.5006332716742842,0.4891657638136511,1
+1167,2024|12|Kennesaw State|UTEP,2024,Away,4.0,3845|3894,stored_original_scores,-110.0,-110.0,0.5287255751130947,0.5,0
+1168,2024|12|Temple|Tulane,2024,Away,26.5,3846|3895,stored_original_scores,-110.0,-110.0,0.5310052346164661,0.5,0
+1169,2024|12|South Carolina|Vanderbilt,2024,Away,-3.5,3847|3896,stored_original_scores,-110.0,-110.0,0.5129237951175163,0.5,1
+1170,2024|12|Jacksonville State|Louisiana Tech,2024,Away,-10.0,3848|3897,stored_original_scores,-110.0,-110.0,0.5239770025075229,0.5,0
+1171,2024|12|Arkansas State|Louisiana,2024,Away,16.5,3849|3898,stored_original_scores,-105.0,-115.0,0.5444441891995008,0.4891657638136511,0
+1172,2024|12|Western Kentucky|New Mexico State,2024,Home,18.0,3850|3899,stored_original_scores,-110.0,-110.0,0.5617513019294764,0.5,1
+1173,2024|12|Alabama|LSU,2024,Home,3.0,3851|3900,stored_original_scores,-115.0,-105.0,0.5181325356038002,0.5108342361863488,0
+1174,2024|12|UCF|Arizona State,2024,Home,-3.0,3852|3901,stored_original_scores,-110.0,-110.0,0.5449245203437728,0.5,1
+1175,2024|12|Maryland|Oregon,2024,Home,-25.0,3853|3902,stored_original_scores,-110.0,-110.0,0.5024139027105268,0.5,0
+1176,2024|12|Mississippi State|Tennessee,2024,Away,24.0,3854|3903,stored_original_scores,-110.0,-110.0,0.5358898859896973,0.5,1
+1177,2024|12|Oklahoma State|Texas Christian,2024,Home,-10.5,3855|3904,stored_original_scores,-110.0,-110.0,0.5098404642425531,0.5,1
+1178,2024|12|Florida State|Notre Dame,2024,Away,25.5,3856|3905,stored_original_scores,-110.0,-110.0,0.5171699488814251,0.5,0
+1179,2024|12|Oklahoma|Missouri,2024,Away,1.0,3857|3906,stored_original_scores,-110.0,-110.0,0.5282869355520732,0.5,0
+1180,2024|12|Nevada|Boise State,2024,Away,24.0,3858|3907,stored_original_scores,-110.0,-110.0,0.5249695388930763,0.5,1
+1181,2024|12|Virginia|Pitt,2024,Away,7.5,3859|3908,stored_original_scores,-110.0,-110.0,0.5463829149346942,0.5,1
+1182,2024|12|Washington|Penn State,2024,Away,13.5,3860|3909,stored_original_scores,-110.0,-110.0,0.5329887494634606,0.5,0
+1183,2024|12|Nevada-Las Vegas|Hawaii,2024,Away,-13.5,3861|3910,stored_original_scores,-105.0,-115.0,0.5479629537138023,0.4891657638136511,0
+1184,2024|12|Fresno State|Air Force,2024,Home,10.5,3862|3911,stored_original_scores,-110.0,-110.0,0.5356944233241535,0.5,1
+1185,2024|12|BYU|Utah,2024,Home,4.0,3863|3912,stored_original_scores,-110.0,-110.0,0.5279697683436642,0.5,1
+1186,2024|12|Utah State|Washington State,2024,Away,20.5,3864|3913,stored_original_scores,-110.0,-110.0,0.6218853895388905,0.5,0
+1215,2024|12|Colorado|Texas Tech,2024,Away,-3.5,3893,stored_original_scores,-105.0,-115.0,0.4980647382757203,0.4891657638136511,1
+1236,2024|13|Ball State|Buffalo,2024,Home,-3.5,3914|3967,saved_event_pool,-110.0,-110.0,0.5063829518389715,0.5,0
+1237,2024|13|Central Michigan|Toledo,2024,Away,14.5,3915|3968,saved_event_pool,-110.0,-110.0,0.5622914734262903,0.5,0
+1238,2024|13|Western Michigan|Bowling Green,2024,Away,9.5,3916|3969,saved_event_pool,-110.0,-110.0,0.5195686410271013,0.5,0
+1239,2024|13|Akron|Northern Illinois,2024,Away,14.5,3917|3970,saved_event_pool,-110.0,-110.0,0.5559393275195741,0.5,1
+1240,2024|13|Eastern Michigan|Ohio,2024,Home,-10.5,3918|3971,saved_event_pool,-110.0,-110.0,0.5226030625872,0.5,1
+1241,2024|13|Kent State|Miami (OH),2024,Away,30.0,3919|3972,saved_event_pool,-105.0,-115.0,0.4952658218046231,0.4891657638136511,1
+1242,2024|13|East Carolina|Tulsa,2024,Away,-15.0,3920|3973,fixture_overlay,-105.0,-115.0,0.5431023927782105,0.4891657638136511,0
+1243,2024|13|North Texas|UTSA,2024,Home,1.0,3921|3974,October_audit,-110.0,-110.0,0.5507892111496449,0.5,1
+1244,2024|13|Wyoming|Colorado State,2024,Away,9.5,3922|3975,saved_event_pool,-110.0,-110.0,0.5683912088033689,0.5,0
+1245,2024|13|UCLA|Washington,2024,Away,4.0,3923|3976,saved_event_pool,-110.0,-110.0,0.5089891298905365,0.5,0
+1246,2024|13|Houston|Arizona,2024,Home,-1.0,3924|3977,saved_event_pool,-110.0,-110.0,0.5174899032048652,0.5,1
+1247,2024|13|Clemson|Pitt,2024,Away,-10.0,3925|3978,saved_event_pool,-110.0,-110.0,0.5594391725531176,0.5,0
+1248,2024|13|Liberty|Massachusetts,2024,Away,-14.5,3926|3979,saved_event_pool,-105.0,-115.0,0.537001842906559,0.4891657638136511,0
+1249,2024|13|Ohio State|Northwestern,2024,Away,-28.5,3928|3981,saved_event_pool,-110.0,-110.0,0.543736377944721,0.5,0
+1250,2024|13|Texas|Arkansas,2024,Home,13.5,3929|3982,saved_event_pool,-105.0,-115.0,0.4945831362016459,0.4891657638136511,1
+1251,2024|13|Tulane|Navy,2024,Away,-7.0,3930|3983,saved_event_pool,-110.0,-110.0,0.528390444815134,0.5,1
+1252,2024|13|Utah|Colorado,2024,Away,11.5,3931|3984,saved_event_pool,-110.0,-110.0,0.5335683969603964,0.5,0
+1253,2024|13|Louisiana-Monroe|Auburn,2024,Home,-24.0,3932|3985,saved_event_pool,-115.0,-105.0,0.5553792513160374,0.5108342361863488,1
+1254,2024|13|Coastal Carolina|Marshall,2024,Home,-9.5,3933|3986,saved_event_pool,-110.0,-110.0,0.5098432146607471,0.5,1
+1255,2024|13|Florida International|Jacksonville State,2024,Home,-14.0,3935|3988,saved_event_pool,-110.0,-110.0,0.5097162169463008,0.5,0
+1256,2024|13|Michigan State|Illinois,2024,Home,-3.0,3936|3989,saved_event_pool,-105.0,-115.0,0.5172925711087049,0.4891657638136511,1
+1257,2024|13|Hawaii|Utah State,2024,Home,2.5,3937|3990,October_audit,-105.0,-115.0,0.5641770213062978,0.4891657638136511,1
+1258,2024|13|Sam Houston|Kennesaw State,2024,Home,15.5,3938|3991,saved_event_pool,-110.0,-110.0,0.526465551892711,0.5,1
+1259,2024|13|Syracuse|California,2024,Away,9.5,3939|3992,October_audit,-110.0,-110.0,0.5482794108640877,0.5,1
+1260,2024|13|Boston College|SMU,2024,Away,19.0,3940|3993,fixture_overlay,-115.0,-105.0,0.5295708156252453,0.5108342361863488,1
+1261,2024|13|LSU|Florida,2024,Home,4.0,3941|3994,saved_event_pool,-110.0,-110.0,0.5229777185987636,0.5,1
+1262,2024|13|Louisville|Stanford,2024,Away,-21.0,3942,saved_event_pool,-110.0,-110.0,0.5023241150291812,0.5,0
+1263,2024|13|Oregon State|Air Force,2024,Home,3.5,3943|3996,October_audit,-115.0,-105.0,0.564217359961174,0.5108342361863488,1
+1264,2024|13|Penn State|Purdue,2024,Home,28.5,3944|3997,saved_event_pool,105.0,-125.0,0.4842973047957956,0.4675324675324675,0
+1265,2024|13|South Florida|Charlotte,2024,Away,-3.0,3945|3998,saved_event_pool,-105.0,-115.0,0.543300375836654,0.4891657638136511,1
+1266,2024|13|Virginia|Notre Dame,2024,Home,-22.5,3946|3999,fixture_overlay,-110.0,-110.0,0.5188645291808904,0.5,0
+1267,2024|13|Baylor|West Virginia,2024,Away,-2.5,3947|4000,saved_event_pool,-115.0,-105.0,0.5836045127101489,0.5108342361863488,1
+1268,2024|13|Nebraska|USC,2024,Away,9.5,3949|4002,saved_event_pool,-110.0,-110.0,0.5120295021922504,0.5,1
+1269,2024|13|Troy|Georgia Southern,2024,Away,7.5,3950|4003,fixture_overlay,-110.0,-110.0,0.5612168979436405,0.5,1
+1270,2024|13|Missouri|South Carolina,2024,Away,13.5,3951|4004,saved_event_pool,-110.0,-110.0,0.5518904982119345,0.5,1
+1277,2024|13|New Mexico State|Texas A&M,2024,Away,39.5,3960,saved_event_pool,-110.0,-110.0,0.5572429099686692,0.5,1
+1310,2024|13|Louisville|Stanford,2024,Away,-20.5,3995,saved_event_pool,-110.0,-110.0,0.5014679464162844,0.5,0
+1331,2024|14|Akron|Kent State,2024,Away,-10.0,4019|4081,saved_event_pool,-115.0,-105.0,0.5521772795534738,0.5108342361863488,1
+1332,2024|14|Western Michigan|Central Michigan,2024,Home,5.5,4020|4082,saved_event_pool,-105.0,-115.0,0.4912194296302378,0.4891657638136511,1
+1333,2024|14|Northern Illinois|Miami (OH),2024,Home,-1.5,4021|4083,saved_event_pool,-110.0,-110.0,0.5012048391960239,0.5,1
+1334,2024|14|Buffalo|Eastern Michigan,2024,Away,-1.0,4022|4084,fixture_overlay,-105.0,-115.0,0.517884410830456,0.4891657638136511,1
+1335,2024|14|Ohio|Toledo,2024,Away,2.0,4023,fixture_overlay,-110.0,-110.0,0.5894823895925336,0.5,1
+1336,2024|14|North Carolina State|Georgia Tech,2024,Away,9.0,4024|4086,saved_event_pool,-110.0,-110.0,0.5303158256975647,0.5,1
+1337,2024|14|Temple|UTSA,2024,Home,-16.0,4025|4087|4090,fixture_overlay,-110.0,-110.0,0.5398079295866469,0.5,1
+1338,2024|14|Purdue|Michigan State,2024,Away,14.0,4026|4091,fixture_overlay,-110.0,-110.0,0.5374866149747463,0.5,1
+1339,2024|14|Nevada-Las Vegas|San Jose State,2024,Away,-7.5,4027|4089|4092,fixture_overlay,-110.0,-110.0,0.5091463958973262,0.5,1
+1340,2024|14|Connecticut|Syracuse,2024,Away,10.0,4028|4093,saved_event_pool,-105.0,-115.0,0.5090115804748122,0.4891657638136511,1
+1341,2024|14|Illinois|Rutgers,2024,Away,-1.0,4029|4094,saved_event_pool,-105.0,-115.0,0.50869110986824,0.4891657638136511,1
+1342,2024|14|Indiana|Ohio State,2024,Away,13.0,4030|4095,saved_event_pool,-110.0,-110.0,0.5184821466153046,0.5,0
+1343,2024|14|Iowa|Maryland,2024,Away,-4.0,4031,fixture_overlay,-110.0,-110.0,0.5656358929053159,0.5,1
+1344,2024|14|Ole Miss|Florida,2024,Away,-10.5,4032|4097,saved_event_pool,-105.0,-115.0,0.5634552461129229,0.4891657638136511,0
+1345,2024|14|North Carolina|Boston College,2024,Away,-3.0,4033|4098,saved_event_pool,-110.0,-110.0,0.5701796561712539,0.5,0
+1346,2024|14|SMU|Virginia,2024,Away,-9.0,4034|4099,saved_event_pool,-110.0,-110.0,0.539066279864807,0.5,1
+1347,2024|14|Sam Houston|Jacksonville State,2024,Home,-6.0,4035|4100,saved_event_pool,-110.0,-110.0,0.5129473894544653,0.5,1
+1348,2024|14|Wake Forest|Miami (FL),2024,Away,24.5,4036|4101,fixture_overlay,-110.0,-110.0,0.5213559258107942,0.5,0
+1349,2024|14|Massachusetts|Georgia,2024,Away,42.0,4037|4102,saved_event_pool,-105.0,-115.0,0.5320664025444316,0.4891657638136511,1
+1350,2024|14|Western Kentucky|Liberty,2024,Away,1.5,4039|4104,saved_event_pool,-110.0,-110.0,0.5112303801025904,0.5,0
+1351,2024|14|Bowling Green|Ball State,2024,Away,-11.5,4040|4105,saved_event_pool,-110.0,-110.0,0.5304428171751225,0.5,1
+1352,2024|14|Rice|UAB,2024,Away,-6.5,4041|4106,saved_event_pool,-115.0,-105.0,0.5596228044850193,0.5108342361863488,0
+1353,2024|14|James Madison|Appalachian State,2024,Home,7.0,4042|4107,saved_event_pool,-110.0,-110.0,0.5165759075417262,0.5,1
+1354,2024|14|New Mexico State|Middle Tennessee State,2024,Away,3.0,4043|4108,saved_event_pool,-105.0,-115.0,0.5271907956932973,0.4891657638136511,1
+1355,2024|14|Arizona|Texas Christian,2024,Home,-11.5,4044|4109,fixture_overlay,-110.0,-110.0,0.5198403350789863,0.5,1
+1356,2024|14|Charlotte|Florida Atlantic,2024,Away,-2.5,4045|4110,saved_event_pool,-115.0,-105.0,0.5631857292534301,0.5108342361863488,1
+1357,2024|14|Florida International|Kennesaw State,2024,Home,9.0,4046|4111,saved_event_pool,-110.0,-110.0,0.5198210976399775,0.5,1
+1358,2024|14|South Alabama|Southern Mississippi,2024,Away,-24.0,4047,saved_event_pool,-110.0,-110.0,0.5550904564889062,0.5,0
+1359,2024|14|Louisiana-Monroe|Arkansas State,2024,Home,-3.0,4048|4113,saved_event_pool,-110.0,-110.0,0.5340241389161239,0.5,1
+1360,2024|14|BYU|Arizona State,2024,Home,-3.0,4049|4114,saved_event_pool,-110.0,-110.0,0.5292770812709364,0.5,1
+1361,2024|14|UCF|West Virginia,2024,Away,-3.0,4050|4115,fixture_overlay,-110.0,-110.0,0.5335559042300947,0.5,0
+1362,2024|14|Colorado|Kansas,2024,Away,-2.5,4051|4116,saved_event_pool,-110.0,-110.0,0.5043624513659952,0.5,0
+1363,2024|14|East Carolina|North Texas,2024,Away,3.0,4052|4117,fixture_overlay,-110.0,-110.0,0.5714279494030008,0.5,1
+1364,2024|14|Georgia Southern|Coastal Carolina,2024,Home,-2.5,4053|4118,saved_event_pool,-110.0,-110.0,0.5162130112976545,0.5,0
+1365,2024|14|Kentucky|Texas,2024,Away,20.5,4054|4119,fixture_overlay,-110.0,-110.0,0.515537370065643,0.5,1
+1366,2024|14|Northwestern|Michigan,2024,Home,-11.0,4055|4120,fixture_overlay,-110.0,-110.0,0.5078162677652449,0.5,1
+1367,2024|14|Penn State|Minnesota,2024,Away,-12.0,4056|4121,saved_event_pool,-110.0,-110.0,0.5168851371871119,0.5,0
+1368,2024|14|San Diego State|Utah State,2024,Away,5.0,4057,fixture_overlay,-105.0,-115.0,0.5095632561712669,0.4891657638136511,0
+1369,2024|14|Stanford|California,2024,Home,-14.0,4058|4123,fixture_overlay,-110.0,-110.0,0.5254923282881339,0.5,0
+1370,2024|14|Texas Tech|Oklahoma State,2024,Away,-3.5,4059|4124,fixture_overlay,-110.0,-110.0,0.5597826566529602,0.5,1
+1371,2024|14|Tulsa|South Florida,2024,Away,17.0,4060|4125,saved_event_pool,-105.0,-115.0,0.4974582541373465,0.4891657638136511,0
+1372,2024|14|Wisconsin|Nebraska,2024,Away,2.5,4061|4126,fixture_overlay,-105.0,-115.0,0.50142386976144,0.4891657638136511,0
+1373,2024|14|Louisiana Tech|Arkansas,2024,Away,22.0,4062|4127,fixture_overlay,-110.0,-110.0,0.5230457913297167,0.5,1
+1374,2024|14|Pitt|Louisville,2024,Home,-8.0,4063|4128,saved_event_pool,-110.0,-110.0,0.5022780458891487,0.5,1
+1375,2024|14|Missouri|Mississippi State,2024,Away,-7.5,4064|4129,saved_event_pool,-110.0,-110.0,0.5168732966141203,0.5,1
+1376,2024|14|Troy|Louisiana,2024,Away,10.5,4065|4130,saved_event_pool,-115.0,-105.0,0.5175418005574351,0.5108342361863488,0
+1377,2024|14|Army|Notre Dame,2024,Away,14.0,4066|4131,saved_event_pool,-105.0,-115.0,0.4995442405553766,0.4891657638136511,0
+1378,2024|14|Baylor|Houston,2024,Home,8.0,4067|4132,fixture_overlay,-110.0,-110.0,0.50594009285839,0.5,0
+1379,2024|14|Boise State|Wyoming,2024,Home,22.5,4068|4133,fixture_overlay,-105.0,-115.0,0.5157649359719141,0.4891657638136511,1
+1380,2024|14|Georgia State|Texas State,2024,Home,-20.5,4069|4134,fixture_overlay,-110.0,-110.0,0.5166629089927768,0.5,0
+1381,2024|14|Washington State|Oregon State,2024,Away,-12.5,4070|4135,fixture_overlay,-115.0,-105.0,0.5544163206014986,0.5108342361863488,0
+1382,2024|14|Alabama|Oklahoma,2024,Away,-14.0,4071|4136,saved_event_pool,-105.0,-115.0,0.5340676609048765,0.4891657638136511,0
+1383,2024|14|Iowa State|Utah,2024,Home,7.0,4072|4137,fixture_overlay,-105.0,-115.0,0.5131107377587715,0.4891657638136511,1
+1384,2024|14|Marshall|Old Dominion,2024,Home,-2.0,4073|4138,saved_event_pool,-110.0,-110.0,0.5081859122040694,0.5,0
+1385,2024|14|Vanderbilt|LSU,2024,Away,7.5,4075|4140,saved_event_pool,-115.0,-105.0,0.5459466466065539,0.5108342361863488,1
+1386,2024|14|Cincinnati|Kansas State,2024,Away,8.5,4076|4141,saved_event_pool,-110.0,-110.0,0.5364514075187488,0.5,0
+1387,2024|14|Virginia Tech|Duke,2024,Away,-3.5,4077|4142,saved_event_pool,-110.0,-110.0,0.5090479874268488,0.5,0
+1388,2024|14|Air Force|Nevada,2024,Away,3.5,4078|4143,October_audit,-115.0,-105.0,0.590442401187871,0.5108342361863488,1
+1389,2024|14|Colorado State|Fresno State,2024,Away,3.0,4079|4144,saved_event_pool,-115.0,-105.0,0.5395253988095613,0.5108342361863488,0
+1390,2024|14|USC|UCLA,2024,Home,4.5,4080|4145,fixture_overlay,-110.0,-110.0,0.5162074154517038,0.5,0
+1395,2024|14|Ohio|Toledo,2024,Away,1.5,4085,fixture_overlay,-110.0,-110.0,0.5903108939141344,0.5,1
+1398,2024|14|Purdue|Michigan State,2024,Away,13.5,4088,fixture_overlay,-110.0,-110.0,0.5383378734093147,0.5,1
+1406,2024|14|Iowa|Maryland,2024,Away,-6.5,4096,fixture_overlay,-110.0,-110.0,0.5698382030407703,0.5,1
+1421,2024|14|South Alabama|Southern Mississippi,2024,Away,-22.5,4112,saved_event_pool,-110.0,-110.0,0.5525516801394624,0.5,0
+1431,2024|14|San Diego State|Utah State,2024,Away,4.0,4122,fixture_overlay,-105.0,-115.0,0.5112748732086687,0.4891657638136511,0
+1454,2024|15|Kent State|Buffalo,2024,Home,-24.0,4146|4213,saved_event_pool,-105.0,-115.0,0.5213209001899708,0.4891657638136511,1
+1455,2024|15|Toledo|Akron,2024,Home,8.5,4147|4214,saved_event_pool,-110.0,-110.0,0.5209379200552468,0.5,1
+1457,2024|15|Ball State|Ohio,2024,Home,-15.0,4149|4216,fixture_overlay,-110.0,-110.0,0.5261523185574513,0.5,1
+1458,2024|15|Miami (OH)|Bowling Green,2024,Away,2.0,4150|4217,fixture_overlay,-110.0,-110.0,0.5217477546194973,0.5,1
+1459,2024|15|Minnesota|Wisconsin,2024,Away,1.5,4151,fixture_overlay,-110.0,-110.0,0.5309671782401513,0.5,1
+1460,2024|15|Navy|East Carolina,2024,Home,1.0,4152|4219,fixture_overlay,-110.0,-110.0,0.5146780801936162,0.5,0
+1461,2024|15|Oklahoma State|Colorado,2024,Away,16.5,4153,fixture_overlay,-115.0,-105.0,0.5330345655404234,0.5108342361863488,0
+1462,2024|15|Oregon State|Boise State,2024,Away,18.5,4154,saved_event_pool,-110.0,-110.0,0.5267819255083296,0.5,1
+1463,2024|15|Liberty|Sam Houston,2024,Away,-3.0,4155|4222,saved_event_pool,-105.0,-115.0,0.5914276426955909,0.4891657638136511,0
+1464,2024|15|Mississippi State|Ole Miss,2024,Away,26.0,4156|4223,fixture_overlay,-110.0,-110.0,0.5418679227444445,0.5,1
+1465,2024|15|Texas State|South Alabama,2024,Home,1.0,4157|4224,saved_event_pool,-110.0,-110.0,0.5039608250324059,0.5,0
+1466,2024|15|Utah State|Colorado State,2024,Away,6.0,4158|4225,saved_event_pool,-110.0,-110.0,0.5746477542510963,0.5,1
+1467,2024|15|Stanford|San Jose State,2024,Away,2.5,4159,fixture_overlay,-115.0,-105.0,0.5519096024561262,0.5108342361863488,0
+1468,2024|15|Georgia Tech|Georgia,2024,Away,19.0,4160,saved_event_pool,-110.0,-110.0,0.5154181914218872,0.5,1
+1469,2024|15|Nebraska|Iowa,2024,Away,4.0,4161|4228,fixture_overlay,-110.0,-110.0,0.5342882001651801,0.5,1
+1470,2024|15|Utah|UCF,2024,Away,9.5,4162|4229,saved_event_pool,-105.0,-115.0,0.5232002770320384,0.4891657638136511,1
+1471,2024|15|Connecticut|Massachusetts,2024,Home,10.0,4163|4230,saved_event_pool,-110.0,-110.0,0.5005530836628631,0.5,1
+1472,2024|15|Duke|Wake Forest,2024,Away,-4.0,4164|4231,fixture_overlay,-110.0,-110.0,0.5368664812236204,0.5,1
+1473,2024|15|Illinois|Northwestern,2024,Away,-9.0,4165,saved_event_pool,-115.0,-105.0,0.5608120197174978,0.5108342361863488,1
+1474,2024|15|Kansas|Baylor,2024,Away,1.0,4166,fixture_overlay,-110.0,-110.0,0.5392516528386376,0.5,0
+1475,2024|15|Louisville|Kentucky,2024,Away,-4.0,4167,fixture_overlay,-110.0,-110.0,0.5049150698734272,0.5,1
+1476,2024|15|Michigan|Ohio State,2024,Away,20.0,4168,fixture_overlay,-115.0,-105.0,0.5262310624727043,0.5108342361863488,1
+1477,2024|15|North Carolina State|North Carolina,2024,Away,2.5,4169,saved_event_pool,-115.0,-105.0,0.5611059426685953,0.5108342361863488,1
+1478,2024|15|North Texas|Temple,2024,Home,11.0,4170|4237,fixture_overlay,-110.0,-110.0,0.5048736501121711,0.5,1
+1479,2024|15|South Carolina|Clemson,2024,Away,2.5,4171|4238,saved_event_pool,-105.0,-115.0,0.5021811553704432,0.4891657638136511,1
+1480,2024|15|Tennessee|Vanderbilt,2024,Away,-10.5,4172|4239,fixture_overlay,-105.0,-115.0,0.5197506356085044,0.4891657638136511,1
+1481,2024|15|Louisiana|Louisiana-Monroe,2024,Away,-10.0,4173,fixture_overlay,-110.0,-110.0,0.5458274707909994,0.5,1
+1482,2024|15|UTSA|Army,2024,Away,6.5,4174,October_audit,-110.0,-110.0,0.5943437110445985,0.5,1
+1483,2024|15|West Virginia|Texas Tech,2024,Away,3.5,4175|4242,saved_event_pool,-115.0,-105.0,0.5138673801829893,0.5108342361863488,0
+1484,2024|15|Eastern Michigan|Western Michigan,2024,Away,6.5,4176,saved_event_pool,-115.0,-105.0,0.527622860758121,0.5108342361863488,0
+1485,2024|15|Coastal Carolina|Georgia State,2024,Home,-1.0,4177|4244,saved_event_pool,-110.0,-110.0,0.5172892681341394,0.5,0
+1486,2024|15|Middle Tennessee State|Florida International,2024,Away,8.5,4178|4245,saved_event_pool,-110.0,-110.0,0.528390090633656,0.5,0
+1487,2024|15|South Florida|Rice,2024,Away,-6.0,4179,saved_event_pool,-110.0,-110.0,0.572056833121144,0.5,0
+1488,2024|15|Southern Mississippi|Troy,2024,Home,-17.5,4180|4247,saved_event_pool,-110.0,-110.0,0.5013429485062268,0.5,1
+1489,2024|15|Old Dominion|Arkansas State,2024,Home,3.5,4181|4248,saved_event_pool,-110.0,-110.0,0.5154483804471481,0.5,0
+1490,2024|15|Pitt|Boston College,2024,Home,-4.5,4182|4249,fixture_overlay,-110.0,-110.0,0.5296583514965034,0.5,1
+1491,2024|15|Arizona State|Arizona,2024,Away,-9.0,4183|4250,saved_event_pool,-110.0,-110.0,0.5213433104276113,0.5,1
+1492,2024|15|Arkansas|Missouri,2024,Away,3.5,4184|4251,fixture_overlay,-110.0,-110.0,0.5251042600851553,0.5,0
+1493,2024|15|Auburn|Alabama,2024,Away,11.5,4185|4252,October_audit,-110.0,-110.0,0.6264161712313479,0.5,0
+1494,2024|15|California|SMU,2024,Away,13.5,4186|4253,fixture_overlay,-105.0,-115.0,0.5102863931255988,0.4891657638136511,0
+1495,2024|15|Central Michigan|Northern Illinois,2024,Away,12.5,4187|4254,saved_event_pool,-110.0,-110.0,0.5401392071291156,0.5,1
+1496,2024|15|Florida Atlantic|Tulsa,2024,Away,-1.5,4188|4255,saved_event_pool,-110.0,-110.0,0.5052531123951686,0.5,1
+1497,2024|15|Fresno State|UCLA,2024,Away,9.0,4189|4256,saved_event_pool,-110.0,-110.0,0.5537508782918632,0.5,1
+1498,2024|15|Maryland|Penn State,2024,Away,24.5,4190|4257,saved_event_pool,-110.0,-110.0,0.5005588787502896,0.5,0
+1499,2024|15|Miami (FL)|Syracuse,2024,Away,-11.0,4191|4258,saved_event_pool,-110.0,-110.0,0.5152749349294707,0.5,0
+1500,2024|15|Notre Dame|USC,2024,Away,-7.5,4192|4259,saved_event_pool,-115.0,-105.0,0.5245998213283106,0.5108342361863488,1
+1501,2024|15|Rutgers|Michigan State,2024,Away,1.0,4193|4260,saved_event_pool,-110.0,-110.0,0.5425817825262413,0.5,1
+1502,2024|15|UAB|Charlotte,2024,Away,3.0,4194|4261,saved_event_pool,-110.0,-110.0,0.5534156450691817,0.5,1
+1504,2024|15|Kennesaw State|Louisiana Tech,2024,Away,12.5,4196|4263,saved_event_pool,-110.0,-110.0,0.5347011809732893,0.5,0
+1505,2024|15|UTEP|New Mexico State,2024,Home,-3.0,4197|4264,saved_event_pool,-105.0,-115.0,0.4983352396239001,0.4891657638136511,0
+1506,2024|15|Appalachian State|Georgia Southern,2024,Away,2.5,4198|4265,saved_event_pool,-105.0,-115.0,0.5706165367678883,0.4891657638136511,0
+1507,2024|15|Texas Christian|Cincinnati,2024,Away,-2.5,4199|4266,saved_event_pool,-115.0,-105.0,0.5767859664300301,0.5108342361863488,1
+1508,2024|15|Wyoming|Washington State,2024,Away,17.0,4200|4267,October_audit,-110.0,-110.0,0.6106835858744353,0.5,1
+1509,2024|15|Florida|Florida State,2024,Away,-14.5,4201|4268,saved_event_pool,-110.0,-110.0,0.5416387594994709,0.5,1
+1510,2024|15|Oklahoma|LSU,2024,Away,6.0,4202|4269,October_audit,-105.0,-115.0,0.5778318591564011,0.4891657638136511,0
+1511,2024|15|Purdue|Indiana,2024,Away,29.0,4203|4270,saved_event_pool,-110.0,-110.0,0.5505139909441431,0.5,0
+1512,2024|15|Kansas State|Iowa State,2024,Away,3.0,4204|4271,saved_event_pool,-115.0,-105.0,0.519475499429219,0.5108342361863488,0
+1513,2024|15|Texas|Texas A&M,2024,Away,-5.5,4205|4272,fixture_overlay,-115.0,-105.0,0.5359868836104714,0.5108342361863488,1
+1514,2024|15|Washington|Oregon,2024,Away,18.5,4206|4273,saved_event_pool,-110.0,-110.0,0.5401002949862879,0.5,0
+1515,2024|15|Marshall|James Madison,2024,Away,3.5,4207|4274,saved_event_pool,-110.0,-110.0,0.5604236051355314,0.5,1
+1516,2024|15|Nevada|Nevada-Las Vegas,2024,Away,17.5,4208|4275,saved_event_pool,-110.0,-110.0,0.5139092072248026,0.5,0
+1517,2024|15|Virginia|Virginia Tech,2024,Away,7.5,4209|4276,saved_event_pool,-115.0,-105.0,0.5165161944134871,0.5108342361863488,0
+1518,2024|15|Houston|BYU,2024,Away,13.0,4210|4277,saved_event_pool,-110.0,-110.0,0.525111987895049,0.5,1
+1519,2024|15|Air Force|San Diego State,2024,Away,-3.5,4211|4278,saved_event_pool,-105.0,-115.0,0.6029319403339222,0.4891657638136511,1
+1520,2024|15|New Mexico|Hawaii,2024,Away,-2.5,4212|4279,saved_event_pool,-110.0,-110.0,0.619372712500369,0.5,0
+1527,2024|15|Oklahoma State|Colorado,2024,Away,17.0,4220,fixture_overlay,-115.0,-105.0,0.5321820261305119,0.5108342361863488,0
+1528,2024|15|Oregon State|Boise State,2024,Away,20.5,4221,saved_event_pool,-110.0,-110.0,0.5233658269167732,0.5,1
+1534,2024|15|Georgia Tech|Georgia,2024,Away,19.5,4227,saved_event_pool,-110.0,-110.0,0.5145627800835266,0.5,1
+1539,2024|15|Illinois|Northwestern,2024,Away,-7.0,4232,saved_event_pool,-115.0,-105.0,0.5574351948193572,0.5108342361863488,1
+1540,2024|15|Kansas|Baylor,2024,Away,-1.0,4233,fixture_overlay,-110.0,-110.0,0.5427377506227897,0.5,0
+1541,2024|15|Louisville|Kentucky,2024,Away,-3.5,4234,fixture_overlay,-110.0,-110.0,0.5040589578998891,0.5,1
+1542,2024|15|Michigan|Ohio State,2024,Away,21.0,4235,fixture_overlay,-115.0,-105.0,0.5245231129091934,0.5108342361863488,1
+1543,2024|15|North Carolina State|North Carolina,2024,Away,3.5,4236,saved_event_pool,-115.0,-105.0,0.5594184561203951,0.5108342361863488,1
+1547,2024|15|Louisiana|Louisiana-Monroe,2024,Away,-9.5,4240,fixture_overlay,-110.0,-110.0,0.5449783496800834,0.5,1
+1548,2024|15|UTSA|Army,2024,Away,7.0,4241,primary_original_line_prior_verified,-110.0,-110.0,0.5935177464162691,0.5,1
+1550,2024|15|Eastern Michigan|Western Michigan,2024,Away,7.0,4243,saved_event_pool,-115.0,-105.0,0.5267692128446871,0.5108342361863488,0
+1553,2024|15|South Florida|Rice,2024,Away,-5.5,4246,saved_event_pool,-110.0,-110.0,0.5712182276712262,0.5,0
+1587,2024|90|Western Kentucky|Jacksonville State,2024,Home,-3.5,4280|4289,later_master,-115.0,-105.0,0.5563144013659616,0.5108342361863488,1
+1588,2024|90|Tulane|Army,2024,Away,-6.0,4281|4290,later_master,-110.0,-110.0,0.515333246071186,0.5,0
+1589,2024|90|Nevada-Las Vegas|Boise State,2024,Away,4.0,4282|4291,later_master,-110.0,-110.0,0.5339345648742949,0.5,0
+1590,2024|90|Iowa State|Arizona State,2024,Home,-2.0,4283|4292,later_master,-110.0,-110.0,0.5342343416589537,0.5,1
+1591,2024|90|Ohio|Miami (OH),2024,Away,2.5,4284|4293,later_master,-105.0,-115.0,0.5510002821459644,0.4891657638136511,1
+1592,2024|90|Georgia|Texas,2024,Away,2.5,4285|4294,later_master,-105.0,-115.0,0.5354759540727387,0.4891657638136511,1
+1593,2024|90|Marshall|Louisiana,2024,Away,5.5,4286|4295,later_master,-110.0,-110.0,0.561440771626344,0.5,1
+1594,2024|90|Clemson|SMU,2024,Away,2.5,4287|4296,later_master,-110.0,-110.0,0.5158866672569048,0.5,1
+1595,2024|90|Penn State|Oregon,2024,Away,3.5,4288|4297,later_master,-110.0,-110.0,0.5173630044634322,0.5,0
+1605,2024|91|Navy|Army,2024,Away,6.5,4298|4303,later_master,-105.0,-115.0,0.5094663006573082,0.4891657638136511,1
+1606,2024|91|Indiana|Notre Dame,2024,Home,-7.5,4299|4304,later_master,-105.0,-115.0,0.514279470494512,0.4891657638136511,1
+1607,2024|91|SMU|Penn State,2024,Away,9.0,4300|4305,later_master,-110.0,-110.0,0.5263507849097594,0.5,0
+1608,2024|91|Clemson|Texas,2024,Away,11.0,4301|4306,later_master,-110.0,-110.0,0.5191017601090665,0.5,0
+1609,2024|91|Tennessee|Ohio State,2024,Away,7.5,4302|4307,later_master,-120.0,100.0,0.5291957683851881,0.5217391304347826,0
+1615,2024|92|South Alabama|Western Michigan,2024,Away,-9.0,4308|4345,later_master,-110.0,100.0,0.545025432252944,0.5116279069767442,0
+1617,2024|92|Western Kentucky|James Madison,2024,Home,-9.5,4310|4347,later_master,100.0,-110.0,0.4978944808885571,0.48837209302325585,1
+1618,2024|92|California|Nevada-Las Vegas,2024,Away,-1.0,4311|4348,later_master,-110.0,100.0,0.5183853924496434,0.5116279069767442,0
+1619,2024|92|Georgia Southern|Sam Houston,2024,Away,-5.5,4312|4349,later_master,-115.0,100.0,0.5390054750761472,0.5168539325842696,0
+1621,2024|92|Tulane|Florida,2024,Home,-14.0,4314|4351,later_master,100.0,-110.0,0.5434332737833323,0.48837209302325585,1
+1622,2024|92|Indiana|Notre Dame,2024,Home,-7.5,4315|4352,later_master,100.0,-115.0,0.514279470494512,0.4831460674157303,1
+1623,2024|92|SMU|Penn State,2024,Away,8.5,4316|4353,later_master,-110.0,100.0,0.5272045101603952,0.5116279069767442,0
+1624,2024|92|Clemson|Texas,2024,Away,11.0,4317|4354,later_master,-110.0,100.0,0.5191017601090665,0.5116279069767442,0
+1625,2024|92|Tennessee|Ohio State,2024,Away,7.0,4318|4355,later_master,-105.0,100.0,0.5300489441673292,0.5060240963855421,0
+1626,2024|92|Coastal Carolina|UTSA,2024,Home,-8.5,4319|4356,later_master,100.0,-110.0,0.5294408846254189,0.48837209302325585,1
+1627,2024|92|Northern Illinois|Fresno State,2024,Home,3.0,4320|4357,later_master,100.0,-110.0,0.4999027381120016,0.48837209302325585,0
+1628,2024|92|South Florida|San Jose State,2024,Home,-4.0,4321|4358,later_master,100.0,-115.0,0.4891574823481875,0.4831460674157303,0
+1629,2024|92|Pitt|Toledo,2024,Away,-7.5,4322|4359,later_master,-110.0,100.0,0.514172061287426,0.5116279069767442,0
+1630,2024|92|Arkansas State|Bowling Green,2024,Away,7.0,4324|4361,later_master,-110.0,100.0,0.5583528268116749,0.5116279069767442,1
+1631,2024|92|Georgia Tech|Vanderbilt,2024,Away,-2.5,4325|4362,later_master,-110.0,100.0,0.5437767702485073,0.5116279069767442,0
+1632,2024|92|Texas Tech|Arkansas,2024,Away,-3.0,4326|4363,later_master,-105.0,100.0,0.5503060061900011,0.5060240963855421,0
+1633,2024|92|Syracuse|Washington State,2024,Away,-9.5,4327|4364,later_master,-110.0,100.0,0.6038126733368394,0.5116279069767442,1
+1634,2024|92|Texas A&M|USC,2024,Away,-3.5,4328|4365,later_master,-105.0,100.0,0.506151641611337,0.5060240963855421,0
+1635,2024|92|Connecticut|North Carolina,2024,Away,3.0,4329|4366,later_master,-120.0,100.0,0.5554840781113142,0.5217391304347826,1
+1636,2024|92|Boston College|Nebraska,2024,Away,2.5,4330|4367,later_master,-105.0,100.0,0.5402377627293974,0.5060240963855421,0
+1637,2024|92|Louisiana|Texas Christian,2024,Home,-12.0,4331|4368,later_master,100.0,-110.0,0.5324561982160333,0.48837209302325585,1
+1638,2024|92|Iowa State|Miami (FL),2024,Away,3.5,4332|4369,later_master,-115.0,100.0,0.5344175339139204,0.5168539325842696,1
+1639,2024|92|Miami (OH)|Colorado State,2024,Home,2.5,4333|4370,later_master,100.0,-120.0,0.4834001065627095,0.4782608695652174,0
+1640,2024|92|East Carolina|North Carolina State,2024,Away,5.0,4334|4371,later_master,-110.0,100.0,0.5169577749069165,0.5116279069767442,1
+1641,2024|92|BYU|Colorado,2024,Home,-3.0,4335|4372,later_master,100.0,-120.0,0.5032866004731217,0.4782608695652174,0
+1642,2024|92|Iowa|Missouri,2024,Home,-3.5,4336|4373,later_master,100.0,-120.0,0.4953523631771227,0.4782608695652174,0
+1643,2024|92|Alabama|Michigan,2024,Home,10.0,4337|4374,later_master,100.0,-115.0,0.5544703883717593,0.4831460674157303,1
+1644,2024|92|Louisville|Washington,2024,Away,-2.5,4338|4375,later_master,-115.0,100.0,0.5214441121187273,0.5168539325842696,0
+1645,2024|92|South Carolina|Illinois,2024,Home,9.5,4339|4376,later_master,100.0,-110.0,0.5113338662328913,0.48837209302325585,1
+1646,2024|92|Baylor|LSU,2024,Away,-1.0,4340|4377,later_master,-110.0,100.0,0.5836378649481164,0.5116279069767442,0
+1647,2024|92|Duke|Ole Miss,2024,Away,14.5,4341|4378,later_master,-110.0,100.0,0.5529624999158725,0.5116279069767442,0
+1648,2024|92|North Texas|Texas State,2024,Home,-10.0,4342|4379,later_master,100.0,-110.0,0.4971053941811523,0.48837209302325585,0
+1649,2024|92|Minnesota|Virginia Tech,2024,Away,-6.0,4343|4380,later_master,-110.0,100.0,0.5475366998234532,0.5116279069767442,1
+1650,2024|92|Buffalo|Liberty,2024,Away,-1.0,4344|4381,later_master,-105.0,100.0,0.5208537397941809,0.5060240963855421,1

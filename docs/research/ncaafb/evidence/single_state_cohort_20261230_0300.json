@@ -1,0 +1,131 @@
+{
+  "counts": {
+    "single_state_candidates": 1093,
+    "eligible": 1075,
+    "push": 15,
+    "raw_ambiguous_excluded": 30,
+    "ambiguous_or_missing_price": 2,
+    "unlinked_outcome": 1
+  },
+  "eligible_original_keys": 963,
+  "keys_with_multiple_forecasts": 112,
+  "max_forecasts_per_key": 2,
+  "byyear": {
+    "2021": 327,
+    "2022": 362,
+    "2024": 386
+  },
+  "outcome_tiers": {
+    "stored_original_scores": 846,
+    "later_master": 50,
+    "saved_event_pool": 114,
+    "fixture_overlay": 55,
+    "October_audit": 9,
+    "primary_original_line_prior_verified": 1
+  },
+  "source_sha256": {
+    "NCAAFB_DB_CLEAN_2025_SCORES_UPDATED.csv": "f8d3060975575df614ceeb918b86f3aed5fff2888ce6ca8a19f29508128e4224",
+    "NCAAFB_DB_MASTER_FINAL_AUDITED_2026.csv": "608decd9dd5a10bb8030d18acdeac5b19d0099b574f5186818738e9d2af8bbe0",
+    "NCAAFB_HISTORICAL_FIXTURE_RECONCILIATION_20261118.zip": "285871d69b705dfeabc0e49779844887e36d520ae55084f5752a3c5c8cf1972e",
+    "NCAAFB_LATE_SEASON_CALIBRATION_RECONCILIATION_20261023.zip": "08f99bc2072fbece611586d3cd6aec35371fa80ec40ef943b5d3fee6a065f368",
+    "FINAL_LATE_PROSPECTIVE_AUDIT.csv": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "NCAAFB_DB_CLEAN.csv": "271b7290340747a5501a18728620de9485873a2922579852f944ecdef7272d23",
+    "late_input_candidates_20261230_0100.csv": "5fdfa470d6f4127ce5aaea2a72b15c9502c2710e545703514361e8f2aaaa8706"
+  },
+  "excluded": [
+    {
+      "forecast_index0": "26",
+      "game_key": "2021|9|Florida State|Clemson",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "88",
+      "game_key": "2021|10|Coastal Carolina|Georgia Southern",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "106",
+      "game_key": "2021|10|San Diego State|Hawaii",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "150",
+      "game_key": "2021|11|Arkansas|LSU",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "243",
+      "game_key": "2021|13|Florida State|Florida",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "328",
+      "game_key": "2021|90|Kentucky|Iowa",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "745",
+      "game_key": "2022|12|Syracuse|Wake Forest",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "843",
+      "game_key": "2022|13|Auburn|Alabama",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "903",
+      "game_key": "2022|13|Auburn|Alabama",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "937",
+      "game_key": "2024|10|Louisville|Boston College",
+      "status": "ambiguous_or_missing_price"
+    },
+    {
+      "forecast_index0": "967",
+      "game_key": "2024|10|Wake Forest|Stanford",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "991",
+      "game_key": "2024|10|Louisville|Boston College",
+      "status": "ambiguous_or_missing_price"
+    },
+    {
+      "forecast_index0": "1088",
+      "game_key": "2024|11|Texas Christian|Baylor",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "1456",
+      "game_key": "2024|15|Memphis|Tulane",
+      "status": "unlinked_outcome"
+    },
+    {
+      "forecast_index0": "1503",
+      "game_key": "2024|15|Jacksonville State|Western Kentucky",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "1533",
+      "game_key": "2024|15|Stanford|San Jose State",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "1616",
+      "game_key": "2024|92|Memphis|West Virginia",
+      "status": "push"
+    },
+    {
+      "forecast_index0": "1620",
+      "game_key": "2024|92|Ohio|Jacksonville State",
+      "status": "push"
+    }
+  ],
+  "performance_computed": false,
+  "executed_fit_or_pregame_timing_certified": false,
+  "next_method": "Fixed archived p versus same-source two-side no-vig decisive comparator. Equal original-key weighting primary; record weighting sensitivity. Preserve pushes outside binary cohort; no tuning.",
+  "frozen_cohort_sha256": "a93b703e77149c9575bf87c147d43102f8a100adcdf033f456639f50e03664e8"
+}
