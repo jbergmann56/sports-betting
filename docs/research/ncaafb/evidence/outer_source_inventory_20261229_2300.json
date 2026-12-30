@@ -1,0 +1,84 @@
+[
+  {
+    "name": "EV_WEEKS_1_7_OUTER_TESTS.csv",
+    "sha256": "c7a3b599d98f768b1732d0dbfa608c64e2d7bb39ff786b1189c49e72eca50584",
+    "columns": [
+      "Test season",
+      "Selected EV cutoff",
+      "Bets",
+      "Unique games",
+      "ROI",
+      "ROI %"
+    ],
+    "content": "Test season,Selected EV cutoff,Bets,Unique games,ROI,ROI %\n2022,0.0,258,176,0.0036385084413395863,0.4\n2024,0.0,320,182,0.05154103143233578,5.2\n"
+  },
+  {
+    "name": "EV_EARLY_AND_SLOPE_COMPARISON.csv",
+    "sha256": "466af58c39037722424486ed511a04b0c17e89b5266e015afc95e0c49e2c1b75",
+    "columns": [
+      "Model/window",
+      "Bets",
+      "Unique games",
+      "ROI %",
+      "Positive seasons",
+      "Test seasons"
+    ],
+    "content": "Model/window,Bets,Unique games,ROI %,Positive seasons,Test seasons\n\"W8+ same games, no slope\",640,373,-9.7,0,3\n\"W8+ same games, with slope\",331,206,6.0,3,3\nVery early W1-3,218,146,-3.7,1,2\nEarly W5-7,188,106,-9.3,1,2\n"
+  },
+  {
+    "name": "EV_WEEK8_SAME_GAME_SLOPE_TEST.csv",
+    "sha256": "1feed6ffb8bede16d4992a8ee9cda801ed4e5474c23f0b836ce9b78569a4d0b0",
+    "columns": [
+      "test_year",
+      "threshold",
+      "bets",
+      "unique_games",
+      "roi",
+      "Model",
+      "ROI %"
+    ],
+    "content": "test_year,threshold,bets,unique_games,roi,Model,ROI %\n2021,0.05,104,93,-0.00745880233315414,Same games: no slope,-0.7\n2022,0.0,317,169,-0.1786742951192272,Same games: no slope,-17.9\n2024,0.0,219,111,-0.021565953072802367,Same games: no slope,-2.2\n2021,0.12,77,73,0.06640902857729508,Same games: with slope,6.6\n2022,0.1,102,54,0.06904079154718541,Same games: with slope,6.9\n2024,0.08,152,79,0.0511171703963466,Same games: with slope,5.1\n"
+  },
+  {
+    "name": "EV_EARLY_SEASON_OUTER_TESTS.csv",
+    "sha256": "6f6e100e75083c8226d752ba0734cf4af75f9364c1a44f4669d0776d1f567f05",
+    "columns": [
+      "test_year",
+      "threshold",
+      "bets",
+      "unique_games",
+      "roi",
+      "Window",
+      "ROI %"
+    ],
+    "content": "test_year,threshold,bets,unique_games,roi,Window,ROI %\n2022,0.0,133,94,-0.1022693662445215,Very early W1-3,-10.2\n2024,0.0,85,52,0.06477563357358755,Very early W1-3,6.5\n2022,0.1,62,40,0.018204738225776094,Early W5-7,1.8\n2024,0.05,126,66,-0.14751776863578103,Early W5-7,-14.8\n"
+  },
+  {
+    "name": "SPREAD_UNIFIED_CAL_WEEK8.csv",
+    "sha256": "f4f7a504e3fbdb43ad1d5860ae8031f469758099888b58194559018779ad5081",
+    "columns": [
+      "phase",
+      "test_year",
+      "threshold",
+      "bets",
+      "unique_games",
+      "roi",
+      "ROI_pct"
+    ],
+    "content": "phase,test_year,threshold,bets,unique_games,roi,ROI_pct\nWeek 8+,2021,0.2,2,2,0.9090909090909091,90.9090909090909\nWeek 8+,2022,0.02,181,94,0.078316190975331,7.831619097533101\nWeek 8+,2024,0.08,96,50,0.14640778907083254,14.640778907083254\n"
+  },
+  {
+    "name": "SPREAD_UNIFIED_CAL_EARLY.csv",
+    "sha256": "3f87750492859eaba369c4cf5d613ab6d2d979f0b23abd6b32187c5df75bb428",
+    "columns": [
+      "phase",
+      "test_year",
+      "threshold",
+      "bets",
+      "unique_games",
+      "roi",
+      "ROI_pct"
+    ],
+    "content": "phase,test_year,threshold,bets,unique_games,roi,ROI_pct\nWeeks 1-7,2022,0.15,1,1,0.9090909090909091,90.9090909090909\nWeeks 1-7,2024,0.0,60,45,0.10734048560135516,10.734048560135516\n"
+  }
+]

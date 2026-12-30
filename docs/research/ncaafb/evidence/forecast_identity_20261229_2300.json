@@ -1,0 +1,181 @@
+{
+  "FINAL_EARLY_PROSPECTIVE_AUDIT.csv": {
+    "sha256": "c8905134b2e0f281f56b3682b0ff5ea6bae12175f4aa61ec89d021ee0a4c760b",
+    "raw_rows": 1480,
+    "distinct_complete_rows": 903,
+    "exact_duplicate_rows": 577,
+    "excluded_distinct_rows": 0,
+    "eligible_distinct_rows": 903,
+    "visible_input_cells": 900,
+    "varying_probability_cells": 0,
+    "rows_in_varying_cells": 0,
+    "max_probability_span": 0,
+    "varying_cells": [],
+    "interpretation": "Visible inputs only; unexported features, calibrator/version and fit identities unknown. No nondeterminism or leakage certification."
+  },
+  "FINAL_LATE_PROSPECTIVE_AUDIT.csv": {
+    "sha256": "0485f509778105cc37b0652505a98bac91ea77abf8d2eb35cef8b8c0bdbf9f12",
+    "raw_rows": 1687,
+    "distinct_complete_rows": 1123,
+    "exact_duplicate_rows": 564,
+    "excluded_distinct_rows": 0,
+    "eligible_distinct_rows": 1123,
+    "visible_input_cells": 1112,
+    "varying_probability_cells": 10,
+    "rows_in_varying_cells": 20,
+    "max_probability_span": 0.06545540711314979,
+    "varying_cells": [
+      {
+        "identity": [
+          "2024",
+          "2024|13|UAB|Memphis",
+          "Away",
+          14.0,
+          -11.8,
+          -2.2
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.5094459450984863,
+        "archived_p_max": 0.5749013522116361,
+        "span": 0.06545540711314979
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Washington State|New Mexico",
+          "Home",
+          10.5,
+          22.1,
+          -11.6
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.5244729169360938,
+        "archived_p_max": 0.5837169619023606,
+        "span": 0.059244044966266785
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Cincinnati|Iowa State",
+          "Away",
+          9.5,
+          -4.699999999999999,
+          -4.8
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.4923654099556166,
+        "archived_p_max": 0.5385892290300373,
+        "span": 0.046223819074420636
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Tennessee|Georgia",
+          "Away",
+          10.0,
+          -3.799999999999999,
+          -6.2
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.5024235381413648,
+        "archived_p_max": 0.535802013462407,
+        "span": 0.03337847532104221
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Oregon|Wisconsin",
+          "Away",
+          -14.0,
+          15.1,
+          -1.1
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.5351668922654532,
+        "archived_p_max": 0.560647916806209,
+        "span": 0.025481024540755737
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Rutgers|Maryland",
+          "Away",
+          5.5,
+          1.7999999999999998,
+          -7.3
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.5416495827944932,
+        "archived_p_max": 0.5569321120770907,
+        "span": 0.015282529282597546
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Kansas|BYU",
+          "Away",
+          2.5,
+          -9.0,
+          6.5
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.5672595790396314,
+        "archived_p_max": 0.5781699613090486,
+        "span": 0.010910382269417207
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Boise State|San Jose State",
+          "Home",
+          13.5,
+          17.3,
+          -3.8
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.4961123932976816,
+        "archived_p_max": 0.5055438353958505,
+        "span": 0.009431442098168874
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Southern Mississippi|Texas State",
+          "Away",
+          26.5,
+          -20.4,
+          -6.1
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.5049279070071632,
+        "archived_p_max": 0.5134991013317106,
+        "span": 0.008571194324547449
+      },
+      {
+        "identity": [
+          "2024",
+          "2024|13|Arizona State|Kansas State",
+          "Away",
+          8.0,
+          -3.9,
+          -4.1
+        ],
+        "records": 2,
+        "distinct_probabilities": 2,
+        "archived_p_min": 0.5673871266885319,
+        "archived_p_max": 0.569070056435501,
+        "span": 0.0016829297469691529
+      }
+    ],
+    "interpretation": "Visible inputs only; unexported features, calibrator/version and fit identities unknown. No nondeterminism or leakage certification."
+  }
+}
