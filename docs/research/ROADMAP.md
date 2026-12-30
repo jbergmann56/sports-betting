@@ -519,3 +519,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Compared within-date performance on 68 verified games, 134 other games on shared dates and 2,596 on other dates](decisions/2026-12-30-nhl-count-market-coverage-results.md). Next [calculate simultaneous intervals across 24 comparisons](decisions/2026-12-30-nhl-count-coverage-intervals-protocol.md).
 
 [Computed weekly clustered intervals for 24 comparisons with multiplicity control](decisions/2026-12-30-nhl-count-coverage-intervals-results.md). Next [trace Adjusted Kelly inputs and approval evidence](decisions/2026-12-30-nhl-kelly-inputs-protocol.md).
+
+[Verified V13 and the NHL net return convention. The joint inputs and approval remain missing](decisions/2026-12-30-nhl-kelly-inputs-results.md). Next [audit same-game market dependence](decisions/2026-12-30-nhl-kelly-dependence-protocol.md).

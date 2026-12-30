@@ -395,3 +395,7 @@ Reopened Gambling’s Cleanup NHL Dataset Modeling and Continue NHL Model Progre
 ## December 30, 6:12 a.m. Central
 
 Reopened Gambling’s Cleanup NHL Dataset Modeling, Continue NHL Model Progress and the archived NHL Model. Exact NHL Data Clean title remains unconfirmed. [Uncertainty analysis](2026-12-30-nhl-count-coverage-intervals-results.md) reverified all 2,798 historical cases, prior-season cutoffs and 68 archived Bovada 6.5 contracts. The other-date groups exclude 102 development and 100 previously inspected holdout_2025 games on those league dates. No original issuance, approval or new independent validation inferred from the chronological reconstructions.
+
+## December 30, 6:42 a.m. Central
+
+Reopened Gambling’s Cleanup NHL Dataset Modeling and Continue NHL Model Progress, archived NHL Model and [Gambling Model overview](https://chatgpt.com/c/6adfd6ea-a168-83ea-97ca-49b504cbeaa4). Exact NHL Data Clean title remains unconfirmed. [Kelly source verification](2026-12-30-nhl-kelly-inputs-results.md) linked the V13 specification and October 25–28 diagnostic code to the October 29 net-return definition in message e96b8e04. The two October 29 package links could not be reopened. Preserve the 14 posterior training games and exclude them from independent validation. No conclusion about approval, optimization or posterior generation from other sports or later copies.

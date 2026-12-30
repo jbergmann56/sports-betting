@@ -2,9 +2,11 @@
 
 **December 30, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 30, 6:16 a.m. Central · [Tested uncertainty in 24 historical comparisons after the overnight window](2026-12-30-nhl-count-coverage-intervals-results.md).** Every adjusted 95% interval included zero. The evidence does not establish a benefit from shortening training to one season. Day-0 stays unchanged. [Next trace the Adjusted Kelly inputs and original approval](2026-12-30-nhl-kelly-inputs-protocol.md). Missing original rules and historical issuance keep v0.1 and dependent discovery blocked. [Research package](nhl-plan-a-research-package-v3.md).
+**December 30, 6:49 a.m. Central · [Verified the intended Adjusted Kelly return convention](2026-12-30-nhl-kelly-inputs-results.md).** The October 29 plan and recovered individual scorers use net profit for wins. The joint scenario generator, original solver inputs and approval are unverified. Sizing stays blocked. [Next check dependence within verified historical games](2026-12-30-nhl-kelly-dependence-protocol.md). Day-0 stays unchanged. Missing original rules and historical issuance keep v0.1 and dependent discovery blocked. [Research package](nhl-plan-a-research-package-v3.md).
 
-**Forecast watch · 6:12 a.m. Central.** [Reverified all five frozen December 30 Day-0 and V15 pairs](../reproduction/nhl-2026-12-04/dec30_export_pairs.csv) from the delivered research export. Pasted lines have no verified bookmaker timestamps. All 21 pairs remain sealed. The 16 earlier pairs have verified starts. **Next deadline is December 30 at 3 p.m. Central** for Washington at the Islanders. Verify actual starts and contract terms for today’s five. All 139 scheduled games through January 17 still match. [Checks, receipts and earlier monitoring gap](2026-12-29-nhl-prospective-watch.md).
+**Forecast watch · 6:42 a.m. Central.** [Reverified all five frozen December 30 Day-0 and V15 pairs](../reproduction/nhl-2026-12-04/dec30_export_pairs.csv) from the delivered research export. Pasted lines have no verified bookmaker timestamps. All 21 pairs remain sealed. The 16 earlier pairs have verified starts. **Next deadline is December 30 at 3 p.m. Central** for Washington at the Islanders. Verify actual starts and contract terms for today’s five. All 139 scheduled games through January 17 still match. [Checks, receipts and earlier monitoring gap](2026-12-29-nhl-prospective-watch.md).
+
+[Earlier this morning](2026-12-30-nhl-count-coverage-intervals-results.md), all 24 adjusted historical intervals included zero. No training change.
 
 **Previous night · December 29–30, 10 p.m. to 6 a.m. Central.**
 
