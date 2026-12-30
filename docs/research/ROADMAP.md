@@ -507,3 +507,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [Measured the effect of missing PuckCast scores on six dates](decisions/2026-12-30-nhl-goal-display-results.md). Next [audit full slates for Grand Salami aggregate comparisons](decisions/2026-12-30-nhl-goal-slate-protocol.md).
 
 [Verified six complete pregame external slates and their aggregate goal and margin differences](decisions/2026-12-30-nhl-goal-slate-results.md). Next [audit the original V15 expected-goals inputs](decisions/2026-12-30-nhl-goal-v15-protocol.md).
+
+[Verified two full slates of issued V15 goals and compared the same 16 games across three forecasts](decisions/2026-12-30-nhl-goal-v15-results.md). Next [compare ordering within total lines](decisions/2026-12-30-nhl-goal-order-protocol.md).

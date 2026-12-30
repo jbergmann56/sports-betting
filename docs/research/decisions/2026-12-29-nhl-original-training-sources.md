@@ -371,3 +371,7 @@ Reopened Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2
 ## December 30, 3:12 a.m. Central
 
 Revisited Cleanup NHL Dataset Modeling (25 turns), Continue NHL Model Progress (2) and archived NHL Model (27). Exact NHL Data Clean title unconfirmed. [External slate verification](2026-12-30-nhl-goal-slate-results.md) preserved six game-day PuckCast v2.0.0 and initial MomentumNHL nhl-poisson-v2.2 editions. All 46 games and receipt cutoffs matched. These calculated means do not recover original V13/V14 statistical authority or change historical training roles. No odds or outcomes used.
+
+## December 30, 3:42 a.m. Central
+
+Reopened Cleanup NHL Dataset Modeling, Continue NHL Model Progress and archived NHL Model. The exact NHL Data Clean title remains unconfirmed. Kept the cleanup master, V6 fit cohort and V14 statistics separate from [issued V15 means](2026-12-30-nhl-goal-v15-results.md). The December 21 ledger links the original export but lacks explicit means. Kept its original enrollment and excluded the date from this descriptive comparison. Verified December 29 and 30 against their original files with exclusive day cutoffs. No substitute fit or later rebuild.
