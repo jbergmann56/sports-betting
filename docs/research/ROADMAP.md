@@ -573,3 +573,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 3:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-coverage) found no new pair in eight games. [Moneyline coverage](decisions/2026-12-31-nhl-ml-rank-coverage-results.md) limited the ranking comparison to 30 of 456 game dates. Next check calibration against prior-season rates.
 
 [December 31 at 4:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-calibration) found no new pair in eight games. [Anchor improved on prior-season rates](decisions/2026-12-31-nhl-ml-rate-coverage-results.md) in both seasons. Check how the direction of average error varies with slate size.
+
+[December 31 at 4:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-slate-size) found no new pair in eight games. [Slate size and missing prices](decisions/2026-12-31-nhl-ml-slate-size-results.md) influenced the calibration comparison. Next separate V13 Grand Salami tie and winner errors.
