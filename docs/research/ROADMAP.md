@@ -559,3 +559,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 12:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-paired-market-comparison) rechecked all eight December 31 games with no verified pair. [Bovada joint margin scores](decisions/2026-12-31-nhl-margin-bovada-results.md) led on both measures in both seasons for all three comparisons. Next separate winner and conditional margin errors.
 
 [December 31 at 12:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-winner-and-margin-errors) rechecked eight games with no new pair. [Winner and conditional margin results](decisions/2026-12-31-nhl-margin-parts-results.md) showed the winner deficit persisted in 46 of 48 omissions. Next reconcile moneyline coverage across subsets.
+
+[December 31 at 1:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-coverage) rechecked all eight games with no new pair. [Moneyline coverage](decisions/2026-12-31-nhl-ml-pair-coverage-results.md) explains the 2024–25 reversal across 90 games. Next audit the archived puck lines and price overlap.
