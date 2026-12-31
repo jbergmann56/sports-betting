@@ -39,7 +39,7 @@
     "accepted": "exact PENDING plus existing whitespace-blank support",
     "preserved": "raw bytes/pins,actual-result rejection,normalization timing,features/binding/receipt/eligibility/private-lock requirements",
     "code_commit": "394507c30ec1abc977abc1d8d7eb9308d00b5703",
-    "tests_commit": "c97980ab6cca416a49ad68378c79e66ec028a16c",
+    "tests_commit": "dc3c0466435a3eed8c1f2b037e3ec7074c38adbe",
     "result": {
       "changed_normalizer_regression": {
         "base_synthetic_games": 1,
@@ -73,11 +73,12 @@
         "nba_prospective_admission.py": "55d92a2db0f3d974a7fc30b0c8103d5a3cdda339a1ad217b39890dd31ec8bd10",
         "nba_prospective_evaluation.py": "f6fd9750cac3167572bba646fc76c3594603343107576dcc151cd4f7f39643ea",
         "nba_prospective_normalization.py": "a0bb1100229fdcc873a086bb2cd9513d381a9334f46a56ea6ff69d4f61458c84",
-        "test_nba_pending_normalization.py": "c9ebdf0b2dc065295b14bffb9cd97477ef9942d6097096b911410a3451861d1c",
+        "test_nba_pending_normalization.py": "c02f62d3a3430f93206efc9ed015959345e9a585848ccea46f162cf6603b6042",
         "test_nba_prospective_admission.py": "85748a0fae5ca01d11eb14065c665004468b9d8f95959225e4723eadca7c44c9",
         "test_nba_prospective_normalization.py": "20732d34f382b60408bc2a4b04c1be5efc1867c230bfa51cd4f94c5f46e1a7dd"
       }
-    }
+    },
+    "test_correction": "Final targeted test exercises actual newline in result field; exact-source rerun retained 36new+57regression groups. Earlier escaped-backslash variant remains history."
   },
   "evidence_class": "SYNTHETIC_ENGINEERING_ONLY",
   "actual_bundle_replayed": false,
