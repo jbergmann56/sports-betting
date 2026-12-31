@@ -2,9 +2,9 @@
 
 **December 31, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 31, 1:45 a.m. Central · 21 pairs sealed, all 21 starts verified.** [Checked the schedule and forecast sources](2026-12-29-nhl-prospective-watch.md#december-31-puck-line-orientation) and [all five December 30 starts](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261231T074513Z.csv). All five games finished. No new pair, missed cutoff or reschedule. Keep outcomes sealed through enrollment close. The [earlier Washington–Islanders gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) remains recorded.
+**December 31, 2:15 a.m. Central · 21 pairs sealed, all 21 starts verified.** [Checked the schedule and forecast sources](2026-12-29-nhl-prospective-watch.md#december-31-moneyline-brier-components) and [all five December 30 starts](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261231T081511Z.csv). All five games finished. No new pair, missed cutoff or reschedule. Keep outcomes sealed through enrollment close. The [earlier Washington–Islanders gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) remains recorded.
 
-**Next deadlines are four December 31 games at 1 p.m. Central.** PIT at OTT, CAR at DET, MTL at TBL and WSH at CBJ. [All eight December 31 games](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20261231T074553Z.csv) await verified pairs. Keep checking the catalog, dated exports and delivery chats. The 139 scheduled games through January 17 match. The current local and Drive pointers agree. Drive’s dated folders stop at December 29. Original pasted prices lack verified book times.
+**Next deadlines are four December 31 games at 1 p.m. Central.** PIT at OTT, CAR at DET, MTL at TBL and WSH at CBJ. [All eight December 31 games](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20261231T081551Z.csv) await verified pairs. Keep checking the catalog, dated exports and delivery chats. The 139 scheduled games through January 17 match. The current local and Drive pointers agree. Drive’s dated folders stop at December 29. Original pasted prices lack verified book times.
 
 **Night to date · December 30–31, 10 p.m. to 6 a.m. Central.**
 
@@ -24,7 +24,9 @@
 
 [Eighth run completed](2026-12-31-nhl-ml-line-orientation-results.md). All 68 remaining games had a home +1.5 quote, including 65 home underdogs and three even matchups. Of 95 home −1.5 teams, 94 were favorites. No exact normalized price was shared by the groups within either season. All 1,148 scoped tests passed.
 
-**Current plan.** Keep checking Day-0 OU V1 and V15 Conditional Count V6 through January 17. Next [check whether average calibration or game-to-game differences drove the errors](2026-12-31-nhl-ml-line-orientation-results.md#next-calibration-check). Continue external and Grand Salami validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+[Ninth run completed](2026-12-31-nhl-ml-brier-parts-results.md). On 36 home +1.5 games in 2024–25, Anchor overestimated home wins more than Bovada did. Its forecasts tracked individual outcomes more closely, reducing Brier by 0.00981. This did not repeat in 2023–24. All 1,155 scoped tests passed.
+
+**Current plan.** Keep checking Day-0 OU V1 and V15 Conditional Count V6 through January 17. Next [separate differences within a date from changes across dates](2026-12-31-nhl-ml-brier-parts-results.md#next-date-comparison). Continue external and Grand Salami validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 [December 30 morning](2026-12-30-nhl-count-coverage-intervals-results.md), all 24 adjusted historical intervals included zero. No training change.
 
