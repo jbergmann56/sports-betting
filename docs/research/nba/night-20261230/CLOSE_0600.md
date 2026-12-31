@@ -96,7 +96,7 @@ No refit/promotion/PlanA/registry/runtime/capture/tier/sizing/threshold change. 
 |N30-02 originalexecution/timing|Unfinished; no original executedfit/selection/nested/historicalavailability authentication|
 |N30-03 actualprospectiveadmission|Partial data preparation/provenance; zero admitted/untouched; metadata differences and earliercapture/history gates open|
 |N30-04 independenteligiblework|Bounded newinput/code checks completed within each recorded scope; no actualmodelvalidation|
-|N30-05 reporting/close|Nine checkpoints reconciled; safe report/ledger/PR sync; Page update/readback required for delivery|
+|N30-05 reporting/close|Nine checkpoints reconciled; safe report/ledger/PR sync; Page updated/read back: both headings, lastcompletednight20261230, latest6AMslot, all39formalrows and155protectedoriginalblocks/useredits/manualnotes retained|
 
 Most important finding: **source preparation advanced substantially, but two fixed-fatigue metadata signs differ between frozenR3/R4 artifacts.** Do not certify common metadata or admit games until resolved from frozen definitions and provenance. No newly estimable accuracy/calibration/return improvement;2632historical and158retrospective65+89+4UNPOOLED unchanged,0untouched,0newgrades/cash. Repository and synthetic/source controls are not model validation.
 
