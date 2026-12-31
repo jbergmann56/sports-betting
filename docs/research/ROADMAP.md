@@ -619,3 +619,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 3:15 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-afternoon-recheck-at-1515) rechecked the three remaining pairs. Colorado at Utah is next at 5 p.m. Central.
 
 [December 31 at 3:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-afternoon-recheck-at-1545) rechecked the three remaining pairs. Colorado at Utah is next at 5 p.m. Central.
+
+[December 31 at 4:15 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-afternoon-recheck-at-1615) rechecked the three remaining pairs. Colorado at Utah is next at 5 p.m. Central.
