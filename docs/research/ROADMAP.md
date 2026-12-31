@@ -567,3 +567,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 2:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-brier-components) rechecked eight games with no new pair. [Brier components](decisions/2026-12-31-nhl-ml-brier-parts-results.md) identified a 2024–25 home +1.5 covariance advantage absent the prior season. Next check within-date and between-date contributions.
 
 [December 31 at 2:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-date-components) found no new pair in eight games. The [same-date comparison](decisions/2026-12-31-nhl-ml-brier-dates-results.md) reversed across seasons on home +1.5 moneylines. Next compare ranking of winners and losers within dates.
+
+[December 31 at 3:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-ranking) found no new pair in eight games. Bovada led the [same-date ranking comparison](decisions/2026-12-31-nhl-ml-date-ranking-results.md) overall in each season. Next compare archive coverage with both full seasons.
