@@ -1,0 +1,25 @@
+# Tonight's analysis plan — night20261230
+
+Opening December30,2026,10PM America/Chicago;nightidentity remains20261230 through December31close. Resume draftPR60 head05c3f470d45a6eb4ec418c9cf3397854589f3b26 and priorclose15e5bb552d49607b0c259f61d9344892058bc3a8/ledgerd3e500d903adde59296b25e52578cba152e00d1f. GitHubhead/livePage agree;no interveningrepositorysuccessor/manualchange found atopening. KeepLastcompletednight20261229visible:9/9researchcheckpoints;priornight20261228's2AMgap unchanged. Record thisplanbeforeanalysis;no scope/criteriachange.
+
+## Objective,hypothesis and baseline
+
+MOD-01 chronological R3/R4comparison first,then MOD-02–09aseligible. Hypothesis frozenR3 reducespairedmarginloss relative tofrozenR4;calibration,stability andeligible returns separateunderunchanged agreedcriteria. BaselineNBA_PREVIOUS_PRODUCTION_R4_20261030;challengerNBA_AUTHORITATIVE_R3_20261029;separateNBA_V3_FULL_MARKET_20261122. No refit/promotion/PlanAchange.
+
+## Numbered priorities and deliverables
+
+1. N30-01 availability: fresh scoped direct-rootmetadata listings Gambling/db_backups,Gambling/run_archive/daily/NBA/runs,Gambling/run_archive/captures,page_size200/followcursors,knownmodelmetadata. Compare priorclose16backups/23NBA dates/120captures(117date-named),latestDec28;70823064bytes/modified2026-12-28T16:07:09.451Z/providerSHAe116ca07db0cf654c9f01aae53395a608403fdf9d76e374d831eca061badc66f. Exclude2nonmodel files/3nondatecapturefolders unopened. Deliver safe manifest/sourcehorizon;metadataalonegrantsnoadmission.
+2. N30-02 originalexecution/timing: authenticateactualfit/selectionmembership,nestedforecasts,historicalfeature/quoteavailability whenconcreteauthorizedoriginalartifact/accesssignal exists. LastG15accountsignedout/identifierunknown,nonew signal;no guess/sign-in/takeoverprompt in noninteractive run. UnreadGamblingNBA Model/NBA Data Clean notabsent. Do notrepeatqualifiedresearchreconstructions asoriginalexecution.
+3. N30-03 prospectiveadmission: fixedDec29–Jan25window,disjoint pairedpost-freezepredictions;verifyoriginal/source/index/provider/receipt/registration/fullhistory/features/pregamecutoffs. Normalize pairedpredictions/fixedstagefatigue,bindreports/private-lockfullyeligibleadmission BEFORE uniqueadmittedfinals. SourcePASS/flags/counts insufficient;missingtechnicalscope blockswithoutlock,preserve earliestfailures/olddecisions/receiptclocks/appendsemantics. No newtrusted-time rule.
+4. N30-04 independenteligiblework: newinputs/reference/changedcode/newfailureonly. Completed93pairaudits,65/89/4grades,historicalattribution/sourceinventories/syntheticcontrols/byteexactrecovery staycomplete. No oldcohort/threshold/sizing/paperreplay tofillblockedtime. Ifnoneweligiblework,documentexactblocker withoutinventedresults.
+5. N30-05 reporting/close: eachslotcheckpoint,fullsubstantivechatreport,PR/PlanBhandoff andsamePageupdate/readback;preservebothheadings/all39taskrows/useredits/manualnotes/lastcompletednight. At6AMreconcileall9slots/openingpriorities,countverifiedworkonce andreplaceLastcompletednight onlyonverifiedclose. Deliver plan,manifests,checkpoint/decisions/testswhereeligible,evidencelinks.
+
+## Validation,decision criteria and populations
+
+Actual modelcomparisons onlyafterallagreedeligibilitygateswithlockedprotocol;pairedloss/calibration/returnmetrics onlywhen sample/evidence supports. No winner/promotion/operationaldecisionfromuncertifiedsample. Metadata isavailability,notcontentauthentication;synthetics engineering,notmodelvalidation. Prior2632historicalreconstructedpairs separate from158retrospectivecaptures(65+89+4unpooled);0certifieduntouched. OriginalDec28snapshot89grades/fourfinalsabsentnotrewritten;4supplementgamesalreadygradedonce,no futuredoublecredit. Prior57LIVE/zero targetbodyrecords CARRIED,NOTrescanned unlessnewinputsjustify. Newmetricsunavailablewhenunsupported.
+
+## Completed versus remaining
+
+Priorcompleted:sourcecontent/attribution/researchonlyadmissionengineering/REC01technicalrecovery withinrecordedscope;night20261229closed9/9availability/reporting,zero modelprogress. Remaining originalexecution/timing,actualprospectivegates andall39formalstatuses:0complete/1inprogress/7partial/31pending;MOD01inprogress,MOD02–05/MOD07–08/FEAT01partial,otherspending. No blockedcountreset fromadministrativerefresh.
+
+Writesonlydocs/research/scripts/research onresearch/nba-oos-metadata-20261208,draftPR60unmerged. Raw/private/account/conversation/credentialdataoutsidepublicGit. PreserveR3/R4/V3/PlanA;no refit,promotion,registry/runtime/capture/tier/sizing/thresholdchange. Standingfullreportsetting preservedinPLAN_B;keep samenightlyplanacrossmidnight.
