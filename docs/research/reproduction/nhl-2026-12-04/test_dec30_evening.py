@@ -11,6 +11,20 @@ START = dt.fromisoformat("2026-12-31T00:08:00Z")
 
 
 class TestEvening(unittest.TestCase):
+    def test_vancouver_report(self):
+        body = b"SEATTLE KRAKEN December 30, 2026 Start&nbsp;7:38&nbsp;PCT Game 0640 VANCOUVER CANUCKS"
+        game = dict(startTimeUTC="2026-12-31T02:30:00Z", venueUTCOffset="-07:00",
+                    venueTimezone="America/Vancouver")
+        self.assertEqual(reported(body, "2026020640", game), dt.fromisoformat("2026-12-31T02:38:00Z"))
+        for change in (dict(venueUTCOffset="-08:00"), dict(venueTimezone="America/Los_Angeles")):
+            with self.assertRaises(AssertionError):
+                reported(body, "2026020640", dict(game, **change))
+
+    def test_pct_is_not_generic(self):
+        with self.assertRaises(AssertionError):
+            reported(REPORT.replace(b"EST", b"PCT"), GID, dict(GAME, venueUTCOffset="-07:00",
+                                                               venueTimezone="America/Vancouver"))
+
     def test_utc_rollover(self):
         self.assertEqual(reported(REPORT, GID, GAME), START)
 

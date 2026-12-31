@@ -29,7 +29,12 @@ def reported(body, gid, game):
     (hour, minute, zone, number), = re.findall(pattern, text)
     assert number == gid[-4:] and 1 <= int(hour) <= 12 and 0 <= int(minute) < 60
     offset = game["venueUTCOffset"]
-    assert zone in {"-05:00": {"EST"}, "-07:00": {"PDT", "MST", "PT"}, "-08:00": {"PST"}}[offset]
+    if zone == "PCT":
+        # GS020640 uses this label. Use the venue offset in both NHL feeds.
+        assert gid == "2026020640" and offset == "-07:00"
+        assert game.get("venueTimezone") == "America/Vancouver"
+    else:
+        assert zone in {"-05:00": {"EST"}, "-07:00": {"PDT", "MST", "PT"}, "-08:00": {"PST"}}[offset]
     midnight = dt.fromisoformat("2026-12-30T00:00:00" + offset)
     choices = [midnight + timedelta(hours=int(hour) % 12 + h, minutes=int(minute)) for h in (0, 12)]
     scheduled = dt.fromisoformat(game["startTimeUTC"])
@@ -60,6 +65,9 @@ def verify(root, stamp, receipts, prior, prev):
                 assert (day["date"], identity(g)) == (ref["league_date"], (ref["away"],ref["home"],ref["scheduled_start_utc"],"OK"))
                 if day["date"] == "2026-12-30":
                     states[str(g["id"])] = g["gameState"]
+                    if str(g["id"]) == "2026020640":
+                        live, = [x for x in games if x["id"] == g["id"]]
+                        assert (g["venueUTCOffset"], g["venueTimezone"]) == (live["venueUTCOffset"], live["venueTimezone"])
     assert not refs and states == {str(g["id"]):g["gameState"] for g in games}
     previous = records(local(HERE/("dec30_slate_enrollment_"+prior+".csv"), prev))
     pairs = records(local(HERE/"dec30_export_pairs.csv", PAIRS))
