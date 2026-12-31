@@ -613,3 +613,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 1:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-vegas-pregame) verified the St. Louis at Vegas pair 14m 19s before scheduled puck drop. Confirm the actual start after 2 p.m. Central.
 
 [December 31 at 2:15 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-vegas-start) confirmed the 2:08 p.m. Vegas start. Verified starts increased to 26 of 29. Next deadline is Colorado at Utah at 5 p.m. Central.
+
+[December 31 at 2:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-afternoon-recheck-at-1445) rechecked the three remaining pairs. Colorado at Utah is next at 5 p.m. Central.
