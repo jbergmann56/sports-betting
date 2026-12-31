@@ -533,3 +533,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 30, 5:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-buffalo-pregame) confirmed Buffalo at Florida was still pregame with 14 minutes remaining and checked the other three upcoming starts. No additional eligible pair or missed cutoff.
 
 [December 30 at 6:15 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-buffalo-start) confirmed Buffalo at Florida started at 6:08 and verified the three remaining pairs before puck drop. All 21 outcomes remain sealed.
+
+[December 30 at 6:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-edmonton-start) verified Edmonton at Boston started at 6:45. Rechecked Seattle and Toronto. All 21 forecast pairs remain sealed, with two starts pending.
