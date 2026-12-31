@@ -565,3 +565,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 1:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-puck-line-orientation) rechecked all eight games with no new pair. [The 163 archived moneylines](decisions/2026-12-31-nhl-ml-line-orientation-results.md) split between 95 home −1.5 and 68 home +1.5 quotes. Next compare calibration within those fixed groups.
 
 [December 31 at 2:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-brier-components) rechecked eight games with no new pair. [Brier components](decisions/2026-12-31-nhl-ml-brier-parts-results.md) identified a 2024–25 home +1.5 covariance advantage absent the prior season. Next check within-date and between-date contributions.
+
+[December 31 at 2:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-date-components) found no new pair in eight games. The [same-date comparison](decisions/2026-12-31-nhl-ml-brier-dates-results.md) reversed across seasons on home +1.5 moneylines. Next compare ranking of winners and losers within dates.
