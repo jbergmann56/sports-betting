@@ -597,3 +597,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 9:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-daytime-opener-verification) confirmed unchanged schedules for all 134 upcoming games. Eight pairs frozen today, no early January pairs found. Recheck before 1 p.m. Central.
 
 [December 31 at 10:16 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-aggregate-delivery-review) confirmed unchanged schedules for all 134 upcoming games. Eight pairs frozen today, no early January pairs found. Recheck before 1 p.m. Central.
+
+[December 31 at 10:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-pregame-check-intervals) confirmed unchanged schedules for all 134 upcoming games. Eight pairs frozen today, no early January pairs found. Recheck before 1 p.m. Central.
