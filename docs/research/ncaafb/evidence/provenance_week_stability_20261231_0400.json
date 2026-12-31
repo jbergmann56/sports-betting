@@ -1,0 +1,191 @@
+{
+  "frozen_cohort_sha256": "a93b703e77149c9575bf87c147d43102f8a100adcdf033f456639f50e03664e8",
+  "year": "2024",
+  "groups": {
+    "stored_original": {
+      "baseline_records": 159,
+      "baseline_keys": 149,
+      "scenarios": [
+        {
+          "omitted_week": "10",
+          "dropped_records": 61,
+          "dropped_keys": 52,
+          "retained_records": 98,
+          "retained_keys": 97,
+          "equal_key": {
+            "model_brier": 0.24946276607525603,
+            "market_brier": 0.25127733912004235,
+            "model_logloss": 0.692057070863126,
+            "market_logloss": 0.6957027051806249,
+            "brier_delta_model_minus_market": -0.0018145730447863273,
+            "logloss_delta_model_minus_market": -0.0036456343174989803
+          }
+        },
+        {
+          "omitted_week": "11",
+          "dropped_records": 47,
+          "dropped_keys": 47,
+          "retained_records": 112,
+          "retained_keys": 102,
+          "equal_key": {
+            "model_brier": 0.25028450990142315,
+            "market_brier": 0.25005526157545,
+            "model_logloss": 0.6937712742869172,
+            "market_logloss": 0.6932580624237781,
+            "brier_delta_model_minus_market": 0.0002292483259731526,
+            "logloss_delta_model_minus_market": 0.0005132118631391291
+          }
+        },
+        {
+          "omitted_week": "12",
+          "dropped_records": 51,
+          "dropped_keys": 50,
+          "retained_records": 108,
+          "retained_keys": 99,
+          "equal_key": {
+            "model_brier": 0.2513310101791568,
+            "market_brier": 0.2503935459997084,
+            "model_logloss": 0.6958107317135994,
+            "market_logloss": 0.6939347488354913,
+            "brier_delta_model_minus_market": 0.0009374641794483995,
+            "logloss_delta_model_minus_market": 0.0018759828781080845
+          }
+        }
+      ],
+      "ranges": {
+        "brier_delta_model_minus_market": {
+          "min": -0.0018145730447863273,
+          "max": 0.0009374641794483995,
+          "baseline": -0.00020074262526720288,
+          "opposite_sign_omissions": [
+            "11",
+            "12"
+          ]
+        },
+        "logloss_delta_model_minus_market": {
+          "min": -0.0036456343174989803,
+          "max": 0.0018759828781080845,
+          "baseline": -0.00038777387189481427,
+          "opposite_sign_omissions": [
+            "11",
+            "12"
+          ]
+        }
+      }
+    },
+    "other_sources": {
+      "baseline_records": 227,
+      "baseline_keys": 209,
+      "scenarios": [
+        {
+          "omitted_week": "13",
+          "dropped_records": 37,
+          "dropped_keys": 36,
+          "retained_records": 190,
+          "retained_keys": 173,
+          "equal_key": {
+            "model_brier": 0.2460332613953128,
+            "market_brier": 0.25077860479713043,
+            "model_logloss": 0.6852126151709874,
+            "market_logloss": 0.694704400922307,
+            "brier_delta_model_minus_market": -0.00474534340181762,
+            "logloss_delta_model_minus_market": -0.009491785751319592
+          }
+        },
+        {
+          "omitted_week": "14",
+          "dropped_records": 65,
+          "dropped_keys": 60,
+          "retained_records": 162,
+          "retained_keys": 149,
+          "equal_key": {
+            "model_brier": 0.24517720827895265,
+            "market_brier": 0.25046638484651257,
+            "model_logloss": 0.6835063162694746,
+            "market_logloss": 0.6940793062122899,
+            "brier_delta_model_minus_market": -0.005289176567559922,
+            "logloss_delta_model_minus_market": -0.010572989942815303
+          }
+        },
+        {
+          "omitted_week": "15",
+          "dropped_records": 77,
+          "dropped_keys": 65,
+          "retained_records": 150,
+          "retained_keys": 144,
+          "equal_key": {
+            "model_brier": 0.24441002316472474,
+            "market_brier": 0.25063305426738247,
+            "model_logloss": 0.6819040227378047,
+            "market_logloss": 0.6944126698058883,
+            "brier_delta_model_minus_market": -0.006223031102657733,
+            "logloss_delta_model_minus_market": -0.012508647068083634
+          }
+        },
+        {
+          "omitted_week": "90",
+          "dropped_records": 9,
+          "dropped_keys": 9,
+          "retained_records": 218,
+          "retained_keys": 200,
+          "equal_key": {
+            "model_brier": 0.2456703280167149,
+            "market_brier": 0.25041277905558906,
+            "model_logloss": 0.6844793435751774,
+            "market_logloss": 0.6939722810593584,
+            "brier_delta_model_minus_market": -0.0047424510388741625,
+            "logloss_delta_model_minus_market": -0.009492937484181008
+          }
+        },
+        {
+          "omitted_week": "91",
+          "dropped_records": 5,
+          "dropped_keys": 5,
+          "retained_records": 222,
+          "retained_keys": 204,
+          "equal_key": {
+            "model_brier": 0.24464291507825536,
+            "market_brier": 0.25024327076165864,
+            "model_logloss": 0.6824170594770002,
+            "market_logloss": 0.6936331182520099,
+            "brier_delta_model_minus_market": -0.00560035568340328,
+            "logloss_delta_model_minus_market": -0.011216058775009752
+          }
+        },
+        {
+          "omitted_week": "92",
+          "dropped_records": 34,
+          "dropped_keys": 34,
+          "retained_records": 193,
+          "retained_keys": 175,
+          "equal_key": {
+            "model_brier": 0.24411365692406145,
+            "market_brier": 0.2502353035062499,
+            "model_logloss": 0.6813625886845723,
+            "market_logloss": 0.6936175484699522,
+            "brier_delta_model_minus_market": -0.006121646582188445,
+            "logloss_delta_model_minus_market": -0.012254959785379826
+          }
+        }
+      ],
+      "ranges": {
+        "brier_delta_model_minus_market": {
+          "min": -0.006223031102657733,
+          "max": -0.0047424510388741625,
+          "baseline": -0.005423348435345116,
+          "opposite_sign_omissions": []
+        },
+        "logloss_delta_model_minus_market": {
+          "min": -0.012508647068083634,
+          "max": -0.009491785751319592,
+          "baseline": -0.010861225898221583,
+          "opposite_sign_omissions": []
+        }
+      }
+    }
+  },
+  "total_scenarios": 9,
+  "bootstrap_replicates": 0,
+  "model_fits": 0,
+  "interpretation": "Within-group omission sensitivity, not confidence intervals, model improvement, source causality or matched-week comparison. All nine omissions retained."
+}
