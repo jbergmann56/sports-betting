@@ -1,0 +1,7 @@
+season,role,market,side,handicap,verified,single,two,three,multi_market_weeks,responses,market_ids
+2023-24,development,ML,H,,73,22,30,21,9,13,73
+2023-24,development,PL,H,-1.5,41,0,20,21,8,11,41
+2023-24,development,OU,O,6.5,41,10,10,21,7,10,41
+2024-25,holdout_2025,ML,H,,90,22,56,12,9,14,90
+2024-25,holdout_2025,PL,H,-1.5,54,0,42,12,8,12,54
+2024-25,holdout_2025,OU,O,6.5,27,1,14,12,7,11,27
