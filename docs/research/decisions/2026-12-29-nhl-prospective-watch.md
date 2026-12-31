@@ -1241,3 +1241,49 @@ Private originals in Gambling/outputs/NHL_WINDOW_CHECK_20261230T234538Z. Receipt
 | [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261230T234538Z) | 23:45:40.023700 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
 | [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261230T234538Z) | 23:45:40.528737 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
 | [GS020637.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020637.HTM) | 23:45:41.000033 | 528099afb2a79684cb6fb89f59508c4d2541742b4c432dd443b74a12e243f438 |
+
+## December 30 Buffalo start
+
+**December 30, 2026 Central · trigger 18:15:28 · schedule 18:15:40 · catalog 18:15:46 · analysis 18:18:36.** [PR #80](https://github.com/jbergmann56/sports-betting/pull/80) base d99385c67c6970a2ee59532afc599426d034bbf4, main a49a4a255f3df1a775e8b55cc466081980d8decd. Confirm issuance before Buffalo at Florida and check the other three pairs before their scheduled starts.
+
+**18 confirmed starts, up from 17. All 21 pairs remain sealed.** [NHL game 2026020638](https://www.nhl.com/scores/htmlreports/20262027/GS020638.HTM) reported a 7:08 p.m. Eastern start, 6:08 Central, eight minutes after schedule. Matched the teams, date, game number, venue offset and start minute. The [previous pregame check](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T234538Z.csv) was 5:45:40 p.m. Central, about 22 minutes before puck drop. Preserved it and the [Washington–Islanders monitoring gap](#december-30-afternoon-watch). No new missed check or enrollment. [Start audit](../reproduction/nhl-2026-12-04/dec30_starts_0015.csv), SHA-256 55c4ed4c70e34ccc35621bd974a59e10baefe6cd40820d24daa3dd1522e5a609.
+
+For Buffalo at Florida at 6.5, NHL-OU-DAY0-V1-2026-10-25 and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 were independently received December 30 at 06:43:13.767605 and 06:43:13.769829 UTC, with delivery at 06:43:26.176617 UTC. Both teams' history ended December 28. Reverified 17 export hashes and four [GitHub checks](https://github.com/jbergmann56/sports-betting/actions/runs/52697754225). The earliest check was 06:49:26 UTC, 62,314 seconds before the reported start minute. [Frozen pairs](../reproduction/nhl-2026-12-04/dec30_export_pairs.csv) SHA-256 cb3e0fd8a4d3bc78d61cf995da3cbba9eac205ba6ecc25066e0b1bc63046f239. Pasted book times remain unknown. The [four later editions](../reproduction/nhl-2026-12-04/dec30_later_editions.csv) remain excluded under the [first eligible pair rule](2026-12-20-nhl-prospective-ordered-totals.md).
+
+**Pregame checks.** Both NHL feeds agreed on all five statuses. The 139 December 30 through January 17 IDs, teams, dates, scheduled starts and schedule states still match. [Ledger](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261231T001538Z.csv) SHA-256 f90de7b61d9e44cd708c3d5ff24fcd873976b9fe9a29f0b73219b0127e549f6e. First checks unchanged. Three pregame checks advanced to December 31 at 00:15:40.217792 UTC.
+
+| Game | NHL status | Scheduled Central | Minutes remaining | Original total |
+|---|---|---|---:|---:|
+| Edmonton at Boston | PRE | 6:30 p.m. | 14 | 6.5 |
+| Seattle at Vancouver | FUT | 8:30 p.m. | 134 | 6.5 |
+| Toronto at Los Angeles | FUT | 9 p.m. | 164 | 6.5 |
+
+**Source comparison.** Read-only gambling.sqlite SHA-256 bc403323b1a5546e7c45a8627bb6be74de7723738f4a533dcafca924d1bbf302. One dated match among 19 NHL model registrations, zero among two pipeline runs and 558 direct scores. No new NHL-named source objects. For NHL_V11_RESEARCH_2026-12-30_06edafc3d7a9, verified [19 saved inputs](../reproduction/nhl-2026-12-04/dec30_later_sources.csv) against the 44-entry catalog and SQLite bytes. All 18 non-manifest files matched the dated export. Local and mounted Drive NHL_current.json both reference 20261230T223133Z, SHA-256 2f1bf92c5d8dba4716a47db95936f5b5a2f4e785d75c8aec7638f1efa5318666. No newer matching Gambling output, inline delivery or download found. [Create NHL Betsheet](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) and [morning delivery](https://chatgpt.com/c/6b2a73fa-7478-83e8-9f0c-cae18170f5a9) could not be reopened. Newer chat contents remain unverified.
+
+**Checks.** [Start verifier](../reproduction/nhl-2026-12-04/dec30_evening.py) reads the saved NHL responses, resolves the report clock against the scheduled start and retains the last pregame timestamp after play begins. With OUTPUTS pointing to private Gambling outputs and DATA to the main data directory, the following commands passed. The 22 focused tests are included in 1,087 total.
+
+~~~text
+python dec29_native.py OUTPUTS DATA                              11 pairs
+python dec30_export.py OUTPUTS                                  5 pairs
+python dec30_first_start.py OUTPUTS                             1 prior start
+python dec30_later.py OUTPUTS                                   4 exclusions
+python -m unittest test_dec30_evening test_dec30_first_start test_dec30_later -q    22 passed
+python dec30_evening.py OUTPUTS --save                          5 ledger rows, 2 starts
+From the repository root
+python -m unittest discover -s docs/research/reproduction/nhl-2026-12-04 -p "test_*.py" -q    1043 passed
+python -m unittest discover -s scripts/research -p "test_nhl*.py" -q    34 passed
+python -m unittest discover -s tests -p "test_nhl*registry*audit.py" -q    10 passed
+~~~
+
+**Decision.** No grading or outcome join. Calibration, cash P&L, returns, uncertainty, clustering and multiple testing do not apply to this timing check. Retain the original Day-0 and daily app. No sizing or promotion. Missing original registry and issuance evidence still block v0.1 and dependent discovery. Confirm Edmonton at Boston when the NHL reports its start, then recheck the two western games. [Same-game dependence research](2026-12-30-nhl-kelly-dependence-protocol.md) remains next overnight.
+
+Private files in Gambling/outputs/NHL_WINDOW_CHECK_20261231T001538Z. Receipt SHA-256 f6c2d526dfab019a778b836a500f4f748636ad9ba0c3a1ccd6daf2445d97c5da and source_check.json c193851816ce4581bdfbc44e5ac13868839ae48b14c6cb6dc8ef7ea003845dcd. Receipt times below are December 31 UTC.
+
+| NHL response | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261231T001538Z) | 00:15:38.716889 | ad96356d461783a80fe7e7d9a18d3a13c627bffc859762ead78771c59a6c7545 |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261231T001538Z) | 00:15:39.234009 | 7a482384fe31e3279391081adb1cf77449c4bfcd23660f71063b9004499b60cb |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261231T001538Z) | 00:15:39.728158 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261231T001538Z) | 00:15:40.217792 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+| [GS020637.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020637.HTM) | 00:15:40.794488 | 0079fcad84c99ec16d042af3de1eeb0c71ab884a8ba7fc4fe7dcb65a20b4c2cd |
+| [GS020638.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020638.HTM) | 00:15:41.187485 | 2d25833e07b14f638a6a8686883b8d7da6b03481b9a94a5d8654ff188363fbdb |
