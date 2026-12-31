@@ -553,3 +553,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 30 at 10:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-home-margin-check) confirmed no new forecast pair. [Four probability sources](decisions/2026-12-30-nhl-kelly-margin-results.md) passed the home winning margin check in 95 paired games. Next compare one-goal calibration in the full historical archive.
 
 [December 30 at 11:15 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-margin-coverage) verified all eight December 31 games still await pairs. [Coverage across 2,798 games](decisions/2026-12-30-nhl-margin-coverage-results.md) shows the one-goal shortfall extends beyond paired quotes. Next score the full distribution.
+
+[December 30 at 11:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-joint-margin-scores) confirmed all five December 30 games finished with outcomes sealed. [Joint margin scores](decisions/2026-12-30-nhl-margin-joint-results.md) showed small gains with uncertain differences. Next compare with the paired Bovada markets.
