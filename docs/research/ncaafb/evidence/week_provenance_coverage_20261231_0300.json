@@ -1,0 +1,235 @@
+{
+  "year": "2024",
+  "records": 386,
+  "original_keys": 358,
+  "weeks": {
+    "10": {
+      "stored_original": {
+        "records": 61,
+        "original_keys": 52,
+        "two_forecast_keys": 9,
+        "max_forecasts_per_key": 2,
+        "outcome_tiers": {
+          "stored_original_scores": 61
+        }
+      },
+      "other_sources": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      }
+    },
+    "11": {
+      "stored_original": {
+        "records": 47,
+        "original_keys": 47,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 1,
+        "outcome_tiers": {
+          "stored_original_scores": 47
+        }
+      },
+      "other_sources": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      }
+    },
+    "12": {
+      "stored_original": {
+        "records": 51,
+        "original_keys": 50,
+        "two_forecast_keys": 1,
+        "max_forecasts_per_key": 2,
+        "outcome_tiers": {
+          "stored_original_scores": 51
+        }
+      },
+      "other_sources": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      }
+    },
+    "13": {
+      "stored_original": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      },
+      "other_sources": {
+        "records": 37,
+        "original_keys": 36,
+        "two_forecast_keys": 1,
+        "max_forecasts_per_key": 2,
+        "outcome_tiers": {
+          "saved_event_pool": 29,
+          "fixture_overlay": 4,
+          "October_audit": 4
+        }
+      }
+    },
+    "14": {
+      "stored_original": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      },
+      "other_sources": {
+        "records": 65,
+        "original_keys": 60,
+        "two_forecast_keys": 5,
+        "max_forecasts_per_key": 2,
+        "outcome_tiers": {
+          "saved_event_pool": 37,
+          "fixture_overlay": 27,
+          "October_audit": 1
+        }
+      }
+    },
+    "15": {
+      "stored_original": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      },
+      "other_sources": {
+        "records": 77,
+        "original_keys": 65,
+        "two_forecast_keys": 12,
+        "max_forecasts_per_key": 2,
+        "outcome_tiers": {
+          "saved_event_pool": 48,
+          "fixture_overlay": 24,
+          "October_audit": 4,
+          "primary_original_line_prior_verified": 1
+        }
+      }
+    },
+    "90": {
+      "stored_original": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      },
+      "other_sources": {
+        "records": 9,
+        "original_keys": 9,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 1,
+        "outcome_tiers": {
+          "later_master": 9
+        }
+      }
+    },
+    "91": {
+      "stored_original": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      },
+      "other_sources": {
+        "records": 5,
+        "original_keys": 5,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 1,
+        "outcome_tiers": {
+          "later_master": 5
+        }
+      }
+    },
+    "92": {
+      "stored_original": {
+        "records": 0,
+        "original_keys": 0,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 0,
+        "outcome_tiers": {}
+      },
+      "other_sources": {
+        "records": 34,
+        "original_keys": 34,
+        "two_forecast_keys": 0,
+        "max_forecasts_per_key": 1,
+        "outcome_tiers": {
+          "later_master": 34
+        }
+      }
+    }
+  },
+  "common_weeks": [],
+  "original_only_weeks": [
+    "10",
+    "11",
+    "12"
+  ],
+  "other_only_weeks": [
+    "13",
+    "14",
+    "15",
+    "90",
+    "91",
+    "92"
+  ],
+  "group_totals": {
+    "stored_original": {
+      "records": 159,
+      "original_keys": 149,
+      "two_forecast_keys": 10,
+      "max_forecasts_per_key": 2,
+      "outcome_tiers": {
+        "stored_original_scores": 159
+      }
+    },
+    "other_sources": {
+      "records": 227,
+      "original_keys": 209,
+      "two_forecast_keys": 18,
+      "max_forecasts_per_key": 2,
+      "outcome_tiers": {
+        "saved_event_pool": 114,
+        "fixture_overlay": 55,
+        "October_audit": 9,
+        "primary_original_line_prior_verified": 1,
+        "later_master": 48
+      }
+    }
+  },
+  "common_week_coverage": {
+    "stored_original": {
+      "records": 0,
+      "original_keys": 0,
+      "two_forecast_keys": 0,
+      "max_forecasts_per_key": 0,
+      "outcome_tiers": {}
+    },
+    "other_sources": {
+      "records": 0,
+      "original_keys": 0,
+      "two_forecast_keys": 0,
+      "max_forecasts_per_key": 0,
+      "outcome_tiers": {}
+    }
+  },
+  "common_week_pooled_key_counts": {},
+  "preperformance_common_week_weights": {},
+  "performance_metrics_computed": 0,
+  "interpretation": "Stored week labels only; not certified calendar alignment, fit membership or causal comparability. All unmatched weeks retained.",
+  "frozen_cohort_sha256": "a93b703e77149c9575bf87c147d43102f8a100adcdf033f456639f50e03664e8"
+}
