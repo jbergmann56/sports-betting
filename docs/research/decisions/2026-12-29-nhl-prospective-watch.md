@@ -2779,3 +2779,56 @@ Private evidence Gambling/outputs/NHL_WINDOW_CHECK_20261231T164521Z. SHA-256 rec
 | [GS020640.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020640.HTM) | 16:45:26.093267 | 21ddb1ca66a72f7661e0920ad54b4e4f4238b55763227e7a0915c803e09350f6 |
 | [GS020641.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020641.HTM) | 16:45:26.670506 | d91d4a7e991c56fd86e3fb8ff7b8200b4425b46838c87588bcc7928a7a0b27a9 |
 | [score31.json](https://api-web.nhle.com/v1/score/2026-12-31?check=20261231T164521Z) | 16:45:27.326401 | 559a9bef19c9831f511ed8ccdd1e31d85dfe0727ea984c8194aac32eee5732bd |
+
+## December 31 venue time audit
+
+**December 31, 2026 Central · trigger 11:15:10 · schedules by 11:15:24 · official status 11:15:27 · forecast check 11:15:39 · report 11:17:17.** [PR #80](https://github.com/jbergmann56/sports-betting/pull/80) started at 83a1de36d659bac5af9e9cc7ced6ede8806c13aa, main a49a4a255f3df1a775e8b55cc466081980d8decd.
+
+**The local time-zone data would display 22 venue times one hour early. All 134 Central deadlines remain correct.** [Previous check](#december-31-pregame-check-intervals). All 139 schedule records matched, including the five completed December 30 games. No new delivery, reschedule or missed cutoff. All 29 pairs remain sealed. Actual starts verified for 21, pending for eight. Four GitHub checks on the previous report passed.
+
+### Venue time check
+
+[All 134 future starts](../reproduction/nhl-2026-12-04/dec31_jan17_venue_offsets_1715.csv) SHA-256 a98e597d449f41550f9913b58b948814aea9726c0ff197ccfcdfeb5572fd18d3. The first check comparing venue offsets with the installed tzdata 2025.1 failed for game 2026020648. Both NHL feeds report UTC−06 for Calgary. The old America/Edmonton rule displays UTC−07. The [Flames schedule](https://www.nhl.com/flames/schedule) confirms the 7 p.m. local start against Winnipeg, 01:00 UTC on January 1 and 7 p.m. Central December 31. Actual start remains pending.
+
+Repeated the comparison across all three weekly feeds, including the 126 January games. For each game, convert startTimeUTC with venueUTCOffset, the local ZoneInfo(venueTimezone) and America/Chicago. Compare the venue offsets and verify that each timestamp converts back to the original UTC instant. Of 134 games, 112 venue offsets agreed. All 22 differences showed a venue clock one hour early under the old rules. Seven Calgary and six Edmonton games use [Alberta time, UTC−06](https://www.alberta.ca/albertas-new-time-system-abt). Five Vancouver games use [Pacific time, UTC−07](https://news.gov.bc.ca/releases/2026AG0013-000209). Four Winnipeg games use [Manitoba time, UTC−05](https://www.gov.mb.ca/timechange/index.html).
+
+Keep the NHL UTC instant for scheduling and Central deadlines. When interpreting an official game report, check the game ID and current NHL venue offset before converting local puck drop. Recheck conflicting evidence before confirming a start. All 134 Central starts are unchanged. No system or app settings modified.
+
+### Prospective watch
+
+[December 31 ledger](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20261231T171539Z.csv) SHA-256 0d39ac6fbb2b183e58098f3a2cf4a8117006d7b50d95dc6ad429e73aea5bceb0. First checks remain 01:16:50 UTC, latest 17:15:39 UTC, 1 hour 44 minutes before the first scheduled starts. Replayed [all eight Day-0 OU V1 and V15 Conditional Count V6 pairs](../reproduction/nhl-2026-12-04/dec31_native_pairs.csv) to the original SHA-256 abb3b604457076f954ef826906f72391337652226be837e4107684ec9fa6e008. Confirmed event, line, releases, prior team histories and receipt order against [GitHub at 13:21:20 UTC](#december-31-morning-native-run). Verified [five December 30 start reports](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261231T171520Z.csv) with ledger SHA-256 dccca312981a53d5252e7afcf0fef985832b1fc69d9474cd2ee77eef4c778341. Retain the [Washington gap](#december-30-afternoon-watch) and four later exclusions.
+
+All [126 January 1–17 games](../reproduction/nhl-2026-12-04/jan01_17_early_check_20261231T141559Z.csv) matched the first early check at 14:15:59 UTC by ID, date, ordered teams, start and status. Rechecked at 17:15:39 UTC. No early matches in the three NHL tables by ID or date, local or Drive dated run folders or matching Gambling exports. All remain open. Private per-game evidence january_recheck.csv SHA-256 6bf1af50a67659ca6454bcc4d6c25e431f488f535d976b6f516715fa5bcfe4ee in the directory below.
+
+Read-only gambling.sqlite SHA-256 4d1b43aa0c8af42c72246e623e6ba2c0208ce45c1feab5b12865f462da417557 unchanged. NHL_V11_RESEARCH_2026-12-31_4936b3ad179c under NHL_V11_BETSHEET_AUTHORITY_20261128 remains the only December 31 match among 20 registrations. No matching pipeline runs of two or direct scores of 558. All 44 catalog entries and 42 checked local export files matched. The separate state database and catalog manifest were outside that export count. Local and Drive pointers both reference 20261231T130913Z. Drive folders end December 30. No new matching downloads or standalone exports. Rechecked recent thread titles and the [betsheet](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) and [morning](https://chatgpt.com/c/6b2a73fa-7478-83e8-9f0c-cae18170f5a9) messages. The [separate aggregate reconstruction](#december-31-aggregate-delivery-review) remains outside individual-game enrollment.
+
+**Decision.** Recheck before PIT at OTT, CAR at DET, MTL at TBL and WSH at CBJ at 1 p.m. Central, then before 2, 5, 7 and 8 p.m. Keep outcomes sealed. This was a coverage check without model fitting or grading, so baseline error, uncertainty, clustering and multiple testing are inapplicable. Original rules and issuance gaps still block v0.1 and dependent discovery. No model, cash, sizing or app change. The [next overnight analysis](2026-12-31-nhl-gs-tie-seasons-results.md#next-winner-calibration-check) covers conditional home win calibration on 507 decisive dates.
+
+**Verification.** Verified 134 UTC round trips, 22 one-hour differences and matching venue offsets in both feeds for today’s eight games. Used dec30_evening.verify(root, "20261231T171520Z", "1b23bb726e1d32c9c5dbeea7124dda066fd67ffabaf2aebccb2608a3ca75900c", "20261231T164521Z", "813486bb6be0c3539b88b786e9c0ee07b83aaaed3f2d7cdb75d38891c38992d8") and dec30_first_start.advance for the eight matched December 31 games. OUTPUTS is Gambling/outputs and DATA is the main data directory. All 1,201 scoped tests passed, including the focused subset.
+
+~~~text
+python dec31_native.py OUTPUTS DATA                            8 pairs
+python dec29_native.py OUTPUTS DATA                             11 pairs
+python dec30_export.py OUTPUTS                                 5 pairs
+python dec30_later.py OUTPUTS                                  4 exclusions
+python -m unittest test_dec31_native test_dec30_evening test_dec30_later test_dec30_first_start -q    28 passed
+From the repository root
+python -m unittest discover -s docs/research/reproduction/nhl-2026-12-04 -p "test_*.py" -q    1157 passed
+python -m unittest discover -s scripts/research -p "test_nhl*.py" -q    34 passed
+python -m unittest discover -s tests -p "test_nhl*registry*audit.py" -q    10 passed
+~~~
+
+Private evidence Gambling/outputs/NHL_WINDOW_CHECK_20261231T171520Z. SHA-256 receipts.json 1b23bb726e1d32c9c5dbeea7124dda066fd67ffabaf2aebccb2608a3ca75900c, source_check.json 9958cd13fa79aa955fd6a3500f97d832679d5c51c50241b58c4316b7c36af98b, chat_recheck.json 4263a1ea76106d6a8fe5a85f97e0fdcccc7467b1d5de53fbcd1d2e55fafbbc1f and score31_receipt.json eda5e97c520fad71fb61f2385f5f9e205bfcf54fbea1b6f0e0a095da271ae348. Times below are December 31 UTC.
+
+| NHL response | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261231T171520Z) | 17:15:22.122658 | 969448885ea9ed4c869c7a7f326746925e2782962a045dccc50ae3e67e5bfea3 |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261231T171520Z) | 17:15:22.782853 | c9b51674fabd30f96a2a5dafe8db4eb518cc7e4bb7d2568e140e349b5667ecf1 |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261231T171520Z) | 17:15:23.399643 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261231T171520Z) | 17:15:24.027844 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+| [GS020637.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020637.HTM) | 17:15:24.606039 | 9332bbcd7efdb25c6d94be1d24f7947c66340e34fba834b269b8b60b347026c8 |
+| [GS020638.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020638.HTM) | 17:15:25.177460 | 0a8f186a503a5b44bba0fc80f6e461db63ba06bb8a0b62bb377ef9125bddfebb |
+| [GS020639.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020639.HTM) | 17:15:25.785550 | a2f5df8d079fb21c27e452714ebcec3ac2d4a36f25cfd94a3e554e04328e8a94 |
+| [GS020640.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020640.HTM) | 17:15:26.359671 | 21ddb1ca66a72f7661e0920ad54b4e4f4238b55763227e7a0915c803e09350f6 |
+| [GS020641.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020641.HTM) | 17:15:27.079291 | d91d4a7e991c56fd86e3fb8ff7b8200b4425b46838c87588bcc7928a7a0b27a9 |
+| [score31.json](https://api-web.nhle.com/v1/score/2026-12-31?check=20261231T171520Z) | 17:15:27.749100 | daa76972d24ff81f9f4b69c10bb7df1d1db1fc4ae2e94dec18437bb19018e5cf |
