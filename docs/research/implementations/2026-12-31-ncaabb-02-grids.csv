@@ -1,0 +1,10 @@
+width,method,games24,games25,joint_draws,joint_omissions
+0.25,fixed,0,998,0,0
+0.25,shifted,0,0,0,0
+0.25,peers,0,998,0,0
+0.5,fixed,0,1140,0,0
+0.5,shifted,0,998,0,0
+0.5,peers,0,1140,0,0
+1.0,fixed,0,1140,0,0
+1.0,shifted,0,1140,0,0
+1.0,peers,0,1491,0,0
