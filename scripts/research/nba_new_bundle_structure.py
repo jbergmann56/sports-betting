@@ -26,6 +26,8 @@ def inspect(payload):
         row_counts={k:len(v) for k,v in rows.items()},unique_games=len(ids),paired_identity_sets=paired,
         dates=sorted({x[0] for x in ids}),releases={k:sorted({r["Release"] for r in rows[k]}) for k in ("R3","R4","F3","F4")},
         blank_forecast_results=all(not r["Result"].strip() for k in ("R3","R4") for r in rows[k]),
+        pending_forecast_result_rows=sum(r["Result"]=="PENDING" for k in ("R3","R4") for r in rows[k]),
+        other_nonblank_result_rows=sum(bool(r["Result"].strip()) and r["Result"]!="PENDING" for k in ("R3","R4") for r in rows[k]),
         feature_columns={k:len([c for c in rows[k][0] if c.startswith("f_")]) for k in ("F3","F4")},
         freeze_times={k:sorted({r["Frozen_UTC"] for r in rows[k]}) for k in ("R3","R4")},
         quote_snapshot_times=sorted({r["snapshot_as_of_utc"] for r in rows["quotes"]}),
