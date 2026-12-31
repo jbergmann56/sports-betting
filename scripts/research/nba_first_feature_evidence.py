@@ -36,7 +36,8 @@ def main():
     r4=features(data["features_r4.csv"],"NBA_PREVIOUS_PRODUCTION_R4_20261030")
     require(set(r3)==set(r4) and len(r3)==8,"paired identities")
     fatigue=[k for k in headers["features_r3.csv"] if any(s in k for s in ("b2b","3in4","4in6","rest","season_stage","three4","four6"))]
-    differences=sum(r3[key][k]!=r4[key][k] for key in r3 for k in fatigue)
+    deltas=[dict(column=k,R3=r3[key][k],R4=r4[key][k]) for key in r3 for k in fatigue if r3[key][k]!=r4[key][k]]
+    differences=len(deltas)
     hist=data["inputs/nba_history_through_2026-12-28.csv"]
     # Only date/home/away are used; score and outcome fields are never accessed.
     schedules={}
@@ -66,7 +67,7 @@ def main():
         f_columns_per_model=[sum(k.startswith("f_") for k in headers[n]) for n in ("features_r3.csv","features_r4.csv")],
         finite_feature_cells=2*8*sum(k.startswith("f_") for k in headers["features_r3.csv"]),
         release_labels_match=True,paired_identities=8,fatigue_stage_columns=fatigue,
-        fatigue_stage_cells_compared=len(r3)*len(fatigue),fatigue_stage_differences=differences,
+        fatigue_stage_cells_compared=len(r3)*len(fatigue),fatigue_stage_differences=differences,fatigue_stage_difference_values=deltas,
         date_only_b2b_checks=len(checks),date_only_b2b_matches=sum(checks),unknown_history_teams=unknown,
         timing_named_columns={n:[k for k in h if any(t in k.lower() for t in ("asof","as_of","timestamp","available","cutoff"))] for n,h in headers.items()},
         historical_score_fields_used=0,history_dates_coverage_carried_not_new_credit=True,
