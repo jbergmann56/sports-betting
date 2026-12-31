@@ -2,9 +2,11 @@
 
 **December 30, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 30, 8:46 p.m. Central · 21 pairs sealed, 20 starts confirmed.** [Seattle at Vancouver started at 8:38 p.m.](2026-12-29-nhl-prospective-watch.md#december-30-seattle-start) Both NHL feeds confirmed the arena clock and showed Toronto at Los Angeles in pregame status. No new forecast, reschedule or missed cutoff. The [earlier Washington–Islanders gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) remains recorded.
+**December 30, 9:16 p.m. Central · All 21 enrolled pairs have confirmed starts.** [Toronto at Los Angeles started at 9:09 p.m.](2026-12-29-nhl-prospective-watch.md#december-30-toronto-start) All [five December 30 pairs](../reproduction/nhl-2026-12-04/dec30_starts_0315.csv) were verified before puck drop. No new missed cutoff or reschedule. The [earlier Washington–Islanders monitoring gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) remains recorded. Outcomes stay sealed through enrollment close.
 
-**Next deadline is Toronto at Los Angeles at 9 p.m. Central.** [Rechecked the original 6.5 pair](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261231T024511Z.csv) at 8:45 p.m. Verify the actual start when reported. [All eight December 31 games](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20261231T024627Z.csv) await verified pairs, including four at 1 p.m. Central. All 139 games through January 17 match. Original pasted prices lack authenticated book times. Keep outcomes sealed through enrollment close.
+**Next deadlines are four December 31 games at 1 p.m. Central.** [All eight December 31 games](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20261231T031616Z.csv) await verified pairs. Keep checking the catalog, dated exports and delivery chats. The 139 scheduled games through January 17 match. Original pasted prices lack verified book times.
+
+**Historical inputs checked before the overnight window.** [119 of 174 games](../reproduction/nhl-2026-12-04/kelly_dependence_inventory.csv) have multiple matched markets from the same response. Only 33 include all three. Next verify raw prices and outcome alignment before estimating joint frequencies and week-by-week sensitivity.
 
 **Plan.** Keep Day-0 and the daily app unchanged. Original rules and issuance history still block v0.1 and dependent discovery. [Kelly net returns verified](2026-12-30-nhl-kelly-inputs-results.md), joint inputs and approval missing. Sizing remains blocked. [Next overnight analysis covers same-game dependence](2026-12-30-nhl-kelly-dependence-protocol.md). [Research package](nhl-plan-a-research-package-v3.md).
 

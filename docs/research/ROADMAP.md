@@ -543,3 +543,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 30, 8:16 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-seattle-pregame) verified Seattle pregame status 14 minutes before the scheduled start and rechecked nine other games. No new enrollment or missed cutoff.
 
 [December 30 at 8:46 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-seattle-start) verified the Vancouver report clock, confirmed the 8:38 p.m. start and rechecked Toronto and the eight December 31 games. All 21 pairs remain sealed.
+
+[December 30, 9:16 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-toronto-start) confirmed all 21 enrolled starts. Rechecked the eight December 31 games and identified 119 historical games with multiple matching markets for the dependence study. No sizing change.
