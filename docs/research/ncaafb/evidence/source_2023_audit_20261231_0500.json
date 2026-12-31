@@ -1,0 +1,152 @@
+{
+  "raw_rows": 911,
+  "raw_unique_ids": 911,
+  "layer_rows": 910,
+  "layer_unique_ids": 910,
+  "matched_ids": 910,
+  "raw_only_ids": [
+    "401551470"
+  ],
+  "layer_only_ids": [],
+  "raw_seasons": {
+    "2023": 911
+  },
+  "layer_years": {
+    "2023": 910
+  },
+  "raw_weeks": {
+    "1": 137,
+    "2": 85,
+    "3": 75,
+    "4": 67,
+    "5": 59,
+    "6": 51,
+    "7": 55,
+    "8": 54,
+    "9": 54,
+    "10": 65,
+    "11": 65,
+    "12": 68,
+    "13": 65,
+    "14": 10,
+    "15": 1
+  },
+  "layer_weeks": {
+    "1": 94,
+    "2": 85,
+    "3": 75,
+    "4": 67,
+    "5": 59,
+    "6": 51,
+    "7": 55,
+    "8": 54,
+    "9": 54,
+    "10": 65,
+    "11": 65,
+    "12": 68,
+    "13": 65,
+    "14": 10,
+    "15": 1,
+    "90": 42
+  },
+  "raw_field_nonblank": {
+    "game_spread": 882,
+    "over_under": 882,
+    "home_team_spread": 882,
+    "odds_source": 911
+  },
+  "layer_field_nonblank": {
+    "Away Odds": 0,
+    "Home Odds": 0,
+    "Away Line": 881,
+    "Over Under": 881,
+    "Away SRS": 874,
+    "Home SRS": 871,
+    "Away Slope": 0,
+    "Home Slope": 0,
+    "Total OFF": 725,
+    "Away Est Spread": 837,
+    "Spread Diff": 809,
+    "Away Est %": 0,
+    "Away % Diff": 0,
+    "Source Game ID": 910
+  },
+  "raw_odds_sources": {
+    "summary_pickcenter": 29,
+    "core_odds_api": 882
+  },
+  "layer_market_sources": {
+    "summary_pickcenter": 29,
+    "core_odds_api": 881
+  },
+  "reconstruction_flags": {
+    "Yes": 910
+  },
+  "reconstruction_notes": {
+    "Weeks 1-7 use reconstructed 2022 OFF/SRS": 376,
+    "FCS game: Total OFF left blank for separate FCS model": 118,
+    "Week 8+ uses reconstructed 2023 OFF/final 2023 SRS": 374,
+    "Postseason mapped to week 90; Weeks 1-7 use reconstructed 2022 OFF/SRS": 42
+  },
+  "divisions": {
+    "fbs @ fbs": 792,
+    "fcs @ fbs": 118
+  },
+  "spread_checks": 881,
+  "spread_conflicts": 0,
+  "ou_checks": 881,
+  "ou_conflicts": 0,
+  "timing_columns_present": [],
+  "original_training_receipt_verified": false,
+  "modeldata_import_claim": false,
+  "authority_changed": false,
+  "schedule": {
+    "bytes": 884855,
+    "sha256": "7ffc245da1242fc44c021dae724029074aece78544ba498937cc7703417f0dff",
+    "rows": 3734,
+    "unique_ids": 3734,
+    "raw_ids_in_schedule": 911
+  },
+  "omitted_schedule_records": [
+    {
+      "game_id": "401551470",
+      "week": "1",
+      "season_type": "postseason",
+      "home_team": "Florida A&M",
+      "away_team": "Howard",
+      "home_division": "fcs",
+      "away_division": "fcs"
+    }
+  ],
+  "raw_to_layer_week_transitions": {
+    "1\u21921": 94,
+    "2\u21922": 85,
+    "3\u21923": 75,
+    "4\u21924": 67,
+    "5\u21925": 59,
+    "6\u21926": 51,
+    "7\u21927": 55,
+    "8\u21928": 54,
+    "9\u21929": 54,
+    "10\u219210": 65,
+    "11\u219211": 65,
+    "12\u219212": 68,
+    "13\u219213": 65,
+    "14\u219214": 10,
+    "15\u219215": 1,
+    "1\u219290": 42
+  },
+  "layer_week90_schedule_types": {
+    "postseason": 42
+  },
+  "files": {
+    "betting_2023.csv": {
+      "bytes": 51738,
+      "sha256": "cfed792e461bc619c466cef8033beb2f37e9b6af7e64f8f26efecfb1d7f93a54"
+    },
+    "NCAAFB_2023_RECONSTRUCTED_GAME_MARKET_LAYER.csv": {
+      "bytes": 261641,
+      "sha256": "36a17667aa8bdc3d5b559836cfe40f1225435fb8abfe901a50ffe1e56414b26a"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "night_date": "2026-12-30",
+  "scheduled_slot": "2026-12-31T05:00:00-06:00",
+  "evidence_class": "retrospective original-file provenance audit; reconstructed layer is a later generated artifact",
+  "sources": [
+    {
+      "name": "betting_2023.csv",
+      "path": "/Gambling/betting_2023.csv",
+      "library_file_id": "libfile_9230bb0a81608191b0eff4c4f7d482fa",
+      "version_id": null,
+      "created_at": "2026-09-11T06:14:32.722412Z",
+      "modified_at": "2026-09-11T06:14:32.722412Z",
+      "model_generated": false,
+      "bytes": 51738
+    },
+    {
+      "name": "NCAAFB_2023_RECONSTRUCTED_GAME_MARKET_LAYER.csv",
+      "path": "/Gambling/NCAAFB_2023_RECONSTRUCTED_GAME_MARKET_LAYER.csv",
+      "library_file_id": "libfile_d2049267098c819196e3b6043816c367",
+      "version_id": null,
+      "created_at": "2026-09-11T17:44:20.760894Z",
+      "modified_at": "2026-09-11T17:44:20.760894Z",
+      "model_generated": true,
+      "bytes": 261641
+    },
+    {
+      "name": "cfb_schedules_2023.txt",
+      "path": "/Gambling/cfb_schedules_2023.txt",
+      "library_file_id": "libfile_39f4d488a90c81918205c292658c0f66",
+      "version_id": null,
+      "created_at": "2026-09-11T17:36:35.470502Z",
+      "modified_at": "2026-09-11T17:36:35.470502Z",
+      "model_generated": false,
+      "bytes": 884855
+    }
+  ],
+  "source_version_rule": "No Library version ID supplied; bind each downloaded byte stream by SHA-256 in source_2023_audit_20261231_0500.json.",
+  "original_execution_receipt_verified": false,
+  "full_original_chat_transcript_recovered": false,
+  "original_context_lead": {
+    "requested_project": "Gambling",
+    "requested_chats": [
+      "NCAAFB Model",
+      "NCAAFB Data Clean"
+    ],
+    "assistant_message_date": "2026-09-11T17:43:32Z",
+    "classification": "retrieved prior assistant statement; not execution evidence",
+    "claimed_source_variant": "betting_2023(1).csv",
+    "variant_bytes_verified_this_run": false
+  },
+  "source_pointer_check": {
+    "drive_folder": "https://drive.google.com/drive/folders/1SZk8SBfj3OB-SzwR3L951sm5m1Sd-RNk",
+    "entry_count": 38,
+    "next_page_token": null,
+    "latest_review": "postseason_w8_review_20261230T214653221023Z",
+    "new_pointer_observed": false
+  },
+  "private_account_fields_exported": false
+}
