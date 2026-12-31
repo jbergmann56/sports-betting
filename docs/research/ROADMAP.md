@@ -587,3 +587,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 morning freeze](decisions/2026-12-29-nhl-prospective-watch.md#december-31-morning-native-run) added eight pregame pairs. Check remote receipt and confirm actual starts from 1 p.m. Central. Keep all 29 sealed.
 
 [December 31 at 7:46 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-first-check-after-the-freeze) verified all eight frozen pairs and four successful GitHub checks. No schedule change through January 17. Next starts at 1 p.m. Central.
+
+[December 31 at 8:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-january-forecast-check) verified the eight December 31 pairs and logged 126 early January checks. No January pairs found yet. Recheck before the four 1 p.m. Central starts.
