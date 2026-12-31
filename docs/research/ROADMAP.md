@@ -581,3 +581,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 5:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-grand-salami-seasons) found no new pair in eight games. [Grand Salami winner forecasts](decisions/2026-12-31-nhl-gs-tie-seasons-results.md) improved on the pooled benchmark across three seasons. Next check 507 decisive dates.
 
 [December 31 at 6:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-morning-handoff) verified [16 overnight reports and 128 game checks](reproduction/nhl-2026-12-04/overnight_20261230_31.csv). Eight games still await verified pairs. First four starts at 1 p.m. Central.
+
+[December 31 at 6:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-early-morning-recheck) confirmed 134 future starts through January 17. All eight December 31 games await verified pairs. First four starts at 1 p.m. Central.
