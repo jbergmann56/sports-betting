@@ -1,0 +1,273 @@
+{
+  "frozen_cohort_sha256": "a93b703e77149c9575bf87c147d43102f8a100adcdf033f456639f50e03664e8",
+  "records": 1075,
+  "original_keys": 963,
+  "tier_records": {
+    "stored_original_scores": 846,
+    "later_master": 50,
+    "saved_event_pool": 114,
+    "fixture_overlay": 55,
+    "October_audit": 9,
+    "primary_original_line_prior_verified": 1
+  },
+  "tier_key_sum": 964,
+  "keys_in_multiple_tiers": 1,
+  "original_other_shared_keys": 0,
+  "tiers": {
+    "October_audit": {
+      "records": 9,
+      "original_keys": 9,
+      "equal_key": {
+        "model_brier": 0.22175984449369018,
+        "market_brier": 0.24764456114691877,
+        "model_logloss": 0.636599747748635,
+        "market_logloss": 0.688435573525951,
+        "brier_delta_model_minus_market": -0.025884716653228584,
+        "logloss_delta_model_minus_market": -0.051835825777315936
+      },
+      "equal_record": {
+        "model_brier": 0.22175984449369018,
+        "market_brier": 0.24764456114691877,
+        "model_logloss": 0.636599747748635,
+        "market_logloss": 0.688435573525951,
+        "brier_delta_model_minus_market": -0.025884716653228584,
+        "logloss_delta_model_minus_market": -0.051835825777315936
+      },
+      "year_records": {
+        "2024": 9
+      },
+      "descriptive_brier_delta_95": null,
+      "descriptive_logloss_delta_95": null,
+      "interval_status": "UNAVAILABLE_FEWER_THAN_30_KEYS"
+    },
+    "fixture_overlay": {
+      "records": 55,
+      "original_keys": 46,
+      "equal_key": {
+        "model_brier": 0.24007279228036923,
+        "market_brier": 0.25003572455287787,
+        "model_logloss": 0.6732003763681368,
+        "market_logloss": 0.6932186464444412,
+        "brier_delta_model_minus_market": -0.009962932272508634,
+        "logloss_delta_model_minus_market": -0.020018270076304412
+      },
+      "equal_record": {
+        "model_brier": 0.23865913461496505,
+        "market_brier": 0.24983929518667744,
+        "model_logloss": 0.6703412698646242,
+        "market_logloss": 0.6928257262965176,
+        "brier_delta_model_minus_market": -0.011180160571712394,
+        "logloss_delta_model_minus_market": -0.02248445643189345
+      },
+      "year_records": {
+        "2024": 55
+      },
+      "descriptive_brier_delta_95": [
+        -0.019605299053198903,
+        -0.0004891471950936703
+      ],
+      "descriptive_logloss_delta_95": [
+        -0.039438296556358055,
+        -0.0009705979458319231
+      ],
+      "interval_status": "DESCRIPTIVE_KEY_BOOTSTRAP"
+    },
+    "later_master": {
+      "records": 50,
+      "original_keys": 50,
+      "equal_key": {
+        "model_brier": 0.2485173461944767,
+        "market_brier": 0.2517286339372209,
+        "model_logloss": 0.6901378328796719,
+        "market_logloss": 0.6966041680038457,
+        "brier_delta_model_minus_market": -0.003211287742744179,
+        "logloss_delta_model_minus_market": -0.006466335124173828
+      },
+      "equal_record": {
+        "model_brier": 0.2485173461944767,
+        "market_brier": 0.2517286339372209,
+        "model_logloss": 0.6901378328796719,
+        "market_logloss": 0.6966041680038457,
+        "brier_delta_model_minus_market": -0.003211287742744179,
+        "logloss_delta_model_minus_market": -0.006466335124173828
+      },
+      "year_records": {
+        "2021": 2,
+        "2024": 48
+      },
+      "descriptive_brier_delta_95": [
+        -0.013091003653541615,
+        0.00585514546962154
+      ],
+      "descriptive_logloss_delta_95": [
+        -0.026317536365531028,
+        0.01176777619909886
+      ],
+      "interval_status": "DESCRIPTIVE_KEY_BOOTSTRAP"
+    },
+    "primary_original_line_prior_verified": {
+      "records": 1,
+      "original_keys": 1,
+      "equal_key": {
+        "model_brier": 0.16522782247850853,
+        "market_brier": 0.25,
+        "model_logloss": 0.521688164088347,
+        "market_logloss": 0.6931471805599453,
+        "brier_delta_model_minus_market": -0.08477217752149147,
+        "logloss_delta_model_minus_market": -0.17145901647159834
+      },
+      "equal_record": {
+        "model_brier": 0.16522782247850853,
+        "market_brier": 0.25,
+        "model_logloss": 0.521688164088347,
+        "market_logloss": 0.6931471805599453,
+        "brier_delta_model_minus_market": -0.08477217752149147,
+        "logloss_delta_model_minus_market": -0.17145901647159834
+      },
+      "year_records": {
+        "2024": 1
+      },
+      "descriptive_brier_delta_95": null,
+      "descriptive_logloss_delta_95": null,
+      "interval_status": "UNAVAILABLE_FEWER_THAN_30_KEYS"
+    },
+    "saved_event_pool": {
+      "records": 114,
+      "original_keys": 106,
+      "equal_key": {
+        "model_brier": 0.24812323645421122,
+        "market_brier": 0.25005124907249504,
+        "model_logloss": 0.6894317887868043,
+        "market_logloss": 0.6932489728060447,
+        "brier_delta_model_minus_market": -0.0019280126182838198,
+        "logloss_delta_model_minus_market": -0.0038171840192403605
+      },
+      "equal_record": {
+        "model_brier": 0.24835898936317732,
+        "market_brier": 0.2499557044519242,
+        "model_logloss": 0.6899051416838802,
+        "market_logloss": 0.6930579047960084,
+        "brier_delta_model_minus_market": -0.0015967150887468695,
+        "logloss_delta_model_minus_market": -0.0031527631121281985
+      },
+      "year_records": {
+        "2024": 114
+      },
+      "descriptive_brier_delta_95": [
+        -0.009527058928919432,
+        0.0056541671177137804
+      ],
+      "descriptive_logloss_delta_95": [
+        -0.01911588382244059,
+        0.011468119281171552
+      ],
+      "interval_status": "DESCRIPTIVE_KEY_BOOTSTRAP"
+    },
+    "stored_original_scores": {
+      "records": 846,
+      "original_keys": 752,
+      "equal_key": {
+        "model_brier": 0.253543349785761,
+        "market_brier": 0.2501059822034312,
+        "model_logloss": 0.7002864531183173,
+        "market_logloss": 0.6933593309647498,
+        "brier_delta_model_minus_market": 0.0034373675823297645,
+        "logloss_delta_model_minus_market": 0.0069271221535675
+      },
+      "equal_record": {
+        "model_brier": 0.2529144156002022,
+        "market_brier": 0.25011011247951015,
+        "model_logloss": 0.699022695734138,
+        "market_logloss": 0.6933675896892771,
+        "brier_delta_model_minus_market": 0.0028043031206920754,
+        "logloss_delta_model_minus_market": 0.005655106044860858
+      },
+      "year_records": {
+        "2021": 325,
+        "2022": 362,
+        "2024": 159
+      },
+      "descriptive_brier_delta_95": [
+        0.00048401243402903247,
+        0.006363108419616445
+      ],
+      "descriptive_logloss_delta_95": [
+        0.000980881494654927,
+        0.012818999354572688
+      ],
+      "interval_status": "DESCRIPTIVE_KEY_BOOTSTRAP"
+    }
+  },
+  "provenance_groups": {
+    "stored_original": {
+      "records": 846,
+      "original_keys": 752,
+      "equal_key": {
+        "model_brier": 0.253543349785761,
+        "market_brier": 0.2501059822034312,
+        "model_logloss": 0.7002864531183173,
+        "market_logloss": 0.6933593309647498,
+        "brier_delta_model_minus_market": 0.0034373675823297645,
+        "logloss_delta_model_minus_market": 0.0069271221535675
+      },
+      "equal_record": {
+        "model_brier": 0.2529144156002022,
+        "market_brier": 0.25011011247951015,
+        "model_logloss": 0.699022695734138,
+        "market_logloss": 0.6933675896892771,
+        "brier_delta_model_minus_market": 0.0028043031206920754,
+        "logloss_delta_model_minus_market": 0.005655106044860858
+      },
+      "year_records": {
+        "2021": 325,
+        "2022": 362,
+        "2024": 159
+      },
+      "descriptive_brier_delta_95": [
+        0.00048401243402903247,
+        0.006363108419616445
+      ],
+      "descriptive_logloss_delta_95": [
+        0.000980881494654927,
+        0.012818999354572688
+      ],
+      "interval_status": "DESCRIPTIVE_KEY_BOOTSTRAP"
+    },
+    "other_sources": {
+      "records": 229,
+      "original_keys": 211,
+      "equal_key": {
+        "model_brier": 0.24533863894817612,
+        "market_brier": 0.2503426942099535,
+        "model_logloss": 0.6838102921122238,
+        "market_logloss": 0.6938321204540808,
+        "brier_delta_model_minus_market": -0.005004055261777357,
+        "logloss_delta_model_minus_market": -0.010021828341857053
+      },
+      "equal_record": {
+        "model_brier": 0.24465550621777665,
+        "market_brier": 0.25022421087323116,
+        "model_logloss": 0.6824276573464035,
+        "market_logloss": 0.6935951608538837,
+        "brier_delta_model_minus_market": -0.005568704655454504,
+        "logloss_delta_model_minus_market": -0.011167503507480192
+      },
+      "year_records": {
+        "2021": 2,
+        "2024": 227
+      },
+      "descriptive_brier_delta_95": [
+        -0.010351789644637066,
+        0.0004776226906709599
+      ],
+      "descriptive_logloss_delta_95": [
+        -0.020803245235954594,
+        0.0010296236889696451
+      ],
+      "interval_status": "DESCRIPTIVE_KEY_BOOTSTRAP"
+    }
+  },
+  "replicates": 5000,
+  "seed": 20261231,
+  "interpretation": "Retrospective subgroup diagnostics; overlapping keys and differing season mix. No causal source effect, untouched holdout, equivalence, promotion or timing certification."
+}
