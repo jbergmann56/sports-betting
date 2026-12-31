@@ -66,7 +66,8 @@ def normalize(candidate,blobs,team_counts=None):
             label="R3" if name.endswith("R3") else "R4"
             fail(row["Release"]==a.RELEASES[label],"CSV release")
             if name.startswith("forecasts"):
-                fail(row["Result"].strip()=="","outcome-contaminated forecast")
+                # Preserve original bytes/pins; accept only the exact unresolved producer sentinel.
+                fail(row["Result"].strip()=="" or row["Result"]=="PENDING","outcome-contaminated forecast")
             by.setdefault(k,[]).append(row)
         grouped[name]=by
     sets=[set(v) for v in grouped.values()]
