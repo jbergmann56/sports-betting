@@ -18,7 +18,7 @@ def run_tests():
         mixed=edit(b,name,"Result","PENDING",1)
         assert n.normalize(repin(c,mixed),mixed)["predictions"]==base["predictions"];passed+=1
     rejected=0
-    for value in ("W","L","PUSH","WIN","LOSS","VOID","95-108","0","pending"," PENDING","PENDING ","UNKNOWN","FINAL","PENDING\\nW"):
+    for value in ("W","L","PUSH","WIN","LOSS","VOID","95-108","0","pending"," PENDING","PENDING ","UNKNOWN","FINAL","PENDING\nW"):
         for name in ("forecasts_R3","forecasts_R4"):
             bb=edit(pending,name,"Result",value,2)
             try:n.normalize(repin(c,bb),bb)
