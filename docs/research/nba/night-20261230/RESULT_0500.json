@@ -1,0 +1,126 @@
+{
+  "night": "20261230",
+  "slot": "2026-12-31T05:00:00-06:00",
+  "source_metadata_completion_clock": "2026-12-31T05:01:45-06:00",
+  "plan_commit": "99fd02ad5f6d7e1faac78edafd3735e15f51b04d",
+  "predecessor": "ac9e919d73a28545de474052f1599f5ab81f183c",
+  "root_metadata": [
+    {
+      "root": "Gambling/db_backups",
+      "folders": 15,
+      "date_named": 15,
+      "latest": "db_backup_20261230T215327Z",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/daily/NBA/runs",
+      "folders": 25,
+      "date_named": 25,
+      "latest": "2026-12-30",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/captures",
+      "folders": 129,
+      "date_named": 126,
+      "latest": "20261230T215202Z_583790",
+      "cursor": null
+    }
+  ],
+  "complete_listings": true,
+  "cursors": 0,
+  "recovery": {
+    "cache_absent_checked_first": true,
+    "compressed_bytes": 72986524,
+    "compressed_sha256": "b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810",
+    "snapshot_bytes": 541032448,
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "pins_match": true,
+    "restore_not_new_scientific_credit": true
+  },
+  "script_commit": "ab06ffcf5f04a5e35eb6d10e7a8871d1a5362185",
+  "registration": {
+    "admissions": 0,
+    "certified_untouched": 0,
+    "freeze_to_registration_seconds": {
+      "R3": 10.700221,
+      "R4": 16.950818
+    },
+    "full_registration_producer_invoked": false,
+    "full_source_provider_reports_produced": false,
+    "graded_games": 0,
+    "immutable_before_after_pin": true,
+    "index_to_insertion_seconds": 0.001003,
+    "input_cutoff_utc": "2026-12-29T13:05:23+00:00",
+    "limitation": "Recorded provenance and chronology only; independent archival time, original training exclusion, historical feature truth, full capture ordering, report binding and private admission remain open.",
+    "model_run_id": "NBA_LIVE_20261229T130617Z_2026-12-29",
+    "module_sha256": {
+      "nba_audit_report_binding.py": "c27911f8b01c02bfd3574d433462aa31f97b9ce4167ed08b5341e3703b33a9c8",
+      "nba_pinned_receipt_projection.py": "97a9855ceda01ee860d839a4ca63cd714e577c9c8e564a6ea71ba3b4ba93cb99",
+      "nba_prospective_admission.py": "55d92a2db0f3d974a7fc30b0c8103d5a3cdda339a1ad217b39890dd31ec8bd10",
+      "nba_prospective_evaluation.py": "f6fd9750cac3167572bba646fc76c3594603343107576dcc151cd4f7f39643ea",
+      "nba_provider_contract_report.py": "d79ea80ee22ee041855831a573c9b4861656d602941391d334332b311953a3b7",
+      "nba_recorded_registration_report.py": "5a431574557ea4c9cdb1d14657ecf0815950bb402e6558a7ec9d3ec9c70b54ad",
+      "nba_source_seal_reports.py": "31bf289d1d4aff195f7fb4fd9164f7bb052edbf1d2be30d4d884b0b007e92a84"
+    },
+    "negative_controls": {
+      "changed_source_pin": true,
+      "cutoff_after_insertion": true,
+      "duplicate_origin": true,
+      "foreign_provenance": true,
+      "freeze_after_registration": true,
+      "late_core_registration": true,
+      "later_origin": true,
+      "missing_origin": true,
+      "wrong_snapshot_pin": true
+    },
+    "origin_rows": 8,
+    "outcomes_queried": 0,
+    "positive_control": true,
+    "projection_sha256": "81c04de194d4cb84ff49d023814384ef187732c57191de27f114601eb7a22cd5",
+    "protocol": "NBA_FIRST_REGISTRATION_ORIGINS_V1",
+    "recorded_forecast_chains": 2,
+    "registered_by_index": 8,
+    "run_inserted_utc": "2026-12-29T13:06:41.077172+00:00",
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "source_bodies_queried": 0,
+    "source_records": 8,
+    "source_registration_utc": {
+      "capture_quotes": "2026-12-29T13:06:41.041448+00:00",
+      "features_R3": "2026-12-29T13:06:41.038332+00:00",
+      "features_R4": "2026-12-29T13:06:41.039451+00:00",
+      "forecasts_R3": "2026-12-29T13:06:41.039451+00:00",
+      "forecasts_R4": "2026-12-29T13:06:41.039451+00:00",
+      "history": "2026-12-29T13:06:41.065241+00:00",
+      "manifest": "2026-12-29T13:06:41.073046+00:00",
+      "seal_index": "2026-12-29T13:06:41.076169+00:00"
+    },
+    "traced_selected_first_sources": 8,
+    "exact_github_module_bytes": true,
+    "script_sha256": "f154ae9ef74bf244f8e8a2b7cea8881704b90f1352636ceff10bda82cfd9818f"
+  },
+  "baseline_source_pins": "RESULT_0000.json at 8fbb724437ab1536c38b42d211d3b72c4c24c6b3; first run/eight source metadata records carried",
+  "full_flow_version_identities_derived": false,
+  "full_flow_normalizer_change_still_requires_version_rebinding": true,
+  "old_receipt_content_source_hash_cohort_suites_replayed": false,
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unique": 158,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "new_admissions": 0,
+    "new_grades": 0,
+    "untouched": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Isolated first-run recorded source registration/origin substep verified; no full source/provider/registration report PASS, independent clock, original execution, untouched certification or model gate closure.",
+  "next": "First-run historical feature/history availability and release/stage/fatigue metadata against pinned sources, outcome-blind; complete capture-universe earliest ordering, resolve blocked Clippers@Pacers and early Dec30 capture/history without later fallback. Derive full-flow verifier identities including changed normalizer before reports/binding/private eligible pre-outcome lock; no backdating."
+}
