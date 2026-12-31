@@ -577,3 +577,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 4:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-slate-size) found no new pair in eight games. [Slate size and missing prices](decisions/2026-12-31-nhl-ml-slate-size-results.md) influenced the calibration comparison. Next separate V13 Grand Salami tie and winner errors.
 
 [December 31 at 5:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-grand-salami-ties) found no new pair in eight games. [Grand Salami V13](decisions/2026-12-31-nhl-gs-v13-tie-results.md) showed lower overall log loss driven by winner forecasts. Next compare three seasons.
+
+[December 31 at 5:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-grand-salami-seasons) found no new pair in eight games. [Grand Salami winner forecasts](decisions/2026-12-31-nhl-gs-tie-seasons-results.md) improved on the pooled benchmark across three seasons. Next check 507 decisive dates.
