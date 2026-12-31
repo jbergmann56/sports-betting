@@ -1,0 +1,84 @@
+{
+  "night": "20261230",
+  "slot": "2026-12-31T03:00:00-06:00",
+  "source_horizon": "2026-12-31T03:03:28-06:00",
+  "plan": "7098bb00e0f4183a2ce7ca51cdd414845a7a9982",
+  "predecessor": "d4ba8e83006845127cfd839a689213108b1c00db",
+  "root_metadata": [
+    {
+      "root": "Gambling/db_backups",
+      "folders": 15,
+      "date_named": 15,
+      "latest": "db_backup_20261230T215327Z",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/daily/NBA/runs",
+      "folders": 25,
+      "date_named": 25,
+      "latest": "2026-12-30",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/captures",
+      "folders": 129,
+      "date_named": 126,
+      "latest": "20261230T215202Z_583790",
+      "cursor": null
+    }
+  ],
+  "listings_complete": true,
+  "cursors": 0,
+  "model_run": "NBA_LIVE_20261229T130617Z_2026-12-29",
+  "capture": "20261229T130614Z_4b3b8d",
+  "manifest_sha256": "2757602250b66161b0674fb75e59f698310d955d9e029fc5ee7ac8c38a67089d",
+  "capture_quotes_sha256": "b2d2fdceb6dbbad7b2fba06e693565ff351fb78020e1be87bae2e00dac4246eb",
+  "script_commit": "77c490cdf632980951780c3c64f20a5ac6ae4e41",
+  "comparison": {
+    "admissions": 0,
+    "attempt_id": "20261229T130614Z_4b3b8d:0003",
+    "certified_untouched": 0,
+    "contracts": 54,
+    "events": 9,
+    "graded_games": 0,
+    "limitation": "Content equality and recorded attempt clocks only; no DB receipt projection, full audit binding, training exclusion, independent clock proof or admission.",
+    "max_tip": "2026-12-30T03:30:00+00:00",
+    "metadata_sha256": "9974fa01c1215c128349692597f127288502590982d86cef3702ffdc0d531973",
+    "min_tip": "2026-12-30T00:00:00+00:00",
+    "model_started_utc": "2026-12-29T13:06:17.043796+00:00",
+    "pinned_snapshot_receipt_projection_compared": false,
+    "provider_bytes": 2675584,
+    "provider_sha256": "d9ab7cae78d9907ef0778e627ad57d4a951bb3762d6d7a10de24ba3288e0c4ef",
+    "quote_bytes": 13161,
+    "received_utc": "2026-12-29T13:06:15.856084+00:00",
+    "requested_utc": "2026-12-29T13:06:15.630986+00:00",
+    "snapshot_as_of_utc": "2026-12-29T13:05:23+00:00"
+  },
+  "exact_github_source": true,
+  "negative_controls_passed": 4,
+  "population_limit": "Nine captured events; prior model population8. First-run manifest blocked Los Angeles Clippers @ Indiana Pacers; this identity issue not resolved, no eligible game credits.",
+  "transport": "Initial body-inline command rejected before process creation because argument list too long. Corrected once to staged raw file reference; successful source check only counted once.",
+  "snapshot_not_reacquired": true,
+  "full_provider_report_produced": false,
+  "actual_outcomes_read": 0,
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unique": 158,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "new_admissions": 0,
+    "new_grades": 0,
+    "untouched": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Provider content and recorded attempt chronology verified in bounded capture scope; no snapshot receipt equivalence, full audit PASS, model validation, admission or promotion.",
+  "next": "Compare all10 required attempt metadata fields with fresh hash-pinned model snapshot fetch_attempts receipt projection; authenticate registration/history features/full capture earliest ordering. Preserve blocked model identity/earlyDec30 missing capture/history without later fallback. Current verifier pins/fixedmetadata/binding/private eligible pre-outcome lock before admitted unique finals, never backdate."
+}
