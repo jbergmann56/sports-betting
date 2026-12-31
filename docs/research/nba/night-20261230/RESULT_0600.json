@@ -1,0 +1,124 @@
+{
+  "night": "20261230",
+  "slot": "2026-12-31T06:00:00-06:00",
+  "metadata_completed_by": "2026-12-31T06:02:33-06:00",
+  "plan_commit": "e6430c096fcae66c8c05b8154d4354c288a36d23",
+  "script_commit": "acd7bcecddbc998899142ac5d7e1c14522d5b8c2",
+  "roots": [
+    {
+      "root": "backups",
+      "folders": 15,
+      "dated": 15,
+      "latest": "db_backup_20261230T215327Z",
+      "cursor": null
+    },
+    {
+      "root": "NBA dates",
+      "folders": 25,
+      "dated": 25,
+      "latest": "2026-12-30",
+      "cursor": null
+    },
+    {
+      "root": "captures",
+      "folders": 129,
+      "dated": 126,
+      "latest": "20261230T215202Z_583790",
+      "cursor": null
+    }
+  ],
+  "recovery_only": true,
+  "cache_absent_checked_first": true,
+  "compressed_bytes": 72986524,
+  "compressed_sha256": "b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810",
+  "snapshot_bytes": 541032448,
+  "feature_evidence": {
+    "admissions": 0,
+    "availability_authenticated": false,
+    "columns_per_model": [
+      36,
+      36
+    ],
+    "date_only_b2b_checks": 16,
+    "date_only_b2b_matches": 16,
+    "f_columns_per_model": [
+      28,
+      28
+    ],
+    "fatigue_stage_cells_compared": 104,
+    "fatigue_stage_columns": [
+      "f_away_3in4",
+      "f_away_4in6",
+      "f_away_b2b",
+      "f_away_rest",
+      "f_b2b_diff_home",
+      "f_four6_diff_home",
+      "f_home_3in4",
+      "f_home_4in6",
+      "f_home_b2b",
+      "f_home_rest",
+      "f_rest_diff_home",
+      "f_season_stage",
+      "f_three4_diff_home"
+    ],
+    "fatigue_stage_difference_values": [
+      {
+        "R3": "-1",
+        "R4": "1",
+        "column": "f_three4_diff_home"
+      },
+      {
+        "R3": "-1",
+        "R4": "1",
+        "column": "f_three4_diff_home"
+      }
+    ],
+    "fatigue_stage_differences": 2,
+    "feature_rows_per_model": 8,
+    "finite_feature_cells": 448,
+    "grades": 0,
+    "historical_score_fields_used": 0,
+    "history_dates_coverage_carried_not_new_credit": true,
+    "immutable_before_after_sha": true,
+    "limitation": "Date-only B2B and cross-model metadata consistency do not authenticate historical feature values, original engine, stage/fatigue conventions, independent availability or full earliest capture ordering.",
+    "negative_controls": {
+      "changed_bytes": true,
+      "nonfinite": true,
+      "release": true
+    },
+    "paired_identities": 8,
+    "release_labels_match": true,
+    "run_id": "NBA_LIVE_20261229T130617Z_2026-12-29",
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "source_pins": {
+      "features_r3.csv": "254005df9d13e6fc1f112848db9b55360f14c1af078e85c394d721917112de6e",
+      "features_r4.csv": "3093f53160e0855da80bef927d634893a4691a6a9bfda4a6d4d377807f23ed09",
+      "inputs/nba_history_through_2026-12-28.csv": "70ed43094aa6ef2cf5303a8d14832d11ac663a9070bf8920b26304423fbee84f"
+    },
+    "timing_named_columns": {
+      "features_r3.csv": [],
+      "features_r4.csv": [],
+      "inputs/nba_history_through_2026-12-28.csv": []
+    },
+    "unknown_history_teams": 0,
+    "untouched": 0
+  },
+  "decision": "Historical availability NOT authenticated; two fixed-metadata differences require frozen-definition resolution before normalization/binding/admission.",
+  "cohorts": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "untouched": 0,
+    "new_grades": 0,
+    "new_admissions": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  }
+}
