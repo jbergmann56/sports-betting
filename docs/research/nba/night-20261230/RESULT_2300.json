@@ -1,0 +1,117 @@
+{
+  "night": "20261230",
+  "scheduled_slot": "2026-12-30T23:00:00-06:00",
+  "source_observed_at": "2026-12-30T23:02:15-06:00",
+  "plan": "b6e2f04bbfe30fcada7610a33282df6023fd46e1",
+  "iteration_plan": "746aeca1bff69444253f6ed2333bab5fcbe876cc",
+  "predecessor": "ab7215e4ad6b970fced3dd7437383b24a46ad379",
+  "root_metadata": [
+    {
+      "root": "Gambling/db_backups",
+      "folders": 15,
+      "date_named": 15,
+      "latest": "db_backup_20261230T215327Z",
+      "entries": 17,
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/daily/NBA/runs",
+      "folders": 25,
+      "date_named": 25,
+      "latest": "2026-12-30",
+      "entries": 25,
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/captures",
+      "folders": 129,
+      "date_named": 126,
+      "latest": "20261230T215202Z_583790",
+      "entries": 129,
+      "cursor": null
+    }
+  ],
+  "newer_source_since_opening": false,
+  "model_backup_metadata": "CARRIED_FROM_OPENING_NOT_REQUERIED",
+  "prior_body_coverage": "57LIVE/zero target-body findings CARRIED_NOT_RESCANNED; no current absence inference",
+  "change": {
+    "scope": "scripts/research/nba_prospective_normalization.py only; no operational code",
+    "accepted": "exact PENDING plus existing whitespace-blank support",
+    "preserved": "raw bytes/pins,actual-result rejection,normalization timing,features/binding/receipt/eligibility/private-lock requirements",
+    "code_commit": "394507c30ec1abc977abc1d8d7eb9308d00b5703",
+    "tests_commit": "c97980ab6cca416a49ad68378c79e66ec028a16c",
+    "result": {
+      "changed_normalizer_regression": {
+        "base_synthetic_games": 1,
+        "check_groups_passed": 57,
+        "feature_columns": 36,
+        "forecast_columns": 34,
+        "normalization_before_selection_hash": "PASS",
+        "real_games": 0,
+        "same_average_with_counts": [
+          "BOTH_AT_LEAST_20",
+          "MIXED"
+        ],
+        "source_file_schemas": 4,
+        "target_outcomes_read": 0,
+        "unavailable_stage_without_counts": "UNAVAILABLE",
+        "upstream_authentication": "EXTERNAL_REQUIRED"
+      },
+      "exact_github_source": true,
+      "new_controls": {
+        "actual_outcomes_read": 0,
+        "admissions": 0,
+        "check_groups_passed": 36,
+        "old_and_new_prediction_parity": true,
+        "original_byte_pins_preserved": true,
+        "raw_mutations": 0,
+        "real_games": 0,
+        "result_token_rejections": 28,
+        "synthetic_games": 1
+      },
+      "source_sha256": {
+        "nba_prospective_admission.py": "55d92a2db0f3d974a7fc30b0c8103d5a3cdda339a1ad217b39890dd31ec8bd10",
+        "nba_prospective_evaluation.py": "f6fd9750cac3167572bba646fc76c3594603343107576dcc151cd4f7f39643ea",
+        "nba_prospective_normalization.py": "a0bb1100229fdcc873a086bb2cd9513d381a9334f46a56ea6ff69d4f61458c84",
+        "test_nba_pending_normalization.py": "c9ebdf0b2dc065295b14bffb9cd97477ef9942d6097096b911410a3451861d1c",
+        "test_nba_prospective_admission.py": "85748a0fae5ca01d11eb14065c665004468b9d8f95959225e4723eadca7c44c9",
+        "test_nba_prospective_normalization.py": "20732d34f382b60408bc2a4b04c1be5efc1867c230bfa51cd4f94c5f46e1a7dd"
+      }
+    }
+  },
+  "evidence_class": "SYNTHETIC_ENGINEERING_ONLY",
+  "actual_bundle_replayed": false,
+  "actual_admissions": 0,
+  "actual_outcomes": 0,
+  "new_grades": 0,
+  "certified_untouched": 0,
+  "populations": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "retrospective_unique": 158
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Technical PENDING compatibility repaired in tested synthetic scope only. No actual source, feature, chronology or untouched certification and no promotion.",
+  "blockers": [
+    "Original executed fit/selection/nested forecasts/historical feature-quote availability remain unauthenticated.",
+    "New snapshot not yet downloaded or rehashed; original source/index membership,provider receipts,registration/fullhistory/features and earliest-source ordering unverified.",
+    "No verified fully eligible private pre-outcome admission lock; do not backdate or read admitted finals before eligibility."
+  ],
+  "next_action": "Authenticate pinned new model snapshot and required original source/index/provider/receipt/registration/history/features records, inventory earliest candidate ordering without outcomes; recompute existing version-bound verifier identities from changed research source before any checked flow. Missing technical evidence blocks without permanent decision lock.",
+  "plan_status": {
+    "N30-01": "hourly scoped availability refresh complete, no new source names",
+    "N30-02": "blocked original execution/timing",
+    "N30-03": "exact sentinel compatibility repaired; actual full authentication/admission open",
+    "N30-04": "36 new controls+57 changed-normalizer regression groups pass; no model credit",
+    "N30-05": "11PM checkpoint/sync;6AMclosepending"
+  }
+}
