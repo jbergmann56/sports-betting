@@ -571,3 +571,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 3:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-ranking) found no new pair in eight games. Bovada led the [same-date ranking comparison](decisions/2026-12-31-nhl-ml-date-ranking-results.md) overall in each season. Next compare archive coverage with both full seasons.
 
 [December 31 at 3:45 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-coverage) found no new pair in eight games. [Moneyline coverage](decisions/2026-12-31-nhl-ml-rank-coverage-results.md) limited the ranking comparison to 30 of 456 game dates. Next check calibration against prior-season rates.
+
+[December 31 at 4:15 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-moneyline-calibration) found no new pair in eight games. [Anchor improved on prior-season rates](decisions/2026-12-31-nhl-ml-rate-coverage-results.md) in both seasons. Check how the direction of average error varies with slate size.

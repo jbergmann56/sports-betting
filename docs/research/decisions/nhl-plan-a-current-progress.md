@@ -2,9 +2,9 @@
 
 **December 31, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 31, 3:45 a.m. Central · 21 pairs sealed, all 21 starts verified.** [Checked the schedule and forecast sources](2026-12-29-nhl-prospective-watch.md#december-31-moneyline-coverage) and [all five December 30 starts](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261231T094517Z.csv). All five games finished. No new pair, missed cutoff or reschedule. Keep outcomes sealed through enrollment close. The [earlier Washington–Islanders gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) remains recorded.
+**December 31, 4:15 a.m. Central · 21 pairs sealed, all 21 starts verified.** [Checked the schedule and forecast sources](2026-12-29-nhl-prospective-watch.md#december-31-moneyline-calibration) and [all five December 30 starts](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261231T101518Z.csv). All five games finished. No new pair, missed cutoff or reschedule. Keep outcomes sealed through enrollment close. The [earlier Washington–Islanders gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch) remains recorded.
 
-**Next deadlines are four December 31 games at 1 p.m. Central.** PIT at OTT, CAR at DET, MTL at TBL and WSH at CBJ. [All eight December 31 games](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20261231T094620Z.csv) await verified pairs. Keep checking the catalog, dated exports and delivery chats. The 139 scheduled games through January 17 match. The current local and Drive pointers agree. Drive’s dated folders stop at December 29. Original pasted prices lack verified book times.
+**Next deadlines are four December 31 games at 1 p.m. Central.** PIT at OTT, CAR at DET, MTL at TBL and WSH at CBJ. [All eight December 31 games](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20261231T101554Z.csv) await verified pairs. Keep checking the catalog, dated exports and delivery chats. The 139 scheduled games through January 17 match. The current local and Drive pointers agree. Drive’s dated folders stop at December 29. Original pasted prices lack verified book times.
 
 **Night to date · December 30–31, 10 p.m. to 6 a.m. Central.**
 
@@ -32,7 +32,9 @@
 
 [Twelfth run completed](2026-12-31-nhl-ml-rank-coverage-results.md). The 163 archived moneylines cover 30 of 456 game dates. With equal weight per eligible date, Anchor ranked winners correctly about 53% of the time on verified games versus 60–61% across both full seasons. A single week could reverse the difference in either season. All 1,173 scoped tests passed.
 
-**Current plan.** Keep checking Day-0 OU V1 and V15 Conditional Count V6 through January 17. Next [compare calibration against prior-season home win rates](2026-12-31-nhl-ml-rank-coverage-results.md#next-calibration-comparison). Continue external and Grand Salami validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+[Thirteenth run completed](2026-12-31-nhl-ml-rate-coverage-results.md). Anchor improved on the prior-season home win rate in both seasons by Brier and log loss. In 2024–25 it underestimated home wins by 3.30 percentage points overall and overestimated them by 4.94 points on verified moneylines. All 1,180 scoped tests passed after checking the archived rate at its stored precision.
+
+**Current plan.** Keep checking Day-0 OU V1 and V15 Conditional Count V6 through January 17. Next [check whether calibration shifts coincide with slate size](2026-12-31-nhl-ml-rate-coverage-results.md#next-slate-size-check). Continue external and Grand Salami validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 [December 30 morning](2026-12-30-nhl-count-coverage-intervals-results.md), all 24 adjusted historical intervals included zero. No training change.
 
