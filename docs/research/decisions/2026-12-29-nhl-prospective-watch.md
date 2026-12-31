@@ -1658,3 +1658,49 @@ Private evidence Gambling/outputs/NHL_WINDOW_CHECK_20261231T041512Z. SHA-256 rec
 | [GS020639.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020639.HTM) | 04:15:16.195407 | 071325960ce4b8d2f81c86e7557b71717e6822d45fcf9c90af77987dc5b4c181 |
 | [GS020640.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020640.HTM) | 04:15:16.603085 | ebba101bb96b5df860970c3e1cfa1910df4bbf3052fcb0967e3453a53a37a31c |
 | [GS020641.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020641.HTM) | 04:15:17.077971 | ac056a9d7167b5e6fea947c210fb511f3801f3a961f36f4c73959ab0cd81b164 |
+
+## December 30 home margin check
+
+**December 30, 2026 Central · trigger 22:45:01 · schedule 22:45:26 · catalog 22:46:44 · December 31 check 22:46:45 · report 22:50:14.** [PR #80](https://github.com/jbergmann56/sports-betting/pull/80) started at fe0081ec8920f05e37a5e486c49dfe15d9f72428, main a49a4a255f3df1a775e8b55cc466081980d8decd.
+
+**Completed the [probability comparison for home winning margins](2026-12-30-nhl-kelly-margin-results.md).** Extended the first run from outcome frequencies to per-game probabilities. Reproduced all 326 historical contracts and checked 95 games with moneyline and home −1.5 prices. The [study](2026-12-30-nhl-kelly-margin-results.md#evidence-and-chronology) records the Gambling source checks, versions, exclusions, original fit and recalibration dates, hashes and validation limits. All 380 probability pairs were coherent. The 2024–25 anchor underestimated one-goal home wins by 6.72 pp versus 2.65 pp for the proportional market estimate. Across eight weekly exclusions the anchor gap stayed negative and the market gap changed sign. An independent calculation by game ID verified eight summaries and 64 weekly deletions. Historical evidence only. Next verify the pattern outside the paired quote sample across 2,798 games.
+
+**Corrections during verification.** An initial price parser stopped on EVEN. Added explicit +100 handling and checked both prices independently. One test's hand-computed expected gap omitted a half unit, corrected to zero and verified a separate nonzero cell. No archived input changed. The Drive December 30 dated directory was absent. Enumerated available folders and checked both published pointers instead. All final checks passed.
+
+### Prospective watch
+
+**21 enrolled pairs remain sealed, all starts verified.** Rechecked [five December 30 games](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261231T044525Z.csv), SHA-256 159ec35d2a136a3d19d0bc684a695706fd6ae17887d14b391658054823898640. All prior start and pregame times preserved, including the [earlier Washington monitoring gap](#december-30-afternoon-watch). The NHL feeds agreed on five game states. All 139 scheduled IDs, dates, teams, starts and schedule states through January 17 matched. No new missed deadline. [Eight December 31 games](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20261231T044645Z.csv), SHA-256 01cc420d515e71553ad10ef5e2c365a286b14fb52128e1d6f9614a09c5d7d97b, retain first checks at 01:16:50 UTC. Zero verified pairs, all FUT. PIT at OTT, CAR at DET, MTL at TBL and WSH at CBJ are scheduled for 1 p.m. Central.
+
+Verified 17 original export files, four GitHub timestamps and 19 later inputs against the 44-entry SQLite catalog. The 18 non-manifest files matched the dated export. Read-only gambling.sqlite SHA-256 af3e174fc64435a16f8e4ba4732843ef0878842b3ce08db68a16eb94430913f7. Only one December 30 registration among 19 NHL runs, no matching pipeline runs of two or direct scores of 558. No December 31 matches. Local and Drive NHL_current.json still reference 20261230T223133Z. Local run folders extend to December 30. Drive folders extend to December 29. No new matching exports, downloads or inline delivery. Latest [betsheet](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) and [morning](https://chatgpt.com/c/6b2a73fa-7478-83e8-9f0c-cae18170f5a9) messages matched the earlier record. Retain the first complete NHL-OU-DAY0-V1-2026-10-25 and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 pairs only, with pregame histories strictly before the game date. Four later versions stay excluded. Pasted quote times are unverified.
+
+**Checks.** Used dec30_evening.verify(root, "20261231T044525Z", "e7d0975cbee0c2189124495d5967d51afa98ee540e4ebe2e3e982428cc9ad059", "20261231T041512Z", "c36da302bb668d58b6adfb2828bafa4bcd884228995c51dfd3feb8f723cbf609") and verified all eight December 31 identities before advancing their clocks. OUTPUTS is Gambling/outputs, DATA is the main data directory and PACKAGE is Downloads/NHL_SEGMENT_CHAMPION_CHALLENGER_PACKAGE.zip. All 1,108 tests passed including the focused tests.
+
+~~~text
+python kelly_contract_check.py OUTPUTS PACKAGE                  326 contracts verified
+python -m unittest test_kelly_margin test_kelly_contract_check test_kelly_same_game -q   19 passed
+python kelly_margin.py OUTPUTS --save                          8 estimates and 64 weekly omissions
+python dec29_native.py OUTPUTS DATA                             11 pairs
+python dec30_export.py OUTPUTS                                 5 pairs
+python dec30_later.py OUTPUTS                                  4 exclusions
+python -m unittest test_dec30_evening test_dec30_later test_dec30_first_start -q    24 passed
+From the repository root
+python -m unittest discover -s docs/research/reproduction/nhl-2026-12-04 -p "test_*.py" -q    1064 passed
+python -m unittest discover -s scripts/research -p "test_nhl*.py" -q    34 passed
+python -m unittest discover -s tests -p "test_nhl*registry*audit.py" -q    10 passed
+~~~
+
+**Decision.** Keep Day-0 and the daily app unchanged. No cash P&L, sizing or promotion. Original rules and issuance gaps still block v0.1 and dependent discovery. No prospective outcome joined. Continue before December 31 daytime starts.
+
+Private evidence Gambling/outputs/NHL_WINDOW_CHECK_20261231T044525Z. SHA-256 receipts.json e7d0975cbee0c2189124495d5967d51afa98ee540e4ebe2e3e982428cc9ad059, source_check.json 37780483d9a58820d54ad2354720e1c9a01ee67b19508d557dd9984332fef22e and chat_recheck.json 19f15f435fb905f2abb655da3c4e419e2aaf990bebb2e8a71d65bb93d0e650df. Times below are December 31 UTC.
+
+| NHL response | Received UTC | SHA-256 |
+|---|---|---|
+| [score.json](https://api-web.nhle.com/v1/score/2026-12-30?check=20261231T044525Z) | 04:45:26.282813 | efea02b997a20775e342ee4db137136f9402a33048d4b6c2325b65f80b4f70b5 |
+| [schedule.json](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20261231T044525Z) | 04:45:26.447199 | 668cf8c3a8d809a39f53756a17cf22163e2232c56bdcec1f792766d3d747496c |
+| [jan06.json](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20261231T044525Z) | 04:45:26.611539 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [jan13.json](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20261231T044525Z) | 04:45:26.770267 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+| [GS020637.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020637.HTM) | 04:45:27.167557 | 0079fcad84c99ec16d042af3de1eeb0c71ab884a8ba7fc4fe7dcb65a20b4c2cd |
+| [GS020638.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020638.HTM) | 04:45:27.246862 | 3e82bce514a58a21d9f16ec6bbce0db1ca58e738b5d754eac72407cf4d8cdf8c |
+| [GS020639.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020639.HTM) | 04:45:27.386751 | 071325960ce4b8d2f81c86e7557b71717e6822d45fcf9c90af77987dc5b4c181 |
+| [GS020640.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020640.HTM) | 04:45:27.492666 | 13533022679dd51c377dc7fd261273c94fdabb6b43f25c1e402935f8c4353785 |
+| [GS020641.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020641.HTM) | 04:45:27.588097 | 4ef8bfb5deae7fcb445c7fec074e6f86fc74c8c6e2e05e62505c21e350ba323a |

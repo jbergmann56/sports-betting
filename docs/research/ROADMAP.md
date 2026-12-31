@@ -549,3 +549,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 30 at 9:46 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-historical-contract-replay) reproduced all 326 historical contracts and verified their outcomes, with no logical violations among 95 matched home win and home −1.5 pairs. Eight December 31 games await forecasts.
 
 [December 30 at 10:15 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-first-overnight-run) checked all eight December 31 games. [Historical same-game results](decisions/2026-12-30-nhl-kelly-dependence-results.md) show that removing one week reversed the 2024–25 home win and Over 6.5 association. Next verify probabilities on 95 paired home win and home −1.5 contracts. Adjusted sizing remains blocked.
+
+[December 30 at 10:45 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-30-home-margin-check) confirmed no new forecast pair. [Four probability sources](decisions/2026-12-30-nhl-kelly-margin-results.md) passed the home winning margin check in 95 paired games. Next compare one-goal calibration in the full historical archive.
