@@ -2,11 +2,11 @@
 
 **January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**January 1, 3:23 a.m. Central · [Cross-game errors and playoff dates](2027-01-01-nhl-kelly-pair-weights.md).** Removing four playoff dates reduced the gap between seasons by 66% for Anchor when each date counted equally. The direction still reversed for Anchor and Bovada. Two busy dates supplied more than half the pairs in each season. These results cannot support portfolio sizing.
+**January 1, 3:53 a.m. Central · [Anchor and Bovada forecast differences](2027-01-01-nhl-kelly-ml-difference.md).** Across 539 game pairs, the seasonal gap in cross-game error products was 0.03252 for Anchor and 0.03238 for normalized Bovada. The reversal was already present in the market benchmark. The contribution from forecast differences changed sign when each date counted equally. Adjusted Kelly remains blocked.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T092328Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T095352Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [separate common outcomes from differences in forecasts](2027-01-01-nhl-kelly-pair-weights.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [check whether PuckCast and MomentumNHL differences cluster by date](2027-01-01-nhl-kelly-ml-difference.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -32,6 +32,8 @@
 - [Cross-game errors](2027-01-01-nhl-kelly-cross-game.md) covered 132 eligible games on 19 dates. Anchor's mean error product changed from +0.06159 to −0.05451 with equal weight per linked group.
 - [3:23 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-cross-game-pair-weights) found no new pair, missed cutoff or schedule change. All 1,278 scoped tests passed.
 - [Playoff sensitivity](2027-01-01-nhl-kelly-pair-weights.md) covered 539 pairs and 31 group omissions. With playoffs excluded and equal weight per pair, Anchor's mean error product moved from +0.01543 to −0.01388.
+- [3:53 a.m. run](2026-12-29-nhl-prospective-watch.md#january-1-anchor-and-market-differences) found no new pair, missed cutoff or schedule change at 3:54 a.m. All 1,284 scoped tests passed.
+- [Anchor versus market](2027-01-01-nhl-kelly-ml-difference.md) reproduced 520 estimates. Anchor’s forecast differences added 0.00014 to the gap between seasons with equal weight per pair and reduced it by 0.01228 with equal weight per date.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
