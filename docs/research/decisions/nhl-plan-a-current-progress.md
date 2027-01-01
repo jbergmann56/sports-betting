@@ -2,11 +2,11 @@
 
 **January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**January 1, 2:23 a.m. Central · [Shared Bovada responses](2027-01-01-nhl-ml-shared-responses.md).** Giving equal weight to dates grouped by shared responses reduced Anchor's 2024–25 early-start advantage by 18.4%. All three models still favored earlier games relative to Bovada that season. Results reversed across seasons. No promotion.
+**January 1, 2:53 a.m. Central · [Adjusted Kelly dependence research](2027-01-01-nhl-kelly-cross-game.md).** For both Anchor and Bovada, the average product of forecast errors across games was positive in 2023–24 and negative in 2024–25. All 17 group omissions preserved the reversal. The 539 overlapping game pairs do not establish a stable sizing input.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T082325Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T085328Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [check whether forecast errors move together across games](2027-01-01-nhl-ml-shared-responses.md#next-comparison) for Adjusted Kelly research. Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [check the influence of pair counts and playoff dates](2027-01-01-nhl-kelly-cross-game.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -28,6 +28,8 @@
 - [Historical capture audit](2027-01-01-nhl-ml-capture-timing.md) verified 129 of 133 prices before the first scheduled game. Seventeen of 19 dates had one response each. October 9–10 and May 7–8 shared responses across dates.
 - [2:23 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-shared-moneyline-responses) found no new January pair, schedule change or missed deadline. All 1,266 scoped tests passed.
 - [Shared responses](2027-01-01-nhl-ml-shared-responses.md) linked 19 dates into 17 groups. Anchor's 2024–25 Brier gap moved from −0.03458 to −0.02822. Removing May 17 reversed all three 2023–24 Brier comparisons.
+- [2:53 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-cross-game-moneyline-errors) confirmed five January 1 starts with no new pair, missed deadline or schedule change. All 1,272 scoped tests passed.
+- [Cross-game errors](2027-01-01-nhl-kelly-cross-game.md) covered 132 eligible games on 19 dates. Anchor's mean error product changed from +0.06159 to −0.05451 with equal weight per linked group.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
