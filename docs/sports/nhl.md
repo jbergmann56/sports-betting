@@ -534,3 +534,5 @@ PuckCast stays `UNAVAILABLE: PUCKAPI_KEY not set`. It can come back through thei
 Cash columns now pass the shared freshness and reconciliation check (`gambling/accounts/freshness.py`). A stale accounts database or one that disagrees with the latest weekly export shows `STALE_DATABASE` or `RECONCILIATION_MISMATCH` instead of values, and scoring is unchanged. Each run writes a receipt to `data/reports/cash_receipts/NHL/`. See `docs/betsheets/tracked-cash.md`.
 
 Publication check (2026-12-28): after the NHL morning or refresh publishes its `_current` copies, `gambling.ops.verify_publication` checks the published workbook against its CSV, the hashes against the pointer, sealed run and Drive, and the sheet against the cash receipt. The result is recorded as `steps.publication_check` in the morning receipt and in the health summary. Scoring is unaffected.
+
+- 2027-01-01: the inline board bet label now includes the line for Grand Salami totals and spreads (`Under 31.5 · GS Total`). Before, only game totals carried it.
