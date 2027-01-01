@@ -19,7 +19,7 @@ Scheduled **January 1, 2027, 02:00 America/Chicago**; night identified by its De
 | Source | Exact reference |
 |---|---|
 | Selected manifest | manifest.json, 8,980 bytes; SHA256 2757602250b66161b0674fb75e59f698310d955d9e029fc5ee7ac8c38a67089d |
-| Model backup | Gambling/db_backups/db_backup_20261230T215407Z model-only source; 72,986,524 compressed bytes; SHA256 b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810 |
+| Model backup | Gambling/db_backups/db_backup_20261230T215327Z model-only source; 72,986,524 compressed bytes; SHA256 b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810 |
 | Restored immutable snapshot | 541,032,448 bytes; SHA256 ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c |
 | Recorded code commit | a49a4a255f3df1a775e8b55cc466081980d8decd |
 | Producer source for interpreting actual declarations | gambling/pipeline/nba.py at that commit; blob744a93e34d61532efb2f45200761c04e3af433ff; SHA256156ed2c0ec1c9075a0e0cbb061aaa54e55fbfd6a04ad4e6ee698f394e74ea371 |
@@ -78,7 +78,7 @@ New MAE/RMSE/calibration/return/interval metrics are **unavailable** because no 
 |N31-02|Actual five-field manifest provenance check complete; actual executed local bytes/default-launcher use, original fit/selection/nested execution still unverified|
 |N31-03|Partial source preparation; original availability/independentcommonmetadata/fullcaptureearliestordering/currentreports/binding/PRIVATEfullyeligiblepre-outcomelock open;0admitted|
 |N31-04|One bounded manifest iteration complete;1positive/7negativecontrols; no prior-suite/cohort replay|
-|N31-05|Safe report/result/code/PR/Page upkeep in progress;6AMclose pending|
+|N31-05|Safe report/result/code/PR/Page upkeep complete for2AM;6AMclose pending|
 
 **All39formalstatuses unchanged:**0complete/1inprogress/7partial/31pending. MOD-01inprogress;MOD-02–05/MOD-07–08/FEAT-01partial;MOD-06/MOD-09/FEAT-02–11/EXT-01–10/SIZE-01–09pending. REC-01technicalcomplete is not MOD-06completion.
 
@@ -90,4 +90,4 @@ LastG15signedout is carried, no newauth/browserprobe;unreadGamblingNBA Model/NBA
 
 [DraftPR60](https://github.com/jbergmann56/sports-betting/pull/60) remains unmerged; authorized researchpaths only, rawprivate/accountdata outsidepublicGit;frozenR3/R4/V3/PlanA andno-refit/no-promotion/operationalrestrictions preserved. Standing nine-part reporting requirement verified present in PLAN_B and retained.
 
-PAGE_VERIFICATION_PENDING
+[Same Page](https://chatgpt.com/space/page_ce91f1a00c408191a83dc87ab29c9f25) updated and read back: both required headings/latestJanuary1 2AMnight20261231/all39formalrows/167protectedoriginalblocks/useredits/manualnotes/Lastcompletednight20261230nineofnine and older20261228 2AMgap preserved. One2AMentry, no duplicate manual/slot/game credits. Opening/23/00/01/02 are five verified research checkpoints counted once each;03–06unfinished and6AMclosepending. No manual changes since initial Page read were observed. Repository checks pending final head; they do not certify model evidence.
