@@ -2,13 +2,15 @@
 
 **January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**January 1, 5:23 a.m. Central · [Historical moneyline Brier components](2027-01-01-nhl-historical-brier.md).** On the 22 previously graded December 19–21 games, MomentumNHL scored 0.237680, PuckCast 0.246131, Day-0 0.248454 and Week 8 0.258662. Lower is better. Most of the gaps came from differences among games on the same date. Three dates and uncertain December 19 completion timing leave Day-0 in place.
+**January 1, 5:53 a.m. Central · [Forecast spread and home wins](2027-01-01-nhl-historical-covariance.md).** On 22 previously graded games, MomentumNHL’s advantage over Day-0 came almost equally from narrower forecasts and a stronger relationship with home wins. Removing December 21 reversed the second contribution. No change to Day-0.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T112333Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T115334Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [compare the spread of forecasts and their relationship to outcomes on the same historical games](2027-01-01-nhl-historical-brier.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [compare two historical Day-0 training windows against market probabilities over 2,622 games](2027-01-01-nhl-historical-covariance.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
+
+**Through the 5:53 a.m. run, 16 checks covered all five January 1 games.** No new pair or missed deadline was recorded overnight. [Grand Salami](2026-12-31-nhl-gs-prior-rate.md) improved on the fixed prior-season benchmark across 507 decisive dates. The [historical moneyline comparison](2027-01-01-nhl-ml-shared-responses.md) varied by season. [Cross-game errors](2027-01-01-nhl-kelly-ml-difference.md) provided no stable sizing input. The [22-game comparison](2027-01-01-nhl-historical-covariance.md) supports further testing without a promotion.
 
 - [10:23 p.m. check](2026-12-29-nhl-prospective-watch.md#december-31-prior-season-winner-benchmark) verified all five January 1 start times and the earlier seals. No new missed cutoff. All 1,220 scoped tests passed.
 - [Historical benchmark](2026-12-31-nhl-gs-prior-rate.md) covered 507 decisive dates. Brier error was 0.225964 grouped versus 0.243013 fixed. Grouping won on both Brier and log loss in all 84 weekly checks. The pooled model fell behind the fixed rate in 2023–24.
@@ -40,6 +42,8 @@
 - [Publisher rankings](2027-01-01-nhl-publisher-ranks.md) reproduced 136 estimates. Ordering accounted for 39.36–48.63% of within-date disagreement when one date was removed and games counted equally.
 - [5:23 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-historical-brier-components) found no new pair, missed cutoff or schedule change. All 1,302 scoped tests passed.
 - [Historical Brier analysis](2027-01-01-nhl-historical-brier.md) recovered the missing files from Git, reproduced all four original Brier and log losses and checked 264 component estimates and differences. Each model’s comparison with Day-0 kept its sign after omitting each date.
+- [5:53 a.m. run](2026-12-29-nhl-prospective-watch.md#january-1-historical-forecast-covariance) found no new pair, missed cutoff or schedule change at 5:54 a.m. All 1,308 scoped tests passed.
+- [Forecast covariance](2027-01-01-nhl-historical-covariance.md) verified 528 values. Excluding December 19 for uncertain native completion timing left 13 games and a Brier difference of −0.010077 for MomentumNHL relative to Day-0.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
