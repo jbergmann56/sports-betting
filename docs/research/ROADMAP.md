@@ -623,3 +623,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 4:15 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-afternoon-recheck-at-1615) rechecked the three remaining pairs. Colorado at Utah is next at 5 p.m. Central.
 
 [December 31 at 9:19 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) confirmed 29 of 29 starts, documented three missed follow-ups and excluded three later forecasts. January 1 opens at 1 p.m. Central.
+
+[December 31 at 9:24 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-january-opening-checks) recorded five January 1 games awaiting forecasts. Florida at Nashville starts at 1 p.m. Central.
