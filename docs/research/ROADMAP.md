@@ -671,3 +671,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 8:23 a.m. Central](decisions/2027-01-01-nhl-opening-brier.md) measured individual moneyline Brier error by historical price availability and omitted affected weeks. [Forecast check and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-individual-moneyline-errors).
 
 [January 1, 8:53 a.m. Central](decisions/2027-01-01-nhl-market-adjustment.md) compared the size of Day-0 adjustments with their alignment with market errors in 2,622 games. [Forecast checks, receipt correction and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-adjustments-to-market-forecasts).
+
+[January 1, 9:23 a.m. Central](decisions/2027-01-01-nhl-joint-direction.md) traced the direction of Day-0 adjustments to original fitted groups across 2,622 games. [Forecast checks and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-direction-of-moneyline-adjustments).
