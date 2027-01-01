@@ -8,6 +8,8 @@ RELEASES={"R3":"NBA_AUTHORITATIVE_R3_20261029","R4":"NBA_PREVIOUS_PRODUCTION_R4_
 FIELDS={"b2b":"b2b","three4":"3in4","four6":"4in6"}
 def require(ok,m):
     if not ok:raise ValueError(m)
+def fingerprint(path,expected):
+    require(hashlib.file_digest(path.open("rb"),"sha256").hexdigest()==expected,"snapshot pin")
 def check(rows,label):
     require(len(rows)==8,"population")
     identities={};checks=0
@@ -24,8 +26,8 @@ def check(rows,label):
     return identities,checks
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--snapshot",required=True);args=ap.parse_args()
-    path=Path(args.snapshot);sha=lambda:hashlib.file_digest(path.open("rb"),"sha256").hexdigest()
-    require(sha()==SNAP,"snapshot pin")
+    path=Path(args.snapshot)
+    fingerprint(path,SNAP)
     db=sqlite3.connect(path.resolve().as_uri()+"?mode=ro&immutable=1",uri=True);db.execute("pragma query_only=on")
     data={}
     try:
@@ -37,7 +39,7 @@ def main():
             require(hashlib.sha256(raw).hexdigest()==pin,"feature bytes pin")
             data[label]=list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
     finally:db.close()
-    require(sha()==SNAP,"snapshot changed")
+    fingerprint(path,SNAP)
     ids={};counts={}
     for label in PINS:ids[label],counts[label]=check(data[label],label)
     require(set(ids["R3"])==set(ids["R4"]),"paired identities")
@@ -56,7 +58,7 @@ def main():
         try:check(changed,"R3")
         except ValueError:negatives[name]=True
         else:raise AssertionError(name)
-    try:require(SNAP=="0"*64,"snapshot pin")
+    try:fingerprint(path,"0"*64)
     except ValueError:negatives["wrong_snapshot_pin"]=True
     else:raise AssertionError("wrong pin")
     print(json.dumps(dict(run_id=RUN,snapshot_sha256=SNAP,source_pins=PINS,
