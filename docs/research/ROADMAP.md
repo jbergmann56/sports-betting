@@ -655,3 +655,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 4:23 a.m. Central](decisions/2027-01-01-nhl-publisher-by-date.md) attributed 93.55% of squared publisher disagreement to differences among games on the same date. Next compare game rankings. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-publisher-disagreement-by-date).
 
 [January 1, 4:53 a.m. Central](decisions/2027-01-01-nhl-publisher-ranks.md) found that ordering accounted for 44.84% of squared within-date publisher disagreement. Next compare Brier components on the previously graded 22 games. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-external-home-probability-rankings).
+
+[January 1, 5:23 a.m. Central](decisions/2027-01-01-nhl-historical-brier.md) reproduced four historical moneyline scores and separated daily from within-date differences. Next isolate forecast variance and covariance with outcomes. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-historical-brier-components).

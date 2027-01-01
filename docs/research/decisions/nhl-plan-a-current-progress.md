@@ -2,11 +2,11 @@
 
 **January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**January 1, 4:53 a.m. Central · [External forecast rankings](2027-01-01-nhl-publisher-ranks.md).** After removing daily averages, differences in how PuckCast and MomentumNHL ranked 41 games accounted for 44.84% of squared disagreement. Shape and spread accounted for 55.16%. These figures measure agreement only. Day-0 remains champion.
+**January 1, 5:23 a.m. Central · [Historical moneyline Brier components](2027-01-01-nhl-historical-brier.md).** On the 22 previously graded December 19–21 games, MomentumNHL scored 0.237680, PuckCast 0.246131, Day-0 0.248454 and Week 8 0.258662. Lower is better. Most of the gaps came from differences among games on the same date. Three dates and uncertain December 19 completion timing leave Day-0 in place.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T105331Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T112333Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [compare Day-0, Week 8 and both publishers on 22 previously graded December 19–21 moneylines](2027-01-01-nhl-publisher-ranks.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [compare the spread of forecasts and their relationship to outcomes on the same historical games](2027-01-01-nhl-historical-brier.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -38,6 +38,8 @@
 - [External forecasts](2027-01-01-nhl-publisher-by-date.md) matched 41 games across five dates. An independent calculation reproduced all 170 results. The share of squared disagreement within dates ranged from 91.04% to 95.69% when one date was removed.
 - [4:53 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-external-home-probability-rankings) found no new pair, missed cutoff or schedule change. All 1,296 scoped tests passed.
 - [Publisher rankings](2027-01-01-nhl-publisher-ranks.md) reproduced 136 estimates. Ordering accounted for 39.36–48.63% of within-date disagreement when one date was removed and games counted equally.
+- [5:23 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-historical-brier-components) found no new pair, missed cutoff or schedule change. All 1,302 scoped tests passed.
+- [Historical Brier analysis](2027-01-01-nhl-historical-brier.md) recovered the missing files from Git, reproduced all four original Brier and log losses and checked 264 component estimates and differences. Each model’s comparison with Day-0 kept its sign after omitting each date.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
