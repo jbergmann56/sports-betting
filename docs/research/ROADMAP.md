@@ -639,3 +639,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 12:23 a.m. Central](decisions/2027-01-01-nhl-ml-start-groups.md) found the earliest-start moneyline advantage in only one of two seasons. Next hold dates fixed. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-moneyline-start-groups).
 
 [January 1, 12:53 a.m. Central](decisions/2027-01-01-nhl-ml-matched-starts.md) verified 19 matched dates and a reversal between seasons. Next isolate playoff influence. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-matched-moneyline-dates).
+
+[January 1, 1:23 a.m. Central](decisions/2027-01-01-nhl-ml-playoff-influence.md) measured playoff contributions on 19 matched dates. Next audit quote timing. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-playoff-influence).

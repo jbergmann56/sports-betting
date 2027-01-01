@@ -2,11 +2,11 @@
 
 **January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**January 1, 12:53 a.m. Central · [Matched moneyline dates](2027-01-01-nhl-ml-matched-starts.md).** On 19 dates with prices in both groups, all three models performed better relative to Bovada at the first start in 2024–25 and later in 2023–24. One week reversed Anchor's 2023–24 result. No promotion.
+**January 1, 1:23 a.m. Central · [Playoff influence](2027-01-01-nhl-ml-playoff-influence.md).** Two playoff dates contributed 71.2% of Anchor's 2024–25 Brier gap between first and later starts relative to Bovada. Earlier starts still performed better on nine regular-season dates. The result varied in 2023–24. No promotion.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T065325Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T072325Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [measure the influence of the four playoff dates](2027-01-01-nhl-ml-matched-starts.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [check quote timing for the same 133 moneylines](2027-01-01-nhl-ml-playoff-influence.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -22,6 +22,8 @@
 - [Historical moneylines](2027-01-01-nhl-ml-start-groups.md) used 202 scheduled games on 30 dates. Anchor beat Bovada by 0.009524 Brier on the earliest 2024–25 games but trailed by 0.009036 in 2023–24.
 - [12:53 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-matched-moneyline-dates) confirmed all five January 1 starts. No new pairs, missed cutoffs or reschedules. All 1,248 scoped tests passed.
 - [Matched moneyline comparison](2027-01-01-nhl-ml-matched-starts.md) retained 133 games. The market-relative Anchor Brier gap between first and later starts was +0.00728 in 2023–24 and −0.03458 in 2024–25.
+- [1:23 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-playoff-influence) found no January pair, missed cutoff or schedule change. All 1,254 scoped tests passed.
+- [Playoff analysis](2027-01-01-nhl-ml-playoff-influence.md) retained 125 regular-season games on 15 dates. Anchor's 2024–25 Brier gap narrowed from −0.03458 to −0.01217 without the playoffs.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
