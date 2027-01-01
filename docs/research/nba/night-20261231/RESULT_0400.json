@@ -1,0 +1,155 @@
+{
+  "night": "20261231",
+  "slot": "2027-01-01T04:00:00-06:00",
+  "metadata_completed_by": "2027-01-01T04:05:26-06:00",
+  "plan_commit": "ae9e263d67c23338d09d88e443ae41071534b815",
+  "predecessor": "d6c5395fc27e4b3808eb95cc57a72814070fab84",
+  "roots": {
+    "backups": 15,
+    "nba_dates": 26,
+    "captures": 135,
+    "date_named": 132,
+    "cursors": false,
+    "latest_backup": "db_backup_20261231T130504Z",
+    "latest_date": "2026-12-31",
+    "latest_capture": "20261231T130424Z_647b19"
+  },
+  "cache_checked_absent_first": true,
+  "local_authentication": {
+    "compressed_bytes": 74227212,
+    "compressed_sha256": "e52b844c5087840b1417ec2c947280b8fe644f608b4fd0c1011b92efc5493b2e",
+    "restored_bytes": 557715456,
+    "restored_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+    "pins_match": true,
+    "immutable_query_only": true,
+    "before_after_sha_match": true
+  },
+  "script_commit": "a740ad54d353e414437fdf508d35726eda038d66",
+  "script_sha256": "ab07ef28db8b1931ddcbbec17043e3f845b7a8dec18a609722826fb7f0844069",
+  "registration_metadata": {
+    "admissions": 0,
+    "certified_untouched": 0,
+    "chunk_bodies_materialized": 0,
+    "chunk_metadata_consistent": 8,
+    "graded_games": 0,
+    "limitation": "Recorded metadata and chunk lengths only; not source-byte authentication, earliest game membership, independent clock proof, history/features, binding or admission.",
+    "nba_live_run_metadata": [
+      {
+        "chunk_metadata_consistent": 8,
+        "core_paths_present": true,
+        "created_utc": "2026-12-31T13:04:45.512740+00:00",
+        "history_paths": 1,
+        "input_cutoff_utc": "2026-12-31T13:03:40+00:00",
+        "run_id": "NBA_LIVE_20261231T130427Z_2026-12-31",
+        "selected_first_provenance": 8,
+        "source_files": [
+          {
+            "bytes": 3433,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r3.csv",
+            "registered_utc": "2026-12-31T13:04:45.477256+00:00",
+            "selected_first_provenance": true,
+            "sha256": "1ce7f6cbcf5acbaf53d240b9e031daeab477afca1e78fa9fa7bfd520e001db19"
+          },
+          {
+            "bytes": 3469,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r4.csv",
+            "registered_utc": "2026-12-31T13:04:45.477256+00:00",
+            "selected_first_provenance": true,
+            "sha256": "73ce2eb31a39a375ccd4d99040ca2fd2f67dd4d1698098969df77d1f1305cebc"
+          },
+          {
+            "bytes": 12640,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts.csv",
+            "registered_utc": "2026-12-31T13:04:45.477256+00:00",
+            "selected_first_provenance": true,
+            "sha256": "e41920a268de1f6bc1ea0f8bc4f406002e67be82dfef018078b4ac64e121c6fa"
+          },
+          {
+            "bytes": 12220,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts_r3.csv",
+            "registered_utc": "2026-12-31T13:04:45.478430+00:00",
+            "selected_first_provenance": true,
+            "sha256": "5823166d5f0825ab159bdec3d9f459e9aaf56aa572df1038d759f70eeb40eabc"
+          },
+          {
+            "bytes": 13172,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "inputs/capture_quotes.csv",
+            "registered_utc": "2026-12-31T13:04:45.479430+00:00",
+            "selected_first_provenance": true,
+            "sha256": "734adfddde08ba390965b0e216762cea0d1a92cec200b71fc0a33e4b17019cbf"
+          },
+          {
+            "bytes": 1735512,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 2,
+            "path": "inputs/nba_history_through_2026-12-30.csv",
+            "registered_utc": "2026-12-31T13:04:45.502593+00:00",
+            "selected_first_provenance": true,
+            "sha256": "04c56ac8ed39ff67276edf25fdce1aac11a9648a026fca9e3d9764bf413250a8"
+          },
+          {
+            "bytes": 8988,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "manifest.json",
+            "registered_utc": "2026-12-31T13:04:45.509605+00:00",
+            "selected_first_provenance": true,
+            "sha256": "d38b336ef0840e052d64f6011a48f2fe1070550d5586f07ea91ff1001090b8d2"
+          },
+          {
+            "bytes": 7344,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "run_archive.json",
+            "registered_utc": "2026-12-31T13:04:45.512740+00:00",
+            "selected_first_provenance": true,
+            "sha256": "cd3b731e7d3c97c0d13cfe625977080e721e467c52fde7d2448070b3265dee04"
+          }
+        ],
+        "source_records": 8
+      }
+    ],
+    "protocol": "NBA_DEC31_SCOPED_REGISTRATION_INVENTORY_V1",
+    "selected_dates": [
+      "2026-12-31"
+    ],
+    "selected_runs": 1,
+    "snapshot_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+    "source_hashes_reconstructed": 0,
+    "source_records": 8,
+    "wrong_actual_snapshot_pin_rejected": true
+  },
+  "scorer_execution": false,
+  "outcome_queries": 0,
+  "game_sample_size": null,
+  "new_model_metrics": null,
+  "counts": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "untouched": 0,
+    "new_grades": 0,
+    "new_admissions": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "New snapshot bytes authenticated; one new Dec31 run has eight consistent source metadata records. No source bytes reconstructed, history content/availability/earliest ordering/untouched membership authenticated. No fullsourcePASS or formal closure.",
+  "next": "Reuse new private snapshot only after existence/fresh SHA check; reconstruct/hash only eight new Dec31 source references and compare pinned archive index, outcome-blind. Inspect Date/Away/Home and history dates only if needed, never outcome/Result/history-score fields; full authentication and private admission gates remain required. Preserve earlier source failures/decisions, no later fallback."
+}
