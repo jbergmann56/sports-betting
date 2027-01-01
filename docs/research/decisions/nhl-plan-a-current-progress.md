@@ -2,11 +2,16 @@
 
 **December 31, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 31, 9:53 p.m. Central · [Grand Salami calibration completed](2026-12-31-nhl-gs-winner-calibration.md).** On 507 decisive dates, grouping by game strength reduced Brier error from 0.241621 to 0.225964. The advantage held across all 84 weekly omissions. Average home-win forecasts ran 6.84 points high in 2022–23 and 4.79 points low in 2024–25. Keep the historical comparator. No recalibration or promotion.
+**December 31, 10:23 p.m. Central · [Grand Salami benchmark completed](2026-12-31-nhl-gs-prior-rate.md).** Grouping games by away win probability reduced Brier error by 7.02% against a fixed rate from two earlier seasons. The advantage held in every season, but availability of all historical prices before the first game remains unverified. No promotion.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [All five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T035321Z.csv) await forecasts. Other starts are 2, 3 and 5 p.m. No reschedules or early pairs for the 126 January games. [This check](2026-12-29-nhl-prospective-watch.md#december-31-decisive-date-calibration) confirmed Winnipeg at Calgary is final. The 29 original pairs remain sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch). All 1,215 scoped tests passed.
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T042324Z.csv) await Day-0 OU V1 and V15 Conditional Count V6 forecasts. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Keep checking Day-0 OU V1 and V15 Conditional Count V6 through January 17. Next [compare with an earlier-season home-win rate](2026-12-31-nhl-gs-winner-calibration.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [measure how much of the improvement came from dates with staggered starts](2026-12-31-nhl-gs-prior-rate.md#next-timing-audit). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+
+**Night to date · December 31–January 1, from 10 p.m. Central.**
+
+- [10:23 p.m. check](2026-12-29-nhl-prospective-watch.md#december-31-prior-season-winner-benchmark) verified all five January 1 start times and the earlier seals. No new missed cutoff. All 1,220 scoped tests passed.
+- [Historical benchmark](2026-12-31-nhl-gs-prior-rate.md) covered 507 decisive dates. Brier error was 0.225964 grouped versus 0.243013 fixed. Grouping won on both Brier and log loss in all 84 weekly checks. The pooled model fell behind the fixed rate in 2023–24.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 

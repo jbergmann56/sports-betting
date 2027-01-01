@@ -627,3 +627,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31 at 9:24 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#december-31-january-opening-checks) recorded five January 1 games awaiting forecasts. Florida at Nashville starts at 1 p.m. Central.
 
 [December 31 at 9:53 p.m. Central](decisions/2026-12-31-nhl-gs-winner-calibration.md) checked 507 decisive dates. Grouping improved Brier error in all seasons, but the direction of average bias reversed. No promotion. [Monitoring report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-decisive-date-calibration).
+
+[December 31, 10:23 p.m. Central](decisions/2026-12-31-nhl-gs-prior-rate.md) compared grouped and pooled forecasts against the prior two seasons’ decisive home-win rate. Grouping reduced Brier error by 7.02% across 507 dates. Next check staggered starts. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-prior-season-winner-benchmark).
