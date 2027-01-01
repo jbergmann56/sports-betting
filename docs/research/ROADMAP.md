@@ -631,3 +631,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31, 10:23 p.m. Central](decisions/2026-12-31-nhl-gs-prior-rate.md) compared grouped and pooled forecasts against the prior two seasons’ decisive home-win rate. Grouping reduced Brier error by 7.02% across 507 dates. Next check staggered starts. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-prior-season-winner-benchmark).
 
 [December 31, 10:53 p.m. Central](decisions/2026-12-31-nhl-gs-scheduled-starts.md) attributed 97.19% of the grouped Brier gain to staggered dates. Next test sensitivity to later-game inputs. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-staggered-starts-audit).
+
+[December 31, 11:25 p.m. Central](decisions/2026-12-31-nhl-gs-first-start.md) found 12.9% of the historical Brier improvement survived pooling later games. Next isolate the contribution of those games. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-first-start-sensitivity).

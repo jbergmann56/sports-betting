@@ -2,11 +2,11 @@
 
 **December 31, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 31, 10:53 p.m. Central · [Grand Salami timing audit](2026-12-31-nhl-gs-scheduled-starts.md).** Staggered starts accounted for 94.48% of decisive dates and 97.19% of the Brier improvement. Only nine multi-game dates shared a single start. The schedule cannot establish when prices were available. No promotion.
+**December 31, 11:25 p.m. Central · [Grand Salami first-start test](2026-12-31-nhl-gs-first-start.md).** Keeping game-specific prices only for the earliest games preserved 12.9% of the historical Brier gain over the fixed rate. Full grouping performed better in every season. Historical quote times remain unverified. No promotion.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T045324Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T052323Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [test how much the grouped model depends on later games’ prices](2026-12-31-nhl-gs-scheduled-starts.md#next-sensitivity-check). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [test grouping only later games](2026-12-31-nhl-gs-first-start.md#next-comparison) to measure each group's contribution. Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -14,6 +14,8 @@
 - [Historical benchmark](2026-12-31-nhl-gs-prior-rate.md) covered 507 decisive dates. Brier error was 0.225964 grouped versus 0.243013 fixed. Grouping won on both Brier and log loss in all 84 weekly checks. The pooled model fell behind the fixed rate in 2023–24.
 - [10:53 p.m. check](2026-12-29-nhl-prospective-watch.md#december-31-staggered-starts-audit) confirmed the last December 31 game finished. No new missed cutoff. All 1,225 scoped tests passed.
 - [Timing audit](2026-12-31-nhl-gs-scheduled-starts.md) found 2,553 of 3,740 games scheduled after the first start. The contribution from staggered dates remained positive in all 84 weekly checks.
+- [11:25 p.m. check](2026-12-29-nhl-prospective-watch.md#december-31-first-start-sensitivity) found no new pairs, missed cutoffs or schedule changes. All 1,230 scoped tests passed.
+- [First-start sensitivity](2026-12-31-nhl-gs-first-start.md) raised Brier error from 0.225964 to 0.240816 when later games used the pooled margin distribution. All 84 weekly checks favored full grouping. Both versions agreed on all 28 dates without later games.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
