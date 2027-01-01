@@ -687,3 +687,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 12:23 p.m. Central](decisions/2027-01-01-nhl-jan01-moneylines.md) verified 20 native moneyline selections across five games against pregame delivery and publisher evidence. [Forecast checks and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-pregame-moneyline-comparison).
 
 [January 1, 12:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-florida-at-nashville-pregame-check) verified all five totals pairs, recorded Florida at Nashville in pregame status and confirmed both moneyline archives on GitHub before the first scheduled start.
+
+[January 1, 1:23 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-nashville-start-confirmed) confirmed the 1:09 p.m. Nashville start, preserved the 12:53 p.m. pregame check and verified the four later pairs.
