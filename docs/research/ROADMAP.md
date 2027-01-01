@@ -681,3 +681,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 10:53 a.m. Central](decisions/2027-01-01-nhl-paired-loss.md) measured the contribution of probability sum errors to paired Brier scores across 2,622 games. [Forecast checks and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-probability-sum-error-and-paired-brier-scores).
 
 [January 1, 11:23 a.m. Central](decisions/2027-01-01-nhl-side-audit.md) traced 88 historical away forecasts and reproduced four moneyline comparisons. [Forecast checks and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-historical-forecast-side-audit).
+
+[January 1, 11:53 a.m. Central](decisions/2027-01-01-nhl-ml-omissions.md) tested game and team omissions on 22 December games and verified five new external forecast pairs. [Forecast checks and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-game-and-team-sensitivity).
