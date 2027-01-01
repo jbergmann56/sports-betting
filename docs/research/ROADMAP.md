@@ -637,3 +637,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31, 11:53 p.m. Central](decisions/2026-12-31-nhl-gs-later-only.md) attributed 95.9% of the Brier improvement over pooling to later starts. Next compare individual moneylines by start group. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-later-game-contributions).
 
 [January 1, 12:23 a.m. Central](decisions/2027-01-01-nhl-ml-start-groups.md) found the earliest-start moneyline advantage in only one of two seasons. Next hold dates fixed. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-moneyline-start-groups).
+
+[January 1, 12:53 a.m. Central](decisions/2027-01-01-nhl-ml-matched-starts.md) verified 19 matched dates and a reversal between seasons. Next isolate playoff influence. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-matched-moneyline-dates).
