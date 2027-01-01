@@ -633,3 +633,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [December 31, 10:53 p.m. Central](decisions/2026-12-31-nhl-gs-scheduled-starts.md) attributed 97.19% of the grouped Brier gain to staggered dates. Next test sensitivity to later-game inputs. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-staggered-starts-audit).
 
 [December 31, 11:25 p.m. Central](decisions/2026-12-31-nhl-gs-first-start.md) found 12.9% of the historical Brier improvement survived pooling later games. Next isolate the contribution of those games. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-first-start-sensitivity).
+
+[December 31, 11:53 p.m. Central](decisions/2026-12-31-nhl-gs-later-only.md) attributed 95.9% of the Brier improvement over pooling to later starts. Next compare individual moneylines by start group. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#december-31-later-game-contributions).
