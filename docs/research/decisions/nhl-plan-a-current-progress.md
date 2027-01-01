@@ -2,11 +2,11 @@
 
 **January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**January 1, 1:53 a.m. Central · [Historical quote timing](2027-01-01-nhl-ml-capture-timing.md).** All 133 Bovada moneylines cleared individual deadlines. Four were captured after the first game on December 2, 2023. The May 7–8, 2025 playoff prices came from one response. Historical forecast issuance remains unverified.
+**January 1, 2:23 a.m. Central · [Shared Bovada responses](2027-01-01-nhl-ml-shared-responses.md).** Giving equal weight to dates grouped by shared responses reduced Anchor's 2024–25 early-start advantage by 18.4%. All three models still favored earlier games relative to Bovada that season. Results reversed across seasons. No promotion.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T075327Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T082325Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [group dates that share a response](2027-01-01-nhl-ml-capture-timing.md#next-comparison) and compare errors against Bovada. Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [check whether forecast errors move together across games](2027-01-01-nhl-ml-shared-responses.md#next-comparison) for Adjusted Kelly research. Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -26,6 +26,8 @@
 - [Playoff analysis](2027-01-01-nhl-ml-playoff-influence.md) retained 125 regular-season games on 15 dates. Anchor's 2024–25 Brier gap narrowed from −0.03458 to −0.01217 without the playoffs.
 - [1:53 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-moneyline-capture-timing) found no January pair, missed cutoff or schedule change. All 1,260 scoped tests passed.
 - [Historical capture audit](2027-01-01-nhl-ml-capture-timing.md) verified 129 of 133 prices before the first scheduled game. Seventeen of 19 dates had one response each. October 9–10 and May 7–8 shared responses across dates.
+- [2:23 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-shared-moneyline-responses) found no new January pair, schedule change or missed deadline. All 1,266 scoped tests passed.
+- [Shared responses](2027-01-01-nhl-ml-shared-responses.md) linked 19 dates into 17 groups. Anchor's 2024–25 Brier gap moved from −0.03458 to −0.02822. Removing May 17 reversed all three 2023–24 Brier comparisons.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 

@@ -643,3 +643,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 1:23 a.m. Central](decisions/2027-01-01-nhl-ml-playoff-influence.md) measured playoff contributions on 19 matched dates. Next audit quote timing. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-playoff-influence).
 
 [January 1, 1:53 a.m. Central](decisions/2027-01-01-nhl-ml-capture-timing.md) verified 133 Bovada capture times. Next account for shared responses across dates. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-moneyline-capture-timing).
+
+[January 1, 2:23 a.m. Central](decisions/2027-01-01-nhl-ml-shared-responses.md) grouped dates sharing historical Bovada responses. Next check cross-game dependence. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-shared-moneyline-responses).
