@@ -1,0 +1,101 @@
+{
+  "night": "20261231",
+  "slot": "2027-01-01T06:00:00-06:00",
+  "source_metadata_completed_utc": "2027-01-01 12:04:16 UTC",
+  "plan_commit": "a540a052f7e392b71fb1ad5ffccd2c27a43a6b0d",
+  "roots": [
+    {
+      "i": 0,
+      "folders": 15,
+      "dated": 15,
+      "latest": "db_backup_20261231T130504Z",
+      "cursors": false
+    },
+    {
+      "i": 1,
+      "folders": 26,
+      "dated": 26,
+      "latest": "2026-12-31",
+      "cursors": false
+    },
+    {
+      "i": 2,
+      "folders": 135,
+      "dated": 132,
+      "latest": "20261231T130424Z_647b19",
+      "cursors": false
+    }
+  ],
+  "cache_absent_checked_first": true,
+  "same_snapshot_recovery_only": true,
+  "snapshot_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+  "script_commit": "19f033ac86e4ae15ccc551dc470f89f2a06c56f7",
+  "script_sha256": "8b16bea328f16a43fe307bdcf159d91f1f6acec5d66258d0e1550b24fc324bf4",
+  "new_manifest_projection": {
+    "run_id": "20261231T130427Z",
+    "slate_date": "2026-12-31",
+    "started_utc": "2026-12-31T13:04:27.863233+00:00",
+    "code_commit": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+    "tracked_dirty_count": 0,
+    "capture_reference": "20261231T130424Z_647b19",
+    "quote_sha256": "734adfddde08ba390965b0e216762cea0d1a92cec200b71fc0a33e4b17019cbf",
+    "quote_as_of_min": "2026-12-31T13:03:40+00:00",
+    "quote_as_of_max": "2026-12-31T13:03:40+00:00",
+    "source_kind": "PUBLIC_FEED_CAPTURE",
+    "quote_freshness": "CAPTURE_TIMESTAMPED",
+    "start_sources": "BOVADA_CAPTURE",
+    "unknown_start_games_count": 0,
+    "blocked_identity_games": [
+      "Los Angeles Clippers @ Cleveland Cavaliers"
+    ],
+    "r3_status": "SCORED_UNCERTIFIED",
+    "wagering_authorized": false,
+    "model_inputs": {
+      "R3": {
+        "status": "MATCHES_SCORER",
+        "games": 8,
+        "features": 28,
+        "max_abs_diff_vs_scorer": 0,
+        "sha256": "1ce7f6cbcf5acbaf53d240b9e031daeab477afca1e78fa9fa7bfd520e001db19"
+      },
+      "R4": {
+        "status": "MATCHES_SCORER",
+        "games": 8,
+        "features": 28,
+        "max_abs_diff_vs_scorer": 0,
+        "sha256": "73ce2eb31a39a375ccd4d99040ca2fd2f67dd4d1698098969df77d1f1305cebc"
+      }
+    },
+    "history_days_before_slate": 1,
+    "manifest_sha256": "d38b336ef0840e052d64f6011a48f2fe1070550d5586f07ea91ff1001090b8d2",
+    "manifest_bytes": 8988,
+    "negative_controls": {
+      "wrong_quote_pin": true,
+      "missing_capture_reference": true
+    },
+    "immutable_before_after_sha": true,
+    "actual_capture_authenticated": false,
+    "admissions": 0,
+    "grades": 0,
+    "untouched": 0,
+    "limitation": "Manifest-declared provenance only; capture/provider/receipt/history availability/earliest membership/executed local bytes and private admission unverified."
+  },
+  "new_model_metrics": null,
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "counts": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "untouched": 0
+  },
+  "decision": "Capture reference and recorded chronology now available; no actual capture/provider/receipt/feature availability/execution/admission certification.",
+  "next": "Original Dec31 capture 20261231T130424Z_647b19 model-only quote/provider/receipt authentication; preserve both Clippers blocked identities and earlier failures; no later fallback. Source full flow/common metadata/earliest ordering/report binding/private eligibility lock before unique finals remain open."
+}
