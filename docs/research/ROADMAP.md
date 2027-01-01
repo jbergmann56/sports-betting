@@ -701,3 +701,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 3:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-pittsburgh-forecast-recheck) verified the Pittsburgh pair across a database snapshot change and recorded the 14 January 2 games with first and latest checks.
 
 [January 1, 4:23 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-pittsburgh-and-january-2-schedule-check) rechecked Pittsburgh and matched all 14 January 2 games to the dated NHL status feed. Montreal at Florida starts first at noon Central.
+
+[January 1, 4:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-pittsburgh-pregame-check) preserved a second Pittsburgh forecast separately before the scheduled start and rechecked all 14 January 2 games.
