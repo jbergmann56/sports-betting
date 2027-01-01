@@ -659,3 +659,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 5:23 a.m. Central](decisions/2027-01-01-nhl-historical-brier.md) reproduced four historical moneyline scores and separated daily from within-date differences. Next isolate forecast variance and covariance with outcomes. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-historical-brier-components).
 
 [January 1, 5:53 a.m. Central](decisions/2027-01-01-nhl-historical-covariance.md) separated forecast variance and covariance in 22 historical moneylines. Next compare both Day-0 training windows with the historical benchmark. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-historical-forecast-covariance).
+
+[January 1, 6:23 a.m. Central](decisions/2027-01-01-nhl-window-variance.md) verified both Day-0 training windows on 2,622 moneylines and 111 weekly omissions. [Morning check and 16 overnight reports](decisions/2026-12-29-nhl-prospective-watch.md#january-1-morning-handoff-and-training-windows).
