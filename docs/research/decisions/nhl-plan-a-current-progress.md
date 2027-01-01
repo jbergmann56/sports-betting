@@ -1,12 +1,12 @@
 # NHL model research plan and progress
 
-**December 31, 2026 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
+**January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**December 31, 11:53 p.m. Central · [Grand Salami later games](2026-12-31-nhl-gs-later-only.md).** Later starts represented 68.3% of games and 95.9% of the Brier gain over pooling. Their contribution stayed positive in all 84 weekly checks. Historical price timing remains unverified. No promotion.
+**January 1, 12:23 a.m. Central · [Individual moneylines](2027-01-01-nhl-ml-start-groups.md).** All three models beat Bovada on 31 earliest starts in 2024–25. They trailed in the other three season and start groups. No promotion. All 163 games matched the original physical IDs and scheduled times.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T055325Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T062325Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [compare individual moneyline forecasts with Bovada by scheduled start group](2026-12-31-nhl-gs-later-only.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [compare first and later moneylines on the same 19 dates](2027-01-01-nhl-ml-start-groups.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -18,6 +18,8 @@
 - [First-start sensitivity](2026-12-31-nhl-gs-first-start.md) raised Brier error from 0.225964 to 0.240816 when later games used the pooled margin distribution. All 84 weekly checks favored full grouping. Both versions agreed on all 28 dates without later games.
 - [11:53 p.m. check](2026-12-29-nhl-prospective-watch.md#december-31-later-game-contributions) confirmed all five January 1 starts. No new pairs or missed cutoff. All 1,236 scoped tests passed.
 - [Later-only analysis](2026-12-31-nhl-gs-later-only.md) measured Brier error of 0.226455 versus 0.225964 with every game grouped. The earliest group hurt accuracy in 2023–24 and helped in the other two seasons.
+- [12:23 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-moneyline-start-groups) found no January pair, reschedule or new missed cutoff. All 1,242 scoped tests passed.
+- [Historical moneylines](2027-01-01-nhl-ml-start-groups.md) used 202 scheduled games on 30 dates. Anchor beat Bovada by 0.009524 Brier on the earliest 2024–25 games but trailed by 0.009036 in 2023–24.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
