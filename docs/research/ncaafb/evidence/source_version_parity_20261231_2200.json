@@ -1,0 +1,75 @@
+{
+  "csv_rows": 911,
+  "parquet_rows": 911,
+  "matched_ids": 911,
+  "csv_only_ids": [],
+  "parquet_only_ids": [],
+  "columns": [
+    "game_id",
+    "season",
+    "week",
+    "game_spread",
+    "over_under",
+    "home_favorite",
+    "home_team_spread",
+    "game_spread_available",
+    "odds_source"
+  ],
+  "compared_cells": 8199,
+  "conflicts_by_column": {
+    "game_id": 0,
+    "season": 0,
+    "week": 0,
+    "game_spread": 0,
+    "over_under": 0,
+    "home_favorite": 0,
+    "home_team_spread": 0,
+    "game_spread_available": 0,
+    "odds_source": 0
+  },
+  "csv_nulls": {
+    "game_id": 0,
+    "season": 0,
+    "week": 0,
+    "game_spread": 29,
+    "over_under": 29,
+    "home_favorite": 0,
+    "home_team_spread": 29,
+    "game_spread_available": 0,
+    "odds_source": 0
+  },
+  "parquet_nulls": {
+    "game_id": 0,
+    "season": 0,
+    "week": 0,
+    "game_spread": 29,
+    "over_under": 29,
+    "home_favorite": 0,
+    "home_team_spread": 29,
+    "game_spread_available": 0,
+    "odds_source": 0
+  },
+  "csv_false_booleans": {
+    "game_spread_available": 0,
+    "home_favorite": 307
+  },
+  "parquet_false_booleans": {
+    "game_spread_available": 0,
+    "home_favorite": 307
+  },
+  "available_flag_true_but_spread_missing": 29,
+  "original_execution_verified": false,
+  "pregame_timing_verified": false,
+  "modeldata_import_claim": false,
+  "sources": {
+    "betting_2023(1).csv": {
+      "bytes": 51738,
+      "sha256": "cfed792e461bc619c466cef8033beb2f37e9b6af7e64f8f26efecfb1d7f93a54"
+    },
+    "betting_2023.parquet": {
+      "bytes": 10130,
+      "sha256": "7e6276f6c6a1cdff26c58c22d838f2ffff6594f856b58892085d4abe8880f20d"
+    }
+  },
+  "csv_byte_identical_to_prior_unnumbered_csv": true
+}

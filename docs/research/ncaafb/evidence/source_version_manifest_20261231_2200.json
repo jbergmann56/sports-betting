@@ -1,0 +1,71 @@
+{
+  "night_date": "2026-12-31",
+  "slot": "22:00 America/Chicago",
+  "input_head": "cfc0e24496595899b6222de71c2648bbcce3ad10",
+  "preanalysis_plan_commit": "f14e57d88536da635ef00a9087900c4495055d98",
+  "sources": [
+    {
+      "name": "betting_2023(1).csv",
+      "path": "/Gambling/betting_2023(1).csv",
+      "created_at": "2026-09-11T06:15:01.901988Z",
+      "modified_at": "2026-09-11T06:15:01.901988Z",
+      "bytes": 51738,
+      "version_id": null,
+      "model_generated": false
+    },
+    {
+      "name": "betting_2023.parquet",
+      "path": "/Gambling/betting_2023.parquet",
+      "created_at": "2026-09-11T06:14:32.729199Z",
+      "modified_at": "2026-09-11T06:14:32.729199Z",
+      "bytes": 10130,
+      "version_id": null,
+      "model_generated": false
+    }
+  ],
+  "original_chats_requested": [
+    "Gambling / NCAAFB Model",
+    "Gambling / NCAAFB Data Clean"
+  ],
+  "original_chat_title_or_full_transcript_verified": false,
+  "executed_membership_receipt_found": false,
+  "context_leads": [
+    {
+      "date": "2026-08-30T05:13:58Z",
+      "classification": "prior assistant architecture statement, not execution receipt"
+    },
+    {
+      "date": "2026-09-11T06:08:47Z",
+      "classification": "prior assistant staging/source statement, not import receipt"
+    }
+  ],
+  "source_pointer_check": {
+    "entries": 41,
+    "next_page_token": null,
+    "review_folders": [
+      {
+        "title": "postseason_w8_review_20261231T010943079943Z",
+        "folder_id": "12PAGu0kcUKK-aNgBVMHJQ4vFGMny4fys",
+        "review_file_id": "1o6xQ4BaHas99Rx2koq9gYyRJt1QwO7kx"
+      },
+      {
+        "title": "postseason_w8_review_20261231T010910231765Z",
+        "folder_id": "15IHp3PlZq2y6hrOMApi6LEUCOHF0G0KU",
+        "review_file_id": "1UNSdnQa_KZKeZCYPqkzkxaU6pPNVtGrd"
+      }
+    ],
+    "each_folder_files": [
+      "review.json",
+      "grades.csv",
+      "games.csv"
+    ],
+    "review_fetch_result": "downloadable file references; 7332 bytes each, no inline text; bytes not materialized or verified",
+    "admissions": 0
+  },
+  "drive_parquet_check": {
+    "file_id": "1TbbOC7tZZIiz2KbBt1WaW6Szxhca4Q1V",
+    "reported_bytes": 10130,
+    "byte_equivalence_to_library_not_verified": true
+  },
+  "private_account_values_exported": false
+}
