@@ -647,3 +647,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 2:23 a.m. Central](decisions/2027-01-01-nhl-ml-shared-responses.md) grouped dates sharing historical Bovada responses. Next check cross-game dependence. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-shared-moneyline-responses).
 
 [January 1, 2:53 a.m. Central](decisions/2027-01-01-nhl-kelly-cross-game.md) found a reversal across seasons in 539 paired moneyline errors. Next check sensitivity to date and pair weights. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-cross-game-moneyline-errors).
+
+[January 1, 3:23 a.m. Central](decisions/2027-01-01-nhl-kelly-pair-weights.md) found that four playoff dates amplified the cross-game reversal. Next isolate forecast differences. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-cross-game-pair-weights).

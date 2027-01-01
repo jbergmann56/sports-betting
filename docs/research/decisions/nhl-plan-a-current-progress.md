@@ -2,11 +2,11 @@
 
 **January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**January 1, 2:53 a.m. Central · [Adjusted Kelly dependence research](2027-01-01-nhl-kelly-cross-game.md).** For both Anchor and Bovada, the average product of forecast errors across games was positive in 2023–24 and negative in 2024–25. All 17 group omissions preserved the reversal. The 539 overlapping game pairs do not establish a stable sizing input.
+**January 1, 3:23 a.m. Central · [Cross-game errors and playoff dates](2027-01-01-nhl-kelly-pair-weights.md).** Removing four playoff dates reduced the gap between seasons by 66% for Anchor when each date counted equally. The direction still reversed for Anchor and Bovada. Two busy dates supplied more than half the pairs in each season. These results cannot support portfolio sizing.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T085328Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T092328Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [check the influence of pair counts and playoff dates](2027-01-01-nhl-kelly-cross-game.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [separate common outcomes from differences in forecasts](2027-01-01-nhl-kelly-pair-weights.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -30,6 +30,8 @@
 - [Shared responses](2027-01-01-nhl-ml-shared-responses.md) linked 19 dates into 17 groups. Anchor's 2024–25 Brier gap moved from −0.03458 to −0.02822. Removing May 17 reversed all three 2023–24 Brier comparisons.
 - [2:53 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-cross-game-moneyline-errors) confirmed five January 1 starts with no new pair, missed deadline or schedule change. All 1,272 scoped tests passed.
 - [Cross-game errors](2027-01-01-nhl-kelly-cross-game.md) covered 132 eligible games on 19 dates. Anchor's mean error product changed from +0.06159 to −0.05451 with equal weight per linked group.
+- [3:23 a.m. check](2026-12-29-nhl-prospective-watch.md#january-1-cross-game-pair-weights) found no new pair, missed cutoff or schedule change. All 1,278 scoped tests passed.
+- [Playoff sensitivity](2027-01-01-nhl-kelly-pair-weights.md) covered 539 pairs and 31 group omissions. With playoffs excluded and equal weight per pair, Anchor's mean error product moved from +0.01543 to −0.01388.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
