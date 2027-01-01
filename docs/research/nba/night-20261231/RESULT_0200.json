@@ -1,0 +1,149 @@
+{
+  "night": "20261231",
+  "slot": "2027-01-01T02:00:00-06:00",
+  "metadata_completed_by": "2027-01-01T02:03:41-06:00",
+  "plan_commit": "4fe66245f4860bffc428a48896454db3d15850ef",
+  "predecessor": "cddb0b895c833f61740ed53488158d9aec00bdf2",
+  "roots": [
+    {
+      "root": "backups",
+      "folders": 15,
+      "dated": 15,
+      "latest": "db_backup_20261231T130504Z",
+      "cursor": null
+    },
+    {
+      "root": "NBA dates",
+      "folders": 26,
+      "dated": 26,
+      "latest": "2026-12-31",
+      "cursor": null
+    },
+    {
+      "root": "captures",
+      "folders": 135,
+      "dated": 132,
+      "latest": "20261231T130424Z_647b19",
+      "cursor": null
+    }
+  ],
+  "cache_checked_absent_first": true,
+  "recovery_only": {
+    "compressed_bytes": 72986524,
+    "compressed_sha256": "b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810",
+    "snapshot_bytes": 541032448,
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c"
+  },
+  "script_commit": "ff4927618cbfb4d15c8d8ca659d81530692e8c1d",
+  "script_sha256": "86ec863d002d76425b741ff0bdbc221de4be038ec74358ed54e0a436319e762d",
+  "archived_manifest": {
+    "recorded_code_commit": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+    "tracked_dirty_state": "RECORDED_LIST",
+    "tracked_dirty_file_count": 0,
+    "recorded_r3": {
+      "status": "SCORED_UNCERTIFIED",
+      "release_id": "NBA_R3_20261029",
+      "release_manifest_sha256": "0b7a7519c686cd576fe61c1aa01672419eca87720b8f8c39b96de54ca91beb22",
+      "forecasts_sha256": "cb37084823a84f3c3ae4552dcedd11999db20d7d5f37580e47558ca677b394ff",
+      "wagering_authorized": false
+    },
+    "recorded_model_inputs": {
+      "R3": {
+        "status": "MATCHES_SCORER",
+        "sha256": "254005df9d13e6fc1f112848db9b55360f14c1af078e85c394d721917112de6e",
+        "games": 8,
+        "features": 28,
+        "max_abs_diff_vs_scorer": 0
+      },
+      "R4": {
+        "status": "MATCHES_SCORER",
+        "sha256": "3093f53160e0855da80bef927d634893a4691a6a9bfda4a6d4d377807f23ed09",
+        "games": 8,
+        "features": 28,
+        "max_abs_diff_vs_scorer": 0
+      }
+    },
+    "recorded_run_validation": {
+      "frozen_release_hashes": "VERIFIED_BY_SCORER (nba.py checks RELEASE_HASHES.json before scoring)",
+      "history_days_before_slate": 1,
+      "quote_source": "PUBLIC_FEED_CAPTURE",
+      "quote_freshness": "CAPTURE_TIMESTAMPED",
+      "v1_contract": "CLEAN",
+      "dual_run": "PENDING_N7 (three slates against the current reference sheet)"
+    },
+    "scope": [
+      "code_commit",
+      "code_uncommitted_changes",
+      "r3_evidence",
+      "model_inputs",
+      "run_validation"
+    ],
+    "actual_default_launcher_use_verified": false,
+    "actual_executed_local_bytes_authenticated": false,
+    "historical_feature_availability_authenticated": false,
+    "admissions": 0,
+    "grades": 0,
+    "untouched": 0,
+    "negative_controls": {
+      "wrong_recorded_commit": true,
+      "dirty_string_not_empty_list": true,
+      "missing_dirty_field": true,
+      "changed_feature_declaration": true,
+      "projection_scope_expansion": true,
+      "changed_manifest_bytes": true,
+      "wrong_actual_snapshot_pin": true
+    },
+    "run_id": "NBA_LIVE_20261229T130617Z_2026-12-29",
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "manifest_sha256": "2757602250b66161b0674fb75e59f698310d955d9e029fc5ee7ac8c38a67089d",
+    "manifest_bytes": 8980,
+    "selected_manifests": 1,
+    "whitelist_field_count": 5,
+    "private_projection_sha256": "7ac7ba0743e4c90887ae6263d58f897328a44ecddc0a9f3f7a6c0f827a399d80",
+    "immutable_before_after_sha": true,
+    "scorer_executed": false,
+    "interpretation": "Recorded metadata only. Empty tracked dirty list excludes untracked files and is not execution-time attestation. Run validation labels do not identify actual callback/default launcher use. Feature snapshots are separate prediction-checked replays. Original fitting/selection/nested execution and availability remain open."
+  },
+  "producer_interpretation": {
+    "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+    "path": "gambling/pipeline/nba.py",
+    "blob_sha": "744a93e34d61532efb2f45200761c04e3af433ff",
+    "scorer_label_literal_lines": [
+      521,
+      522
+    ],
+    "r3_status_declaration_lines": [
+      88,
+      90
+    ],
+    "feature_prediction_replay_lines": [
+      103,
+      124
+    ],
+    "default_callback_use_not_identified_in_whitelist": true,
+    "no_global_receipt_absence_claim": true
+  },
+  "new_dec31_file_qualified": false,
+  "outcome_queries": 0,
+  "model_executions": 0,
+  "new_model_metrics": null,
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "untouched": 0,
+    "new_admissions": 0,
+    "new_grades": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Actual manifest has empty tracked-dirty list and self-declared verification/feature-match labels; these are scoped recorded evidence, not actual executed-byte/default-route authentication or admission. Preserve frozen bytes, earliest failures and all formal statuses.",
+  "next": "Independent eligible next step: new Dec31 model file metadata and earliest-source qualification without outcomes. Execution gate still needs concrete original invocation/default-vs-callback and local-file identity evidence; only follow newly concrete references, no unchanged manifest/static/row/cohort replay. Historical availability/common fixed metadata/full capture ordering/current reports/binding/private fully eligible pre-outcome lock remain open."
+}
