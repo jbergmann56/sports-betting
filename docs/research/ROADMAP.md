@@ -667,3 +667,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1 morning freeze](decisions/2026-12-29-nhl-prospective-watch.md#january-1-morning-forecast-freeze) verified five new Day-0 and V15 pairs before play. All 34 remain sealed pending closeout.
 
 [January 1, 7:54 a.m. Central](decisions/2027-01-01-nhl-opening-effect.md) separated daily error changes from weighting changes across 15 dates with opening prices. [Forecast check and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-opening-price-sensitivity).
+
+[January 1, 8:23 a.m. Central](decisions/2027-01-01-nhl-opening-brier.md) measured individual moneyline Brier error by historical price availability and omitted affected weeks. [Forecast check and commands](decisions/2026-12-29-nhl-prospective-watch.md#january-1-individual-moneyline-errors).
