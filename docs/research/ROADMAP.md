@@ -653,3 +653,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 3:53 a.m. Central](decisions/2027-01-01-nhl-kelly-ml-difference.md) traced the reversal to a pattern already present in normalized Bovada forecasts. Next compare external disagreement within and across dates. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-anchor-and-market-differences).
 
 [January 1, 4:23 a.m. Central](decisions/2027-01-01-nhl-publisher-by-date.md) attributed 93.55% of squared publisher disagreement to differences among games on the same date. Next compare game rankings. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-publisher-disagreement-by-date).
+
+[January 1, 4:53 a.m. Central](decisions/2027-01-01-nhl-publisher-ranks.md) found that ordering accounted for 44.84% of squared within-date publisher disagreement. Next compare Brier components on the previously graded 22 games. [Run report](decisions/2026-12-29-nhl-prospective-watch.md#january-1-external-home-probability-rankings).
