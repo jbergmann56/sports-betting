@@ -1,0 +1,131 @@
+{
+  "review_count": 2,
+  "unique_child_evidence_sets": 1,
+  "review_games": 31,
+  "review_grades": 22,
+  "review_states": {
+    "FINAL": 22,
+    "IDENTITY_OR_START_CHANGED": 1,
+    "PENDING": 8
+  },
+  "frozen_games": 34,
+  "participant_matches": 34,
+  "source_coverage": {
+    "FINAL": 22,
+    "QUARANTINED": 1,
+    "PENDING": 11
+  },
+  "source_event_count": 47,
+  "omitted_review_ids": [
+    "401874320",
+    "401874321",
+    "401874342"
+  ],
+  "start_conflicts": [
+    {
+      "espn_id": "401874411",
+      "matchup": "Arizona State @ Washington (#22)",
+      "frozen_start": "2026-12-23T01:30:00+00:00",
+      "source_start": "2026-12-23T01:40Z"
+    }
+  ],
+  "prior_admitted_games": 15,
+  "prior_final_scores_unchanged": 15,
+  "grade_margins_verified": 22,
+  "new_candidate_count": 7,
+  "new_candidates": [
+    {
+      "espn_id": "401874423",
+      "matchup": "Army @ Virginia Tech",
+      "away": 34,
+      "home": 18,
+      "start_utc": "2026-12-28T19:00:00+00:00"
+    },
+    {
+      "espn_id": "401874424",
+      "matchup": "East Carolina @ South Carolina",
+      "away": 27,
+      "home": 35,
+      "start_utc": "2026-12-29T19:00:00+00:00"
+    },
+    {
+      "espn_id": "401874425",
+      "matchup": "Oklahoma State @ Clemson",
+      "away": 44,
+      "home": 21,
+      "start_utc": "2026-12-29T22:30:00+00:00"
+    },
+    {
+      "espn_id": "401874426",
+      "matchup": "Houston (#18) @ Oregon (#17)",
+      "away": 16,
+      "home": 38,
+      "start_utc": "2026-12-30T02:00:00+00:00"
+    },
+    {
+      "espn_id": "401874427",
+      "matchup": "Louisville @ Auburn (#23)",
+      "away": 17,
+      "home": 61,
+      "start_utc": "2026-12-30T16:30:00+00:00"
+    },
+    {
+      "espn_id": "401874428",
+      "matchup": "Penn State @ Kentucky (#24)",
+      "away": 27,
+      "home": 20,
+      "start_utc": "2026-12-30T20:00:00+00:00"
+    },
+    {
+      "espn_id": "401915453",
+      "matchup": "Duke @ Arizona (#16)",
+      "away": 14,
+      "home": 24,
+      "start_utc": "2026-12-28T22:00:00+00:00"
+    }
+  ],
+  "observed": "2026-12-31T01:07:56.070223+00:00",
+  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+  "source_chain_verified": true,
+  "admissions_this_run": 0,
+  "probabilities_scored": 0,
+  "authority_changed": false,
+  "original_hashes": {
+    "0/games.csv": {
+      "bytes": 2195,
+      "sha256": "88d9e205ad03c8fcc38953449609c393e0a2dff8781e4603cc34c358f875f0fc"
+    },
+    "0/grades.csv": {
+      "bytes": 4658,
+      "sha256": "c18e62ce88649bc29498235f845dd01bd645b29cf8d888d05f8a85a0fe424007"
+    },
+    "0/review.json": {
+      "bytes": 7332,
+      "sha256": "f5ca773021c5ed3410983d5a2b99a53df1c64762c7b7de172339820f1c4f5de2"
+    },
+    "1/games.csv": {
+      "bytes": 2195,
+      "sha256": "88d9e205ad03c8fcc38953449609c393e0a2dff8781e4603cc34c358f875f0fc"
+    },
+    "1/grades.csv": {
+      "bytes": 4658,
+      "sha256": "c18e62ce88649bc29498235f845dd01bd645b29cf8d888d05f8a85a0fe424007"
+    },
+    "1/review.json": {
+      "bytes": 7332,
+      "sha256": "2686b2e89b6c5ae81039525e39b2246bc8c97f9bd74634eebc04f9f2b2a1d221"
+    },
+    "espn_bowls.json": {
+      "bytes": 794865,
+      "sha256": "fa5554b744755d064bc1a670a222ea418843cf7259fc0b7f4caf6fb43d3c591f"
+    },
+    "run_receipt.json": {
+      "bytes": 4861,
+      "sha256": "064038c079364cc8b3018659515fe9ab0a170bea6c236b183b1899279e6a1214"
+    },
+    "sources.json": {
+      "bytes": 1253,
+      "sha256": "4f177aa2aa2952fedce8da5072556151349628a7603f63af7cd03ec40d43c197"
+    }
+  }
+}
