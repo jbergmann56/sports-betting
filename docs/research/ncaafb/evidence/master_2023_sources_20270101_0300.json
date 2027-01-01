@@ -1,0 +1,50 @@
+{
+  "night_date": "2026-12-31",
+  "slot": "2027-01-01T03:00:00-06:00",
+  "sources": [
+    {
+      "name": "NCAAFB_DB_MASTER_CURRENT_AUTHORITATIVE.csv",
+      "library_file_id": "libfile_14d7fd9517608191884b5df50b81ace2",
+      "file_id": "file_000000003bfc81f581fca08fe81d858b",
+      "version_id": null,
+      "path": "/Gambling/NCAAFB_DB_MASTER_CURRENT_AUTHORITATIVE.csv",
+      "created_at": "2026-09-11T18:42:39.691077Z",
+      "modified_at": "2026-09-11T18:42:39.691077Z",
+      "bytes": 1819706,
+      "model_generated": true,
+      "origination_thread_id": "6a94bae2-3ea0-83ea-aba7-6cf2468e0db6"
+    },
+    {
+      "name": "NCAAFB_DB_MASTER_WITH_2023_RECONSTRUCTED.csv",
+      "library_file_id": "libfile_e5ca1b39703481919d082acf31afafc6",
+      "file_id": "file_00000000ffcc81f5bace8785d3c55a98",
+      "version_id": null,
+      "path": "/Gambling/NCAAFB_DB_MASTER_WITH_2023_RECONSTRUCTED.csv",
+      "created_at": "2026-09-11T17:44:19.418317Z",
+      "modified_at": "2026-09-11T17:44:19.418317Z",
+      "bytes": 1797378,
+      "model_generated": true,
+      "origination_thread_id": "6a94bae2-3ea0-83ea-aba7-6cf2468e0db6"
+    }
+  ],
+  "source_note": "Original saved exports recovered; exact chat title and original execution still unverified. No supplied version IDs; bind byte hashes in crosswalk.",
+  "drive_searches": {
+    "exact_authoritative": {
+      "results": []
+    },
+    "exact_reconstructed": {
+      "results": []
+    },
+    "broadened": {
+      "results": []
+    }
+  },
+  "root": {
+    "entries": 41,
+    "next_page_token": null,
+    "latest": [
+      "postseason_w8_review_20261231T010943079943Z",
+      "postseason_w8_review_20261231T010910231765Z"
+    ]
+  }
+}
