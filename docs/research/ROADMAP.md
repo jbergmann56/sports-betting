@@ -693,3 +693,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 1:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-chicago-pregame-check) verified Boston at Chicago in pregame status and the three later pairs. The Nashville start and last pregame check were unchanged.
 
 [January 1, 2:23 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-chicago-start-confirmed) confirmed Chicago’s 2:08 p.m. start against the prior ledger and remote timestamp, preserved Nashville’s cutoff and rechecked all three later pairs.
+
+[January 1, 2:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-anaheim-and-san-jose-pregame-checks) verified Anaheim and San Jose in pregame status, rechecked Pittsburgh and preserved the first two games’ pregame timestamps.
