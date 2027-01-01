@@ -1,0 +1,122 @@
+{
+  "night": "20261231",
+  "nominal_slot": "2027-01-01T05:00:00-06:00",
+  "root_observation_utc": "2027-01-01 10:58:10 UTC",
+  "plan_commit": "ee27d469e1de413ff29b36202694c9b6ec1c6491",
+  "predecessor": "67f6a5e77fe9cbda0f5ecb6fcee788d2bfe29c87",
+  "roots": {
+    "complete": true,
+    "cursors": false,
+    "direct_children": [
+      17,
+      26,
+      135
+    ],
+    "prior_folder_counts_carried": [
+      15,
+      26,
+      135
+    ],
+    "prior_date_named_captures_carried": 132
+  },
+  "cache_checked_absent_first": true,
+  "snapshot_reacquired_recovery_only": true,
+  "snapshot": {
+    "compressed_bytes": 74227212,
+    "compressed_sha256": "e52b844c5087840b1417ec2c947280b8fe644f608b4fd0c1011b92efc5493b2e",
+    "restored_bytes": 557715456,
+    "sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56"
+  },
+  "script_commit": "a56abfd63e931150984c6f16fa9a741606aa73c7",
+  "script_sha256": "8e2d1fc7e56e889fa4fc08bc8e0ed10cea8b04d7a76728de2a0e40d668d8e507",
+  "source_reconstruction": {
+    "run_id": "NBA_LIVE_20261231T130427Z_2026-12-31",
+    "snapshot_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+    "source_references": 8,
+    "unique_hashes": 8,
+    "source_bytes": 1796778,
+    "chunks": 9,
+    "index_entries_verified": 7,
+    "sources": [
+      {
+        "path": "features_r3.csv",
+        "sha256": "1ce7f6cbcf5acbaf53d240b9e031daeab477afca1e78fa9fa7bfd520e001db19",
+        "bytes": 3433,
+        "declared_chunks": 1
+      },
+      {
+        "path": "features_r4.csv",
+        "sha256": "73ce2eb31a39a375ccd4d99040ca2fd2f67dd4d1698098969df77d1f1305cebc",
+        "bytes": 3469,
+        "declared_chunks": 1
+      },
+      {
+        "path": "forecasts.csv",
+        "sha256": "e41920a268de1f6bc1ea0f8bc4f406002e67be82dfef018078b4ac64e121c6fa",
+        "bytes": 12640,
+        "declared_chunks": 1
+      },
+      {
+        "path": "forecasts_r3.csv",
+        "sha256": "5823166d5f0825ab159bdec3d9f459e9aaf56aa572df1038d759f70eeb40eabc",
+        "bytes": 12220,
+        "declared_chunks": 1
+      },
+      {
+        "path": "inputs/capture_quotes.csv",
+        "sha256": "734adfddde08ba390965b0e216762cea0d1a92cec200b71fc0a33e4b17019cbf",
+        "bytes": 13172,
+        "declared_chunks": 1
+      },
+      {
+        "path": "inputs/nba_history_through_2026-12-30.csv",
+        "sha256": "04c56ac8ed39ff67276edf25fdce1aac11a9648a026fca9e3d9764bf413250a8",
+        "bytes": 1735512,
+        "declared_chunks": 2
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "d38b336ef0840e052d64f6011a48f2fe1070550d5586f07ea91ff1001090b8d2",
+        "bytes": 8988,
+        "declared_chunks": 1
+      },
+      {
+        "path": "run_archive.json",
+        "sha256": "cd3b731e7d3c97c0d13cfe625977080e721e467c52fde7d2448070b3265dee04",
+        "bytes": 7344,
+        "declared_chunks": 1
+      }
+    ],
+    "negative_controls": {
+      "missing_actual_member": true,
+      "changed_actual_member_hash": true
+    },
+    "immutable_before_after_sha": true,
+    "csv_values_parsed": 0,
+    "manifest_values_parsed": 0,
+    "outcome_values_used": 0,
+    "admissions": 0,
+    "graded_games": 0,
+    "certified_untouched": 0,
+    "limitation": "Source bytes and stored index agree; original copies/provider/receipt/registration/history/features/earliest ordering/admission remain open. No CSV/manifest/account values inspected."
+  },
+  "game_sample_size": null,
+  "new_metrics": null,
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "untouched": 0
+  },
+  "decision": "Eight new source byte hashes and seven applicable index memberships verified; not original copy/provider/receipt/history availability/earliest ordering or fullsourcePASS/admission.",
+  "next": "Inspect only outcome-blind Dec31 manifest provenance/quote/capture reference whitelist, then original source copies/provider/receipt, preserving earlier failures and no latest-candidate fallback. History dates/identity inspection remains open; no finals before private fully eligible lock."
+}
