@@ -198,7 +198,8 @@ def inline_rows(projection: list[dict]) -> list[dict]:
     rows = []
     for x in projection:
         r = x["row"]
-        line = f" {r['line']}" if r.get("line") and r["market"] == "OU" else ""
+        # Puck-line selections already carry their handicap ("CGY +1.5"); totals and Grand Salami lines do not.
+        line = f" {r['line']}" if r.get("line") and r["market"] in ("OU", "GS Total", "GS Spread") else ""
         bet = f"{r['selection']}{line} · {MARKET_NAMES.get(r['market'], r['market'])}"
         c, e = x["cash"]["cohort"], x["cash"]["exact"]
         details = [

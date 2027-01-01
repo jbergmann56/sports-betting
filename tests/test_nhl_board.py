@@ -96,6 +96,15 @@ def link(side="Over", line=6.5, cents=1000, when="2026-12-10T04:00:00+00:00"):
                 cents=cents, stake=10.0, pnl=cents / 100, side=side, line=line)
 
 
+class Labels(unittest.TestCase):
+    def test_grand_salami_and_total_lines_in_bet(self):
+        rows = [v(), v(model="V15 / independent Poisson sum", game="Away Goals @ Home Goals", market="GS Total",
+                       selection="Under", line="31.5", odds="105", role="RESEARCH"),
+                v(market="PL", selection="CGY +1.5", line="1.5")]
+        bets = {r["bet"] for r in board.inline_rows(board.project(rows, slate_date="2026-12-21"))}
+        self.assertEqual(bets, {"Over 6.5 · Total", "Under 31.5 · GS Total", "CGY +1.5 · Puck Line"})
+
+
 class Cash(unittest.TestCase):
     def test_cohort_exact_totals_and_gs(self):
         a = actual([link(), link(line=5.5, cents=-1100), link(side="Under", cents=500)])
