@@ -2,11 +2,11 @@
 
 **January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
 
-**January 1, 3:53 a.m. Central · [Anchor and Bovada forecast differences](2027-01-01-nhl-kelly-ml-difference.md).** Across 539 game pairs, the seasonal gap in cross-game error products was 0.03252 for Anchor and 0.03238 for normalized Bovada. The reversal was already present in the market benchmark. The contribution from forecast differences changed sign when each date counted equally. Adjusted Kelly remains blocked.
+**January 1, 4:23 a.m. Central · [PuckCast and MomentumNHL](2027-01-01-nhl-publisher-by-date.md).** Across 41 pregame forecasts, differences among games on the same date accounted for 93.55% of squared disagreement. Excluding December 28, the only date with MomentumNHL market fields, left 93.48%. The comparison measures agreement only. No change to Day-0 authority.
 
-**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T095352Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Next deadline is Florida at Nashville on January 1 at 1 p.m. Central.** [Five games](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270101T102334Z.csv) await Day-0 OU V1 and V15 Conditional Count V6. Other starts are 2, 3 and 5 p.m. No early pairs or reschedules found for 126 January games. All eight December 31 games have finished. The 29 original pairs stay sealed. Preserve the [three missed follow-ups and later exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
 
-**Current plan.** Recheck before each start through January 17. Next [check whether PuckCast and MomentumNHL differences cluster by date](2027-01-01-nhl-kelly-ml-difference.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Recheck before each start through January 17. Next [measure how much the publishers differ in their ranking of games](2027-01-01-nhl-publisher-by-date.md#next-comparison). Continue external validation separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Night to date · December 31–January 1, from 10 p.m. Central.**
 
@@ -34,6 +34,8 @@
 - [Playoff sensitivity](2027-01-01-nhl-kelly-pair-weights.md) covered 539 pairs and 31 group omissions. With playoffs excluded and equal weight per pair, Anchor's mean error product moved from +0.01543 to −0.01388.
 - [3:53 a.m. run](2026-12-29-nhl-prospective-watch.md#january-1-anchor-and-market-differences) found no new pair, missed cutoff or schedule change at 3:54 a.m. All 1,284 scoped tests passed.
 - [Anchor versus market](2027-01-01-nhl-kelly-ml-difference.md) reproduced 520 estimates. Anchor’s forecast differences added 0.00014 to the gap between seasons with equal weight per pair and reduced it by 0.01228 with equal weight per date.
+- [4:23 a.m. run](2026-12-29-nhl-prospective-watch.md#january-1-publisher-disagreement-by-date) found no new pair, missed cutoff or schedule change at 4:24 a.m. All 1,290 scoped tests passed.
+- [External forecasts](2027-01-01-nhl-publisher-by-date.md) matched 41 games across five dates. An independent calculation reproduced all 170 results. The share of squared disagreement within dates ranged from 91.04% to 95.69% when one date was removed.
 
 **Previous night · December 30–31, 10 p.m. to 6 a.m. Central.**
 
