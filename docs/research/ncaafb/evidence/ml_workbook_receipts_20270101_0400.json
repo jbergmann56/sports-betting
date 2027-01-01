@@ -1,0 +1,241 @@
+{
+  "reference_master_gap": {
+    "master": {
+      "filename": "NCAAFB_DB_MASTER_CURRENT_AUTHORITATIVE.csv",
+      "sha256": "97075a9200f4041a52c61581b147971e585fad6cb17a1b32c55eb4a9d9c3e3f3",
+      "bytes": 1819706,
+      "full_rows": 6888,
+      "columns": 53,
+      "selected_2023_rows": 910
+    },
+    "rows": 910,
+    "nonblank": {
+      "Away Odds": 0,
+      "Home Odds": 0,
+      "Away Est %": 0,
+      "Away % Diff": 0
+    },
+    "interpretation": "referenced master contains no row-level 2023 ML prices/probabilities; summary reconstruction inputs/producer remain missing"
+  },
+  "source": {
+    "filename": "NCAAFB_ML_MODEL_FINAL_2023_INCLUDED.xlsx",
+    "bytes": 9629,
+    "sha256": "e523c7f461eca598a67066bf15606bdf0ea14d51117e83ef69193fb59bbf0223",
+    "library_saved_at": "2026-09-11T19:13:20.705563Z"
+  },
+  "night": "2026-12-31",
+  "slot": "04:00 January1",
+  "archive": {
+    "members": [
+      "xl/workbook.xml",
+      "xl/styles.xml",
+      "xl/theme/theme1.xml",
+      "xl/sharedStrings.xml",
+      "xl/worksheets/sheet1.xml",
+      "xl/worksheets/sheet2.xml",
+      "xl/worksheets/sheet3.xml",
+      "xl/worksheets/sheet4.xml",
+      "xl/worksheets/sheet5.xml",
+      "xl/worksheets/sheet6.xml",
+      "_rels/.rels",
+      "xl/_rels/workbook.xml.rels",
+      "[Content_Types].xml"
+    ],
+    "core_properties_present": false,
+    "stored_core_created": null,
+    "formula_elements": 0,
+    "vba_members": 0,
+    "embedded_members": 0
+  },
+  "sheets": [
+    {
+      "name": "Model Spec",
+      "max_row": 13,
+      "max_column": 2,
+      "state": "visible",
+      "nonblank_cells": 25,
+      "formulas": 0
+    },
+    {
+      "name": "Tier Validation",
+      "max_row": 7,
+      "max_column": 11,
+      "state": "visible",
+      "nonblank_cells": 77,
+      "formulas": 0
+    },
+    {
+      "name": "Recent Robustness",
+      "max_row": 20,
+      "max_column": 9,
+      "state": "visible",
+      "nonblank_cells": 96,
+      "formulas": 0
+    },
+    {
+      "name": "Calibration",
+      "max_row": 12,
+      "max_column": 5,
+      "state": "visible",
+      "nonblank_cells": 43,
+      "formulas": 0
+    },
+    {
+      "name": "Structural Edge",
+      "max_row": 10,
+      "max_column": 8,
+      "state": "visible",
+      "nonblank_cells": 41,
+      "formulas": 0
+    },
+    {
+      "name": "Pooled Summary",
+      "max_row": 3,
+      "max_column": 7,
+      "state": "visible",
+      "nonblank_cells": 21,
+      "formulas": 0
+    }
+  ],
+  "defined_names": [],
+  "external_links": 0,
+  "membership_header_markers": [],
+  "source_master_claim": "NCAAFB_DB_MASTER_CURRENT_AUTHORITATIVE.csv",
+  "reconstruction_claim": "Moneylines reconstructed from historical spread/total relationship; marked in source metadata",
+  "probability_anchor_claim": "Bovada/market no-vig moneyline probability",
+  "uplift_equation_claim": "logit(P_model) = logit(P_market) + 0.10",
+  "tier_counts_claims": [
+    {
+      "season": 2020,
+      "tier_b_n": 12,
+      "tier_b_wins": 3,
+      "tier_a_n": 9,
+      "tier_a_wins": 2,
+      "tier_a_plus_n": 6,
+      "tier_a_plus_wins": 0,
+      "provenance_label": "Observed"
+    },
+    {
+      "season": 2021,
+      "tier_b_n": 29,
+      "tier_b_wins": 7,
+      "tier_a_n": 22,
+      "tier_a_wins": 5,
+      "tier_a_plus_n": 12,
+      "tier_a_plus_wins": 1,
+      "provenance_label": "Observed"
+    },
+    {
+      "season": 2022,
+      "tier_b_n": 38,
+      "tier_b_wins": 14,
+      "tier_a_n": 31,
+      "tier_a_wins": 13,
+      "tier_a_plus_n": 14,
+      "tier_a_plus_wins": 6,
+      "provenance_label": "Observed"
+    },
+    {
+      "season": 2023,
+      "tier_b_n": 18,
+      "tier_b_wins": 5,
+      "tier_a_n": 13,
+      "tier_a_wins": 3,
+      "tier_a_plus_n": 7,
+      "tier_a_plus_wins": 2,
+      "provenance_label": "Reconstructed"
+    },
+    {
+      "season": 2024,
+      "tier_b_n": 29,
+      "tier_b_wins": 11,
+      "tier_a_n": 22,
+      "tier_a_wins": 10,
+      "tier_a_plus_n": 12,
+      "tier_a_plus_wins": 5,
+      "provenance_label": "Observed"
+    },
+    {
+      "season": 2025,
+      "tier_b_n": 34,
+      "tier_b_wins": 7,
+      "tier_a_n": 24,
+      "tier_a_wins": 6,
+      "tier_a_plus_n": 13,
+      "tier_a_plus_wins": 4,
+      "provenance_label": "Observed"
+    }
+  ],
+  "calibration_claims": [
+    {
+      "season": 2020,
+      "tier_a_n": 9,
+      "average_market_probability_claim": 0.228795,
+      "win_fraction_claim": 0.222222,
+      "mle_uplift_claim": -0.037741
+    },
+    {
+      "season": 2021,
+      "tier_a_n": 22,
+      "average_market_probability_claim": 0.239142,
+      "win_fraction_claim": 0.227273,
+      "mle_uplift_claim": -0.066611
+    },
+    {
+      "season": 2022,
+      "tier_a_n": 31,
+      "average_market_probability_claim": 0.242585,
+      "win_fraction_claim": 0.419355,
+      "mle_uplift_claim": 0.816246
+    },
+    {
+      "season": 2023,
+      "tier_a_n": 13,
+      "average_market_probability_claim": 0.245423,
+      "win_fraction_claim": 0.230769,
+      "mle_uplift_claim": -0.080962
+    },
+    {
+      "season": 2024,
+      "tier_a_n": 22,
+      "average_market_probability_claim": 0.2305,
+      "win_fraction_claim": 0.454545,
+      "mle_uplift_claim": 1.027553
+    },
+    {
+      "season": 2025,
+      "tier_a_n": 24,
+      "average_market_probability_claim": 0.230101,
+      "win_fraction_claim": 0.25,
+      "mle_uplift_claim": 0.109522
+    }
+  ],
+  "calibration_decision_claims": {
+    "uplift": "+0.10 log-odds",
+    "reason": "2023 supports ~0 uplift; 2025 supports ~+0.11; 2022/2024 are extreme positive outliers",
+    "old_uplift_status": "Retired / too aggressive"
+  },
+  "pooled_counts_claims": [
+    {
+      "label": "Tier A 2022+2023+2024+2025",
+      "n": 90,
+      "wins": 32
+    },
+    {
+      "label": "Tier A observed-ML only (2022+2024+2025)",
+      "n": 77,
+      "wins": 29
+    }
+  ],
+  "summary_arithmetic_checks": {
+    "pooled_n_matches": true,
+    "pooled_wins_matches": true,
+    "observed_n_matches": true,
+    "observed_wins_matches": true,
+    "calibration_counts_match": true
+  },
+  "classification": "recovered original saved model-summary export,not execution or game-level membership evidence",
+  "execution_verified": false,
+  "independent_pregame_timing_verified": false,
+  "authority_changed": false
+}

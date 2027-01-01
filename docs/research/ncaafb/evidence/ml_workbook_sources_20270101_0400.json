@@ -1,0 +1,32 @@
+{
+  "night_date": "2026-12-31",
+  "slot": "2027-01-01T04:00:00-06:00",
+  "source": {
+    "name": "NCAAFB_ML_MODEL_FINAL_2023_INCLUDED.xlsx",
+    "library_file_id": "libfile_672aed00d10c81919a5bdc4c97f03dfb",
+    "file_id": "file_00000000128c81f58f9809ea0dca2d3b",
+    "version_id": null,
+    "path": "/Gambling/NCAAFB_ML_MODEL_FINAL_2023_INCLUDED.xlsx",
+    "created_at": "2026-09-11T19:13:20.705563Z",
+    "modified_at": "2026-09-11T19:13:20.705563Z",
+    "bytes": 9629,
+    "model_generated": true,
+    "origination_thread_id": "6a93c637-8c68-83ea-8ea0-5cdef385d70a"
+  },
+  "version_rule": "No version ID supplied; recovered bytes SHA256 pinned in workbook receipt evidence. Saved export is not independently verified original executed binary.",
+  "drive_exact": {
+    "results": []
+  },
+  "drive_broadened": {
+    "results": []
+  },
+  "root": {
+    "count": 41,
+    "next_page_token": null,
+    "latest": [
+      "postseason_w8_review_20261231T010943079943Z",
+      "postseason_w8_review_20261231T010910231765Z"
+    ]
+  },
+  "core_properties_note": "docProps/core.xml absent in raw ZIP. Reader-created default timestamps must not be used as evidence. No verified internal timestamp conflict."
+}
