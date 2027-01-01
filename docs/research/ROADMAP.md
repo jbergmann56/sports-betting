@@ -705,3 +705,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 4:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-pittsburgh-pregame-check) preserved a second Pittsburgh forecast separately before the scheduled start and rechecked all 14 January 2 games.
 
 [January 1, 5:23 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-all-five-starts-confirmed) confirmed all five January 1 starts, excluded the second Pittsburgh pair and checked the 14 January 2 games.
+
+[January 1, 5:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-remaining-puck-drop-times) verified 68 remaining start times across 121 games and identified the two dates where the lowest NHL ID starts later than the earliest game.
