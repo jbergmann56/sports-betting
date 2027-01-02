@@ -1,5 +1,11 @@
 # Migration roadmap — reproducibility before automation
 
+## NFL · nflverse download failure no longer stops the board · January 2, 2027
+
+- `nfl-schedule` now catches network errors on the nflverse download (timeout, SSL, connection), prints `NOT REFRESHED`, keeps the current `games.csv` and returns exit 1. `morning NFL` already treated a failed results step as non-fatal, so capture, ingest and the sheet still run; the run's exit code stays 1 so the daily checks flag the day.
+- Cause: on 12/30 (read timeout) and 1/2 (SSL hostname mismatch for github.com) the exception escaped and the NFL board was not produced. Regression test: `tests/test_nfl_f8.py::ScheduleDownloadFailure`.
+- No model, release, tier or sizing change.
+
 ## Accounts · all-sport cash-history freshness and reconciliation · December 28, 2026
 
 - [x] `gambling/accounts/freshness.py` reads three sources, read-only: the accounts database, the newest valid backup (checked by hash and by its contents) and the newest valid weekly export (checksums verified; incomplete folders skipped). It reconciles tickets in integer cents and assigns a freshness status. `signal_links` and NCAABB `add_cash` withhold cash on `STALE_DATABASE` or `RECONCILIATION_MISMATCH`, and scoring is unaffected. NBA, NFL, NCAABB daily, the NHL morning/refresh and NCAAFB morning runs write receipts to `data/reports/cash_receipts/`, outside the sealed folders. Tests: `tests/test_accounts_freshness.py` (31).
