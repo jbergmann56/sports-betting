@@ -1,0 +1,42 @@
+{
+  "night": "2027-01-01",
+  "slot": "00:00",
+  "slot_date": "2027-01-02",
+  "input_head": "a13c0b8d92ced077899d8fb266e62fd834609ed7",
+  "plan_item": "N01-1b",
+  "package": {
+    "filename": "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip",
+    "metadata_version": "1",
+    "metadata_bytes": 18786561,
+    "metadata_created": "2026-11-12T18:33:13.174494Z",
+    "metadata_modified": "2026-11-15T01:39:33.983868Z",
+    "downloaded": false,
+    "sha256": null,
+    "verified_members": null
+  },
+  "transfer": {
+    "exit_code": 1,
+    "error": "hosted apps tools/list request failed with HTTP status 401",
+    "retry_attempted": false
+  },
+  "drive_exact_package_matches": 0,
+  "drive_broadened_package_matches": 0,
+  "builder_exact_title_matches": 0,
+  "broad_drive_query_complete": false,
+  "root_listing": {
+    "entries": 42,
+    "complete": true,
+    "latest_review": "postseason_w8_review_20261231T140543678179Z",
+    "new_pointer": false
+  },
+  "new_source_receipts": 0,
+  "new_training_memberships": 0,
+  "new_admissions": 0,
+  "probabilities_rescored": 0,
+  "new_test_methods": 0,
+  "distinct_test_methods_tonight": 9,
+  "prior_night_methods_excluded": 38,
+  "status": "PARTIAL_ACCESS_BLOCKED",
+  "next_item": "N01-1c",
+  "evidence_class": "exact metadata identity only; source bytes unavailable"
+}
