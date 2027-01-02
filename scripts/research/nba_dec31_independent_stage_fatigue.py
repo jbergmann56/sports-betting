@@ -63,6 +63,20 @@ def main():
     finally:db.close()
     require(fingerprint(p)==SNAP,"snapshot changed")
     hist=data["inputs/nba_history_through_2026-12-30.csv"];f={k:data["features_"+k.lower()+".csv"] for k in ("R3","R4")}
+    # Report the genuine earliest failing prerequisite; never bypass it to compare features.
+    bad=[dict(date=r["date"],recorded_season=r["season"],expected_season=season(date.fromisoformat(r["date"]))) for r in hist
+         if date.fromisoformat(r["date"])>=date(2026,12,31) or r["season"]!=season(date.fromisoformat(r["date"]))]
+    if bad:
+        print(json.dumps(dict(status="BLOCKED_HISTORY_DATE_SEASON",run_id=RUN,snapshot_sha256=SNAP,source_pins=PINS,
+            script_sha256=fingerprint(Path(__file__)),failed_history_rows=len(bad),history_rows_checked=len(hist),
+            season_pairs=sorted({(r["recorded_season"],r["expected_season"]) for r in bad}),
+            mismatch_date_min=min(r["date"] for r in bad),mismatch_date_max=max(r["date"] for r in bad),
+            examples=bad[:8],future_or_target_rows=sum(date.fromisoformat(r["date"])>=date(2026,12,31) for r in hist),
+            actual_feature_comparisons=0,negative_controls_executed=0,original_earliest_failure_preserved=True,
+            immutable_query_only_before_after_sha=True,history_score_fields_used=0,outcomes_read=0,admissions=0,grades=0,untouched=0,
+            verified_utc=datetime.now(timezone.utc).isoformat(),
+            limitation="Declared August season mapping conflicts with pinned history. No fallback, relabeling or eligibility lock; window/count comparisons not run."),indent=2))
+        return
     out=compare(hist,f);controls={}
     for name,field in (("changed_raw_flag","f_home_3in4"),("changed_stage_average","f_season_stage")):
         alt=copy.deepcopy(f);alt["R3"][0][field]=str(float(alt["R3"][0][field])+1)
