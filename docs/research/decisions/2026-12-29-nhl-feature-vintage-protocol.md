@@ -1,0 +1,9 @@
+# October NHL pregame feature versions
+
+December 29, 2026. Follow the [October 29 evidence audit](2026-12-29-nhl-oct29-forecast-results.md). Keep the [October 7 proposal](2026-12-22-nhl-original-chat-rule-evidence.md) and its dependent discovery blocked. Do not run any segment rule.
+
+1. Consult the [Gambling training conversations](2026-12-29-nhl-original-training-sources.md) and dated releases before comparing data. Check original October 27–29 delivery and workbook references, the exact October 29 forecast ledger digest and newly available sources first. Seek any dated dispatcher defining ranges, precedence and missing values. Preserve separate edition identities.
+2. Verify whether the November 19 V15 research archive's historical 346-game table and pregame features reproduce the 202 prior games, October 29 game keys and earlier October 27–28 frozen inputs. Compare by date, league ID and ordered teams. Reconcile complete schedules, exclusions, regulation and final scoring conventions, rest, recent goals, wins, SRS and any other documented shared fields at the precision of the sources. Report missing or ambiguous names and elapsed-time conventions. Identify which observations have contemporaneous evidence and which exist only in later rebuilds. A later result is inadmissible in an earlier feature.
+3. Test for changes to historical features caused by subsequent games wherever a reproducible generator and complete input history exist. Separate source corrections from revision or leakage. Use no current watch outcomes. No new probabilities, inferred odds, selection, sizing, economic claims or authorization. Any later outcome-based comparisons require a separate prospective protocol.
+
+Recheck the January 17 prospective watch, document evidence and limitations, and sync verified research only to PR #80.

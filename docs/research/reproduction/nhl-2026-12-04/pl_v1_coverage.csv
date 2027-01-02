@@ -1,0 +1,11 @@
+selection,scope,captures,games,weeks,max_games_week,responses,multiple_games,max_games_response,issuance
+selected,archive,218,218,27,24,35,30,19,0
+selected,in_v1,104,104,9,24,14,11,19,0
+selected,home_minus,65,65,8,14,12,10,12,0
+selected,inputs,54,54,8,13,12,10,10,0
+selected,inputs_24h,46,46,6,13,9,9,10,0
+all,archive,272,218,27,24,41,37,19,0
+all,in_v1,154,104,9,24,20,18,19,0
+all,home_minus,98,67,8,16,19,17,13,0
+all,inputs,81,56,8,13,19,17,10,0
+all,inputs_24h,51,47,6,13,11,11,10,0

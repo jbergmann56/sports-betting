@@ -1,0 +1,7 @@
+track,schema,fields,cells,below50,max_balance_error,games_2021,games_2022,games_2023,games_2024,training_games,historical_test,full,small,absent
+ML_outcome,1,phase+rating_direction+strength_gap_band,33,5,8.383830106021093e-12,952,1401,1400,1400,5153,1398,1368,30,0
+ML_price,0,phase+price_role+odds_band,30,9,2.872726702982866e-11,948,1395,301,0,2644,37,36,1,0
+OU_outcome,0,phase+forecast_gap_band,13,2,8.032151028947694e-12,952,1401,1400,1400,5153,1398,1398,0,0
+OU_price,0,phase+forecast_gap_band+total_band,35,23,4.100000339235521e-10,0,1283,287,0,1570,59,53,6,0
+PL_outcome,0,phase+forecast_gap_band,16,5,7.088767836867763e-12,952,1401,1400,1400,5153,1398,1385,13,0
+PL_price,0,phase+price_role+forecast_gap_band,29,8,3.421056031053619e-11,948,1393,300,0,2641,12,11,1,0

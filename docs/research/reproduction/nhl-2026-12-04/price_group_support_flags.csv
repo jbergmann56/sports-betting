@@ -1,0 +1,80 @@
+market,game_id,year,group,conflict,repeated,nonexact,union
+ML,2020020553,2021,Weeks 1-7 | Home favorite | Favorite -250 or shorter,0,0,1,1
+ML,2020020602,2021,Weeks 1-7 | Home favorite | Favorite -150 to -249,1,0,0,1
+ML,2020020714,2021,Weeks 1-7 | Home underdog | Favorite -100 to -149,1,0,0,1
+ML,2020020750,2021,Weeks 1-7 | Home favorite | Favorite -100 to -149,1,0,0,1
+ML,2020030312,2021,Playoffs | Home favorite | Favorite -250 or shorter,1,0,0,1
+ML,2021020317,2022,Weeks 1-7 | Home favorite | Favorite -150 to -249,0,1,0,1
+ML,2021020325,2022,Weeks 1-7 | Home favorite | Favorite -150 to -249,0,1,0,1
+ML,2021020449,2022,Week 8+ regular | Home favorite | Favorite -100 to -149,0,1,0,1
+ML,2021020450,2022,Week 8+ regular | Home favorite | Favorite -100 to -149,0,1,0,1
+ML,2021020493,2022,Week 8+ regular | Home favorite | Favorite -150 to -249,0,0,1,1
+ML,2021020535,2022,Week 8+ regular | Home underdog | Dog +100-149,1,0,0,1
+ML,2021020744,2022,Week 8+ regular | Home favorite | Favorite -150 to -249,0,1,0,1
+ML,2021020748,2022,Week 8+ regular | Home favorite | Favorite -150 to -249,0,1,0,1
+ML,2021020932,2022,Week 8+ regular | Home favorite | Favorite -250 or shorter,0,0,1,1
+ML,2021021017,2022,Week 8+ regular | Home favorite | Favorite -100 to -149,0,0,1,1
+ML,2021021039,2022,Week 8+ regular | Home favorite | Favorite -250 or shorter,0,1,0,1
+ML,2021021041,2022,Week 8+ regular | Home favorite | Favorite -250 or shorter,0,1,0,1
+ML,2021021076,2022,Week 8+ regular | Home favorite | Favorite -250 or shorter,1,0,0,1
+ML,2021021211,2022,Week 8+ regular | Home favorite | Favorite -150 to -249,0,0,1,1
+ML,2022020048,2023,Weeks 1-7 | Home favorite | Favorite -150 to -249,1,0,0,1
+ML,2022020049,2023,Weeks 1-7 | Home favorite | Favorite -100 to -149,1,0,0,1
+ML,2022020053,2023,Weeks 1-7 | Home favorite | Favorite -250 or shorter,1,0,0,1
+ML,2022020089,2023,Weeks 1-7 | Home favorite | Favorite -250 or shorter,1,0,0,1
+ML,2022020171,2023,Weeks 1-7 | Home favorite | Favorite -150 to -249,0,1,0,1
+ML,2022020173,2023,Weeks 1-7 | Home favorite | Favorite -150 to -249,0,1,0,1
+ML,2022020174,2023,Weeks 1-7 | Home favorite | Favorite -150 to -249,1,0,0,1
+ML,2022020175,2023,Weeks 1-7 | Home favorite | Favorite -250 or shorter,1,0,0,1
+ML,2022020273,2023,Weeks 1-7 | Home favorite | Favorite -100 to -149,0,0,1,1
+ML,2022020277,2023,Weeks 1-7 | Home favorite | Favorite -250 or shorter,1,0,0,1
+ML,2022020288,2023,Weeks 1-7 | Home underdog | Dog +100-149,1,0,0,1
+PL,2020020602,2021,Weeks 1-7 | Home favorite | <-1,1,0,0,1
+PL,2020030312,2021,Playoffs | Home favorite | -1 to <-0.5,1,0,0,1
+PL,2021020001,2022,Weeks 1-7 | Home favorite | <-1,0,0,1,1
+PL,2021020317,2022,Weeks 1-7 | Home favorite | -1 to <-0.5,0,1,0,1
+PL,2021020325,2022,Weeks 1-7 | Home favorite | -1 to <-0.5,0,1,0,1
+PL,2021020449,2022,Week 8+ regular | Home favorite | <-1,0,1,0,1
+PL,2021020450,2022,Week 8+ regular | Home favorite | <-1,0,1,0,1
+PL,2021020744,2022,Week 8+ regular | Home favorite | -1 to <-0.5,0,1,0,1
+PL,2021020748,2022,Week 8+ regular | Home favorite | -1 to <-0.5,0,1,0,1
+PL,2021020932,2022,Week 8+ regular | Home favorite | -0.5 to <0.5,0,0,1,1
+PL,2021021017,2022,Week 8+ regular | Home favorite | <-1,0,0,1,1
+PL,2021021039,2022,Week 8+ regular | Home favorite | <-1,0,1,0,1
+PL,2021021041,2022,Week 8+ regular | Home favorite | -0.5 to <0.5,0,1,0,1
+PL,2021021211,2022,Week 8+ regular | Home favorite | <-1,0,0,1,1
+PL,2022020048,2023,Weeks 1-7 | Home favorite | <-1,1,0,0,1
+PL,2022020049,2023,Weeks 1-7 | Home favorite | <-1,1,0,0,1
+PL,2022020053,2023,Weeks 1-7 | Home favorite | -0.5 to <0.5,1,0,0,1
+PL,2022020171,2023,Weeks 1-7 | Home favorite | -1 to <-0.5,0,1,0,1
+PL,2022020173,2023,Weeks 1-7 | Home favorite | <-1,0,1,0,1
+PL,2022020174,2023,Weeks 1-7 | Home favorite | -0.5 to <0.5,1,0,0,1
+PL,2022020175,2023,Weeks 1-7 | Home favorite | -0.5 to <0.5,1,0,0,1
+PL,2022020273,2023,Weeks 1-7 | Home underdog | >=1,0,0,1,1
+OU,2021020001,2022,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,0,0,1,1
+OU,2021020317,2022,Weeks 1-7 | -0.5 to <0.5 | <=5.5,0,1,0,1
+OU,2021020325,2022,Weeks 1-7 | -0.5 to <0.5 | <=5.5,0,1,0,1
+OU,2021020449,2022,Week 8+ regular | -0.5 to <0.5 | <=5.5,0,1,0,1
+OU,2021020450,2022,Week 8+ regular | -0.5 to <0.5 | <=5.5,0,1,0,1
+OU,2021020493,2022,Week 8+ regular | -1 to <-0.5 | 6-6.5,0,0,1,1
+OU,2021020535,2022,Week 8+ regular | -1 to <-0.5 | 6-6.5,1,0,0,1
+OU,2021020744,2022,Week 8+ regular | -0.5 to <0.5 | 6-6.5,0,1,0,1
+OU,2021020748,2022,Week 8+ regular | -0.5 to <0.5 | 6-6.5,0,1,0,1
+OU,2021020932,2022,Week 8+ regular | -0.5 to <0.5 | 6-6.5,0,0,1,1
+OU,2021021039,2022,Week 8+ regular | -1 to <-0.5 | 6-6.5,0,1,0,1
+OU,2021021041,2022,Week 8+ regular | <-1 | 6-6.5,0,1,0,1
+OU,2021021075,2022,Week 8+ regular | -1 to <-0.5 | 6-6.5,1,0,0,1
+OU,2021021211,2022,Week 8+ regular | -0.5 to <0.5 | <=5.5,0,0,1,1
+OU,2022020048,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020049,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020053,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020121,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020122,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020123,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020124,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020125,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020171,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,0,1,0,1
+OU,2022020173,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,0,1,0,1
+OU,2022020174,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020175,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,1,0,0,1
+OU,2022020273,2023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,0,0,1,1

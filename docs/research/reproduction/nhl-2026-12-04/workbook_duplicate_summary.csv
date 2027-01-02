@@ -1,0 +1,34 @@
+year,market,source,games,complete,missing,raw_conflict,conflict
+2021,ML,ABSENT,4,0,8,0,0
+2021,ML,SportsbookReview archive via flancast90; book unspecified,532,532,0,0,0
+2021,ML,Workbook,416,416,0,4,4
+2021,OU,ABSENT,4,0,12,0,0
+2021,OU,SportsbookReview archive via flancast90; book unspecified,942,0,942,0,0
+2021,OU,Workbook,6,0,12,0,0
+2021,PL,ABSENT,4,0,12,0,0
+2021,PL,SportsbookReview archive via flancast90; book unspecified,585,585,0,0,0
+2021,PL,Workbook,363,363,0,2,2
+2022,ML,ABSENT,6,0,12,0,0
+2022,ML,SportsbookReview archive via flancast90; book unspecified,49,49,0,0,0
+2022,ML,Workbook,1346,1346,0,3,2
+2022,OU,ABSENT,5,0,15,0,0
+2022,OU,SportsbookReview archive via flancast90; book unspecified,48,0,48,0,0
+2022,OU,Workbook,1348,1347,1,2,2
+2022,PL,ABSENT,8,0,24,0,0
+2022,PL,SportsbookReview archive via flancast90; book unspecified,76,76,0,0,0
+2022,PL,Workbook,1317,1317,0,0,0
+2023,ML,ABSENT,1099,0,2198,0,0
+2023,ML,Workbook,301,301,0,8,8
+2023,OU,ABSENT,1099,0,3297,0,0
+2023,OU,Workbook,301,301,0,10,10
+2023,PL,ABSENT,1100,0,3300,0,0
+2023,PL,Workbook,300,300,0,5,5
+2024,ML,ABSENT,1400,0,2800,0,0
+2024,OU,ABSENT,1400,0,4200,0,0
+2024,PL,ABSENT,1400,0,4200,0,0
+2025,ML,ABSENT,1361,0,2722,0,0
+2025,ML,Workbook,37,37,0,0,0
+2025,OU,ABSENT,1339,0,4017,0,0
+2025,OU,Workbook,59,59,0,0,0
+2025,PL,ABSENT,1386,0,4158,0,0
+2025,PL,Workbook,12,12,0,0,0

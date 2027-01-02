@@ -1,0 +1,39 @@
+{
+  "base": "ce9570989a2697b5986028535cf0e6eb415a9ed7",
+  "directory": "docs/research/reproduction/nhl-2026-12-04",
+  "files": {
+    "selected_game_boards.csv": {
+      "rows": 1308,
+      "sha256": "11a4f17b90cf8e6d68317e279fc4b329c710a0ff1d4946c5b827c6357cfe65c5"
+    },
+    "pre2023_official_result_audit.csv": {
+      "rows": 1009,
+      "sha256": "7c971fbd44d1e90c196ba47d7aaac3e7f4124413ad0f19ab2458798d195a34f6"
+    },
+    "pre2023_original_field_disposition.csv": {
+      "rows": 1086,
+      "sha256": "dc38e3994705f0bcf0df6fde6531d9c69e8933c720768be9daae9a595c0b6974"
+    },
+    "complete_slate_structural_contracts.csv": {
+      "rows": 405,
+      "sha256": "e8612282d05ac1c54a5dd860997ca34c48b65061065c6eb324a1668cf418b41c"
+    },
+    "excluded_complete_date_contracts.csv": {
+      "rows": 99,
+      "sha256": "8b3a40ab688340ffefc2600318f0864876ea9ac9478174834c918bbfc945495f"
+    },
+    "partial_date_forecast_contracts.csv": {
+      "rows": 150,
+      "sha256": "a0be50731a197a90f123b08f6dac02567a7649386ab31308947358b5997e9bd5"
+    },
+    "all_available_price_tracks.csv": {
+      "rows": 28,
+      "sha256": "e045051d54964df5bf9250e8ca3f5cc877829ff78602274f1911b1d89b840612"
+    },
+    "early_season_srs_replay.csv": {
+      "rows": 32,
+      "sha256": "261b376d3def46102fed6cc4be71869748fad4102720aceeabcb3dc1b54be40f"
+    }
+  },
+  "hash_basis": "Exact committed Git blob bytes at base; use git show <base>:<path> without text conversion."
+}

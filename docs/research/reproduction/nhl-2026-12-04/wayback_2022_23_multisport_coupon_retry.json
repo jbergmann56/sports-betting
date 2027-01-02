@@ -1,0 +1,367 @@
+[
+  {
+    "capture_utc": "20221021010530",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,226,2100,240&marketFilterId=def&eventsLimitByPath=3&preMatchOnly=true&lang=en",
+    "cdx_digest": "UAGXGG34C2WRC4KSFIR73RC4XG2Q4G3G",
+    "requested_utc": "2026-12-18T20:17:56.924771+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20221021010530id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,226,2100,240&marketFilterId=def&eventsLimitByPath=3&preMatchOnly=true&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "8955fb484175e654ecae0ae4e6d1b41cc2c6870728ace9e844684d71009cd9f8",
+    "groups": [
+      {
+        "path": [
+          "NFL",
+          "Football"
+        ],
+        "events": 3
+      },
+      {
+        "path": [
+          "NBA",
+          "Basketball"
+        ],
+        "events": 3
+      },
+      {
+        "path": [
+          "MLB",
+          "Baseball"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "MLB Series Prices",
+          "Baseball"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "NPB Reserve League",
+          "Japan",
+          "Baseball"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "NHL",
+          "Hockey"
+        ],
+        "events": 3
+      },
+      {
+        "path": [
+          "Premier League",
+          "England",
+          "Europe",
+          "Soccer"
+        ],
+        "events": 3
+      }
+    ]
+  },
+  {
+    "capture_utc": "20230318192549",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "cdx_digest": "2P3JQJANDQ3I7ETT5AFPJSWJZPATRAJ4",
+    "requested_utc": "2026-12-18T20:17:56.925771+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20230318192549id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,226,240,227&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "03d8a81d14f2de9035e8f5807f7f542728cddc5b815f32e5306114e7d4c9868f",
+    "groups": [
+      {
+        "path": [
+          "NFL",
+          "Football"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "XFL",
+          "Football"
+        ],
+        "events": 3
+      },
+      {
+        "path": [
+          "MLB Spring Training",
+          "Baseball"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "UEFA Europa League",
+          "International Club",
+          "Soccer"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "College Basketball",
+          "Basketball"
+        ],
+        "events": 4
+      }
+    ]
+  },
+  {
+    "capture_utc": "20230318034342",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,226,240,239&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "cdx_digest": "MG4LWG5RKMTSYPKQFO6ATXPP4N7SHT6K",
+    "requested_utc": "2026-12-18T20:18:02.774116+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20230318034342id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,2100,226,240,239&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "98692b18b6ff702534b3ab6821d9257a2e3ec4f1cc6d1c684c19fda5250d8ae1",
+    "groups": [
+      {
+        "path": [
+          "College Basketball",
+          "Basketball"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "NHL",
+          "Hockey"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "MLB Spring Training",
+          "Baseball"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "UEFA Europa League",
+          "International Club",
+          "Soccer"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "Indian Wells",
+          "ATP",
+          "Tennis"
+        ],
+        "events": 2
+      },
+      {
+        "path": [
+          "Szekesfehervar, Doubles",
+          "Challenger",
+          "Tennis"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "Szekesfehervar",
+          "Challenger",
+          "Tennis"
+        ],
+        "events": 1
+      }
+    ]
+  },
+  {
+    "capture_utc": "20230305232734",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,240,2100,239&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "cdx_digest": "XCK2DWMGELB4Q4ANW5XV3OWLAD57ENTM",
+    "requested_utc": "2026-12-18T20:18:02.850782+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20230305232734id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,240,2100,239&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "3bee3b5770dee5fffde4a86109105278a5838d64dcdfe55d62942b2443e1485f",
+    "groups": [
+      {
+        "path": [
+          "NBA",
+          "Basketball"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "Premier League",
+          "England",
+          "Europe",
+          "Soccer"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "NHL",
+          "Hockey"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "Antalya 1",
+          "Challenger",
+          "Tennis"
+        ],
+        "events": 4
+      }
+    ]
+  },
+  {
+    "capture_utc": "20230403060625",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,226,2100,240&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "cdx_digest": "KCC4E4TPR6IMCIOU22OYJ4RKKIZBR36C",
+    "requested_utc": "2026-12-18T20:18:08.341586+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20230403060625id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,226,2100,240&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "c222d12758646f09f6556a5980824b5b516c299f9f3f396c55ececa5be283aba",
+    "groups": [
+      {
+        "path": [
+          "College Basketball",
+          "Basketball"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "NBB",
+          "Brazil",
+          "Americas",
+          "Basketball"
+        ],
+        "events": 3
+      },
+      {
+        "path": [
+          "MLB",
+          "Baseball"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "NHL",
+          "Hockey"
+        ],
+        "events": 3
+      },
+      {
+        "path": [
+          "AHL",
+          "United States",
+          "Hockey"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "Premier League",
+          "England",
+          "Europe",
+          "Soccer"
+        ],
+        "events": 4
+      }
+    ]
+  },
+  {
+    "capture_utc": "20230523011745",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,226,2100,240&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "cdx_digest": "64PXZAKYVUFEEEBXOUPKYWBWKS25JMS5",
+    "requested_utc": "2026-12-18T20:18:08.577226+00:00",
+    "http_status": "200",
+    "effective_url": "https://web.archive.org/web/20230523011745id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=227,226,2100,240&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+    "curl_exit": 0,
+    "status": "digest_verified",
+    "sha256": "145c4fcc6af62cd33b54948d6803a8dcdc62c1719fc4b5337b1c07d97e4d324a",
+    "groups": [
+      {
+        "path": [
+          "NBA",
+          "Basketball"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "NBA Playoffs Series Prices",
+          "Basketball"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "LNB Pro A",
+          "France",
+          "Europe",
+          "Basketball"
+        ],
+        "events": 2
+      },
+      {
+        "path": [
+          "MLB",
+          "Baseball"
+        ],
+        "events": 4
+      },
+      {
+        "path": [
+          "NHL",
+          "Hockey"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "NHL Playoff Series Betting",
+          "Hockey"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "IIHF World Championship 2023",
+          "Hockey"
+        ],
+        "events": 2
+      },
+      {
+        "path": [
+          "CONCACAF Nations League",
+          "International",
+          "Soccer"
+        ],
+        "events": 1
+      },
+      {
+        "path": [
+          "Premier League",
+          "England",
+          "Europe",
+          "Soccer"
+        ],
+        "events": 3
+      }
+    ]
+  }
+]

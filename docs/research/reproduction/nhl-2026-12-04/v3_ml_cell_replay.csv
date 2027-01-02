@@ -1,0 +1,6 @@
+season_end,role,rows,forecasts,boundary_rows,week_changes,anchor_error,segment_error
+2021,Seed history,949,0,31,339,,
+2022,OOS discovery,1401,1401,68,10,4.98585e-11,4.99142e-11
+2023,Schema selection,1399,1399,46,21,4.99569e-11,4.99932e-11
+2024,Forward validation,1398,1398,44,0,4.9909e-11,4.97897e-11
+2025,Frozen final test,1398,1398,33,0,4.9828e-11,4.99928e-11

@@ -1,0 +1,189 @@
+market,cohort,group,level,test_records,n,workbook,closing,sheet,captured,exact,ready,selected_exact
+ML,original,Playoffs,1,0,171,163,8,0,4,2,2,2
+ML,original,Playoffs | Home favorite,2,0,116,112,4,0,4,2,2,2
+ML,original,Playoffs | Home favorite | Favorite -100 to -149,3,0,53,51,2,0,0,0,0,0
+ML,original,Playoffs | Home favorite | Favorite -150 to -249,3,0,56,55,1,0,4,2,2,2
+ML,original,Playoffs | Home favorite | Favorite -250 or shorter,3,0,7,6,1,0,0,0,0,0
+ML,original,Playoffs | Home underdog,2,0,55,51,4,0,0,0,0,0
+ML,original,Playoffs | Home underdog | Dog +100-149,3,0,38,35,3,0,0,0,0,0
+ML,original,Playoffs | Home underdog | Dog +150-249,3,0,12,11,1,0,0,0,0,0
+ML,original,Playoffs | Home underdog | Favorite -100 to -149,3,0,5,5,0,0,0,0,0,0
+ML,original,Week 8+ regular,1,0,1189,945,244,4,6,1,1,1
+ML,original,Week 8+ regular | Home favorite,2,0,735,600,135,2,2,0,0,0
+ML,original,Week 8+ regular | Home favorite | Favorite -100 to -149,3,0,261,213,48,1,1,0,0,0
+ML,original,Week 8+ regular | Home favorite | Favorite -150 to -249,3,0,305,234,71,1,0,0,0,0
+ML,original,Week 8+ regular | Home favorite | Favorite -250 or shorter,3,0,169,153,16,0,1,0,0,0
+ML,original,Week 8+ regular | Home underdog,2,0,454,345,109,2,4,1,1,1
+ML,original,Week 8+ regular | Home underdog | Dog +100-149,3,0,239,177,62,2,3,1,1,1
+ML,original,Week 8+ regular | Home underdog | Dog +150-249,3,0,168,132,36,0,1,0,0,0
+ML,original,Week 8+ regular | Home underdog | Dog +250-399,3,0,21,16,5,0,0,0,0,0
+ML,original,Week 8+ regular | Home underdog | Favorite -100 to -149,3,0,26,20,6,0,0,0,0,0
+ML,original,Weeks 1-7,1,0,1284,955,329,23,12,1,1,1
+ML,original,Weeks 1-7 | Home favorite,2,0,791,601,190,12,8,1,1,1
+ML,original,Weeks 1-7 | Home favorite | Favorite -100 to -149,3,12,343,242,101,7,5,1,1,1
+ML,original,Weeks 1-7 | Home favorite | Favorite -150 to -249,3,9,350,274,76,5,3,0,0,0
+ML,original,Weeks 1-7 | Home favorite | Favorite -250 or shorter,3,3,98,85,13,0,0,0,0,0
+ML,original,Weeks 1-7 | Home underdog,2,1,493,354,139,11,4,0,0,0
+ML,original,Weeks 1-7 | Home underdog | Dog +100-149,3,9,312,213,99,6,4,0,0,0
+ML,original,Weeks 1-7 | Home underdog | Dog +150-249,3,3,136,102,34,3,0,0,0,0
+ML,original,Weeks 1-7 | Home underdog | Dog +250-399,3,0,11,11,0,0,0,0,0,0
+ML,original,Weeks 1-7 | Home underdog | Dog +400+,3,0,1,1,0,0,0,0,0,0
+ML,original,Weeks 1-7 | Home underdog | Favorite -100 to -149,3,0,33,27,6,2,0,0,0,0
+ML,union_excluded,Playoffs,1,0,170,162,8,0,4,2,2,2
+ML,union_excluded,Playoffs | Home favorite,2,0,115,111,4,0,4,2,2,2
+ML,union_excluded,Playoffs | Home favorite | Favorite -100 to -149,3,0,53,51,2,0,0,0,0,0
+ML,union_excluded,Playoffs | Home favorite | Favorite -150 to -249,3,0,56,55,1,0,4,2,2,2
+ML,union_excluded,Playoffs | Home favorite | Favorite -250 or shorter,3,0,6,5,1,0,0,0,0,0
+ML,union_excluded,Playoffs | Home underdog,2,0,55,51,4,0,0,0,0,0
+ML,union_excluded,Playoffs | Home underdog | Dog +100-149,3,0,38,35,3,0,0,0,0,0
+ML,union_excluded,Playoffs | Home underdog | Dog +150-249,3,0,12,11,1,0,0,0,0,0
+ML,union_excluded,Playoffs | Home underdog | Favorite -100 to -149,3,0,5,5,0,0,0,0,0,0
+ML,union_excluded,Week 8+ regular,1,0,1177,933,244,4,6,1,1,1
+ML,union_excluded,Week 8+ regular | Home favorite,2,0,724,589,135,2,2,0,0,0
+ML,union_excluded,Week 8+ regular | Home favorite | Favorite -100 to -149,3,0,258,210,48,1,1,0,0,0
+ML,union_excluded,Week 8+ regular | Home favorite | Favorite -150 to -249,3,0,301,230,71,1,0,0,0,0
+ML,union_excluded,Week 8+ regular | Home favorite | Favorite -250 or shorter,3,0,165,149,16,0,1,0,0,0
+ML,union_excluded,Week 8+ regular | Home underdog,2,0,453,344,109,2,4,1,1,1
+ML,union_excluded,Week 8+ regular | Home underdog | Dog +100-149,3,0,238,176,62,2,3,1,1,1
+ML,union_excluded,Week 8+ regular | Home underdog | Dog +150-249,3,0,168,132,36,0,1,0,0,0
+ML,union_excluded,Week 8+ regular | Home underdog | Dog +250-399,3,0,21,16,5,0,0,0,0,0
+ML,union_excluded,Week 8+ regular | Home underdog | Favorite -100 to -149,3,0,26,20,6,0,0,0,0,0
+ML,union_excluded,Weeks 1-7,1,0,1267,938,329,23,12,1,1,1
+ML,union_excluded,Weeks 1-7 | Home favorite,2,0,776,586,190,12,8,1,1,1
+ML,union_excluded,Weeks 1-7 | Home favorite | Favorite -100 to -149,3,12,340,239,101,7,5,1,1,1
+ML,union_excluded,Weeks 1-7 | Home favorite | Favorite -150 to -249,3,9,343,267,76,5,3,0,0,0
+ML,union_excluded,Weeks 1-7 | Home favorite | Favorite -250 or shorter,3,3,93,80,13,0,0,0,0,0
+ML,union_excluded,Weeks 1-7 | Home underdog,2,1,491,352,139,11,4,0,0,0
+ML,union_excluded,Weeks 1-7 | Home underdog | Dog +100-149,3,9,311,212,99,6,4,0,0,0
+ML,union_excluded,Weeks 1-7 | Home underdog | Dog +150-249,3,3,136,102,34,3,0,0,0,0
+ML,union_excluded,Weeks 1-7 | Home underdog | Dog +250-399,3,0,11,11,0,0,0,0,0,0
+ML,union_excluded,Weeks 1-7 | Home underdog | Dog +400+,3,0,1,1,0,0,0,0,0,0
+ML,union_excluded,Weeks 1-7 | Home underdog | Favorite -100 to -149,3,0,32,26,6,2,0,0,0,0
+PL,original,Playoffs,1,0,171,160,11,0,4,4,4,4
+PL,original,Playoffs | Home favorite,2,0,114,107,7,0,4,4,4,4
+PL,original,Playoffs | Home favorite | -1 to <-0.5,3,0,16,15,1,0,2,2,2,2
+PL,original,Playoffs | Home favorite | <-1,3,0,98,92,6,0,2,2,2,2
+PL,original,Playoffs | Home underdog,2,0,57,53,4,0,0,0,0,0
+PL,original,Playoffs | Home underdog | -0.5 to <0.5,3,0,3,2,1,0,0,0,0,0
+PL,original,Playoffs | Home underdog | 0.5 to <1,3,0,17,17,0,0,0,0,0,0
+PL,original,Playoffs | Home underdog | >=1,3,0,37,34,3,0,0,0,0,0
+PL,original,Week 8+ regular,1,0,1186,924,262,4,6,0,0,0
+PL,original,Week 8+ regular | Home favorite,2,0,724,576,148,1,2,0,0,0
+PL,original,Week 8+ regular | Home favorite | -0.5 to <0.5,3,0,188,160,28,0,1,0,0,0
+PL,original,Week 8+ regular | Home favorite | -1 to <-0.5,3,0,245,190,55,0,1,0,0,0
+PL,original,Week 8+ regular | Home favorite | 0.5 to <1,3,0,6,6,0,0,0,0,0,0
+PL,original,Week 8+ regular | Home favorite | <-1,3,0,285,220,65,1,0,0,0,0
+PL,original,Week 8+ regular | Home underdog,2,0,462,348,114,3,4,0,0,0
+PL,original,Week 8+ regular | Home underdog | -0.5 to <0.5,3,0,60,48,12,0,1,0,0,0
+PL,original,Week 8+ regular | Home underdog | 0.5 to <1,3,0,128,108,20,2,1,0,0,0
+PL,original,Week 8+ regular | Home underdog | >=1,3,0,274,192,82,1,2,0,0,0
+PL,original,Weeks 1-7,1,0,1284,896,388,25,12,2,2,2
+PL,original,Weeks 1-7 | Home favorite,2,1,781,570,211,10,8,2,2,2
+PL,original,Weeks 1-7 | Home favorite | -0.5 to <0.5,3,3,188,146,42,1,1,1,1,1
+PL,original,Weeks 1-7 | Home favorite | -1 to <-0.5,3,3,291,190,101,2,4,1,1,1
+PL,original,Weeks 1-7 | Home favorite | 0.5 to <1,3,0,12,10,2,0,0,0,0,0
+PL,original,Weeks 1-7 | Home favorite | <-1,3,2,289,223,66,7,3,0,0,0
+PL,original,Weeks 1-7 | Home favorite | >=1,3,0,1,1,0,0,0,0,0,0
+PL,original,Weeks 1-7 | Home underdog,2,0,503,326,177,15,4,0,0,0
+PL,original,Weeks 1-7 | Home underdog | -0.5 to <0.5,3,0,26,25,1,2,1,0,0,0
+PL,original,Weeks 1-7 | Home underdog | 0.5 to <1,3,0,86,74,12,2,1,0,0,0
+PL,original,Weeks 1-7 | Home underdog | >=1,3,3,391,227,164,11,2,0,0,0
+PL,union_excluded,Playoffs,1,0,170,159,11,0,4,4,4,4
+PL,union_excluded,Playoffs | Home favorite,2,0,113,106,7,0,4,4,4,4
+PL,union_excluded,Playoffs | Home favorite | -1 to <-0.5,3,0,15,14,1,0,2,2,2,2
+PL,union_excluded,Playoffs | Home favorite | <-1,3,0,98,92,6,0,2,2,2,2
+PL,union_excluded,Playoffs | Home underdog,2,0,57,53,4,0,0,0,0,0
+PL,union_excluded,Playoffs | Home underdog | -0.5 to <0.5,3,0,3,2,1,0,0,0,0,0
+PL,union_excluded,Playoffs | Home underdog | 0.5 to <1,3,0,17,17,0,0,0,0,0,0
+PL,union_excluded,Playoffs | Home underdog | >=1,3,0,37,34,3,0,0,0,0,0
+PL,union_excluded,Week 8+ regular,1,0,1177,915,262,4,6,0,0,0
+PL,union_excluded,Week 8+ regular | Home favorite,2,0,715,567,148,1,2,0,0,0
+PL,union_excluded,Week 8+ regular | Home favorite | -0.5 to <0.5,3,0,186,158,28,0,1,0,0,0
+PL,union_excluded,Week 8+ regular | Home favorite | -1 to <-0.5,3,0,243,188,55,0,1,0,0,0
+PL,union_excluded,Week 8+ regular | Home favorite | 0.5 to <1,3,0,6,6,0,0,0,0,0,0
+PL,union_excluded,Week 8+ regular | Home favorite | <-1,3,0,280,215,65,1,0,0,0,0
+PL,union_excluded,Week 8+ regular | Home underdog,2,0,462,348,114,3,4,0,0,0
+PL,union_excluded,Week 8+ regular | Home underdog | -0.5 to <0.5,3,0,60,48,12,0,1,0,0,0
+PL,union_excluded,Week 8+ regular | Home underdog | 0.5 to <1,3,0,128,108,20,2,1,0,0,0
+PL,union_excluded,Week 8+ regular | Home underdog | >=1,3,0,274,192,82,1,2,0,0,0
+PL,union_excluded,Weeks 1-7,1,0,1272,884,388,25,12,2,2,2
+PL,union_excluded,Weeks 1-7 | Home favorite,2,1,770,559,211,10,8,2,2,2
+PL,union_excluded,Weeks 1-7 | Home favorite | -0.5 to <0.5,3,3,185,143,42,1,1,1,1,1
+PL,union_excluded,Weeks 1-7 | Home favorite | -1 to <-0.5,3,3,288,187,101,2,4,1,1,1
+PL,union_excluded,Weeks 1-7 | Home favorite | 0.5 to <1,3,0,12,10,2,0,0,0,0,0
+PL,union_excluded,Weeks 1-7 | Home favorite | <-1,3,2,284,218,66,7,3,0,0,0
+PL,union_excluded,Weeks 1-7 | Home favorite | >=1,3,0,1,1,0,0,0,0,0,0
+PL,union_excluded,Weeks 1-7 | Home underdog,2,0,502,325,177,15,4,0,0,0
+PL,union_excluded,Weeks 1-7 | Home underdog | -0.5 to <0.5,3,0,26,25,1,2,1,0,0,0
+PL,union_excluded,Weeks 1-7 | Home underdog | 0.5 to <1,3,0,86,74,12,2,1,0,0,0
+PL,union_excluded,Weeks 1-7 | Home underdog | >=1,3,3,390,226,164,11,2,0,0,0
+OU,original,Playoffs,1,0,85,85,0,0,4,2,2,2
+OU,original,Playoffs | -0.5 to <0.5,2,0,24,24,0,0,1,1,1,1
+OU,original,Playoffs | -0.5 to <0.5 | <=5.5,3,0,24,24,0,0,1,1,1,1
+OU,original,Playoffs | -1 to <-0.5,2,0,13,13,0,0,1,1,1,1
+OU,original,Playoffs | -1 to <-0.5 | 6-6.5,3,0,12,12,0,0,1,1,1,1
+OU,original,Playoffs | -1 to <-0.5 | <=5.5,3,0,1,1,0,0,0,0,0,0
+OU,original,Playoffs | 0.5 to <1,2,0,1,1,0,0,0,0,0,0
+OU,original,Playoffs | 0.5 to <1 | <=5.5,3,0,1,1,0,0,0,0,0,0
+OU,original,Playoffs | <-1,2,0,47,47,0,0,2,0,0,0
+OU,original,Playoffs | <-1 | 6-6.5,3,0,43,43,0,0,2,0,0,0
+OU,original,Playoffs | <-1 | >=7,3,0,4,4,0,0,0,0,0,0
+OU,original,Week 8+ regular,1,0,894,894,0,4,6,2,2,2
+OU,original,Week 8+ regular | -0.5 to <0.5,2,0,580,580,0,4,2,1,1,1
+OU,original,Week 8+ regular | -0.5 to <0.5 | 6-6.5,3,0,288,288,0,4,1,1,1,1
+OU,original,Week 8+ regular | -0.5 to <0.5 | <=5.5,3,0,292,292,0,0,1,0,0,0
+OU,original,Week 8+ regular | -1 to <-0.5,2,0,253,253,0,0,4,1,1,1
+OU,original,Week 8+ regular | -1 to <-0.5 | 6-6.5,3,0,253,253,0,0,4,1,1,1
+OU,original,Week 8+ regular | 0.5 to <1,2,0,2,2,0,0,0,0,0,0
+OU,original,Week 8+ regular | 0.5 to <1 | <=5.5,3,0,2,2,0,0,0,0,0,0
+OU,original,Week 8+ regular | <-1,2,0,59,59,0,0,0,0,0,0
+OU,original,Week 8+ regular | <-1 | 6-6.5,3,0,45,45,0,0,0,0,0,0
+OU,original,Week 8+ regular | <-1 | >=7,3,0,14,14,0,0,0,0,0,0
+OU,original,Weeks 1-7,1,6,591,591,0,23,11,1,1,1
+OU,original,Weeks 1-7 | -0.5 to <0.5,2,0,558,558,0,21,11,1,1,1
+OU,original,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,3,53,360,360,0,21,3,0,0,0
+OU,original,Weeks 1-7 | -0.5 to <0.5 | <=5.5,3,0,197,197,0,0,8,1,1,1
+OU,original,Weeks 1-7 | -0.5 to <0.5 | >=7,3,0,1,1,0,0,0,0,0,0
+OU,original,Weeks 1-7 | -1 to <-0.5,2,0,21,21,0,0,0,0,0,0
+OU,original,Weeks 1-7 | -1 to <-0.5 | 6-6.5,3,0,19,19,0,0,0,0,0,0
+OU,original,Weeks 1-7 | -1 to <-0.5 | >=7,3,0,2,2,0,0,0,0,0,0
+OU,original,Weeks 1-7 | 0.5 to <1,2,0,11,11,0,2,0,0,0,0
+OU,original,Weeks 1-7 | 0.5 to <1 | 6-6.5,3,0,4,4,0,2,0,0,0,0
+OU,original,Weeks 1-7 | 0.5 to <1 | <=5.5,3,0,7,7,0,0,0,0,0,0
+OU,original,Weeks 1-7 | <-1,2,0,1,1,0,0,0,0,0,0
+OU,original,Weeks 1-7 | <-1 | >=7,3,0,1,1,0,0,0,0,0,0
+OU,union_excluded,Playoffs,1,0,85,85,0,0,4,2,2,2
+OU,union_excluded,Playoffs | -0.5 to <0.5,2,0,24,24,0,0,1,1,1,1
+OU,union_excluded,Playoffs | -0.5 to <0.5 | <=5.5,3,0,24,24,0,0,1,1,1,1
+OU,union_excluded,Playoffs | -1 to <-0.5,2,0,13,13,0,0,1,1,1,1
+OU,union_excluded,Playoffs | -1 to <-0.5 | 6-6.5,3,0,12,12,0,0,1,1,1,1
+OU,union_excluded,Playoffs | -1 to <-0.5 | <=5.5,3,0,1,1,0,0,0,0,0,0
+OU,union_excluded,Playoffs | 0.5 to <1,2,0,1,1,0,0,0,0,0,0
+OU,union_excluded,Playoffs | 0.5 to <1 | <=5.5,3,0,1,1,0,0,0,0,0,0
+OU,union_excluded,Playoffs | <-1,2,0,47,47,0,0,2,0,0,0
+OU,union_excluded,Playoffs | <-1 | 6-6.5,3,0,43,43,0,0,2,0,0,0
+OU,union_excluded,Playoffs | <-1 | >=7,3,0,4,4,0,0,0,0,0,0
+OU,union_excluded,Week 8+ regular,1,0,883,883,0,4,6,2,2,2
+OU,union_excluded,Week 8+ regular | -0.5 to <0.5,2,0,574,574,0,4,2,1,1,1
+OU,union_excluded,Week 8+ regular | -0.5 to <0.5 | 6-6.5,3,0,285,285,0,4,1,1,1,1
+OU,union_excluded,Week 8+ regular | -0.5 to <0.5 | <=5.5,3,0,289,289,0,0,1,0,0,0
+OU,union_excluded,Week 8+ regular | -1 to <-0.5,2,0,249,249,0,0,4,1,1,1
+OU,union_excluded,Week 8+ regular | -1 to <-0.5 | 6-6.5,3,0,249,249,0,0,4,1,1,1
+OU,union_excluded,Week 8+ regular | 0.5 to <1,2,0,2,2,0,0,0,0,0,0
+OU,union_excluded,Week 8+ regular | 0.5 to <1 | <=5.5,3,0,2,2,0,0,0,0,0,0
+OU,union_excluded,Week 8+ regular | <-1,2,0,58,58,0,0,0,0,0,0
+OU,union_excluded,Week 8+ regular | <-1 | 6-6.5,3,0,44,44,0,0,0,0,0,0
+OU,union_excluded,Week 8+ regular | <-1 | >=7,3,0,14,14,0,0,0,0,0,0
+OU,union_excluded,Weeks 1-7,1,6,575,575,0,23,11,1,1,1
+OU,union_excluded,Weeks 1-7 | -0.5 to <0.5,2,0,542,542,0,21,11,1,1,1
+OU,union_excluded,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,3,53,346,346,0,21,3,0,0,0
+OU,union_excluded,Weeks 1-7 | -0.5 to <0.5 | <=5.5,3,0,195,195,0,0,8,1,1,1
+OU,union_excluded,Weeks 1-7 | -0.5 to <0.5 | >=7,3,0,1,1,0,0,0,0,0,0
+OU,union_excluded,Weeks 1-7 | -1 to <-0.5,2,0,21,21,0,0,0,0,0,0
+OU,union_excluded,Weeks 1-7 | -1 to <-0.5 | 6-6.5,3,0,19,19,0,0,0,0,0,0
+OU,union_excluded,Weeks 1-7 | -1 to <-0.5 | >=7,3,0,2,2,0,0,0,0,0,0
+OU,union_excluded,Weeks 1-7 | 0.5 to <1,2,0,11,11,0,2,0,0,0,0
+OU,union_excluded,Weeks 1-7 | 0.5 to <1 | 6-6.5,3,0,4,4,0,2,0,0,0,0
+OU,union_excluded,Weeks 1-7 | 0.5 to <1 | <=5.5,3,0,7,7,0,0,0,0,0,0
+OU,union_excluded,Weeks 1-7 | <-1,2,0,1,1,0,0,0,0,0,0
+OU,union_excluded,Weeks 1-7 | <-1 | >=7,3,0,1,1,0,0,0,0,0,0

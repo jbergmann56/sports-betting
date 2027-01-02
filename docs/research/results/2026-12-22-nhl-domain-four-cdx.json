@@ -1,0 +1,153 @@
+{
+  "cache": "NHL_DOMAIN_FOUR_20261222T064058Z",
+  "queries": [
+    {
+      "day": "2023-03-25",
+      "query": "https://web.archive.org/cdx/search/cdx?url=bovada.lv&from=20230321170000&to=20230325165959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&matchType=domain&limit=10000",
+      "received": "2026-12-22T06:42:20.004362+00:00",
+      "exit": 28,
+      "error": "curl: (28) Operation timed out after 40005 milliseconds with 0 bytes received\r\ncurl: (28) Operation timed out after 40000 milliseconds with 0 bytes received\r\n"
+    },
+    {
+      "day": "2023-03-28",
+      "query": "https://web.archive.org/cdx/search/cdx?url=bovada.lv&from=20230324230000&to=20230328225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&matchType=domain&limit=10000",
+      "received": "2026-12-22T06:41:45.306074+00:00",
+      "exit": 28,
+      "error": "curl: (22) The requested URL returned error: 503\r\ncurl: (28) Operation timed out after 40009 milliseconds with 0 bytes received\r\n"
+    },
+    {
+      "day": "2024-12-10",
+      "query": "https://web.archive.org/cdx/search/cdx?url=bovada.lv&from=20241207000000&to=20241210235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&matchType=domain&limit=10000",
+      "received": "2026-12-22T06:41:56.848333+00:00",
+      "exit": 22,
+      "error": "curl: (22) The requested URL returned error: 503\r\ncurl: (22) The requested URL returned error: 503\r\n"
+    },
+    {
+      "day": "2025-03-15",
+      "query": "https://web.archive.org/cdx/search/cdx?url=bovada.lv&from=20250311163000&to=20250315162959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&matchType=domain&limit=10000",
+      "received": "2026-12-22T06:43:17.905677+00:00",
+      "exit": 28,
+      "error": "curl: (28) Operation timed out after 40012 milliseconds with 0 bytes received\r\ncurl: (28) Operation timed out after 40009 milliseconds with 0 bytes received\r\n"
+    }
+  ],
+  "narrow": [
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&from=20230321170000&to=20230325165959",
+      "received": "2026-12-22T06:42:32.189190+00:00",
+      "exit": 0,
+      "records": [
+        [
+          "timestamp",
+          "original",
+          "statuscode",
+          "digest"
+        ],
+        [
+          "20230324195548",
+          "https://services.bovada.lv/services/sports/event/streamConfig?lang=en",
+          "200",
+          "Z4TURZOVHTJV27EA4OWPVB55SI5R55FK"
+        ],
+        [
+          "20230324195547",
+          "https://services.bovada.lv/services/sports/event/v1/trending/A?lang=en",
+          "200",
+          "KFWJ7TSTLX4CXDABZBLDLBLFC742627V"
+        ],
+        [
+          "20230324195538",
+          "https://services.bovada.lv/services/sports/event/v2/nav/A/description/basketball/college-basketball?lang=en",
+          "200",
+          "ER5QK63PWFE3PFR4QBP3CE5CCHZK2AI7"
+        ],
+        [
+          "20230324195535",
+          "https://services.bovada.lv/services/sports/event/v2/nav/A/description?lang=en",
+          "200",
+          "VU6L4TSTISVHBWDFNQWND6VG5YR3BO5K"
+        ]
+      ],
+      "sha256": "3ae77058929510fe387fa41bab80f1416311e0e5c3977e4a67be74ac60f1f379"
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=hub.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&from=20230321170000&to=20230325165959",
+      "received": "2026-12-22T06:42:32.995189+00:00",
+      "exit": 0,
+      "records": [],
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=static.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&from=20230321170000&to=20230325165959",
+      "received": "2026-12-22T06:42:39.216169+00:00",
+      "exit": 0,
+      "records": [],
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "replay": [
+    {
+      "url": "https://web.archive.org/web/20230324195548id_/https://services.bovada.lv/services/sports/event/streamConfig?lang=en",
+      "received": "2026-12-22T06:43:08.802354+00:00",
+      "exit": 0,
+      "digest_match": true,
+      "sha256": "4d556d0429f34b75e9d14759e058838147a861e4d92633d82827dc701ef02e55",
+      "data_keys": [
+        "language",
+        "site",
+        "defaultOffset",
+        "competitions",
+        "events"
+      ],
+      "NHL": 0,
+      "displayGroups": 0,
+      "outcomes": 0,
+      "price": 1
+    },
+    {
+      "url": "https://web.archive.org/web/20230324195547id_/https://services.bovada.lv/services/sports/event/v1/trending/A?lang=en",
+      "received": "2026-12-22T06:43:07.105054+00:00",
+      "exit": 0,
+      "digest_match": true,
+      "sha256": "5a69a9a0a63233d20b44cd0b9da1223b941b38f350ecedae52bbb03c124ae594",
+      "data_keys": [
+        "list"
+      ],
+      "NHL": 8,
+      "displayGroups": 0,
+      "outcomes": 0,
+      "price": 0
+    },
+    {
+      "url": "https://web.archive.org/web/20230324195538id_/https://services.bovada.lv/services/sports/event/v2/nav/A/description/basketball/college-basketball?lang=en",
+      "received": "2026-12-22T06:43:08.428949+00:00",
+      "exit": 0,
+      "digest_match": true,
+      "sha256": "b435facad233109e9a6eebb3fef8ffe96acd1eedd740aa9de3eef9da5708bb17",
+      "data_keys": [
+        "current",
+        "parents",
+        "children"
+      ],
+      "NHL": 0,
+      "displayGroups": 0,
+      "outcomes": 0,
+      "price": 0
+    },
+    {
+      "url": "https://web.archive.org/web/20230324195535id_/https://services.bovada.lv/services/sports/event/v2/nav/A/description?lang=en",
+      "received": "2026-12-22T06:43:08.861100+00:00",
+      "exit": 0,
+      "digest_match": true,
+      "sha256": "493b295d082d5cb4e391a0a8b4636634c706899c2fd26c0fcc48d895db5f28d7",
+      "data_keys": [
+        "current",
+        "parents",
+        "children"
+      ],
+      "NHL": 0,
+      "displayGroups": 0,
+      "outcomes": 0,
+      "price": 0
+    }
+  ]
+}

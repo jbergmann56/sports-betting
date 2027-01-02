@@ -1,0 +1,7 @@
+# Adjusted Kelly recovery · trace the return convention and original inputs
+
+December 30 · Read the [original source rules](2026-12-29-nhl-original-training-sources.md), [December 6 source recovery](2026-12-06-nhl-adjusted-kelly-method-recovery.md), [October 29 training cohort](2026-12-29-nhl-october-kelly-cohort.md) and the original Gambling Model overview. Keep the October 27–28 fitting games separate. No new forecasts, use of sealed outcomes or sizing.
+
+Verify the pinned V13 specification, V15 archive, optimizer and acceptance record if accessible. Check for independently preserved October 29 method files and approval evidence in the accessible project records and linked sources. Distinguish dated edits, copied references and actual production approval. Report exact unavailable artifacts. Preserve existing records.
+
+Inspect the archived implementation as text. Identify the optimizer’s expected return convention and all accessible callers, including where any input matrix is formed. Distinguish decimal payout including principal from profit net of principal. Trace win, loss and push, missing data, scenario shape and dependence requirements to exact source hashes and lines. A comment alone cannot verify the caller convention. For any missing constructor or calibrated draws, state the scope of the negative search. Do not execute untrusted archive code, invent posterior outcomes, infer approval, calculate stakes, assess real exposure or change the live application.

@@ -1,0 +1,69 @@
+{
+  "package_sha256": "cf369649bcd18e23375f5903d1bcb89d38db06e0208b00d4a5539d344913ab96",
+  "members": {
+    "outputs/nhl_segments_2025/NHL_SEGMENT_CHAMPION_REGISTRY.csv": "828b7fb6b7cbf8af5f93e0e1fdb222cbe569ba3275dcbcb698ab6767f9d47ae3",
+    "outputs/nhl_segments_2025/NHL_SEGMENT_MODEL_MANIFEST.json": "b9b6a16b8efdfe9fa2d38fe9eef8308b38966adb3cf8786e4f67eef8308065b0",
+    "outputs/nhl_segments_2025/NHL_WALK_FORWARD_SEGMENT_PREDICTIONS_2023_2025.csv": "d79c2470637b94667948698c4dabd824ee230636d16ea4121b34d651aadcf902"
+  },
+  "joined_by_season": {
+    "2022-23": 21,
+    "2023-24": 93,
+    "2024-25": 104
+  },
+  "registry_counts": {
+    "ML_outcome": 33,
+    "PL_outcome": 16,
+    "OU_outcome": 13,
+    "ML_price": 30,
+    "PL_price": 29,
+    "OU_price": 35
+  },
+  "marker_hits": [],
+  "configuration": {
+    "selection_season": 2023,
+    "forward_validation_season": 2024,
+    "test_season": 2025,
+    "oos_seed_season": 2021,
+    "warmup_season": 2020,
+    "minimum_leaf_games": 50,
+    "shrinkage_games": 100,
+    "offset_L2": 100,
+    "boosting_iterations": 80,
+    "boosting_learning_rate": 0.05,
+    "boosting_max_leaf_nodes": 7,
+    "boosting_min_leaf": 100,
+    "boosting_L2": 5,
+    "residual_clip": 0.15,
+    "shadow_nomination_min_games_per_year": 100,
+    "roi_detection_rule": "At most one side per game/market: largest positive modeled EV, otherwise Pass. Research only."
+  },
+  "track_row_counts": {
+    "ML_outcome": 218,
+    "PL_outcome": 218,
+    "OU_outcome": 218,
+    "ML_price": 2,
+    "PL_price": 2,
+    "OU_price": 24
+  },
+  "base_cutoffs": [
+    [
+      "2022-23",
+      "2022",
+      "2022",
+      21
+    ],
+    [
+      "2023-24",
+      "2023",
+      "2023",
+      93
+    ],
+    [
+      "2024-25",
+      "2024",
+      "2024",
+      104
+    ]
+  ],
+  "missing_game_ids": []
+}

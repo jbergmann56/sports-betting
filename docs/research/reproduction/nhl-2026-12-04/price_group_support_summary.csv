@@ -1,0 +1,13 @@
+market,scenario,training,excluded,remaining,groups,changed,lost_season,empty,below_before,below_after,crossed,smallest_originally_supported,test_records,changed_test,below50_test,min_test_support
+ML,conflict,2644,14,2630,30,16,0,0,9,9,0,53,37,34,0,94
+ML,repeated,2644,10,2634,30,8,0,0,9,9,0,53,37,9,0,98
+ML,nonexact,2644,6,2638,30,9,0,0,9,9,0,53,37,15,0,97
+ML,union,2644,30,2614,30,18,0,0,9,9,0,53,37,34,0,93
+PL,conflict,2641,7,2634,29,7,0,0,8,8,0,57,12,6,0,185
+PL,repeated,2641,10,2631,29,9,0,0,8,8,0,57,12,6,0,188
+PL,nonexact,2641,5,2636,29,9,0,0,8,8,0,57,12,6,0,188
+PL,union,2641,22,2619,29,15,0,0,8,8,0,57,12,12,0,185
+OU,conflict,1570,12,1558,35,6,0,0,23,23,0,59,59,59,0,350
+OU,repeated,1570,10,1560,35,12,0,0,23,23,0,58,59,59,0,358
+OU,nonexact,1570,5,1565,35,9,0,0,23,23,0,59,59,59,0,358
+OU,union,1570,27,1543,35,12,0,0,23,23,0,58,59,59,0,346

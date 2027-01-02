@@ -1,0 +1,11 @@
+season,role,category,n,blocks,favorite,even,underdog
+2023-24,development,home_minus,41,8,41,0,0
+2023-24,development,home_plus,32,8,0,1,31
+2023-24,development,other_line,0,0,0,0,0
+2023-24,development,failed_eligibility,0,0,0,0,0
+2023-24,development,absent,0,0,0,0,0
+2024-25,holdout_2025,home_minus,54,8,53,0,1
+2024-25,holdout_2025,home_plus,36,7,0,2,34
+2024-25,holdout_2025,other_line,0,0,0,0,0
+2024-25,holdout_2025,failed_eligibility,0,0,0,0,0
+2024-25,holdout_2025,absent,0,0,0,0,0

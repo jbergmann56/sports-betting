@@ -1,0 +1,110 @@
+[
+  {
+    "capture_utc": "20240105004856",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "JSIV4NMK7V2F5K4MKB234QVZTKJVC62E",
+    "requested_at_utc": "2026-12-18T19:32:56.259452+00:00",
+    "replay_url": "https://web.archive.org/web/20240105004856id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "2af680f7778726078b9779b506708ab90f4eac631e6901a85cf2b32a2134122d",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20240111230441",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "FMQ5NMGO4GJCE2T2AW26DDL4I3TH45UE",
+    "requested_at_utc": "2026-12-18T19:32:56.259452+00:00",
+    "replay_url": "https://web.archive.org/web/20240111230441id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "043912d18d489f0a05a5ad72a4490645c0d88ecf5554fc3a317e420d818dc6b1",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20240116232204",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "IFZ2LPR2DQ6BH7IYMK3333VJWFKVAX2U",
+    "requested_at_utc": "2026-12-18T19:32:56.260775+00:00",
+    "replay_url": "https://web.archive.org/web/20240116232204id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20240117233125",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "7VHWXSEBN7MFDEXENO63LSL6XX2QUFBV",
+    "requested_at_utc": "2026-12-18T19:33:01.770343+00:00",
+    "replay_url": "https://web.archive.org/web/20240117233125id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20240517012022",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "ICR2SSPTIB3XIS6PJG6T5DUCBLNDCBFF",
+    "requested_at_utc": "2026-12-18T19:33:01.793420+00:00",
+    "replay_url": "https://web.archive.org/web/20240517012022id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "d2fb156957665cfc69b883ac5e2d68d4c513f795c9ac0db930e021f98bdcfb1e",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20241111105410",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "ZQA3FSRA2Y7W4NQMNI22CBZM6AZJFSY3",
+    "requested_at_utc": "2026-12-18T19:33:02.323850+00:00",
+    "replay_url": "https://web.archive.org/web/20241111105410id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "97b6d99e65431ebc5553a5679ba73c31ac725ba5564a9f20ac52ab935878b878",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20241212234311",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "2F5CXNZ5WO4J6LF2MO4RVHPAVYALDFH6",
+    "requested_at_utc": "2026-12-18T19:33:07.289685+00:00",
+    "replay_url": "https://web.archive.org/web/20241212234311id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20241215013331",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "Z4YJU2GBAX2D4H33ABPUXQOEFRTCOPPK",
+    "requested_at_utc": "2026-12-18T19:33:07.382927+00:00",
+    "replay_url": "https://web.archive.org/web/20241215013331id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "e892bd8d9043be97a6eef206c8139fdcf696974ad8030e6bd8286b41c4571140",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20241227215946",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "IS6WV4D333RILKZ7V5TRXU5MELD4SSPU",
+    "requested_at_utc": "2026-12-18T19:33:08.672116+00:00",
+    "replay_url": "https://web.archive.org/web/20241227215946id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20241228225353",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "5MLRBTZVMRYJOFWFTBOI4HT4JMOCBNNR",
+    "requested_at_utc": "2026-12-18T19:33:13.001833+00:00",
+    "replay_url": "https://web.archive.org/web/20241228225353id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "status": "digest_verified",
+    "sha256": "7b68561c3a5f7c4e99ba8fbfdd17c3cbb55bb67181ee181d76b54a4259d9c022",
+    "groups": 1
+  },
+  {
+    "capture_utc": "20250116225628",
+    "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+    "cdx_digest": "4OQSL2AI5FL3OPSSPLV5LGAEZBF5JXYU",
+    "requested_at_utc": "2026-12-18T19:33:13.013914+00:00",
+    "status": "unresolved",
+    "reason": "HTTP Error 503: Service Unavailable"
+  }
+]

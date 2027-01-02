@@ -1,0 +1,7 @@
+track,schema,fields,fit_games,entries,below_threshold,max_csv_abs_error,role
+ML_outcome,1,phase+rating_direction+strength_gap_band,5153,33,5,4.875232162415699e-12,HISTORICAL_RESEARCH_ONLY
+ML_price,0,phase+price_role+odds_band,2644,30,9,4.9583809280662194e-12,HISTORICAL_RESEARCH_ONLY
+OU_outcome,0,phase+forecast_gap_band,5153,13,2,3.952140004148674e-11,HISTORICAL_RESEARCH_ONLY
+OU_price,0,phase+forecast_gap_band+total_band,1570,35,23,4.940291231658733e-12,HISTORICAL_RESEARCH_ONLY
+PL_outcome,0,phase+forecast_gap_band,5153,16,5,9.843709181112104e-12,HISTORICAL_RESEARCH_ONLY
+PL_price,0,phase+price_role+forecast_gap_band,2641,29,8,4.957943777750273e-12,HISTORICAL_RESEARCH_ONLY

@@ -1,0 +1,501 @@
+[
+  {
+    "day": "2022-11-28",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20221125000000&to=20221128235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:47.136066+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2023-02-06",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20230203000000&to=20230206235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:47.136066+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2023-02-07",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20230204000000&to=20230207235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:46.416227+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2023-06-03",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20230531000000&to=20230603235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:46.943191+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2023-10-10",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231006213000&to=20231010212959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:49.286072+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2023-10-11",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231007230000&to=20231011225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:48.047717+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2023-10-12",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231008230000&to=20231012225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:50.569685+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2023-10-13",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231009230000&to=20231013225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:57.680060+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2023-12-04",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231201000000&to=20231204235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:50.491732+00:00",
+    "exit": 0,
+    "sha256": "32b1d762fa45f35e22b6e1259e5f285e2f935b8a6af9e1bb52ebca881c533227",
+    "index_count": 36,
+    "examined": [
+      {
+        "capture": "20231202083509",
+        "source": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+        "digest": "A42D6F4BPIHMSXEK2LUHUVEHNOFC4XJ5",
+        "sha256": "26559fa2140be7425c806bc40633418e5c0c4535020c6354c4a0088e532ca2eb",
+        "nhl_events": [
+          [
+            "Tampa Bay Lightning @ Dallas Stars",
+            "2023-12-02T19:00:00+00:00"
+          ],
+          [
+            "Chicago Blackhawks @ Winnipeg Jets",
+            "2023-12-02T20:00:00+00:00"
+          ],
+          [
+            "New York Rangers @ Nashville Predators",
+            "2023-12-02T21:30:00+00:00"
+          ],
+          [
+            "New York Islanders @ Florida Panthers",
+            "2023-12-02T23:00:00+00:00"
+          ]
+        ]
+      },
+      {
+        "capture": "20231202201459",
+        "source": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?selectedPaths=1,227,240,2100,239,226&marketFilterId=def&eventsLimitByPath=4&preMatchOnly=true&lang=en",
+        "digest": "VHDHY6LOSTAG2ZDCSVQRM2A7OXVP224K",
+        "sha256": "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f",
+        "nhl_events": [
+          [
+            "New York Rangers @ Nashville Predators",
+            "2023-12-02T21:38:00+00:00"
+          ],
+          [
+            "New York Islanders @ Florida Panthers",
+            "2023-12-02T23:08:00+00:00"
+          ],
+          [
+            "Boston Bruins @ Toronto Maple Leafs",
+            "2023-12-03T00:08:00+00:00"
+          ],
+          [
+            "Buffalo Sabres @ Carolina Hurricanes",
+            "2023-12-03T00:08:00+00:00"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "day": "2023-12-11",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20231208000000&to=20231211235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:51.811295+00:00",
+    "exit": 0,
+    "sha256": "14d1d8ed937b55fe492414e1870b30faa0144d1db2d7d4b5b809f75d969d5b88",
+    "index_count": 28,
+    "examined": []
+  },
+  {
+    "day": "2024-04-18",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240414230000&to=20240418225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:51.666119+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2024-04-24",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240420230000&to=20240424225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:52.384673+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2024-05-20",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240517010000&to=20240521005959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:53.621702+00:00",
+    "exit": 0,
+    "sha256": "4a32a9de431ed000c6be7c07cf1de42dcd8026c75f556ecc1de9b23841c510a3",
+    "index_count": 9,
+    "examined": [
+      {
+        "capture": "20240517012022",
+        "source": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "digest": "ICR2SSPTIB3XIS6PJG6T5DUCBLNDCBFF",
+        "sha256": "d2fb156957665cfc69b883ac5e2d68d4c513f795c9ac0db930e021f98bdcfb1e",
+        "nhl_events": [
+          [
+            "Edmonton Oilers @ Vancouver Canucks",
+            "2024-05-17T02:08:00+00:00"
+          ],
+          [
+            "Florida Panthers @ Boston Bruins",
+            "2024-05-17T23:08:00+00:00"
+          ],
+          [
+            "Dallas Stars @ Colorado Avalanche",
+            "2024-05-18T02:08:00+00:00"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "day": "2024-05-22",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240519000000&to=20240522235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:54.832574+00:00",
+    "exit": 0,
+    "sha256": "0e595e340385d08b303fed782d4a18aa1f9fc09490d4fd86ae9904eb259b4859",
+    "index_count": 6,
+    "examined": []
+  },
+  {
+    "day": "2024-05-23",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240520003000&to=20240524002959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:56.205668+00:00",
+    "exit": 0,
+    "sha256": "0e595e340385d08b303fed782d4a18aa1f9fc09490d4fd86ae9904eb259b4859",
+    "index_count": 6,
+    "examined": []
+  },
+  {
+    "day": "2024-05-24",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240521000000&to=20240524235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:55.883961+00:00",
+    "exit": 0,
+    "sha256": "0e595e340385d08b303fed782d4a18aa1f9fc09490d4fd86ae9904eb259b4859",
+    "index_count": 6,
+    "examined": []
+  },
+  {
+    "day": "2024-05-25",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240522000000&to=20240525235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:56.676565+00:00",
+    "exit": 0,
+    "sha256": "000106748e48184a471a31db28400e352ddf468cdd561b62ff8aa1a4ebf16447",
+    "index_count": 3,
+    "examined": []
+  },
+  {
+    "day": "2024-06-21",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20240618000000&to=20240621235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:02.020093+00:00",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "index_count": 0,
+    "examined": []
+  },
+  {
+    "day": "2024-11-06",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241103000000&to=20241106235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:59.609949+00:00",
+    "exit": 0,
+    "sha256": "c44ab894bad060b5ea419ecebbc36341e6f3d07edee0e09ef50e6f84556294e3",
+    "index_count": 4,
+    "examined": []
+  },
+  {
+    "day": "2024-11-08",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241105000000&to=20241108235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:30:58.733428+00:00",
+    "exit": 0,
+    "sha256": "252a7873051ab0552ca2590dddf0cf7fdacb0ed6528da99d5a21461b615fb9dc",
+    "index_count": 8,
+    "examined": []
+  },
+  {
+    "day": "2024-12-04",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241201003000&to=20241205002959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:04.042473+00:00",
+    "exit": 0,
+    "sha256": "228411090251c5a6e04b0e43e3a73a2e0931ca60b86bc4e36013b005d777661d",
+    "index_count": 31,
+    "examined": []
+  },
+  {
+    "day": "2024-12-11",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241208000000&to=20241211235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:00.120010+00:00",
+    "exit": 0,
+    "sha256": "daff182c429def6557cfa8367c05f928e6f6c7f50233cc6eb8483b6a84097348",
+    "index_count": 42,
+    "examined": []
+  },
+  {
+    "day": "2024-12-13",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20241210000000&to=20241213235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:02.020093+00:00",
+    "exit": 0,
+    "sha256": "e5465d38c4da52eed5be092aa2c1aff722553d72015e5b4a2879f5a9f50ceb40",
+    "index_count": 47,
+    "examined": [
+      {
+        "capture": "20241212234311",
+        "source": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "digest": "2F5CXNZ5WO4J6LF2MO4RVHPAVYALDFH6",
+        "sha256": "15db1236042a6d5cf272986d2bc5cf7ae5ea7e2641d19738d4459093921134c9",
+        "nhl_events": [
+          [
+            "Away Goals @ Home Goals",
+            "2024-12-13T00:07:00+00:00"
+          ],
+          [
+            "Anaheim Ducks @ Toronto Maple Leafs",
+            "2024-12-13T00:11:00+00:00"
+          ],
+          [
+            "Detroit Red Wings @ Philadelphia Flyers",
+            "2024-12-13T00:11:00+00:00"
+          ],
+          [
+            "Los Angeles Kings @ New Jersey Devils",
+            "2024-12-13T00:11:00+00:00"
+          ],
+          [
+            "Pittsburgh Penguins @ Montreal Canadiens",
+            "2024-12-13T00:11:00+00:00"
+          ],
+          [
+            "Washington Capitals @ Columbus Blue Jackets",
+            "2024-12-13T00:11:00+00:00"
+          ],
+          [
+            "Chicago Blackhawks @ New York Islanders",
+            "2024-12-13T00:40:00+00:00"
+          ],
+          [
+            "Nashville Predators @ Dallas Stars",
+            "2024-12-13T01:11:00+00:00"
+          ],
+          [
+            "San Jose Sharks @ St. Louis Blues",
+            "2024-12-13T01:11:00+00:00"
+          ],
+          [
+            "Vegas Golden Knights @ Winnipeg Jets",
+            "2024-12-13T01:11:00+00:00"
+          ],
+          [
+            "Edmonton Oilers @ Minnesota Wild",
+            "2024-12-13T01:38:00+00:00"
+          ],
+          [
+            "Tampa Bay Lightning @ Calgary Flames",
+            "2024-12-13T02:08:00+00:00"
+          ],
+          [
+            "Utah Hockey Club @ Colorado Avalanche",
+            "2024-12-13T02:08:00+00:00"
+          ],
+          [
+            "Boston Bruins @ Seattle Kraken",
+            "2024-12-13T03:08:00+00:00"
+          ],
+          [
+            "Florida Panthers @ Vancouver Canucks",
+            "2024-12-13T03:08:00+00:00"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "day": "2025-04-17",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250413230000&to=20250417225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:17.066203+00:00",
+    "exit": 7,
+    "error": "curl: (28) Connection timed out after 8004 milliseconds\r\ncurl: (7) Failed to connect to web.archive.org:443 after 6008 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-04-19",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250415220000&to=20250419215959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:03.372255+00:00",
+    "exit": 0,
+    "sha256": "dc13f4fc49b04ab4c6b480158ffe5ce7bf1dad7019d58e7190f7ee4ca1599042",
+    "index_count": 3,
+    "examined": []
+  },
+  {
+    "day": "2025-04-20",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250416190000&to=20250420185959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:06.250196+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2839 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-04-21",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250417230000&to=20250421225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:06.968576+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2881 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-04-22",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250418220000&to=20250422215959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:08.985097+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2713 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-04-25",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250421230000&to=20250425225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:09.703652+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2710 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-04-30",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250426230000&to=20250430225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:11.549008+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2539 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-05-12",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250508230000&to=20250512225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:13.884817+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 4152 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-05-13",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250510000000&to=20250513235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:24.844480+00:00",
+    "exit": 7,
+    "error": "curl: (28) Connection timed out after 8014 milliseconds\r\ncurl: (7) Failed to connect to web.archive.org:443 after 4238 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-05-14",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250510230000&to=20250514225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:16.631509+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2718 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-05-15",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250511230000&to=20250515225959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:19.505642+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2846 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-05-16",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250513000000&to=20250516235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:19.821798+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2733 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-05-17",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250514000000&to=20250517235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:36.544465+00:00",
+    "exit": 28,
+    "error": "curl: (28) Connection timed out after 8001 milliseconds\r\ncurl: (28) Connection timed out after 8006 milliseconds",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-05-24",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250521000000&to=20250524235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:22.980477+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 3132 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-05-25",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250521190000&to=20250525185959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:38.191661+00:00",
+    "exit": 7,
+    "error": "curl: (28) Connection timed out after 8010 milliseconds\r\ncurl: (7) Failed to connect to web.archive.org:443 after 6169 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-06-14",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250611000000&to=20250614235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:27.513888+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2643 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  },
+  {
+    "day": "2025-06-17",
+    "query": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&from=20250614000000&to=20250617235959&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200",
+    "received": "2026-12-22T06:31:30.436574+00:00",
+    "exit": 7,
+    "error": "curl: (7) Failed to connect to web.archive.org:443 after 2900 ms: Could not connect to server",
+    "index_count": null,
+    "examined": []
+  }
+]

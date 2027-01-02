@@ -1,0 +1,9 @@
+# NHL historical market coverage and exclusion audit
+
+December 29, 2026 · After the [forecast timing audit](2026-12-29-nhl-early-quotes.md). No new outcome access.
+
+1. Recheck [Gambling training sources](2026-12-29-nhl-original-training-sources.md), the frozen release manifest, SQLite observations and any new dated evidence. Distinguish original training and calibration history from later research reconstructions. Record missing artifacts.
+2. Start from 4,198 scheduled games in 2022–23 through 2024–25 and three markets per game. Reconcile all 12,594 game/market combinations by season and original validation role. Count a game once per market. Retain identifiers and missing states for every side, including games absent from the original workbook.
+3. Use the original selected board and a separate sensitivity check across all editions. Track absence of a valid paired bookmaker observation, unavailable historical inputs, missing model track, incompatible line, incompatible prices and absent forecast receipt separately. Report both overlapping failures where measurable and mutually exclusive first failures in that order. Require all checks on one edition. Treat unknowns explicitly. Never combine prices or timings from different editions.
+4. Cross-check the totals against the 218 selected games, 272 observations and 41 responses. Separate exact prices from price-independent structural forecasts. Keep the 2020–22 captures and the 54 incompatible sides out of this population. Record counts by calendar block without treating shared receipts as independent observations.
+5. Do not reclassify inspected seasons as untouched, expose prospective results, infer cash returns, promote a model, change probabilities or adjust sizing. Continue paired pregame checks through January 17. Leave v0.1 and dependent discovery blocked.

@@ -1,0 +1,15 @@
+# Day-0 historical training window comparison v1
+
+December 29, 2026 at 07:02 UTC. Set after the [expanded historical evaluation](2026-12-29-nhl-day0-forward-results.md). Those results are known. Before comparing performance, inspected the original generator, file digests, row counts and control identities. The two archives have identical controls over the common seasons. This is an exploratory comparison of two existing historical training choices on previously inspected samples. No new holdout, parameter tuning or model selection.
+
+## Question and prerequisites
+
+Does adding seasons ending 2021 and 2022 improve the October 25 research predictions relative to using only prior seasons starting with 2023? Use the two frozen generators under nhl_rebuild/day0_recovered in the [November 17 benchmark](2026-12-19-nhl-day0-2025-fold-coverage.md). The shorter source is original/NHL_DAY0_THREE_MARKET_2026_10_25. The longer is expanded. Never fit on the evaluation season. The extra early history has different market sources, so this tests the combined historical change and cannot identify a causal effect of recency.
+
+Verify the original run_day0.py (SHA-256 9e5c5db566f7609a12c35bcfedea211e43e9b4c5bc0811d9cc5d3ab3d7c6d18a), control table (38c6989b8aca4416ec623901fc84747f54dc1d0b7c98b60bb3ce79e02da2ab8a), fit table (cabd0d106ee5c4a60d9269d1cf9428a740287803a85d71bcf1deefea6cf8db19) and predictions (e5e7c5bed95011d11b4b08cfbbf4a64a6ba53d89db8acaaa7d685cce5d87a8d8). Rebuild 44 shorter fits and 5,412 side forecasts at stored precision and recheck the expanded inputs. Require one-to-one identities on game, date, ordered teams, week, season, side, market, segment, raw line, prices, no-vig anchor, outcome and push. Require the archived K=200 and identical formulas. Stop the comparison on any unresolved discrepancy.
+
+## Paired evaluation
+
+Retain the [forward protocol](2026-12-29-nhl-day0-forward-protocol.md) outcomes, scores, market baseline, grouping, three-market Holm family at 5%, exclusion diagnostics and fragility flags. The paired primary statistic now becomes expanded minus shorter conditional log loss for home ML, home PL and Over. Negative favors the expanded sample. Pool the two test seasons with game weighting within market and report 2024 and 2025 separately. Use one observation per game per market, Monday calendar weeks, G/(G-1) correction, t intervals with G-1 degrees of freedom and leave-one-week-out ranges. Keep an unestimable comparison at p=1 for adjustment. Do not make promotion recommendations from a two-week puck-line or four-week totals sample.
+
+Show both releases' Brier scores, bias, calibration and loss versus market. Describe how added training counts, residuals and shrinkage affect the offset by existing group. Quantify the ML sum errors and impossible half-line push mass under both releases. Preserve these forecasts without applying coherence corrections. The later live fit is outside this comparison. No stakes, returns, tiers, v0.1 replay, segment discovery or native holdout data.

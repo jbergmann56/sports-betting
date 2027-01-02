@@ -1,0 +1,7 @@
+year,market,scheduled,quoted,pushes,used,missing,schemas_checked,verified_issuance
+2023,ML,1400,301,0,301,1099,3,0
+2024,ML,1400,0,0,0,1400,,0
+2023,PL,1400,300,0,300,1100,3,0
+2024,PL,1400,0,0,0,1400,,0
+2023,OU,1400,301,14,287,1099,3,0
+2024,OU,1400,0,0,0,1400,,0

@@ -1,0 +1,5 @@
+v3,day0,games,early_n,later_n,season,early,later,change,pattern,weeks,early_weeks,later_weeks,shared_weeks,early_fragile,later_fragile
+OffsetLinear,Day0_short,1312,314,998,-0.00173595801,-0.0009775781529,-0.001974566502,-0.000996988349,False,28,8,21,1,True,False
+OffsetLinear,Day0_expanded,1312,314,998,-0.001584303524,-0.0005135898675,-0.001921181368,-0.001407591501,False,28,8,21,1,True,False
+SegmentChampion,Day0_short,1312,314,998,0.001031721652,0.0003351278643,0.001250890438,0.0009157625742,False,28,8,21,1,True,False
+SegmentChampion,Day0_expanded,1312,314,998,0.001183376137,0.0007991161497,0.001304275572,0.0005051594223,False,28,8,21,1,True,False

@@ -1,0 +1,8 @@
+# Audit the training years in the saved NHL model
+
+December 29, 2026. Extend the [serialized model audit](2026-12-29-nhl-champion-binary.md). Consult the [Gambling historical training chats](2026-12-29-nhl-original-training-sources.md) and check newly available evidence for the distinct October 7 v0.1 rules and dated forecast and quote pairs before proceeding.
+
+1. Identify what the 2021–25 keys in the stored base models mean. Pin archives, training drivers, raw schedule, cleaned table, feature specs and training ledgers. Inspect the model as data. Do not execute serialized code. Verify the fitting cutoff for each key and whether forecasts for the held-out year used data or fitted transformations from that year.
+2. Compare stored feature order, sample counts and training-only transformations with reproducible earlier-season rows where available. Distinguish regular season and postseason, original development, model selection, inspected holdout and later refits. Record exact exclusions, missing features, weights, residual fitting method and unsupported dependencies. Never assume an unavailable year was complete.
+3. Establish whether the model used for the Week 8 historical comparison is the same saved release and which prior fits were actually used. Separate matching labels, metadata, binary identity and contemporaneous delivery. No new probabilities, grading, application changes, selection, portfolio calculations or economic claims. A future outcome-based comparison needs its own design.
+4. Keep the October 7 replay and dependent discovery blocked. Do not relabel the six-track registry. Continue the January 17 watch, keep outcomes sealed, and publish only verified research to PR #80.

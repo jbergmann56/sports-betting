@@ -1,0 +1,19 @@
+year,stage,track,fit_through,schema_selected,all_rows,archived_rows
+2023,Schema selection,ML_outcome,2022,2023,1400,21
+2023,Schema selection,ML_price,2022,2023,301,2
+2023,Schema selection,PL_outcome,2022,2023,1400,21
+2023,Schema selection,PL_price,2022,2023,300,2
+2023,Schema selection,OU_outcome,2022,2023,1400,21
+2023,Schema selection,OU_price,2022,2023,301,2
+2024,Forward validation,ML_outcome,2023,2023,1400,93
+2024,Forward validation,ML_price,2023,2023,0,0
+2024,Forward validation,PL_outcome,2023,2023,1400,93
+2024,Forward validation,PL_price,2023,2023,0,0
+2024,Forward validation,OU_outcome,2023,2023,1400,93
+2024,Forward validation,OU_price,2023,2023,0,0
+2025,2025 final test,ML_outcome,2024,2023,1398,104
+2025,2025 final test,ML_price,2024,2023,37,0
+2025,2025 final test,PL_outcome,2024,2023,1398,104
+2025,2025 final test,PL_price,2024,2023,12,0
+2025,2025 final test,OU_outcome,2024,2023,1398,104
+2025,2025 final test,OU_price,2024,2023,59,22

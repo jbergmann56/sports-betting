@@ -1,0 +1,14 @@
+# Hockey-wide endpoint recovers two more complete NHL slates
+
+Base 21a5dd1e36f8e7c96a5e83d965ad638986827429. Search the exact hockey-wide URL and query parameters recovered for April 14 in each target season, September 1 through June 30. The successful Wayback CDX responses returned zero matching captures for 2022–23, one for 2023–24 and two for 2024–25, including the previously verified April 14 edition. The two additional editions each cover the entire official NHL slate for their league date.
+
+| League date | Pregame capture UTC | Games | Verified sides | Raw SHA-256 |
+|---|---|---:|---:|---|
+| 2024-01-10 | 03:18:43 | 3 | 18 | 586446dc830f6f1e51efaa07fefbf7068f52b1c80c404e74d24fdd82efa853fe |
+| 2024-11-14 | 08:39:53 | 10 | 60 | 908a782498a11f7e89da47479ed5f49c8d69fc49fd08a6dd8d4c0d04d002f8be |
+
+[January capture](https://web.archive.org/web/20240110031843id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey?marketFilterId=def&preMatchOnly=true&eventsLimit=50&lang=en) and [November capture](https://web.archive.org/web/20241114083953id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey?marketFilterId=def&preMatchOnly=true&eventsLimit=50&lang=en). Both retained gzip bodies reproduce their CDX digests before decompression. The full response, distinct December 22 retrieval timestamps, exact replay URLs and three index receipts are in private Gambling/outputs/NHL_HOCKEY_EXACT_20261222T051321Z. The [78-side supplemental ledger](../reproduction/nhl-2026-12-04/jan10_nov14_2024_bovada_sides.csv) includes those capture identities, original prices, lines and bookmaker event, market, outcome and price IDs. Ledger SHA-256 f0923db9dfa796fd7cf227525a09bc6a647482eccf45c40c3420d79c491792e1 (LF).
+
+All 13 games are distinct from the 205 already recovered. With this supplement there are 218 games with complete ML/PL/OU boards and 30 complete league dates out of 678. Complete dates now cover 168 games. Both dates previously had zero selected games, so the 119 outstanding targets on partial dates are unaffected. The archive search was exact-URL only; other URL variants and sources remain possible. No forecast, outcome, calibration statistic or holdout was used for selection. The original frozen registry and contemporaneous model records remain outstanding.
+
+Verification matched each matchup, UTC start and signed side to the official schedule and original open Game Lines contract. Each capture predates the first scheduled league start on the date and each book event start. Replay the supplement with wayback_v4_verify_raw.verify(private_directory, csv.DictReader(ledger_stream)); result (2 bodies, 2 gzip bodies, 78 verified sides). All 34 NHL research tests passed using python -m unittest discover -s scripts/research -p "test_nhl*.py" -q.

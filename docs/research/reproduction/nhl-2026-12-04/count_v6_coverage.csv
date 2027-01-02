@@ -1,0 +1,5 @@
+season_end,first,last,role,games,postseason,imputed_games,observed,hybrid,inferred,seasonal_candidate,candidate_inferred
+2022,2021-10-12,2022-06-26,development,1401,89,23,1348,53,0,0,0
+2023,2022-10-07,2023-06-13,development,1400,88,19,301,0,1099,1311,1010
+2024,2023-10-10,2024-06-24,development,1400,88,19,13,0,1387,1310,1297
+2025,2024-10-04,2025-06-17,holdout_2025,1398,86,20,58,0,1340,0,0

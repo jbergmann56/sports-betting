@@ -1,0 +1,8 @@
+# Reconcile early V11 result imports and historical quote evidence
+
+December 29, 2026 · [V15 feature audit](2026-12-29-nhl-v11-features.md). Historical provenance only. Keep the original scouting and frozen phases separate.
+
+- Consult the [original research conversations](2026-12-29-nhl-original-training-sources.md), including Gambling. Check the 12 non-native result source hashes underlying V11's 384 staging and 79 user-supplied rows. Look for exact bytes in NHL packages, local exports, the connected file library and dated delivery references. Distinguish a raw-file match from a re-encoded copy or a result-only agreement. Do not infer a clock from a filename.
+- Compare the last 5 and 10 games per team in the transfer-selected runs with archived source receipts. Reconcile date, period, both team identities, goals and source availability. Count unique games separately from repeated window positions. Preserve uncertified results and original input flags. No information from the sealed study.
+- Review the corresponding historical individual quote artifacts for true book event, market, side and response identity with separate observation and receipt times. Keep later or differently sourced prices separate. Recheck the outstanding early workbook revisions when available, preserving the restricted columns. Verify all changes by hash. Do not modify SQLite, infer missing probabilities, use prices as wagers or assign a later quote to an earlier board.
+- If an original dispatcher or new historical pricing source surfaces, preserve its chain of evidence and compare against the outstanding v0.1 requirements without commencing replay or dependent discovery. No new outcome selection, tests of return, tier, sizing, authorization or production change.

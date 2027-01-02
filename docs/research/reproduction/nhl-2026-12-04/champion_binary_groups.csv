@@ -1,0 +1,157 @@
+track,schema,level,segment,n,years,below_threshold,csv_shift_abs_error,shrinkage_abs_error
+ML_outcome,1,1,Playoffs,349,4,0,1.9346226010075185e-12,0.0
+ML_outcome,1,1,Week 8+ regular,3150,4,0,8.990204414249803e-14,8.673617379884035e-19
+ML_outcome,1,1,Weeks 1-7,1654,4,0,2.447009608830264e-13,8.673617379884035e-19
+ML_outcome,1,2,Playoffs | Home stronger,99,4,0,4.612846563056827e-13,8.673617379884035e-19
+ML_outcome,1,2,Playoffs | Home weaker,83,4,0,2.7000970903579002e-12,3.469446951953614e-18
+ML_outcome,1,2,Playoffs | Near equal,167,4,0,9.958076030436303e-13,0.0
+ML_outcome,1,2,Week 8+ regular | Home stronger,1231,4,0,4.4653863939814187e-13,0.0
+ML_outcome,1,2,Week 8+ regular | Home weaker,1252,4,0,3.836340967122709e-13,1.734723475976807e-18
+ML_outcome,1,2,Week 8+ regular | Near equal,667,4,0,4.298935339652754e-13,0.0
+ML_outcome,1,2,Weeks 1-7 | Home stronger,593,4,0,3.2934419080810073e-13,0.0
+ML_outcome,1,2,Weeks 1-7 | Home weaker,621,4,0,4.409637585633952e-12,1.734723475976807e-18
+ML_outcome,1,2,Weeks 1-7 | Near equal,440,4,0,3.4641074730945576e-12,3.469446951953614e-18
+ML_outcome,1,3,Playoffs | Home stronger | 0.5-<1,28,3,1,3.682373850288911e-12,0.0
+ML_outcome,1,3,Playoffs | Home stronger | <0.5,58,4,0,5.203094899375316e-13,1.734723475976807e-18
+ML_outcome,1,3,Playoffs | Home stronger | >=1,13,4,1,1.5239198791761055e-13,1.734723475976807e-18
+ML_outcome,1,3,Playoffs | Home weaker | 0.5-<1,23,3,1,4.5078697719080907e-13,1.734723475976807e-18
+ML_outcome,1,3,Playoffs | Home weaker | <0.5,49,4,1,2.527644760164094e-12,0.0
+ML_outcome,1,3,Playoffs | Home weaker | >=1,11,4,1,2.8704469356988227e-12,0.0
+ML_outcome,1,3,Playoffs | Near equal | <0.5,167,4,0,3.816197358119666e-12,3.469446951953614e-18
+ML_outcome,1,3,Week 8+ regular | Home stronger | 0.5-<1,489,4,0,1.0753620216519266e-12,0.0
+ML_outcome,1,3,Week 8+ regular | Home stronger | <0.5,293,4,0,4.5344977772643347e-13,3.469446951953614e-18
+ML_outcome,1,3,Week 8+ regular | Home stronger | >=1,449,4,0,2.470130003318083e-12,0.0
+ML_outcome,1,3,Week 8+ regular | Home weaker | 0.5-<1,481,4,0,4.340538345415368e-13,0.0
+ML_outcome,1,3,Week 8+ regular | Home weaker | <0.5,314,4,0,2.302290302846899e-12,0.0
+ML_outcome,1,3,Week 8+ regular | Home weaker | >=1,457,4,0,4.2268098743303284e-13,0.0
+ML_outcome,1,3,Week 8+ regular | Near equal | <0.5,667,4,0,4.860261498818019e-15,0.0
+ML_outcome,1,3,Weeks 1-7 | Home stronger | 0.5-<1,248,4,0,2.9385834043882397e-12,0.0
+ML_outcome,1,3,Weeks 1-7 | Home stronger | <0.5,151,4,0,2.79823386684086e-12,6.938893903907228e-18
+ML_outcome,1,3,Weeks 1-7 | Home stronger | >=1,194,4,0,4.594699620774634e-12,6.938893903907228e-18
+ML_outcome,1,3,Weeks 1-7 | Home weaker | 0.5-<1,242,4,0,3.7998632018698686e-12,0.0
+ML_outcome,1,3,Weeks 1-7 | Home weaker | <0.5,170,4,0,4.875232162415699e-12,0.0
+ML_outcome,1,3,Weeks 1-7 | Home weaker | >=1,209,4,0,1.4919315782790932e-12,6.938893903907228e-18
+ML_outcome,1,3,Weeks 1-7 | Near equal | <0.5,440,4,0,2.3936269633040297e-12,3.469446951953614e-18
+ML_price,0,1,Playoffs,171,2,0,1.6719368944873025e-12,0.0
+ML_price,0,1,Week 8+ regular,1189,3,0,6.319857831504905e-14,8.673617379884035e-19
+ML_price,0,1,Weeks 1-7,1284,3,0,3.364444139952738e-13,0.0
+ML_price,0,2,Playoffs | Home favorite,116,2,0,4.1161865582672874e-12,0.0
+ML_price,0,2,Playoffs | Home underdog,55,2,0,2.488682870893655e-12,3.469446951953614e-18
+ML_price,0,2,Week 8+ regular | Home favorite,735,3,0,3.002879195301844e-12,0.0
+ML_price,0,2,Week 8+ regular | Home underdog,454,3,0,3.4466249299036633e-12,6.938893903907228e-18
+ML_price,0,2,Weeks 1-7 | Home favorite,791,3,0,3.3496712348313196e-12,0.0
+ML_price,0,2,Weeks 1-7 | Home underdog,493,3,0,3.062706338541332e-13,0.0
+ML_price,0,3,Playoffs | Home favorite | Favorite -100 to -149,53,2,0,1.6363646548889221e-12,6.938893903907228e-18
+ML_price,0,3,Playoffs | Home favorite | Favorite -150 to -249,56,2,0,3.767156725453802e-12,0.0
+ML_price,0,3,Playoffs | Home favorite | Favorite -250 or shorter,7,2,1,5.988230744602419e-13,0.0
+ML_price,0,3,Playoffs | Home underdog | Dog +100-149,38,2,1,2.918984498556654e-13,0.0
+ML_price,0,3,Playoffs | Home underdog | Dog +150-249,12,2,1,4.9227739939983195e-12,3.469446951953614e-18
+ML_price,0,3,Playoffs | Home underdog | Favorite -100 to -149,5,2,1,2.1963125762525237e-12,6.938893903907228e-18
+ML_price,0,3,Week 8+ regular | Home favorite | Favorite -100 to -149,261,3,0,1.2239948637970954e-12,0.0
+ML_price,0,3,Week 8+ regular | Home favorite | Favorite -150 to -249,305,3,0,3.676323134804704e-12,0.0
+ML_price,0,3,Week 8+ regular | Home favorite | Favorite -250 or shorter,169,3,0,1.456408778299778e-13,8.673617379884035e-19
+ML_price,0,3,Week 8+ regular | Home underdog | Dog +100-149,239,3,0,3.969470585563073e-12,6.938893903907228e-18
+ML_price,0,3,Week 8+ regular | Home underdog | Dog +150-249,168,2,0,3.093525435815536e-12,0.0
+ML_price,0,3,Week 8+ regular | Home underdog | Dog +250-399,21,2,1,3.316492913629787e-12,0.0
+ML_price,0,3,Week 8+ regular | Home underdog | Favorite -100 to -149,26,2,1,2.55786364311561e-12,0.0
+ML_price,0,3,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,3,0,4.9583809280662194e-12,0.0
+ML_price,0,3,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,3,0,1.2540836424879132e-12,3.469446951953614e-18
+ML_price,0,3,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,3,0,4.1963654773269354e-12,3.469446951953614e-18
+ML_price,0,3,Weeks 1-7 | Home underdog | Dog +100-149,312,3,0,2.0386470289679437e-14,0.0
+ML_price,0,3,Weeks 1-7 | Home underdog | Dog +150-249,136,3,0,4.6737041320410455e-12,1.734723475976807e-18
+ML_price,0,3,Weeks 1-7 | Home underdog | Dog +250-399,11,2,1,1.7556373022031835e-12,3.469446951953614e-18
+ML_price,0,3,Weeks 1-7 | Home underdog | Dog +400+,1,1,1,8.5416049233622e-14,0.0
+ML_price,0,3,Weeks 1-7 | Home underdog | Favorite -100 to -149,33,3,1,1.609302968663684e-12,3.469446951953614e-18
+OU_outcome,0,1,Playoffs,349,4,0,1.4145871973791913e-12,6.938893903907228e-18
+OU_outcome,0,1,Week 8+ regular,3150,4,0,1.6843262895527289e-12,0.0
+OU_outcome,0,1,Weeks 1-7,1654,4,0,1.176832069293976e-13,8.673617379884035e-19
+OU_outcome,0,2,Playoffs | -0.5 to <0.5,113,2,0,3.308662371859228e-12,1.734723475976807e-18
+OU_outcome,0,2,Playoffs | -1 to <-0.5,102,4,0,1.5710870104879149e-12,0.0
+OU_outcome,0,2,Playoffs | <-1,134,2,0,2.354408334959146e-12,0.0
+OU_outcome,0,2,Week 8+ regular | -0.5 to <0.5,1972,4,0,1.8477788743531676e-12,0.0
+OU_outcome,0,2,Week 8+ regular | -1 to <-0.5,951,4,0,3.952140004148674e-11,1.3877787807814457e-17
+OU_outcome,0,2,Week 8+ regular | 0.5 to <1,10,2,1,3.646414767355388e-13,3.686287386450715e-18
+OU_outcome,0,2,Week 8+ regular | <-1,217,1,0,2.013519906363115e-11,2.7755575615628914e-17
+OU_outcome,0,2,Weeks 1-7 | -0.5 to <0.5,1318,4,0,1.2084968442627186e-12,0.0
+OU_outcome,0,2,Weeks 1-7 | -1 to <-0.5,332,3,0,2.0255932348112182e-12,1.734723475976807e-18
+OU_outcome,0,2,Weeks 1-7 | <-1,4,1,1,1.3007216831395496e-13,4.336808689942018e-19
+OU_price,0,1,Playoffs,85,1,0,1.7353722625568224e-12,0.0
+OU_price,0,1,Week 8+ regular,894,2,0,1.6742787711798712e-12,0.0
+OU_price,0,1,Weeks 1-7,591,2,0,2.0544503598340924e-13,0.0
+OU_price,0,2,Playoffs | -0.5 to <0.5,24,1,1,3.434467987784018e-12,3.469446951953614e-18
+OU_price,0,2,Playoffs | -1 to <-0.5,13,1,1,1.15318865567815e-12,0.0
+OU_price,0,2,Playoffs | 0.5 to <1,1,1,1,1.6200825403434038e-12,0.0
+OU_price,0,2,Playoffs | <-1,47,1,1,6.039266309265656e-13,0.0
+OU_price,0,2,Week 8+ regular | -0.5 to <0.5,580,2,0,9.26196619399633e-13,6.938893903907228e-18
+OU_price,0,2,Week 8+ regular | -1 to <-0.5,253,1,0,2.4735977155465605e-12,0.0
+OU_price,0,2,Week 8+ regular | 0.5 to <1,2,1,1,3.4863154030340127e-12,6.938893903907228e-18
+OU_price,0,2,Week 8+ regular | <-1,59,1,0,2.1352364321103323e-13,0.0
+OU_price,0,2,Weeks 1-7 | -0.5 to <0.5,558,2,0,2.16741208314275e-12,0.0
+OU_price,0,2,Weeks 1-7 | -1 to <-0.5,21,2,1,2.3049270825303836e-13,0.0
+OU_price,0,2,Weeks 1-7 | 0.5 to <1,11,2,1,3.218536548388329e-13,0.0
+OU_price,0,2,Weeks 1-7 | <-1,1,1,1,4.043809558040845e-13,8.673617379884035e-19
+OU_price,0,3,Playoffs | -0.5 to <0.5 | <=5.5,24,1,1,1.4285621297016604e-12,6.938893903907228e-18
+OU_price,0,3,Playoffs | -1 to <-0.5 | 6-6.5,12,1,1,3.9686101627189885e-12,6.938893903907228e-18
+OU_price,0,3,Playoffs | -1 to <-0.5 | <=5.5,1,1,1,4.940291231658733e-12,0.0
+OU_price,0,3,Playoffs | 0.5 to <1 | <=5.5,1,1,1,2.5534713232744366e-12,6.938893903907228e-18
+OU_price,0,3,Playoffs | <-1 | 6-6.5,43,1,1,2.1117552151395103e-12,0.0
+OU_price,0,3,Playoffs | <-1 | >=7,4,1,1,2.903791790354049e-12,3.469446951953614e-18
+OU_price,0,3,Week 8+ regular | -0.5 to <0.5 | 6-6.5,288,2,0,3.244612911679212e-12,0.0
+OU_price,0,3,Week 8+ regular | -0.5 to <0.5 | <=5.5,292,1,0,1.7438134269909256e-12,6.938893903907228e-18
+OU_price,0,3,Week 8+ regular | -1 to <-0.5 | 6-6.5,253,1,0,3.379928281699307e-12,0.0
+OU_price,0,3,Week 8+ regular | 0.5 to <1 | <=5.5,2,1,1,2.776397167725264e-12,6.938893903907228e-18
+OU_price,0,3,Week 8+ regular | <-1 | 6-6.5,45,1,1,4.757812199773781e-12,0.0
+OU_price,0,3,Week 8+ regular | <-1 | >=7,14,1,1,2.5516741497533246e-12,0.0
+OU_price,0,3,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,2,0,6.147339581819011e-13,0.0
+OU_price,0,3,Weeks 1-7 | -0.5 to <0.5 | <=5.5,197,1,0,1.8093564840837573e-12,1.734723475976807e-18
+OU_price,0,3,Weeks 1-7 | -0.5 to <0.5 | >=7,1,1,1,3.945309356989668e-12,0.0
+OU_price,0,3,Weeks 1-7 | -1 to <-0.5 | 6-6.5,19,1,1,2.834378565186313e-12,6.938893903907228e-18
+OU_price,0,3,Weeks 1-7 | -1 to <-0.5 | >=7,2,1,1,1.9679813334505525e-12,0.0
+OU_price,0,3,Weeks 1-7 | 0.5 to <1 | 6-6.5,4,1,1,4.50909448668213e-12,0.0
+OU_price,0,3,Weeks 1-7 | 0.5 to <1 | <=5.5,7,2,1,2.994521297594588e-12,1.3877787807814457e-17
+OU_price,0,3,Weeks 1-7 | <-1 | >=7,1,1,1,1.4678189219630156e-13,4.336808689942018e-19
+PL_outcome,0,1,Playoffs,349,4,0,3.431838146994437e-12,1.734723475976807e-18
+PL_outcome,0,1,Week 8+ regular,3150,4,0,2.94348573293135e-12,6.938893903907228e-18
+PL_outcome,0,1,Weeks 1-7,1654,4,0,4.267537712099312e-12,0.0
+PL_outcome,0,2,Playoffs | -0.5 to <0.5,5,2,1,1.6952064751940554e-13,0.0
+PL_outcome,0,2,Playoffs | -1 to <-0.5,56,4,0,1.5309351009129557e-12,3.469446951953614e-18
+PL_outcome,0,2,Playoffs | <-1,288,4,0,1.0891461343920383e-14,4.336808689942018e-19
+PL_outcome,0,2,Week 8+ regular | -0.5 to <0.5,474,4,0,4.077169157845617e-12,6.938893903907228e-18
+PL_outcome,0,2,Week 8+ regular | -1 to <-0.5,640,4,0,1.853274478325062e-12,0.0
+PL_outcome,0,2,Week 8+ regular | 0.5 to <1,24,3,1,1.0861173072029828e-12,6.938893903907228e-18
+PL_outcome,0,2,Week 8+ regular | <-1,2011,4,0,1.873022570375582e-12,3.469446951953614e-18
+PL_outcome,0,2,Week 8+ regular | >=1,1,1,1,1.1206313654810174e-13,0.0
+PL_outcome,0,2,Weeks 1-7 | -0.5 to <0.5,250,4,0,9.843709181112104e-12,0.0
+PL_outcome,0,2,Weeks 1-7 | -1 to <-0.5,414,4,0,3.713439278296704e-12,6.938893903907228e-18
+PL_outcome,0,2,Weeks 1-7 | 0.5 to <1,19,4,1,3.6884245657731185e-12,0.0
+PL_outcome,0,2,Weeks 1-7 | <-1,967,4,0,9.082734564458406e-13,0.0
+PL_outcome,0,2,Weeks 1-7 | >=1,4,2,1,3.5944164311629834e-12,6.938893903907228e-18
+PL_price,0,1,Playoffs,171,2,0,2.344013871891093e-12,6.938893903907228e-18
+PL_price,0,1,Week 8+ regular,1186,3,0,1.8842956708842173e-13,0.0
+PL_price,0,1,Weeks 1-7,1284,3,0,3.1053111471113226e-13,0.0
+PL_price,0,2,Playoffs | Home favorite,114,2,0,2.0866225414195583e-12,0.0
+PL_price,0,2,Playoffs | Home underdog,57,2,0,4.957943777750273e-12,0.0
+PL_price,0,2,Week 8+ regular | Home favorite,724,3,0,3.951760793596826e-13,0.0
+PL_price,0,2,Week 8+ regular | Home underdog,462,3,0,1.1736434307046961e-14,0.0
+PL_price,0,2,Weeks 1-7 | Home favorite,781,3,0,3.0409962742394825e-13,0.0
+PL_price,0,2,Weeks 1-7 | Home underdog,503,3,0,4.190644359303164e-12,1.734723475976807e-18
+PL_price,0,3,Playoffs | Home favorite | -1 to <-0.5,16,2,1,5.262179580967086e-13,6.938893903907228e-18
+PL_price,0,3,Playoffs | Home favorite | <-1,98,2,0,2.3267082704947484e-12,1.3877787807814457e-17
+PL_price,0,3,Playoffs | Home underdog | -0.5 to <0.5,3,1,1,1.9135873441378237e-12,0.0
+PL_price,0,3,Playoffs | Home underdog | 0.5 to <1,17,2,1,4.744489523478279e-12,0.0
+PL_price,0,3,Playoffs | Home underdog | >=1,37,2,1,2.019190370461388e-12,0.0
+PL_price,0,3,Week 8+ regular | Home favorite | -0.5 to <0.5,188,3,0,6.233208393879863e-13,0.0
+PL_price,0,3,Week 8+ regular | Home favorite | -1 to <-0.5,245,2,0,3.2990971066126917e-12,1.734723475976807e-18
+PL_price,0,3,Week 8+ regular | Home favorite | 0.5 to <1,6,1,1,2.7292682003299262e-12,0.0
+PL_price,0,3,Week 8+ regular | Home favorite | <-1,285,3,0,3.5695838646043754e-13,8.673617379884035e-19
+PL_price,0,3,Week 8+ regular | Home underdog | -0.5 to <0.5,60,2,0,1.7250957606851358e-13,4.336808689942018e-19
+PL_price,0,3,Week 8+ regular | Home underdog | 0.5 to <1,128,3,0,2.0271458123222175e-12,3.469446951953614e-18
+PL_price,0,3,Week 8+ regular | Home underdog | >=1,274,3,0,1.8939919077531897e-12,3.469446951953614e-18
+PL_price,0,3,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,3,0,7.316369732279782e-13,0.0
+PL_price,0,3,Weeks 1-7 | Home favorite | -1 to <-0.5,291,3,0,1.0014124945945113e-13,8.673617379884035e-19
+PL_price,0,3,Weeks 1-7 | Home favorite | 0.5 to <1,12,3,1,3.6240038747692438e-12,3.469446951953614e-18
+PL_price,0,3,Weeks 1-7 | Home favorite | <-1,289,3,0,6.009212225044358e-14,0.0
+PL_price,0,3,Weeks 1-7 | Home favorite | >=1,1,1,1,3.7620982717978535e-12,0.0
+PL_price,0,3,Weeks 1-7 | Home underdog | -0.5 to <0.5,26,3,1,1.8465090567687525e-13,0.0
+PL_price,0,3,Weeks 1-7 | Home underdog | 0.5 to <1,86,3,0,1.717671144207955e-12,0.0
+PL_price,0,3,Weeks 1-7 | Home underdog | >=1,391,3,0,9.487913926742308e-13,1.734723475976807e-18

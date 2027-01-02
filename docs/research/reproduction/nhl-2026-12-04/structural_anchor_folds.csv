@@ -1,0 +1,6 @@
+year,fit_games,prior_games,calibration_games,games,fields,max_error,worst_field
+2021,1200,1200,0,952,39,4.999014535655988e-10,raw_total_goals_forecast
+2022,2152,952,952,1401,39,4.998810254619457e-10,total_forecast
+2023,3553,1401,2353,1400,39,4.998472746819971e-10,raw_total_goals_forecast
+2024,4953,1400,3753,1400,39,4.998710334547241e-10,prior_strength_diff
+2025,6353,1400,5153,1398,39,4.999372027469917e-10,strength_diff

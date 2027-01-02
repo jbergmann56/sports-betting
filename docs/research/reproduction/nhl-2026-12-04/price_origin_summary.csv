@@ -1,0 +1,13 @@
+market,cohort,removed,n,workbook,closing,sheet,captured,exact,ready,selected_exact,retained,supported,lost_groups,empty_groups,records,below50_records
+ML,original,WORKBOOK,2644,2063,581,27,22,4,4,4,581,21,10,0,37,6
+ML,original,CLOSING,2644,2063,581,27,22,4,4,4,2063,21,0,0,37,0
+ML,union_excluded,WORKBOOK,2614,2033,581,27,22,4,4,4,581,21,10,0,37,6
+ML,union_excluded,CLOSING,2614,2033,581,27,22,4,4,4,2033,21,0,0,37,0
+PL,original,WORKBOOK,2641,1980,661,29,22,6,6,6,661,21,9,0,12,3
+PL,original,CLOSING,2641,1980,661,29,22,6,6,6,1980,21,1,0,12,0
+PL,union_excluded,WORKBOOK,2619,1958,661,29,22,6,6,6,661,21,9,0,12,3
+PL,union_excluded,CLOSING,2619,1958,661,29,22,6,6,6,1958,21,1,0,12,0
+OU,original,WORKBOOK,1570,1570,0,27,21,5,5,5,0,12,12,12,59,59
+OU,original,CLOSING,1570,1570,0,27,21,5,5,5,1570,12,0,0,59,0
+OU,union_excluded,WORKBOOK,1543,1543,0,27,21,5,5,5,0,12,12,12,59,59
+OU,union_excluded,CLOSING,1543,1543,0,27,21,5,5,5,1543,12,0,0,59,0

@@ -1,0 +1,16 @@
+season,market,edition,observations,games,rollout_games,seasonal_games,NO_CONTROL,LINE_DIFFERS,BOTH_PRICES_DIFFER,ONE_PRICE_EQUAL,BOTH_PRICES_EQUAL
+2022-23,ML,selected,21,21,20,20,1,0,13,5,2
+2022-23,PL,selected,21,21,20,20,19,1,1,0,0
+2022-23,OU,selected,21,21,20,20,19,0,2,0,0
+2023-24,ML,selected,93,93,85,85,8,0,69,12,4
+2023-24,ML,earlier,4,4,4,4,0,0,4,0,0
+2023-24,PL,selected,93,93,85,85,93,0,0,0,0
+2023-24,PL,earlier,4,4,4,4,4,0,0,0,0
+2023-24,OU,selected,93,93,85,85,93,0,0,0,0
+2023-24,OU,earlier,4,4,4,4,4,0,0,0,0
+2024-25,ML,selected,104,104,99,0,5,0,80,15,4
+2024-25,ML,earlier,42,28,28,0,0,0,41,1,0
+2024-25,PL,selected,104,104,99,0,104,0,0,0,0
+2024-25,PL,earlier,42,28,28,0,42,0,0,0,0
+2024-25,OU,selected,104,104,99,0,82,3,9,0,10
+2024-25,OU,earlier,42,28,28,0,7,5,6,0,24

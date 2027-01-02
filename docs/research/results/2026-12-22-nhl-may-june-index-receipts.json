@@ -1,0 +1,62 @@
+[
+  {
+    "start": "20240501",
+    "end": "20240515",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey%2A&from=20240501&to=20240515&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "received": "2026-12-22T05:17:49.789125+00:00",
+    "http": "200",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "records": []
+  },
+  {
+    "start": "20240516",
+    "end": "20240531",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey%2A&from=20240516&to=20240531&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "received": "2026-12-22T05:17:48.456444+00:00",
+    "http": "200",
+    "exit": 0,
+    "sha256": "76b0208858fe496772194232ca17a42dc94ff0d4d16b4bd27c491b045fae81a7",
+    "records": [
+      [
+        "20240517012022",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&liveOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "BL4J3HPS2KSIBKCSXCI5MISJD4EM5ZFM"
+      ],
+      [
+        "20240517012022",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+        "200",
+        "ICR2SSPTIB3XIS6PJG6T5DUCBLNDCBFF"
+      ]
+    ]
+  },
+  {
+    "start": "20240601",
+    "end": "20240615",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey%2A&from=20240601&to=20240615&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "received": "2026-12-22T05:17:48.493000+00:00",
+    "http": "200",
+    "exit": 0,
+    "sha256": "0eea755dad45a84cf2e3e037fdc51422776b0388971ef7343af8f6291a67404c",
+    "records": [
+      [
+        "20240615001705",
+        "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl/florida-panthers-edmonton-oilers-202406152010?lang=en",
+        "200",
+        "BJBQIGDSYQRTHF25MJACMOZOVW4U7CQ6"
+      ]
+    ]
+  },
+  {
+    "start": "20240616",
+    "end": "20240630",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2Fcoupon%2Fevents%2FA%2Fdescription%2Fhockey%2A&from=20240616&to=20240630&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=1000",
+    "received": "2026-12-22T05:17:49.129499+00:00",
+    "http": "200",
+    "exit": 0,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "records": []
+  }
+]

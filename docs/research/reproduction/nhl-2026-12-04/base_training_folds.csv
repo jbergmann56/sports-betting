@@ -1,0 +1,6 @@
+key,role,fit_through,last_fit_date,first_target_date,fit_games,fit_regular,fit_postseason,ml_calibration_n,ml_calibration_parameter_gap,elapsed_week_switches,target_games,target_postseason,target_early,target_prior_missing,feature_checks,feature_max_abs,scaler_max_abs,winner_parameter_max_abs,including_target_mean_gap
+2021,seed,2020,2020-09-28,2021-01-13,1200,1082,118,0,,339,952,84,668,0,24752,4.99e-10,1.11e-16,1.11e-16,0.442379
+2022,discovery_history,2021,2021-07-07,2021-10-12,2152,1950,202,952,9.57e-11,10,1401,89,322,82,36426,4.97e-10,1.11e-16,1.39e-17,0.196799
+2023,selection,2022,2022-06-26,2022-10-07,3553,3262,291,2353,4.53e-11,21,1400,88,338,0,36400,4.99e-10,7.81e-18,8.67e-17,0.101989
+2024,validation_and_nomination,2023,2023-06-13,2023-10-10,4953,4574,379,3753,1.67e-11,0,1400,88,326,0,36400,5e-10,5.2e-18,1.04e-16,0.0570386
+2025,inspected_holdout,2024,2024-06-24,2024-10-04,6353,5886,467,5153,1.42e-11,0,1398,86,314,0,36348,5e-10,4.34e-18,1.39e-16,0.0363964

@@ -1,0 +1,13 @@
+track,scope,observations,games,full,small,absent,verified_issuance,replay
+ML_outcome,selected,90,90,90,0,0,0,BLOCKED
+ML_outcome,all_editions,124,90,90,0,0,0,BLOCKED
+ML_price,selected,0,0,0,0,0,0,BLOCKED
+ML_price,all_editions,0,0,0,0,0,0,BLOCKED
+OU_outcome,selected,27,27,27,0,0,0,BLOCKED
+OU_outcome,all_editions,41,28,28,0,0,0,BLOCKED
+OU_price,selected,4,4,4,0,0,0,BLOCKED
+OU_price,all_editions,20,12,11,1,0,0,BLOCKED
+PL_outcome,selected,54,54,53,1,0,0,BLOCKED
+PL_outcome,all_editions,75,56,55,1,0,0,BLOCKED
+PL_price,selected,0,0,0,0,0,0,BLOCKED
+PL_price,all_editions,0,0,0,0,0,0,BLOCKED

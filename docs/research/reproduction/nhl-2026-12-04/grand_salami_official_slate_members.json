@@ -1,0 +1,874 @@
+[
+  {
+    "date": "2022-05-17",
+    "url": "https://api-web.nhle.com/v1/schedule/2022-05-17",
+    "retrieved_utc": "2026-12-18T20:35:22.585875+00:00",
+    "response_sha256": "8885d35473627c1562cb50abf69a494423ee4a99a3c95c840ee027f8444e66c8",
+    "games": [
+      {
+        "game_id": 2021030211,
+        "game_time": "2022-05-17T23:00:00Z",
+        "away_team_abbr": "TBL",
+        "home_team_abbr": "FLA",
+        "game_date": "2022-05-17",
+        "game_type": "P",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2021030231,
+        "game_time": "2022-05-18T01:30:00Z",
+        "away_team_abbr": "STL",
+        "home_team_abbr": "COL",
+        "game_date": "2022-05-17",
+        "game_type": "P",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2023-11-28",
+    "url": "https://api-web.nhle.com/v1/schedule/2023-11-28",
+    "retrieved_utc": "2026-12-18T20:35:22.585875+00:00",
+    "response_sha256": "d9c0f532afd615dfd2e003c999693160bd0d932e5ee8bc0ca5687b9735140bc8",
+    "games": [
+      {
+        "game_id": 2023020327,
+        "game_time": "2023-11-29T00:00:00Z",
+        "away_team_abbr": "NYI",
+        "home_team_abbr": "NJD",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020329,
+        "game_time": "2023-11-29T00:00:00Z",
+        "away_team_abbr": "FLA",
+        "home_team_abbr": "TOR",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020328,
+        "game_time": "2023-11-29T00:30:00Z",
+        "away_team_abbr": "CAR",
+        "home_team_abbr": "PHI",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020330,
+        "game_time": "2023-11-29T01:00:00Z",
+        "away_team_abbr": "STL",
+        "home_team_abbr": "MIN",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020331,
+        "game_time": "2023-11-29T01:00:00Z",
+        "away_team_abbr": "PIT",
+        "home_team_abbr": "NSH",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020332,
+        "game_time": "2023-11-29T01:00:00Z",
+        "away_team_abbr": "DAL",
+        "home_team_abbr": "WPG",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020333,
+        "game_time": "2023-11-29T01:30:00Z",
+        "away_team_abbr": "SEA",
+        "home_team_abbr": "CHI",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020334,
+        "game_time": "2023-11-29T02:00:00Z",
+        "away_team_abbr": "TBL",
+        "home_team_abbr": "ARI",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020335,
+        "game_time": "2023-11-29T02:00:00Z",
+        "away_team_abbr": "VGK",
+        "home_team_abbr": "EDM",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020336,
+        "game_time": "2023-11-29T03:00:00Z",
+        "away_team_abbr": "ANA",
+        "home_team_abbr": "VAN",
+        "game_date": "2023-11-28",
+        "game_type": "R",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2023-12-07",
+    "url": "https://api-web.nhle.com/v1/schedule/2023-12-07",
+    "retrieved_utc": "2026-12-18T20:35:22.586874+00:00",
+    "response_sha256": "410486c96e8c695184025818d38f09a292d0cc25652c3ccd7c4743cd19a525be",
+    "games": [
+      {
+        "game_id": 2023020392,
+        "game_time": "2023-12-08T00:00:00Z",
+        "away_team_abbr": "BUF",
+        "home_team_abbr": "BOS",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020393,
+        "game_time": "2023-12-08T00:00:00Z",
+        "away_team_abbr": "SJS",
+        "home_team_abbr": "DET",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020394,
+        "game_time": "2023-12-08T00:00:00Z",
+        "away_team_abbr": "LAK",
+        "home_team_abbr": "MTL",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020395,
+        "game_time": "2023-12-08T00:00:00Z",
+        "away_team_abbr": "TOR",
+        "home_team_abbr": "OTT",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020397,
+        "game_time": "2023-12-08T00:30:00Z",
+        "away_team_abbr": "CBJ",
+        "home_team_abbr": "NYI",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020396,
+        "game_time": "2023-12-08T01:00:00Z",
+        "away_team_abbr": "DAL",
+        "home_team_abbr": "WSH",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020398,
+        "game_time": "2023-12-08T01:00:00Z",
+        "away_team_abbr": "TBL",
+        "home_team_abbr": "NSH",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020399,
+        "game_time": "2023-12-08T01:30:00Z",
+        "away_team_abbr": "ANA",
+        "home_team_abbr": "CHI",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020400,
+        "game_time": "2023-12-08T02:00:00Z",
+        "away_team_abbr": "PHI",
+        "home_team_abbr": "ARI",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020401,
+        "game_time": "2023-12-08T02:00:00Z",
+        "away_team_abbr": "CAR",
+        "home_team_abbr": "CGY",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020402,
+        "game_time": "2023-12-08T02:00:00Z",
+        "away_team_abbr": "WPG",
+        "home_team_abbr": "COL",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020404,
+        "game_time": "2023-12-08T03:00:00Z",
+        "away_team_abbr": "MIN",
+        "home_team_abbr": "VAN",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020403,
+        "game_time": "2023-12-08T03:30:00Z",
+        "away_team_abbr": "NJD",
+        "home_team_abbr": "SEA",
+        "game_date": "2023-12-07",
+        "game_type": "R",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2024-01-11",
+    "url": "https://api-web.nhle.com/v1/schedule/2024-01-11",
+    "retrieved_utc": "2026-12-18T20:35:23.024602+00:00",
+    "response_sha256": "18f8b2fd292765951293cbbc298542a33fb18b988d5189e03905bae405ac0600",
+    "games": [
+      {
+        "game_id": 2023020638,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "OTT",
+        "home_team_abbr": "BUF",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020639,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "ANA",
+        "home_team_abbr": "CAR",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020640,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "EDM",
+        "home_team_abbr": "DET",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020641,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "LAK",
+        "home_team_abbr": "FLA",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020642,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "SJS",
+        "home_team_abbr": "MTL",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020643,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "VAN",
+        "home_team_abbr": "PIT",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020644,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "NJD",
+        "home_team_abbr": "TBL",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020645,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "SEA",
+        "home_team_abbr": "WSH",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020646,
+        "game_time": "2024-01-12T00:00:00Z",
+        "away_team_abbr": "TOR",
+        "home_team_abbr": "NYI",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020647,
+        "game_time": "2024-01-12T01:00:00Z",
+        "away_team_abbr": "NYR",
+        "home_team_abbr": "STL",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020648,
+        "game_time": "2024-01-12T01:00:00Z",
+        "away_team_abbr": "CHI",
+        "home_team_abbr": "WPG",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020649,
+        "game_time": "2024-01-12T02:00:00Z",
+        "away_team_abbr": "CGY",
+        "home_team_abbr": "ARI",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020650,
+        "game_time": "2024-01-12T03:00:00Z",
+        "away_team_abbr": "BOS",
+        "home_team_abbr": "VGK",
+        "game_date": "2024-01-11",
+        "game_type": "R",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2024-01-16",
+    "url": "https://api-web.nhle.com/v1/schedule/2024-01-16",
+    "retrieved_utc": "2026-12-18T20:35:23.041832+00:00",
+    "response_sha256": "c5eb459dded7bbb3c94c98485e82533445daecb830587f18726549aaaa6c1b27",
+    "games": [
+      {
+        "game_id": 2023020681,
+        "game_time": "2024-01-17T00:00:00Z",
+        "away_team_abbr": "SEA",
+        "home_team_abbr": "NYR",
+        "game_date": "2024-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020682,
+        "game_time": "2024-01-17T00:00:00Z",
+        "away_team_abbr": "COL",
+        "home_team_abbr": "OTT",
+        "game_date": "2024-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020683,
+        "game_time": "2024-01-17T00:00:00Z",
+        "away_team_abbr": "ANA",
+        "home_team_abbr": "WSH",
+        "game_date": "2024-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020684,
+        "game_time": "2024-01-17T01:00:00Z",
+        "away_team_abbr": "LAK",
+        "home_team_abbr": "DAL",
+        "game_date": "2024-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020685,
+        "game_time": "2024-01-17T01:00:00Z",
+        "away_team_abbr": "NYI",
+        "home_team_abbr": "WPG",
+        "game_date": "2024-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020686,
+        "game_time": "2024-01-17T01:30:00Z",
+        "away_team_abbr": "SJS",
+        "home_team_abbr": "CHI",
+        "game_date": "2024-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020687,
+        "game_time": "2024-01-17T02:00:00Z",
+        "away_team_abbr": "ARI",
+        "home_team_abbr": "CGY",
+        "game_date": "2024-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023020688,
+        "game_time": "2024-01-17T02:00:00Z",
+        "away_team_abbr": "TOR",
+        "home_team_abbr": "EDM",
+        "game_date": "2024-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2024-04-25",
+    "url": "https://api-web.nhle.com/v1/schedule/2024-04-25",
+    "retrieved_utc": "2026-12-18T20:35:23.076523+00:00",
+    "response_sha256": "89dbee1ea3e1baa188f010f7596c7279be9129be2be2d00714cdb3da11af87c6",
+    "games": [
+      {
+        "game_id": 2023030113,
+        "game_time": "2024-04-25T23:00:00Z",
+        "away_team_abbr": "FLA",
+        "home_team_abbr": "TBL",
+        "game_date": "2024-04-25",
+        "game_type": "P",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2023030143,
+        "game_time": "2024-04-25T23:30:00Z",
+        "away_team_abbr": "CAR",
+        "home_team_abbr": "NYI",
+        "game_date": "2024-04-25",
+        "game_type": "P",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2024-10-09",
+    "url": "https://api-web.nhle.com/v1/schedule/2024-10-09",
+    "retrieved_utc": "2026-12-18T20:35:23.443646+00:00",
+    "response_sha256": "897cb7c5a8eda6d04cd27560948e577951af0ec0af55b08688b2f7b2fc8ebfad",
+    "games": [
+      {
+        "game_id": 2024020006,
+        "game_time": "2024-10-09T23:00:00Z",
+        "away_team_abbr": "TOR",
+        "home_team_abbr": "MTL",
+        "game_date": "2024-10-09",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020007,
+        "game_time": "2024-10-09T23:30:00Z",
+        "away_team_abbr": "NYR",
+        "home_team_abbr": "PIT",
+        "game_date": "2024-10-09",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020008,
+        "game_time": "2024-10-10T02:00:00Z",
+        "away_team_abbr": "WPG",
+        "home_team_abbr": "EDM",
+        "game_date": "2024-10-09",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020009,
+        "game_time": "2024-10-10T02:00:00Z",
+        "away_team_abbr": "CGY",
+        "home_team_abbr": "VAN",
+        "game_date": "2024-10-09",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020010,
+        "game_time": "2024-10-10T02:00:00Z",
+        "away_team_abbr": "COL",
+        "home_team_abbr": "VGK",
+        "game_date": "2024-10-09",
+        "game_type": "R",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2024-12-12",
+    "url": "https://api-web.nhle.com/v1/schedule/2024-12-12",
+    "retrieved_utc": "2026-12-18T20:35:23.480270+00:00",
+    "response_sha256": "d4646c1175a9e8999ff905886f20adee6aa85a1a2b899ad49e2550a3a98c4926",
+    "games": [
+      {
+        "game_id": 2024020459,
+        "game_time": "2024-12-13T00:00:00Z",
+        "away_team_abbr": "ANA",
+        "home_team_abbr": "TOR",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020460,
+        "game_time": "2024-12-13T00:00:00Z",
+        "away_team_abbr": "PIT",
+        "home_team_abbr": "MTL",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020461,
+        "game_time": "2024-12-13T00:00:00Z",
+        "away_team_abbr": "LAK",
+        "home_team_abbr": "NJD",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020462,
+        "game_time": "2024-12-13T00:00:00Z",
+        "away_team_abbr": "DET",
+        "home_team_abbr": "PHI",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020463,
+        "game_time": "2024-12-13T00:00:00Z",
+        "away_team_abbr": "WSH",
+        "home_team_abbr": "CBJ",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020464,
+        "game_time": "2024-12-13T00:30:00Z",
+        "away_team_abbr": "CHI",
+        "home_team_abbr": "NYI",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020465,
+        "game_time": "2024-12-13T01:00:00Z",
+        "away_team_abbr": "SJS",
+        "home_team_abbr": "STL",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020466,
+        "game_time": "2024-12-13T01:00:00Z",
+        "away_team_abbr": "NSH",
+        "home_team_abbr": "DAL",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020468,
+        "game_time": "2024-12-13T01:00:00Z",
+        "away_team_abbr": "VGK",
+        "home_team_abbr": "WPG",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020467,
+        "game_time": "2024-12-13T01:30:00Z",
+        "away_team_abbr": "EDM",
+        "home_team_abbr": "MIN",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020469,
+        "game_time": "2024-12-13T02:00:00Z",
+        "away_team_abbr": "UTA",
+        "home_team_abbr": "COL",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020470,
+        "game_time": "2024-12-13T02:00:00Z",
+        "away_team_abbr": "TBL",
+        "home_team_abbr": "CGY",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020471,
+        "game_time": "2024-12-13T03:00:00Z",
+        "away_team_abbr": "FLA",
+        "home_team_abbr": "VAN",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020472,
+        "game_time": "2024-12-13T03:00:00Z",
+        "away_team_abbr": "BOS",
+        "home_team_abbr": "SEA",
+        "game_date": "2024-12-12",
+        "game_type": "R",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2024-12-27",
+    "url": "https://api-web.nhle.com/v1/schedule/2024-12-27",
+    "retrieved_utc": "2026-12-18T20:35:23.519524+00:00",
+    "response_sha256": "a3d47ab3ac2ed3158340738a98b52710ab159487b64fcdd3c95bca14d6c1ca27",
+    "games": [
+      {
+        "game_id": 2024020558,
+        "game_time": "2024-12-28T00:00:00Z",
+        "away_team_abbr": "CHI",
+        "home_team_abbr": "BUF",
+        "game_date": "2024-12-27",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020559,
+        "game_time": "2024-12-28T00:00:00Z",
+        "away_team_abbr": "TOR",
+        "home_team_abbr": "DET",
+        "game_date": "2024-12-27",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020560,
+        "game_time": "2024-12-28T00:00:00Z",
+        "away_team_abbr": "CAR",
+        "home_team_abbr": "NJD",
+        "game_date": "2024-12-27",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020561,
+        "game_time": "2024-12-28T00:00:00Z",
+        "away_team_abbr": "BOS",
+        "home_team_abbr": "CBJ",
+        "game_date": "2024-12-27",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020562,
+        "game_time": "2024-12-28T01:00:00Z",
+        "away_team_abbr": "NSH",
+        "home_team_abbr": "STL",
+        "game_date": "2024-12-27",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020563,
+        "game_time": "2024-12-28T01:00:00Z",
+        "away_team_abbr": "MIN",
+        "home_team_abbr": "DAL",
+        "game_date": "2024-12-27",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020564,
+        "game_time": "2024-12-28T02:30:00Z",
+        "away_team_abbr": "COL",
+        "home_team_abbr": "UTA",
+        "game_date": "2024-12-27",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020565,
+        "game_time": "2024-12-28T03:30:00Z",
+        "away_team_abbr": "VGK",
+        "home_team_abbr": "SJS",
+        "game_date": "2024-12-27",
+        "game_type": "R",
+        "schedule_state": "OK"
+      }
+    ]
+  },
+  {
+    "date": "2025-01-16",
+    "url": "https://api-web.nhle.com/v1/schedule/2025-01-16",
+    "retrieved_utc": "2026-12-18T20:35:23.820108+00:00",
+    "response_sha256": "d826fccb1c1fc4bd76e5506291ad14e1b4b4ba767f1b6ae981af5778c3ccbf15",
+    "games": [
+      {
+        "game_id": 2024020707,
+        "game_time": "2025-01-17T00:00:00Z",
+        "away_team_abbr": "NJD",
+        "home_team_abbr": "TOR",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020708,
+        "game_time": "2025-01-17T00:00:00Z",
+        "away_team_abbr": "WSH",
+        "home_team_abbr": "OTT",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020709,
+        "game_time": "2025-01-17T00:00:00Z",
+        "away_team_abbr": "ANA",
+        "home_team_abbr": "TBL",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020710,
+        "game_time": "2025-01-17T00:00:00Z",
+        "away_team_abbr": "DET",
+        "home_team_abbr": "FLA",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020711,
+        "game_time": "2025-01-17T00:00:00Z",
+        "away_team_abbr": "SJS",
+        "home_team_abbr": "CBJ",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020712,
+        "game_time": "2025-01-17T00:30:00Z",
+        "away_team_abbr": "PHI",
+        "home_team_abbr": "NYI",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020713,
+        "game_time": "2025-01-17T01:00:00Z",
+        "away_team_abbr": "CGY",
+        "home_team_abbr": "STL",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020714,
+        "game_time": "2025-01-17T01:00:00Z",
+        "away_team_abbr": "CHI",
+        "home_team_abbr": "NSH",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020715,
+        "game_time": "2025-01-17T01:00:00Z",
+        "away_team_abbr": "MTL",
+        "home_team_abbr": "DAL",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020716,
+        "game_time": "2025-01-17T01:00:00Z",
+        "away_team_abbr": "SEA",
+        "home_team_abbr": "WPG",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020717,
+        "game_time": "2025-01-17T02:00:00Z",
+        "away_team_abbr": "NYR",
+        "home_team_abbr": "UTA",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020718,
+        "game_time": "2025-01-17T02:30:00Z",
+        "away_team_abbr": "EDM",
+        "home_team_abbr": "COL",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      },
+      {
+        "game_id": 2024020719,
+        "game_time": "2025-01-17T03:00:00Z",
+        "away_team_abbr": "LAK",
+        "home_team_abbr": "VAN",
+        "game_date": "2025-01-16",
+        "game_type": "R",
+        "schedule_state": "OK"
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+# Grand Salami margin distribution on 2024-25 regular dates, protocol v1
+
+December 29, 2026, 1:29 a.m. Central. Research only. The [November 14 replay](2026-12-22-nhl-nov14-margin-replay.md) recovered one displayed forecast. The [same-capture audit](2026-12-22-nhl-gs-v13-market-inputs.md) found only four post-training regular boards. This study evaluates the reconstructed V13 margin method across a full season using archived individual moneylines. The [earlier interval study](2026-12-20-nhl-gs-margin-interval-coverage.md) tested different structural forecasts. These dates have been examined in other studies. No untouched holdout claim.
+
+## Data and chronology
+
+Consult the [original source map](2026-12-29-nhl-original-training-sources.md). Pin NHL_DB_DAY0_MARKET_COMPLETE_AUTH_V13.csv SHA-256 ae2b264667e91ea1fc16e2b35ca9f840ff8624750cd6d84bc5f65ee10ae5df12. The preflight found 1,312 regular games on 178 dates in the season ending 2025 with ML eligibility set. Verify unique physical game, ordered teams, league date, official final including overtime and the recorded shootout goal, and complete scheduled membership independently. Check both prices, edition, source and stored away no-vig probability against archived inputs. Record conflicts and block affected dates. No partial slates or price replacement. Preserve one observation per league date including single-game dates. Report start-time and quote timing gaps separately. An input available near its own game may have been unknown at the first start of that date.
+
+## Frozen reconstruction and comparator
+
+Train once using the eligible regular games from seasons ending 2023 and 2024. Require 2,621 games in five bins of 489, 754, 684, 494 and 200. Use the stored away no-vig ML and right insertion at 0.35, 0.45, 0.55 and 0.65. Clip training away-minus-home margins to [-12,12]. Add 100 observations distributed as the pooled empirical histogram to each bin and normalize. For 2024-25 convolve the appropriate integer distributions under conditional independence and reverse the sign to home minus away. Comparator uses the pooled histogram for every game with the same slate size. No in-season refits or selection. Check probability mass, support, signs and additive means. Preserve untrimmed official outcomes.
+
+## Three paired tests
+
+- Primary distribution score is the sum over integer thresholds of squared differences between forecast CDF and the realized CDF, extending support to include the observation.
+- Three-way Brier is the sum of squared errors across home, tie and away. Report average predicted tie mass against actual frequency, and home and away frequencies. Ties here refer to recorded aggregate scores. Historical contract and void rules remain unverified.
+- Conditional home log loss uses home mass divided by decisive mass on realized non-ties only. Report omitted dates. Do not cap probabilities or ignore impossible outcomes. Flag nonfinite results and withhold inference if needed.
+
+For each loss report both means and the paired mean difference, reconstructed minus pooled, negative favoring reconstruction. Equal weight per eligible date. Cluster paired centered differences by Monday-start league calendar week. Use the sum of squared cluster sums times G/(G-1), divided by squared eligible date count, for the variance. Report two-sided t intervals at 95% with G-1 degrees of freedom and Holm-adjusted p-values over three tests, retaining unavailable tests as p=1 for adjustment only. Withhold inference below 12 weeks or at zero variance. Provide leave-one-week-out ranges for the primary score. No subgroup search. This evaluates the historical distribution under the stated independence assumption. It cannot establish timing, a direct Grand Salami market advantage, cash results, authorization, model promotion or sizing. No native outcomes, segment replay or application changes.

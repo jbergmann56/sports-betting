@@ -1,0 +1,433 @@
+market,scenario,game_id,group,archived,remaining,below50
+ML,conflict,2024020045,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020046,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020047,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020048,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020049,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020050,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020052,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020053,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020054,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,94,0
+ML,conflict,2024020055,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020056,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020057,Weeks 1-7 | Home underdog,493,491,0
+ML,conflict,2024020058,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020059,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020060,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020066,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020072,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020073,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,94,0
+ML,conflict,2024020074,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,94,0
+ML,conflict,2024020091,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020092,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020093,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020094,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020095,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020096,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,conflict,2024020097,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,conflict,2024020098,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020099,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020100,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,conflict,2024020101,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020102,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020103,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020104,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020105,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,347,0
+ML,conflict,2024020106,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,conflict,2024020107,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,conflict,2024020108,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,341,0
+ML,repeated,2024020045,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020046,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020047,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020048,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020049,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020050,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020052,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020053,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020054,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,98,0
+ML,repeated,2024020055,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020056,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020057,Weeks 1-7 | Home underdog,493,493,0
+ML,repeated,2024020058,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020059,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020060,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020066,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020072,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020073,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,98,0
+ML,repeated,2024020074,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,98,0
+ML,repeated,2024020091,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020092,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020093,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020094,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020095,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020096,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,repeated,2024020097,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,repeated,2024020098,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020099,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020100,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,repeated,2024020101,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020102,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020103,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020104,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020105,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,346,0
+ML,repeated,2024020106,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,repeated,2024020107,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,repeated,2024020108,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,343,0
+ML,nonexact,2024020045,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020046,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020047,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020048,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020049,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020050,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020052,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020053,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020054,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,97,0
+ML,nonexact,2024020055,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020056,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020057,Weeks 1-7 | Home underdog,493,493,0
+ML,nonexact,2024020058,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020059,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020060,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020066,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020072,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020073,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,97,0
+ML,nonexact,2024020074,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,97,0
+ML,nonexact,2024020091,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020092,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020093,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020094,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020095,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020096,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,nonexact,2024020097,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,nonexact,2024020098,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020099,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020100,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,nonexact,2024020101,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020102,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020103,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020104,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020105,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,350,0
+ML,nonexact,2024020106,Weeks 1-7 | Home underdog | Dog +100-149,312,312,0
+ML,nonexact,2024020107,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,nonexact,2024020108,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,342,0
+ML,union,2024020045,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020046,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020047,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020048,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020049,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020050,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020052,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020053,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020054,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,93,0
+ML,union,2024020055,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020056,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020057,Weeks 1-7 | Home underdog,493,491,0
+ML,union,2024020058,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020059,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020060,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020066,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020072,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020073,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,93,0
+ML,union,2024020074,Weeks 1-7 | Home favorite | Favorite -250 or shorter,98,93,0
+ML,union,2024020091,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020092,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020093,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020094,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020095,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020096,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,union,2024020097,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,union,2024020098,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020099,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020100,Weeks 1-7 | Home underdog | Dog +150-249,136,136,0
+ML,union,2024020101,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020102,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020103,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020104,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020105,Weeks 1-7 | Home favorite | Favorite -150 to -249,350,343,0
+ML,union,2024020106,Weeks 1-7 | Home underdog | Dog +100-149,312,311,0
+ML,union,2024020107,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+ML,union,2024020108,Weeks 1-7 | Home favorite | Favorite -100 to -149,343,340,0
+PL,conflict,2024020045,Weeks 1-7 | Home favorite | -1 to <-0.5,291,291,0
+PL,conflict,2024020046,Weeks 1-7 | Home underdog | >=1,391,391,0
+PL,conflict,2024020047,Weeks 1-7 | Home favorite | -1 to <-0.5,291,291,0
+PL,conflict,2024020048,Weeks 1-7 | Home favorite | <-1,289,286,0
+PL,conflict,2024020049,Weeks 1-7 | Home underdog | >=1,391,391,0
+PL,conflict,2024020050,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,185,0
+PL,conflict,2024020052,Weeks 1-7 | Home underdog | >=1,391,391,0
+PL,conflict,2024020053,Weeks 1-7 | Home favorite | -1 to <-0.5,291,291,0
+PL,conflict,2024020054,Weeks 1-7 | Home favorite,781,775,0
+PL,conflict,2024020055,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,185,0
+PL,conflict,2024020056,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,185,0
+PL,conflict,2024020108,Weeks 1-7 | Home favorite | <-1,289,286,0
+PL,repeated,2024020045,Weeks 1-7 | Home favorite | -1 to <-0.5,291,288,0
+PL,repeated,2024020046,Weeks 1-7 | Home underdog | >=1,391,391,0
+PL,repeated,2024020047,Weeks 1-7 | Home favorite | -1 to <-0.5,291,288,0
+PL,repeated,2024020048,Weeks 1-7 | Home favorite | <-1,289,288,0
+PL,repeated,2024020049,Weeks 1-7 | Home underdog | >=1,391,391,0
+PL,repeated,2024020050,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,188,0
+PL,repeated,2024020052,Weeks 1-7 | Home underdog | >=1,391,391,0
+PL,repeated,2024020053,Weeks 1-7 | Home favorite | -1 to <-0.5,291,288,0
+PL,repeated,2024020054,Weeks 1-7 | Home favorite,781,777,0
+PL,repeated,2024020055,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,188,0
+PL,repeated,2024020056,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,188,0
+PL,repeated,2024020108,Weeks 1-7 | Home favorite | <-1,289,288,0
+PL,nonexact,2024020045,Weeks 1-7 | Home favorite | -1 to <-0.5,291,291,0
+PL,nonexact,2024020046,Weeks 1-7 | Home underdog | >=1,391,390,0
+PL,nonexact,2024020047,Weeks 1-7 | Home favorite | -1 to <-0.5,291,291,0
+PL,nonexact,2024020048,Weeks 1-7 | Home favorite | <-1,289,288,0
+PL,nonexact,2024020049,Weeks 1-7 | Home underdog | >=1,391,390,0
+PL,nonexact,2024020050,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,188,0
+PL,nonexact,2024020052,Weeks 1-7 | Home underdog | >=1,391,390,0
+PL,nonexact,2024020053,Weeks 1-7 | Home favorite | -1 to <-0.5,291,291,0
+PL,nonexact,2024020054,Weeks 1-7 | Home favorite,781,780,0
+PL,nonexact,2024020055,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,188,0
+PL,nonexact,2024020056,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,188,0
+PL,nonexact,2024020108,Weeks 1-7 | Home favorite | <-1,289,288,0
+PL,union,2024020045,Weeks 1-7 | Home favorite | -1 to <-0.5,291,288,0
+PL,union,2024020046,Weeks 1-7 | Home underdog | >=1,391,390,0
+PL,union,2024020047,Weeks 1-7 | Home favorite | -1 to <-0.5,291,288,0
+PL,union,2024020048,Weeks 1-7 | Home favorite | <-1,289,284,0
+PL,union,2024020049,Weeks 1-7 | Home underdog | >=1,391,390,0
+PL,union,2024020050,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,185,0
+PL,union,2024020052,Weeks 1-7 | Home underdog | >=1,391,390,0
+PL,union,2024020053,Weeks 1-7 | Home favorite | -1 to <-0.5,291,288,0
+PL,union,2024020054,Weeks 1-7 | Home favorite,781,770,0
+PL,union,2024020055,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,185,0
+PL,union,2024020056,Weeks 1-7 | Home favorite | -0.5 to <0.5,188,185,0
+PL,union,2024020108,Weeks 1-7 | Home favorite | <-1,289,284,0
+OU,conflict,2024020003,Weeks 1-7,591,581,0
+OU,conflict,2024020004,Weeks 1-7,591,581,0
+OU,conflict,2024020005,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020006,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020007,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020008,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020009,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020010,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020011,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020012,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020013,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020014,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020015,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020016,Weeks 1-7,591,581,0
+OU,conflict,2024020017,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020018,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020019,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020020,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020021,Weeks 1-7,591,581,0
+OU,conflict,2024020022,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020037,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020045,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020046,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020047,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020048,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020049,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020050,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020052,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020053,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020054,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020055,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020056,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020057,Weeks 1-7,591,581,0
+OU,conflict,2024020058,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020059,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020060,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020066,Weeks 1-7,591,581,0
+OU,conflict,2024020072,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020073,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020074,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020091,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020092,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020093,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020094,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020095,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020096,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020097,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020098,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020099,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020100,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020101,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020102,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020103,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020104,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020105,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020106,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020107,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,conflict,2024020108,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,350,0
+OU,repeated,2024020003,Weeks 1-7,591,587,0
+OU,repeated,2024020004,Weeks 1-7,591,587,0
+OU,repeated,2024020005,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020006,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020007,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020008,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020009,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020010,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020011,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020012,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020013,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020014,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020015,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020016,Weeks 1-7,591,587,0
+OU,repeated,2024020017,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020018,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020019,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020020,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020021,Weeks 1-7,591,587,0
+OU,repeated,2024020022,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020037,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020045,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020046,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020047,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020048,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020049,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020050,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020052,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020053,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020054,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020055,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020056,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020057,Weeks 1-7,591,587,0
+OU,repeated,2024020058,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020059,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020060,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020066,Weeks 1-7,591,587,0
+OU,repeated,2024020072,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020073,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020074,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020091,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020092,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020093,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020094,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020095,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020096,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020097,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020098,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020099,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020100,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020101,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020102,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020103,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020104,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020105,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020106,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020107,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,repeated,2024020108,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020003,Weeks 1-7,591,589,0
+OU,nonexact,2024020004,Weeks 1-7,591,589,0
+OU,nonexact,2024020005,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020006,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020007,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020008,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020009,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020010,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020011,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020012,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020013,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020014,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020015,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020016,Weeks 1-7,591,589,0
+OU,nonexact,2024020017,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020018,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020019,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020020,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020021,Weeks 1-7,591,589,0
+OU,nonexact,2024020022,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020037,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020045,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020046,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020047,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020048,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020049,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020050,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020052,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020053,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020054,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020055,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020056,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020057,Weeks 1-7,591,589,0
+OU,nonexact,2024020058,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020059,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020060,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020066,Weeks 1-7,591,589,0
+OU,nonexact,2024020072,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020073,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020074,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020091,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020092,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020093,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020094,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020095,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020096,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020097,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020098,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020099,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020100,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020101,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020102,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020103,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020104,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020105,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020106,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020107,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,nonexact,2024020108,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,358,0
+OU,union,2024020003,Weeks 1-7,591,575,0
+OU,union,2024020004,Weeks 1-7,591,575,0
+OU,union,2024020005,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020006,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020007,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020008,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020009,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020010,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020011,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020012,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020013,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020014,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020015,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020016,Weeks 1-7,591,575,0
+OU,union,2024020017,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020018,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020019,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020020,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020021,Weeks 1-7,591,575,0
+OU,union,2024020022,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020023,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020037,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020045,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020046,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020047,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020048,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020049,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020050,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020052,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020053,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020054,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020055,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020056,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020057,Weeks 1-7,591,575,0
+OU,union,2024020058,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020059,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020060,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020066,Weeks 1-7,591,575,0
+OU,union,2024020072,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020073,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020074,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020091,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020092,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020093,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020094,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020095,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020096,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020097,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020098,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020099,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020100,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020101,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020102,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020103,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020104,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020105,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020106,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020107,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0
+OU,union,2024020108,Weeks 1-7 | -0.5 to <0.5 | 6-6.5,360,346,0

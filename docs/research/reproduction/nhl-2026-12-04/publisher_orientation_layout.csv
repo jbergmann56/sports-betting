@@ -1,0 +1,3 @@
+file,team_rows,headers,close_price_styles,remaining_strings,side_definition,book,observation_time
+nhl_odds_2021-22.xlsx,2802,K1:L1|M1:N1|O1:P1,1,NL,ABSENT,UNKNOWN,UNKNOWN
+nhl_odds_2021.xlsx,1904,K1:L1|M1:N1|O1:P1,1,-|F|a100,ABSENT,UNKNOWN,UNKNOWN

@@ -1,0 +1,17 @@
+track,level,fields,cells,minimum,maximum,below50,one_season,training_games
+ML_outcome,1,phase,3,349,3150,0,0,5153
+ML_outcome,2,phase+rating_direction,9,83,1252,0,0,5153
+ML_outcome,3,phase+rating_direction+strength_gap_band,21,11,667,5,0,5153
+ML_price,1,phase,3,171,1284,0,0,2644
+ML_price,2,phase+price_role,6,55,791,0,0,2644
+ML_price,3,phase+price_role+odds_band,21,1,350,9,1,2644
+OU_outcome,1,phase,3,349,3150,0,0,5153
+OU_outcome,2,phase+forecast_gap_band,10,4,1972,2,2,5153
+OU_price,1,phase,3,85,894,0,1,1570
+OU_price,2,phase+forecast_gap_band,12,1,580,8,8,1570
+OU_price,3,phase+forecast_gap_band+total_band,20,1,360,15,17,1570
+PL_outcome,1,phase,3,349,3150,0,0,5153
+PL_outcome,2,phase+forecast_gap_band,13,1,2011,5,1,5153
+PL_price,1,phase,3,171,1284,0,0,2641
+PL_price,2,phase+price_role,6,57,781,0,0,2641
+PL_price,3,phase+price_role+forecast_gap_band,20,1,391,8,3,2641

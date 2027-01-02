@@ -1,0 +1,12 @@
+source_row,game_id,date,formula,original,hypothetical_same_row,issue
+159,2020020682,2021-04-15,"IF(D159>0,1,0)",1,,pregame_week_unverified
+504,2021020007,2021-10-14,"TRUNC(1+($C$498-C501)/7,0)",1,0,invalid_same_row_week
+505,2021020012,2021-10-14,"TRUNC(1+($C$498-C502)/7,0)",1,0,invalid_same_row_week
+532,2021020034,2021-10-17,"TRUNC(1+(C530-$C$496)/7,0)",1,2,same_row_week_differs
+534,2021020038,2021-10-18,"TRUNC(1+(C531-$C$496)/7,0)",1,2,same_row_week_differs
+584,2021020079,2021-10-24,"TRUNC(1+(C581-$C$496)/7,0)",2,3,same_row_week_differs
+585,2021020080,2021-10-24,"TRUNC(1+(C582-$C$496)/7,0)",2,3,same_row_week_differs
+690,2021020178,2021-11-07,"TRUNC(1+(C688-$C$496)/7,0)",4,5,same_row_week_differs
+691,2021020175,2021-11-07,"TRUNC(1+(C689-$C$496)/7,0)",4,5,same_row_week_differs
+731,2021020216,2021-11-13,"TRUNC(1+(#REF!-$C$496)/7,0)",#REF!,,elapsed_week_fallback
+1460,2021020932,2022-03-12,"TRUNC(1+(C1459-$C$496)/7,0)-1",21,,same_row_date_missing

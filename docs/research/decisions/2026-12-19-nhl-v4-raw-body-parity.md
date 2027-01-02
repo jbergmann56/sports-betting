@@ -1,0 +1,9 @@
+# Offline raw-body verification of the historical NHL side ledger
+
+Base 1236ed583088a8cd70e9ff52f5fd3390664f9ea7 on PR #80. The previous materialization checked the selected sides against the four source CSV files. This pass verified the original bookmaker bytes retained under the private Gambling outputs directory NHL_WAYBACK_COUPON_RECOVERY.
+
+All 33 distinct response SHA-256 values in the consolidated ledger matched local files. Of those responses, 26 required gzip decompression. Hash the retained bytes before decompression. For every side, find the unique nested record with matching bookmaker event ID, market ID, outcome ID and price ID. Verify the event's non-live flag and start time in milliseconds, market description, side type, handicap including empty moneyline handicaps, and exact American price text. All 1,218 sides across 203 games matched. The companion schedule checks verify each retained capture precedes the league start. This run did not independently re-fetch the Wayback timestamp/URL mapping.
+
+Run the [offline verifier](../reproduction/nhl-2026-12-04/wayback_v4_verify_raw.py) with the private raw cache directory. Its input is the [selected side ledger](../reproduction/nhl-2026-12-04/wayback_v4_selected_sides.csv) and it reads files without modifying them. The underlying bodies remain private. The expected result is 33 bodies, 26 gzip bodies and 1,218 verified sides. The synthetic regression fixture rejects a changed price even when the four original identifiers match. All 30 NHL research tests passed. Previously recorded broader-suite exceptions remain open.
+
+No changes to coverage, holdout exposure, outcomes or probability authority arose from this source check. The quote-side reconstruction can now be replayed offline from retained bytes. The distinct missing prerequisite for historical segment replay is still the original v0.1 payload and its freeze identity.

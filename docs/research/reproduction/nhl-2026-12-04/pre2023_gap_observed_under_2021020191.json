@@ -1,0 +1,29 @@
+{
+  "original_gap_sha256": "e6599ac39b42d1ee48f526929fcc63e9f25acbb34a5dd97fc227feed4a40cb03",
+  "game_id": "2021020191",
+  "original_market_source": "Workbook",
+  "original_total": "5.5",
+  "original_over": "100",
+  "original_under": null,
+  "observed_book": "Bovada",
+  "observed_market": "full-game total",
+  "observed_under": {
+    "game_id": "2021020191",
+    "season": "2021-22",
+    "seconds_before_league_start": "7880",
+    "capture_utc": "20211110004840",
+    "original_url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/?eventsLimitByPath=5&selectedPaths=1,227,2100&marketFilterId=def&preMatchOnly=true&lang=en",
+    "response_sha256": "483ad955be5be5ef2156a5481a75aa40909c7868f8fe18e803e7d7e4b56f9651",
+    "book_event_id": "9385688",
+    "matchup": "Seattle Kraken @ Vegas Golden Knights",
+    "book_start_ms": "1636513680000",
+    "market": "Total",
+    "market_id": "173693065",
+    "outcome_id": "937181472",
+    "price_id": "9054289161",
+    "side": "U",
+    "handicap": "5.5",
+    "american": "-120"
+  },
+  "provenance_status": "Separate verified pregame observation; original workbook side price unknown"
+}

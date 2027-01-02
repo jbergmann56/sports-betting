@@ -1,0 +1,70 @@
+[
+  {
+    "name": "api.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241001&to=20241023",
+    "requested": "https://web.archive.org/cdx/search/cdx?url=services.bovada.lv%2Fservices%2Fsports%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241001&to=20241023",
+    "received": "2026-12-29T05:14:54.559273+00:00",
+    "status": 200,
+    "sha256": "1736d99542d7a316542da3c19a580090224ecf2bcd1cbcf479387ac6e549bab8",
+    "captures": 65,
+    "latest": "20241008021249"
+  },
+  {
+    "name": "hockey.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241010&to=20241023",
+    "requested": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fhockey%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241010&to=20241023",
+    "received": "2026-12-29T05:14:29.479169+00:00",
+    "status": 200,
+    "sha256": "37c3b7b102dfd95a84baf4cd91a991def25f0455cc289d54a62b069f922fa1cb",
+    "captures": 5,
+    "latest": "20241012042119"
+  },
+  {
+    "name": "live.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fice-hockey%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241001&to=20241023",
+    "requested": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fsports%2Fice-hockey%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241001&to=20241023",
+    "received": "2026-12-29T05:14:54.969623+00:00",
+    "status": 200,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "captures": 0,
+    "latest": null
+  },
+  {
+    "name": "main.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241001&to=20241023",
+    "requested": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2Fevent%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241001&to=20241023",
+    "received": "2026-12-29T05:14:54.591334+00:00",
+    "status": 200,
+    "sha256": "c26d1853fd5c264755f589293e0850d97fc3b19c39cb2521e11586bb39864955",
+    "captures": 30,
+    "latest": "20241009183316"
+  },
+  {
+    "name": "mobile.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=m.bovada.lv%2Fservices%2Fsports%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241010&to=20241023",
+    "requested": "https://web.archive.org/cdx/search/cdx?url=m.bovada.lv%2Fservices%2Fsports%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241010&to=20241023",
+    "received": "2026-12-29T05:14:29.484171+00:00",
+    "status": 200,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "captures": 0,
+    "latest": null
+  },
+  {
+    "name": "pl-15.html",
+    "url": "https://www.sportsbookreview.com/betting-odds/nhl-hockey/pointspread/full-game/?date=2024-10-15",
+    "requested": "https://www.sportsbookreview.com/betting-odds/nhl-hockey/pointspread/full-game/?date=2024-10-15",
+    "received": "2026-12-29T05:14:08.382278+00:00",
+    "status": 403,
+    "sha256": "fd95187adf20604945ed7a4a70036b61a4be55c9805fe72d860c86a444678b16"
+  },
+  {
+    "name": "services.json",
+    "url": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241010&to=20241023",
+    "requested": "https://web.archive.org/cdx/search/cdx?url=www.bovada.lv%2Fservices%2Fsports%2F%2A&output=json&fl=timestamp%2Coriginal%2Cstatuscode%2Cdigest&filter=statuscode%3A200&limit=3000&from=20241010&to=20241023",
+    "received": "2026-12-29T05:14:29.401843+00:00",
+    "status": 200,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "captures": 0,
+    "latest": null
+  }
+]

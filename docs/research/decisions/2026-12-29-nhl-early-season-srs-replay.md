@@ -1,0 +1,9 @@
+# Independent reconstruction of the 2024–25 early-season SRS input
+
+All 32 archived team strength inputs reproduced from the preceding season's 1,312 regular-season games. Across 628 distinct team/game observations with a previous-season SRS input in the forecast package, the largest absolute difference was 4.85 × 10⁻¹⁰ goals. This includes the eight team inputs for the [four exact-price totals candidates](2026-12-29-nhl-four-total-initialization.md). Repeated forecast tracks for the same team and game were counted once after checking their values agreed.
+
+The archived scripts/rebuild_nhl.py in NHL_ANALYSIS_AND_AUDIT_BUNDLE.zip forms a league schedule matrix and solves for zero-sum team ratings using regular-season goal differences. The [independent replay](../reproduction/nhl-2026-12-04/early_season_srs_replay.py) fits the equivalent game-level least-squares problem directly. Give the script the pinned NHL_SEGMENT_CHAMPION_CHALLENGER_PACKAGE.zip as its argument. Each game contributes one home-minus-away equation, with the final equation constraining the sum of the 32 team ratings to zero. All 1,312 official IDs are unique and the constrained design has full rank. The replay uses Arizona’s rating for Utah according to the archived team mapping.
+
+Base 59ff9ec. The [team ledger](../reproduction/nhl-2026-12-04/early_season_srs_replay.csv) records source team, number of distinct game observations, reproduced rating and maximum discrepancy against the package. Comparison was limited to season-ending 2025 rows labeled previous_season. No 2024–25 game score was used in the fit. All 34 scoped NHL research tests passed.
+
+Prior-season strength initialization is now numerically verified for the four price-match candidates. Their forecast issuance times remain unverified, and zero new contracts enter replay. The original v0.1 registry and dispatch order remain missing.

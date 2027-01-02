@@ -1,0 +1,578 @@
+[
+  {
+    "file": "ANA_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/ANA/20222023",
+    "retrieved_utc": "2026-12-29T07:33:13.020358+00:00",
+    "sha256": "6c999e522afd6c1ec81a3e673a4790da7510e1dc1ded351adcf2ba705b5f2812"
+  },
+  {
+    "file": "ANA_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/ANA/20232024",
+    "retrieved_utc": "2026-12-29T07:33:04.868814+00:00",
+    "sha256": "fd3bb93cddbec6a45712eeba5d557586a9bca930ae866a4042eb3beb03795797"
+  },
+  {
+    "file": "ANA_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/ANA/20242025",
+    "retrieved_utc": "2026-12-29T07:32:56.250541+00:00",
+    "sha256": "599a4f0daf16e9482f8b72c09527b3e4e346f30d92fde2fbfb183ed6daacf0e3"
+  },
+  {
+    "file": "ARI_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/ARI/20222023",
+    "retrieved_utc": "2026-12-29T07:33:13.589045+00:00",
+    "sha256": "220677745349e8132e0eb22a1867ff83a90df57bc2a5713803bf8cb453037b1f"
+  },
+  {
+    "file": "ARI_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/ARI/20232024",
+    "retrieved_utc": "2026-12-29T07:33:05.159675+00:00",
+    "sha256": "e8c9a21546debc980e97108c13fd72c33d387d145e14442bb37af5eb4b18bce5"
+  },
+  {
+    "file": "BOS_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/BOS/20222023",
+    "retrieved_utc": "2026-12-29T07:33:14.005977+00:00",
+    "sha256": "40d6d26c095b805588aaeb25705d9c6de65262ee70e355235d8858b81a2986da"
+  },
+  {
+    "file": "BOS_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/BOS/20232024",
+    "retrieved_utc": "2026-12-29T07:33:05.211337+00:00",
+    "sha256": "6b86ff795274061ed1075d4ff22bf066c12f3f6e1e6fc6688e9e4a8e166bdd08"
+  },
+  {
+    "file": "BOS_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/BOS/20242025",
+    "retrieved_utc": "2026-12-29T07:32:56.271866+00:00",
+    "sha256": "a35aad08fd98efadc736d6768fcda982a5ba8117a9be3a6ab7c6620304d915b5"
+  },
+  {
+    "file": "BUF_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/BUF/20222023",
+    "retrieved_utc": "2026-12-29T07:33:14.063696+00:00",
+    "sha256": "09c4fe3ed4f5e13c27b1d46b0305d759a35fad70607bb97a892ed8cf6c9e2fdc"
+  },
+  {
+    "file": "BUF_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/BUF/20232024",
+    "retrieved_utc": "2026-12-29T07:33:05.208335+00:00",
+    "sha256": "243811cc35e9a7e2a120fd35922823bf340f6ad62cec8f7f29d5e961a9444083"
+  },
+  {
+    "file": "BUF_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/BUF/20242025",
+    "retrieved_utc": "2026-12-29T07:32:56.267865+00:00",
+    "sha256": "d61f26d59d7877fb5947404d1913e917d92f799b87a4fe91ae29b728b5f0cdb0"
+  },
+  {
+    "file": "CAR_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CAR/20222023",
+    "retrieved_utc": "2026-12-29T07:33:14.090232+00:00",
+    "sha256": "6f104cf808e24f7eea02e186b30723ba586a97354b8a456022a7d5ff60c13d32"
+  },
+  {
+    "file": "CAR_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CAR/20232024",
+    "retrieved_utc": "2026-12-29T07:33:05.865541+00:00",
+    "sha256": "25d800f0523cf42798ab3d24721d732abac6ce9dd9e3fe9474af8860e5d7091d"
+  },
+  {
+    "file": "CAR_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CAR/20242025",
+    "retrieved_utc": "2026-12-29T07:32:56.275276+00:00",
+    "sha256": "5060cfe0a479900e72dcee1943d9f46dd1b286f2343968a40ae3d2bb100cf552"
+  },
+  {
+    "file": "CBJ_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CBJ/20222023",
+    "retrieved_utc": "2026-12-29T07:33:14.507317+00:00",
+    "sha256": "a16f5c827b2a030b26a39307db7b22cac3b6c117ab25fc61d4e5c949b8b80b20"
+  },
+  {
+    "file": "CBJ_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CBJ/20232024",
+    "retrieved_utc": "2026-12-29T07:33:06.236383+00:00",
+    "sha256": "d256b0b3afba7b16f4d6312907a17852266057189b5415564070d2f628ecdbed"
+  },
+  {
+    "file": "CBJ_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CBJ/20242025",
+    "retrieved_utc": "2026-12-29T07:32:57.428659+00:00",
+    "sha256": "f4e0934cdd7cb81bec15b84fffe30766e2975e06ca1ab0978085644ec8251b2a"
+  },
+  {
+    "file": "CGY_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CGY/20222023",
+    "retrieved_utc": "2026-12-29T07:33:15.011182+00:00",
+    "sha256": "eceec3a9f05c591da747ce32f0d49ded80d4046cb292b236de5137db63aac7b2"
+  },
+  {
+    "file": "CGY_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CGY/20232024",
+    "retrieved_utc": "2026-12-29T07:33:06.320894+00:00",
+    "sha256": "256676d7504c6644e2ad6bc73ccfe9550754a1beb8cfe40399338f4ac0cd7bc4"
+  },
+  {
+    "file": "CGY_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CGY/20242025",
+    "retrieved_utc": "2026-12-29T07:32:57.408385+00:00",
+    "sha256": "59fc83ea39de2fe0182382bc7c3cdd606cb85150b4554fc052e9a6640e765b39"
+  },
+  {
+    "file": "CHI_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CHI/20222023",
+    "retrieved_utc": "2026-12-29T07:33:15.087219+00:00",
+    "sha256": "7c2a1e48e3a3a521b3c959328e29cb9abb604407ee6e1a58be33aa7a488e40bd"
+  },
+  {
+    "file": "CHI_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CHI/20232024",
+    "retrieved_utc": "2026-12-29T07:33:06.305871+00:00",
+    "sha256": "75974bcd983a7c875f8ed0de10ab944d95f98bbacd26d8b6a13e3482d2692d0c"
+  },
+  {
+    "file": "CHI_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/CHI/20242025",
+    "retrieved_utc": "2026-12-29T07:32:57.418508+00:00",
+    "sha256": "2da596482c61b93a082e3b7ca896506fadfe464a1f2488ce797a092d9fade01d"
+  },
+  {
+    "file": "COL_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/COL/20222023",
+    "retrieved_utc": "2026-12-29T07:33:15.133969+00:00",
+    "sha256": "c635aec2f5537776f4e62598ff9bd94f62c2f0a1e341c34e60510a6144948b57"
+  },
+  {
+    "file": "COL_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/COL/20232024",
+    "retrieved_utc": "2026-12-29T07:33:06.739943+00:00",
+    "sha256": "7d28978e9bfc593da17ed35873142196551f3e51f819a080d88a382be5bd8477"
+  },
+  {
+    "file": "COL_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/COL/20242025",
+    "retrieved_utc": "2026-12-29T07:32:57.424646+00:00",
+    "sha256": "66ece1a0782d19ec82d1853ab02fef17dd008d986c8abb94ebdaf1cfdbcdb2f1"
+  },
+  {
+    "file": "DAL_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/DAL/20222023",
+    "retrieved_utc": "2026-12-29T07:33:15.380956+00:00",
+    "sha256": "f6e994fbe0e1060c1783a583e063c2819f2cdeb4048fee5b3aa158f9c993c0f7"
+  },
+  {
+    "file": "DAL_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/DAL/20232024",
+    "retrieved_utc": "2026-12-29T07:33:07.239236+00:00",
+    "sha256": "b36f962ccad6c2fc3bcad42118db2f900bb57b88e944e5ffff5a33d109b67e9e"
+  },
+  {
+    "file": "DAL_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/DAL/20242025",
+    "retrieved_utc": "2026-12-29T07:32:58.548817+00:00",
+    "sha256": "c93cbc98756a3b88a995fc50cc825107735f173a5f135583ffffe748822140bd"
+  },
+  {
+    "file": "DET_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/DET/20222023",
+    "retrieved_utc": "2026-12-29T07:33:16.004637+00:00",
+    "sha256": "868e99df698b70df1568e44d29eb1709dadd7286978e9259f001d9377ac19bf5"
+  },
+  {
+    "file": "DET_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/DET/20232024",
+    "retrieved_utc": "2026-12-29T07:33:07.327625+00:00",
+    "sha256": "eebd6a2dfceed8e21078c79f7f9d2569da841d9a58dea311eed8f88d62f5700b"
+  },
+  {
+    "file": "DET_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/DET/20242025",
+    "retrieved_utc": "2026-12-29T07:32:58.526789+00:00",
+    "sha256": "19ff6b388d0aff2322b8ee4db0674752e2546319838851e878915d875a7c922f"
+  },
+  {
+    "file": "EDM_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/EDM/20222023",
+    "retrieved_utc": "2026-12-29T07:33:16.109362+00:00",
+    "sha256": "d48465cacc7c7bcce58aad0e71b8e8e7f4b4f5ccea57b97984e2a86d36e5662f"
+  },
+  {
+    "file": "EDM_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/EDM/20232024",
+    "retrieved_utc": "2026-12-29T07:33:07.362572+00:00",
+    "sha256": "3620a921b6354f3974d9806fe72d5e311bf88e900140ffa4cbe93d5273bd0f71"
+  },
+  {
+    "file": "EDM_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/EDM/20242025",
+    "retrieved_utc": "2026-12-29T07:32:58.545425+00:00",
+    "sha256": "d37f0464a6865575d8965a252a78e922b364a6baa9d3cb623bccffe4ac83d458"
+  },
+  {
+    "file": "FLA_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/FLA/20222023",
+    "retrieved_utc": "2026-12-29T07:33:16.133211+00:00",
+    "sha256": "ad18f9fa4f5b05b9fd506c4c781a9beeac56d3a53e36cacbfdb53247803d4289"
+  },
+  {
+    "file": "FLA_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/FLA/20232024",
+    "retrieved_utc": "2026-12-29T07:33:07.665981+00:00",
+    "sha256": "93063596771e3a29117e72c251100acd3e3e2e33ac04af5f5b1d90f6ce6e0f76"
+  },
+  {
+    "file": "FLA_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/FLA/20242025",
+    "retrieved_utc": "2026-12-29T07:32:58.561742+00:00",
+    "sha256": "501a33b03437c41f7619a4cc01c7ade7de1d0b2133bbcc2a7c7a3c6093ca05c0"
+  },
+  {
+    "file": "LAK_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/LAK/20222023",
+    "retrieved_utc": "2026-12-29T07:33:16.319389+00:00",
+    "sha256": "17cbedf97fadc726b0a3990489ac0cc4ff388136d5340ecd4323952311d69c54"
+  },
+  {
+    "file": "LAK_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/LAK/20232024",
+    "retrieved_utc": "2026-12-29T07:33:08.408399+00:00",
+    "sha256": "57463d19a40a2d18ead36db3ed4f20b6f7f1fc43957b614a82a5bf83f7e13e68"
+  },
+  {
+    "file": "LAK_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/LAK/20242025",
+    "retrieved_utc": "2026-12-29T07:32:59.640802+00:00",
+    "sha256": "178cc4c47266c662397c568fe5ea43e98cc8aaa172886bd4630d599219877c72"
+  },
+  {
+    "file": "MIN_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/MIN/20222023",
+    "retrieved_utc": "2026-12-29T07:33:17.001992+00:00",
+    "sha256": "43aa26c84237ed1db4eff7e205ea6cf3cf8bcc58aea602285a086ad54f982dae"
+  },
+  {
+    "file": "MIN_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/MIN/20232024",
+    "retrieved_utc": "2026-12-29T07:33:08.535776+00:00",
+    "sha256": "c935a79af0d4fb82e8b071418f5db9e267136061d82279e25ac0d1e71e9dba98"
+  },
+  {
+    "file": "MIN_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/MIN/20242025",
+    "retrieved_utc": "2026-12-29T07:32:59.666816+00:00",
+    "sha256": "8beb4b8ce68e64ffedacac26dc24494ee3a9f34a55ed7990a4228cd7e2002cb3"
+  },
+  {
+    "file": "MTL_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/MTL/20222023",
+    "retrieved_utc": "2026-12-29T07:33:17.201855+00:00",
+    "sha256": "0cca6328395ab52b34fde1f8b38e7b26a515d9cfac2268f13e649eddd175f4b9"
+  },
+  {
+    "file": "MTL_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/MTL/20232024",
+    "retrieved_utc": "2026-12-29T07:33:08.577554+00:00",
+    "sha256": "98c679d2701ac872e4217bdcd23b0c90f590d4d3a5a000bb2d79a6c901cd8f3a"
+  },
+  {
+    "file": "MTL_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/MTL/20242025",
+    "retrieved_utc": "2026-12-29T07:32:59.678825+00:00",
+    "sha256": "5463bb6cfdc9ce02e09d21978feb8caf9082d4ad7d9f2a1351b47e5196525e46"
+  },
+  {
+    "file": "NJD_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NJD/20222023",
+    "retrieved_utc": "2026-12-29T07:33:17.233486+00:00",
+    "sha256": "4262142427b51f78c9e3f6dba257dac7b61594d63c240992c36049040b7ac3cd"
+  },
+  {
+    "file": "NJD_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NJD/20232024",
+    "retrieved_utc": "2026-12-29T07:33:08.778733+00:00",
+    "sha256": "807958c155ae46f6bf2e7a78438fc77a521996185ccb2eb8acaf180e725ad279"
+  },
+  {
+    "file": "NJD_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NJD/20242025",
+    "retrieved_utc": "2026-12-29T07:32:59.673524+00:00",
+    "sha256": "f78f8ed9b64acff0c4fb022c5d607c90a708396f120a4cb0166315c2df5effa6"
+  },
+  {
+    "file": "NSH_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NSH/20222023",
+    "retrieved_utc": "2026-12-29T07:33:17.450554+00:00",
+    "sha256": "0ebec787a82933f92366ec670c4e6e34e91610aa20d862c9fda6d819abc2291e"
+  },
+  {
+    "file": "NSH_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NSH/20232024",
+    "retrieved_utc": "2026-12-29T07:33:09.524080+00:00",
+    "sha256": "2665eca8681a10daf4dfe11b7f7c12834ff348a8497158eac59dc5b0e883dc3e"
+  },
+  {
+    "file": "NSH_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NSH/20242025",
+    "retrieved_utc": "2026-12-29T07:33:00.742744+00:00",
+    "sha256": "e90ae361d7caa65a0db5fb1014f86c6c6bb3cd8cbaa8037a558f4dee5a54aca3"
+  },
+  {
+    "file": "NYI_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NYI/20222023",
+    "retrieved_utc": "2026-12-29T07:33:18.023686+00:00",
+    "sha256": "f933db1400a03227cba461b2cab759c9197e4cf417feb7ed4eb7c2e86bb26d62"
+  },
+  {
+    "file": "NYI_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NYI/20232024",
+    "retrieved_utc": "2026-12-29T07:33:09.707469+00:00",
+    "sha256": "747b79799ed08f1290c0b153b3d60728648f8366c2e9bb6334a0f252a6d35793"
+  },
+  {
+    "file": "NYI_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NYI/20242025",
+    "retrieved_utc": "2026-12-29T07:33:00.789818+00:00",
+    "sha256": "d1216624af89cfd9b887ade2eeef5a0af8c66bbdd60c924e733d915812e50375"
+  },
+  {
+    "file": "NYR_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NYR/20222023",
+    "retrieved_utc": "2026-12-29T07:33:18.321875+00:00",
+    "sha256": "12a30fcd70bec951e8cb4fba3f53fe90e9d1ba4bac9f250e4d1eca709ebf0e51"
+  },
+  {
+    "file": "NYR_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NYR/20232024",
+    "retrieved_utc": "2026-12-29T07:33:09.742987+00:00",
+    "sha256": "8641500d3464a8fbf08ad1fb0ecb72526d971ceacfbaba269c1e4edd49ac935e"
+  },
+  {
+    "file": "NYR_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/NYR/20242025",
+    "retrieved_utc": "2026-12-29T07:33:00.788804+00:00",
+    "sha256": "8b00c3e44af3d81f5389d5a52f6382f8be1af8682c55ac9bd1edebe5ecb6b821"
+  },
+  {
+    "file": "OTT_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/OTT/20222023",
+    "retrieved_utc": "2026-12-29T07:33:18.355767+00:00",
+    "sha256": "fd2fe5a6dc4304794dc2a98c0285012ce5acfa2a8d13d8fa5c146c552c4a1ce1"
+  },
+  {
+    "file": "OTT_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/OTT/20232024",
+    "retrieved_utc": "2026-12-29T07:33:09.861773+00:00",
+    "sha256": "a9488769f5b0df9728f8cd4cd673adf78e1561c37d5f3df575bef5035e976031"
+  },
+  {
+    "file": "OTT_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/OTT/20242025",
+    "retrieved_utc": "2026-12-29T07:33:00.829922+00:00",
+    "sha256": "c504715e9c54475a97f0b6950125d5644357c1df34eee47149fe3a214139ed09"
+  },
+  {
+    "file": "PHI_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/PHI/20222023",
+    "retrieved_utc": "2026-12-29T07:33:18.569820+00:00",
+    "sha256": "a56baee76435af34b7d40b03e3bc1cf122090aa0d9ca0480f2b9a59134861290"
+  },
+  {
+    "file": "PHI_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/PHI/20232024",
+    "retrieved_utc": "2026-12-29T07:33:10.572405+00:00",
+    "sha256": "37f7ff0db134221505b8885875647694b636aadac205d6fa164c0adfa4342204"
+  },
+  {
+    "file": "PHI_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/PHI/20242025",
+    "retrieved_utc": "2026-12-29T07:33:01.748103+00:00",
+    "sha256": "fae455f77794f7ccfb6613876007d78947b55852b8394c2b032f3281b773a6d2"
+  },
+  {
+    "file": "PIT_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/PIT/20222023",
+    "retrieved_utc": "2026-12-29T07:33:18.943552+00:00",
+    "sha256": "82baaed12a97b13bc344f0e4d7efc548bb86581180fa58c5e0ce04956982b32a"
+  },
+  {
+    "file": "PIT_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/PIT/20232024",
+    "retrieved_utc": "2026-12-29T07:33:10.841826+00:00",
+    "sha256": "f8f88c81d740808a88e5155264941d3766914125838c143fc8df26a6dd61724f"
+  },
+  {
+    "file": "PIT_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/PIT/20242025",
+    "retrieved_utc": "2026-12-29T07:33:01.893780+00:00",
+    "sha256": "35f8ae54840992c7f690d6117ae6942b32129d408f60f0beb38fcc784c75a14f"
+  },
+  {
+    "file": "SEA_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/SEA/20222023",
+    "retrieved_utc": "2026-12-29T07:33:19.363628+00:00",
+    "sha256": "dd230974c9656f1953c45f128d86c5d4a1fce0afa41f623bc90b82604e3725fe"
+  },
+  {
+    "file": "SEA_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/SEA/20232024",
+    "retrieved_utc": "2026-12-29T07:33:10.879562+00:00",
+    "sha256": "31d2b6d8e24e84ff1e0054a804a3b5e205b67bff0deccbc1fe4c318eecb550e9"
+  },
+  {
+    "file": "SEA_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/SEA/20242025",
+    "retrieved_utc": "2026-12-29T07:33:01.871846+00:00",
+    "sha256": "5e8753a0cb935ee31350429589f8c97064ceaa8c950d07e14d1f33f11f07fc5f"
+  },
+  {
+    "file": "SJS_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/SJS/20222023",
+    "retrieved_utc": "2026-12-29T07:33:19.337192+00:00",
+    "sha256": "acf821419e6c9d725a17604b1ff9956b03efc184a3d0c73812a5083d087c8111"
+  },
+  {
+    "file": "SJS_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/SJS/20232024",
+    "retrieved_utc": "2026-12-29T07:33:11.013286+00:00",
+    "sha256": "60c9f44c6bf521919c28a0e7d1162410860664274b3338f6d188e02ad3314534"
+  },
+  {
+    "file": "SJS_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/SJS/20242025",
+    "retrieved_utc": "2026-12-29T07:33:01.930236+00:00",
+    "sha256": "3cab4d6778ac55968581869f48e25fd549f1fd60bbcc5fd352b6aae35861fc06"
+  },
+  {
+    "file": "STL_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/STL/20222023",
+    "retrieved_utc": "2026-12-29T07:33:19.552997+00:00",
+    "sha256": "993dd439ade3a9f72fa9603830c2fa70942aa30d7ce655bc0086b873a870bb6f"
+  },
+  {
+    "file": "STL_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/STL/20232024",
+    "retrieved_utc": "2026-12-29T07:33:11.581060+00:00",
+    "sha256": "985b21265300a224aa97819e7879d2f0f25f03e9ee97612971077495cc782d57"
+  },
+  {
+    "file": "STL_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/STL/20242025",
+    "retrieved_utc": "2026-12-29T07:33:02.836063+00:00",
+    "sha256": "98ea98fcc462c268c5efcd6b9a103d62f387f846dfdeb99f90ba1a1cd8ff3ca6"
+  },
+  {
+    "file": "TBL_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/TBL/20222023",
+    "retrieved_utc": "2026-12-29T07:33:19.897619+00:00",
+    "sha256": "12a2dfc772271fef3f2234e4bf98a5d4f174544b37a1e14484ad950ee6c583a6"
+  },
+  {
+    "file": "TBL_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/TBL/20232024",
+    "retrieved_utc": "2026-12-29T07:33:11.864570+00:00",
+    "sha256": "fea62157702aec02535ec7a62bb6af93115a433d7db94a96ce59f0fe6bfe879e"
+  },
+  {
+    "file": "TBL_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/TBL/20242025",
+    "retrieved_utc": "2026-12-29T07:33:02.959586+00:00",
+    "sha256": "c0dba173997f587c74d38a0bc84fc7c451c70619d5afaa8a49317cc2798248c8"
+  },
+  {
+    "file": "TOR_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/TOR/20222023",
+    "retrieved_utc": "2026-12-29T07:33:20.356064+00:00",
+    "sha256": "5cc100560866e16cec7a46a602f6a33a8a9a458905b062f2381cb79c99bbca73"
+  },
+  {
+    "file": "TOR_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/TOR/20232024",
+    "retrieved_utc": "2026-12-29T07:33:11.982101+00:00",
+    "sha256": "f4537c21cc23ca5556f46c642c407097c9c19f628b0d96b0bbccd825e0863631"
+  },
+  {
+    "file": "TOR_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/TOR/20242025",
+    "retrieved_utc": "2026-12-29T07:33:02.987913+00:00",
+    "sha256": "75d73cf3f46e7b4a2a067f696ec4796a80bd20f68827819e9b2b5d8df2bf7359"
+  },
+  {
+    "file": "UTA_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/UTA/20242025",
+    "retrieved_utc": "2026-12-29T07:33:03.007381+00:00",
+    "sha256": "7f133b28b50da3fa286e0303a25b383ea4f4b2331eaea457734b3bd7f5ef3b43"
+  },
+  {
+    "file": "VAN_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/VAN/20222023",
+    "retrieved_utc": "2026-12-29T07:33:20.391261+00:00",
+    "sha256": "37ed3581b162a556de04e3aeba72813203e102c9bb0ee3d4ad08eeb5c01645ac"
+  },
+  {
+    "file": "VAN_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/VAN/20232024",
+    "retrieved_utc": "2026-12-29T07:33:12.051338+00:00",
+    "sha256": "dd3f9f3f2a13f526f4856a3117355a69ab74d73e5199d0df223da9daf6a03bdc"
+  },
+  {
+    "file": "VAN_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/VAN/20242025",
+    "retrieved_utc": "2026-12-29T07:33:03.909292+00:00",
+    "sha256": "4f6d4487197ab4c5cbee585bb3836d25be1b73981faf0c2927fe1582ecea4560"
+  },
+  {
+    "file": "VGK_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/VGK/20222023",
+    "retrieved_utc": "2026-12-29T07:33:20.609243+00:00",
+    "sha256": "71d7b302b8a058fc61a925b6c38f35ff003acc624c16e36e86ee0036b1808e6e"
+  },
+  {
+    "file": "VGK_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/VGK/20232024",
+    "retrieved_utc": "2026-12-29T07:33:12.512916+00:00",
+    "sha256": "8ad826f309660909b2fdc9949d1db69523fdd967eae8a629abbd9b01077e08ce"
+  },
+  {
+    "file": "VGK_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/VGK/20242025",
+    "retrieved_utc": "2026-12-29T07:33:04.074547+00:00",
+    "sha256": "c04ab1815367ce2b9c8481f2619c0c7a8dac8455fab854e8616b013ad8ea42c9"
+  },
+  {
+    "file": "WPG_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/WPG/20222023",
+    "retrieved_utc": "2026-12-29T07:33:20.861967+00:00",
+    "sha256": "a9d8614fd24c6dff4e11e2f3d6273a8d0f1a0aba0037515e0f10ebd47219eef4"
+  },
+  {
+    "file": "WPG_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/WPG/20232024",
+    "retrieved_utc": "2026-12-29T07:33:12.882963+00:00",
+    "sha256": "25ab5f0b0cc6da6bab4e86ea2219d59ee12d9c53bf46770869cd0a5717ef61d2"
+  },
+  {
+    "file": "WPG_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/WPG/20242025",
+    "retrieved_utc": "2026-12-29T07:33:04.105108+00:00",
+    "sha256": "39881292cc9f867195d4710972e7b120bd266fa3132b87668d92d12da764b50f"
+  },
+  {
+    "file": "WSH_2023.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/WSH/20222023",
+    "retrieved_utc": "2026-12-29T07:33:21.203264+00:00",
+    "sha256": "dd6440de5b9eafc5c1bf6e3aac3aa787810cce38015c9238b5e372569ba1a3bb"
+  },
+  {
+    "file": "WSH_2024.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/WSH/20232024",
+    "retrieved_utc": "2026-12-29T07:33:12.996311+00:00",
+    "sha256": "d1173e20281475011b1f1db95b77daf126da82681484dc48311314ce5508f54b"
+  },
+  {
+    "file": "WSH_2025.json",
+    "url": "https://api-web.nhle.com/v1/club-schedule-season/WSH/20242025",
+    "retrieved_utc": "2026-12-29T07:33:04.121931+00:00",
+    "sha256": "c2408e23fc9402335784cd0b31a75313f62650a36fa1731a1ff1add29ad22882"
+  }
+]

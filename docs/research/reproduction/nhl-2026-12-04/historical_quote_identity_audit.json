@@ -1,0 +1,14 @@
+{
+  "all_editions_sha256": "3e3d4597df59f7cef0f91859ee1c5f5c2ab363c478cda009b881615e56162106",
+  "complete_slate_sha256": "9d2ed95fbef204bf00c4bb0ef6690cc721f1a1c8a10cb514330cd998462a981f",
+  "archive_side_rows": 1392,
+  "archive_distinct_observations": 1392,
+  "distinct_composite_ids": 1344,
+  "distinct_price_ids": 1344,
+  "composite_ids_with_multiple_receipts": 46,
+  "composite_ids_with_conflicting_terms": 0,
+  "price_ids_spanning_composite_ids": 0,
+  "selected_side_rows": 1008,
+  "selected_distinct_observations": 1008,
+  "selected_observations_missing_from_archive": 0
+}

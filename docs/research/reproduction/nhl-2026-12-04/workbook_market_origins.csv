@@ -1,0 +1,31 @@
+game_id,market,workbook_row,origin,identity,source_date,league_date
+2020020553,ml,12,literal,date_shift_unique_match,2021-03-30,2021-03-29
+2020020735,pl,214,numeric_constant,exact,2021-04-22,2021-04-22
+2020020774,ml,257,numeric_constant,exact,2021-04-27,2021-04-27
+2021020001,pl,496,literal,date_corrected_two_days; teams_and_6-2_score_agree,2021-10-10,2021-10-12
+2021020001,total,496,literal,date_corrected_two_days; teams_and_6-2_score_agree,2021-10-10,2021-10-12
+2021021211,ml,1178,literal,home_away_reversed,2022-01-22,2022-01-22
+2021021211,pl,1178,literal,home_away_reversed,2022-01-22,2022-01-22
+2021021211,total,1178,literal,home_away_reversed,2022-01-22,2022-01-22
+2021020493,ml,1334,literal,date_shift_unique_match,2022-02-18,2022-02-17
+2021020493,total,1334,literal,date_shift_unique_match,2022-02-18,2022-02-17
+2021020932,ml,1460,literal,missing_date_recovered_same_teams_score_and_adjacent_rows,,2022-03-12
+2021020932,pl,1460,literal,missing_date_recovered_same_teams_score_and_adjacent_rows,,2022-03-12
+2021020932,total,1460,literal,missing_date_recovered_same_teams_score_and_adjacent_rows,,2022-03-12
+2021021017,ml,1551,literal,date_shift_unique_match,2022-03-23,2022-03-22
+2021021017,pl,1551,literal,date_shift_unique_match,2022-03-23,2022-03-22
+2021021017,total,1551,literal,date_shift_unique_match,2022-03-23,2022-03-22
+2022020273,ml,2473,literal,date_shift_unique_match,2022-11-19,2022-11-18
+2022020273,pl,2473,literal,date_shift_unique_match,2022-11-19,2022-11-18
+2022020273,total,2473,literal,date_shift_unique_match,2022-11-19,2022-11-18
+2024020045,pl,2619,line_from_ml,exact,2024-10-14,2024-10-14
+2024020046,pl,2620,line_from_ml,exact,2024-10-14,2024-10-14
+2024020047,pl,2621,line_from_ml,exact,2024-10-14,2024-10-14
+2024020048,pl,2623,line_from_ml,exact,2024-10-15,2024-10-15
+2024020049,pl,2624,line_from_ml,exact,2024-10-15,2024-10-15
+2024020050,pl,2622,line_from_ml,exact,2024-10-15,2024-10-15
+2024020052,pl,2625,line_from_ml,exact,2024-10-15,2024-10-15
+2024020053,pl,2627,line_from_ml,exact,2024-10-15,2024-10-15
+2024020054,pl,2626,line_from_ml,exact,2024-10-15,2024-10-15
+2024020055,pl,2628,line_and_prices_from_ml,exact,2024-10-15,2024-10-15
+2024020056,pl,2629,line_from_ml,exact,2024-10-15,2024-10-15

@@ -1,0 +1,15 @@
+# Seasonal anchor forecasts against original Bovada markets v1
+
+December 29, 2026, 4:39 a.m. Central. Fixed after [seasonal calibration](2026-12-29-nhl-anchor-season-results.md) and [capture dependence checks](2026-12-29-nhl-edition-blocks.md). These historical results and the earlier structural comparison have been inspected. No prospective inference, pricing authorization, return calculation, thresholds, segments or model selection.
+
+## Required evidence
+
+Consult the [original training sources](2026-12-29-nhl-original-training-sources.md). Verify the original archive, predictions and season roles. Reproduce Anchor_probability, NHL-ANCHOR-PRIOR-v1 and NHL-ANCHOR-UPDATE-v1 from the [fixed method](2026-12-29-nhl-anchor-season-protocol.md). Require the [game ledger](../reproduction/nhl-2026-12-04/anchor_season_games.csv) SHA-256 d282cfe1b955ec1eb2ba4368785b56dbba49f2cb9106e9d53ee4abe9ed37136d. Keep only these forecasts with their original outcome definitions. Do not use 2022–23 for testing.
+
+Reverify all original receipts and the [326 historical contracts](../reproduction/nhl-2026-12-04/structural_calibration_pairs.csv), SHA-256 561e1b89347d14159738bab08c795a66486f8a13d29f769b939c6d00470cb2f8. Match official ID, date, teams, line, original capture and selection, deadline, IDs and both quoted prices. Recheck team, strength and [calibration clocks](../reproduction/nhl-2026-12-04/anchor_quote_clock.csv), SHA-256 1bf487a5f28667941b57c42d213ccc1642e2ae3c983f1fb219c4a60d7646eedf. Reconcile both clubs' final scores. No earlier alternative or interpolation. Expect 73/41/41 home win, home −1.5 and Over 6.5 observations in 2023–24 and 90/54/27 in 2024–25. Stop on a mismatch. Forecast issuance remains unverified. This is a retrospective study of matching contracts.
+
+## Fixed analysis
+
+Normalize the same receipt's two implied probabilities to sum to one. Show observed and predicted frequency, bias, Brier and natural binary log loss, intercept and slope where identifiable, plus predicted and observed probability differences from market in the original below 40%, 40% to below 60%, and 60% or higher bands. No pushes possible. Report 2023–24 forward validation descriptively.
+
+For the inspected 2024–25 historical test use nine contrasts, each of the three forecasts minus market in each outcome, negative favoring model. Compare game-weighted differences once per game within each market, using the [fixed linked weeks](../reproduction/nhl-2026-12-04/edition_blocks_blocks.csv), SHA-256 0857ac786cd811ff28b19088aa2885134c9ae1bca716f873015db8b41863cf51. Preserve links through earlier captures even though those prices stay excluded. Expect 8/8/6 groups. Use G/(G−1) variance correction, two-sided t intervals with G−1 degrees of freedom, Holm at 5% over all nine (nonestimable p=1 only for adjustment), and leave-one-group-out ranges. Report Monday weeks alone as a variance sensitivity without additional hypothesis tests. Flag every estimate with fewer than 12 groups as fragile. Check probabilities and uncertainties independently. No ranking claim across unequal market samples.

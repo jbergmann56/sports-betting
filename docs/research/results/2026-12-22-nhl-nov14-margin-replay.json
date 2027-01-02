@@ -1,0 +1,60 @@
+{
+  "fixture_member_sha256": "0350bb03e0363879bd1a345d2fba5830f37a497726c77ef927fdb07c6a942148",
+  "training_bin_counts": [
+    489.0,
+    754.0,
+    684.0,
+    494.0,
+    200.0
+  ],
+  "fixture_bin_counts": {
+    "0": 2,
+    "3": 3,
+    "2": 5,
+    "1": 4
+  },
+  "mean_home_margin": 3.2261131104764402,
+  "display_mean": 3.23,
+  "comparison": {
+    "home": {
+      "replay": 0.6111897150358938,
+      "published_pct": 61.12,
+      "matches": true
+    },
+    "away": {
+      "replay": 0.3496287678647648,
+      "published_pct": 34.96,
+      "matches": true
+    },
+    "tie": {
+      "replay": 0.039181517099341645,
+      "published_pct": 3.92,
+      "matches": true
+    },
+    "home_minus1.5": {
+      "replay": 0.5708615387287533,
+      "published_pct": 57.09,
+      "matches": true
+    },
+    "home_minus2.5": {
+      "replay": 0.5297929730022037,
+      "published_pct": 52.98,
+      "matches": true
+    },
+    "home_minus3.5": {
+      "replay": 0.48841361952288803,
+      "published_pct": 48.84,
+      "matches": true
+    },
+    "away_plus2.5": {
+      "replay": 0.47020702699779665,
+      "published_pct": 47.02,
+      "matches": true
+    },
+    "away_plus3.5": {
+      "replay": 0.5115863804771124,
+      "published_pct": 51.16,
+      "matches": true
+    }
+  }
+}

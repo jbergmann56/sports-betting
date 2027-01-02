@@ -1,0 +1,4 @@
+feasible_gain_low,feasible_gain_high,metric,reproduced_games,reported_only_games,reported_oct29,reported_all,if_using_rounded_day,status
+,,baseline_brier,14,11,0.5007,0.5259,0.52591738,ROUNDING_COMPATIBLE_ONLY
+,,challenger_brier,14,11,0.5478,0.5336,0.53363306,ROUNDING_COMPATIBLE_ONLY
+-0.0471780149,-0.0471500000,brier_gain,14,11,-0.0472,-0.0077,-0.00775967,ROUNDING_COMPATIBLE_ONLY

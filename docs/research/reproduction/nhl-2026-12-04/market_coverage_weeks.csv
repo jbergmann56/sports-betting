@@ -1,0 +1,673 @@
+season,role,stage,monday,market,cohort,games,original_games,tracks,observed,observed_track,p_first_no_quote,p_first_inputs,p_first_no_track,p_first_line,p_first_prices,p_first_issuance,s_first_no_quote,s_first_inputs,s_first_line,s_first_issuance,clock_failed,no_track,struct_line_failed,price_line_failed,price_failed,exact_terms,v3_equal,issuance_unverified
+2022-23,development,Schema selection,2022-10-03,ML,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-03,ML,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-03,OU,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-03,OU,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-03,PL,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-03,PL,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-10,ML,selected,36,26,26,0,0,36,0,0,0,0,0,36,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-10,ML,any,36,26,26,0,0,36,0,0,0,0,0,36,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-10,OU,selected,36,26,26,0,0,36,0,0,0,0,0,36,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-10,OU,any,36,26,26,0,0,36,0,0,0,0,0,36,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-10,PL,selected,36,26,26,0,0,36,0,0,0,0,0,36,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-10,PL,any,36,26,26,0,0,36,0,0,0,0,0,36,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-17,ML,selected,53,39,38,3,2,50,0,1,0,2,0,50,0,0,3,0,15,0,0,2,0,0,3
+2022-23,development,Schema selection,2022-10-17,ML,any,53,39,38,3,2,50,0,1,0,2,0,50,0,0,3,0,15,0,0,2,0,0,3
+2022-23,development,Schema selection,2022-10-17,OU,selected,53,39,38,3,2,50,0,1,0,2,0,50,0,0,3,0,15,0,0,2,0,0,3
+2022-23,development,Schema selection,2022-10-17,OU,any,53,39,38,3,2,50,0,1,0,2,0,50,0,0,3,0,15,0,0,2,0,0,3
+2022-23,development,Schema selection,2022-10-17,PL,selected,53,39,38,3,2,50,0,1,1,1,0,50,0,1,2,0,15,1,1,1,0,0,3
+2022-23,development,Schema selection,2022-10-17,PL,any,53,39,38,3,2,50,0,1,1,1,0,50,0,1,2,0,15,1,1,1,0,0,3
+2022-23,development,Schema selection,2022-10-24,ML,selected,52,52,52,0,0,52,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-24,ML,any,52,52,52,0,0,52,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-24,OU,selected,52,52,52,0,0,52,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-24,OU,any,52,52,52,0,0,52,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-24,PL,selected,52,52,52,0,0,52,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-24,PL,any,52,52,52,0,0,52,0,0,0,0,0,52,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-31,ML,selected,49,49,49,0,0,49,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-31,ML,any,49,49,49,0,0,49,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-31,OU,selected,49,49,49,0,0,49,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-31,OU,any,49,49,49,0,0,49,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-31,PL,selected,49,49,49,0,0,49,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-10-31,PL,any,49,49,49,0,0,49,0,0,0,0,0,49,0,0,0,0,0,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-07,ML,selected,51,48,48,0,0,51,0,0,0,0,0,51,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-07,ML,any,51,48,48,0,0,51,0,0,0,0,0,51,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-07,OU,selected,51,48,48,0,0,51,0,0,0,0,0,51,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-07,OU,any,51,48,48,0,0,51,0,0,0,0,0,51,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-07,PL,selected,51,48,48,0,0,51,0,0,0,0,0,51,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-07,PL,any,51,48,48,0,0,51,0,0,0,0,0,51,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-14,ML,selected,47,47,45,0,0,47,0,0,0,0,0,47,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-14,ML,any,47,47,45,0,0,47,0,0,0,0,0,47,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-14,OU,selected,47,47,45,0,0,47,0,0,0,0,0,47,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-14,OU,any,47,47,45,0,0,47,0,0,0,0,0,47,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-14,PL,selected,47,47,45,0,0,47,0,0,0,0,0,47,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-14,PL,any,47,47,45,0,0,47,0,0,0,0,0,47,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-21,ML,selected,53,43,43,0,0,53,0,0,0,0,0,53,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-21,ML,any,53,43,43,0,0,53,0,0,0,0,0,53,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-21,OU,selected,53,43,43,0,0,53,0,0,0,0,0,53,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-21,OU,any,53,43,43,0,0,53,0,0,0,0,0,53,0,0,0,0,10,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-21,PL,selected,53,43,42,0,0,53,0,0,0,0,0,53,0,0,0,0,11,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-21,PL,any,53,43,42,0,0,53,0,0,0,0,0,53,0,0,0,0,11,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-28,ML,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-28,ML,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-28,OU,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-28,OU,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-28,PL,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-11-28,PL,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-05,ML,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-05,ML,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-05,OU,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-05,OU,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-05,PL,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-05,PL,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-12,ML,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-12,ML,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-12,OU,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-12,OU,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-12,PL,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-12,PL,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-19,ML,selected,42,0,0,0,0,42,0,0,0,0,0,42,0,0,0,0,42,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-19,ML,any,42,0,0,0,0,42,0,0,0,0,0,42,0,0,0,0,42,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-19,OU,selected,42,0,0,0,0,42,0,0,0,0,0,42,0,0,0,0,42,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-19,OU,any,42,0,0,0,0,42,0,0,0,0,0,42,0,0,0,0,42,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-19,PL,selected,42,0,0,0,0,42,0,0,0,0,0,42,0,0,0,0,42,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-19,PL,any,42,0,0,0,0,42,0,0,0,0,0,42,0,0,0,0,42,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-26,ML,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-26,ML,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-26,OU,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-26,OU,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-26,PL,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2022-23,development,Schema selection,2022-12-26,PL,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-02,ML,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-02,ML,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-02,OU,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-02,OU,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-02,PL,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-02,PL,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-09,ML,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-09,ML,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-09,OU,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-09,OU,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-09,PL,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-09,PL,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-16,ML,selected,58,0,0,0,0,58,0,0,0,0,0,58,0,0,0,0,58,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-16,ML,any,58,0,0,0,0,58,0,0,0,0,0,58,0,0,0,0,58,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-16,OU,selected,58,0,0,0,0,58,0,0,0,0,0,58,0,0,0,0,58,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-16,OU,any,58,0,0,0,0,58,0,0,0,0,0,58,0,0,0,0,58,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-16,PL,selected,58,0,0,0,0,58,0,0,0,0,0,58,0,0,0,0,58,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-16,PL,any,58,0,0,0,0,58,0,0,0,0,0,58,0,0,0,0,58,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-23,ML,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-23,ML,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-23,OU,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-23,OU,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-23,PL,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-23,PL,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-30,ML,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-30,ML,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-30,OU,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-30,OU,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-30,PL,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-01-30,PL,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-06,ML,selected,43,0,0,0,0,43,0,0,0,0,0,43,0,0,0,0,43,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-06,ML,any,43,0,0,0,0,43,0,0,0,0,0,43,0,0,0,0,43,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-06,OU,selected,43,0,0,0,0,43,0,0,0,0,0,43,0,0,0,0,43,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-06,OU,any,43,0,0,0,0,43,0,0,0,0,0,43,0,0,0,0,43,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-06,PL,selected,43,0,0,0,0,43,0,0,0,0,0,43,0,0,0,0,43,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-06,PL,any,43,0,0,0,0,43,0,0,0,0,0,43,0,0,0,0,43,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-13,ML,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-13,ML,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-13,OU,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-13,OU,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-13,PL,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-13,PL,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-02-20,ML,selected,52,0,0,3,0,49,3,0,0,0,0,49,3,0,0,3,52,0,0,0,0,0,3
+2022-23,development,Schema selection,2023-02-20,ML,any,52,0,0,3,0,49,3,0,0,0,0,49,3,0,0,3,52,0,0,0,0,0,3
+2022-23,development,Schema selection,2023-02-20,OU,selected,52,0,0,3,0,49,3,0,0,0,0,49,3,0,0,3,52,2,0,0,0,0,3
+2022-23,development,Schema selection,2023-02-20,OU,any,52,0,0,3,0,49,3,0,0,0,0,49,3,0,0,3,52,2,0,0,0,0,3
+2022-23,development,Schema selection,2023-02-20,PL,selected,52,0,0,3,0,49,3,0,0,0,0,49,3,0,0,3,52,0,0,0,0,0,3
+2022-23,development,Schema selection,2023-02-20,PL,any,52,0,0,3,0,49,3,0,0,0,0,49,3,0,0,3,52,0,0,0,0,0,3
+2022-23,development,Schema selection,2023-02-27,ML,selected,53,0,0,5,0,48,0,5,0,0,0,48,0,0,5,0,53,0,0,0,0,1,5
+2022-23,development,Schema selection,2023-02-27,ML,any,53,0,0,5,0,48,0,5,0,0,0,48,0,0,5,0,53,0,0,0,0,1,5
+2022-23,development,Schema selection,2023-02-27,OU,selected,53,0,0,5,0,48,0,5,0,0,0,48,0,2,3,0,53,2,0,0,0,0,5
+2022-23,development,Schema selection,2023-02-27,OU,any,53,0,0,5,0,48,0,5,0,0,0,48,0,2,3,0,53,2,0,0,0,0,5
+2022-23,development,Schema selection,2023-02-27,PL,selected,53,0,0,5,0,48,0,5,0,0,0,48,0,2,3,0,53,2,0,0,0,0,5
+2022-23,development,Schema selection,2023-02-27,PL,any,53,0,0,5,0,48,0,5,0,0,0,48,0,2,3,0,53,2,0,0,0,0,5
+2022-23,development,Schema selection,2023-03-06,ML,selected,55,0,0,2,0,53,2,0,0,0,0,53,2,0,0,2,55,0,0,0,0,0,2
+2022-23,development,Schema selection,2023-03-06,ML,any,55,0,0,2,0,53,2,0,0,0,0,53,2,0,0,2,55,0,0,0,0,0,2
+2022-23,development,Schema selection,2023-03-06,OU,selected,55,0,0,2,0,53,2,0,0,0,0,53,2,0,0,2,55,2,0,0,0,0,2
+2022-23,development,Schema selection,2023-03-06,OU,any,55,0,0,2,0,53,2,0,0,0,0,53,2,0,0,2,55,2,0,0,0,0,2
+2022-23,development,Schema selection,2023-03-06,PL,selected,55,0,0,2,0,53,2,0,0,0,0,53,2,0,0,2,55,1,0,0,0,0,2
+2022-23,development,Schema selection,2023-03-06,PL,any,55,0,0,2,0,53,2,0,0,0,0,53,2,0,0,2,55,1,0,0,0,0,2
+2022-23,development,Schema selection,2023-03-13,ML,selected,54,0,0,4,0,50,4,0,0,0,0,50,4,0,0,4,54,0,0,0,0,1,4
+2022-23,development,Schema selection,2023-03-13,ML,any,54,0,0,4,0,50,4,0,0,0,0,50,4,0,0,4,54,0,0,0,0,1,4
+2022-23,development,Schema selection,2023-03-13,OU,selected,54,0,0,4,0,50,4,0,0,0,0,50,4,0,0,4,54,2,0,0,0,0,4
+2022-23,development,Schema selection,2023-03-13,OU,any,54,0,0,4,0,50,4,0,0,0,0,50,4,0,0,4,54,2,0,0,0,0,4
+2022-23,development,Schema selection,2023-03-13,PL,selected,54,0,0,4,0,50,4,0,0,0,0,50,4,0,0,4,54,4,0,0,0,0,4
+2022-23,development,Schema selection,2023-03-13,PL,any,54,0,0,4,0,50,4,0,0,0,0,50,4,0,0,4,54,4,0,0,0,0,4
+2022-23,development,Schema selection,2023-03-20,ML,selected,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-20,ML,any,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-20,OU,selected,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-20,OU,any,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-20,PL,selected,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-20,PL,any,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-27,ML,selected,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-27,ML,any,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-27,OU,selected,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-27,OU,any,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-27,PL,selected,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-03-27,PL,any,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-03,ML,selected,49,0,0,3,0,46,0,3,0,0,0,46,0,0,3,0,49,0,0,0,0,0,3
+2022-23,development,Schema selection,2023-04-03,ML,any,49,0,0,3,0,46,0,3,0,0,0,46,0,0,3,0,49,0,0,0,0,0,3
+2022-23,development,Schema selection,2023-04-03,OU,selected,49,0,0,3,0,46,0,3,0,0,0,46,0,2,1,0,49,2,0,0,0,0,3
+2022-23,development,Schema selection,2023-04-03,OU,any,49,0,0,3,0,46,0,3,0,0,0,46,0,2,1,0,49,2,0,0,0,0,3
+2022-23,development,Schema selection,2023-04-03,PL,selected,49,0,0,3,0,46,0,3,0,0,0,46,0,0,3,0,49,0,0,0,0,0,3
+2022-23,development,Schema selection,2023-04-03,PL,any,49,0,0,3,0,46,0,3,0,0,0,46,0,0,3,0,49,0,0,0,0,0,3
+2022-23,development,Schema selection,2023-04-10,ML,selected,40,0,0,0,0,40,0,0,0,0,0,40,0,0,0,0,40,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-10,ML,any,40,0,0,0,0,40,0,0,0,0,0,40,0,0,0,0,40,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-10,OU,selected,40,0,0,0,0,40,0,0,0,0,0,40,0,0,0,0,40,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-10,OU,any,40,0,0,0,0,40,0,0,0,0,0,40,0,0,0,0,40,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-10,PL,selected,40,0,0,0,0,40,0,0,0,0,0,40,0,0,0,0,40,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-10,PL,any,40,0,0,0,0,40,0,0,0,0,0,40,0,0,0,0,40,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-17,ML,selected,28,0,0,0,0,28,0,0,0,0,0,28,0,0,0,0,28,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-17,ML,any,28,0,0,0,0,28,0,0,0,0,0,28,0,0,0,0,28,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-17,OU,selected,28,0,0,0,0,28,0,0,0,0,0,28,0,0,0,0,28,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-17,OU,any,28,0,0,0,0,28,0,0,0,0,0,28,0,0,0,0,28,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-17,PL,selected,28,0,0,0,0,28,0,0,0,0,0,28,0,0,0,0,28,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-17,PL,any,28,0,0,0,0,28,0,0,0,0,0,28,0,0,0,0,28,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-24,ML,selected,21,0,0,0,0,21,0,0,0,0,0,21,0,0,0,0,21,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-24,ML,any,21,0,0,0,0,21,0,0,0,0,0,21,0,0,0,0,21,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-24,OU,selected,21,0,0,0,0,21,0,0,0,0,0,21,0,0,0,0,21,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-24,OU,any,21,0,0,0,0,21,0,0,0,0,0,21,0,0,0,0,21,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-24,PL,selected,21,0,0,0,0,21,0,0,0,0,0,21,0,0,0,0,21,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-04-24,PL,any,21,0,0,0,0,21,0,0,0,0,0,21,0,0,0,0,21,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-01,ML,selected,12,0,0,0,0,12,0,0,0,0,0,12,0,0,0,0,12,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-01,ML,any,12,0,0,0,0,12,0,0,0,0,0,12,0,0,0,0,12,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-01,OU,selected,12,0,0,0,0,12,0,0,0,0,0,12,0,0,0,0,12,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-01,OU,any,12,0,0,0,0,12,0,0,0,0,0,12,0,0,0,0,12,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-01,PL,selected,12,0,0,0,0,12,0,0,0,0,0,12,0,0,0,0,12,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-01,PL,any,12,0,0,0,0,12,0,0,0,0,0,12,0,0,0,0,12,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-08,ML,selected,11,0,0,0,0,11,0,0,0,0,0,11,0,0,0,0,11,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-08,ML,any,11,0,0,0,0,11,0,0,0,0,0,11,0,0,0,0,11,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-08,OU,selected,11,0,0,0,0,11,0,0,0,0,0,11,0,0,0,0,11,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-08,OU,any,11,0,0,0,0,11,0,0,0,0,0,11,0,0,0,0,11,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-08,PL,selected,11,0,0,0,0,11,0,0,0,0,0,11,0,0,0,0,11,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-08,PL,any,11,0,0,0,0,11,0,0,0,0,0,11,0,0,0,0,11,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-15,ML,selected,5,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,5,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-15,ML,any,5,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,5,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-15,OU,selected,5,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,5,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-15,OU,any,5,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,5,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-15,PL,selected,5,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,5,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-15,PL,any,5,0,0,0,0,5,0,0,0,0,0,5,0,0,0,0,5,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-22,ML,selected,5,0,0,1,0,4,0,1,0,0,0,4,0,0,1,0,5,0,0,0,0,0,1
+2022-23,development,Schema selection,2023-05-22,ML,any,5,0,0,1,0,4,0,1,0,0,0,4,0,0,1,0,5,0,0,0,0,0,1
+2022-23,development,Schema selection,2023-05-22,OU,selected,5,0,0,1,0,4,0,1,0,0,0,4,0,1,0,0,5,1,0,0,0,0,1
+2022-23,development,Schema selection,2023-05-22,OU,any,5,0,0,1,0,4,0,1,0,0,0,4,0,1,0,0,5,1,0,0,0,0,1
+2022-23,development,Schema selection,2023-05-22,PL,selected,5,0,0,1,0,4,0,1,0,0,0,4,0,0,1,0,5,0,0,0,0,0,1
+2022-23,development,Schema selection,2023-05-22,PL,any,5,0,0,1,0,4,0,1,0,0,0,4,0,0,1,0,5,0,0,0,0,0,1
+2022-23,development,Schema selection,2023-05-29,ML,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-29,ML,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-29,OU,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-29,OU,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-29,PL,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-05-29,PL,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-05,ML,selected,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-05,ML,any,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-05,OU,selected,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-05,OU,any,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-05,PL,selected,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-05,PL,any,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-12,ML,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-12,ML,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-12,OU,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-12,OU,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-12,PL,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2022-23,development,Schema selection,2023-06-12,PL,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-09,ML,selected,34,0,0,0,0,34,0,0,0,0,0,34,0,0,0,0,34,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-09,ML,any,34,0,0,0,0,34,0,0,0,0,0,34,0,0,0,0,34,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-09,OU,selected,34,0,0,0,0,34,0,0,0,0,0,34,0,0,0,0,34,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-09,OU,any,34,0,0,0,0,34,0,0,0,0,0,34,0,0,0,0,34,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-09,PL,selected,34,0,0,0,0,34,0,0,0,0,0,34,0,0,0,0,34,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-09,PL,any,34,0,0,0,0,34,0,0,0,0,0,34,0,0,0,0,34,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-16,ML,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-16,ML,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-16,OU,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-16,OU,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-16,PL,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-16,PL,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-23,ML,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-23,ML,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-23,OU,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-23,OU,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-23,PL,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-23,PL,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-30,ML,selected,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-30,ML,any,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-30,OU,selected,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-30,OU,any,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-30,PL,selected,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-10-30,PL,any,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-06,ML,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-06,ML,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-06,OU,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-06,OU,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-06,PL,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-06,PL,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-13,ML,selected,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-13,ML,any,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-13,OU,selected,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-13,OU,any,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-13,PL,selected,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-13,PL,any,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-20,ML,selected,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-20,ML,any,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-20,OU,selected,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-20,OU,any,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-20,PL,selected,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-20,PL,any,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-11-27,ML,selected,53,0,0,16,0,37,0,16,0,0,0,37,0,0,16,0,53,0,0,0,0,0,16
+2023-24,development,Forward validation,2023-11-27,ML,any,53,0,0,16,0,37,0,16,0,0,0,37,0,0,16,0,53,0,0,0,0,0,16
+2023-24,development,Forward validation,2023-11-27,OU,selected,53,0,0,16,0,37,0,16,0,0,0,37,0,8,8,0,53,8,0,0,0,0,16
+2023-24,development,Forward validation,2023-11-27,OU,any,53,0,0,16,0,37,0,16,0,0,0,37,0,8,8,0,53,8,0,0,0,0,16
+2023-24,development,Forward validation,2023-11-27,PL,selected,53,0,0,16,0,37,0,16,0,0,0,37,0,7,9,0,53,7,0,0,0,0,16
+2023-24,development,Forward validation,2023-11-27,PL,any,53,0,0,16,0,37,0,16,0,0,0,37,0,7,9,0,53,7,0,0,0,0,16
+2023-24,development,Forward validation,2023-12-04,ML,selected,54,0,0,14,0,40,1,13,0,0,0,40,1,0,13,1,54,0,0,0,0,0,14
+2023-24,development,Forward validation,2023-12-04,ML,any,54,0,0,14,0,40,1,13,0,0,0,40,1,0,13,1,54,0,0,0,0,0,14
+2023-24,development,Forward validation,2023-12-04,OU,selected,54,0,0,14,0,40,1,13,0,0,0,40,1,6,7,1,54,6,0,0,0,0,14
+2023-24,development,Forward validation,2023-12-04,OU,any,54,0,0,14,0,40,1,13,0,0,0,40,1,6,7,1,54,6,0,0,0,0,14
+2023-24,development,Forward validation,2023-12-04,PL,selected,54,0,0,14,0,40,1,13,0,0,0,40,1,7,6,1,54,7,0,0,0,0,14
+2023-24,development,Forward validation,2023-12-04,PL,any,54,0,0,14,0,40,1,13,0,0,0,40,1,7,6,1,54,7,0,0,0,0,14
+2023-24,development,Forward validation,2023-12-11,ML,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-11,ML,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-11,OU,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-11,OU,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-11,PL,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-11,PL,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-18,ML,selected,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-18,ML,any,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-18,OU,selected,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-18,OU,any,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-18,PL,selected,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-18,PL,any,49,0,0,0,0,49,0,0,0,0,0,49,0,0,0,0,49,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-25,ML,selected,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-25,ML,any,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-25,OU,selected,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-25,OU,any,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-25,PL,selected,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2023-12-25,PL,any,45,0,0,0,0,45,0,0,0,0,0,45,0,0,0,0,45,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-01,ML,selected,48,0,0,10,0,38,1,9,0,0,0,38,1,0,9,1,48,0,0,0,0,1,10
+2023-24,development,Forward validation,2024-01-01,ML,any,48,0,0,10,0,38,1,9,0,0,0,38,1,0,9,1,48,0,0,0,0,1,10
+2023-24,development,Forward validation,2024-01-01,OU,selected,48,0,0,10,0,38,1,9,0,0,0,38,1,4,5,1,48,5,0,0,0,0,10
+2023-24,development,Forward validation,2024-01-01,OU,any,48,0,0,10,0,38,1,9,0,0,0,38,1,4,5,1,48,5,0,0,0,0,10
+2023-24,development,Forward validation,2024-01-01,PL,selected,48,0,0,10,0,38,1,9,0,0,0,38,1,5,4,1,48,6,0,0,0,0,10
+2023-24,development,Forward validation,2024-01-01,PL,any,48,0,0,10,0,38,1,9,0,0,0,38,1,5,4,1,48,6,0,0,0,0,10
+2023-24,development,Forward validation,2024-01-08,ML,selected,50,0,0,16,0,34,3,13,0,0,0,34,3,0,13,3,50,0,0,0,0,0,16
+2023-24,development,Forward validation,2024-01-08,ML,any,50,0,0,16,0,34,3,13,0,0,0,34,3,0,13,3,50,0,0,0,0,0,16
+2023-24,development,Forward validation,2024-01-08,OU,selected,50,0,0,16,0,34,3,13,0,0,0,34,3,8,5,3,50,8,0,0,0,0,16
+2023-24,development,Forward validation,2024-01-08,OU,any,50,0,0,16,0,34,3,13,0,0,0,34,3,8,5,3,50,8,0,0,0,0,16
+2023-24,development,Forward validation,2024-01-08,PL,selected,50,0,0,16,0,34,3,13,0,0,0,34,3,6,7,3,50,6,0,0,0,0,16
+2023-24,development,Forward validation,2024-01-08,PL,any,50,0,0,16,0,34,3,13,0,0,0,34,3,6,7,3,50,6,0,0,0,0,16
+2023-24,development,Forward validation,2024-01-15,ML,selected,53,0,0,21,0,32,11,10,0,0,0,32,11,0,10,11,53,0,0,0,0,2,21
+2023-24,development,Forward validation,2024-01-15,ML,any,53,0,0,21,0,32,11,10,0,0,0,32,11,0,10,13,53,0,0,0,0,2,21
+2023-24,development,Forward validation,2024-01-15,OU,selected,53,0,0,21,0,32,11,10,0,0,0,32,11,6,4,11,53,11,0,0,0,0,21
+2023-24,development,Forward validation,2024-01-15,OU,any,53,0,0,21,0,32,11,10,0,0,0,32,11,6,4,13,53,11,0,0,0,0,21
+2023-24,development,Forward validation,2024-01-15,PL,selected,53,0,0,21,0,32,11,10,0,0,0,32,11,1,9,11,53,4,0,0,0,0,21
+2023-24,development,Forward validation,2024-01-15,PL,any,53,0,0,21,0,32,11,10,0,0,0,32,11,1,9,13,53,4,0,0,0,0,21
+2023-24,development,Forward validation,2024-01-22,ML,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-22,ML,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-22,OU,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-22,OU,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-22,PL,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-22,PL,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-29,ML,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-29,ML,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-29,OU,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-29,OU,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-29,PL,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-01-29,PL,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-05,ML,selected,38,0,0,0,0,38,0,0,0,0,0,38,0,0,0,0,38,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-05,ML,any,38,0,0,0,0,38,0,0,0,0,0,38,0,0,0,0,38,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-05,OU,selected,38,0,0,0,0,38,0,0,0,0,0,38,0,0,0,0,38,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-05,OU,any,38,0,0,0,0,38,0,0,0,0,0,38,0,0,0,0,38,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-05,PL,selected,38,0,0,0,0,38,0,0,0,0,0,38,0,0,0,0,38,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-05,PL,any,38,0,0,0,0,38,0,0,0,0,0,38,0,0,0,0,38,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-12,ML,selected,47,0,0,4,0,43,0,4,0,0,0,43,0,0,4,0,47,0,0,0,0,1,4
+2023-24,development,Forward validation,2024-02-12,ML,any,47,0,0,4,0,43,0,4,0,0,0,43,0,0,4,0,47,0,0,0,0,1,4
+2023-24,development,Forward validation,2024-02-12,OU,selected,47,0,0,4,0,43,0,4,0,0,0,43,0,3,1,0,47,3,0,0,0,0,4
+2023-24,development,Forward validation,2024-02-12,OU,any,47,0,0,4,0,43,0,4,0,0,0,43,0,3,1,0,47,3,0,0,0,0,4
+2023-24,development,Forward validation,2024-02-12,PL,selected,47,0,0,4,0,43,0,4,0,0,0,43,0,0,4,0,47,0,0,0,0,0,4
+2023-24,development,Forward validation,2024-02-12,PL,any,47,0,0,4,0,43,0,4,0,0,0,43,0,0,4,0,47,0,0,0,0,0,4
+2023-24,development,Forward validation,2024-02-19,ML,selected,57,0,0,0,0,57,0,0,0,0,0,57,0,0,0,0,57,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-19,ML,any,57,0,0,0,0,57,0,0,0,0,0,57,0,0,0,0,57,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-19,OU,selected,57,0,0,0,0,57,0,0,0,0,0,57,0,0,0,0,57,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-19,OU,any,57,0,0,0,0,57,0,0,0,0,0,57,0,0,0,0,57,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-19,PL,selected,57,0,0,0,0,57,0,0,0,0,0,57,0,0,0,0,57,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-19,PL,any,57,0,0,0,0,57,0,0,0,0,0,57,0,0,0,0,57,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-26,ML,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-26,ML,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-26,OU,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-26,OU,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-26,PL,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-02-26,PL,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-04,ML,selected,52,0,0,1,0,51,0,1,0,0,0,51,0,0,1,0,52,0,0,0,0,0,1
+2023-24,development,Forward validation,2024-03-04,ML,any,52,0,0,1,0,51,0,1,0,0,0,51,0,0,1,0,52,0,0,0,0,0,1
+2023-24,development,Forward validation,2024-03-04,OU,selected,52,0,0,1,0,51,0,1,0,0,0,51,0,0,1,0,52,0,0,0,0,0,1
+2023-24,development,Forward validation,2024-03-04,OU,any,52,0,0,1,0,51,0,1,0,0,0,51,0,0,1,0,52,0,0,0,0,0,1
+2023-24,development,Forward validation,2024-03-04,PL,selected,52,0,0,1,0,51,0,1,0,0,0,51,0,1,0,0,52,1,0,0,0,0,1
+2023-24,development,Forward validation,2024-03-04,PL,any,52,0,0,1,0,51,0,1,0,0,0,51,0,1,0,0,52,1,0,0,0,0,1
+2023-24,development,Forward validation,2024-03-11,ML,selected,53,0,0,4,0,49,4,0,0,0,0,49,4,0,0,4,53,0,0,0,0,0,4
+2023-24,development,Forward validation,2024-03-11,ML,any,53,0,0,4,0,49,4,0,0,0,0,49,4,0,0,4,53,0,0,0,0,0,4
+2023-24,development,Forward validation,2024-03-11,OU,selected,53,0,0,4,0,49,4,0,0,0,0,49,4,0,0,4,53,3,0,0,0,0,4
+2023-24,development,Forward validation,2024-03-11,OU,any,53,0,0,4,0,49,4,0,0,0,0,49,4,0,0,4,53,3,0,0,0,0,4
+2023-24,development,Forward validation,2024-03-11,PL,selected,53,0,0,4,0,49,4,0,0,0,0,49,4,0,0,4,53,0,0,0,0,0,4
+2023-24,development,Forward validation,2024-03-11,PL,any,53,0,0,4,0,49,4,0,0,0,0,49,4,0,0,4,53,0,0,0,0,0,4
+2023-24,development,Forward validation,2024-03-18,ML,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-18,ML,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-18,OU,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-18,OU,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-18,PL,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-18,PL,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-25,ML,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-25,ML,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-25,OU,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-25,OU,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-25,PL,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-03-25,PL,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-01,ML,selected,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-01,ML,any,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-01,OU,selected,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-01,OU,any,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-01,PL,selected,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-01,PL,any,56,0,0,0,0,56,0,0,0,0,0,56,0,0,0,0,56,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-08,ML,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-08,ML,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-08,OU,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-08,OU,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-08,PL,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-08,PL,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-15,ML,selected,32,0,0,0,0,32,0,0,0,0,0,32,0,0,0,0,32,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-15,ML,any,32,0,0,0,0,32,0,0,0,0,0,32,0,0,0,0,32,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-15,OU,selected,32,0,0,0,0,32,0,0,0,0,0,32,0,0,0,0,32,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-15,OU,any,32,0,0,0,0,32,0,0,0,0,0,32,0,0,0,0,32,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-15,PL,selected,32,0,0,0,0,32,0,0,0,0,0,32,0,0,0,0,32,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-15,PL,any,32,0,0,0,0,32,0,0,0,0,0,32,0,0,0,0,32,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-22,ML,selected,25,0,0,3,0,22,0,3,0,0,0,22,0,0,3,0,25,0,0,0,0,0,3
+2023-24,development,Forward validation,2024-04-22,ML,any,25,0,0,3,0,22,0,3,0,0,0,22,0,0,3,0,25,0,0,0,0,0,3
+2023-24,development,Forward validation,2024-04-22,OU,selected,25,0,0,3,0,22,0,3,0,0,0,22,0,3,0,0,25,3,0,0,0,0,3
+2023-24,development,Forward validation,2024-04-22,OU,any,25,0,0,3,0,22,0,3,0,0,0,22,0,3,0,0,25,3,0,0,0,0,3
+2023-24,development,Forward validation,2024-04-22,PL,selected,25,0,0,3,0,22,0,3,0,0,0,22,0,3,0,0,25,3,0,0,0,0,3
+2023-24,development,Forward validation,2024-04-22,PL,any,25,0,0,3,0,22,0,3,0,0,0,22,0,3,0,0,25,3,0,0,0,0,3
+2023-24,development,Forward validation,2024-04-29,ML,selected,14,0,0,0,0,14,0,0,0,0,0,14,0,0,0,0,14,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-29,ML,any,14,0,0,0,0,14,0,0,0,0,0,14,0,0,0,0,14,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-29,OU,selected,14,0,0,0,0,14,0,0,0,0,0,14,0,0,0,0,14,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-29,OU,any,14,0,0,0,0,14,0,0,0,0,0,14,0,0,0,0,14,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-29,PL,selected,14,0,0,0,0,14,0,0,0,0,0,14,0,0,0,0,14,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-04-29,PL,any,14,0,0,0,0,14,0,0,0,0,0,14,0,0,0,0,14,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-06,ML,selected,13,0,0,0,0,13,0,0,0,0,0,13,0,0,0,0,13,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-06,ML,any,13,0,0,0,0,13,0,0,0,0,0,13,0,0,0,0,13,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-06,OU,selected,13,0,0,0,0,13,0,0,0,0,0,13,0,0,0,0,13,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-06,OU,any,13,0,0,0,0,13,0,0,0,0,0,13,0,0,0,0,13,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-06,PL,selected,13,0,0,0,0,13,0,0,0,0,0,13,0,0,0,0,13,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-06,PL,any,13,0,0,0,0,13,0,0,0,0,0,13,0,0,0,0,13,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-13,ML,selected,10,0,0,3,0,7,0,3,0,0,0,7,0,0,3,0,10,0,0,0,0,0,3
+2023-24,development,Forward validation,2024-05-13,ML,any,10,0,0,3,0,7,0,3,0,0,0,7,0,0,3,0,10,0,0,0,0,0,3
+2023-24,development,Forward validation,2024-05-13,OU,selected,10,0,0,3,0,7,0,3,0,0,0,7,0,3,0,0,10,3,0,0,0,0,3
+2023-24,development,Forward validation,2024-05-13,OU,any,10,0,0,3,0,7,0,3,0,0,0,7,0,3,0,0,10,3,0,0,0,0,3
+2023-24,development,Forward validation,2024-05-13,PL,selected,10,0,0,3,0,7,0,3,0,0,0,7,0,2,1,0,10,2,0,0,0,0,3
+2023-24,development,Forward validation,2024-05-13,PL,any,10,0,0,3,0,7,0,3,0,0,0,7,0,2,1,0,10,2,0,0,0,0,3
+2023-24,development,Forward validation,2024-05-20,ML,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-20,ML,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-20,OU,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-20,OU,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-20,PL,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-20,PL,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-27,ML,selected,7,0,0,0,0,7,0,0,0,0,0,7,0,0,0,0,7,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-27,ML,any,7,0,0,0,0,7,0,0,0,0,0,7,0,0,0,0,7,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-27,OU,selected,7,0,0,0,0,7,0,0,0,0,0,7,0,0,0,0,7,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-27,OU,any,7,0,0,0,0,7,0,0,0,0,0,7,0,0,0,0,7,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-27,PL,selected,7,0,0,0,0,7,0,0,0,0,0,7,0,0,0,0,7,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-05-27,PL,any,7,0,0,0,0,7,0,0,0,0,0,7,0,0,0,0,7,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-03,ML,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-03,ML,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-03,OU,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-03,OU,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-03,PL,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-03,PL,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-10,ML,selected,3,0,0,1,0,2,0,1,0,0,0,2,0,0,1,0,3,0,0,0,0,0,1
+2023-24,development,Forward validation,2024-06-10,ML,any,3,0,0,1,0,2,0,1,0,0,0,2,0,0,1,0,3,0,0,0,0,0,1
+2023-24,development,Forward validation,2024-06-10,OU,selected,3,0,0,1,0,2,0,1,0,0,0,2,0,1,0,0,3,1,0,0,0,0,1
+2023-24,development,Forward validation,2024-06-10,OU,any,3,0,0,1,0,2,0,1,0,0,0,2,0,1,0,0,3,1,0,0,0,0,1
+2023-24,development,Forward validation,2024-06-10,PL,selected,3,0,0,1,0,2,0,1,0,0,0,2,0,0,1,0,3,0,0,0,0,0,1
+2023-24,development,Forward validation,2024-06-10,PL,any,3,0,0,1,0,2,0,1,0,0,0,2,0,0,1,0,3,0,0,0,0,0,1
+2023-24,development,Forward validation,2024-06-17,ML,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-17,ML,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-17,OU,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-17,OU,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-17,PL,selected,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-17,PL,any,2,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-24,ML,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-24,ML,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-24,OU,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-24,OU,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-24,PL,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2023-24,development,Forward validation,2024-06-24,PL,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-09-30,ML,selected,2,0,0,1,0,1,0,1,0,0,0,1,0,0,1,0,2,0,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2024-09-30,ML,any,2,0,0,1,0,1,0,1,0,0,0,1,0,0,1,0,2,0,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2024-09-30,OU,selected,2,0,0,1,0,1,0,1,0,0,0,1,0,0,1,0,2,0,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2024-09-30,OU,any,2,0,0,1,0,1,0,1,0,0,0,1,0,0,1,0,2,0,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2024-09-30,PL,selected,2,0,0,1,0,1,0,1,0,0,0,1,0,1,0,0,2,1,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2024-09-30,PL,any,2,0,0,1,0,1,0,1,0,0,0,1,0,1,0,0,2,1,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2024-10-07,ML,selected,38,22,0,22,0,16,7,15,0,0,0,16,7,0,15,7,38,0,0,0,0,0,22
+2024-25,holdout_2025,2025 final test,2024-10-07,ML,any,38,22,0,22,0,16,7,15,0,0,0,16,7,0,15,8,38,0,0,0,0,0,22
+2024-25,holdout_2025,2025 final test,2024-10-07,OU,selected,38,22,22,22,22,16,7,0,3,8,4,16,7,8,7,7,16,13,3,9,10,0,22
+2024-25,holdout_2025,2025 final test,2024-10-07,OU,any,38,22,22,22,22,16,7,0,0,3,12,16,7,7,8,8,16,14,4,10,20,0,22
+2024-25,holdout_2025,2025 final test,2024-10-07,PL,selected,38,22,0,22,0,16,7,15,0,0,0,16,7,7,8,7,38,8,0,0,0,0,22
+2024-25,holdout_2025,2025 final test,2024-10-07,PL,any,38,22,0,22,0,16,7,15,0,0,0,16,7,5,10,8,38,8,0,0,0,0,22
+2024-25,holdout_2025,2025 final test,2024-10-14,ML,selected,49,19,19,0,0,49,0,0,0,0,0,49,0,0,0,0,30,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-14,ML,any,49,19,19,0,0,49,0,0,0,0,0,49,0,0,0,0,30,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-14,OU,selected,49,19,19,0,0,49,0,0,0,0,0,49,0,0,0,0,30,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-14,OU,any,49,19,19,0,0,49,0,0,0,0,0,49,0,0,0,0,30,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-14,PL,selected,49,19,11,0,0,49,0,0,0,0,0,49,0,0,0,0,38,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-14,PL,any,49,19,11,0,0,49,0,0,0,0,0,49,0,0,0,0,38,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-21,ML,selected,49,18,18,0,0,49,0,0,0,0,0,49,0,0,0,0,31,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-21,ML,any,49,18,18,0,0,49,0,0,0,0,0,49,0,0,0,0,31,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-21,OU,selected,49,18,18,0,0,49,0,0,0,0,0,49,0,0,0,0,31,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-21,OU,any,49,18,18,0,0,49,0,0,0,0,0,49,0,0,0,0,31,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-21,PL,selected,49,18,1,0,0,49,0,0,0,0,0,49,0,0,0,0,48,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-21,PL,any,49,18,1,0,0,49,0,0,0,0,0,49,0,0,0,0,48,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-28,ML,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-28,ML,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-28,OU,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-28,OU,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-28,PL,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-10-28,PL,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-04,ML,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-04,ML,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-04,OU,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-04,OU,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-04,PL,selected,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-04,PL,any,47,0,0,0,0,47,0,0,0,0,0,47,0,0,0,0,47,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-11,ML,selected,49,0,0,16,0,33,0,16,0,0,0,33,0,0,16,0,49,0,0,0,0,0,16
+2024-25,holdout_2025,2025 final test,2024-11-11,ML,any,49,0,0,16,0,33,0,16,0,0,0,33,0,0,16,0,49,0,0,0,0,0,16
+2024-25,holdout_2025,2025 final test,2024-11-11,OU,selected,49,0,0,16,0,33,0,16,0,0,0,33,0,9,7,0,49,9,0,0,0,0,16
+2024-25,holdout_2025,2025 final test,2024-11-11,OU,any,49,0,0,16,0,33,0,16,0,0,0,33,0,9,7,0,49,9,0,0,0,0,16
+2024-25,holdout_2025,2025 final test,2024-11-11,PL,selected,49,0,0,16,0,33,0,16,0,0,0,33,0,3,13,0,49,3,0,0,0,0,16
+2024-25,holdout_2025,2025 final test,2024-11-11,PL,any,49,0,0,16,0,33,0,16,0,0,0,33,0,3,13,0,49,3,0,0,0,0,16
+2024-25,holdout_2025,2025 final test,2024-11-18,ML,selected,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-18,ML,any,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-18,OU,selected,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-18,OU,any,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-18,PL,selected,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-18,PL,any,46,0,0,0,0,46,0,0,0,0,0,46,0,0,0,0,46,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-25,ML,selected,59,0,0,0,0,59,0,0,0,0,0,59,0,0,0,0,59,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-25,ML,any,59,0,0,0,0,59,0,0,0,0,0,59,0,0,0,0,59,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-25,OU,selected,59,0,0,0,0,59,0,0,0,0,0,59,0,0,0,0,59,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-25,OU,any,59,0,0,0,0,59,0,0,0,0,0,59,0,0,0,0,59,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-25,PL,selected,59,0,0,0,0,59,0,0,0,0,0,59,0,0,0,0,59,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-11-25,PL,any,59,0,0,0,0,59,0,0,0,0,0,59,0,0,0,0,59,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-02,ML,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-02,ML,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-02,OU,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-02,OU,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-02,PL,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-02,PL,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-09,ML,selected,51,0,0,24,0,27,5,19,0,0,0,27,5,0,19,5,51,0,0,0,0,1,24
+2024-25,holdout_2025,2025 final test,2024-12-09,ML,any,51,0,0,24,0,27,5,19,0,0,0,27,5,0,19,5,51,0,0,0,0,1,24
+2024-25,holdout_2025,2025 final test,2024-12-09,OU,selected,51,0,0,24,0,27,5,19,0,0,0,27,5,15,4,5,51,18,0,0,0,0,24
+2024-25,holdout_2025,2025 final test,2024-12-09,OU,any,51,0,0,24,0,27,5,19,0,0,0,27,5,15,4,5,51,18,0,0,0,0,24
+2024-25,holdout_2025,2025 final test,2024-12-09,PL,selected,51,0,0,24,0,27,5,19,0,0,0,27,5,9,10,5,51,11,0,0,0,0,24
+2024-25,holdout_2025,2025 final test,2024-12-09,PL,any,51,0,0,24,0,27,5,19,0,0,0,27,5,9,10,5,51,11,0,0,0,0,24
+2024-25,holdout_2025,2025 final test,2024-12-16,ML,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-16,ML,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-16,OU,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-16,OU,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-16,PL,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-16,PL,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-23,ML,selected,41,0,0,15,0,26,0,15,0,0,0,26,0,0,15,0,41,0,0,0,0,1,15
+2024-25,holdout_2025,2025 final test,2024-12-23,ML,any,41,0,0,15,0,26,0,15,0,0,0,26,0,0,15,0,41,0,0,0,0,1,15
+2024-25,holdout_2025,2025 final test,2024-12-23,OU,selected,41,0,0,15,0,26,0,15,0,0,0,26,0,11,4,0,41,11,0,0,0,0,15
+2024-25,holdout_2025,2025 final test,2024-12-23,OU,any,41,0,0,15,0,26,0,15,0,0,0,26,0,11,4,0,41,11,0,0,0,0,15
+2024-25,holdout_2025,2025 final test,2024-12-23,PL,selected,41,0,0,15,0,26,0,15,0,0,0,26,0,7,8,0,41,7,0,0,0,0,15
+2024-25,holdout_2025,2025 final test,2024-12-23,PL,any,41,0,0,15,0,26,0,15,0,0,0,26,0,7,8,0,41,7,0,0,0,0,15
+2024-25,holdout_2025,2025 final test,2024-12-30,ML,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-30,ML,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-30,OU,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-30,OU,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-30,PL,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2024-12-30,PL,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-06,ML,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-06,ML,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-06,OU,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-06,OU,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-06,PL,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-06,PL,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-13,ML,selected,51,0,0,15,0,36,2,13,0,0,0,36,2,0,13,2,51,0,0,0,0,2,15
+2024-25,holdout_2025,2025 final test,2025-01-13,ML,any,51,0,0,15,0,36,2,13,0,0,0,36,2,0,13,2,51,0,0,0,0,2,15
+2024-25,holdout_2025,2025 final test,2025-01-13,OU,selected,51,0,0,15,0,36,2,13,0,0,0,36,2,11,2,2,51,12,0,0,0,0,15
+2024-25,holdout_2025,2025 final test,2025-01-13,OU,any,51,0,0,15,0,36,2,13,0,0,0,36,2,11,2,2,51,12,0,0,0,0,15
+2024-25,holdout_2025,2025 final test,2025-01-13,PL,selected,51,0,0,15,0,36,2,13,0,0,0,36,2,3,10,2,51,3,0,0,0,0,15
+2024-25,holdout_2025,2025 final test,2025-01-13,PL,any,51,0,0,15,0,36,2,13,0,0,0,36,2,3,10,2,51,3,0,0,0,0,15
+2024-25,holdout_2025,2025 final test,2025-01-20,ML,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-20,ML,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-20,OU,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-20,OU,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-20,PL,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-20,PL,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-27,ML,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-27,ML,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-27,OU,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-27,OU,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-27,PL,selected,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-01-27,PL,any,50,0,0,0,0,50,0,0,0,0,0,50,0,0,0,0,50,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-03,ML,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-03,ML,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-03,OU,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-03,OU,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-03,PL,selected,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-03,PL,any,48,0,0,0,0,48,0,0,0,0,0,48,0,0,0,0,48,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-17,ML,selected,24,0,0,0,0,24,0,0,0,0,0,24,0,0,0,0,24,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-17,ML,any,24,0,0,0,0,24,0,0,0,0,0,24,0,0,0,0,24,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-17,OU,selected,24,0,0,0,0,24,0,0,0,0,0,24,0,0,0,0,24,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-17,OU,any,24,0,0,0,0,24,0,0,0,0,0,24,0,0,0,0,24,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-17,PL,selected,24,0,0,0,0,24,0,0,0,0,0,24,0,0,0,0,24,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-17,PL,any,24,0,0,0,0,24,0,0,0,0,0,24,0,0,0,0,24,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-24,ML,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-24,ML,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-24,OU,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-24,OU,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-24,PL,selected,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-02-24,PL,any,51,0,0,0,0,51,0,0,0,0,0,51,0,0,0,0,51,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-03,ML,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-03,ML,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-03,OU,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-03,OU,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-03,PL,selected,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-03,PL,any,54,0,0,0,0,54,0,0,0,0,0,54,0,0,0,0,54,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-10,ML,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-10,ML,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-10,OU,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-10,OU,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-10,PL,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-10,PL,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-17,ML,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-17,ML,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-17,OU,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-17,OU,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-17,PL,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-17,PL,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-24,ML,selected,53,0,0,0,0,53,0,0,0,0,0,53,0,0,0,0,53,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-24,ML,any,53,0,0,0,0,53,0,0,0,0,0,53,0,0,0,0,53,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-24,OU,selected,53,0,0,0,0,53,0,0,0,0,0,53,0,0,0,0,53,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-24,OU,any,53,0,0,0,0,53,0,0,0,0,0,53,0,0,0,0,53,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-24,PL,selected,53,0,0,0,0,53,0,0,0,0,0,53,0,0,0,0,53,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-24,PL,any,53,0,0,0,0,53,0,0,0,0,0,53,0,0,0,0,53,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-31,ML,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-31,ML,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-31,OU,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-31,OU,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-31,PL,selected,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-03-31,PL,any,52,0,0,0,0,52,0,0,0,0,0,52,0,0,0,0,52,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-07,ML,selected,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-07,ML,any,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-07,OU,selected,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-07,OU,any,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-07,PL,selected,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-07,PL,any,55,0,0,0,0,55,0,0,0,0,0,55,0,0,0,0,55,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-14,ML,selected,34,0,0,6,0,28,0,6,0,0,0,28,0,0,6,0,34,0,0,0,0,0,6
+2024-25,holdout_2025,2025 final test,2025-04-14,ML,any,34,0,0,6,0,28,0,6,0,0,0,28,0,0,6,0,34,0,0,0,0,0,6
+2024-25,holdout_2025,2025 final test,2025-04-14,OU,selected,34,0,0,6,0,28,0,6,0,0,0,28,0,6,0,0,34,6,0,0,0,0,6
+2024-25,holdout_2025,2025 final test,2025-04-14,OU,any,34,0,0,6,0,28,0,6,0,0,0,28,0,6,0,0,34,6,0,0,0,0,6
+2024-25,holdout_2025,2025 final test,2025-04-14,PL,selected,34,0,0,6,0,28,0,6,0,0,0,28,0,3,3,0,34,3,0,0,0,0,6
+2024-25,holdout_2025,2025 final test,2025-04-14,PL,any,34,0,0,6,0,28,0,6,0,0,0,28,0,3,3,0,34,3,0,0,0,0,6
+2024-25,holdout_2025,2025 final test,2025-04-21,ML,selected,26,0,0,0,0,26,0,0,0,0,0,26,0,0,0,0,26,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-21,ML,any,26,0,0,0,0,26,0,0,0,0,0,26,0,0,0,0,26,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-21,OU,selected,26,0,0,0,0,26,0,0,0,0,0,26,0,0,0,0,26,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-21,OU,any,26,0,0,0,0,26,0,0,0,0,0,26,0,0,0,0,26,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-21,PL,selected,26,0,0,0,0,26,0,0,0,0,0,26,0,0,0,0,26,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-21,PL,any,26,0,0,0,0,26,0,0,0,0,0,26,0,0,0,0,26,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-28,ML,selected,16,0,0,0,0,16,0,0,0,0,0,16,0,0,0,0,16,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-28,ML,any,16,0,0,0,0,16,0,0,0,0,0,16,0,0,0,0,16,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-28,OU,selected,16,0,0,0,0,16,0,0,0,0,0,16,0,0,0,0,16,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-28,OU,any,16,0,0,0,0,16,0,0,0,0,0,16,0,0,0,0,16,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-28,PL,selected,16,0,0,0,0,16,0,0,0,0,0,16,0,0,0,0,16,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-04-28,PL,any,16,0,0,0,0,16,0,0,0,0,0,16,0,0,0,0,16,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-05,ML,selected,13,0,0,4,0,9,0,4,0,0,0,9,0,0,4,0,13,0,0,0,0,0,4
+2024-25,holdout_2025,2025 final test,2025-05-05,ML,any,13,0,0,4,0,9,0,4,0,0,0,9,0,0,4,0,13,0,0,0,0,0,4
+2024-25,holdout_2025,2025 final test,2025-05-05,OU,selected,13,0,0,4,0,9,0,4,0,0,0,9,0,3,1,0,13,3,0,0,0,0,4
+2024-25,holdout_2025,2025 final test,2025-05-05,OU,any,13,0,0,4,0,9,0,4,0,0,0,9,0,3,1,0,13,3,0,0,0,0,4
+2024-25,holdout_2025,2025 final test,2025-05-05,PL,selected,13,0,0,4,0,9,0,4,0,0,0,9,0,3,1,0,13,3,0,0,0,0,4
+2024-25,holdout_2025,2025 final test,2025-05-05,PL,any,13,0,0,4,0,9,0,4,0,0,0,9,0,3,1,0,13,3,0,0,0,0,4
+2024-25,holdout_2025,2025 final test,2025-05-12,ML,selected,10,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,10,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-12,ML,any,10,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,10,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-12,OU,selected,10,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,10,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-12,OU,any,10,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,10,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-12,PL,selected,10,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,10,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-12,PL,any,10,0,0,0,0,10,0,0,0,0,0,10,0,0,0,0,10,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-19,ML,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-19,ML,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-19,OU,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-19,OU,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-19,PL,selected,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-19,PL,any,6,0,0,0,0,6,0,0,0,0,0,6,0,0,0,0,6,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-26,ML,selected,4,0,0,0,0,4,0,0,0,0,0,4,0,0,0,0,4,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-26,ML,any,4,0,0,0,0,4,0,0,0,0,0,4,0,0,0,0,4,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-26,OU,selected,4,0,0,0,0,4,0,0,0,0,0,4,0,0,0,0,4,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-26,OU,any,4,0,0,0,0,4,0,0,0,0,0,4,0,0,0,0,4,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-26,PL,selected,4,0,0,0,0,4,0,0,0,0,0,4,0,0,0,0,4,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-05-26,PL,any,4,0,0,0,0,4,0,0,0,0,0,4,0,0,0,0,4,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-02,ML,selected,2,0,0,1,0,1,0,1,0,0,0,1,0,0,1,0,2,0,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2025-06-02,ML,any,2,0,0,1,0,1,0,1,0,0,0,1,0,0,1,0,2,0,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2025-06-02,OU,selected,2,0,0,1,0,1,0,1,0,0,0,1,0,1,0,0,2,1,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2025-06-02,OU,any,2,0,0,1,0,1,0,1,0,0,0,1,0,1,0,0,2,1,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2025-06-02,PL,selected,2,0,0,1,0,1,0,1,0,0,0,1,0,0,1,0,2,0,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2025-06-02,PL,any,2,0,0,1,0,1,0,1,0,0,0,1,0,0,1,0,2,0,0,0,0,0,1
+2024-25,holdout_2025,2025 final test,2025-06-09,ML,selected,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-09,ML,any,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-09,OU,selected,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-09,OU,any,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-09,PL,selected,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-09,PL,any,3,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,3,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-16,ML,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-16,ML,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-16,OU,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-16,OU,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-16,PL,selected,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0
+2024-25,holdout_2025,2025 final test,2025-06-16,PL,any,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0

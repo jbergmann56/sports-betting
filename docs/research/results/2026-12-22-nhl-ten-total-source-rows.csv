@@ -1,0 +1,11 @@
+game_id,source_row,source_date,raw_total,raw_price_text,raw_date2,raw_time,identity_status,feature_timing,price_mapping_ambiguous,structural_snapshot
+2024020005,2599,2024-10-08,6.0,-122/+102,,,exact,unverified_original,1,capture_time_unknown
+2024020007,2601,2024-10-09,6.0,-115/-105,,,exact,unverified_original,1,capture_time_unknown
+2024020011,2607,2024-10-10,6.0,-105/-115,,,exact,unverified_original,1,capture_time_unknown
+2024020014,2608,2024-10-10,6.5,-115/-105,,,exact,unverified_original,1,capture_time_unknown
+2024020015,2609,2024-10-10,6.5,-115/-105,,,exact,unverified_original,1,capture_time_unknown
+2024020019,2613,2024-10-10,6.0,-110/-110,,,exact,unverified_original,1,capture_time_unknown
+2024020020,2614,2024-10-11,6.5,EVEN/-120,,,exact,unverified_original,1,capture_time_unknown
+2024020022,2616,2024-10-11,6.0,-120/EVEN,,,exact,unverified_original,1,capture_time_unknown
+2024020023,2617,2024-10-11,6.0,-105/-115,,,exact,unverified_original,1,capture_time_unknown
+2024020037,2618,2024-10-12,6.0,-120/EVEN,,,exact,unverified_original,1,capture_time_unknown

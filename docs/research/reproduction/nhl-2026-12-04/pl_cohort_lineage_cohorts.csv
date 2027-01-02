@@ -1,0 +1,6 @@
+season_end,original_role,games,original_pl,additions,paired_pl,ml_only,neither,ml_only_direct,ml_only_open,chat_retained,chat_estimated,chat_missing,match,prediction_file
+2021,development,952,948,1,949,0,3,0,0,949,0,3,COUNTS_ONLY,UNVERIFIED
+2022,development,1401,1393,7,1400,1,0,0,0,1400,1,0,COUNTS_ONLY,UNVERIFIED
+2023,development,1400,300,0,300,1099,1,1099,2,300,1099,1,COUNTS_ONLY,UNVERIFIED
+2024,development,1400,0,0,0,1398,2,1398,2,0,1398,2,COUNTS_ONLY,UNVERIFIED
+2025,holdout_2025,1398,12,0,12,1386,0,1386,16,12,1386,0,COUNTS_ONLY,UNVERIFIED

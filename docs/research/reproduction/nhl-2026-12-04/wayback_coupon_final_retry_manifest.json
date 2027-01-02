@@ -1,0 +1,109 @@
+{
+  "capture_utc": "20250116225628",
+  "url": "https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+  "cdx_digest": "4OQSL2AI5FL3OPSSPLV5LGAEZBF5JXYU",
+  "requested_at_utc": "2026-12-18T19:51:36.6604349Z",
+  "http_status": 200,
+  "effective_replay_url": "https://web.archive.org/web/20250116225628id_/https://www.bovada.lv/services/sports/event/coupon/events/A/description/hockey/nhl?marketFilterId=def&preMatchOnly=true&eventsLimit=5000&lang=en",
+  "response_sha256": "ce2df5dd7d1d99c81d3bfab9da92f7329448a801a32621b48e44146f6101aa04",
+  "raw_bytes": 5335,
+  "local_filename": "20250116225628-4OQSL2AI5FL3OPSSPLV5LGAEZBF5JXYU.json",
+  "events": [
+    {
+      "id": "14722142",
+      "description": "Away Goals @ Home Goals",
+      "startTime": 1737072420000,
+      "live": false
+    },
+    {
+      "id": "14582771",
+      "description": "Anaheim Ducks @ Tampa Bay Lightning",
+      "startTime": 1737072480000,
+      "live": false
+    },
+    {
+      "id": "14583011",
+      "description": "Detroit Red Wings @ Florida Panthers",
+      "startTime": 1737072480000,
+      "live": false
+    },
+    {
+      "id": "14582782",
+      "description": "New Jersey Devils @ Toronto Maple Leafs",
+      "startTime": 1737072480000,
+      "live": false
+    },
+    {
+      "id": "14582689",
+      "description": "San Jose Sharks @ Columbus Blue Jackets",
+      "startTime": 1737072480000,
+      "live": false
+    },
+    {
+      "id": "14582745",
+      "description": "Washington Capitals @ Ottawa Senators",
+      "startTime": 1737072480000,
+      "live": false
+    },
+    {
+      "id": "14582728",
+      "description": "Philadelphia Flyers @ New York Islanders",
+      "startTime": 1737074280000,
+      "live": false
+    },
+    {
+      "id": "14582760",
+      "description": "Calgary Flames @ St. Louis Blues",
+      "startTime": 1737076080000,
+      "live": false
+    },
+    {
+      "id": "14582716",
+      "description": "Chicago Blackhawks @ Nashville Predators",
+      "startTime": 1737076080000,
+      "live": false
+    },
+    {
+      "id": "14582690",
+      "description": "Montreal Canadiens @ Dallas Stars",
+      "startTime": 1737076080000,
+      "live": false
+    },
+    {
+      "id": "14582806",
+      "description": "Seattle Kraken @ Winnipeg Jets",
+      "startTime": 1737076080000,
+      "live": false
+    },
+    {
+      "id": "14583085",
+      "description": "New York Rangers @ Utah Hockey Club",
+      "startTime": 1737079680000,
+      "live": false
+    },
+    {
+      "id": "14583053",
+      "description": "Edmonton Oilers @ Colorado Avalanche",
+      "startTime": 1737081480000,
+      "live": false
+    },
+    {
+      "id": "14582783",
+      "description": "Los Angeles Kings @ Vancouver Canucks",
+      "startTime": 1737083280000,
+      "live": false
+    },
+    {
+      "id": "14582652",
+      "description": "Pittsburgh Penguins @ Buffalo Sabres",
+      "startTime": 1737158880000,
+      "live": false
+    },
+    {
+      "id": "14582666",
+      "description": "Vegas Golden Knights @ Carolina Hurricanes",
+      "startTime": 1737158880000,
+      "live": false
+    }
+  ]
+}

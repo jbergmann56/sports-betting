@@ -1,0 +1,69 @@
+{
+  "captures": [
+    {
+      "file": "momentum.html",
+      "url": "https://www.renenunez.dev/nhl/games",
+      "code": 0,
+      "received": "2026-12-22T06:09:51.0760704Z",
+      "sha256": "e152d7315ecfa9c7d05d5432a0ceb9c4da999c0b59803895cab539faf00579f4"
+    },
+    {
+      "file": "puckcast.html",
+      "url": "https://puckcast.ai/predictions",
+      "code": 0,
+      "received": "2026-12-22T06:09:51.7971266Z",
+      "sha256": "b5d8535e3422a479e2a4000b0853f02ed4d4b600d94741074eabff178a704369"
+    },
+    {
+      "file": "score.json",
+      "url": "https://api-web.nhle.com/v1/score/2026-12-22?refresh=0609",
+      "code": 0,
+      "received": "2026-12-22T06:09:52.1506288Z",
+      "sha256": "b8905f163462d7ec2a6ac090f1554e75c51986e09ba94372f69b22a3aa5472fb"
+    }
+  ],
+  "private_directory": "NHL_DEC22_EXTERNAL_20261222T060948Z",
+  "early_ledger_sha256": "577f63cd060af6d6a9c26ffca6179a096cd0a2343c9f2ed08c4d44f4231982be",
+  "rows": [
+    {
+      "game_id": "2026020587",
+      "away": "CBJ",
+      "home": "PHI",
+      "early_home": 0.536,
+      "final_page_home": 0.449,
+      "change_pp": -8.7
+    },
+    {
+      "game_id": "2026020585",
+      "away": "WSH",
+      "home": "TOR",
+      "early_home": 0.411,
+      "final_page_home": 0.424,
+      "change_pp": 1.3
+    },
+    {
+      "game_id": "2026020586",
+      "away": "STL",
+      "home": "FLA",
+      "early_home": 0.517,
+      "final_page_home": 0.636,
+      "change_pp": 11.9
+    },
+    {
+      "game_id": "2026020588",
+      "away": "UTA",
+      "home": "VAN",
+      "early_home": 0.329,
+      "final_page_home": 0.28300000000000003,
+      "change_pp": -4.6
+    },
+    {
+      "game_id": "2026020589",
+      "away": "CAR",
+      "home": "VGK",
+      "early_home": 0.408,
+      "final_page_home": 0.397,
+      "change_pp": -1.1
+    }
+  ]
+}

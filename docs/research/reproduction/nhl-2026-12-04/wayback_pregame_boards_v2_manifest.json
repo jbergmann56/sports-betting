@@ -1,0 +1,23 @@
+{
+  "version": "archive-boards-v2",
+  "base": "e6924b882e44685eab23b81539433060fc498d1e",
+  "selection": "Apply v1 latest matched pregame capture per game to all 28 indexed responses. The final response adds only disjoint games. Read both listed CSV parts in order.",
+  "parts": [
+    {
+      "file": "wayback_pregame_boards_v1.csv",
+      "sha256_lf": "d57fdd006430a74282a62d6a385b8aa437b1dfb0273950ca4e504345c6fe4e74",
+      "sides": 702,
+      "games": 117
+    },
+    {
+      "file": "wayback_jan16_verified_sides.csv",
+      "sha256_lf": "69f929aa58ce8f9841253854688d6387076576fa91d861a7d266caa15c45f1d1",
+      "sides": 90,
+      "games": 15
+    }
+  ],
+  "physical_games": 132,
+  "sides": 792,
+  "market_pairs": 396,
+  "role": "Research quote sample; original v0.1 eligibility and model input availability require separate evidence."
+}
