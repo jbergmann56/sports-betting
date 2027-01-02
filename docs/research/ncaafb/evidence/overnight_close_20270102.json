@@ -1,0 +1,160 @@
+{
+  "night": "2027-01-01",
+  "slot_date": "2027-01-02",
+  "slot": "06:00",
+  "earlier_reports_verified": 8,
+  "earlier_evidence_verified": 8,
+  "test_sources_verified": 7,
+  "branch_artifacts": {
+    "docs/research/ncaafb/OPENING_RECEIPT_SEARCH_20270101.md": "60fb8e531b51a4ef0486302014634f320489236d3a2d2ad3f6ae810433975543",
+    "docs/research/ncaafb/SOURCE_REFRESH_20270101_2300.md": "3db60f0d59fa7efdfbe1f0077bd289973dd3865a9e4dfc0bc894ffd1bda28ba4",
+    "docs/research/ncaafb/FEATURE_PACKAGE_ACCESS_20270102_0000.md": "a3a093183b05386a04d20d5d8856913fdf751e61bdd82e32472be3ed2773a63f",
+    "docs/research/ncaafb/AUTHORITY_ARCHIVE_INVENTORY_20270102_0100.md": "c94accd319b5077c7be2777cbca905ac722151cb815eb0f91c3a5e9caf5791c2",
+    "docs/research/ncaafb/FEATURE_PACKAGE_CROSSWALK_20270102_0200.md": "53122a71c1c4dcbbf0b67b165cd247870189e6da28cb989752e318f39fd6f6ac",
+    "docs/research/ncaafb/NOV2_SOURCE_VERSIONS_20270102_0300.md": "80e4d0a13895d55411bd001da30000d24f9af0738d155ceaa4da7148b8316e83",
+    "docs/research/ncaafb/CONTINUOUS_SUPPORT_INVENTORY_20270102_0400.md": "3adf415cfcd4390366b5171fff5d69ed0983cc16c7709a8065683d515dc46ff5",
+    "docs/research/ncaafb/SLOPE_SUPPORT_CLOSURE_20270102_0500.md": "95e676c37fb405cb66ea0ecbff47aa58d02937c1860ed15ca8c92f7b61d2b8de",
+    "docs/research/ncaafb/evidence/jan1_opening_review_20270101_2200.json": "1e10652232667e1d68f0cd99db6e57e2bdd34f4c750cd2c8c5e66d0cd53b0537",
+    "docs/research/ncaafb/evidence/jan1_source_refresh_20270101_2300.json": "54d7b95dd16ecddaf3b93fb734cbcda084beecbacb6700492df4322168989d8a",
+    "docs/research/ncaafb/evidence/feature_package_access_20270102_0000.json": "0f3b3890e2556d1ca8716badeebe39e223c189f4b40919bcc18ebd320d934e69",
+    "docs/research/ncaafb/evidence/authority_archive_inventory_20270102_0100.json": "6c6570851fc0e5054133f87b83768a3e71fb8c090c85e22b93cdee44b2312db7",
+    "docs/research/ncaafb/evidence/feature_package_crosswalk_20270102_0200.json": "66b3f3c795e97fd28620196efb30ac37dc1e1523002c5f0789ad54a2322c833c",
+    "docs/research/ncaafb/evidence/nov2_source_versions_20270102_0300.json": "50375fa36625d4c7020363ee9a87929cd74bc2b959c39f4b228e484b1620c3cb",
+    "docs/research/ncaafb/evidence/continuous_support_inventory_20270102_0400.json": "e491328076b9034877c2fe1cba8644136336ac5676843da1ff912a8ae197ddc9",
+    "docs/research/ncaafb/evidence/slope_support_closure_20270102_0500.json": "f2a9f021a80a5d9be23bc62cec62f69d33c0afe2ff2cf3e8e08a7d7b97a84957",
+    "tests/test_ncaafb_jan1_review_inventory.py": "c4d4684c75e065f9ade43030e8a6645ea90e04df04377f4c60a641b3c81e34bc",
+    "tests/test_ncaafb_jan1_source_refresh.py": "dcf5a5443d52a9bf6910d8209479e2618e0f6d4737f6ff3a888b1c3f526e4fce",
+    "tests/test_ncaafb_authority_archive_inventory.py": "95f06d4285fc1ed6de01b61e867349eeeabb43b9be3b4fa621a9a7d5863da0eb",
+    "tests/test_ncaafb_feature_package_crosswalk.py": "a5a30d9c124a5f2365ebd5a8db36f3d3c294bdf35598c8f9aeba1d84f196501c",
+    "tests/test_ncaafb_nov2_source_versions.py": "fc0ae70524a0183c55d1b1f8d8e4686362fae7dfebab9496a800d77a46c89541",
+    "tests/test_ncaafb_continuous_support_inventory.py": "1df2aada208cc1ea3fa07c484c82627ad4faf3e481404e93a9fbb19d59089946",
+    "tests/test_ncaafb_slope_support_closure.py": "b90c358ac0ba65bcb2282d059c59ef496af9f81481e0401194bf2c2c852ee984"
+  },
+  "original_source_pins": {
+    "review.json": {
+      "bytes": 7766,
+      "sha256": "433b763c3e04144205a9b77554cb618d4204985d2087e95c11c299cac14bb97b"
+    },
+    "games.csv": {
+      "bytes": 2195,
+      "sha256": "be817a57ae4f1a0fa71e922ae7f49c7fa472d7d54e07a4cabcb3af269a050579"
+    },
+    "grades.csv": {
+      "bytes": 4658,
+      "sha256": "b781633ab6d67e03c50f1fdded98f25e881a1aefdca4232ccb9482adc0dbc069"
+    },
+    "run_receipt.json": {
+      "bytes": 4861,
+      "sha256": "5f30a37f830ff8cc46f463514ecdfcd11d8bf746e4a6d781e7d7226905f9c3bb"
+    },
+    "sources.json": {
+      "bytes": 1253,
+      "sha256": "3b68a2c6286afcc7564f774f5ea40842e1078834bf73ca42ef5f5801bf9c3c8c"
+    },
+    "espn_bowls.json": {
+      "bytes": 808846,
+      "sha256": "e001c67ff10244aee12e8be00a8151bf4515069ad44b0cc8c011187aed5a58c1"
+    },
+    "GAMBLING_RECOVERED_AUTHORITIES_EXISTING_MODELS_20261117.zip": {
+      "bytes": 15115185,
+      "sha256": "6d1ad03b2bfcca1bbc87e34d65be0ec5c2f5ec03f04893a06db52e58e6917de6"
+    },
+    "authority1_football.zip": {
+      "bytes": 1606444,
+      "sha256": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb"
+    },
+    "GAMBLING_DAILY_FEATURE_SOURCE_REPRO_20261112.zip": {
+      "bytes": 18786561,
+      "sha256": "77d7637777806501e8bf47b62003e7d48864d85bf0a4cd63ee5e23287f2ac46a"
+    },
+    "NCAAFB_CHAMPION_CHALLENGER_TIERS_20261102.zip": {
+      "bytes": 414484,
+      "sha256": "4efdb983fa5f2cea1bcaceb6f5b44aa47aa876a8cf9b8df5763419027763b320"
+    },
+    "NCAAFB_CONTINUOUS_SCORING_SUPPORT.zip": {
+      "bytes": 264233,
+      "sha256": "021852c4f025e4696f6b6161daae37347edee8d8e430a72201a7af45f0683b2e"
+    },
+    "NCAAFB_SLOPE_CALIBRATION_SUPPORT.zip": {
+      "bytes": 81890,
+      "sha256": "d26edebb597baa5aafa9a470380546fda084d5aba9f6041ad79c1dc16aab84c5"
+    }
+  },
+  "unique_test_methods": [
+    "tests/test_ncaafb_jan1_review_inventory.py::NewReviewTests::test_same_roster_and_no_new_finals",
+    "tests/test_ncaafb_jan1_review_inventory.py::NewReviewTests::test_corrupt_child_rejected",
+    "tests/test_ncaafb_jan1_review_inventory.py::NewReviewTests::test_duplicate_and_changed_margin_rejected",
+    "tests/test_ncaafb_jan1_review_inventory.py::NewReviewTests::test_state_counts_not_trusted",
+    "tests/test_ncaafb_jan1_source_refresh.py::Jan1SourceRefreshTests::test_new_source_chain_same_population_and_zero_new_finals",
+    "tests/test_ncaafb_jan1_source_refresh.py::Jan1SourceRefreshTests::test_each_original_corruption_fails_closed",
+    "tests/test_ncaafb_jan1_source_refresh.py::Jan1SourceRefreshTests::test_review_binding_clock_and_state_mismatches_rejected",
+    "tests/test_ncaafb_jan1_source_refresh.py::Jan1SourceRefreshTests::test_prior_score_conflict_and_duplicate_grade_rejected",
+    "tests/test_ncaafb_jan1_source_refresh.py::Jan1SourceRefreshTests::test_market_identity_conflict_and_quarantine_retained",
+    "tests/test_ncaafb_authority_archive_inventory.py::AuthorityInventoryTests::test_original_manifest_population_and_dependency_gaps",
+    "tests/test_ncaafb_authority_archive_inventory.py::AuthorityInventoryTests::test_original_byte_corruption_rejected",
+    "tests/test_ncaafb_authority_archive_inventory.py::AuthorityInventoryTests::test_duplicate_member_rejected",
+    "tests/test_ncaafb_authority_archive_inventory.py::AuthorityInventoryTests::test_redundant_evidence_not_independent_and_conflicts_rejected",
+    "tests/test_ncaafb_feature_package_crosswalk.py::FeaturePackageTests::test_real_manifest_and_version_boundaries",
+    "tests/test_ncaafb_feature_package_crosswalk.py::FeaturePackageTests::test_source_byte_corruption_rejected",
+    "tests/test_ncaafb_feature_package_crosswalk.py::FeaturePackageTests::test_incorrect_and_duplicate_manifest_entry_rejected",
+    "tests/test_ncaafb_feature_package_crosswalk.py::FeaturePackageTests::test_semantic_comparison_preserves_multiplicity_and_score_changes",
+    "tests/test_ncaafb_nov2_source_versions.py::Nov2SourceTests::test_original_hashes_and_bounded_numeric_changes",
+    "tests/test_ncaafb_nov2_source_versions.py::Nov2SourceTests::test_byte_corruption_rejected",
+    "tests/test_ncaafb_nov2_source_versions.py::Nov2SourceTests::test_reordering_and_missingness_remain_distinct",
+    "tests/test_ncaafb_nov2_source_versions.py::Nov2SourceTests::test_duplicate_ids_schema_and_population_changes_rejected",
+    "tests/test_ncaafb_continuous_support_inventory.py::ContinuousSupportTests::test_archived_links_grid_and_execution_boundary",
+    "tests/test_ncaafb_continuous_support_inventory.py::ContinuousSupportTests::test_byte_corruption_rejected",
+    "tests/test_ncaafb_continuous_support_inventory.py::ContinuousSupportTests::test_posterior_grid_duplicates_and_missing_pairs_rejected",
+    "tests/test_ncaafb_continuous_support_inventory.py::ContinuousSupportTests::test_invalid_weights_and_mass_rejected",
+    "tests/test_ncaafb_slope_support_closure.py::SlopeSupportClosureTests::test_original_dependency_closure_and_no_execution",
+    "tests/test_ncaafb_slope_support_closure.py::SlopeSupportClosureTests::test_source_corruption_rejected",
+    "tests/test_ncaafb_slope_support_closure.py::SlopeSupportClosureTests::test_duplicate_archive_member_rejected",
+    "tests/test_ncaafb_slope_support_closure.py::SlopeSupportClosureTests::test_shared_source_conflict_rejected"
+  ],
+  "distinct_methods_tonight": 29,
+  "new_close_unit_methods": 0,
+  "previous_night_methods_excluded": 38,
+  "expected_slots": [
+    "22:00",
+    "23:00",
+    "00:00",
+    "01:00",
+    "02:00",
+    "03:00",
+    "04:00",
+    "05:00",
+    "06:00"
+  ],
+  "missing_or_unverified_earlier_slots": [],
+  "failed_report_slots": [],
+  "access_failure": "00:00 November12ZIP transfer HTTP401 before bytes; byte recovery succeeded02:00; historical failure retained",
+  "p6_p7_coverage": {
+    "FINAL": 22,
+    "QUARANTINED": 1,
+    "PENDING": 11
+  },
+  "active_coverage": {
+    "FINAL": 22,
+    "IDENTITY_OR_START_CHANGED": 1,
+    "PENDING": 8
+  },
+  "new_unique_finals_tonight": 0,
+  "new_scores_tonight": 0,
+  "fits_tonight": 0,
+  "bootstrap_replays_tonight": 0,
+  "maximum_original_recovery_numeric_difference": 1.7e-13,
+  "closing_invariants": "PASS",
+  "authority_changed": false,
+  "baseline_artifacts_unchanged_since_opening": {
+    "docs/research/ncaafb/evidence/seven_final_increment_20270101_0000.json": "f881e90aced600927e67d0dd65f5bf7c414af163ad685603512a9ae7719b0ce4",
+    "docs/research/ncaafb/evidence/active_seven_increment_20270101_0100.json": "84649f785ff48f4eb6a6864ae6bfe77b4d1bf4fb673dbd1e4721a396b09730dc",
+    "docs/research/ncaafb/evidence/single_state_frozen_20261230_0300.csv": "79bf10163be79170ff4a93a68c89e2248e993c8b26762dca92b26ed65255b02c"
+  },
+  "root_inventory": {
+    "entries": 42,
+    "complete": true,
+    "latest_review": "postseason_w8_review_20261231T140543678179Z",
+    "new_pointer_at_close": false
+  },
+  "closing_lookup_note": "Local alias frozen_n30_input.csv is not a branch path (404); canonical single_state_frozen_20261230_0300.csv fetched at opening/current refs and matched."
+}
