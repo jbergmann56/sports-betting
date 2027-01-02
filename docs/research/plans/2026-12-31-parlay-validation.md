@@ -1,0 +1,7 @@
+# Research night 2026-12-31 CT
+Entry: ca8d4ba77fbb5e79585c0e63463eddeea0c517b0; PR95 open draft, PR31 closed. Entry CI both successful. Formal 7/16. Carry forward E1 numerical training and forecast reconstruction complete for recovered artifacts, historical point-in-time availability unverified; E2 original cohort 34 (10 strict, 1 supplemental, 12 provisional, 11 pending), one separate disjoint diagnostic, no qualified joint observations or standard combined offers. E5 last consolidated 41/260 core, 27 self-tests required.
+
+1. E2: seek disjoint pregame records and source receipts; require independent observation before feature cutoff, sealed forecast before actual start, physical-game deduplication, immutable hashes. Preserve original cohort. Baseline frozen P6 vs P7. Deliver source audit and admission decisions; no reconstructed quotes as observed.
+2. E5.1/E5.3: attempt pinned consolidated regression workspace; require 30 hashes, 260 core tests and 27 self-tests with execution receipt; ordinary CI not substitute.
+3. E1: if above blocked, independently verify additional historical archive pairs, distinguish custody from availability. Deliver counts and reproducible audit.
+4. E3/E4: evaluate joint calibration and matched exposure only on eligible data; distinguish retrospective/synthetic from prospective/economic evidence; no cash P&L inferred. No production changes or wagering. Report all failures, sample counts and checkpoints. Preserve privacy, public repo aggregate evidence only.

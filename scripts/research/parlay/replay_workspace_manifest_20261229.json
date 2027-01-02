@@ -1,0 +1,133 @@
+{
+  "scope": "research-only synthetic regression workspace",
+  "source_commit": "94c290510f3f36c9b7dc6aadbfdfa03a0fee253d",
+  "verification": "GitHub returned blob metadata at pinned commit; 29 internal pins match; adapter itself pinned from entry metadata; independent local byte verification and full execution pending",
+  "target_cases": 260,
+  "self_tests": {
+    "replay_inventory_20261228": 8,
+    "replay_child_status_20261228": 10,
+    "replay_identity_20261229": 9
+  },
+  "files": [
+    {
+      "path": "scripts/research/parlay/replay_inventory_20261228.py",
+      "blob_sha": "34133992b7f37c43f095f2a58285d97eae690278"
+    },
+    {
+      "path": "scripts/research/parlay/replay_child_status_20261228.py",
+      "blob_sha": "0091032f8cf5ef36e1d1c9b7ba9c2f1dbeed0f7f"
+    },
+    {
+      "path": "scripts/research/parlay/replay_identity_20261229.py",
+      "blob_sha": "3fd2f33abbaeac50760beb0fb11353fb17d31001"
+    },
+    {
+      "path": "scripts/research/parlay/unified_regression_20261220.py",
+      "blob_sha": "7ce87250c8b123411a6c63f48f446194c20da06d"
+    },
+    {
+      "path": "scripts/research/parlay/night_regression_20261226.py",
+      "blob_sha": "dcca55943157adc8a3421044ac61b7129baeb0e0"
+    },
+    {
+      "path": "scripts/research/parlay/test_night_regression_20261226.py",
+      "blob_sha": "d04a563443c1add62d6d3fe83c3f2937e88e8630"
+    },
+    {
+      "path": "scripts/research/parlay/test_cohort_identity_calendar_20261228.py",
+      "blob_sha": "f964f24db0d1004af8cf9d30dc628cd851d95358"
+    },
+    {
+      "path": "scripts/research/parlay/research_regression_runner.py",
+      "blob_sha": "5f48e91afb9a591ee0d0301fbbf7f8cf6d7c6b8f"
+    },
+    {
+      "path": "scripts/research/parlay/regression_extension_20261220.py",
+      "blob_sha": "7ef84b5c7f9b53a5143ec9a6e66a17dce40e81c8"
+    },
+    {
+      "path": "scripts/research/parlay/test_research_regression_runner.py",
+      "blob_sha": "4e2ab769a08c06c8a65a31e1e6f78d11527506fa"
+    },
+    {
+      "path": "scripts/research/parlay/lineage_archive_audit.py",
+      "blob_sha": "1df063fe481f37c6278a97d28762f014cb0e370c"
+    },
+    {
+      "path": "scripts/research/parlay/nested_source_audit.py",
+      "blob_sha": "1045096e1a8e04839ec14c044451bef5848ae6e6"
+    },
+    {
+      "path": "scripts/research/parlay/test_lineage_archive_audit.py",
+      "blob_sha": "12e739272fbebb8dee593cec7569cdc316f09350"
+    },
+    {
+      "path": "scripts/research/parlay/test_nested_source_audit.py",
+      "blob_sha": "f359f5d0429f4f29da50c9cc402caf1014c87183"
+    },
+    {
+      "path": "scripts/research/parlay/redaction_collision_fixture.py",
+      "blob_sha": "84df111937b13899e4b0d53cf6649889a95d4bfa"
+    },
+    {
+      "path": "scripts/research/parlay/prospective_timestamp_fixture.py",
+      "blob_sha": "cbf25ac4b2c1b07cf892bd18fa245d63f3a9bdff"
+    },
+    {
+      "path": "scripts/research/parlay/prospective_manifest_fixture.py",
+      "blob_sha": "78617931e3bc456dc5184288ff69d0333ae507c8"
+    },
+    {
+      "path": "scripts/research/parlay/integrated_anchor_fixture.py",
+      "blob_sha": "466f3f65074f8f8e9e5f068423f90511147eed46"
+    },
+    {
+      "path": "scripts/research/parlay/evidence_sufficiency_20261219.mjs",
+      "blob_sha": "40014689d9023b8554000229658dec8fe3208baa"
+    },
+    {
+      "path": "scripts/research/parlay/exposure_risk_fixture_20261219.mjs",
+      "blob_sha": "55ae3a9d26db69328ad19d632f89cc6eb318f824"
+    },
+    {
+      "path": "scripts/research/parlay/offer_consistency_gate_20261219.mjs",
+      "blob_sha": "984b9c22d7776ace4ab30566f24a73108b6ea5e5"
+    },
+    {
+      "path": "scripts/research/parlay/proper_score_diagnostics_20261219.mjs",
+      "blob_sha": "fabcc50cb05fea0c8a7ed859e805576ee15d7434"
+    },
+    {
+      "path": "scripts/research/parlay/historical_quote_record_join_20261220.mjs",
+      "blob_sha": "9b721d369d789440064a5b95a340db43f0aef8db"
+    },
+    {
+      "path": "scripts/research/parlay/paired_score_duplicate_blocks_20261220.mjs",
+      "blob_sha": "79f44c4d7c110e57eaa204d25aa3096121c3d965"
+    },
+    {
+      "path": "docs/research/implementations/2026-12-25-parlay-snapshot-provenance-2200.md",
+      "blob_sha": "3c5fc5bac6b0474a6fe7086e158089cb71cfabeb"
+    },
+    {
+      "path": "docs/research/implementations/2026-12-25-parlay-snapshot-custody-2300.md",
+      "blob_sha": "68037b208424443ca54f0c60f085f37777084038"
+    },
+    {
+      "path": "docs/research/implementations/2026-12-26-parlay-feature-availability-0000.md",
+      "blob_sha": "b887f12e94d515f94ede9e49624da3e3c1f6e784"
+    },
+    {
+      "path": "docs/research/implementations/2026-12-26-parlay-joint-coherence-0100.md",
+      "blob_sha": "398ad9fc9bd4a72f28d4d2686dfdd7f59e0767ae"
+    },
+    {
+      "path": "docs/research/implementations/2026-12-26-parlay-ternary-coherence-0200.md",
+      "blob_sha": "1e32f50e1038ba39b9f469fc4819f849c9d62653"
+    },
+    {
+      "path": "docs/research/implementations/2026-12-26-parlay-incident-tail-0300.md",
+      "blob_sha": "f8be494c3f1cd11012bece429affcc31fbe47f15"
+    }
+  ]
+}
