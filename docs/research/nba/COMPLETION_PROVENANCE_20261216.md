@@ -1,0 +1,17 @@
+# NBA completion timestamp provenance — December 16, 2026
+
+Objective: explain the 21-game completion containment failure in CHRONOLOGY_20261216.md. Hypothesis: the board wrapper passes a fixed run-start clock into completion metadata. Read-only source inspection; no production change or execution.
+
+Sources: producing commits 475904a7cab7f97503f84e6c14c6ac54c6c7a74f (Dec10 capture) and 32fcbd0a2783e46eb5bcb0baad3761b6e6581e00 (Dec12/13 captures). At BOTH refs, gambling/pipeline/nba_run.py sets started = now or datetime.now(timezone.utc), then calls run_nba_daily(... now=started). nba.py passes now to finish; common.py finish assigns finished_utc = (now or datetime.now(timezone.utc)).isoformat(). Therefore board-driven completion metadata reuses start rather than measuring completion. Source lines: common.py 99/102 at first ref and 111/114 at second; nba.py 445 and 412 respectively. This directly explains equal start/finish values. Archive sealing likewise accepts the supplied clock; it is not an independent completion witness.
+
+Population unchanged: prior 59 paired capture observations reduced to 28 unique games Dec8,10–13, excluding 31 repetitions from analysis view without outcomes. Private backup SHA256 15c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d. This run inspected 2 producing code versions, 4 source files per version (nba.py, nba_run.py, common.py, run_archive.py where available); no new game rows/outcomes/account inputs read. Source inspection confirms the identical clock path in nba_run.py, nba.py and common.py at both versions; run_archive.py inspected at second ref only.
+
+Prior evidence retained: 26/28 games have matched pinned quotes and both forecast timestamps before tipoff; 21/26 fail manifest completion containment; 5/26 pass. Two Dec8 games lack pinned quote CSV. New evidence explains the failure as timestamp provenance, not proof forecasts occurred after tipoff. It does NOT independently authenticate forecast clocks or recover actual completion times.
+
+Frozen NBA_R3_20261029, NBA_R4_V27_20261030 and NBA_V3_FULL_MARKET_20261122 unchanged; uncertified wrappers remain uncertified. Training/selection cutoffs and feature availability remain open. Quote/source timing and earliest-recorded selection rules remain as prior audit. Zero new certified OOS games. MAE/Brier/log loss/calibration/returns/EV/Kelly/actual cash P&L unavailable, not computed. No prospective evidence. Checkpoint 1 remains retrospective and separate from V27.1 replay evidence.
+
+Verification: direct source-path inspection at both immutable commits; no fit or repository tests run because this iteration changes documentation only. Decision: treat affected finished_utc as run-start metadata for research audit; never overwrite historical bytes or use it as independent scoring completion. No operational fix, challenger promotion or Plan A modification authorized. PR #60 stays draft.
+
+Next bounded task: validate raw capture body/meta linkage and feature/forecast timestamp generation at pinned commits; establish whether independent immutable evidence can support scoring cutoff. Recover Dec8 capture from known Drive folder or evaluate next valid capture without outcomes. No user file-location action required.
+
+Full Plan B unchanged: MOD-01 in progress, admission/profitability pending; FEAT-01 partial; EXT-01–10, MOD-02–09, FEAT-02–11, SIZE-01–09 pending. Reporting contract already persisted in engineering-policy. Raw/private/account data remain outside Git.

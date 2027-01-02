@@ -1,0 +1,89 @@
+{
+  "archive_bytes": 1860793,
+  "archive_sha256": "09a2c9837121da564771beea093705cbe406bf790ebf6cea07708f44699813ef",
+  "authenticated_input_chronology": false,
+  "batch": "FIVE_SPORT_20261106_AFTERNOON_V1",
+  "captures_utc": {
+    "2026-11-06T21:57:05.950647+00:00": 8,
+    "2026-11-06T22:04:41.160960+00:00": 1
+  },
+  "distinct_board_event_ids": 9,
+  "history_member_present": false,
+  "history_reference": "NBA_R4_history_through_20261105.csv",
+  "lanes": {
+    "r3": {
+      "capture_to_freeze_seconds": [
+        431.920183,
+        887.130496
+      ],
+      "freeze_to_start_seconds": [
+        6486.918857,
+        17286.918857
+      ],
+      "freeze_utc": [
+        "2026-11-06T22:11:53.081143+00:00"
+      ],
+      "ordered_rows": 27,
+      "quote_source": {
+        "USER_BOVADA_UNTIMESTAMPED": 27
+      },
+      "recorded_label": "NBA_AUTHORITATIVE_R3_20261029",
+      "rows": 27
+    },
+    "r4": {
+      "capture_to_freeze_seconds": [
+        429.096792,
+        884.307105
+      ],
+      "freeze_to_start_seconds": [
+        6489.742248,
+        17289.742248
+      ],
+      "freeze_utc": [
+        "2026-11-06T22:11:50.257752+00:00"
+      ],
+      "ordered_rows": 27,
+      "quote_source": {
+        "USER_BOVADA_UNTIMESTAMPED": 27
+      },
+      "recorded_label": "NBA_PREVIOUS_PRODUCTION_R4_20261030",
+      "rows": 27
+    }
+  },
+  "local_date": "2026-11-06",
+  "manifest_created_utc": "2026-11-06T22:22:37.463924+00:00",
+  "matched_games": 9,
+  "member_sha256": {
+    "quotes/nba_game_lines.csv": "e6bcbe6677141ff8f24f681d0e36d4ed95401b5234a639f271c705ec87cf9834",
+    "report/manifest.json": "6458e06f937dda4928bb8b8c6ab7223d27f88e04b2f6f3c133a8f385d34a3c17",
+    "scoring/nba_r3_full.csv": "402f6b0e9a31f5299e575544b25f6b5c8adab32177b6ea219e52c327047a61c2",
+    "scoring/nba_r4_full.csv": "15d31a2975eaf524f63788ad5202b435af6d6735942ab6e54145257a027e5529",
+    "scripts/score_nba_current.py": "d68c763bc64ca65ee20151ada54b0da041d907675a22d7eb9bb729759ee7991d"
+  },
+  "model_source_pointer": "libfile_dd03ce69b438819193f171717b4556c7",
+  "new_admissions": 0,
+  "outcomes_evaluated": 0,
+  "paired_keys_by_market": {
+    "Moneyline": 9,
+    "Spread": 9,
+    "Total": 9
+  },
+  "starts_utc": {
+    "2026-11-07T00:00:00+00:00": 2,
+    "2026-11-07T00:30:00+00:00": 1,
+    "2026-11-07T01:00:00+00:00": 4,
+    "2026-11-07T03:00:00+00:00": 2
+  },
+  "synthetic_rejections": [
+    "before quote",
+    "duplicate event",
+    "duplicate market",
+    "duplicate matchup",
+    "live",
+    "missing market",
+    "naive",
+    "tip",
+    "wrong home",
+    "wrong label"
+  ]
+}

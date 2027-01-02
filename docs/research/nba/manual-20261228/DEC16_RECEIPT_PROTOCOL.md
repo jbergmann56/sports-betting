@@ -1,0 +1,5 @@
+# MOD-01 / N28-04 manual continuation • December 28, 2026
+
+Follow [the 11 PM check](../night-20261228/CHECKPOINT_2300.md) with the first December 16 slate, not a UTC-date substitute. Selection by slate date, input cutoff and run ID yields 20261216T130314Z with 12 paired games and 72 input contracts, one provider attempt 20261216T130310Z_813b50. Compare sealed features, forecasts, manifest, archive, exact history and captured quotes against the pinned December 28 model snapshot. Retrieve only eligible original artifacts and one provider body. No accounts, outcomes, fitting, policy or threshold changes. Verify all identities and registration order, reject altered bytes and reused first-source provenance. Preserve earlier games and zero certified untouched pairs.
+
+Run result is a manual continuation, consumes no extra scheduled slot. Before certifying any pair require original fit and selection records, evidence of feature availability and independent timing. Source hashes, UTC clocks and original executable semantics guide the decision. Keep existing PR60 and side pane, all 39 tasks and previous night summary.

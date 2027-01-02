@@ -1,0 +1,59 @@
+{
+  "night": "20261228",
+  "classification": "MANUAL_SYNTHETIC_REPORT_BINDING",
+  "latest_scheduled_slot": "2026-12-29 01:00 America/Chicago",
+  "tests": {
+    "check_groups_passed": 60,
+    "synthetic_candidates": 1,
+    "reports_per_candidate": 6,
+    "artifact_links_per_candidate": 72,
+    "clock_date_witness_links": 10,
+    "check_assertions_per_candidate": 26,
+    "synthetic_context_swaps": 7,
+    "standalone_manifest_accepts": 7,
+    "binding_rejects": 7,
+    "real_candidates": 0,
+    "target_outcomes_read": 0,
+    "source_authentication_performed": false,
+    "certified_untouched_pairs": 0
+  },
+  "github_source_repeat": {
+    "saved_source_repeat": "PASS",
+    "check_groups": 60,
+    "context_swaps_rejected": 7,
+    "real_candidates": 0,
+    "source_authentication_performed": false
+  },
+  "module_commit": "d6b455680b1a6536aaa922b0a53f7658caaf2120",
+  "tests_commit": "d54fe56b98c57c65532cde61c4b9b63542dd06e6",
+  "source_references": [
+    {
+      "path": "scripts/research/nba_all_capture_receipts.py",
+      "commit": "ab174ae7a2034c3ed93c263d5cc48aa0220bd792",
+      "blob_sha": "770723656ee7139844d3d1ca8511f8a0097a10f3"
+    },
+    {
+      "path": "docs/research/nba/manual-20261228/ALL_CAPTURE_RESULTS.json",
+      "commit": "ab174ae7a2034c3ed93c263d5cc48aa0220bd792",
+      "blob_sha": "2a5fb7e76802bc23fe045316ec04ecf12b60311e"
+    },
+    {
+      "path": "scripts/research/nba_prospective_admission.py",
+      "commit": "ab174ae7a2034c3ed93c263d5cc48aa0220bd792",
+      "blob_sha": "a6298c1aa7fe171f63b45acf5b40316cd4658c3b"
+    },
+    {
+      "path": "scripts/research/nba_prospective_normalization.py",
+      "commit": "ab174ae7a2034c3ed93c263d5cc48aa0220bd792",
+      "blob_sha": "80da539199eb04a40707df2b92ac6b29e84a0adf"
+    }
+  ],
+  "limitations": [
+    "No original source verification executed",
+    "No real per-candidate audit-report export produced",
+    "No model/clock/untouched certification",
+    "Existing93-game audit not rerun"
+  ],
+  "new_real_admissions": 0,
+  "target_outcomes_read": 0
+}

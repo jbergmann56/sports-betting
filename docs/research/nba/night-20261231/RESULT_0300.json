@@ -1,0 +1,74 @@
+{
+  "night": "20261231",
+  "slot": "2027-01-01T03:00:00-06:00",
+  "metadata_completed_by": "2027-01-01T03:05:37-06:00",
+  "plan_commit": "a04784d826c848e4c009abf9cbdc859e80664aba",
+  "predecessor": "19974519c3e1aecd9a3a0dd49bd5c2405813fbae",
+  "roots": {
+    "backups": 15,
+    "nba_dates": 26,
+    "captures": 135,
+    "date_named_captures": 132,
+    "cursors": false,
+    "latest_backup": "db_backup_20261231T130504Z",
+    "latest_nba_date": "2026-12-31",
+    "latest_capture": "20261231T130424Z_647b19"
+  },
+  "model": {
+    "provider_file_id": "1YltkYCnHEO5GW7MXSLf8HIJTTOhrrsLH",
+    "file": "gambling.sqlite.xz",
+    "bytes": 74227212,
+    "sha256": "e52b844c5087840b1417ec2c947280b8fe644f608b4fd0c1011b92efc5493b2e",
+    "modified_utc": "2026-12-31T13:05:17.528Z",
+    "declared_snapshot_bytes": 557715456,
+    "declared_snapshot_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+    "compressed_bytes_delta": 1240688,
+    "declared_snapshot_bytes_delta": 16683008,
+    "provider_manifest_match": true,
+    "downloaded": false,
+    "rehashed": false,
+    "restored": false
+  },
+  "manifest": {
+    "bytes": 1219,
+    "sha256": "b2f8ba34886b83df2d23db3628767c2be6ddc5dd93ce2393301686873770e210",
+    "only_model_projection_used": true,
+    "producer_integrity_check": "ok",
+    "local_integrity_check": false
+  },
+  "script_commit": "5f9238412bc7958131025e1aef15b3c60207799c",
+  "script_sha256": "79423fd67d4648444ab83aacb27b318542a8551122de3a4fcea80bb53721e228",
+  "tests": {
+    "actual_positive": 1,
+    "negative_controls": {
+      "size": true,
+      "hash": true,
+      "non_model_identity": true,
+      "unknown_status": true
+    }
+  },
+  "source_runs_queried": false,
+  "game_sample_size": null,
+  "model_execution": false,
+  "outcome_queries": 0,
+  "new_metrics": null,
+  "counts": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "untouched": 0,
+    "admissions": 0,
+    "grades": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Changed model backup metadata agrees with producer model entry; no byte authentication, source membership/chronology or model validation. No gate closure or blocked-count reset.",
+  "next": "Check new private cache existence first; download only pinned new model if absent, verify compressed and restored hashes, then outcome-blind scoped NBA target source registration/earliest-source metadata. Do not substitute latest candidate for failed earliest source; preserve old decisions."
+}

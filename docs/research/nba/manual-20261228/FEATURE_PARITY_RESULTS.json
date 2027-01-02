@@ -1,0 +1,62 @@
+{
+  "night": "20261228",
+  "run_kind": "MANUAL_GOAL_CONTINUATION_AFTER_2AM",
+  "latest_verified_scheduled_slot": "2026-12-29T01:00:00-06:00",
+  "scheduled_2AM": "UNVERIFIED",
+  "run_started_after": "2026-12-29T02:18:57-06:00",
+  "new_source_metadata_refresh": false,
+  "last_metadata_refresh": "after 2026-12-29T02:02:32-06:00",
+  "test_result": {
+    "certified_untouched_pairs": 0,
+    "check_groups_passed": 78,
+    "feature_checks": 56,
+    "fictional_target_games": 1,
+    "frozen_correction_reference_rows": 8909,
+    "max_feature_absolute_difference": 0,
+    "max_structural_absolute_difference": 8.881784197001252e-16,
+    "new_actual_game_evaluations": 0,
+    "oracle": "PINNED_FROZEN_CORE_AST_FEATURE_PREDICT_ONLY",
+    "other_integration_reports": "FIVE_FICTIONAL",
+    "real_admissions": 0,
+    "real_reports": 0,
+    "saved_structural_field_checks": 24,
+    "scope": "TEN_PLUS_CURRENT_SEASON_GAMES",
+    "structural_outputs": 6,
+    "synthetic_predictions": {
+      "R3": {
+        "margin": 3.701135853409453,
+        "p_home": 0.5868395987348158,
+        "total": 212.5638627385207
+      },
+      "R4": {
+        "margin": 7.463924549907842,
+        "p_home": 0.6822636050010682,
+        "total": 212.5638627385207
+      }
+    },
+    "synthetic_prior_history_rows": 21,
+    "target_game_results_read": 0
+  },
+  "saved_source_repeat": {
+    "github_source_repeat": "PASS",
+    "groups": 78,
+    "modules": 15,
+    "reference_files": 4,
+    "real_reports": 0,
+    "target_game_results": 0
+  },
+  "producer_coverage": {
+    "before": 5,
+    "after": 6,
+    "total": 6,
+    "scope": "individually tested synthetic paths only; history ESPN-only, feature parity ten-plus per current-season team; combined pipeline unverified"
+  },
+  "actual_evidence": {
+    "new_actual_game_evaluations": 0,
+    "historical_pairs": 2632,
+    "graded_retrospective_captures": 154,
+    "pending_Dec28_finals": 4,
+    "certified_untouched_pairs": 0
+  },
+  "next": "outcome-blind six-producer integration before private admission, then base source provenance and fresh target sources"
+}

@@ -1,0 +1,159 @@
+{
+  "totals": {
+    "original_file_matches": 48,
+    "seal_entries": 112,
+    "body_bytes": 10788884,
+    "original_bodies": 16,
+    "contracts": 558,
+    "games": 93,
+    "verified_reused_inputs": 5
+  },
+  "runs": [
+    {
+      "run": "20261216T015112Z",
+      "date": "2026-12-15",
+      "games": 1,
+      "bodies": 1,
+      "history_last": "2026-12-14",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 7712.714529
+    },
+    {
+      "run": "20261216T130314Z",
+      "date": "2026-12-16",
+      "games": 12,
+      "bodies": 1,
+      "history_last": "2026-12-15",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 39390.807771
+    },
+    {
+      "run": "20261217T182236Z",
+      "date": "2026-12-17",
+      "games": 3,
+      "bodies": 1,
+      "history_last": "2026-12-16",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 20216.10276
+    },
+    {
+      "run": "20261218T130307Z",
+      "date": "2026-12-18",
+      "games": 11,
+      "bodies": 1,
+      "history_last": "2026-12-17",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 39397.61625
+    },
+    {
+      "run": "20261219T035607Z",
+      "date": "2026-12-19",
+      "games": 2,
+      "bodies": 1,
+      "history_last": "2026-12-17",
+      "history_age_days": 2,
+      "minimum_pretip_seconds": 72215.799383
+    },
+    {
+      "run": "20261219T130321Z",
+      "date": "2026-12-19",
+      "games": 2,
+      "bodies": 1,
+      "history_last": "2026-12-18",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 35782.995259
+    },
+    {
+      "run": "20261220T130321Z",
+      "date": "2026-12-20",
+      "games": 9,
+      "bodies": 1,
+      "history_last": "2026-12-19",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 24982.613772
+    },
+    {
+      "run": "20261221T041651Z",
+      "date": "2026-12-21",
+      "games": 4,
+      "bodies": 1,
+      "history_last": "2026-12-20",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 70960.660279
+    },
+    {
+      "run": "20261221T130322Z",
+      "date": "2026-12-21",
+      "games": 5,
+      "bodies": 1,
+      "history_last": "2026-12-20",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 39381.441068
+    },
+    {
+      "run": "20261222T130317Z",
+      "date": "2026-12-22",
+      "games": 3,
+      "bodies": 1,
+      "history_last": "2026-12-21",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 39388.799982
+    },
+    {
+      "run": "20261222T180004Z",
+      "date": "2026-12-25",
+      "games": 5,
+      "bodies": 1,
+      "history_last": "2026-12-21",
+      "history_age_days": 4,
+      "minimum_pretip_seconds": 255565.609058
+    },
+    {
+      "run": "20261223T130355Z",
+      "date": "2026-12-23",
+      "games": 14,
+      "bodies": 1,
+      "history_last": "2026-12-22",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 39334.821611
+    },
+    {
+      "run": "20261226T130423Z",
+      "date": "2026-12-26",
+      "games": 7,
+      "bodies": 1,
+      "history_last": "2026-12-25",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 17718.321622
+    },
+    {
+      "run": "20261226T223008Z",
+      "date": "2026-12-27",
+      "games": 1,
+      "bodies": 1,
+      "history_last": "2026-12-25",
+      "history_age_days": 2,
+      "minimum_pretip_seconds": 79158.349225
+    },
+    {
+      "run": "20261227T130354Z",
+      "date": "2026-12-27",
+      "games": 10,
+      "bodies": 1,
+      "history_last": "2026-12-26",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 35748.315011
+    },
+    {
+      "run": "20261228T130346Z",
+      "date": "2026-12-28",
+      "games": 4,
+      "bodies": 1,
+      "history_last": "2026-12-27",
+      "history_age_days": 1,
+      "minimum_pretip_seconds": 41157.867154
+    }
+  ],
+  "certified": 0,
+  "new_evaluations": 0
+}

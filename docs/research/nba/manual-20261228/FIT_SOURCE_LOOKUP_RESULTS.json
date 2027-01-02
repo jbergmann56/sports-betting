@@ -1,0 +1,66 @@
+{
+  "night_id": "20261228",
+  "run_class": "MANUAL_AFTER_SCHEDULED_5AM",
+  "checked_at": "2026-12-29T05:05:24.755720-06:00",
+  "plan_commit": "fe3dbe7e86dd355f2fa6218bd6521603334eba56",
+  "refinement_commit": "7f050cf08f11b6fc0c3d611484c6683abcc24bbc",
+  "objective": "Recover original source-bound executed NBA V27 fitting/selection records; do not re-audit original workbook/package contents or reconstructed cohorts.",
+  "attempts": [
+    {
+      "query_strings": [
+        "\"NBA_MODEL_AUTHORITY_V2_V27\" \"LogisticRegression\"",
+        "\"NBA_MODEL_AUTHORITY_V2_V27\" \"Ridge\""
+      ],
+      "filters": {
+        "created_before": "2026-10-08T00:00:00Z"
+      },
+      "returned_snippets": 20,
+      "unique_files": 2,
+      "returned_snippets_with_literal_authority": 0,
+      "has_unexamined_continuation": true,
+      "qualified_new_execution_records": 0
+    },
+    {
+      "query_strings": [
+        "NBA_V27 LogisticRegression",
+        "NBA_MODEL_AUTHORITY_V2_V27 fit"
+      ],
+      "file_type_filter_attempt": {
+        "status": "REJECTED_AT_ARGUMENT_BINDING",
+        "error_code": "INVALID_ARGUMENT",
+        "executed_query": false
+      },
+      "successful_retry_filters": "NONE",
+      "returned_snippets": 20,
+      "unique_files": 4,
+      "has_unexamined_continuation": true,
+      "qualified_new_execution_records": 0,
+      "classification": "Known authority workbook, secondary catalog, later betsheet and unrelated sport code; no source-body reads or adoption as new execution evidence."
+    }
+  ],
+  "scope_correction": {
+    "initial_filter_is": "Library upload/create UTC metadata, not original execution time",
+    "known_workbook_created_utc": "2026-10-08T03:19:42.296361Z",
+    "known_workbook_created_central": "2026-10-07T22:19:42.296361-05:00",
+    "claim": "Initial UTC cutoff excluded an already-known October7Central artifact. Unfiltered retry corrected the retrieval scope; no historical artifact was newly validated."
+  },
+  "original_chats": "Not accessed; prior-context unavailable and prior live interface signed out. No claim of absent records.",
+  "source_bodies_read": 0,
+  "workbook_package_inventories_repeated": 0,
+  "model_cohorts_repeated": 0,
+  "new_tests": 0,
+  "target_finals_read": 0,
+  "new_actual_model_evaluations": 0,
+  "decision": "ORIGINAL_EXECUTION_GATE_REMAINS_OPEN_NONEXHAUSTIVE_LOOKUP",
+  "actual_populations": {
+    "historical_pairs": 2632,
+    "retrospective_captures": 154,
+    "unpooled": [
+      65,
+      89
+    ],
+    "pending_Dec28": 4,
+    "certified_untouched": 0
+  },
+  "next": "At6AM refresh source metadata and reconcile the same night;continue original execution search only with an accessible concrete reference or a new scoped retrieval plan. Do not repeat this bounded query batch as if it were new evidence."
+}

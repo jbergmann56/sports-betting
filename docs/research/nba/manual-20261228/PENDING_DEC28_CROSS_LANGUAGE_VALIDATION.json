@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "INDEPENDENT_IMPLEMENTATION_VALIDATION_ONLY",
+  "existing_python_metric_source_sha256": "f6fd9750cac3167572bba646fc76c3594603343107576dcc151cd4f7f39643ea",
+  "admission_dependency_sha256": "55d92a2db0f3d974a7fc30b0c8103d5a3cdda339a1ad217b39890dd31ec8bd10",
+  "source_head": "bf299184f4ee0bd42a195a3d932556a1d6c095e8",
+  "matched_scalar_comparisons": 19,
+  "fixed_bin_rows_matched": 20,
+  "max_absolute_difference": 8.881784197001252e-16,
+  "supplemental_games_validated": 4,
+  "new_games_added": 0,
+  "previous_65_or_89_recomputed": false,
+  "existing_61_group_suite_rerun": false,
+  "prospective_admissions": 0,
+  "certified_untouched_pairs": 0
+}

@@ -1,0 +1,104 @@
+{
+  "actual_fit_membership_verified": false,
+  "evidence_class": "exact source-internal key integrity and partition separation",
+  "excluded_records": 0,
+  "header_sha256": "7c8dd930f10c3c91c273afb58ef18fcf010c9d1e744d4d16b72dba86623550cb",
+  "key_checks": {
+    "Date_Away_Home": {
+      "cross_partition_intersection": 0,
+      "development_unique": 7588,
+      "duplicate_excess": 0,
+      "duplicate_groups": 0,
+      "holdout_unique": 1321,
+      "records_with_missing_component": 0,
+      "unique_nonempty_keys": 8909
+    },
+    "Game_Key": {
+      "cross_partition_intersection": 0,
+      "development_unique": 7588,
+      "duplicate_excess": 0,
+      "duplicate_groups": 0,
+      "holdout_unique": 1321,
+      "records_with_missing_component": 0,
+      "unique_nonempty_keys": 8909
+    },
+    "Physical_Game_ID": {
+      "cross_partition_intersection": 0,
+      "development_unique": 7588,
+      "duplicate_excess": 0,
+      "duplicate_groups": 0,
+      "holdout_unique": 1321,
+      "records_with_missing_component": 0,
+      "unique_nonempty_keys": 8909
+    },
+    "Season_Date_Away_Home": {
+      "cross_partition_intersection": 0,
+      "development_unique": 7588,
+      "duplicate_excess": 0,
+      "duplicate_groups": 0,
+      "holdout_unique": 1321,
+      "records_with_missing_component": 0,
+      "unique_nonempty_keys": 8909
+    }
+  },
+  "mapping_conflict_source_keys": {
+    "Date_Away_Home__to__Game_Key": 0,
+    "Game_Key__to__Date_Away_Home": 0,
+    "Game_Key__to__Physical_Game_ID": 0,
+    "Physical_Game_ID__to__Game_Key": 0
+  },
+  "missing_components": {
+    "Away": 0,
+    "Date": 0,
+    "Game_Key": 0,
+    "Holdout_2024_25": 0,
+    "Holdout_Flag": 0,
+    "Home": 0,
+    "Physical_Game_ID": 0,
+    "Season": 0,
+    "Training_Eligible": 0
+  },
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "outer_whitespace_components": {
+    "Away": 0,
+    "Date": 0,
+    "Game_Key": 0,
+    "Holdout_2024_25": 0,
+    "Holdout_Flag": 0,
+    "Home": 0,
+    "Physical_Game_ID": 0,
+    "Season": 0,
+    "Training_Eligible": 0
+  },
+  "partition_records": {
+    "development": 7588,
+    "holdout": 1321
+  },
+  "provider_identity_authenticated": false,
+  "records": 8909,
+  "semantic_columns": [
+    "Season",
+    "Date",
+    "Away",
+    "Home",
+    "Game_Key",
+    "Physical_Game_ID",
+    "Holdout_2024_25",
+    "Training_Eligible",
+    "Holdout_Flag"
+  ],
+  "source_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "tests": {
+    "deterministic": true,
+    "key_integrity_fixtures": 5,
+    "source_unchanged": true
+  },
+  "unique_mapping_pairs": {
+    "Date_Away_Home__to__Game_Key": 8909,
+    "Game_Key__to__Date_Away_Home": 8909,
+    "Game_Key__to__Physical_Game_ID": 8909,
+    "Physical_Game_ID__to__Game_Key": 8909
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "night_id": "20261228",
+  "recorded_at_utc": "2026-12-29T11:59:49.117Z",
+  "classification": "PRE_CLOSE_REGISTER_NOT_6AM_COMPLETION",
+  "source_commit": "dea55a6ecf0a223e6d145150944dda8e7da982bc",
+  "slots": [
+    {
+      "slot": "2200",
+      "scheduled_central": "2026-12-28T22:00:00-06:00",
+      "checkpoint_path": "docs/research/nba/night-20261228/CHECKPOINT_2200.md",
+      "checkpoint_present": true,
+      "runtime_status_in_returned_history": "completed",
+      "status": "VERIFIED_CHECKPOINT"
+    },
+    {
+      "slot": "2300",
+      "scheduled_central": "2026-12-28T23:00:00-06:00",
+      "checkpoint_path": "docs/research/nba/night-20261228/CHECKPOINT_2300.md",
+      "checkpoint_present": true,
+      "runtime_status_in_returned_history": "completed",
+      "status": "VERIFIED_CHECKPOINT"
+    },
+    {
+      "slot": "0000",
+      "scheduled_central": "2026-12-29T00:00:00-06:00",
+      "checkpoint_path": "docs/research/nba/night-20261228/CHECKPOINT_0000.md",
+      "checkpoint_present": true,
+      "runtime_status_in_returned_history": "completed",
+      "status": "VERIFIED_CHECKPOINT"
+    },
+    {
+      "slot": "0100",
+      "scheduled_central": "2026-12-29T01:00:00-06:00",
+      "checkpoint_path": "docs/research/nba/night-20261228/CHECKPOINT_0100.md",
+      "checkpoint_present": true,
+      "runtime_status_in_returned_history": "completed",
+      "status": "VERIFIED_CHECKPOINT"
+    },
+    {
+      "slot": "0200",
+      "scheduled_central": "2026-12-29T02:00:00-06:00",
+      "checkpoint_path": "docs/research/nba/night-20261228/CHECKPOINT_0200.md",
+      "checkpoint_present": false,
+      "runtime_status_in_returned_history": "NO_RECORD_RETURNED",
+      "status": "UNVERIFIED_NOT_RETROACTIVELY_FILLED"
+    },
+    {
+      "slot": "0300",
+      "scheduled_central": "2026-12-29T03:00:00-06:00",
+      "checkpoint_path": "docs/research/nba/night-20261228/CHECKPOINT_0300.md",
+      "checkpoint_present": true,
+      "runtime_status_in_returned_history": "completed",
+      "status": "VERIFIED_CHECKPOINT"
+    },
+    {
+      "slot": "0400",
+      "scheduled_central": "2026-12-29T04:00:00-06:00",
+      "checkpoint_path": "docs/research/nba/night-20261228/CHECKPOINT_0400.md",
+      "checkpoint_present": true,
+      "runtime_status_in_returned_history": "completed",
+      "status": "VERIFIED_CHECKPOINT"
+    },
+    {
+      "slot": "0500",
+      "scheduled_central": "2026-12-29T05:00:00-06:00",
+      "checkpoint_path": "docs/research/nba/night-20261228/CHECKPOINT_0500.md",
+      "checkpoint_present": true,
+      "runtime_status_in_returned_history": "completed",
+      "status": "VERIFIED_CHECKPOINT"
+    }
+  ],
+  "verified_checkpoint_count_through_5am": 7,
+  "scheduled_slots_through_5am": 8,
+  "six_am": "NOT_YET_CREDITED",
+  "manual_work_separate": true,
+  "actual_research_populations": {
+    "historical_pairs": 2632,
+    "capture_cohorts_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "unique_retrospective_captures": 158,
+    "original_snapshot_missing_Dec28_finals": 4,
+    "certified_untouched": 0
+  },
+  "remaining_task": "6AM fresh source check and whole-night close;retain2AMgapunless actualevidencefound."
+}

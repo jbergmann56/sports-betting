@@ -1,0 +1,193 @@
+{
+  "certified_untouched_oos_games": 0,
+  "closing_aggregate_sha256": "82d928042a3a7ce1d2d4f623ec3df940fd6486797ee82146582a1843127e08e4",
+  "closing_descriptive_games": 9,
+  "closing_first_ten_team_appearances": 18,
+  "closing_head_ci": "checked after publication",
+  "failed_prior_slots": [],
+  "formal_tasks": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 1,
+    "pending": 37,
+    "total": 39
+  },
+  "missing_prior_slots": [],
+  "new_independent_evaluation_games": 0,
+  "night": "20261225",
+  "night_research_only": true,
+  "prior_artifact_pins": [
+    {
+      "git_blob_sha": "bb4f35280d844de8cd321ec0d6a41da3bccf6a7b",
+      "path": "docs/research/nba/night-20261225/HISTORY_SEARCH_0200.json",
+      "sha256": "83458e2cd730dc2794cbf813408ac488382d05a5c9412a4ee1554b563ba9b191"
+    },
+    {
+      "git_blob_sha": "5ca7f43ba2511bae5d02039aaea149ebc9b97827",
+      "path": "docs/research/nba/night-20261225/NOV06_PACKAGE_0100.json",
+      "sha256": "b1f85c89f851ec20e5ee38e50c47ffc3732c1738105d9a4ff4b2d849cd5882d7"
+    },
+    {
+      "git_blob_sha": "b4637e331a25928b7d46b11ab9b10d71f16f07cb",
+      "path": "docs/research/nba/night-20261225/NOV06_RECOVERY_0000.json",
+      "sha256": "ece602f39173a4857f3b5375c5788ccfffa06864b09b49cab65fa618cac73902"
+    },
+    {
+      "git_blob_sha": "9fa86e3cb93b6cebdd9640baf477f8a4fed92f77",
+      "path": "docs/research/nba/night-20261225/NOV07_HISTORY_0300.json",
+      "sha256": "6c9a874efb23131822e7e131034277c1d4c343fb706d128ef7f7b5ebeb8ff8e7"
+    },
+    {
+      "git_blob_sha": "bcbec598cbcf9faf558b868297793f1d5cdcd861",
+      "path": "docs/research/nba/night-20261225/OBSERVED_SCORE_METADATA_2300.json",
+      "sha256": "2cde4d1c617b787e1bf6bc78f0403478b65d30ffa115f24e3fe79dc1b1a52aba"
+    },
+    {
+      "git_blob_sha": "c5d5333c5d0184e34b3607ec938bb6cea5cc095f",
+      "path": "docs/research/nba/night-20261225/RECEIPT_DISCOVERY_0500.json",
+      "sha256": "4787e79cb775006e574adb2fbc7e5159f7c733de1e9733140ae946adaab025a1"
+    },
+    {
+      "git_blob_sha": "c49626c4787e2fe3e713d902d5c84af4db6b1393",
+      "path": "docs/research/nba/night-20261225/RECONSTRUCTION_0400.json",
+      "sha256": "ac5d9f81947354e9d670636e63ebed08c600e145b163cef6ab6644bc4fb62cea"
+    },
+    {
+      "git_blob_sha": "d3dfaba827a59922926939a125a450b1bbab7e3e",
+      "path": "docs/research/nba/night-20261225/SAVED_RUN_CATALOG_2200.json",
+      "sha256": "4afd095101793d266942d224ef2c21ed23de1d935416f0776a458b28dc6e3313"
+    }
+  ],
+  "prior_checkpoint_ci_successes": 16,
+  "prior_verified_slots": [
+    {
+      "checkpoint": "CHECKPOINT_0000.md",
+      "ci": [
+        {
+          "conclusion": "success",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "commit": "3207e31c3a3e13311d5baa4dd6243070279db378"
+    },
+    {
+      "checkpoint": "CHECKPOINT_0100.md",
+      "ci": [
+        {
+          "conclusion": "success",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "commit": "d7dc564f1bbb4445a46093c5173c177d1152a3b8"
+    },
+    {
+      "checkpoint": "CHECKPOINT_0200.md",
+      "ci": [
+        {
+          "conclusion": "success",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Research path guard",
+          "status": "completed"
+        }
+      ],
+      "commit": "e66200ba60f118cd95f841e6c79e055fdd115912"
+    },
+    {
+      "checkpoint": "CHECKPOINT_0300.md",
+      "ci": [
+        {
+          "conclusion": "success",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "commit": "c4a564d1c92e54d800b6d7cba0693b3c8e9bd580"
+    },
+    {
+      "checkpoint": "CHECKPOINT_0400.md",
+      "ci": [
+        {
+          "conclusion": "success",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "commit": "57ecb7b184c8bb89252116b02075a1253b9137d3"
+    },
+    {
+      "checkpoint": "CHECKPOINT_0500.md",
+      "ci": [
+        {
+          "conclusion": "success",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "commit": "a739a5ded11251ca9e497c376e5b7d56a049a0b0"
+    },
+    {
+      "checkpoint": "CHECKPOINT_2200.md",
+      "ci": [
+        {
+          "conclusion": "success",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "commit": "4ca54439a2d7eb34fa9d5fbb7f4e08f3451310fe"
+    },
+    {
+      "checkpoint": "CHECKPOINT_2300.md",
+      "ci": [
+        {
+          "conclusion": "success",
+          "name": "Research path guard",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify repository contracts",
+          "status": "completed"
+        }
+      ],
+      "commit": "dc3cbadd27e7998c99e18b040ee35247e63984f2"
+    }
+  ],
+  "unverified_prior_slots": []
+}

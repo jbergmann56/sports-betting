@@ -1,0 +1,11 @@
+# Mixed-history contract finding — December 29 manual continuation
+
+Recorded before implementation after MIXED_HISTORY_PLAN.md at a7068030f95a68a4d13813fdcadbed57db34bc3c. Same night20261228, latest scheduled3AM,2AMunverified.
+
+Read current scripts/research/nba_history_availability_report.py, nba_audit_report_binding.py, nba_source_seal_reports.py and nba_verified_admission_flow.py at branch successor a7068030f95a68a4d13813fdcadbed57db34bc3c. These are code/schema reads, not new source data.
+
+The history producer currently requires every row to be ESPN_SCOREBOARD with ESPN identifiers and both flags False. The binder requires prior_slate_history, max_seven_days_age, unique_history_game_keys, raw_score_source_match and no_later_information. The combined flow blocks on UnsupportedHistory without locking a permanent rejection. No contract presently maps frozen-base and extension references into the raw-source producer. A partition map cannot be substituted for this report.
+
+Implement a research-only source-partition helper now: verify exact history/reference byte pins, canonical identities/flags/integer scores, strict prior dates and seven-day recency; map each supplied row exactly once to frozen base reference, extension reference or scoreboard capture-required route. Match reference content/claims, preserve the established Clippers alias only, reject overlapping/ambiguous/missing/unsupported routes and reference changes by scoring start. Bind output to exact candidate-context digest, history/reference pins and cutoff. Keep base-reference semantics explicitly distinct from provider-body authentication. Emit private partition evidence and safe counts with history_report_eligible=False, zero model evaluations/admissions/certification; no audit report, checks=True flags or binder changes.
+
+Use synthetic fixtures only. Existing BASE_LINEAGE/EXTENSION_CONTENT verified actual counts are carried evidence, not recomputed. The next full producer must execute the appropriate raw-source checks and verify selected snapshot history/input mapping and clock/conflict evidence before making binder assertions. This helper is preparation for that producer and cannot bypass it. No new trusted-time requirement, no change to approved release/PlanA restrictions.

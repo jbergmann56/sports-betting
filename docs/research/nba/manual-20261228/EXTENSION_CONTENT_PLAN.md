@@ -1,0 +1,15 @@
+# Night 20261228 — manual extension-content follow-up after 3 AM
+
+Resume scheduled 3 AM checkpoint 9f9d14e4dbce7deeebff63f7ad78a83ae2f346be and PLAN_B successor f430903764ce675db9befd3aebd063ca970472f8. This is manual work, not a new scheduled slot; 2 AM remains unverified. Read current Page (no Agent Instructions) and PR #60 before work.
+
+Objective / hypothesis: the 24 original receipt references behind the 99 October 30–November 11 extension records resolve to authenticated source bodies supporting the recorded prior-game scores. Baseline is identity-only coverage (94 exact keys + 5 established Clippers aliases), zero score comparisons or authenticated bodies.
+
+1. Read bounded exact archive-member provenance/schema fields for these 99 identities and follow only explicit receipt/path references. No broad package inventory, old cohort audits, forecast replay or target outcomes.
+2. Authenticate the referenced bytes against each recorded digest; inspect verified body schema before adapting it. Compare 99 current-input score pairs against the pinned history member, keeping internal equality separate from raw-provider authentication and recorded availability.
+3. Add research-only checker/controls only for evidence-supported schema, save safe counts/pins/status and exact next task. No history PASS or admissions unless every required content/availability condition is met. Refresh/read back same Page, preserving previous-night summary/manual notes/all 39 tasks; update PR/PLAN_B/active overnight handoff.
+
+Eligible source: original Library archive libfile_1419ee17373481919b416e7261e861d7 version 1, SHA256 52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65; exact platform/live_platform/runs/0507e090db46448dbee606da/HISTORY_ASOF.csv SHA256 0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e; current history SHA256 6142d46b3330aea92e23794d8a15277ca4031d30c105cbbd83b540550328fa61. Use known dated R4 base only to select prior uncovered keys. Exclude 10,295 already reviewed base rows and 226 ESPN_SCOREBOARD rows.
+
+Method: exact pins/schema/unique date-team identities with only established Clippers alias, finite integral score validation and explicit digest-bound receipt parsing. Recorded clocks remain recorded evidence, not independent wall-time authentication. Missing references/bodies/schema block supported source scope; do not fabricate sources. No fit/selection membership inferred.
+
+Decision / deliverables: close only verified content substeps. Full original fit/selection, nested folds, historical availability and prospective admission gates stay open absent their evidence. Safe research report/results and meaningful synthetic controls/source repeat where new code exists. R4 baseline NBA_PREVIOUS_PRODUCTION_R4_20261030, R3 NBA_AUTHORITATIVE_R3_20261029 challenger, V3 separate. Preserve all frozen bytes and Plan A; no refit, promotion, registry/runtime/capture/tier/sizing changes. Private/raw bodies stay outside public Git. No new MAE/calibration/returns/cash metrics.

@@ -1,0 +1,84 @@
+{
+  "archive_pins": {
+    "base": "41ba946be54fc4b6203df0f799b891ebd3a6164014bf070a713e187ce00193d6",
+    "nov06": "09a2c9837121da564771beea093705cbe406bf790ebf6cea07708f44699813ef",
+    "nov07": "058914eb28849cedc4a376c1872622fd0b57bcb2864635d66691f76889ea7f2c"
+  },
+  "candidate_games": 9,
+  "coefficient_sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+  "core_pins": {
+    "r3": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e",
+    "r4": "774d6be233793179e86b8c818108ef0d2bdeb155d96eea0a2b0acde1d1c08864"
+  },
+  "evidence_class": "frozen-code replay on later processed-history reference",
+  "feature_values_generated": 504,
+  "forecast_checks": 54,
+  "groups": [
+    {
+      "checks": 9,
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "model": "r4",
+      "output": "Model_Home_Margin",
+      "passed": 9,
+      "tolerance": 1e-09
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 0.0,
+      "model": "r4",
+      "output": "Predicted_Total",
+      "passed": 9,
+      "tolerance": 1e-09
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 1.1102230246251565e-16,
+      "model": "r4",
+      "output": "Structural_Home_Win_P",
+      "passed": 9,
+      "tolerance": 1e-12
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 3.552713678800501e-15,
+      "model": "r3",
+      "output": "Model_Home_Margin",
+      "passed": 9,
+      "tolerance": 1e-09
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 0.0,
+      "model": "r3",
+      "output": "Predicted_Total",
+      "passed": 9,
+      "tolerance": 1e-09
+    },
+    {
+      "checks": 9,
+      "max_absolute_difference": 8.326672684688674e-17,
+      "model": "r3",
+      "output": "Structural_Home_Win_P",
+      "passed": 9,
+      "tolerance": 1e-12
+    }
+  ],
+  "imputed_feature_uses": 0,
+  "independent_feature_certification": false,
+  "model_game_pairs": 18,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "original_input_availability_authenticated": false,
+  "outcomes_accessed": false,
+  "passed_forecast_checks": 54,
+  "prefix_sha256": {
+    "r3": "9de71b8c548898a5ecc82f3a95df83e418751840b2414d90326f18d1e9f46f46",
+    "r4": "04700dcccc19456e415d072bfea6cc1617b16b7de191d614bd9470103c51890a"
+  },
+  "tests": {
+    "deterministic": true,
+    "input_hashes_unchanged": true,
+    "negative_fixtures": 5,
+    "positive_fixtures": 2
+  }
+}

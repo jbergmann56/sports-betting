@@ -1,0 +1,124 @@
+{
+  "archive_sha256": "41ba946be54fc4b6203df0f799b891ebd3a6164014bf070a713e187ce00193d6",
+  "coefficient_sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+  "declared_development_plus_holdout": 8909,
+  "declared_training_dataset_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+  "evidence_class": "frozen artifact identity and declared metadata; fit chronology unresolved",
+  "explicit_original_fit_or_selection_record_recovered": false,
+  "lanes": [
+    {
+      "authority_effective_date": "2026-10-07",
+      "authority_model_version": "NBA_MODEL_AUTHORITY_V2_V27",
+      "declared_chronological_oos_games": 6276,
+      "declared_dataset_name": "NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv",
+      "declared_dataset_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+      "declared_development_games": 7588,
+      "declared_holdout_games": 1321,
+      "field_audit": {
+        "exact_field_paths": {
+          "final_fit": [],
+          "fit_completed_utc": [],
+          "fit_record": [],
+          "fit_started_utc": [],
+          "fit_timestamp": [],
+          "holdout_game_ids": [],
+          "selected_utc": [],
+          "selection_record": [],
+          "selection_timestamp": [],
+          "split_membership": [],
+          "trained_through": [],
+          "training_cutoff": [],
+          "training_end": [],
+          "training_game_ids": []
+        },
+        "other_training_fit_selection_key_paths": []
+      },
+      "file_sha256": {
+        "ACTIVE_RELEASE.json": "f08344defb9babcb5c412e98365f150cc364a6f02a75b999cbd880b521683636",
+        "MANIFEST_SHA256.json": "2cc930a88fb165a9e6d277b713526c9e6d8fc691719c7d4c0d410d063a6ec91a",
+        "README.md": "0b574bb72ba681a86605de35e8256b66f626b673a88338f093302f4d5f74b692",
+        "RELEASE_HASHES.json": "0b7a7519c686cd576fe61c1aa01672419eca87720b8f8c39b96de54ca91beb22",
+        "data/v27_coefficients.json": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+        "scoring_core.py": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e"
+      },
+      "final_fit_chronology_established": false,
+      "fit_train_select_named_members": [
+        "nba_authoritative_r3/fit_dependence.py"
+      ],
+      "history_last_date": "2026-10-28",
+      "model": "r3",
+      "model_feature_counts": {
+        "moneyline_structural": 11,
+        "spread_structural": 11,
+        "total_structural": 18
+      },
+      "release_effective_date": "2026-10-29",
+      "revision": "NBA_AUTHORITATIVE_R3_20261029",
+      "unique_feature_names": 28
+    },
+    {
+      "authority_effective_date": "2026-10-07",
+      "authority_model_version": "NBA_MODEL_AUTHORITY_V2_V27",
+      "declared_chronological_oos_games": 6276,
+      "declared_dataset_name": "NBA_DB_MASTER_RECONSTRUCTED_V27_AUTHORITATIVE.csv",
+      "declared_dataset_sha256": "f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485",
+      "declared_development_games": 7588,
+      "declared_holdout_games": 1321,
+      "field_audit": {
+        "exact_field_paths": {
+          "final_fit": [],
+          "fit_completed_utc": [],
+          "fit_record": [],
+          "fit_started_utc": [],
+          "fit_timestamp": [],
+          "holdout_game_ids": [],
+          "selected_utc": [],
+          "selection_record": [],
+          "selection_timestamp": [],
+          "split_membership": [],
+          "trained_through": [],
+          "training_cutoff": [],
+          "training_end": [],
+          "training_game_ids": []
+        },
+        "other_training_fit_selection_key_paths": []
+      },
+      "file_sha256": {
+        "ACTIVE_RELEASE.json": "fb66e35f0ea518c3f1bee44cae2bd10a235c6f8ef8f79542f6b19dc4ff0a6f4d",
+        "RELEASE_HASHES.json": "72aba7903aebc4d8595bcb4fb782f44505cf8b05d5cb2439f93d6b88fa8e558a",
+        "data/v27_coefficients.json": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+        "scoring_core.py": "774d6be233793179e86b8c818108ef0d2bdeb155d96eea0a2b0acde1d1c08864"
+      },
+      "final_fit_chronology_established": false,
+      "fit_train_select_named_members": [
+        "nba_previous_production_r4/production/fit_dependence.py"
+      ],
+      "history_last_date": "2026-10-29",
+      "model": "r4",
+      "model_feature_counts": {
+        "moneyline_structural": 11,
+        "spread_structural": 11,
+        "total_structural": 18
+      },
+      "release_effective_date": "2026-10-30",
+      "revision": "NBA_PREVIOUS_PRODUCTION_R4_20261030",
+      "unique_feature_names": 28
+    }
+  ],
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_fits": 0,
+  "packaged_previous_master_matches_declared_dataset": true,
+  "shared_coefficients": true,
+  "supplementary_file_sha256": {
+    "MANIFEST_SHA256.json": "eab0739c76e46e47b9281935a082d1c8c0e67b7c35ef8dabd5ea6859a1831a38",
+    "README.md": "87c9d7232c6e1e2827de807dd9f3c8ee6de15f2bf3960750f9bef763d3849134",
+    "RESTORATION_QA.json": "cc1b1b6b7ec6d345c03ce1f05ac4403a8da63555d0a71174f87b38bf883ea167"
+  },
+  "tests": {
+    "deterministic": true,
+    "negative_field_fixtures": 2,
+    "positive_field_fixtures": 2,
+    "source_unchanged": true
+  }
+}

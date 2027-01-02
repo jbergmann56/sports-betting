@@ -1,0 +1,9 @@
+# MOD-01 / N28-04 • Complete selected December source coverage
+
+Manual continuation December 28, 2026. Resume DEC17_RECEIPTS.md. Keep the previously fixed first-capture selection in CAPTURE_PROTOCOL.md. All 93 target pairs, 16 contributing source runs from 36 LIVE runs, December 15–28. Existing 16 pairs verified, remaining 77 to examine. No new outcome or metric selection.
+
+Verify all selected original provider bodies against capture metadata. For each selected run validate model-data chunks, bytes and SHA256 against sealed index entries for features, forecasts, captured quotes, exact history and manifest. Retrieve an original saved run index and both forecast files for each remaining selected slate. One original copy suffices to corroborate hashes; additional duplicate copies add no independent timing. The retrieved original index cryptographically binds feature and history bytes already preserved in modeldata, without repeatedly transferring the full history. Count physical file comparisons separately from seal checks.
+
+Match only the preselected games to six full-game open nonlive contracts. Require aware snapshot/receipt <= scoring <= model freeze <= first-source registration < original scheduled start. Check exact first-run provenance. Preserve absent or failed evidence, no later-capture substitution. Include December 28 missing outcomes only as provenance coverage, no grading. Reconcile original result captures for feature inputs where useful.
+
+No raw/private/account rows in Git, no refitting, promotion, runtime, sizing or tier changes. Record source coverage, unresolved clock, fit/selection and feature lineage separately. Use unchanged 154 graded retrospective games and 2,632 historical pairs. After coverage evaluate the remaining MOD-01 completion requirements and advance the evidence-supported validation decision.

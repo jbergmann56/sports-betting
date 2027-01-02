@@ -1,0 +1,47 @@
+{
+  "night_id": "20261228",
+  "run_kind": "MANUAL_AFTER_SCHEDULED_3AM",
+  "local_verification_at": "2026-12-29T03:36:30-06:00",
+  "plan_commit": "a7068030f95a68a4d13813fdcadbed57db34bc3c",
+  "contract_finding_commit": "5d751df1c4552ec97dbfc586ab1a613581fed37f",
+  "predecessor": "026e9dd1be69be36e62a4399edd20038d0eca8a0",
+  "new_tests": {
+    "actual_model_evaluations": 0,
+    "fictional_history_rows": 3,
+    "history_reports": 0,
+    "new_admissions": 0,
+    "new_control_groups": 46,
+    "raw_provider_bodies_read": 0,
+    "routes": 3,
+    "status": "PASS"
+  },
+  "saved_source_repeat": {
+    "status": "PASS",
+    "modules": 3,
+    "new_control_groups": 46,
+    "actual_source_rows_rechecked": 0,
+    "actual_model_evaluations": 0
+  },
+  "actual_source_rows_rechecked": 0,
+  "actual_provider_bodies_read": 0,
+  "target_results_read": 0,
+  "new_source_metadata_refresh": false,
+  "last_actual_metadata_refresh": "scheduled 3 AM December 29 Central",
+  "actual_history_reports": 0,
+  "model_population_unchanged": {
+    "historical_pairs": 2632,
+    "graded_retrospective_captures": 154,
+    "prior_captures": 65,
+    "dec15_27_captures": 89,
+    "pending_dec28_finals": 4,
+    "certified_untouched": 0
+  },
+  "carried_history_partition_not_executed_here": {
+    "total": 10620,
+    "frozen_reference_rows": 10295,
+    "extension_reference_rows": 99,
+    "scoreboard_rows": 226
+  },
+  "decision": "PARTITION_MAPPING_ONLY_NOT_HISTORY_AUTHENTICATION",
+  "next": "Compose route-specific checked source producers with the complete history/snapshot contract; keep the existing mixed-history UnsupportedHistory block until those checks run. Do not replace raw checks with this map."
+}

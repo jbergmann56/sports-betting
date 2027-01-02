@@ -1,0 +1,93 @@
+{
+  "admissions": 0,
+  "certified_untouched": 0,
+  "copies": {
+    "forecasts.csv": {
+      "bytes": 12640,
+      "provider_pin_match": true,
+      "registered_pin_match": true,
+      "sha256": "e41920a268de1f6bc1ea0f8bc4f406002e67be82dfef018078b4ac64e121c6fa"
+    },
+    "forecasts_r3.csv": {
+      "bytes": 12220,
+      "provider_pin_match": true,
+      "registered_pin_match": true,
+      "sha256": "5823166d5f0825ab159bdec3d9f459e9aaf56aa572df1038d759f70eeb40eabc"
+    },
+    "run_archive.json": {
+      "bytes": 7344,
+      "provider_pin_match": true,
+      "registered_pin_match": true,
+      "sha256": "cd3b731e7d3c97c0d13cfe625977080e721e467c52fde7d2448070b3265dee04"
+    }
+  },
+  "forecast_values_parsed": 0,
+  "graded_games": 0,
+  "limitation": "Byte equivalence only; provider modification times are recorded metadata, not independent pregame archival authenticity or training exclusion.",
+  "negative_controls": {
+    "changed_actual_forecast_bytes": true,
+    "changed_actual_provider_pin": true,
+    "extra_copy": true,
+    "missing_actual_index": true
+  },
+  "original_copies_matched": 3,
+  "original_copy_bytes": 32204,
+  "positive_control": true,
+  "script_sha256": "b427e2311e25cdff742a142b1374fe2d23e9244873d3417335e5e4eca428b8b2",
+  "night": "20270101",
+  "scheduled_local": "2027-01-02T01:00:00-06:00",
+  "actual_copy_verification_local": "2027-01-02T00:59:55-06:00",
+  "root_listing_completed_local": "2027-01-02T01:00:20-06:00",
+  "plan_commit": "04118c2187df76972eac0abe4c71516b46ac6520",
+  "script_commit": "db74723776cb134c168657d2ef98c8d144b58b1b",
+  "source_root_metadata": [
+    {
+      "root": "19lgqQoQgRvvRC2yvYPaFM57SMTfL8Y68",
+      "children": 17,
+      "folders": 15,
+      "dated": 0,
+      "latest": "db_backup_20270101T130505Z"
+    },
+    {
+      "root": "1Aqr4kQNLrRbKLPTJwKK5usUEoE2EKBcx",
+      "children": 27,
+      "folders": 27,
+      "dated": 0,
+      "latest": "2027-01-01"
+    },
+    {
+      "root": "1DbslnOMz7dYd3s00mVLL1vplg6MZlcdD",
+      "children": 140,
+      "folders": 140,
+      "dated": 137,
+      "latest": "20270101T130427Z_a3b9a6"
+    }
+  ],
+  "original_path": "Gambling/run_archive/daily/NBA/runs/2026-12-31/20261231T130427Z/slates/2026-12-31",
+  "sources": [
+    {
+      "name": "run_archive.json",
+      "id": "1Lcj_kC_7pAByxTSM0ipqk5wfvfX3TU6s",
+      "bytes": 7344,
+      "provider_sha256": "cd3b731e7d3c97c0d13cfe625977080e721e467c52fde7d2448070b3265dee04",
+      "modified_utc": "2026-12-31T13:04:43.245Z"
+    },
+    {
+      "name": "forecasts_r3.csv",
+      "id": "11mGppZ_xHHQAtXL-sg4UmiFZZC0v48nG",
+      "bytes": 12220,
+      "provider_sha256": "5823166d5f0825ab159bdec3d9f459e9aaf56aa572df1038d759f70eeb40eabc",
+      "modified_utc": "2026-12-31T13:04:37.045Z"
+    },
+    {
+      "name": "forecasts.csv",
+      "id": "1GrCKQJQUUV4NnSujgblOghPyeuk5-gmB",
+      "bytes": 12640,
+      "provider_sha256": "e41920a268de1f6bc1ea0f8bc4f406002e67be82dfef018078b4ac64e121c6fa",
+      "modified_utc": "2026-12-31T13:04:32.620Z"
+    }
+  ],
+  "csv_or_index_values_parsed": 0,
+  "model_snapshot_accessed": false,
+  "new_performance_metrics": null
+}

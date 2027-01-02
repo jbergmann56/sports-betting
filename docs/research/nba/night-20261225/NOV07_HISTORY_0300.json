@@ -1,0 +1,114 @@
+{
+  "R4_to_R3": {
+    "identity_differences": 0,
+    "numeric_score_differences": 82,
+    "only_left": 0,
+    "only_right": 0,
+    "shared_keys": 10347
+  },
+  "archive_bytes": 1648827,
+  "archive_sha256": "058914eb28849cedc4a376c1872622fd0b57bcb2864635d66691f76889ea7f2c",
+  "base_archive_sha256": "41ba946be54fc4b6203df0f799b891ebd3a6164014bf070a713e187ce00193d6",
+  "base_to_R4": {
+    "identity_differences": 0,
+    "numeric_score_differences": 0,
+    "only_left": 0,
+    "only_right": 52,
+    "shared_keys": 10295
+  },
+  "exact_original_member_present": false,
+  "lanes": {
+    "R3_challenger": {
+      "exported_bytes_equal_original": false,
+      "exported_history_sha256": "682aef95d8b77438fdc178b6c3ca26c606a43fdc6e1eab6e9085a49966dcf499",
+      "first_date": "2018-10-16",
+      "forecast_rows": 21,
+      "last_date": "2026-11-05",
+      "original_history_sha256": "ff540ad573c71f04d05a7d18a32b8dd00747959080349522f53a4f4d9afe0700",
+      "recent_date_counts": {
+        "2026-10-30": 10,
+        "2026-10-31": 7,
+        "2026-11-01": 4,
+        "2026-11-02": 15,
+        "2026-11-04": 14,
+        "2026-11-05": 2
+      },
+      "rows": 10347,
+      "season_2026_2027_rows": 123
+    },
+    "production": {
+      "exported_bytes_equal_original": false,
+      "exported_history_sha256": "f6be177725c5e5899fb53622b84781ac1604c47932871ab6455598537cc3bf3d",
+      "first_date": "2018-10-16",
+      "forecast_rows": 21,
+      "last_date": "2026-11-05",
+      "original_history_sha256": "ff540ad573c71f04d05a7d18a32b8dd00747959080349522f53a4f4d9afe0700",
+      "recent_date_counts": {
+        "2026-10-30": 10,
+        "2026-10-31": 7,
+        "2026-11-01": 4,
+        "2026-11-02": 15,
+        "2026-11-04": 14,
+        "2026-11-05": 2
+      },
+      "rows": 10347,
+      "season_2026_2027_rows": 123
+    }
+  },
+  "library_version": 0,
+  "member_fingerprints": {
+    "NBA_R4_R3_SCORE/R3_challenger/NBA_HISTORY_THROUGH_OCT28.csv": {
+      "bytes": 1635338,
+      "sha256": "682aef95d8b77438fdc178b6c3ca26c606a43fdc6e1eab6e9085a49966dcf499"
+    },
+    "NBA_R4_R3_SCORE/R3_challenger/OUTPUT_HASHES.json": {
+      "bytes": 880,
+      "sha256": "22c6300c8a15d1ceec9429381d0bed99adc2ce035ebd41233ae301567b856c2d"
+    },
+    "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv": {
+      "bytes": 10810,
+      "sha256": "47dd4e4db6b801a059162203d3457f6ee31f4b91acb463829c86e6adc8c0d58a"
+    },
+    "NBA_R4_R3_SCORE/R3_challenger/run_manifest.json": {
+      "bytes": 420,
+      "sha256": "989c54ec079d141f605e92fe45e374049b5607d9665530e73629fc33da37bb98"
+    },
+    "NBA_R4_R3_SCORE/production/NBA_HISTORY_THROUGH_OCT28.csv": {
+      "bytes": 1670974,
+      "sha256": "f6be177725c5e5899fb53622b84781ac1604c47932871ab6455598537cc3bf3d"
+    },
+    "NBA_R4_R3_SCORE/production/OUTPUT_HASHES.json": {
+      "bytes": 880,
+      "sha256": "1949a9b98cb2b3c46c4e9a606be5d535de6e754a79b411ca8e399ca9f95192c8"
+    },
+    "NBA_R4_R3_SCORE/production/forecasts.csv": {
+      "bytes": 11246,
+      "sha256": "6807e1dc2753611f87df14313358eca7a2e2abd242ed17663cb8ab879bfcdea0"
+    },
+    "NBA_R4_R3_SCORE/production/run_manifest.json": {
+      "bytes": 426,
+      "sha256": "91ff967020ad1344ede8a85145b80ed3b1ded79884c4ed7cc46b1d24f50e7603"
+    },
+    "base!production/data/history.csv": {
+      "bytes": 1615763,
+      "sha256": "a603842931998dfcbbfad3dd22bf9705de6f2770a14a8158ef1b29c190dbf607"
+    },
+    "scripts/score_nba_nov7_r2.py": {
+      "bytes": 1519,
+      "sha256": "23b634d7c894b41044ab3503421179c4839bfbf7e9f07ad8a300c0dbfa53f007"
+    }
+  },
+  "new_forecasts_reproduced": 0,
+  "new_games_admitted": 0,
+  "new_outcomes_evaluated": 0,
+  "original_Nov6_input_identity_authenticated": false,
+  "original_history_sha256": "ff540ad573c71f04d05a7d18a32b8dd00747959080349522f53a4f4d9afe0700",
+  "source_library_id": "libfile_6e1b925328e48191933bbaeace270213",
+  "source_name": "BOVADA_FIVE_SPORT_NOV7_RETRY_QUOTE_AND_SCORING_SNAPSHOT.zip",
+  "tests": {
+    "deterministic": true,
+    "input_hashes_unchanged": true,
+    "negative_fixtures": 4,
+    "positive_fixtures": 2
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "consistent_under_start_year": true,
+  "declared_minus_6276": 0,
+  "declared_total": 6276,
+  "development_remainder": 1312,
+  "end_year_contrast": {
+    "absolute_difference_sum": 353,
+    "exact_counts": 0,
+    "extra": [
+      "2018/2019"
+    ],
+    "holdout_overlap": [],
+    "missing": [
+      "2023/2024"
+    ],
+    "rows": [
+      {
+        "declared": 1143,
+        "difference": -169,
+        "mapped": "2018/2019",
+        "source": 1312,
+        "year": 2019
+      },
+      {
+        "declared": 1171,
+        "difference": 28,
+        "mapped": "2019/2020",
+        "source": 1143,
+        "year": 2020
+      },
+      {
+        "declared": 1323,
+        "difference": 152,
+        "mapped": "2020/2021",
+        "source": 1171,
+        "year": 2021
+      },
+      {
+        "declared": 1320,
+        "difference": -3,
+        "mapped": "2021/2022",
+        "source": 1323,
+        "year": 2022
+      },
+      {
+        "declared": 1319,
+        "difference": -1,
+        "mapped": "2022/2023",
+        "source": 1320,
+        "year": 2023
+      }
+    ],
+    "source_total": 6269
+  },
+  "execution_verified": false,
+  "inputs": {
+    "FOLD_COUNTS_0600.json": "c5b3cf9e50a4059dc7172330b71628841cd5882d3c3d5bbc63fd7eed9271fe03",
+    "SEASON_FLAGS_0300.json": "10fa06651b54d70d28413e4ee6a7d71c0363f8238a0f73a823324c868fd2014c"
+  },
+  "new_certified_oos_games": 0,
+  "new_evaluations": 0,
+  "prior_status": "blocked_season_encoding",
+  "start_year": {
+    "absolute_difference_sum": 0,
+    "exact_counts": 5,
+    "extra": [],
+    "holdout_overlap": [],
+    "missing": [],
+    "rows": [
+      {
+        "declared": 1143,
+        "difference": 0,
+        "mapped": "2019/2020",
+        "source": 1143,
+        "year": 2019
+      },
+      {
+        "declared": 1171,
+        "difference": 0,
+        "mapped": "2020/2021",
+        "source": 1171,
+        "year": 2020
+      },
+      {
+        "declared": 1323,
+        "difference": 0,
+        "mapped": "2021/2022",
+        "source": 1323,
+        "year": 2021
+      },
+      {
+        "declared": 1320,
+        "difference": 0,
+        "mapped": "2022/2023",
+        "source": 1320,
+        "year": 2022
+      },
+      {
+        "declared": 1319,
+        "difference": 0,
+        "mapped": "2023/2024",
+        "source": 1319,
+        "year": 2023
+      }
+    ],
+    "source_total": 6276
+  }
+}

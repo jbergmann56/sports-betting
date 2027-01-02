@@ -1,0 +1,74 @@
+{
+  "night": "20261231",
+  "scheduled_slots": 9,
+  "verified_research_checkpoints": 9,
+  "missing_failed_research_slots": [],
+  "earlier": [
+    {
+      "path": "CHECKPOINT_2200.md",
+      "blob": "f280604516921226261fd28c2b0a0939077183a6",
+      "bytes": 10148,
+      "verified": true,
+      "summary": "Frozen conventions:4cases/2controls;no execution"
+    },
+    {
+      "path": "CHECKPOINT_2300.md",
+      "blob": "a38acaf203a597a2f214b071222386916d6dcf3c",
+      "bytes": 9199,
+      "verified": true,
+      "summary": "Actualrowarithmetic48/48 and48flags;3controls"
+    },
+    {
+      "path": "CHECKPOINT_0000.md",
+      "blob": "8fb1eabdeafc1d39433b6e0c4ef211f6bf730405",
+      "bytes": 9744,
+      "verified": true,
+      "summary": "Recordedcommit/2scorerpins;3controls"
+    },
+    {
+      "path": "CHECKPOINT_0100.md",
+      "blob": "f9bcd37c3729974448967e814800ae586dffa920",
+      "bytes": 11067,
+      "verified": true,
+      "summary": "Six-filedeclaredpath;2controls"
+    },
+    {
+      "path": "CHECKPOINT_0200.md",
+      "blob": "6d04d67a763728644d0bec691ac3ad9f236d00d8",
+      "bytes": 14734,
+      "verified": true,
+      "summary": "ActualDec29manifest;7controls"
+    },
+    {
+      "path": "CHECKPOINT_0300.md",
+      "blob": "ba1774f8ed889cb06ed2ad7f3531d0fe8a1fca23",
+      "bytes": 10092,
+      "verified": true,
+      "summary": "Dec31metadata;4controls"
+    },
+    {
+      "path": "CHECKPOINT_0400.md",
+      "blob": "6d5f23a04a8a33b78c6b9d4f20bf94f81d135860",
+      "bytes": 10286,
+      "verified": true,
+      "summary": "Dec31snapshot/1run8refs;wrongpincontrol"
+    },
+    {
+      "path": "CHECKPOINT_0500.md",
+      "blob": "53c024b2ffb32c30888ac84e4b1f8818cc038aec",
+      "bytes": 9296,
+      "verified": true,
+      "summary": "8newsourcehashes/7index;2controls"
+    }
+  ],
+  "closing": {
+    "path": "CLOSE_0600.md",
+    "commit": "f25434ea36f563fbc89574f28f289437bbb58d57",
+    "result_commit": "9511e7b0b089c445aaea7c454fc3e13b588adf84",
+    "verified": true
+  },
+  "opening_plan_commit": "da5aaa05bf35d9089d1789f5a17c7772b2a9b908",
+  "manual_slots": 0,
+  "older_night_20261228_2AM_unverified": true,
+  "runtime_delivery_status": "Closing delivery in progress when ledger written; research checkpoint bodies verified, no inference of delivery success."
+}

@@ -1,0 +1,492 @@
+{
+  "actual_game_dates_verified": false,
+  "batch_inventory": [
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "FIVE_SPORT_20261106_AFTERNOON_V1",
+      "exact_label_contract_pairs": 27,
+      "model_label_counts": {
+        "NBA_AUTHORITATIVE_R3_20261029": 27,
+        "NBA_PREVIOUS_PRODUCTION_R4_20261030": 27
+      },
+      "paired_batch_game_keys": 9,
+      "paired_unique_game_keys": 9,
+      "recorded_quote_first": "2026-11-06T21:57:05.950647Z",
+      "recorded_quote_last": "2026-11-06T22:04:41.160960Z",
+      "rows": 54,
+      "score_time_provenance_counts": {
+        "MODEL_EXPLICIT": 54
+      },
+      "source_fingerprints": [
+        "15d31a2975eaf524f63788ad5202b435af6d6735942ab6e54145257a027e5529",
+        "402f6b0e9a31f5299e575544b25f6b5c8adab32177b6ea219e52c327047a61c2"
+      ],
+      "unique_game_keys": 9,
+      "unpaired_exact_label_contract_keys": 0
+    },
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "FIVE_SPORT_20261107_LATE_PREVIEW_0600Z",
+      "exact_label_contract_pairs": 21,
+      "model_label_counts": {
+        "NBA_AUTHORITATIVE_R3_20261029": 21,
+        "NBA_PREVIOUS_PRODUCTION_R4_20261030": 21
+      },
+      "paired_batch_game_keys": 7,
+      "paired_unique_game_keys": 7,
+      "recorded_quote_first": "2026-11-07T05:59:40.807106Z",
+      "recorded_quote_last": "2026-11-07T05:59:40.807106Z",
+      "rows": 42,
+      "score_time_provenance_counts": {
+        "OUTPUT_FILE_MODIFICATION_TIMESTAMP": 42
+      },
+      "source_fingerprints": [
+        "47dd4e4db6b801a059162203d3457f6ee31f4b91acb463829c86e6adc8c0d58a",
+        "6807e1dc2753611f87df14313358eca7a2e2abd242ed17663cb8ab879bfcdea0"
+      ],
+      "unique_game_keys": 7,
+      "unpaired_exact_label_contract_keys": 0
+    },
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "FIVE_SPORT_20261108_0707CST_V1",
+      "exact_label_contract_pairs": 21,
+      "model_label_counts": {
+        "NBA_AUTHORITATIVE_R3_20261029": 21,
+        "NBA_PREVIOUS_PRODUCTION_R4_20261030": 21
+      },
+      "paired_batch_game_keys": 7,
+      "paired_unique_game_keys": 7,
+      "recorded_quote_first": "2026-11-08T13:07:57.059556Z",
+      "recorded_quote_last": "2026-11-08T13:14:42.300601Z",
+      "rows": 42,
+      "score_time_provenance_counts": {
+        "MODEL_EXPLICIT": 42
+      },
+      "source_fingerprints": [
+        "62b70c22eca6bef2d8a624318928c25d360e0c2f0e55b44d3cbf2d270ed67605",
+        "a2c1fe899ed34dd616edf2d0771d713add32cbae44729fff6ce5a4f262887751"
+      ],
+      "unique_game_keys": 7,
+      "unpaired_exact_label_contract_keys": 0
+    },
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "FIVE_SPORT_20261109_0848CST_V1",
+      "exact_label_contract_pairs": 24,
+      "model_label_counts": {
+        "NBA_AUTHORITATIVE_R3_20261029": 24,
+        "NBA_PREVIOUS_PRODUCTION_R4_20261030": 24
+      },
+      "paired_batch_game_keys": 8,
+      "paired_unique_game_keys": 8,
+      "recorded_quote_first": "2026-11-09T14:43:51.234623Z",
+      "recorded_quote_last": "2026-11-09T14:43:51.234623Z",
+      "rows": 48,
+      "score_time_provenance_counts": {
+        "MODEL_EXPLICIT": 48
+      },
+      "source_fingerprints": [
+        "07ec8b7ec363d5c629cdd6e3df9c497a9838a99e6bf44d5490863818059690d4",
+        "4cdb3a320517c77986a6bafc54f772164c72201b6d0de4fefa1cfd398566086f"
+      ],
+      "unique_game_keys": 8,
+      "unpaired_exact_label_contract_keys": 0
+    },
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "FIVE_SPORT_20261110_0726CST_V1",
+      "exact_label_contract_pairs": 18,
+      "model_label_counts": {
+        "NBA_AUTHORITATIVE_R3_20261029": 18,
+        "NBA_PREVIOUS_PRODUCTION_R4_20261030": 18
+      },
+      "paired_batch_game_keys": 6,
+      "paired_unique_game_keys": 6,
+      "recorded_quote_first": "2026-11-10T13:26:48.760051Z",
+      "recorded_quote_last": "2026-11-10T13:26:48.867728Z",
+      "rows": 36,
+      "score_time_provenance_counts": {
+        "MODEL_EXPLICIT": 36
+      },
+      "source_fingerprints": [
+        "2b8ff896befd53bb3f6a131314413e35ce19bf9770f426f80c7ef5c6a1c3e4c3",
+        "ddedfb76833e3adad5c7a8fd5472aa3aeaf37f8b4b3d05507004e81d1d03be87"
+      ],
+      "unique_game_keys": 6,
+      "unpaired_exact_label_contract_keys": 0
+    },
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "FIVE_SPORT_20261111_0039CST_V1",
+      "exact_label_contract_pairs": 0,
+      "model_label_counts": {
+        "NBA_PREVIOUS_PRODUCTION_R4": 27,
+        "NBA_R3_SRS_CHALLENGER": 27
+      },
+      "paired_batch_game_keys": 0,
+      "paired_unique_game_keys": 0,
+      "recorded_quote_first": "2026-11-11T06:34:56.584081Z",
+      "recorded_quote_last": "2026-11-11T06:34:56.584081Z",
+      "rows": 54,
+      "score_time_provenance_counts": {
+        "RUN_COMPLETION_TIMESTAMP": 54
+      },
+      "source_fingerprints": [
+        "1d5be596249789af736ae7ec40126fc496de06859a307297b6fdda3d17babe73",
+        "2ed678b7acf41821aea391f42e025e8e0c6012a8c7858a9029dba007d5ab6380"
+      ],
+      "unique_game_keys": 9,
+      "unpaired_exact_label_contract_keys": 0
+    },
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "NBA_20261109_215436Z_R4_R3",
+      "exact_label_contract_pairs": 0,
+      "model_label_counts": {
+        "NBA_AUTHORITATIVE_R3_20261029": 24,
+        "PREVIOUS_DEPLOYED_SCORER_RESTORED_R4": 24
+      },
+      "paired_batch_game_keys": 0,
+      "paired_unique_game_keys": 0,
+      "recorded_quote_first": "2026-11-09T21:54:36.511927+00:00",
+      "recorded_quote_last": "2026-11-09T21:54:36.511927+00:00",
+      "rows": 48,
+      "score_time_provenance_counts": {
+        "CURRENT_EXECUTION": 48
+      },
+      "source_fingerprints": [
+        "033611830ccb79ef5c2ad47e6cf616089953a5ad137cc715ea0e0d6e3d1dd9a9"
+      ],
+      "unique_game_keys": 8,
+      "unpaired_exact_label_contract_keys": 24
+    },
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "NBA_20261110_153451Z_R4_R3",
+      "exact_label_contract_pairs": 0,
+      "model_label_counts": {
+        "NBA_AUTHORITATIVE_R3_20261029": 18,
+        "PREVIOUS_DEPLOYED_SCORER_RESTORED_R4": 18
+      },
+      "paired_batch_game_keys": 0,
+      "paired_unique_game_keys": 0,
+      "recorded_quote_first": "2026-11-10T15:34:51.316498+00:00",
+      "recorded_quote_last": "2026-11-10T15:34:51.316498+00:00",
+      "rows": 36,
+      "score_time_provenance_counts": {
+        "CURRENT_EXECUTION": 36
+      },
+      "source_fingerprints": [
+        "c6a3352a616664f2255738b19b54af6f3aa1877a179ef144107a9e29f804920d"
+      ],
+      "unique_game_keys": 6,
+      "unpaired_exact_label_contract_keys": 18
+    },
+    {
+      "ambiguous_exact_label_contract_keys": 0,
+      "batch_id": "NBA_20261110_181127Z_R4_R3",
+      "exact_label_contract_pairs": 0,
+      "model_label_counts": {
+        "NBA_AUTHORITATIVE_R3_20261029": 18,
+        "PREVIOUS_DEPLOYED_SCORER_RESTORED_R4": 18
+      },
+      "paired_batch_game_keys": 0,
+      "paired_unique_game_keys": 0,
+      "recorded_quote_first": "2026-11-10T18:11:27.780471+00:00",
+      "recorded_quote_last": "2026-11-10T18:11:27.780471+00:00",
+      "rows": 36,
+      "score_time_provenance_counts": {
+        "CURRENT_EXECUTION": 36
+      },
+      "source_fingerprints": [
+        "1fc3aeb0dbe0ab13213bf55716fc9be5be31893fcb3efcf0cbbdadd71e3254a3"
+      ],
+      "unique_game_keys": 6,
+      "unpaired_exact_label_contract_keys": 18
+    }
+  ],
+  "batches": 9,
+  "database_sha256": "0e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f",
+  "evidence_class": "OLDER_NBA_OBSERVED_SCORE_METADATA_DISCOVERY",
+  "exact_label_pairing": {
+    "ambiguous_exact_label_contract_keys": 0,
+    "exact_label_contract_pairs": 111,
+    "paired_batch_game_keys": 37,
+    "paired_unique_game_keys": 37,
+    "unpaired_exact_label_contract_keys": 60
+  },
+  "feature_counts_computed": false,
+  "frozen_release_identity_verified": false,
+  "market_counts": {
+    "Moneyline": 132,
+    "Spread": 132,
+    "Total": 132
+  },
+  "missing_event_id_rows": 0,
+  "missing_release_id_rows": 396,
+  "model_label_counts": {
+    "NBA_AUTHORITATIVE_R3_20261029": 171,
+    "NBA_PREVIOUS_PRODUCTION_R4": 27,
+    "NBA_PREVIOUS_PRODUCTION_R4_20261030": 111,
+    "NBA_R3_SRS_CHALLENGER": 27,
+    "PREVIOUS_DEPLOYED_SCORER_RESTORED_R4": 60
+  },
+  "nba_score_rows": 396,
+  "new_candidate_games_admitted": 0,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "passed": true,
+  "recorded_times": {
+    "model_probability_asof_utc": {
+      "first": "2026-11-07T06:02:28.746719+00:00",
+      "invalid_rows": 0,
+      "last": "2026-11-10T18:11:27.780471+00:00",
+      "missing_rows": 234,
+      "valid_rows": 162
+    },
+    "quote_captured_utc": {
+      "first": "2026-11-06T21:57:05.950647+00:00",
+      "invalid_rows": 0,
+      "last": "2026-11-11T06:34:56.584081+00:00",
+      "missing_rows": 0,
+      "valid_rows": 396
+    },
+    "scored_at_utc": {
+      "first": "2026-11-06T22:11:50.257752+00:00",
+      "invalid_rows": 0,
+      "last": "2026-11-11T06:50:08.952166+00:00",
+      "missing_rows": 0,
+      "valid_rows": 396
+    }
+  },
+  "score_time_provenance_counts": {
+    "CURRENT_EXECUTION": 120,
+    "MODEL_EXPLICIT": 180,
+    "OUTPUT_FILE_MODIFICATION_TIMESTAMP": 42,
+    "RUN_COMPLETION_TIMESTAMP": 54
+  },
+  "source_contents_recovered": false,
+  "source_groups": 15,
+  "source_inventory": [
+    {
+      "batch_id": "FIVE_SPORT_20261106_AFTERNOON_V1",
+      "library_reference_present": true,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_current_20261106/R3_challenger/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_current_20261106/R3_challenger/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [
+        "libfile_e29af8b136d88191abedf5c2d96588f8"
+      ],
+      "source_sha256": "402f6b0e9a31f5299e575544b25f6b5c8adab32177b6ea219e52c327047a61c2"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261106_AFTERNOON_V1",
+      "library_reference_present": true,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_current_20261106/production/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_current_20261106/production/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [
+        "libfile_e29af8b136d88191abedf5c2d96588f8"
+      ],
+      "source_sha256": "15d31a2975eaf524f63788ad5202b435af6d6735942ab6e54145257a027e5529"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261107_LATE_PREVIEW_0600Z",
+      "library_reference_present": true,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [
+        "libfile_6e1b925328e48191933bbaeace270213"
+      ],
+      "source_sha256": "47dd4e4db6b801a059162203d3457f6ee31f4b91acb463829c86e6adc8c0d58a"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261107_LATE_PREVIEW_0600Z",
+      "library_reference_present": true,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/production/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_SCORE/production/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [
+        "libfile_6e1b925328e48191933bbaeace270213"
+      ],
+      "source_sha256": "6807e1dc2753611f87df14313358eca7a2e2abd242ed17663cb8ab879bfcdea0"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261108_0707CST_V1",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [],
+      "source_sha256": "62b70c22eca6bef2d8a624318928c25d360e0c2f0e55b44d3cbf2d270ed67605"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261108_0707CST_V1",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R4_champion/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_SCORE/R4_champion/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [],
+      "source_sha256": "a2c1fe899ed34dd616edf2d0771d713add32cbae44729fff6ce5a4f262887751"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261109_0848CST_V1",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [],
+      "source_sha256": "07ec8b7ec363d5c629cdd6e3df9c497a9838a99e6bf44d5490863818059690d4"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261109_0848CST_V1",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R4_champion/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_SCORE/R4_champion/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [],
+      "source_sha256": "4cdb3a320517c77986a6bafc54f772164c72201b6d0de4fefa1cfd398566086f"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261110_0726CST_V1",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [],
+      "source_sha256": "2b8ff896befd53bb3f6a131314413e35ce19bf9770f426f80c7ef5c6a1c3e4c3"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261110_0726CST_V1",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R4_champion/forecasts.csv",
+      "source_file_names": [
+        "NBA_R4_R3_SCORE/R4_champion/forecasts.csv"
+      ],
+      "source_files_hash_matches": 1,
+      "source_library_ids": [],
+      "source_sha256": "ddedfb76833e3adad5c7a8fd5472aa3aeaf37f8b4b3d05507004e81d1d03be87"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261111_0039CST_V1",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R3_challenger/forecasts.csv",
+      "source_file_names": [],
+      "source_files_hash_matches": 0,
+      "source_library_ids": [],
+      "source_sha256": "1d5be596249789af736ae7ec40126fc496de06859a307297b6fdda3d17babe73"
+    },
+    {
+      "batch_id": "FIVE_SPORT_20261111_0039CST_V1",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_R4_R3_SCORE/R4_champion/forecasts.csv",
+      "source_file_names": [],
+      "source_files_hash_matches": 0,
+      "source_library_ids": [],
+      "source_sha256": "2ed678b7acf41821aea391f42e025e8e0c6012a8c7858a9029dba007d5ab6380"
+    },
+    {
+      "batch_id": "NBA_20261109_215436Z_R4_R3",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_20261109_215436Z/DUAL_SCORES.csv",
+      "source_file_names": [],
+      "source_files_hash_matches": 0,
+      "source_library_ids": [],
+      "source_sha256": "033611830ccb79ef5c2ad47e6cf616089953a5ad137cc715ea0e0d6e3d1dd9a9"
+    },
+    {
+      "batch_id": "NBA_20261110_153451Z_R4_R3",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_20261110_153451Z/DUAL_SCORES.csv",
+      "source_file_names": [],
+      "source_files_hash_matches": 0,
+      "source_library_ids": [],
+      "source_sha256": "c6a3352a616664f2255738b19b54af6f3aa1877a179ef144107a9e29f804920d"
+    },
+    {
+      "batch_id": "NBA_20261110_181127Z_R4_R3",
+      "library_reference_present": false,
+      "modeldata_registered_source_rows": 0,
+      "modeldata_stored_bytes": null,
+      "modeldata_stored_chunks": 0,
+      "source_file": "NBA_20261110_181127Z/DUAL_SCORES.csv",
+      "source_file_names": [],
+      "source_files_hash_matches": 0,
+      "source_library_ids": [],
+      "source_sha256": "1fc3aeb0dbe0ab13213bf55716fc9be5be31893fcb3efcf0cbbdadd71e3254a3"
+    }
+  ],
+  "tests": {
+    "database_unchanged": true,
+    "invalid_time_rejections": 2,
+    "missing_time_checks": 2,
+    "pairing_fixture_checks": 5,
+    "repeatability": true,
+    "timezone_equivalence_checks": 1
+  },
+  "unique_game_keys": 60,
+  "unique_nonempty_event_ids": 46,
+  "unique_source_hashes": 15
+}

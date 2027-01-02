@@ -1,0 +1,66 @@
+{
+  "night": "20261230",
+  "scheduled_slots": 9,
+  "verified_research_checkpoints": 9,
+  "earlier_verified_at": "8fbe4096b89d759fedaf335f575e204d21fa22af",
+  "slots": [
+    {
+      "slot": "2200",
+      "checkpoint": "docs/research/nba/night-20261230/CHECKPOINT_2200.md",
+      "blob_sha": "15a20b79bcf7cf065902e36158d18ab398943f13",
+      "verified": true
+    },
+    {
+      "slot": "2300",
+      "checkpoint": "docs/research/nba/night-20261230/CHECKPOINT_2300.md",
+      "blob_sha": "fb88ccbf138663bd4d84c98ebfe1f251f60236c1",
+      "verified": true
+    },
+    {
+      "slot": "0000",
+      "checkpoint": "docs/research/nba/night-20261230/CHECKPOINT_0000.md",
+      "blob_sha": "15d3823bdf5ab4cc850a565e1db1a85fa4c0c9a6",
+      "verified": true
+    },
+    {
+      "slot": "0100",
+      "checkpoint": "docs/research/nba/night-20261230/CHECKPOINT_0100.md",
+      "blob_sha": "4650795e335298a1cc8eaf222cb14269841cad0d",
+      "verified": true
+    },
+    {
+      "slot": "0200",
+      "checkpoint": "docs/research/nba/night-20261230/CHECKPOINT_0200.md",
+      "blob_sha": "e2543bebd8cb3fff26c42a48e9aefff9c9844679",
+      "verified": true
+    },
+    {
+      "slot": "0300",
+      "checkpoint": "docs/research/nba/night-20261230/CHECKPOINT_0300.md",
+      "blob_sha": "9241a1a18c95be0114232ecb832de2d2ccef74da",
+      "verified": true
+    },
+    {
+      "slot": "0400",
+      "checkpoint": "docs/research/nba/night-20261230/CHECKPOINT_0400.md",
+      "blob_sha": "b18f76d185b5b74f41456fcb80c1733f2d8f5fb1",
+      "verified": true
+    },
+    {
+      "slot": "0500",
+      "checkpoint": "docs/research/nba/night-20261230/CHECKPOINT_0500.md",
+      "blob_sha": "bb7f1f0c921e062e2b20512cce6f5211a9f433d9",
+      "verified": true
+    },
+    {
+      "slot": "0600",
+      "checkpoint": "docs/research/nba/night-20261230/CLOSE_0600.md",
+      "verified": true,
+      "delivery": "closing delivery in progress when inspected"
+    }
+  ],
+  "missing_research_slots": [],
+  "failed_research_slots": [],
+  "older_night_20261228_0200_gap_unchanged": true,
+  "manual_work_fills_slots": false
+}

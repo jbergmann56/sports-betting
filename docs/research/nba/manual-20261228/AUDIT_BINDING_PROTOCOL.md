@@ -1,0 +1,17 @@
+# N28-04 — Per-candidate audit-report binding protocol
+
+Manual continuation December29,2026 after1AM Central, night20261228. Resume ab174ae7a2034c3ed93c263d5cc48aa0220bd792 and CHECKPOINT_0100.md. Read live Page; no Agent Instructions. Preserve the same nightly plan and separate this work from scheduled1AM.
+
+Objective: verify that each of the six existing upstream audit-report references belongs to the exact normalized prospective game/run, frozen releases, source artifacts, structural predictions/segments and supplied clock witnesses. This is a consistency/binding contract, not raw-source authentication, clock attestation or untouched certification. No bare PASS flag, self-generated hash or declared producer identity alone establishes truth.
+
+Inspect existing source verifier nba_all_capture_receipts.py and its saved aggregate rather than rerun the93-game cohort. Existing evidence checks cover original/index/forecast bytes, seven seal entries, provider receipt/body/six full-game contracts, first-source registration and traced reused inputs, prior history and structural parity. The saved output is aggregate/run-level, not the new per-candidate typed record; do not relabel it as one.
+
+Contract before tests:
+- Normalization happens before binding; all normalized fields and original candidate context except audit references are included in a canonical context digest to avoid a circular hash. Reject locked/already bound or outcome/account-contaminated candidates.
+- Candidate source pins include existing nine digests plus explicit seal_index,capture_quotes,receipt_metadata, which the existing audit already consumes. Pin each report's exact UTF8 JSON bytes to the candidate audit reference. Require one report for each existing AUDITS category, no extras or missing categories, exact kind/protocol/context/artifact map, a declared verifier code digest matching the run's expected verifier-version map, and a nonempty independent audit-evidence digest.
+- Fixed check names are tied to the existing audit conditions; all must be true, with no extra checks silently accepted. Unknown/partial reports fail closed.
+- Explicit witness records bind report clock/date values to candidate fields and concrete expected source hashes/basis labels. Registration comes from first-source registration evidence, not reused wrapper finish. Reports must agree with the candidate's already checked temporal rules. Witness labels/hashes are consistency only; original evidence must be authenticated externally.
+- Return a deep copy with report-binding provenance before selection hashing, never an actual eligibility certificate. No new model registry, source-authority rule or capture implementation.
+- Use synthetic fixtures only to test wrong game/run/artifact/clock/context/producer/report pin, missing/extra category/check/witness, false or nonboolean result, changed normalized predictions/segments, reused report reference, contamination, post-lock rebinding, order invariance and immutability. Repeat the new module/tests from GitHub. Do not rerun completed47/57/61/11/13/25 suites unless their code changes.
+
+Publish safe schema, source references and test counts to PR60; preserve zero actual admissions/outcome queries. Next actual source can only use this contract after original source-verification execution. Update same Page and existing overnight handoff with current scheduled slot, dated manual follow-up, previous night and all39 tasks. No R3/R4/V3/PlanA or operational changes.

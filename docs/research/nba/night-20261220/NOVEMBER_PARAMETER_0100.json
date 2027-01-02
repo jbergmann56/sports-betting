@@ -1,0 +1,81 @@
+{
+  "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "candidate_games": 17,
+  "coefficient_sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+  "evidence_class": "SAVED_NOVEMBER_FEATURE_TO_FROZEN_FORECAST_ARITHMETIC",
+  "forecast_checks": 102,
+  "groups": [
+    {
+      "max_absolute_difference": 5.551115123125783e-17,
+      "model": "r3",
+      "n": 17,
+      "output": "moneyline_structural",
+      "passed": 17,
+      "tolerance": 1e-12
+    },
+    {
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "model": "r3",
+      "n": 17,
+      "output": "spread_structural",
+      "passed": 17,
+      "tolerance": 1e-09
+    },
+    {
+      "max_absolute_difference": 2.842170943040401e-14,
+      "model": "r3",
+      "n": 17,
+      "output": "total_structural",
+      "passed": 17,
+      "tolerance": 1e-09
+    },
+    {
+      "max_absolute_difference": 1.1102230246251565e-16,
+      "model": "r4",
+      "n": 17,
+      "output": "moneyline_structural",
+      "passed": 17,
+      "tolerance": 1e-12
+    },
+    {
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "model": "r4",
+      "n": 17,
+      "output": "spread_structural",
+      "passed": 17,
+      "tolerance": 1e-09
+    },
+    {
+      "max_absolute_difference": 2.842170943040401e-14,
+      "model": "r4",
+      "n": 17,
+      "output": "total_structural",
+      "passed": 17,
+      "tolerance": 1e-09
+    }
+  ],
+  "imputed_feature_uses": 0,
+  "independent_history_feature_reconstruction": false,
+  "model_game_pairs": 34,
+  "new_certified_oos_games": 0,
+  "new_error_return_evaluation_games": 0,
+  "passed": true,
+  "passed_checks": 102,
+  "selection_manifest_sha256": "ee76fffe3d58fb9e5f259fe77a26e869c2cc2803361cdb1dd96c45daf6332846",
+  "source_pins": {
+    "platform/live_platform/frozen_r3/data/v27_coefficients.json": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+    "platform/live_platform/frozen_r4/data/v27_coefficients.json": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771",
+    "platform/live_platform/runs/0507e090db46448dbee606da/PREDICTIONS.csv": "645c8b00f965857082e16634748cf18a85ce9b0dd9512a248037ca470358ba12",
+    "platform/live_platform/runs/0507e090db46448dbee606da/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+    "platform/live_platform/runs/0507e090db46448dbee606da/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/PREDICTIONS.csv": "c268a8a40bb747650e79cdb17978f1e37c9523fdc2cc91953efa92b67c8732f4",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+  },
+  "tests": {
+    "deterministic_repeat": true,
+    "independent_positive_cases": 3,
+    "rejected_negative_cases": 5
+  },
+  "unique_verified_source_pins": 8
+}

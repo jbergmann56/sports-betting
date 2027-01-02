@@ -1,0 +1,257 @@
+{
+  "source_rows": 8909,
+  "ledger_rows": 8439,
+  "unique_game_market": 8439,
+  "populations": {
+    "development_evaluation": {
+      "score_games": 6276,
+      "priced_union": 2498,
+      "coverage": 0.39802421924792863,
+      "all_three_markets": 2385,
+      "market_only_counts": {
+        "Spread": 2497,
+        "Total_Under": 2450,
+        "Moneyline_Home": 2433
+      }
+    },
+    "reserved_validation": {
+      "score_games": 1321,
+      "priced_union": 356,
+      "coverage": 0.26949280847842544,
+      "all_three_markets": 347,
+      "market_only_counts": {
+        "Spread": 356,
+        "Total_Under": 356,
+        "Moneyline_Home": 347
+      }
+    }
+  },
+  "seasons": {
+    "2018/2019": {
+      "master_games": 1312,
+      "priced_unique_games": 0,
+      "union_coverage": 0,
+      "market_records": {
+        "Spread": {
+          "all_rows": 0,
+          "nonpush": 0,
+          "pushes": 0
+        },
+        "Total_Under": {
+          "all_rows": 0,
+          "nonpush": 0,
+          "pushes": 0
+        },
+        "Moneyline_Home": {
+          "all_rows": 0,
+          "nonpush": 0,
+          "pushes": 0
+        }
+      }
+    },
+    "2019/2020": {
+      "master_games": 1143,
+      "priced_unique_games": 954,
+      "union_coverage": 0.8346456692913385,
+      "market_records": {
+        "Spread": {
+          "all_rows": 954,
+          "nonpush": 931,
+          "pushes": 23
+        },
+        "Total_Under": {
+          "all_rows": 920,
+          "nonpush": 903,
+          "pushes": 17
+        },
+        "Moneyline_Home": {
+          "all_rows": 952,
+          "nonpush": 952,
+          "pushes": 0
+        }
+      }
+    },
+    "2020/2021": {
+      "master_games": 1171,
+      "priced_unique_games": 226,
+      "union_coverage": 0.19299743808710504,
+      "market_records": {
+        "Spread": {
+          "all_rows": 226,
+          "nonpush": 225,
+          "pushes": 1
+        },
+        "Total_Under": {
+          "all_rows": 212,
+          "nonpush": 206,
+          "pushes": 6
+        },
+        "Moneyline_Home": {
+          "all_rows": 222,
+          "nonpush": 222,
+          "pushes": 0
+        }
+      }
+    },
+    "2021/2022": {
+      "master_games": 1323,
+      "priced_unique_games": 1294,
+      "union_coverage": 0.9780801209372638,
+      "market_records": {
+        "Spread": {
+          "all_rows": 1293,
+          "nonpush": 1275,
+          "pushes": 18
+        },
+        "Total_Under": {
+          "all_rows": 1294,
+          "nonpush": 1273,
+          "pushes": 21
+        },
+        "Moneyline_Home": {
+          "all_rows": 1235,
+          "nonpush": 1235,
+          "pushes": 0
+        }
+      }
+    },
+    "2022/2023": {
+      "master_games": 1320,
+      "priced_unique_games": 24,
+      "union_coverage": 0.01818181818181818,
+      "market_records": {
+        "Spread": {
+          "all_rows": 24,
+          "nonpush": 23,
+          "pushes": 1
+        },
+        "Total_Under": {
+          "all_rows": 24,
+          "nonpush": 23,
+          "pushes": 1
+        },
+        "Moneyline_Home": {
+          "all_rows": 24,
+          "nonpush": 24,
+          "pushes": 0
+        }
+      }
+    },
+    "2023/2024": {
+      "master_games": 1319,
+      "priced_unique_games": 0,
+      "union_coverage": 0,
+      "market_records": {
+        "Spread": {
+          "all_rows": 0,
+          "nonpush": 0,
+          "pushes": 0
+        },
+        "Total_Under": {
+          "all_rows": 0,
+          "nonpush": 0,
+          "pushes": 0
+        },
+        "Moneyline_Home": {
+          "all_rows": 0,
+          "nonpush": 0,
+          "pushes": 0
+        }
+      }
+    },
+    "2024/2025": {
+      "master_games": 1321,
+      "priced_unique_games": 356,
+      "union_coverage": 0.26949280847842544,
+      "market_records": {
+        "Spread": {
+          "all_rows": 356,
+          "nonpush": 352,
+          "pushes": 4
+        },
+        "Total_Under": {
+          "all_rows": 356,
+          "nonpush": 352,
+          "pushes": 4
+        },
+        "Moneyline_Home": {
+          "all_rows": 347,
+          "nonpush": 347,
+          "pushes": 0
+        }
+      }
+    }
+  },
+  "candidate_nested": {
+    "Spread": {
+      "warmup_season": "2019/2020",
+      "warmup_n": 931,
+      "candidate_test_n": 1523,
+      "declared_nested_n": 1523,
+      "candidate_folds": [
+        {
+          "season": "2020/2021",
+          "train_n": 931,
+          "train_last": "2020-03-11",
+          "test_n": 225,
+          "test_first": "2020-12-22",
+          "test_last": "2021-02-10"
+        },
+        {
+          "season": "2021/2022",
+          "train_n": 1156,
+          "train_last": "2021-02-10",
+          "test_n": 1275,
+          "test_first": "2021-10-19",
+          "test_last": "2022-06-13"
+        },
+        {
+          "season": "2022/2023",
+          "train_n": 2431,
+          "train_last": "2022-06-13",
+          "test_n": 23,
+          "test_first": "2022-10-18",
+          "test_last": "2022-10-21"
+        }
+      ],
+      "original_executed_folds_verified": false
+    },
+    "Total_Under": {
+      "warmup_season": "2019/2020",
+      "warmup_n": 903,
+      "candidate_test_n": 1502,
+      "declared_nested_n": 1502,
+      "candidate_folds": [
+        {
+          "season": "2020/2021",
+          "train_n": 903,
+          "train_last": "2020-03-11",
+          "test_n": 206,
+          "test_first": "2020-12-23",
+          "test_last": "2021-02-10"
+        },
+        {
+          "season": "2021/2022",
+          "train_n": 1109,
+          "train_last": "2021-02-10",
+          "test_n": 1273,
+          "test_first": "2021-10-19",
+          "test_last": "2022-06-13"
+        },
+        {
+          "season": "2022/2023",
+          "train_n": 2382,
+          "train_last": "2022-06-13",
+          "test_n": 23,
+          "test_first": "2022-10-18",
+          "test_last": "2022-10-21"
+        }
+      ],
+      "original_executed_folds_verified": false
+    }
+  },
+  "rejected_controls": 7,
+  "new_fits": 0,
+  "nested_predictions_recovered": 0,
+  "new_prospective_games": 0
+}

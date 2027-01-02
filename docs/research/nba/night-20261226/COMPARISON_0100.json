@@ -1,0 +1,62 @@
+{
+  "controls": {
+    "brier": 0.25,
+    "log_loss": 0.6931471805599453,
+    "margin_bias": 6.222222222222222,
+    "margin_mae": 17.11111111111111,
+    "margin_rmse": 20.396078054371138
+  },
+  "evidence_class": "paired retrospective structural diagnostic; processed-reference reconstruction",
+  "excluded_games": 0,
+  "forecast_archive_sha256": "09a2c9837121da564771beea093705cbe406bf790ebf6cea07708f44699813ef",
+  "identity_manifest_sha256": "2bc207c26ac260fef593899bfe33407239e63626b1c6548cc6ed4a9f5bc763a4",
+  "individual_margin_wins": {
+    "r3_lower_absolute_margin_error": 7,
+    "r4_lower_absolute_margin_error": 2,
+    "ties": 0
+  },
+  "models": {
+    "r3": {
+      "brier": 0.11167597607605534,
+      "log_loss": 0.3985296414707283,
+      "margin_bias": 4.9553978196580655,
+      "margin_mae": 11.880177155912763,
+      "margin_rmse": 16.837697697388972,
+      "total_bias": -1.3403593582171425,
+      "total_mae": 12.803358189494645,
+      "total_rmse": 18.650835192877878
+    },
+    "r4": {
+      "brier": 0.144720890239611,
+      "log_loss": 0.4734411679712467,
+      "margin_bias": 5.665179252765519,
+      "margin_mae": 13.19562749055436,
+      "margin_rmse": 17.916613865037817,
+      "total_bias": -1.3403593582171425,
+      "total_mae": 12.803358189494645,
+      "total_rmse": 18.650835192877878
+    }
+  },
+  "n": 9,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 9,
+  "official_body_sha256": "a4e5d91aeb6f82606a57d6003c2a20887b15c447861892c982cfda4110ea6232",
+  "prices_or_accounts_accessed": false,
+  "r3_minus_r4": {
+    "brier": -0.03304491416355565,
+    "log_loss": -0.07491152650051841,
+    "margin_bias": -0.7097814331074535,
+    "margin_mae": -1.3154503346415964,
+    "margin_rmse": -1.0789161676488455,
+    "total_bias": 0.0,
+    "total_mae": 0.0,
+    "total_rmse": 0.0
+  },
+  "tests": {
+    "analytical_metric_checks": 8,
+    "deterministic": true,
+    "identical_model_delta_check": true,
+    "negative_rejections": 7
+  },
+  "total_forecasts_identical": true
+}

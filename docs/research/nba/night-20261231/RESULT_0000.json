@@ -1,0 +1,120 @@
+{
+  "night": "20261231",
+  "slot": "2027-01-01T00:00:00-06:00",
+  "metadata_completed_by": "2027-01-01T00:02:57-06:00",
+  "plan_commit": "8fdc075277dd51bf0d6131be66ea085d28968ac5",
+  "predecessor": "d13afbb47afedb89d259dc927ab21d96bb6783a6",
+  "roots": [
+    {
+      "root": "backups",
+      "folders": 15,
+      "dated": 15,
+      "latest": "db_backup_20261231T130504Z",
+      "cursor": null
+    },
+    {
+      "root": "NBA dates",
+      "folders": 26,
+      "dated": 26,
+      "latest": "2026-12-31",
+      "cursor": null
+    },
+    {
+      "root": "captures",
+      "folders": 135,
+      "dated": 132,
+      "latest": "20261231T130424Z_647b19",
+      "cursor": null
+    }
+  ],
+  "cache_absent_checked_first": true,
+  "restoration_recovery_only": true,
+  "compressed_bytes": 72986524,
+  "compressed_sha256": "b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810",
+  "snapshot_bytes": 541032448,
+  "script_commit": "cf3e4152ffa2f21a6c863a3c3ac56abf88cb1c82",
+  "execution_metadata": {
+    "run_id": "NBA_LIVE_20261229T130617Z_2026-12-29",
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "input_cutoff_utc": "2026-12-29T13:05:23+00:00",
+    "inserted_utc": "2026-12-29T13:06:41.077172+00:00",
+    "selected_rows": 1,
+    "environment_keys": [
+      "numpy",
+      "pandas",
+      "platform",
+      "python",
+      "scipy"
+    ],
+    "scorer_keys": [
+      "code_commit",
+      "pipeline",
+      "production_authority",
+      "source_kind"
+    ],
+    "recorded_code_commit": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+    "matched_scorer_files": 2,
+    "source_sha256": {
+      "legacy_models/nba_r3/scoring_core.py": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e",
+      "legacy_models/nba_r4/scoring_core.py": "774d6be233793179e86b8c818108ef0d2bdeb155d96eea0a2b0acde1d1c08864"
+    },
+    "direct_scorer_file_digest_leaves": 0,
+    "working_tree_state_fields": [],
+    "production_authority_recorded": false,
+    "private_projection_sha256": "b0d093fce714edd70ea3841e44ab32892e79349e2558914251395575e454fa59",
+    "negative_controls": {
+      "wrong_recorded_commit": true,
+      "changed_scorer_bytes": true,
+      "wrong_snapshot_pin": true
+    },
+    "immutable_before_after_sha": true,
+    "scorer_executed": false,
+    "actual_execution_authenticated": false,
+    "admissions": 0,
+    "grades": 0,
+    "untouched": 0,
+    "limitation": "Recorded code_commit resolves to supplied GitHub source pins, not proof of executed local bytes/clean worktree/original fitting or historical availability. Raw environment/pipeline metadata remains private."
+  },
+  "repository_commit_resolved": true,
+  "commit_ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+  "commit_recorded_date": "2026-12-29T04:23:11Z",
+  "source_refs": [
+    {
+      "path": "legacy_models/nba_r3/scoring_core.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "776875d02979dbd55b98947b3ee33353ccc0bb0d"
+    },
+    {
+      "path": "legacy_models/nba_r4/scoring_core.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "aab1911511b618491348d6c938225720da67993c"
+    },
+    {
+      "path": "gambling/pipeline/nba_runtime.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "bf74de4d23f4d32f0a0f6274760836f531cbf592"
+    }
+  ],
+  "runtime_source_scope": "Only selected reference matches inspected; quote helper imports R4 adapter. Complete scoring routing/executed local bytes not authenticated.",
+  "prior_tests_replayed_for_credit": false,
+  "new_dec31_model_qualified": false,
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "new_admissions": 0,
+    "new_grades": 0,
+    "untouched": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Recorded code_commit-to-GitHub scorer-file linkage verified. Execution/authentic local bytes/clean worktree/original fitting/history availability not certified.",
+  "next": "Inspect recorded pipeline/archived execution provenance for actual local-file identities and dirty-tree or execution receipts; independently qualify Dec31 source metadata/earliest candidates without outcomes. Full common metadata/history/earliest ordering/current binding/private admission gates remain."
+}

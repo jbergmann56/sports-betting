@@ -1,0 +1,21 @@
+{
+  "validation_class": "SYNTHETIC_FROZEN_FEATURE_BOUNDARY",
+  "synthetic_fixture_games": 20,
+  "real_evaluation_games_added": 0,
+  "fatigue_sign_checks": 6,
+  "passed": true,
+  "models": {
+    "r3": {
+      "rest_diff_home": -2,
+      "b2b_diff_home": -1,
+      "three4_diff_home": -1,
+      "four6_diff_home": -1
+    },
+    "r4": {
+      "rest_diff_home": -2,
+      "b2b_diff_home": 1,
+      "three4_diff_home": 1,
+      "four6_diff_home": 1
+    }
+  }
+}

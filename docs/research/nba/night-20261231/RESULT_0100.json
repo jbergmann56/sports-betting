@@ -1,0 +1,125 @@
+{
+  "night": "20261231",
+  "slot": "2027-01-01T01:00:00-06:00",
+  "metadata_completed_by": "2027-01-01T01:03:23-06:00",
+  "plan_commit": "6ee261a782da767271fcc0c95ac067fc32cf3e98",
+  "predecessor": "d83efc2244a7bb0d130f952168325c5c43c7fd9e",
+  "roots": [
+    {
+      "root": "backups",
+      "folders": 15,
+      "dated": 15,
+      "latest": "db_backup_20261231T130504Z",
+      "cursor": null
+    },
+    {
+      "root": "NBA dates",
+      "folders": 26,
+      "dated": 26,
+      "latest": "2026-12-31",
+      "cursor": null
+    },
+    {
+      "root": "captures",
+      "folders": 135,
+      "dated": 132,
+      "latest": "20261231T130424Z_647b19",
+      "cursor": null
+    }
+  ],
+  "recorded_ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+  "script_commit": "b2c9f6984424f4dacb7c46efbca1595800331f71",
+  "source_refs": [
+    {
+      "path": "gambling/pipeline/nba.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "744a93e34d61532efb2f45200761c04e3af433ff"
+    },
+    {
+      "path": "gambling/models/nba/r3_legacy.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "49ef13c70d8f3ce99e752e66527ff45037aac9db"
+    },
+    {
+      "path": "gambling/models/nba/r4_legacy.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "9b3967f060fb108e5d6327899d7e34ea3cd6ba31"
+    },
+    {
+      "path": "gambling/models/nba/fullmarket.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "dd3447cf3432e0b3aeaf79041d51669183ac8aac"
+    },
+    {
+      "path": "gambling/pipeline/common.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "2965311f8011020535f17d320aae7a4694282795"
+    },
+    {
+      "path": "legacy_models/nba_r4/nba.py",
+      "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+      "blob_sha": "79ccc26b05e6a31ab16504d52b9a50838b36d25e"
+    }
+  ],
+  "static_path_audit": {
+    "source_files": 6,
+    "default_adapter_routes": 2,
+    "shared_launcher_verified_before_subprocess": true,
+    "launcher_verify_line": 78,
+    "launcher_subprocess_line": 83,
+    "manifest_worktree_field": "code_uncommitted_changes",
+    "dirty_scope_tracked_roots": [
+      "gambling",
+      "legacy_models"
+    ],
+    "untracked_files_included": false,
+    "callable_scorer_override_points": 2,
+    "feature_snapshot_is_separate_replay": true,
+    "feature_snapshot_compared_prediction_fields": 3,
+    "feature_snapshot_failures_nonblocking": true,
+    "actual_manifest_values_inspected": false,
+    "actual_default_route_used_verified": false,
+    "actual_execution_authenticated": false,
+    "ref": "a49a4a255f3df1a775e8b55cc466081980d8decd",
+    "source_sha256": {
+      "gambling/pipeline/nba.py": "156ed2c0ec1c9075a0e0cbb061aaa54e55fbfd6a04ad4e6ee698f394e74ea371",
+      "gambling/models/nba/r3_legacy.py": "88c284666513cb27c38e635cf292a8ab299f4145380261856ca92eb969dc0cdc",
+      "gambling/models/nba/r4_legacy.py": "327e60dde390076bf128f09735c6f3054a418f93dacd109c2228ca5dd2148de7",
+      "gambling/models/nba/fullmarket.py": "9758c1f52cc66b210bbe5ba250ca6fafa6cc043965697ea4f623e7d7eb8af696",
+      "gambling/pipeline/common.py": "22e41bb0abd887e5affd9250681e5d064a629f8881ee9fe05b7a89ed0ec576a5",
+      "legacy_models/nba_r4/nba.py": "763ae48e734e5272a040466a3f09ab7fb63d75222351e8affe18c6466959be44"
+    },
+    "negative_controls": {
+      "missing_manifest_dirty_field": true,
+      "missing_launcher_verification": true
+    },
+    "scorer_executed": false,
+    "admissions": 0,
+    "grades": 0,
+    "untouched": 0,
+    "limitation": "Static declared path/guards only. Need archived manifest values, default-launcher execution evidence and local-file identities; original fitting/history availability and private admission remain open."
+  },
+  "database_queried": false,
+  "snapshot_downloaded": false,
+  "scorers_executed": false,
+  "new_dec31_file_qualified": false,
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "untouched": 0,
+    "new_admissions": 0,
+    "new_grades": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Declared default path has pin verification; full producer manifest includes tracked dirty-file evidence omitted from compact DB summary. Need actual archived values/default path evidence; static path is not execution certification.",
+  "next": "Read exact pinned first-run manifest whitelist code_commit/code_uncommitted_changes/r3_evidence/model_inputs/run_validation plus narrowly referenced execution receipts, without raw account sections/outcomes. Verify observed values and default-launcher use before source-binding claims; new Dec31 source qualification independently eligible."
+}

@@ -1,0 +1,127 @@
+{
+  "body_bytes": 216315,
+  "body_sha256": "a4e5d91aeb6f82606a57d6003c2a20887b15c447861892c982cfda4110ea6232",
+  "candidates": 9,
+  "coverage": {
+    "ambiguous": 0,
+    "invalid_final_scores": 0,
+    "missing": 0,
+    "nonfinal": 0,
+    "official_final_valid": 9
+  },
+  "database_sha256": "0e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f",
+  "endpoint": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261106&limit=1000",
+  "evidence_class": "new retrospective official ESPN receipt; original capture unavailable",
+  "forecast_errors_computed": false,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "official_events": 9,
+  "original_capture": false,
+  "quote_archive_sha256": "09a2c9837121da564771beea093705cbe406bf790ebf6cea07708f44699813ef",
+  "records": [
+    {
+      "away": "Boston Celtics",
+      "away_provider_id": "2",
+      "date": "2026-11-06",
+      "home": "Charlotte Hornets",
+      "home_provider_id": "30",
+      "official_game_id": "401909288",
+      "status": "official_final_valid"
+    },
+    {
+      "away": "Washington Wizards",
+      "away_provider_id": "27",
+      "date": "2026-11-06",
+      "home": "Atlanta Hawks",
+      "home_provider_id": "1",
+      "official_game_id": "401909287",
+      "status": "official_final_valid"
+    },
+    {
+      "away": "Philadelphia 76ers",
+      "away_provider_id": "20",
+      "date": "2026-11-06",
+      "home": "Cleveland Cavaliers",
+      "home_provider_id": "5",
+      "official_game_id": "401909289",
+      "status": "official_final_valid"
+    },
+    {
+      "away": "Minnesota Timberwolves",
+      "away_provider_id": "16",
+      "date": "2026-11-06",
+      "home": "New Orleans Pelicans",
+      "home_provider_id": "3",
+      "official_game_id": "401909293",
+      "status": "official_final_valid"
+    },
+    {
+      "away": "Oklahoma City Thunder",
+      "away_provider_id": "25",
+      "date": "2026-11-06",
+      "home": "Memphis Grizzlies",
+      "home_provider_id": "29",
+      "official_game_id": "401909291",
+      "status": "official_final_valid"
+    },
+    {
+      "away": "Toronto Raptors",
+      "away_provider_id": "28",
+      "date": "2026-11-06",
+      "home": "Milwaukee Bucks",
+      "home_provider_id": "15",
+      "official_game_id": "401909292",
+      "status": "official_final_valid"
+    },
+    {
+      "away": "Utah Jazz",
+      "away_provider_id": "26",
+      "date": "2026-11-06",
+      "home": "Dallas Mavericks",
+      "home_provider_id": "6",
+      "official_game_id": "401909290",
+      "status": "official_final_valid"
+    },
+    {
+      "away": "Portland Trail Blazers",
+      "away_provider_id": "22",
+      "date": "2026-11-06",
+      "home": "Los Angeles Lakers",
+      "home_provider_id": "13",
+      "official_game_id": "401909294",
+      "status": "official_final_valid"
+    },
+    {
+      "away": "San Antonio Spurs",
+      "away_provider_id": "24",
+      "date": "2026-11-06",
+      "home": "Sacramento Kings",
+      "home_provider_id": "23",
+      "official_game_id": "401909295",
+      "status": "official_final_valid"
+    }
+  ],
+  "request_started_utc": "2026-12-27T06:00:14.448755+00:00",
+  "retained_body_library_id": "libfile_e740c0592acc819192a2642a051501fb",
+  "retained_date_counts": {
+    "espn_result_captures": 0,
+    "espn_result_observations": 0,
+    "official_game_results": 0,
+    "official_result_captures": 0,
+    "official_result_rows": 0
+  },
+  "retained_receipt_library_id": "libfile_5523459cfd648191a7baa865cfc63b05",
+  "tests": {
+    "database_unchanged": true,
+    "deterministic": true,
+    "negative_fixtures": [
+      "missing",
+      "duplicate",
+      "alias",
+      "nonfinal",
+      "invalid",
+      "wrong local date"
+    ],
+    "positive_fixtures": 1
+  }
+}

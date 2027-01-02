@@ -1,0 +1,98 @@
+{
+  "night": "20270101",
+  "scheduled_runs": 9,
+  "verified_research_checkpoints": 9,
+  "missing_research_slots": [],
+  "failed_analysis_slots": [
+    "0500"
+  ],
+  "closing_delivery": "in_progress_when_ledger_written",
+  "earlier_source_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+  "slots": [
+    {
+      "slot": "2200",
+      "task": "Provider content",
+      "result": "54/54 contracts;9 events;4 controls",
+      "path": "docs/research/nba/night-20270101/CHECKPOINT_2200.md",
+      "verified_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+      "blob_sha": "2f5450d48022b3f4e0054cc2f7f2767576c42b22",
+      "credit_once": true
+    },
+    {
+      "slot": "2300",
+      "task": "Receipt equality",
+      "result": "10/10 fields;0 mismatches;11 controls",
+      "path": "docs/research/nba/night-20270101/CHECKPOINT_2300.md",
+      "verified_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+      "blob_sha": "45758f9570e4c44dcfca64f3507acc7174311091",
+      "credit_once": true
+    },
+    {
+      "slot": "0000",
+      "task": "Recorded origins",
+      "result": "8/8 sources/origin traces;8 controls",
+      "path": "docs/research/nba/night-20270101/CHECKPOINT_0000.md",
+      "verified_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+      "blob_sha": "d9701df96376dbe33d952c29b497295ba7e139ea",
+      "credit_once": true
+    },
+    {
+      "slot": "0100",
+      "task": "Original copies",
+      "result": "3/3 copies;32,204 bytes;4 controls",
+      "path": "docs/research/nba/night-20270101/CHECKPOINT_0100.md",
+      "verified_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+      "blob_sha": "72600030e7074f7bb0d44d556cede9b90afec166",
+      "credit_once": true
+    },
+    {
+      "slot": "0200",
+      "task": "Feature/date diagnostics",
+      "result": "8 paired games;448 finite cells;32 B2B matches;8 signed differences;3 controls",
+      "path": "docs/research/nba/night-20270101/CHECKPOINT_0200.md",
+      "verified_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+      "blob_sha": "b6aa4a3225861e8cd518c197e178d47a8686492c",
+      "credit_once": true
+    },
+    {
+      "slot": "0300",
+      "task": "Signed row binding",
+      "result": "48 arithmetic/48 rawflag matches;8 cells across5games;3 controls",
+      "path": "docs/research/nba/night-20270101/CHECKPOINT_0300.md",
+      "verified_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+      "blob_sha": "4bfcd30a7e0f10c94a513b8fcbb8629246306499",
+      "credit_once": true
+    },
+    {
+      "slot": "0400",
+      "task": "Static window/common contract",
+      "result": "10 source objects;4 frozen pins;4 controls",
+      "path": "docs/research/nba/night-20270101/CHECKPOINT_0400.md",
+      "verified_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+      "blob_sha": "c4e7d80472badc343ae3670fd3e2fba59f24cdd2",
+      "credit_once": true
+    },
+    {
+      "slot": "0500",
+      "task": "Failed comparison/verified diagnostic",
+      "result": "164/10,721 season conflicts;0 featurecomparisons/0 plannedcontrols",
+      "path": "docs/research/nba/night-20270101/CHECKPOINT_0500.md",
+      "verified_ref": "00a9d4bad1af89c89491e0f50e7e81059683f69f",
+      "blob_sha": "37187de552c897763f856277e3d4f0ced9a5e4f0",
+      "credit_once": true
+    },
+    {
+      "slot": "0600",
+      "task": "Closing static season routing",
+      "result": "Frozen declared-label vs research calendar route;5 source objects;2 controls",
+      "path": "docs/research/nba/night-20270101/CLOSE_0600.md",
+      "verified_ref": "60e3a6d3fbc5642287dbc7bfa7c5082e81d8bd4a",
+      "blob_sha": null,
+      "credit_once": true
+    }
+  ],
+  "older_gap": "night20261228 0200 remains unverified",
+  "new_admissions": 0,
+  "new_grades": 0,
+  "new_untouched": 0
+}

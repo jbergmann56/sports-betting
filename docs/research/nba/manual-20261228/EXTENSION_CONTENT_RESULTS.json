@@ -1,0 +1,242 @@
+{
+  "run": "manual follow-up after scheduled 3 AM, 2026-12-29 Central",
+  "night_id": "20261228",
+  "plan_commit": "a06f203bb37bdd9361fb12a247f5797b953dc144",
+  "predecessor": "9f9d14e4dbce7deeebff63f7ad78a83ae2f346be",
+  "scope": "99 historical extension source records, not a model validation cohort",
+  "sources": {
+    "current_history_sha256": "6142d46b3330aea92e23794d8a15277ca4031d30c105cbbd83b540550328fa61",
+    "archive": {
+      "library_id": "libfile_1419ee17373481919b416e7261e861d7",
+      "version": 1,
+      "sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+      "member": "platform/live_platform/runs/0507e090db46448dbee606da/HISTORY_ASOF.csv",
+      "member_sha256": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+      "recorded_pin_commit": "8ceb700acdf2add2c035c233ca45ed2bebc58752"
+    }
+  },
+  "actual": {
+    "actual_model_evaluations": 0,
+    "certified_untouched": 0,
+    "documented_aliases": 5,
+    "exact_keys": 94,
+    "full_history_pass": false,
+    "game_score_pairs_verified": 99,
+    "http_date_present": 0,
+    "independent_original_clock_authenticated": false,
+    "new_admissions": 0,
+    "other_finals": 95,
+    "overtime_finals": 4,
+    "provider_quote_creation_time_present": 0,
+    "receipt_body_bytes": 22270360,
+    "receipts_byte_bound": 24,
+    "recorded_observed_first": "2026-11-22T19:41:48.160574+00:00",
+    "recorded_observed_last": "2026-11-22T19:42:04.076835+00:00",
+    "recorded_receipts_before_associated_run": 99,
+    "requested_game_pairs": 99,
+    "score_fields_verified": 198,
+    "source_groups": {
+      "2026-11-11_CROSS_VERIFIED_KP_SPORTS_AND_WHYNBA": 10,
+      "ARCHIVED_ESPN_20261110_FINALS": 6,
+      "ESPN_GAME_URL": 52,
+      "FROZEN_NOV11_SCRIPT_MANUAL_FINALS": 31
+    },
+    "source_pins": [
+      {
+        "body_bytes": 915346,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_17_2_2026-11-22T194157788207+0000_08a90042b7.json",
+        "body_sha256": "08a90042b7464dbb2f3f7ca6089a08d8d4238f81315c4766d7da598897f7a0be",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_17_2_2026-11-22T194157788207+0000_08a90042b7.metadata.json",
+        "metadata_sha256": "009428bccb27a81cd59267e5dd499db1bde4bb9a7b5efaa4171f26d7652b6170"
+      },
+      {
+        "body_bytes": 913150,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_1_2_2026-11-22T194148204257+0000_11405b55cf.json",
+        "body_sha256": "11405b55cfc94b019b1658797031b966767fb0c7210cd3bb380b49877b30b59d",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_1_2_2026-11-22T194148204257+0000_11405b55cf.metadata.json",
+        "metadata_sha256": "686c89116465d7f68dd21b513660f60956d1d486833603e22b5f8f1772c152a5"
+      },
+      {
+        "body_bytes": 911561,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_14_2_2026-11-22T194154172133+0000_15cfe13149.json",
+        "body_sha256": "15cfe13149da2b9c80a49b821a8d95a54b21e209a5f7ca16a979d40cbf89b64f",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_14_2_2026-11-22T194154172133+0000_15cfe13149.metadata.json",
+        "metadata_sha256": "b697955539556b6cd0356607c2d76acddbe6f8caaa9db3290a7f4345f7db5d4b"
+      },
+      {
+        "body_bytes": 911978,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_30_2_2026-11-22T194204044218+0000_3a40158f7a.json",
+        "body_sha256": "3a40158f7a25f7213f7133d2e02990291a7ce1bbe63d4c1c8add689420954a76",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_30_2_2026-11-22T194204044218+0000_3a40158f7a.metadata.json",
+        "metadata_sha256": "c730aa2aaefa0fe281a9072b3ab33d9873fdd169768a207cbfdeec189d17b7c1"
+      },
+      {
+        "body_bytes": 925151,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_27_2_2026-11-22T194204076835+0000_49f4eb6a41.json",
+        "body_sha256": "49f4eb6a41b6949a0979bc0a0d768340acfc1ff715b26b6f003b4b63d706a225",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_27_2_2026-11-22T194204076835+0000_49f4eb6a41.metadata.json",
+        "metadata_sha256": "66fffd5746319eed2074ceb30b5cbf52aa91d0b82a6e0271d8445b4f2952b43b"
+      },
+      {
+        "body_bytes": 922075,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_11_2_2026-11-22T194154262798+0000_4e94f0cb94.json",
+        "body_sha256": "4e94f0cb94fa486c275768a649b73544c564c5882ebd160b7bfe504045769113",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_11_2_2026-11-22T194154262798+0000_4e94f0cb94.metadata.json",
+        "metadata_sha256": "68e25986c975db64246c300907e21a4ee63dc51c91a02093781aacf309b811b9"
+      },
+      {
+        "body_bytes": 943397,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_26_2_2026-11-22T194204053534+0000_53c85bbd3f.json",
+        "body_sha256": "53c85bbd3f411fb86e5b48bcbf059f0dfaf25bac01e76099cbc5958e36fb729d",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_26_2_2026-11-22T194204053534+0000_53c85bbd3f.metadata.json",
+        "metadata_sha256": "c8a3a479ddd5d873f104842173d14187bbd99852321b6a548071eec5a54418d3"
+      },
+      {
+        "body_bytes": 953631,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_3_2_2026-11-22T194148160574+0000_5755f029ac.json",
+        "body_sha256": "5755f029ac56e4a6c1c685dda48a7fe59bc7a420ccf2805943072738917e8d1f",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_3_2_2026-11-22T194148160574+0000_5755f029ac.metadata.json",
+        "metadata_sha256": "7701bb0457b37432ca982c9c40f4d7816d19b95daff77b96cc8fa9b514445c82"
+      },
+      {
+        "body_bytes": 945162,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_25_2_2026-11-22T194201206741+0000_5dd387c4ee.json",
+        "body_sha256": "5dd387c4eec93504b1ee0a24902602f503be66c470364853b229766ecf755fe0",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_25_2_2026-11-22T194201206741+0000_5dd387c4ee.metadata.json",
+        "metadata_sha256": "bab8cd4d6cf71bf68b60e51badfcb17f964c4dacb0894e852c17d505f624914f"
+      },
+      {
+        "body_bytes": 904785,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_19_2_2026-11-22T194157872319+0000_6a5975e6df.json",
+        "body_sha256": "6a5975e6dfa9f28c96ca3335c7d5779dcdd32a1554c374a9813d29a08feba4b1",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_19_2_2026-11-22T194157872319+0000_6a5975e6df.metadata.json",
+        "metadata_sha256": "43a9d2e8e6c1d45b6fb0aecf095ee7dfc0ee92d299ed6635819e8842a4f02ace"
+      },
+      {
+        "body_bytes": 922875,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_18_2_2026-11-22T194157828170+0000_6d23dd1488.json",
+        "body_sha256": "6d23dd148890927f68622836a21174e85b11d89db55c0dfd6f201aa506a56019",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_18_2_2026-11-22T194157828170+0000_6d23dd1488.metadata.json",
+        "metadata_sha256": "dd0ecb7c1a175c72075b7faa7a5994e955be3a7b04b7cc6fce7dfd1824a8ffa2"
+      },
+      {
+        "body_bytes": 916509,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_23_2_2026-11-22T194201060078+0000_7f3c0e0e65.json",
+        "body_sha256": "7f3c0e0e6531d2ed2693e14384782b2b8fd9dcf7ccb426e10e09fdf2113646bb",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_23_2_2026-11-22T194201060078+0000_7f3c0e0e65.metadata.json",
+        "metadata_sha256": "8fc58a05eb8bc2354f206ca928c6cf79df927fbf7661af252d8a265aa8281504"
+      },
+      {
+        "body_bytes": 939603,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_22_2_2026-11-22T194201020093+0000_85445be902.json",
+        "body_sha256": "85445be9029476ba3da3f20242aa6e829a263c3a79a47275a7d267ed41191697",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_22_2_2026-11-22T194201020093+0000_85445be902.metadata.json",
+        "metadata_sha256": "72badcf0ca9cca2b4587acf874f799704139d482ae8b05ae25d2da0cbdcb02be"
+      },
+      {
+        "body_bytes": 930345,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_21_2_2026-11-22T194201032020+0000_87ec2f6d1c.json",
+        "body_sha256": "87ec2f6d1cf8dd9622da208e99e0c02be5cdcf19ae1edc862e41668f289a0af3",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_21_2_2026-11-22T194201032020+0000_87ec2f6d1c.metadata.json",
+        "metadata_sha256": "fc026927dfb7b3c752a8f29766650430a3d4bca0004316e8b5cc06d1e6ccfbc6"
+      },
+      {
+        "body_bytes": 938669,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_24_2_2026-11-22T194201196135+0000_87f28b828a.json",
+        "body_sha256": "87f28b828abef87d6ee7f76ef4448e912bf69968ed4da8197ca2a675681d2344",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_24_2_2026-11-22T194201196135+0000_87f28b828a.metadata.json",
+        "metadata_sha256": "ee9ed0ec6742221a6678cd80f5d6207cad6ce91cd69d2c1c3cd5c089ae45eb94"
+      },
+      {
+        "body_bytes": 932293,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_29_2_2026-11-22T194204016092+0000_a0c8234e71.json",
+        "body_sha256": "a0c8234e7186b2540d94c505baaed7da493923a15cd59ce4d8e17e1970549754",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_29_2_2026-11-22T194204016092+0000_a0c8234e71.metadata.json",
+        "metadata_sha256": "edf964c3fbd199e3da257d2359a1814ccd5155ed4f3c91fba8c6343f0f0021c8"
+      },
+      {
+        "body_bytes": 929419,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_20_2_2026-11-22T194157848206+0000_a9a5090963.json",
+        "body_sha256": "a9a509096344b61eedf6c2855d91acb4be7c1162257a6b764f8aa26f203978cf",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_20_2_2026-11-22T194157848206+0000_a9a5090963.metadata.json",
+        "metadata_sha256": "db424225410cfc10223c6d44d68e579c1fe2b0f45f0e9e65408c09b26a07f879"
+      },
+      {
+        "body_bytes": 941489,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_15_2_2026-11-22T194154204228+0000_bc547bb8c5.json",
+        "body_sha256": "bc547bb8c5a02443e489d3a6318381dff02bbd98b1b8c47d699824df29434231",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_15_2_2026-11-22T194154204228+0000_bc547bb8c5.metadata.json",
+        "metadata_sha256": "36784cd385ad8c5cf38ec0382a53b46e0e942b262ceef4760ea312fb1ea09496"
+      },
+      {
+        "body_bytes": 953261,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_13_2_2026-11-22T194154224161+0000_d1f4f25e96.json",
+        "body_sha256": "d1f4f25e96307e07ffcf75a58e561da38da87e4ba98bd292ab868551e213ab7b",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_13_2_2026-11-22T194154224161+0000_d1f4f25e96.metadata.json",
+        "metadata_sha256": "e10f30af9b136097f30211edf87ef141de1b674d8f08cc7db06614513ffa165c"
+      },
+      {
+        "body_bytes": 918141,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_2_2_2026-11-22T194148171872+0000_d315a54b7a.json",
+        "body_sha256": "d315a54b7adb0cdfc0fa29ebdd630ec60232be15740869ff841a428f2973bfac",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_2_2_2026-11-22T194148171872+0000_d315a54b7a.metadata.json",
+        "metadata_sha256": "21ea94e6c3806bff711da7ffd97806869d17c8837d62f94c0f42a3749a297afd"
+      },
+      {
+        "body_bytes": 926921,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_10_2_2026-11-22T194151302966+0000_d9ff0884e4.json",
+        "body_sha256": "d9ff0884e46690ff3f301a317c095f04852e89dca5ff8e437cec80c96a1930d1",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_10_2_2026-11-22T194151302966+0000_d9ff0884e4.metadata.json",
+        "metadata_sha256": "bdf9de68955c832f02147f6556a94e0f66b14b4092dc07ba36d62f1233be5ce4"
+      },
+      {
+        "body_bytes": 919499,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_12_2_2026-11-22T194154252201+0000_d9ffbcabd4.json",
+        "body_sha256": "d9ffbcabd4f8406b7ba11421796630c59cda51fc569fcb33bcf8fa764971f090",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_12_2_2026-11-22T194154252201+0000_d9ffbcabd4.metadata.json",
+        "metadata_sha256": "0f6a5e8c325c010541d938941bb664e070afafa4e507bdeb2ba134bc962fed41"
+      },
+      {
+        "body_bytes": 941379,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_16_2_2026-11-22T194157885192+0000_db97136c8b.json",
+        "body_sha256": "db97136c8b83fede86bde9653b3cfbde333c0cfda3ad678d265dc5d82fbb3e72",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_16_2_2026-11-22T194157885192+0000_db97136c8b.metadata.json",
+        "metadata_sha256": "998f41357ef292aae18f6c0dbdbc2c928a289ba2aa91a1b23ca2f3878ea1c44f"
+      },
+      {
+        "body_bytes": 913721,
+        "body_path": "platform/live_platform/receipts/ESPN_TEAM_2027_28_2_2026-11-22T194204076659+0000_f02a1caf15.json",
+        "body_sha256": "f02a1caf15f874e614deb6a1263122cf47c2cbab27103e234d9653a627856a40",
+        "metadata_path": "platform/live_platform/receipts/ESPN_TEAM_2027_28_2_2026-11-22T194204076659+0000_f02a1caf15.metadata.json",
+        "metadata_sha256": "f70df6d3e1ede09450d074a0e05749a4d2e9be6f93d941d222d7c5250da79ac2"
+      }
+    ],
+    "status": "CONTENT_MATCHED_RECORDED_CLOCKS_ONLY",
+    "training_membership_verified": false
+  },
+  "tests": {
+    "model_games": 0,
+    "new_control_groups": 56,
+    "status": "PASS"
+  },
+  "saved_source_repeat": {
+    "status": "PASS",
+    "modules": 3,
+    "new_groups": 56,
+    "actual_match": true
+  },
+  "model_populations_unchanged": {
+    "historical_pairs": 2632,
+    "graded_retrospective_captures": 154,
+    "prior_capture_cohort": 65,
+    "dec15_27_capture_cohort": 89,
+    "pending_dec28_finals": 4,
+    "certified_untouched": 0
+  },
+  "constraints": {
+    "no_target_finals_read": true,
+    "no_raw_private_bodies_in_git": true,
+    "no_refit_or_promotion": true,
+    "plan_a_unchanged": true
+  }
+}

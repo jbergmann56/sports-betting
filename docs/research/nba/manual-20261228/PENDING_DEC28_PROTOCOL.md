@@ -1,0 +1,15 @@
+# Pending December28 retrospective evidence — bounded protocol
+
+Manual continuation after05:20Central,night20261228,same nightly plan. MOD-01 andindependentretrospectivecompletion. Preserveoriginal65+89gradedcohorts andfourpendingDec28records in the pinnedDec28extract;no previousgrade isrecomputed oroverwritten.
+
+## Question and baseline
+Can the four already-selected Dec28retrospectivecapture games now be resolved with newly authenticated unique officialfinal evidence? R4NBA_PREVIOUS_PRODUCTION_R4_20261030baseline/R3NBA_AUTHORITATIVE_R3_20261029challenger;V3separate. Existingactualgraded154(65+89unpooled),fourpending,zero certifieduntouched. All four must remainoutsidefixedDec29–Jan25prospectivewindow.
+
+## Boundaries before outcome access
+1. Readexistingcaptureprotocol/auditreferences. Recoveronlythe fourpendingexactdate/away/home/physical identities andearliestselectedsource records/pins. Ifneeded restorethe exactknownprivateDec28modelbackup andverifyitscompressed/snapshotSHA;querymodel-onlymetadata andDec28artifacts. Do notcallthefull93-gamepool/evaluate/grade functions orrepeatcohortaudits.
+2. Fixandprivatelyrecordthosefouridentities andforecastbytepins before any newofficialfinal query. No source/capture replacement orreleasechange.
+3. Useonly newofficialfinalevidence permittedbytheexistingresearchprotocol,matched uniquely byphysicalidentity/date/teams. Recordprovider/body/timing provenance separately. Ifidentity/sourceauthoritycannotbeverified orprotocoldoesnotpermitqualifiedsupplementalresults,keep pendinganddocumentexactblocker.
+4. Ifeligible,gradeonlythefour asaseparatelylabeled supplementalretrospectivediagnostic. Originalsnapshot's89grades/fourmissingfinalsremainhistoricalextractfacts. Do notpoolwith65/89,historical2632orprospectivecohort;no untouchedcredit. Requireauthenticarchivedpredictions;no refit/newscoring,price/thresholdselection,returnsoraccountinference.
+5. Save safeprotocol/pins/counts/tests/decision onPR60;refreshsamePage/all39tasks/lastnight/manualnotes andovernighthandoff.6AMclose remainsseparate.
+
+Primarydiagnostic pairedR3−R4marginabsoluteerror;secondaryBrier/logloss,totalerror andfixedcalibrationdescriptors onlywherevalid. SmallN/one-dateweek uncertainty cannotjustifywinner/promotion. Expected deliverables:outcome-blindfour-recordmanifest ifrecoverable,verifiedofficialfinaljoin orpreciseblocker,supplementalcounts/metrics onlywhenjustified,unchangedorverifiedstatus. No actualtargetwindowfinalsqueried;rawprivate/account dataoutsidepublicGit. FrozenR3/R4/V3andPlanAunchanged;no registry/runtime/capture/tier/sizing/refit/promotion.

@@ -1,0 +1,102 @@
+{
+  "night": "20261231",
+  "slot": "2026-12-31T23:00:00-06:00",
+  "metadata_completed_by": "2026-12-31T23:04:44-06:00",
+  "plan_commit": "6dc37c6d06755933f484e15811d4687dbe20464c",
+  "predecessor": "289f3b0f80081c1abc208473ae16b752df0e52df",
+  "roots": [
+    {
+      "root": "backups",
+      "folders": 15,
+      "dated": 15,
+      "latest": "db_backup_20261231T130504Z",
+      "cursor": null
+    },
+    {
+      "root": "NBA dates",
+      "folders": 26,
+      "dated": 26,
+      "latest": "2026-12-31",
+      "cursor": null
+    },
+    {
+      "root": "captures",
+      "folders": 135,
+      "dated": 132,
+      "latest": "20261231T130424Z_647b19",
+      "cursor": null
+    }
+  ],
+  "cache_absent_checked_first": true,
+  "restoration_recovery_only": true,
+  "compressed_bytes": 72986524,
+  "compressed_sha256": "b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810",
+  "snapshot_bytes": 541032448,
+  "script_commit": "cb322cf3c43c29cfc1d18494d81f0829238b7948",
+  "row_evidence": {
+    "run_id": "NBA_LIVE_20261229T130617Z_2026-12-29",
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "source_pins": {
+      "R3": "254005df9d13e6fc1f112848db9b55360f14c1af078e85c394d721917112de6e",
+      "R4": "3093f53160e0855da80bef927d634893a4691a6a9bfda4a6d4d377807f23ed09"
+    },
+    "paired_identities": 8,
+    "row_arithmetic_checks": {
+      "R3": 24,
+      "R4": 24
+    },
+    "total_diagnostic_checks": 48,
+    "cross_release_raw_flag_matches": 48,
+    "differing_diagnostics": [
+      {
+        "field": "three4",
+        "home_flag": 1,
+        "away_flag": 0,
+        "R3": -1,
+        "R4": 1
+      },
+      {
+        "field": "three4",
+        "home_flag": 1,
+        "away_flag": 0,
+        "R3": -1,
+        "R4": 1
+      }
+    ],
+    "source_byte_guards": true,
+    "immutable_before_after_sha": true,
+    "negative_controls": {
+      "changed_diagnostic": true,
+      "nonbinary_flag": true,
+      "wrong_snapshot_pin": true
+    },
+    "release_execution_binding_verified": false,
+    "history_or_outcome_queries": 0,
+    "full_admission_metadata_certified": false,
+    "admissions": 0,
+    "grades": 0,
+    "untouched": 0,
+    "limitation": "Actual archived row arithmetic and paired raw flags only; no proof that the release source executed, history features were available, or private pre-outcome admission gates passed."
+  },
+  "earlier_tests_replayed_for_credit": false,
+  "new_dec31_model_metadata_qualified": false,
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "untouched": 0,
+    "new_grades": 0,
+    "new_admissions": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Archived row convention agreement verified. Do not equalize release-specific signed diagnostics; no original execution/history availability/admission certification.",
+  "next": "Bind actual archived execution to source/release identity and authenticate independent common metadata/history availability/full earliest capture ordering; qualify Dec31 new metadata in earliest order without outcomes."
+}

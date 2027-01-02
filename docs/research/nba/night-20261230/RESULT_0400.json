@@ -1,0 +1,99 @@
+{
+  "night": "20261230",
+  "slot": "2026-12-31T04:00:00-06:00",
+  "source_horizon": "2026-12-31T04:05:49-06:00",
+  "plan_commit": "752af8f6c71adc3bc4d3a70f09666e6d8fc151bc",
+  "predecessor": "0bf66a9bf7dab01263674359a397c8c42d79ad38",
+  "root_metadata": [
+    {
+      "root": "Gambling/db_backups",
+      "folders": 15,
+      "date_named": 15,
+      "latest": "db_backup_20261230T215327Z",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/daily/NBA/runs",
+      "folders": 25,
+      "date_named": 25,
+      "latest": "2026-12-30",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/captures",
+      "folders": 129,
+      "date_named": 126,
+      "latest": "20261230T215202Z_583790",
+      "cursor": null
+    }
+  ],
+  "complete_listings": true,
+  "cursors": 0,
+  "recovery": {
+    "cache_absent_checked_first": true,
+    "compressed_bytes": 72986524,
+    "compressed_sha256": "b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810",
+    "snapshot_bytes": 541032448,
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "restore_not_new_scientific_credit": true
+  },
+  "metadata_source": "Gambling/run_archive/captures/20261229T130614Z_4b3b8d/0003_NBA_v2_league.meta.json",
+  "script_commit": "76b99c40523b659cd59a7d38bbeb842b0a595036",
+  "comparison": {
+    "admissions": 0,
+    "attempt_id": "20261229T130614Z_4b3b8d:0003",
+    "certified_untouched": 0,
+    "exact_receipt_match": true,
+    "field_mutation_controls_rejected": 10,
+    "fields_compared": 10,
+    "graded_games": 0,
+    "limitation": "Recorded receipt equality only; no independent archival clock, original training exclusion, full provider audit/report binding or admission.",
+    "matched_fields": [
+      "attempt_id",
+      "run_id",
+      "received_utc",
+      "requested_utc",
+      "snapshot_as_of_utc",
+      "http_status",
+      "body_file",
+      "body_sha256",
+      "body_bytes",
+      "url"
+    ],
+    "metadata_sha256": "9974fa01c1215c128349692597f127288502590982d86cef3702ffdc0d531973",
+    "mismatched_fields": [],
+    "private_projection_sha256": "64b99edbe866e91a5d74490ed7444cf6f424998f7699811c25bbda497deb8c95",
+    "rows": 1,
+    "snapshot_before_after_match": true,
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "sport": "NBA",
+    "table": "fetch_attempts"
+  },
+  "exact_github_source": true,
+  "wrong_snapshot_pin_rejected": true,
+  "full_provider_producer_invoked": false,
+  "provider_content_rerun": false,
+  "source_reconstruction_rerun": false,
+  "outcome_queries": 0,
+  "scope": "One exact NBA attempt row/10fields only; source URL/body path values private, only comparison flags/digest published.",
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unique": 158,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "new_admissions": 0,
+    "new_grades": 0,
+    "untouched": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Pinned receipt equality substep complete for one provider attempt; no independent clock proof/full audit binding/model validation/promotion.",
+  "next": "Execute first-run original/source registration and origin checks with current version-bound verifier identities; historical feature/history availability and complete earliest capture universe remain open. No later fallback for blocked model identity or earlyDec30 missing capture/history. Fixed metadata/report binding/private eligible pre-outcome lock before admitted unique finals, no backdating."
+}

@@ -1,0 +1,233 @@
+{
+  "original_decision": {
+    "path": "docs/research/nba/manual-20261229/MOD01_DECISION.md",
+    "commit": "798e5cb01ed8013a3653ed5a88bff987c770dec7"
+  },
+  "repaired_decision": {
+    "path": "docs/research/nba/manual-20261229/MOD01_DECISION.md",
+    "commit": "f5daff3c3d4a94f4b2c41e398de97f54e62ece18"
+  },
+  "aggregate": {
+    "path": "docs/research/nba/manual-20261228/TIMING_RESULTS.json",
+    "commit": "6b6f310df3555f7dc56e8429afc7331547303ff9"
+  },
+  "source_pin_proofs": [
+    {
+      "path": "docs/research/nba/manual-20261228/SAME_DAY_R3_R4.md",
+      "old_ref": "a9f9df0315550bc8e347f44a66f393f0da2d3187",
+      "ref": "6b6f310df3555f7dc56e8429afc7331547303ff9",
+      "blob_sha": "a9f9df0315550bc8e347f44a66f393f0da2d3187",
+      "url": "https://github.com/jbergmann56/sports-betting/blob/6b6f310df3555f7dc56e8429afc7331547303ff9/docs/research/nba/manual-20261228/SAME_DAY_R3_R4.md",
+      "exact_current_match": true,
+      "original_fetch_status": 404
+    },
+    {
+      "path": "docs/research/nba/manual-20261228/NESTED_POPULATION_REVIEW.md",
+      "old_ref": "b8639697603505ec9edabf2fe610719bb31c2a9c",
+      "ref": "da83b02cdc98be07efe2fc87a9773c4ebbf1ee31",
+      "blob_sha": "b8639697603505ec9edabf2fe610719bb31c2a9c",
+      "url": "https://github.com/jbergmann56/sports-betting/blob/da83b02cdc98be07efe2fc87a9773c4ebbf1ee31/docs/research/nba/manual-20261228/NESTED_POPULATION_REVIEW.md",
+      "exact_current_match": true,
+      "original_fetch_status": 404
+    },
+    {
+      "path": "docs/research/nba/manual-20261228/PROSPECTIVE_SOURCE_COVERAGE_REVIEW.md",
+      "old_ref": "aaac3c0314f6110068e1cd59687744263d1e11db",
+      "ref": "965ddac0d809565d82ab892c8d5031913d7ed6b2",
+      "blob_sha": "aaac3c0314f6110068e1cd59687744263d1e11db",
+      "url": "https://github.com/jbergmann56/sports-betting/blob/965ddac0d809565d82ab892c8d5031913d7ed6b2/docs/research/nba/manual-20261228/PROSPECTIVE_SOURCE_COVERAGE_REVIEW.md",
+      "exact_current_match": true,
+      "original_fetch_status": 404
+    }
+  ],
+  "audit": {
+    "metric_rows_checked": 8,
+    "numeric_cells_checked": 40,
+    "maximum_rounding_difference": 4.970499114520521e-7,
+    "historical_pairs_per_release": 2632,
+    "populations": [
+      {
+        "season": "2024/2025",
+        "source": 1321,
+        "excluded": 2,
+        "paired": 1319
+      },
+      {
+        "season": "2025/2026",
+        "source": 1315,
+        "excluded": 2,
+        "paired": 1313
+      }
+    ],
+    "original_links_failed": 3,
+    "replacement_targets_verified": 3,
+    "rows": [
+      {
+        "season": "2024/2025",
+        "metric": "brier",
+        "reported": [
+          0.210093,
+          0.213814,
+          -0.003721,
+          -0.006355,
+          -0.001154
+        ],
+        "verified_aggregate": [
+          0.21009295454076019,
+          0.21381425133853965,
+          -0.0037212967977794664,
+          -0.0063548729905766954,
+          -0.0011542363822429418
+        ],
+        "max_rounding_difference": 2.967977794665101e-7
+      },
+      {
+        "season": "2024/2025",
+        "metric": "log_loss",
+        "reported": [
+          0.606544,
+          0.615383,
+          -0.008839,
+          -0.014709,
+          -0.002978
+        ],
+        "verified_aggregate": [
+          0.6065436319010518,
+          0.6153830309474303,
+          -0.008839399046378538,
+          -0.014708913873179939,
+          -0.0029778000856170873
+        ],
+        "max_rounding_difference": 3.9904637853804825e-7
+      },
+      {
+        "season": "2024/2025",
+        "metric": "margin_mae",
+        "reported": [
+          11.066108,
+          11.315867,
+          -0.24976,
+          -0.366493,
+          -0.135593
+        ],
+        "verified_aggregate": [
+          11.066107952990865,
+          11.3158674830075,
+          -0.2497595300166342,
+          -0.3664931663233367,
+          -0.1355926332624422
+        ],
+        "max_rounding_difference": 4.830074988859678e-7
+      },
+      {
+        "season": "2024/2025",
+        "metric": "total_mae",
+        "reported": [
+          15.082004,
+          15.080871,
+          0.001134,
+          0,
+          0.003768
+        ],
+        "verified_aggregate": [
+          15.082004428329427,
+          15.080870536052757,
+          0.0011338922766697124,
+          0,
+          0.003767741133191695
+        ],
+        "max_rounding_difference": 4.6394724328990833e-7
+      },
+      {
+        "season": "2025/2026",
+        "metric": "brier",
+        "reported": [
+          0.205598,
+          0.206703,
+          -0.001105,
+          -0.003701,
+          0.00151
+        ],
+        "verified_aggregate": [
+          0.20559813748234165,
+          0.20670326273423215,
+          -0.001105125251890493,
+          -0.003700667984979938,
+          0.0015103313153734103
+        ],
+        "max_rounding_difference": 3.320150200620403e-7
+      },
+      {
+        "season": "2025/2026",
+        "metric": "log_loss",
+        "reported": [
+          0.598521,
+          0.601587,
+          -0.003066,
+          -0.008785,
+          0.002585
+        ],
+        "verified_aggregate": [
+          0.5985213664269913,
+          0.6015874970499114,
+          -0.00306613062292016,
+          -0.008784918645523568,
+          0.0025849231720460704
+        ],
+        "max_rounding_difference": 4.970499114520521e-7
+      },
+      {
+        "season": "2025/2026",
+        "metric": "margin_mae",
+        "reported": [
+          11.409894,
+          11.56271,
+          -0.152816,
+          -0.257844,
+          -0.052304
+        ],
+        "verified_aggregate": [
+          11.409893619208209,
+          11.562709687016692,
+          -0.15281606780848378,
+          -0.2578435728211063,
+          -0.052304189759659475
+        ],
+        "max_rounding_difference": 4.2717889370269546e-7
+      },
+      {
+        "season": "2025/2026",
+        "metric": "total_mae",
+        "reported": [
+          15.407267,
+          15.402215,
+          0.005052,
+          0,
+          0.016665
+        ],
+        "verified_aggregate": [
+          15.407266845181173,
+          15.402215297288066,
+          0.0050515478931068,
+          0,
+          0.016665380339993874
+        ],
+        "max_rounding_difference": 4.521068931997649e-7
+      }
+    ],
+    "new_game_evaluations": 0,
+    "target_outcomes_read": 0,
+    "limitation": "Checks trace existing aggregate results. It does not rerun cohorts or authenticate training/pregame evidence."
+  },
+  "tests": {
+    "check_groups_passed": 13,
+    "new_game_evaluations": 0,
+    "target_outcomes_read": 0
+  },
+  "executor_status": "OFFLINE: recovery probe failed before process creation, environment_offline409; Python evaluator expanded suite and saved-source repeat remain unverified",
+  "new_real_games": 0,
+  "certified_untouched_pairs": 0,
+  "performance_values_recomputed_from_games": false,
+  "limitation": "Numbers checked against previously verified aggregate, not a new replay; no upstream training/selection or pregame authenticity certification.",
+  "github_source_repeat": "PASSED_FOR_JAVASCRIPT_TRACE_AUDIT_ONLY"
+}

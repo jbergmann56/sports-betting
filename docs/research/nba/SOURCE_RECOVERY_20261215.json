@@ -1,0 +1,384 @@
+{
+  "v414": {
+    "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+    "release_pins_verified": 34,
+    "batches": [
+      {
+        "batch_id": "0507e090db46448dbee606da",
+        "rows": 86,
+        "dates": [
+          "2026-11-22"
+        ],
+        "broad_contract_pairs": 42,
+        "games": 7,
+        "recorded_pregame_pairs": 42,
+        "history_rows": 10466,
+        "history_last": "2026-11-21",
+        "raw_response_sha256": "5051acafad9f75a1f22ebc928d5a1785a700d3d6db6344c9cacf5c80df71bc74",
+        "provider_creation_time_available": false
+      },
+      {
+        "batch_id": "2c672c43826fa7e50390ad82",
+        "rows": 87,
+        "dates": [
+          "2026-11-22"
+        ],
+        "broad_contract_pairs": 42,
+        "games": 7,
+        "recorded_pregame_pairs": 42,
+        "history_rows": 10466,
+        "history_last": "2026-11-21",
+        "raw_response_sha256": "5fa3e9fe104503ca227ed7426a68926890fff22751c11f4e0230243ee48c2937",
+        "provider_creation_time_available": false
+      },
+      {
+        "batch_id": "4e93ba51cc63cc58e60e35d2",
+        "rows": 61,
+        "dates": [
+          "2026-11-22"
+        ],
+        "broad_contract_pairs": 30,
+        "games": 5,
+        "recorded_pregame_pairs": 30,
+        "history_rows": 10466,
+        "history_last": "2026-11-21",
+        "raw_response_sha256": "fb00898f223f08be16e1749aaff033445fb4b683c2f5bb37e6cd3397e6dcf13a",
+        "provider_creation_time_available": false
+      },
+      {
+        "batch_id": "7f8f7630258e0bca2f842b72",
+        "rows": 87,
+        "dates": [
+          "2026-11-22"
+        ],
+        "broad_contract_pairs": 42,
+        "games": 7,
+        "recorded_pregame_pairs": 42,
+        "history_rows": 10466,
+        "history_last": "2026-11-21",
+        "raw_response_sha256": "5fa3e9fe104503ca227ed7426a68926890fff22751c11f4e0230243ee48c2937",
+        "provider_creation_time_available": false
+      },
+      {
+        "batch_id": "e50793d0f367aaaebc88a28c",
+        "rows": 122,
+        "dates": [
+          "2026-11-23"
+        ],
+        "broad_contract_pairs": 60,
+        "games": 10,
+        "recorded_pregame_pairs": 60,
+        "history_rows": 10473,
+        "history_last": "2026-11-22",
+        "raw_response_sha256": "436d6b694cd2b4165aa017866ee133547ac01a7b8ef85178ac5bf5c68354ccd3",
+        "provider_creation_time_available": false
+      }
+    ],
+    "total_prediction_rows": 443,
+    "batch_contract_pairs": 216,
+    "unique_games": 17,
+    "distinct_contract_ids": 136,
+    "certified_oos": false
+  },
+  "modeldata": {
+    "database_sha256": "15c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d",
+    "run_count": 21,
+    "verified_allowed_pins": 125,
+    "runs_with_paired_forecasts": 16,
+    "unique_paired_games": 28,
+    "recorded_prior_reproduction_statuses": {
+      "REPRODUCED": 18
+    },
+    "runs": [
+      {
+        "run_id": "NBA_LIVE_20261128T043919Z_2026-11-28",
+        "slate_date": "2026-11-28",
+        "quote_cutoff": "2026-11-28T04:30:35+00:00",
+        "r4_rows": 12,
+        "r3_rows": 0,
+        "paired_games": 0,
+        "r4_only_games": 4,
+        "r3_only_games": 0,
+        "r3_status": null,
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-11-25"
+      },
+      {
+        "run_id": "NBA_LIVE_20261128T154326Z_2026-11-28",
+        "slate_date": "2026-11-28",
+        "quote_cutoff": "2026-11-28T15:33:34+00:00",
+        "r4_rows": 15,
+        "r3_rows": 0,
+        "paired_games": 0,
+        "r4_only_games": 5,
+        "r3_only_games": 0,
+        "r3_status": null,
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-11-25"
+      },
+      {
+        "run_id": "NBA_LIVE_20261128T154414Z_2026-11-28",
+        "slate_date": "2026-11-28",
+        "quote_cutoff": "2026-11-28T15:33:34+00:00",
+        "r4_rows": 15,
+        "r3_rows": 0,
+        "paired_games": 0,
+        "r4_only_games": 5,
+        "r3_only_games": 0,
+        "r3_status": null,
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-11-27"
+      },
+      {
+        "run_id": "NBA_LIVE_20261128T172020Z_2026-11-28",
+        "slate_date": "2026-11-28",
+        "quote_cutoff": "2026-11-28T15:33:34+00:00",
+        "r4_rows": 15,
+        "r3_rows": 0,
+        "paired_games": 0,
+        "r4_only_games": 5,
+        "r3_only_games": 0,
+        "r3_status": null,
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-11-27"
+      },
+      {
+        "run_id": "NBA_LIVE_20261128T172138Z_2026-11-28",
+        "slate_date": "2026-11-28",
+        "quote_cutoff": "2026-11-28T17:17:00+00:00",
+        "r4_rows": 15,
+        "r3_rows": 0,
+        "paired_games": 0,
+        "r4_only_games": 5,
+        "r3_only_games": 0,
+        "r3_status": null,
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-11-27"
+      },
+      {
+        "run_id": "NBA_LIVE_20261208T155541Z_2026-12-08",
+        "slate_date": "2026-12-08",
+        "quote_cutoff": "2026-12-08T15:49:59+00:00",
+        "r4_rows": 6,
+        "r3_rows": 6,
+        "paired_games": 2,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-05"
+      },
+      {
+        "run_id": "NBA_LIVE_20261208T160351Z_2026-12-08",
+        "slate_date": "2026-12-08",
+        "quote_cutoff": "2026-12-08T16:00:27+00:00",
+        "r4_rows": 6,
+        "r3_rows": 6,
+        "paired_games": 2,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-07"
+      },
+      {
+        "run_id": "NBA_LIVE_20261208T222235Z_2026-12-08",
+        "slate_date": "2026-12-08",
+        "quote_cutoff": "2026-12-08T22:21:00+00:00",
+        "r4_rows": 6,
+        "r3_rows": 6,
+        "paired_games": 2,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-07"
+      },
+      {
+        "run_id": "NBA_LIVE_20261208T222310Z_2026-12-08",
+        "slate_date": "2026-12-08",
+        "quote_cutoff": "2026-12-08T22:21:00+00:00",
+        "r4_rows": 6,
+        "r3_rows": 6,
+        "paired_games": 2,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-07"
+      },
+      {
+        "run_id": "NBA_LIVE_20261208T223311Z_2026-12-08",
+        "slate_date": "2026-12-08",
+        "quote_cutoff": "2026-12-08T22:31:47+00:00",
+        "r4_rows": 6,
+        "r3_rows": 6,
+        "paired_games": 2,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-07"
+      },
+      {
+        "run_id": "NBA_LIVE_20261208T224532Z_2026-12-08",
+        "slate_date": "2026-12-08",
+        "quote_cutoff": "2026-12-08T22:45:17+00:00",
+        "r4_rows": 6,
+        "r3_rows": 6,
+        "paired_games": 2,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-07"
+      },
+      {
+        "run_id": "NBA_LIVE_20261208T231558Z_2026-12-08",
+        "slate_date": "2026-12-08",
+        "quote_cutoff": "2026-12-08T23:10:39+00:00",
+        "r4_rows": 6,
+        "r3_rows": 6,
+        "paired_games": 2,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-07"
+      },
+      {
+        "run_id": "NBA_LIVE_20261209T181311Z_2026-12-10",
+        "slate_date": "2026-12-10",
+        "quote_cutoff": "2026-12-09T18:10:48+00:00",
+        "r4_rows": 12,
+        "r3_rows": 12,
+        "paired_games": 4,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-08"
+      },
+      {
+        "run_id": "NBA_LIVE_20261209T181326Z_2026-12-11",
+        "slate_date": "2026-12-11",
+        "quote_cutoff": "2026-12-09T18:10:48+00:00",
+        "r4_rows": 3,
+        "r3_rows": 3,
+        "paired_games": 1,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-08"
+      },
+      {
+        "run_id": "NBA_LIVE_20261210T043145Z_2026-12-10",
+        "slate_date": "2026-12-10",
+        "quote_cutoff": "2026-12-10T04:30:52+00:00",
+        "r4_rows": 36,
+        "r3_rows": 36,
+        "paired_games": 12,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-08"
+      },
+      {
+        "run_id": "NBA_LIVE_20261210T043145Z_2026-12-11",
+        "slate_date": "2026-12-11",
+        "quote_cutoff": "2026-12-10T04:30:52+00:00",
+        "r4_rows": 3,
+        "r3_rows": 3,
+        "paired_games": 1,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-08"
+      },
+      {
+        "run_id": "NBA_LIVE_20261210T135832Z_2026-12-10",
+        "slate_date": "2026-12-10",
+        "quote_cutoff": "2026-12-10T13:56:03+00:00",
+        "r4_rows": 36,
+        "r3_rows": 36,
+        "paired_games": 12,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-08"
+      },
+      {
+        "run_id": "NBA_LIVE_20261210T135832Z_2026-12-11",
+        "slate_date": "2026-12-11",
+        "quote_cutoff": "2026-12-10T13:56:03+00:00",
+        "r4_rows": 3,
+        "r3_rows": 3,
+        "paired_games": 1,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-08"
+      },
+      {
+        "run_id": "NBA_LIVE_20261211T130350Z_2026-12-11",
+        "slate_date": "2026-12-11",
+        "quote_cutoff": "2026-12-11T13:01:24+00:00",
+        "r4_rows": 3,
+        "r3_rows": 3,
+        "paired_games": 1,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-10"
+      },
+      {
+        "run_id": "NBA_LIVE_20261212T130255Z_2026-12-12",
+        "slate_date": "2026-12-12",
+        "quote_cutoff": "2026-12-12T12:56:48+00:00",
+        "r4_rows": 24,
+        "r3_rows": 24,
+        "paired_games": 8,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-11"
+      },
+      {
+        "run_id": "NBA_LIVE_20261213T130300Z_2026-12-13",
+        "slate_date": "2026-12-13",
+        "quote_cutoff": "2026-12-13T13:02:22+00:00",
+        "r4_rows": 15,
+        "r3_rows": 15,
+        "paired_games": 5,
+        "r4_only_games": 0,
+        "r3_only_games": 0,
+        "r3_status": "SCORED_UNCERTIFIED",
+        "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+        "history_last": "2026-12-12"
+      }
+    ],
+    "certified_oos": false
+  },
+  "dec14_drive_run": {
+    "run_id": "20261214T130253Z",
+    "slate_date": "2026-12-14",
+    "paired_games": 11,
+    "r4_rows": 33,
+    "r3_rows": 33,
+    "model_files_hash_verified": 6,
+    "quote_cutoff_utc": "2026-12-14T13:02:37+00:00",
+    "history_last": "2026-12-13",
+    "r3_status": "SCORED_UNCERTIFIED",
+    "wrapper_status": "UNVALIDATED_GENERALIZED_WRAPPER",
+    "code_commit": "32fcbd0a2783e46eb5bcb0baad3761b6e6581e00",
+    "manifest_sha256": "355aaf03b6cbff599c7044fbbe8a179307338d8d4e782db9f54fe08d699e39a6",
+    "certified_oos": false
+  }
+}

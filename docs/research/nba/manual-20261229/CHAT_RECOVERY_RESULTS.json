@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-12-29T12:18:59.461Z",
+  "classification": "MANUAL_POST_CLOSE_ACCESS_RETRY",
+  "plan_commit": "1b02df3af2b64f5144c60f097bff39fbecfdcde4",
+  "named_chats": [
+    "Gambling / NBA Model",
+    "Gambling / NBA Data Clean"
+  ],
+  "attempts": 1,
+  "tool": "Personal Context search",
+  "response": "Personal context is unavailable for this conversation.",
+  "error_code": "INVALID_ARGUMENT",
+  "chats_inspected": 0,
+  "original_execution_records_recovered": 0,
+  "absence_claim": false,
+  "blocked_gate": "Original executed fit/selection and nested forecast provenance",
+  "independent_step": "MOD06_DESIGN_PROTOCOL.md",
+  "new_actual_games": 0,
+  "scheduled_slot_credit": 0
+}

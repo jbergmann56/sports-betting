@@ -1,0 +1,147 @@
+{
+  "run_id": "NBA_LIVE_20261231T130427Z_2026-12-31",
+  "snapshot_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+  "source_pins": {
+    "R3": "1ce7f6cbcf5acbaf53d240b9e031daeab477afca1e78fa9fa7bfd520e001db19",
+    "R4": "73ce2eb31a39a375ccd4d99040ca2fd2f67dd4d1698098969df77d1f1305cebc"
+  },
+  "paired_identities": 8,
+  "row_arithmetic_checks": {
+    "R3": 24,
+    "R4": 24
+  },
+  "total_diagnostic_checks": 48,
+  "cross_release_raw_flag_matches": 48,
+  "differing_diagnostics": [
+    {
+      "Date": "2026-12-31",
+      "Away": "Brooklyn Nets",
+      "Home": "Sacramento Kings",
+      "field": "four6",
+      "home_flag": 0,
+      "away_flag": 1,
+      "R3": 1,
+      "R4": -1
+    },
+    {
+      "Date": "2026-12-31",
+      "Away": "Los Angeles Lakers",
+      "Home": "New Orleans Pelicans",
+      "field": "b2b",
+      "home_flag": 1,
+      "away_flag": 0,
+      "R3": -1,
+      "R4": 1
+    },
+    {
+      "Date": "2026-12-31",
+      "Away": "Los Angeles Lakers",
+      "Home": "New Orleans Pelicans",
+      "field": "three4",
+      "home_flag": 1,
+      "away_flag": 0,
+      "R3": -1,
+      "R4": 1
+    },
+    {
+      "Date": "2026-12-31",
+      "Away": "Los Angeles Lakers",
+      "Home": "New Orleans Pelicans",
+      "field": "four6",
+      "home_flag": 1,
+      "away_flag": 0,
+      "R3": -1,
+      "R4": 1
+    },
+    {
+      "Date": "2026-12-31",
+      "Away": "Milwaukee Bucks",
+      "Home": "Atlanta Hawks",
+      "field": "four6",
+      "home_flag": 1,
+      "away_flag": 0,
+      "R3": -1,
+      "R4": 1
+    },
+    {
+      "Date": "2026-12-31",
+      "Away": "New York Knicks",
+      "Home": "Phoenix Suns",
+      "field": "three4",
+      "home_flag": 1,
+      "away_flag": 0,
+      "R3": -1,
+      "R4": 1
+    },
+    {
+      "Date": "2026-12-31",
+      "Away": "New York Knicks",
+      "Home": "Phoenix Suns",
+      "field": "four6",
+      "home_flag": 1,
+      "away_flag": 0,
+      "R3": -1,
+      "R4": 1
+    },
+    {
+      "Date": "2026-12-31",
+      "Away": "San Antonio Spurs",
+      "Home": "Charlotte Hornets",
+      "field": "four6",
+      "home_flag": 1,
+      "away_flag": 0,
+      "R3": -1,
+      "R4": 1
+    }
+  ],
+  "script_sha256": "d7447456855a5de9204c6751f7f11e7863e8835864093a6f641166d08f8ce419",
+  "source_byte_guards": true,
+  "immutable_before_after_sha": true,
+  "negative_controls": {
+    "changed_diagnostic": true,
+    "nonbinary_flag": true,
+    "wrong_snapshot_pin": true
+  },
+  "release_execution_binding_verified": false,
+  "history_or_outcome_queries": 0,
+  "full_admission_metadata_certified": false,
+  "admissions": 0,
+  "grades": 0,
+  "untouched": 0,
+  "limitation": "Actual archived row arithmetic and paired raw flags only; no proof that the release source executed, history features were available, or private pre-outcome admission gates passed.",
+  "night": "20270101",
+  "scheduled_local": "2027-01-02T03:00:00-06:00",
+  "actual_verified_local": "2027-01-02T02:57:07-06:00",
+  "root_observation_local": "2027-01-02T02:56:54-06:00",
+  "roots": [
+    {
+      "root": "19lgqQoQgRvvRC2yvYPaFM57SMTfL8Y68",
+      "children": 17,
+      "folders": 15,
+      "dated": 0,
+      "latest": "db_backup_20270101T130505Z"
+    },
+    {
+      "root": "1Aqr4kQNLrRbKLPTJwKK5usUEoE2EKBcx",
+      "children": 27,
+      "folders": 27,
+      "dated": 0,
+      "latest": "2027-01-01"
+    },
+    {
+      "root": "1DbslnOMz7dYd3s00mVLL1vplg6MZlcdD",
+      "children": 140,
+      "folders": 140,
+      "dated": 137,
+      "latest": "20270101T130427Z_a3b9a6"
+    }
+  ],
+  "plan_commit": "845d9d40be102ae20f7a9ee9c1e0f5318cb6a472",
+  "script_commit": "caf3d692f398658c776b770a1300286e471c6c68",
+  "cache_checked_absent_first": true,
+  "compressed_bytes": 74227212,
+  "compressed_sha256": "e52b844c5087840b1417ec2c947280b8fe644f608b4fd0c1011b92efc5493b2e",
+  "restored_bytes": 557715456,
+  "recovery_only": true,
+  "new_model_metrics": null
+}

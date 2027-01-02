@@ -1,0 +1,147 @@
+{
+  "admissions": 0,
+  "availability_authenticated": false,
+  "columns_per_model": [
+    36,
+    36
+  ],
+  "date_only_b2b_checks": 32,
+  "date_only_b2b_matches": 32,
+  "f_columns_per_model": [
+    28,
+    28
+  ],
+  "fatigue_stage_cells_compared": 104,
+  "fatigue_stage_columns": [
+    "f_away_3in4",
+    "f_away_4in6",
+    "f_away_b2b",
+    "f_away_rest",
+    "f_b2b_diff_home",
+    "f_four6_diff_home",
+    "f_home_3in4",
+    "f_home_4in6",
+    "f_home_b2b",
+    "f_home_rest",
+    "f_rest_diff_home",
+    "f_season_stage",
+    "f_three4_diff_home"
+  ],
+  "fatigue_stage_difference_values": [
+    {
+      "R3": "1",
+      "R4": "-1",
+      "column": "f_four6_diff_home"
+    },
+    {
+      "R3": "-1",
+      "R4": "1",
+      "column": "f_b2b_diff_home"
+    },
+    {
+      "R3": "-1",
+      "R4": "1",
+      "column": "f_four6_diff_home"
+    },
+    {
+      "R3": "-1",
+      "R4": "1",
+      "column": "f_three4_diff_home"
+    },
+    {
+      "R3": "-1",
+      "R4": "1",
+      "column": "f_four6_diff_home"
+    },
+    {
+      "R3": "-1",
+      "R4": "1",
+      "column": "f_four6_diff_home"
+    },
+    {
+      "R3": "-1",
+      "R4": "1",
+      "column": "f_three4_diff_home"
+    },
+    {
+      "R3": "-1",
+      "R4": "1",
+      "column": "f_four6_diff_home"
+    }
+  ],
+  "fatigue_stage_differences": 8,
+  "feature_dates": [
+    "2026-12-31"
+  ],
+  "feature_rows_per_model": 8,
+  "finite_feature_cells": 448,
+  "grades": 0,
+  "historical_score_fields_used": 0,
+  "history_max_date": "2026-12-30",
+  "history_min_date": "2018-10-16",
+  "history_rows": 10721,
+  "history_rows_by_recent_date": {
+    "2026-12-29": 9,
+    "2026-12-30": 6,
+    "2026-12-31": 0
+  },
+  "immutable_before_after_sha": true,
+  "limitation": "Date-only B2B and cross-model metadata consistency do not authenticate historical feature values, original engine, stage/fatigue conventions, independent availability or full earliest capture ordering.",
+  "negative_controls": {
+    "changed_bytes": true,
+    "nonfinite": true,
+    "release": true
+  },
+  "paired_identities": 8,
+  "release_labels_match": true,
+  "run_id": "NBA_LIVE_20261231T130427Z_2026-12-31",
+  "script_sha256": "62539bf6251fadde91953d717ff416241b913338fe6de226b5437a092ce01a20",
+  "snapshot_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+  "source_pins": {
+    "features_r3.csv": "1ce7f6cbcf5acbaf53d240b9e031daeab477afca1e78fa9fa7bfd520e001db19",
+    "features_r4.csv": "73ce2eb31a39a375ccd4d99040ca2fd2f67dd4d1698098969df77d1f1305cebc",
+    "inputs/nba_history_through_2026-12-30.csv": "04c56ac8ed39ff67276edf25fdce1aac11a9648a026fca9e3d9764bf413250a8"
+  },
+  "timing_named_columns": {
+    "features_r3.csv": [],
+    "features_r4.csv": [],
+    "inputs/nba_history_through_2026-12-30.csv": []
+  },
+  "unknown_history_teams": 0,
+  "untouched": 0,
+  "night": "20270101",
+  "scheduled_local": "2027-01-02T02:00:00-06:00",
+  "actual_verified_local": "2027-01-02T01:57:57-06:00",
+  "root_observation_local": "2027-01-02T01:57:46-06:00",
+  "roots": [
+    {
+      "root": "19lgqQoQgRvvRC2yvYPaFM57SMTfL8Y68",
+      "children": 17,
+      "folders": 15,
+      "dated": 0,
+      "latest": "db_backup_20270101T130505Z"
+    },
+    {
+      "root": "1Aqr4kQNLrRbKLPTJwKK5usUEoE2EKBcx",
+      "children": 27,
+      "folders": 27,
+      "dated": 0,
+      "latest": "2027-01-01"
+    },
+    {
+      "root": "1DbslnOMz7dYd3s00mVLL1vplg6MZlcdD",
+      "children": 140,
+      "folders": 140,
+      "dated": 137,
+      "latest": "20270101T130427Z_a3b9a6"
+    }
+  ],
+  "plan_commit": "e6084d736c2709abf568609d4f68cf8fa59adc8e",
+  "script_commit": "7b477fd457a38446abab513a76e87d70b8a36f3c",
+  "cache_checked_absent_first": true,
+  "compressed_bytes": 74227212,
+  "compressed_sha256": "e52b844c5087840b1417ec2c947280b8fe644f608b4fd0c1011b92efc5493b2e",
+  "restored_bytes": 557715456,
+  "recovery_only": true,
+  "new_model_metrics": null
+}

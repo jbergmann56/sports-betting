@@ -1,0 +1,125 @@
+{
+  "archive_bytes": 6394350,
+  "archive_sha256": "41ba946be54fc4b6203df0f799b891ebd3a6164014bf070a713e187ce00193d6",
+  "coefficient_pin_matches": 2,
+  "corrected_master_pin_matches": 2,
+  "extension_name": "NBA_R4_history_through_20261105.csv",
+  "feature_cutoff_authenticated": false,
+  "first_ten_coverage_verified": false,
+  "histories": {
+    "R4_default": {
+      "duplicate_keys": 0,
+      "first_date": "2018-10-16",
+      "last_date": "2026-10-29",
+      "rows": 10295,
+      "season_2026_2027_rows": 71
+    },
+    "nested_R3_default": {
+      "duplicate_keys": 0,
+      "first_date": "2018-10-16",
+      "last_date": "2026-10-28",
+      "rows": 10292,
+      "season_2026_2027_rows": 68
+    },
+    "paired_adapter_R3_default": {
+      "duplicate_keys": 0,
+      "first_date": "2018-10-16",
+      "last_date": "2026-10-29",
+      "rows": 10295,
+      "season_2026_2027_rows": 71
+    }
+  },
+  "history_comparisons": {
+    "R4_vs_adapter_R3": {
+      "only_baseline_keys": 0,
+      "only_comparison_keys": 0,
+      "rows_differing_in_identity_or_score": 82,
+      "shared_keys": 10295
+    },
+    "R4_vs_nested_R3": {
+      "only_baseline_keys": 3,
+      "only_comparison_keys": 0,
+      "rows_differing_in_identity_or_score": 82,
+      "shared_keys": 10292
+    }
+  },
+  "library_version": 0,
+  "missing_exact_extension": true,
+  "nested_revision": "NBA_AUTHORITATIVE_R3_20261029",
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_forecasts_reproduced": 0,
+  "pinned_core_matches": 2,
+  "production_revision": "NBA_PREVIOUS_PRODUCTION_R4_20261030",
+  "selected_member_fingerprints": {
+    "R3_CHALLENGER_ARCHIVE.zip": {
+      "bytes": 2623231,
+      "sha256": "4c1463c7a38b93c40af031bfa4ae6f1b8221b3c5b4adba8f32d5e6280b50dbb2"
+    },
+    "R3_CHALLENGER_ARCHIVE.zip!/ACTIVE_RELEASE.json": {
+      "bytes": 1365,
+      "sha256": "f08344defb9babcb5c412e98365f150cc364a6f02a75b999cbd880b521683636"
+    },
+    "R3_CHALLENGER_ARCHIVE.zip!/data/corrected_historical_master.csv": {
+      "bytes": 5758566,
+      "sha256": "2b9ce96b7f63140468e2e03acecf58dff8080ce553676e4ba0f4e007858e692a"
+    },
+    "R3_CHALLENGER_ARCHIVE.zip!/data/history.csv": {
+      "bytes": 1625419,
+      "sha256": "1ef416304f687bd731cb9f6529b3a79feb076e5ac70c42364231e80a4c3bf09a"
+    },
+    "R3_CHALLENGER_ARCHIVE.zip!/data/v27_coefficients.json": {
+      "bytes": 20581,
+      "sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771"
+    },
+    "R3_CHALLENGER_ARCHIVE.zip!/scoring_core.py": {
+      "bytes": 9778,
+      "sha256": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e"
+    },
+    "challenger_history.csv": {
+      "bytes": 1626059,
+      "sha256": "b01dfe7d2af4ea79fdd4b1ec44efe3d079f0120a9e2cd8b9b2fa75801c718f5f"
+    },
+    "production/ACTIVE_RELEASE.json": {
+      "bytes": 1487,
+      "sha256": "fb66e35f0ea518c3f1bee44cae2bd10a235c6f8ef8f79542f6b19dc4ff0a6f4d"
+    },
+    "production/data/corrected_historical_master.csv": {
+      "bytes": 5758566,
+      "sha256": "2b9ce96b7f63140468e2e03acecf58dff8080ce553676e4ba0f4e007858e692a"
+    },
+    "production/data/history.csv": {
+      "bytes": 1615763,
+      "sha256": "a603842931998dfcbbfad3dd22bf9705de6f2770a14a8158ef1b29c190dbf607"
+    },
+    "production/data/v27_coefficients.json": {
+      "bytes": 20581,
+      "sha256": "df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771"
+    },
+    "production/scoring_core.py": {
+      "bytes": 9302,
+      "sha256": "774d6be233793179e86b8c818108ef0d2bdeb155d96eea0a2b0acde1d1c08864"
+    },
+    "score_both.py": {
+      "bytes": 1149,
+      "sha256": "5a7a2e1d3d30469de3950e0910e31107568dc312570e3494acc18f8cdcd1ff15"
+    }
+  },
+  "source_library_id": "libfile_dd03ce69b438819193f171717b4556c7",
+  "source_name": "NBA_PREVIOUS_PRODUCTION_R4_20261030.zip",
+  "validation": {
+    "deterministic": true,
+    "input_unchanged": true,
+    "synthetic_positive_checks": 3,
+    "synthetic_rejections": [
+      "duplicate key",
+      "bad date",
+      "wrong key",
+      "nonfinite score",
+      "fractional score",
+      "negative score",
+      "wrong digest",
+      "missing member"
+    ]
+  }
+}

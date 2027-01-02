@@ -1,0 +1,23 @@
+# Tonight's analysis plan — December 27, 2026
+
+Night ID 20261227, 10 PM Central opening through 6 AM December 28. Resume latest verified close e31b7414e7f45a9f845124ef6428716fd526bdad; both CI workflows pass. Opening present, not reconstructed. Preserve this plan across midnight.
+
+## Completed evidence carried forward
+
+65 retrospective outcome-evaluated games in separate 9/17/28/11-game cohorts, 390 reproduced forecasts, 3,640 independently checked feature values and zero certified untouched OOS. Original V27 CONFIG matches frozen R3/R4 coefficients df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771. Dataset declaration f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485 matches packaged previous master. Final-fit/selection/split execution record remains missing. Prior catalog searches and repeated retrospective tests are closed for their scopes.
+
+## Numbered priorities, validation and decisions
+
+1. N27-01 — Original authority workbook metadata inventory. Hypothesis: NBA_MODEL_AUTHORITY_V2_V27.xlsx contains an explicitly relevant fitting/validation receipt section. Baseline: original CONFIG/manifest identify coefficients and declare cohorts but lack execution chronology. Eligible source is only the exact unsuffixed workbook in the private 5 AM catalog receipt SHA256 6e8c2e171bf91cd97b164bbc1f1edaf58206a507670c15d623cffb3a38e61511, catalog size 66,411 bytes. Retrieve through authorized Library helper, hash bytes, inspect workbook.xml and relationship metadata only. No worksheet cells, shared strings, formulas, outcomes or policies. Inventory sheet names and declared metadata; identify candidate receipt sections without assuming any name proves chronology. Validate deterministic repeat, source unchanged and positive/negative name fixtures. Deliver pinned metadata function, safe aggregate and opening checkpoint in this run.
+2. N27-02 — Conditional selected receipt inspection. If N27-01 finds an eligible authority/fit/validation section, preregister exact sheets/columns/ranges before reading any cells. Exclude wagers/accounts/sizing/operational policy and row-level outcomes. Decision requires original execution/version/cutoff and split evidence tied to exact frozen fingerprints; textual cohort declarations alone are insufficient. Deliver scope protocol, aggregate findings and missing-field decision.
+3. N27-03 — Independent dataset identity/chronology gate if workbook evidence is insufficient. Preregister exact original V27 dataset retrieval and byte comparison with f55989ec…; if matched, authorize a later bounded date/season/key membership count only. No outcomes or new fit until exact eligible columns and chronology rules are recorded. Compare declared 7,588 development and 1,321 2024/25 validation counts without assuming calendar/season encoding. A mismatch is reported, not repaired or substituted.
+4. N27-04 — Next unfinished chronology/validation gate supported by newly verified evidence. Original November 6 input/provider clocks and fit/selection requirements remain separate. No rerun of closed filename searches or outcome comparisons without new evidence. If dependent work blocks, advance independent eligible source metadata/contract verification within Plan B and record the reason.
+5. N27-05 — 6 AM December 28 close. Reconcile all nine slots and these priorities, count verified unique results once, flag failed/missing/unverified runs, summarize metrics, source limits and full formal Plan B.
+
+## Baseline, reporting and restrictions
+
+R4 baseline against frozen R3; V3 preserved. Earlier nine-game November 6 margin MAE R3/R4 11.880177156/13.195627491, Brier .111675976/.144720890. This is prior retrospective evidence. No pooling or untouched-OOS claim. Source catalog dates and effective dates are not fit timestamps. No synthetic fixture is counted as model validation. Calibration, prospective validation, returns, Kelly and cash P&L unavailable unless independently supported.
+
+Formal MOD-01 in progress, FEAT-01 partial; EXT-01–10, MOD-02–09, FEAT-02–11 and SIZE-01–09 pending. Zero of 39 complete, one in progress, one partial, 37 pending. Global blockers: original inputs/provider receipts, explicit final-fit/selection/split records, historical feature/quote clocks, real zero-day/20/25-game transition validation, 33 bridge exact-key gaps and original receipts for 47 bridge inputs.
+
+Standing detailed reporting instructions persist in docs/engineering-policy.md. Raw/private/account bytes outside public Git. Public safe protocols/reports/manifests/tests only docs/research and scripts/research on draft PR60. No merge, promotion, refit, frozen R3/R4/V3 changes, Plan A scoring changes, registry roles, tiers or sizing changes.

@@ -1,0 +1,155 @@
+{
+  "checks": 177,
+  "moneyline": [
+    {
+      "away_odds": -105,
+      "home_odds": -105,
+      "awayP": 0.5,
+      "homeP": 0.5,
+      "overround": 1.024390243902439,
+      "awayEV": -0.023809523809523836,
+      "homeEV": -0.023809523809523836
+    },
+    {
+      "away_odds": -110,
+      "home_odds": -110,
+      "awayP": 0.5,
+      "homeP": 0.5,
+      "overround": 1.0476190476190477,
+      "awayEV": -0.04545454545454547,
+      "homeEV": -0.04545454545454547
+    },
+    {
+      "away_odds": -115,
+      "home_odds": -115,
+      "awayP": 0.5,
+      "homeP": 0.5,
+      "overround": 1.0697674418604652,
+      "awayEV": -0.06521739130434784,
+      "homeEV": -0.06521739130434784
+    },
+    {
+      "away_odds": -120,
+      "home_odds": -120,
+      "awayP": 0.5,
+      "homeP": 0.5,
+      "overround": 1.0909090909090908,
+      "awayEV": -0.08333333333333331,
+      "homeEV": -0.08333333333333331
+    },
+    {
+      "away_odds": -150,
+      "home_odds": 130,
+      "awayP": 0.5798319327731092,
+      "homeP": 0.4201680672268907,
+      "overround": 1.0347826086956524,
+      "awayEV": -0.03361344537815136,
+      "homeEV": -0.03361344537815136
+    },
+    {
+      "away_odds": 155,
+      "home_odds": -180,
+      "awayP": 0.37889039242219225,
+      "homeP": 0.6211096075778079,
+      "overround": 1.0350140056022408,
+      "awayEV": -0.03382949932340973,
+      "homeEV": -0.03382949932340995
+    },
+    {
+      "away_odds": 200,
+      "home_odds": -230,
+      "awayP": 0.3235294117647059,
+      "homeP": 0.6764705882352942,
+      "overround": 1.0303030303030303,
+      "awayEV": -0.02941176470588236,
+      "homeEV": -0.029411764705882304
+    },
+    {
+      "away_odds": 100,
+      "home_odds": 100,
+      "awayP": 0.5,
+      "homeP": 0.5,
+      "overround": 1,
+      "awayEV": 0,
+      "homeEV": 0
+    },
+    {
+      "away_odds": 110,
+      "home_odds": 110,
+      "awayP": 0.5,
+      "homeP": 0.5,
+      "overround": 0.9523809523809523,
+      "awayEV": 0.050000000000000044,
+      "homeEV": 0.050000000000000044
+    }
+  ],
+  "thresholds": [
+    {
+      "odds": -105,
+      "decisive_break_even": 0.5121951219512195,
+      "Spread": 3.1736798733010176,
+      "Total": 7.138593043372174
+    },
+    {
+      "odds": -110,
+      "decisive_break_even": 0.5238095238095238,
+      "Spread": 6.199692182122213,
+      "Total": 9.25338919151623
+    },
+    {
+      "odds": -115,
+      "decisive_break_even": 0.5348837209302326,
+      "Spread": 9.091169728988067,
+      "Total": 10.663217205624498
+    },
+    {
+      "odds": -120,
+      "decisive_break_even": 0.5454545454545454,
+      "Spread": 11.859567704189121,
+      "Total": 11.743147256811302
+    }
+  ],
+  "probabilities": [
+    {
+      "edge": 0,
+      "spread": 0.5,
+      "total": 0.5
+    },
+    {
+      "edge": 5,
+      "spread": 0.5192072598625146,
+      "total": 0.5052994060084248
+    },
+    {
+      "edge": 10,
+      "spread": 0.5383579158949975,
+      "total": 0.5293088427472274
+    },
+    {
+      "edge": 15,
+      "spread": 0.5573960295531821,
+      "total": 0.5898844217676265
+    }
+  ],
+  "tierComparisons": [
+    {
+      "market": "Spread",
+      "edge": 5,
+      "odds": -110,
+      "broad_p": 0.5192072598625146,
+      "tier_p": 0.5458860759493671,
+      "broad_EV": -0.008786140262472153,
+      "tier_EV": 0.04214614499424629
+    },
+    {
+      "market": "Total",
+      "edge": 10,
+      "odds": -110,
+      "broad_p": 0.5293088427472274,
+      "tier_p": 0.5852272727272727,
+      "broad_EV": 0.010498699790161492,
+      "tier_EV": 0.11725206611570238
+    }
+  ],
+  "evidence_category": "synthetic formula diagnostics; no operational scorer execution"
+}

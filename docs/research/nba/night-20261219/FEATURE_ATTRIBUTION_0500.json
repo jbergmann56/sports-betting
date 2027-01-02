@@ -1,0 +1,152 @@
+{
+  "games": 28,
+  "verified_unique_source_pins": 24,
+  "convention": "R3 minus R4; margin points and ML logit units",
+  "models": {
+    "spread_structural": {
+      "mean_total_gap": -0.24796789026338079,
+      "max_reconstruction_residual": 2.220446049250313e-15,
+      "features": {
+        "elo_diff_home": {
+          "changed_games": 28,
+          "mean_raw_feature_difference": -9.276280829746091e-05,
+          "mean_contribution": -1.6606602477829796e-06,
+          "mean_absolute_contribution": 6.270605079635092e-06
+        },
+        "prior_margin_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "cum_margin_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "ewma_margin_diff_home": {
+          "changed_games": 28,
+          "mean_raw_feature_difference": -0.4503930315208065,
+          "mean_contribution": -0.247966229603133,
+          "mean_absolute_contribution": 0.33483778119805546
+        },
+        "margin5_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "margin10_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "rest_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "b2b_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "three4_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "four6_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "season_stage": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        }
+      }
+    },
+    "moneyline_structural": {
+      "mean_total_gap": -0.02903624811191185,
+      "max_reconstruction_residual": 5.342948306008566e-16,
+      "features": {
+        "elo_diff_home": {
+          "changed_games": 28,
+          "mean_raw_feature_difference": -9.276280829746091e-05,
+          "mean_contribution": -2.887099182727084e-07,
+          "mean_absolute_contribution": 1.0901603036977523e-06
+        },
+        "prior_margin_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "cum_margin_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "ewma_margin_diff_home": {
+          "changed_games": 28,
+          "mean_raw_feature_difference": -0.4503930315208065,
+          "mean_contribution": -0.029035959401993574,
+          "mean_absolute_contribution": 0.0392083076662529
+        },
+        "margin5_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "margin10_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "rest_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "b2b_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "three4_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "four6_diff_home": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        },
+        "season_stage": {
+          "changed_games": 0,
+          "mean_raw_feature_difference": 0.0,
+          "mean_contribution": 0.0,
+          "mean_absolute_contribution": 0.0
+        }
+      }
+    }
+  },
+  "interpretation": "algebraic prediction attribution, not causal loss or cash attribution"
+}

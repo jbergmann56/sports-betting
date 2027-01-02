@@ -1,0 +1,123 @@
+{
+  "night_id": "20261228",
+  "scheduled_slot": "2026-12-29T04:00:00-06:00",
+  "plan_commit": "f15ae526c7e6dd77401ea9c3553d8e10af959310",
+  "latest_manual_review_commit": "e912cfd0a0dc67e8e0404125524247dc30244eaf",
+  "executor_recovered_at": "2026-12-29T03:57:54-06:00",
+  "metadata": {
+    "backup_folders": 16,
+    "latest_backup": "db_backup_20261228T160646Z",
+    "NBA_run_date_folders": 23,
+    "latest_NBA_run_date": "2026-12-28",
+    "capture_folders_examined": 120,
+    "date_named_capture_folders": 117,
+    "latest_date_named_capture": "20261228T130344Z_d2f4a2",
+    "newer_capture_folders": 0,
+    "cursors": 0
+  },
+  "latest_model_backup_metadata": {
+    "name": "gambling.sqlite.xz",
+    "bytes": 70823064,
+    "modified_utc": "2026-12-28T16:07:09.451Z"
+  },
+  "prior_snapshot_not_rescanned": {
+    "NBA_LIVE_manifests": 57,
+    "target_Dec29_Jan25_records": 0,
+    "evidence_class": "CARRIED_FROM_PRIOR_SNAPSHOT"
+  },
+  "research_tests": {
+    "existing_combined_flow": {
+      "certified_untouched_pairs": 0,
+      "check_groups_passed": 47,
+      "checked_private_proofs": 6,
+      "code_versions": "EXECUTING_SOURCE_MANIFEST",
+      "fictional_target_games": 1,
+      "fixture_report_bodies": 0,
+      "generated_audit_reports": 6,
+      "placeholder_reports_returned": 0,
+      "real_admissions": 0,
+      "real_reports": 0,
+      "scope": "ESPN_ONLY_HISTORY_AND_TEN_PLUS_FEATURES",
+      "shared_contexts": 1,
+      "snapshot_connections": 5,
+      "source_artifacts_reconstructed": 8,
+      "synthetic_graded_games": 0,
+      "synthetic_locked_admitted": 1,
+      "synthetic_pending_finals": 1,
+      "synthetic_prior_history_rows": 21,
+      "target_game_results_read": 0
+    },
+    "existing_history": {
+      "certified_untouched_pairs": 0,
+      "check_groups_passed": 81,
+      "fictional_target_games": 1,
+      "other_integration_reports": "FIVE_FICTIONAL",
+      "raw_and_observation_matches": 3,
+      "real_admissions": 0,
+      "real_reports": 0,
+      "source_adapter": "ESPN_SCOREBOARD_ONLY",
+      "sqlite_fixtures_created": 0,
+      "synthetic_original_captures": 2,
+      "synthetic_prior_history_rows": 3,
+      "target_game_results_read": 0,
+      "unsupported_base_sources": "FAIL_CLOSED"
+    },
+    "frozen_reference_hashes_unchanged": true,
+    "new_subset": {
+      "actual_admissions": 0,
+      "actual_source_rows": 0,
+      "fictional_full_history_rows": 3,
+      "history_reports_produced": 0,
+      "model_games": 0,
+      "new_control_groups": 24,
+      "raw_captures_verified": 1,
+      "selected_scoreboard_rows": 2,
+      "status": "PASS",
+      "target_results_read": 0
+    },
+    "public_baseline_parity": {
+      "baseline_sha256": "5fa1b98a34d194add48433ec0d68fd4bf1bde374348d9d09119100890b4db9f7",
+      "check_groups_passed": 1,
+      "fictional_history_rows": 3,
+      "full_public_result_equal": true,
+      "model_games": 0,
+      "private_proof_bytes_equal": true,
+      "private_report_bytes_equal": true
+    }
+  },
+  "exact_source_repeat": {
+    "status": "PASS",
+    "modules": 22,
+    "immutable_baseline_references": 1,
+    "history_groups": 81,
+    "new_subset_groups": 24,
+    "combined_flow_groups": 47,
+    "public_baseline_parity_groups": 1,
+    "counts_match": true,
+    "actual_model_evaluations": 0
+  },
+  "python_version": "3.12.16",
+  "baseline": {
+    "commit": "8b49d551e753de823c92840b665a739dfec57681",
+    "source_sha256": "5fa1b98a34d194add48433ec0d68fd4bf1bde374348d9d09119100890b4db9f7",
+    "bytes": 11122
+  },
+  "acceptance_manifest_commit": "04bfd11af16ef104f38ef06b93a159e3565e2117",
+  "full_mixed_history_producer": "NOT_IMPLEMENTED",
+  "full_composition_cases_passed": 0,
+  "MC_01_MC_08": "FOUNDATION_VERIFIED_COMPOSITION_PENDING",
+  "actual_model_evaluations": 0,
+  "new_actual_admissions": 0,
+  "target_finals_read": 0,
+  "old_cohort_source_audits_repeated": 0,
+  "model_populations_unchanged": {
+    "historical_pairs": 2632,
+    "graded_retrospective_captures": 154,
+    "cohorts_unpooled": [
+      65,
+      89
+    ],
+    "pending_Dec28_finals": 4,
+    "certified_untouched": 0
+  }
+}

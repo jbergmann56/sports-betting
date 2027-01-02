@@ -1,0 +1,7 @@
+# MOD-01 / N28-04 • December 17 batch protocol
+
+Manual continuation December 28, 2026, night 20261228. Resume [December 16 check](DEC16_RECEIPTS.md). Before inspecting outcomes choose the earliest LIVE run with manifest slate_date 2026-12-17 by cutoff/run ID in the pinned December 28 model-data snapshot. Target 20261217T182236Z, 3 pairs, 18 contracts, producer 895bb76ae4a3e09e01b4620641457542437c1560. Provider attempt 20261217T182231Z_97d708, 0002_NBA_coupon_prematch_nolimit.body, expected SHA256 09d1e9dfb01f984485797ec9801e737e0e1a0e6983c89d31d0626929c05f3284, 8,560 bytes.
+
+Apply the December 16 verifier to this manifest date, exact history basename and body fingerprint. Require both copies, first-source provenance, receipt metadata, all contract identities/prices, prior-day history and pre-tip registration. Preserve failure counts and original timestamps. No outcomes, accounts, fitting, promotion, tier or operational changes. Count prior 13 receipts separately from three new source checks, never add to evaluation counts. If the board body is flat versus nested, validate its actual schema before adapting only structural traversal. Record code changes and test controls.
+
+After content and clocks, inventory recorded historical feature input provenance if it can advance pregame availability and assess what remaining gate can close with existing evidence. Do not treat source discovery as missing user input. Keep PR60, current Page and full tracker.

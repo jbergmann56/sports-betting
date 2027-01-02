@@ -1,0 +1,194 @@
+{
+  "archive_pins": {
+    "nov06": "09a2c9837121da564771beea093705cbe406bf790ebf6cea07708f44699813ef",
+    "nov07": "058914eb28849cedc4a376c1872622fd0b57bcb2864635d66691f76889ea7f2c"
+  },
+  "evidence_class": "descriptive processed-history reference; original availability unauthenticated",
+  "forecast_date": "2026-11-06",
+  "history_end": "2026-11-05",
+  "history_pins": {
+    "R3_challenger": "682aef95d8b77438fdc178b6c3ca26c606a43fdc6e1eab6e9085a49966dcf499",
+    "production": "f6be177725c5e5899fb53622b84781ac1604c47932871ab6455598537cc3bf3d"
+  },
+  "history_rows_per_lane": 10347,
+  "lanes": {
+    "R3_challenger": {
+      "both_teams_first_ten": 9,
+      "exactly_10_prior": 0,
+      "exactly_20_prior": 0,
+      "exactly_25_prior": 0,
+      "first_ten_0_to_9_prior": 18,
+      "games": 9,
+      "matchups": [
+        {
+          "away": "Portland Trail Blazers",
+          "away_prior_games": 7,
+          "event_id": "33067168",
+          "home": "Los Angeles Lakers",
+          "home_prior_games": 9
+        },
+        {
+          "away": "San Antonio Spurs",
+          "away_prior_games": 8,
+          "event_id": "33128204",
+          "home": "Sacramento Kings",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Oklahoma City Thunder",
+          "away_prior_games": 8,
+          "event_id": "33128208",
+          "home": "Memphis Grizzlies",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Philadelphia 76ers",
+          "away_prior_games": 9,
+          "event_id": "33128209",
+          "home": "Cleveland Cavaliers",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Minnesota Timberwolves",
+          "away_prior_games": 9,
+          "event_id": "33128213",
+          "home": "New Orleans Pelicans",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Boston Celtics",
+          "away_prior_games": 8,
+          "event_id": "33128584",
+          "home": "Charlotte Hornets",
+          "home_prior_games": 9
+        },
+        {
+          "away": "Utah Jazz",
+          "away_prior_games": 8,
+          "event_id": "33130376",
+          "home": "Dallas Mavericks",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Washington Wizards",
+          "away_prior_games": 8,
+          "event_id": "33130379",
+          "home": "Atlanta Hawks",
+          "home_prior_games": 9
+        },
+        {
+          "away": "Toronto Raptors",
+          "away_prior_games": 8,
+          "event_id": "33130576",
+          "home": "Milwaukee Bucks",
+          "home_prior_games": 8
+        }
+      ],
+      "prior_histogram": {
+        "7": 1,
+        "8": 12,
+        "9": 5
+      },
+      "prior_max": 9,
+      "prior_min": 7,
+      "team_appearances": 18,
+      "unique_teams": 18,
+      "zero_prior": 0
+    },
+    "production": {
+      "both_teams_first_ten": 9,
+      "exactly_10_prior": 0,
+      "exactly_20_prior": 0,
+      "exactly_25_prior": 0,
+      "first_ten_0_to_9_prior": 18,
+      "games": 9,
+      "matchups": [
+        {
+          "away": "Portland Trail Blazers",
+          "away_prior_games": 7,
+          "event_id": "33067168",
+          "home": "Los Angeles Lakers",
+          "home_prior_games": 9
+        },
+        {
+          "away": "San Antonio Spurs",
+          "away_prior_games": 8,
+          "event_id": "33128204",
+          "home": "Sacramento Kings",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Oklahoma City Thunder",
+          "away_prior_games": 8,
+          "event_id": "33128208",
+          "home": "Memphis Grizzlies",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Philadelphia 76ers",
+          "away_prior_games": 9,
+          "event_id": "33128209",
+          "home": "Cleveland Cavaliers",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Minnesota Timberwolves",
+          "away_prior_games": 9,
+          "event_id": "33128213",
+          "home": "New Orleans Pelicans",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Boston Celtics",
+          "away_prior_games": 8,
+          "event_id": "33128584",
+          "home": "Charlotte Hornets",
+          "home_prior_games": 9
+        },
+        {
+          "away": "Utah Jazz",
+          "away_prior_games": 8,
+          "event_id": "33130376",
+          "home": "Dallas Mavericks",
+          "home_prior_games": 8
+        },
+        {
+          "away": "Washington Wizards",
+          "away_prior_games": 8,
+          "event_id": "33130379",
+          "home": "Atlanta Hawks",
+          "home_prior_games": 9
+        },
+        {
+          "away": "Toronto Raptors",
+          "away_prior_games": 8,
+          "event_id": "33130576",
+          "home": "Milwaukee Bucks",
+          "home_prior_games": 8
+        }
+      ],
+      "prior_histogram": {
+        "7": 1,
+        "8": 12,
+        "9": 5
+      },
+      "prior_max": 9,
+      "prior_min": 7,
+      "team_appearances": 18,
+      "unique_teams": 18,
+      "zero_prior": 0
+    }
+  },
+  "lanes_agree": true,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "new_reproduced_forecasts": 0,
+  "quote_board_sha256": "e6bcbe6677141ff8f24f681d0e36d4ed95401b5234a639f271c705ec87cf9834",
+  "season": "2026/2027",
+  "tests": {
+    "deterministic": true,
+    "input_hashes_unchanged": true,
+    "negative_fixtures": 4,
+    "positive_fixtures": 6
+  }
+}

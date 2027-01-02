@@ -1,0 +1,229 @@
+{
+  "night": "20261230",
+  "slot": "2026-12-30T22:00:00-06:00",
+  "observed_at": "2026-12-30T22:04:34-06:00",
+  "plan_commit": "b6e2f04bbfe30fcada7610a33282df6023fd46e1",
+  "prior_verified_close": "15e5bb552d49607b0c259f61d9344892058bc3a8",
+  "scope": "approved-root metadata plus one new December30 source bundle; outcome-blind structural checks only",
+  "root_metadata": [
+    {
+      "root": "Gambling/db_backups",
+      "entries": 17,
+      "folders": 15,
+      "date_named": 15,
+      "latest": "db_backup_20261230T215327Z",
+      "next_page_token": null,
+      "newer": [
+        "db_backup_20261230T215327Z",
+        "db_backup_20261229T130703Z",
+        "db_backup_20261229T070700Z"
+      ]
+    },
+    {
+      "root": "Gambling/run_archive/daily/NBA/runs",
+      "entries": 25,
+      "folders": 25,
+      "date_named": 25,
+      "latest": "2026-12-30",
+      "next_page_token": null,
+      "newer": [
+        "2026-12-30",
+        "2026-12-29"
+      ]
+    },
+    {
+      "root": "Gambling/run_archive/captures",
+      "entries": 129,
+      "folders": 129,
+      "date_named": 126,
+      "latest": "20261230T215202Z_583790",
+      "next_page_token": null,
+      "newer": [
+        "20261230T215202Z_583790",
+        "20261229T223234Z_15cbcc",
+        "20261229T223005Z_422598",
+        "20261229T133104Z_78764b",
+        "20261229T131421Z_2fa9f7",
+        "20261229T130614Z_4b3b8d",
+        "20261228T223004Z_14d2d5",
+        "20261228T135330Z_312505",
+        "20261228T133008Z_f36486"
+      ]
+    }
+  ],
+  "known_old_model": {
+    "bytes": "70823064",
+    "modified": "2026-12-28T16:07:09.451Z",
+    "provider_sha256": "e116ca07db0cf654c9f01aae53395a608403fdf9d76e374d831eca061badc66f"
+  },
+  "new_model_metadata": {
+    "bytes": 72986524,
+    "modified": "2026-12-30T21:54:30.289Z",
+    "provider_sha256": "b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810",
+    "downloaded": false,
+    "independent_rehash": false
+  },
+  "bundle": {
+    "run": "20261230T215232Z",
+    "capture": "20261230T215202Z_583790",
+    "inspection": {
+      "exact_source_repeat": true,
+      "negative_controls": {
+        "changed_byte": true,
+        "missing_pin": true
+      },
+      "results": {
+        "admissions": 0,
+        "b2b_consistent": true,
+        "blank_forecast_results": false,
+        "byte_checks": {
+          "F3": {
+            "bytes": 2667,
+            "pin_match": true,
+            "sha256": "b923d061a3a44502dcccb4db6683174684dc9c07b6d8570cd012f847f459bdd2"
+          },
+          "F4": {
+            "bytes": 2707,
+            "pin_match": true,
+            "sha256": "e01ec13a41af82485d50a98b543e5669aca5018f257d93c2a5bbeacf416b0bfe"
+          },
+          "R3": {
+            "bytes": 9263,
+            "pin_match": true,
+            "sha256": "6a4ed8b8b3623dbacdb94b246e0f138ae367eb2b4dde2ec80e2a265c32136cd3"
+          },
+          "R4": {
+            "bytes": 9640,
+            "pin_match": true,
+            "sha256": "1d61540195de1bc333048f38cdeda572b42003294dc301c9d9a19a86d4a48278"
+          },
+          "manifest": {
+            "bytes": 8616,
+            "pin_match": true,
+            "sha256": "a1c6fffb078939a80043673c1eef9d62942e605f461962fd3f75ab9a4912467b"
+          },
+          "quotes": {
+            "bytes": 10413,
+            "pin_match": true,
+            "sha256": "335b63880c406385a00130b21d6da05de9982571d1473d7a9fb414b637595f6c"
+          }
+        },
+        "certified_untouched": 0,
+        "dates": [
+          "2026-12-30"
+        ],
+        "feature_columns": {
+          "F3": 28,
+          "F4": 28
+        },
+        "finite_predictions": true,
+        "freeze_times": {
+          "R3": [
+            "2026-12-30T21:52:48.060838+00:00"
+          ],
+          "R4": [
+            "2026-12-30T21:52:40.447813+00:00"
+          ]
+        },
+        "graded_games": 0,
+        "limitation": "Byte and structural checks only; no snapshot/source registration/provider/history/features authentication, admission lock, outcomes or model performance.",
+        "max_structural_prediction_difference": 0,
+        "other_nonblank_result_rows": 0,
+        "paired_identity_sets": true,
+        "pending_forecast_result_rows": 36,
+        "protocol": "NBA_NEW_BUNDLE_STRUCTURE_V1",
+        "quote_event_count": 7,
+        "quote_live_values": [
+          "0"
+        ],
+        "quote_physical_values": [
+          "1"
+        ],
+        "quote_snapshot_times": [
+          "2026-12-30T21:51:50+00:00"
+        ],
+        "quote_start_times": [
+          "2026-12-31T00:00:00+00:00",
+          "2026-12-31T00:30:00+00:00",
+          "2026-12-31T01:00:00+00:00",
+          "2026-12-31T02:00:00+00:00",
+          "2026-12-31T03:00:00+00:00",
+          "2027-01-01T02:00:00+00:00"
+        ],
+        "quote_status_counts": {
+          "NOT_OFFERED": 6,
+          "OFFERED_PREGAME": 36
+        },
+        "releases": {
+          "F3": [
+            "NBA_AUTHORITATIVE_R3_20261029"
+          ],
+          "F4": [
+            "NBA_PREVIOUS_PRODUCTION_R4_20261030"
+          ],
+          "R3": [
+            "NBA_AUTHORITATIVE_R3_20261029"
+          ],
+          "R4": [
+            "NBA_PREVIOUS_PRODUCTION_R4_20261030"
+          ]
+        },
+        "row_counts": {
+          "F3": 6,
+          "F4": 6,
+          "R3": 18,
+          "R4": 18,
+          "quotes": 42
+        },
+        "three_market_one_feature_shape": true,
+        "unique_games": 6
+      }
+    },
+    "inspector_commit": "e94bd38e4bfc1547d506981f6480ea287f0670f2",
+    "history_declared_through": "2026-12-29",
+    "history_authenticated": false,
+    "input_cutoff_from_snapshot": null,
+    "registration_receipts_verified": false,
+    "private_eligible_admission_lock_verified": false
+  },
+  "new_blocker": {
+    "status": "UNSUPPORTED_TECHNICAL_INPUT_NOT_PERMANENT_ADMISSION_FAILURE",
+    "description": "36 original forecast rows use Result=PENDING; existing normalizer requires blank Result. Predicate incompatibility established from exact GitHub source and raw CSV; full normalizer/admission flow not run. Original bytes retained; no strip, override, lock or final lookup."
+  },
+  "source_limits": [
+    "Three complete root listings/no cursors. Counts are current scoped observations, not deletion or global absence claims.",
+    "Prior 57 LIVE/zero target-body records carried, not rescanned; current metadata does not preserve an absence inference.",
+    "Capture manifest declares seven pregame events/six complete; 42 quote rows include a seventh event, not seven paired forecasts.",
+    "Latest bundle chosen for bounded structure only, not earliest-source admission selection.",
+    "Provider checksum is metadata, not an independent backup rehash.",
+    "Manifest account-summary fields were encountered in mixed provenance documents; no account/context bodies used or published."
+  ],
+  "deviation": "Initial lexicographic child selection listed one non-date handoff folder metadata. No file body read or used; date-name selector corrected. No excluded root files or account database opened.",
+  "populations": {
+    "historical_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "retrospective_unique": 158,
+    "certified_untouched": 0,
+    "new_admissions": 0,
+    "new_grades": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "plan_status": {
+    "N30-01": "refresh complete; new-source qualification remains",
+    "N30-02": "blocked: original fit/selection/nested/timing records unavailable",
+    "N30-03": "partial data preparation; normalizer sentinel and full-source/receipt/history/admission gates open",
+    "N30-04": "new-input structure iteration complete; no model validation",
+    "N30-05": "opening report/sync; close pending"
+  },
+  "decision": "No challenger promotion or performance conclusion. Frozen releases/Plan A unchanged.",
+  "next_action": "Review exact PENDING sentinel compatibility with targeted controls without modifying original bytes or weakening outcome rejection; authenticate new pinned model snapshot/source index/provider receipts/registration/full history/features; preserve earliest-source selection. Create only genuinely pre-outcome fully eligible private locks before admitted unique finals. Otherwise remain blocked; do not backdate."
+}

@@ -1,0 +1,47 @@
+{
+  "classification": "MANUAL_RECEIPT_ORIGIN_COMPONENT",
+  "night": "20261228",
+  "latest_scheduled_slot": "2026-12-29 01:00 America/Chicago",
+  "synthetic_tests": {
+    "check_groups_passed": 21,
+    "synthetic_snapshots": 1,
+    "sqlite_fixtures_created": 0,
+    "metadata_columns": 10,
+    "query_scope": "fetch_attempts/NBA/exact_attempt_id",
+    "read_only_and_immutable": true,
+    "snapshot_before_after_check": "PASS",
+    "provider_wrapper_integration": "PASS",
+    "real_games": 0,
+    "target_game_results_read": 0
+  },
+  "github_source_repeat": {
+    "github_source_repeat": "PASS",
+    "check_groups": 21,
+    "real_games": 0,
+    "target_results": 0
+  },
+  "sqlite_interoperability": {
+    "sqlite_interoperability": "PASS",
+    "snapshot_sha256": "cc5c0384e97f20b293f0605986ec1574f509c1830a4845d107215337165a2056",
+    "snapshot_bytes": 505602048,
+    "metadata_rows": 1,
+    "projected_fields": 10,
+    "scope": "fetch_attempts NBA receipt metadata only",
+    "real_provider_reports": 0,
+    "game_or_forecast_rows_read": 0,
+    "target_game_results_read": 0
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "module_commit": "710e251f2d29d3762674d0d3644b1eadb2335d20",
+  "tests_commit": "c30707025f367c233fd1e9dd25d7f349e8c64f6b",
+  "real_receipt_metadata_rows_read": 1,
+  "real_provider_reports": 0,
+  "new_model_evaluations": 0,
+  "real_admissions": 0,
+  "target_game_results_read": 0,
+  "certified_untouched_pairs": 0,
+  "raw_metadata_values_published": false
+}

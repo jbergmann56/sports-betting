@@ -1,0 +1,436 @@
+{
+  "night": "20261230",
+  "slot": "2026-12-31T00:00:00-06:00",
+  "source_observation": "2026-12-31T00:03:01-06:00",
+  "plan_commit": "7e364645d1401b78f40a6a71d324bfa2342e20a2",
+  "opening_plan": "b6e2f04bbfe30fcada7610a33282df6023fd46e1",
+  "predecessor": "e80064087f675af896bfe9cebda1211a7143f30e",
+  "root_metadata": [
+    {
+      "root": "Gambling/db_backups",
+      "folders": 15,
+      "dated": 15,
+      "entries": 17,
+      "latest": "db_backup_20261230T215327Z",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/daily/NBA/runs",
+      "folders": 25,
+      "dated": 25,
+      "entries": 25,
+      "latest": "2026-12-30",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/captures",
+      "folders": 129,
+      "dated": 126,
+      "entries": 129,
+      "latest": "20261230T215202Z_583790",
+      "cursor": null
+    }
+  ],
+  "compressed": {
+    "bytes": 72986524,
+    "sha256": "b0dbd76669101a22706f3a4139b0bf006ace9691675789009de43b9c1f37b810",
+    "provider_match": true,
+    "backup_manifest_match": true
+  },
+  "snapshot": {
+    "bytes": 541032448,
+    "sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "backup_manifest_match": true,
+    "immutable_read_only": true,
+    "before_after_hash_match": true,
+    "private_local_cache": "/tmp/nba_n30_snapshot/gambling.sqlite",
+    "cache_survival_not_assumed": true
+  },
+  "inventory_code_commit": "27fc054059579f8b3e30896056cdec43bb9e79dc",
+  "inventory": {
+    "admissions": 0,
+    "certified_untouched": 0,
+    "chunk_bodies_materialized": 0,
+    "chunk_metadata_consistent": 31,
+    "graded_games": 0,
+    "limitation": "Recorded metadata and chunk lengths only; not source-byte authentication, earliest game membership, independent clock proof, history/features, binding or admission.",
+    "nba_live_run_metadata": [
+      {
+        "chunk_metadata_consistent": 8,
+        "core_paths_present": true,
+        "created_utc": "2026-12-29T13:06:41.077172+00:00",
+        "history_paths": 1,
+        "input_cutoff_utc": "2026-12-29T13:05:23+00:00",
+        "run_id": "NBA_LIVE_20261229T130617Z_2026-12-29",
+        "selected_first_provenance": 8,
+        "source_files": [
+          {
+            "bytes": 3366,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r3.csv",
+            "registered_utc": "2026-12-29T13:06:41.038332+00:00",
+            "selected_first_provenance": true,
+            "sha256": "254005df9d13e6fc1f112848db9b55360f14c1af078e85c394d721917112de6e"
+          },
+          {
+            "bytes": 3405,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r4.csv",
+            "registered_utc": "2026-12-29T13:06:41.039451+00:00",
+            "selected_first_provenance": true,
+            "sha256": "3093f53160e0855da80bef927d634893a4691a6a9bfda4a6d4d377807f23ed09"
+          },
+          {
+            "bytes": 12531,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts.csv",
+            "registered_utc": "2026-12-29T13:06:41.039451+00:00",
+            "selected_first_provenance": true,
+            "sha256": "0e747cacde6a39eab04fddba571759059c02d274c858697af9576e95a200e5ad"
+          },
+          {
+            "bytes": 12134,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts_r3.csv",
+            "registered_utc": "2026-12-29T13:06:41.039451+00:00",
+            "selected_first_provenance": true,
+            "sha256": "cb37084823a84f3c3ae4552dcedd11999db20d7d5f37580e47558ca677b394ff"
+          },
+          {
+            "bytes": 13161,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "inputs/capture_quotes.csv",
+            "registered_utc": "2026-12-29T13:06:41.041448+00:00",
+            "selected_first_provenance": true,
+            "sha256": "b2d2fdceb6dbbad7b2fba06e693565ff351fb78020e1be87bae2e00dac4246eb"
+          },
+          {
+            "bytes": 1733028,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 2,
+            "path": "inputs/nba_history_through_2026-12-28.csv",
+            "registered_utc": "2026-12-29T13:06:41.065241+00:00",
+            "selected_first_provenance": true,
+            "sha256": "70ed43094aa6ef2cf5303a8d14832d11ac663a9070bf8920b26304423fbee84f"
+          },
+          {
+            "bytes": 8980,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "manifest.json",
+            "registered_utc": "2026-12-29T13:06:41.073046+00:00",
+            "selected_first_provenance": true,
+            "sha256": "2757602250b66161b0674fb75e59f698310d955d9e029fc5ee7ac8c38a67089d"
+          },
+          {
+            "bytes": 7344,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "run_archive.json",
+            "registered_utc": "2026-12-29T13:06:41.076169+00:00",
+            "selected_first_provenance": true,
+            "sha256": "44f5617165221838651dc4af573b95d7397b562ac7047b14d6aaa33a27f6a0ca"
+          }
+        ],
+        "source_records": 8
+      },
+      {
+        "chunk_metadata_consistent": 8,
+        "core_paths_present": true,
+        "created_utc": "2026-12-29T22:30:35.421778+00:00",
+        "history_paths": 1,
+        "input_cutoff_utc": "2026-12-29T22:30:09+00:00",
+        "run_id": "NBA_LIVE_20261229T223010Z_2026-12-29",
+        "selected_first_provenance": 5,
+        "source_files": [
+          {
+            "bytes": 3366,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r3.csv",
+            "registered_utc": "2026-12-29T13:06:41.038332+00:00",
+            "selected_first_provenance": false,
+            "sha256": "254005df9d13e6fc1f112848db9b55360f14c1af078e85c394d721917112de6e"
+          },
+          {
+            "bytes": 3405,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r4.csv",
+            "registered_utc": "2026-12-29T13:06:41.039451+00:00",
+            "selected_first_provenance": false,
+            "sha256": "3093f53160e0855da80bef927d634893a4691a6a9bfda4a6d4d377807f23ed09"
+          },
+          {
+            "bytes": 12522,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts.csv",
+            "registered_utc": "2026-12-29T22:30:35.395258+00:00",
+            "selected_first_provenance": true,
+            "sha256": "9fc026931bd2bcdec575de70d0b7fa7fcb20c0e9c1dd5f60dd22eaf1e94a7797"
+          },
+          {
+            "bytes": 12226,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts_r3.csv",
+            "registered_utc": "2026-12-29T22:30:35.395258+00:00",
+            "selected_first_provenance": true,
+            "sha256": "332cfa321ba144a8dfe86fead8a862954a8219171bad4c2f3c050a06ac19efef"
+          },
+          {
+            "bytes": 13608,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "inputs/capture_quotes.csv",
+            "registered_utc": "2026-12-29T22:30:35.396334+00:00",
+            "selected_first_provenance": true,
+            "sha256": "e5725d3de0a650323537ea74f2430a4ab0c27e3e8df2259b2e3c4a5986d0e746"
+          },
+          {
+            "bytes": 1733028,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 2,
+            "path": "inputs/nba_history_through_2026-12-28.csv",
+            "registered_utc": "2026-12-29T13:06:41.065241+00:00",
+            "selected_first_provenance": false,
+            "sha256": "70ed43094aa6ef2cf5303a8d14832d11ac663a9070bf8920b26304423fbee84f"
+          },
+          {
+            "bytes": 9249,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "manifest.json",
+            "registered_utc": "2026-12-29T22:30:35.418671+00:00",
+            "selected_first_provenance": true,
+            "sha256": "48730c62483229cb6879e13011571e119cac0168eb36ca3662ddb185810dd100"
+          },
+          {
+            "bytes": 7520,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "run_archive.json",
+            "registered_utc": "2026-12-29T22:30:35.420761+00:00",
+            "selected_first_provenance": true,
+            "sha256": "76ba85356b96d5f6e803d6fa9455a0392a4380247871595223eeab36c2ba5ce6"
+          }
+        ],
+        "source_records": 8
+      },
+      {
+        "chunk_metadata_consistent": 7,
+        "core_paths_present": false,
+        "created_utc": "2026-12-30T06:28:17.359158+00:00",
+        "history_paths": 1,
+        "input_cutoff_utc": "2026-12-30T06:27:15+00:00",
+        "run_id": "NBA_LIVE_20261230T062741Z_2026-12-30",
+        "selected_first_provenance": 6,
+        "source_files": [
+          {
+            "bytes": 1943,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r3.csv",
+            "registered_utc": "2026-12-30T06:28:17.338344+00:00",
+            "selected_first_provenance": true,
+            "sha256": "b871d3eb6c36e18237e715a0a871e8baab39a7de07329a1555c5121d06826e07"
+          },
+          {
+            "bytes": 1967,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r4.csv",
+            "registered_utc": "2026-12-30T06:28:17.339340+00:00",
+            "selected_first_provenance": true,
+            "sha256": "6dcdc3e1298cb9a8223126ba022fefe03ee0fe20b4f8fdb2d0cdf0264e87db89"
+          },
+          {
+            "bytes": 6392,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts.csv",
+            "registered_utc": "2026-12-30T06:28:17.339340+00:00",
+            "selected_first_provenance": true,
+            "sha256": "2b47356dace8724d774e92316cd4a399de1da8d8831cee21b94ebc37ff3238f5"
+          },
+          {
+            "bytes": 6229,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts_r3.csv",
+            "registered_utc": "2026-12-30T06:28:17.339340+00:00",
+            "selected_first_provenance": true,
+            "sha256": "175c8dea367097f87d2a38f3d57a51cc439b1979bcfc6a439ffe7badfa23c8fe"
+          },
+          {
+            "bytes": 1733028,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 2,
+            "path": "inputs/nba_history_through_2026-12-29.csv",
+            "registered_utc": "2026-12-29T13:06:41.065241+00:00",
+            "selected_first_provenance": false,
+            "sha256": "70ed43094aa6ef2cf5303a8d14832d11ac663a9070bf8920b26304423fbee84f"
+          },
+          {
+            "bytes": 8506,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "manifest.json",
+            "registered_utc": "2026-12-30T06:28:17.355892+00:00",
+            "selected_first_provenance": true,
+            "sha256": "cac6a2fbf8d138d950a38e9e981d061419d50e0e896739aae60a67aed96ac931"
+          },
+          {
+            "bytes": 7326,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "run_archive.json",
+            "registered_utc": "2026-12-30T06:28:17.358156+00:00",
+            "selected_first_provenance": true,
+            "sha256": "687e3071c781b9e27c6ffc04bd3264985665e8f13b36f97807dc2cbe54fc879f"
+          }
+        ],
+        "source_records": 7
+      },
+      {
+        "chunk_metadata_consistent": 8,
+        "core_paths_present": true,
+        "created_utc": "2026-12-30T21:53:01.735619+00:00",
+        "history_paths": 1,
+        "input_cutoff_utc": "2026-12-30T21:51:50+00:00",
+        "run_id": "NBA_LIVE_20261230T215232Z_2026-12-30",
+        "selected_first_provenance": 8,
+        "source_files": [
+          {
+            "bytes": 2667,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r3.csv",
+            "registered_utc": "2026-12-30T21:53:01.700620+00:00",
+            "selected_first_provenance": true,
+            "sha256": "b923d061a3a44502dcccb4db6683174684dc9c07b6d8570cd012f847f459bdd2"
+          },
+          {
+            "bytes": 2707,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "features_r4.csv",
+            "registered_utc": "2026-12-30T21:53:01.700620+00:00",
+            "selected_first_provenance": true,
+            "sha256": "e01ec13a41af82485d50a98b543e5669aca5018f257d93c2a5bbeacf416b0bfe"
+          },
+          {
+            "bytes": 9640,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts.csv",
+            "registered_utc": "2026-12-30T21:53:01.701622+00:00",
+            "selected_first_provenance": true,
+            "sha256": "1d61540195de1bc333048f38cdeda572b42003294dc301c9d9a19a86d4a48278"
+          },
+          {
+            "bytes": 9263,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "forecasts_r3.csv",
+            "registered_utc": "2026-12-30T21:53:01.701622+00:00",
+            "selected_first_provenance": true,
+            "sha256": "6a4ed8b8b3623dbacdb94b246e0f138ae367eb2b4dde2ec80e2a265c32136cd3"
+          },
+          {
+            "bytes": 10413,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "inputs/capture_quotes.csv",
+            "registered_utc": "2026-12-30T21:53:01.702618+00:00",
+            "selected_first_provenance": true,
+            "sha256": "335b63880c406385a00130b21d6da05de9982571d1473d7a9fb414b637595f6c"
+          },
+          {
+            "bytes": 1734519,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 2,
+            "path": "inputs/nba_history_through_2026-12-29.csv",
+            "registered_utc": "2026-12-30T21:53:01.725854+00:00",
+            "selected_first_provenance": true,
+            "sha256": "23edb47678ffb04dc35507877119d90b0681f75e545e1d0f8b74b8ae998ab59a"
+          },
+          {
+            "bytes": 8616,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "manifest.json",
+            "registered_utc": "2026-12-30T21:53:01.732611+00:00",
+            "selected_first_provenance": true,
+            "sha256": "a1c6fffb078939a80043673c1eef9d62942e605f461962fd3f75ab9a4912467b"
+          },
+          {
+            "bytes": 7353,
+            "chunk_metadata_consistent": true,
+            "declared_chunks": 1,
+            "path": "run_archive.json",
+            "registered_utc": "2026-12-30T21:53:01.735619+00:00",
+            "selected_first_provenance": true,
+            "sha256": "816b339b47ece4ea4e543465734fc86da4dd6bef414ecd21412b31ac9bc3836b"
+          }
+        ],
+        "source_records": 8
+      }
+    ],
+    "protocol": "NBA_SCOPED_REGISTRATION_INVENTORY_V1",
+    "selected_dates": [
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "selected_runs": 4,
+    "snapshot_sha256": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+    "source_hashes_reconstructed": 0,
+    "source_records": 31
+  },
+  "opening_six_pin_registration_matches": 6,
+  "controls": {
+    "wrong_snapshot_pin_rejected_before_database_open": true,
+    "actual_snapshot_after": "ea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c"
+  },
+  "scope": "new snapshot restored; four scoped NBA LIVE runs/source metadata only. SQLite length(data) aggregates, no source BLOBs materialized, outcomes/account tables excluded",
+  "new_findings": [
+    "Four recorded target-date NBA LIVE runs replace the old absence inference within this snapshot only; old57LIVE is not a fresh all-run inventory.",
+    "EarlyDec30 run has no required inputs/capture_quotes.csv registration; no global/source absence or permanent admission failure claimed.",
+    "EarlyDec30 history filename throughDec29 uses same SHA as Dec29 throughDec28 history; content/coverage unknown until authenticated.",
+    "31source references have consistent chunk count/index bounds/aggregate lengths; SHA source bytes not reconstructed."
+  ],
+  "population": {
+    "historical_pairs_separate": 2632,
+    "retrospective_unique": 158,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "certified_untouched": 0,
+    "new_admissions": 0,
+    "new_grades": 0,
+    "actual_cash_evidence": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Data/source metadata availability advanced; no full source PASS, untouched certification, model performance conclusion, promotion or operational change.",
+  "next_action": "Reuse private snapshot only after fresh pin check. Reconstruct/hash source chunks and authenticate earliest candidate membership/order and complete original copies/index/provider/receipt/registration/history/features. Resolve missing early capture registration/history coverage without substituting later runs or overwriting genuine failures. Derive current code-version verifier pins before checked flow; private fully eligible pre-outcome lock before admitted unique finals, never backdate.",
+  "plan_status": {
+    "N30-01": "refresh complete",
+    "N30-02": "original executed fit/selection/nested and historical timing still open",
+    "N30-03": "private snapshot verified and scoped source metadata recovered; full authentication/admission open",
+    "N30-04": "new-input metadata iteration complete; no repeated old controls/cohorts",
+    "N30-05": "midnight report/sync;6AMclosepending"
+  }
+}

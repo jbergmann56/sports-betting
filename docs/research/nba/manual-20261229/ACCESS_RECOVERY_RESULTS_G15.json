@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "iteration": "G15",
+  "run_class": "manual_access_recovery",
+  "plan_commit": "cc87cc152690944b33572bb8e5460be51a0fd87f",
+  "recorded_utc": "2026-12-29T22:39:19.301Z",
+  "recorded_central": "12/29/2026, 16:39:19",
+  "timezone": "America/Chicago",
+  "access": {
+    "controls_explicitly_redeclared": true,
+    "previous_handoff_tab_missing": true,
+    "bounded_browser_inventory": true,
+    "existing_chatgpt_tab_reused": true,
+    "observed_signed_in": false,
+    "visible_form": "Log in or sign up; empty email field; Google/Apple/phone/QR alternatives",
+    "intended_identifier_or_method_verified": false,
+    "login_dialog_open_actions": 1,
+    "credential_requests": 0,
+    "credential_entries": 0,
+    "sign_in_submissions": 0,
+    "chats_read": 0,
+    "chats_sent": 0,
+    "original_execution_records_recovered": 0,
+    "current_form_preserved": true,
+    "handoff_delivery": "Final browser takeover to be verified; not claimed by this manifest",
+    "executor_connectivity_independently_verified": false
+  },
+  "source_inventory": {
+    "refreshed": false,
+    "last_verified_iteration": "G14",
+    "last_verified_central": "2026-12-29 16:21:41 America/Chicago",
+    "live_manifest_count": 57,
+    "target_body_record_count": 0,
+    "body_counts_carried_not_rescanned": true
+  },
+  "new_work": {
+    "model_tests": 0,
+    "cohort_regrades": 0,
+    "source_body_reads": 0,
+    "outcome_queries": 0,
+    "prospective_admissions": 0,
+    "validation_games": 0
+  },
+  "populations": {
+    "historical_pairs_separate": 2632,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "unique_retrospective": 158,
+    "certified_untouched": 0
+  },
+  "formal_statuses": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "BLOCKED_PENDING_INTENDED_ACCOUNT_SIGN_IN",
+  "next": "Complete intended-account sign-in in current prepared cloud browser, verify Gambling project then bounded original fit/selection/nested references. No extra source polling before scheduled opening without concrete new input signal.",
+  "limitations": [
+    "Control recovery is not authenticated account access or model evidence",
+    "No conversation read; no global absence claim",
+    "Old missing-tab handoff cannot serve new session",
+    "No credential submission/completion/loss inferred",
+    "Metadata and body horizons unchanged; no performance/cash/prospective evidence",
+    "Goal-stop control previously unavailable; no programmatic pause claimed"
+  ]
+}

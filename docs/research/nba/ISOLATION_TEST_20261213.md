@@ -1,0 +1,13 @@
+# Same-date outcome isolation test — December 13, 2026
+
+Objective/hypothesis: in recovered V27.1 feature logic, perturbing a final result cannot alter features dated on or before that result. This is an executed metamorphic research test, not frozen R3/R4 OOS scoring. PR #60 inspected at 0a08aca76646cdb496115e8875f0af04b3253c50.
+
+Inputs: verified private master SHA256 f55989eca558908e6eb7d9075921a17a2fdc9853e0298a14c4b3c36353270485; config df214c5ce427f4d39a86afd2fa301f3498e5eef77617a55e9b9e7b37f8d04771; generating source bc69831825dd78840c734c18afded00fef96ade1c93604913f1cae9ad802d653. All 8909 games, 2018-10-16–2025-06-22, all 28 distinct configuration features; no market or outcome exclusions. NumPy 2.3.5.
+
+Method: isolate source text from def fl(v): through immediately before write('NBA_V27_1_POINT_IN_TIME_FEATURE_LEDGER.csv'; section SHA256 6ba2c954019ad1e90ec5c4a95f002199442f6d36eca5bdb64ecfb9d2e948342d. Inject in-memory master/config and read function; no original file writes or model fitting. Build baseline features. Copy master rows in memory; select first row dated 2024-10-22 in original order and add 50 to Resolved_Home_Score only. Rebuild using identical logic. Compare every configured feature per row at exact numeric equality.
+
+Results: 7590 rows dated on/before target, zero changed feature rows; 1319 later rows, all 1319 have at least one changed feature. Later sensitivity is expected, including league aggregate changes. This passes one targeted same-date/prior-date isolation check and supplies positive sensitivity control. No claim that all future leakage pathways or date scenarios are tested. Config/source-selection hindsight and contemporaneous feature availability remain outside test scope. No uncertainty interval applies to deterministic equality.
+
+No predictions, calibration/error metrics, authentic quotes, EV, returns, Kelly, prospective evidence or actual cash P&L evaluated. Historical quote cutoffs unverified. This is V27.1 research logic, not proof of NBA_R3_20261029 versus NBA_R4_V27_20261030 parity. Frozen R3/R4/V3, Plan A and authorization unchanged. Raw master and mutation stay private; no original source modified.
+
+Next: persist a reusable research-only perturbation script with additional season-boundary and missing-score cases before broad feature certification; paired frozen OOS remains blocked pending timestamped post-selection paired evidence. Full Plan B unchanged: MOD-01 in progress; FEAT-01 partial; EXT-01–10, MOD-02–09, FEAT-02–11, SIZE-01–09 pending. Reporting policy already persisted. Validation: two complete feature rebuilds executed, 28-feature all-row comparison; no model fits or repository suite run.

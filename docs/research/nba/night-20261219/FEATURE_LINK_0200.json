@@ -1,0 +1,54 @@
+{
+  "candidate_games": 28,
+  "model_game_pairs": 56,
+  "comparisons": 168,
+  "passed": 168,
+  "verified_unique_source_pins": 24,
+  "imputed_feature_uses": 0,
+  "groups": [
+    {
+      "model": "r3",
+      "forecast": "Model_Home_Margin",
+      "n": 28,
+      "passed": 28,
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "model": "r3",
+      "forecast": "Predicted_Total",
+      "n": 28,
+      "passed": 28,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "model": "r3",
+      "forecast": "Structural_Home_Win_P",
+      "n": 28,
+      "passed": 28,
+      "max_absolute_difference": 1.1102230246251565e-16
+    },
+    {
+      "model": "r4",
+      "forecast": "Model_Home_Margin",
+      "n": 28,
+      "passed": 28,
+      "max_absolute_difference": 3.552713678800501e-15
+    },
+    {
+      "model": "r4",
+      "forecast": "Predicted_Total",
+      "n": 28,
+      "passed": 28,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "model": "r4",
+      "forecast": "Structural_Home_Win_P",
+      "n": 28,
+      "passed": 28,
+      "max_absolute_difference": 1.1102230246251565e-16
+    }
+  ],
+  "validation_class": "SAVED_FEATURE_TO_FORECAST_CONSISTENCY",
+  "independent_feature_availability_certified": false
+}

@@ -1,0 +1,61 @@
+{
+  "source_class": "NBA_RESULTS_TOOL_FEED_SUPPLEMENT",
+  "source_ref": "turn232603587sports0",
+  "query": {
+    "tool": "sports",
+    "fn": "schedule",
+    "league": "nba",
+    "date_from": "2026-12-28",
+    "date_to": "2026-12-28",
+    "num_games": 30,
+    "locale": "en-US"
+  },
+  "queried_after_selection_commit": "50edc0cd155c9a366c04981a1e0453e79688c000",
+  "retrieved_after_selection_recorded_at": "2026-12-29T11:38:06.343Z",
+  "retrieval_completed_no_later_than": "2026-12-29T11:42:34.646Z",
+  "primary_espn_raw_body_available": false,
+  "primary_espn_retrieval": "Four API opens inaccessible;four public game pages returned JavaScript/robot-verification screens. No bypass attempted.",
+  "records": [
+    {
+      "slate_date": "2026-12-28",
+      "away": "Cleveland Cavaliers",
+      "home": "Boston Celtics",
+      "away_score": 120,
+      "home_score": 134,
+      "status": "FINAL",
+      "scheduled_tip": "2026-12-29T01:00:00Z"
+    },
+    {
+      "slate_date": "2026-12-28",
+      "away": "Golden State Warriors",
+      "home": "Phoenix Suns",
+      "away_score": 107,
+      "home_score": 110,
+      "status": "FINAL",
+      "scheduled_tip": "2026-12-29T02:00:00Z"
+    },
+    {
+      "slate_date": "2026-12-28",
+      "away": "Minnesota Timberwolves",
+      "home": "Denver Nuggets",
+      "away_score": 113,
+      "home_score": 101,
+      "status": "FINAL",
+      "scheduled_tip": "2026-12-29T03:30:00Z"
+    },
+    {
+      "slate_date": "2026-12-28",
+      "away": "New Orleans Pelicans",
+      "home": "Toronto Raptors",
+      "away_score": 95,
+      "home_score": 108,
+      "status": "FINAL",
+      "scheduled_tip": "2026-12-29T00:30:00Z"
+    }
+  ],
+  "source_limitations": [
+    "NBA results-tool feed does not expose original provider response bytes or ESPN event IDs. Final joins useexactdate/away/home/uniquescheduledtip,matchingthecaptureprotocol'sdate/teamoutcome key withadditionalstart-timematch.",
+    "Originalsnapshot official_game_results remainsunchanged:89graded/fourmissingDec28finals inthatimage.",
+    "Thisisafour-game supplemental retrospective source class,notanuntouched/prospectiveadmission orauthorizationchange."
+  ]
+}

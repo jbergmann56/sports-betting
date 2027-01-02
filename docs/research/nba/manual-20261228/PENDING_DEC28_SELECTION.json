@@ -1,0 +1,85 @@
+{
+  "scope": "FOUR_PENDING_DEC28_RETROSPECTIVE_SUPPLEMENT_ONLY",
+  "recorded_before_new_final_query": "2026-12-29T11:38:06.343Z",
+  "source_run": "NBA_LIVE_20261228T130346Z_2026-12-28",
+  "snapshot_sha256": "cc5c0384e97f20b293f0605986ec1574f509c1830a4845d107215337165a2056",
+  "source_pins": {
+    "run_archive.json": "eeafe5e3f32b6edb9dd0ef3d2e08ecd4c169ac41eebdd95a96fde2f0d9871b9c",
+    "manifest.json": "9aeebb27d6b25642767415e54eb9cd0c0f92ed163a7f5a5dbe11592eb5160a03",
+    "forecasts_r3.csv": "0cd3be2e3f36d222e7e3ff34dc7b42974819b30c1ad0913801586de2f45621f6",
+    "forecasts.csv": "b71446aed7fbccafbb425a9500746eea6d3e51b73b12c23053f29d8f714a8098"
+  },
+  "quotes_sha256": "2d6b3f8f0e5b69750ce4bf09e559037aabd4d93c0a03d1ee0b66041c7d656278",
+  "pregame_scoreboard_sha256": "ed6f83dd1d0bd9fcb5378b4d4298637f51a4609925ba152e7eac7bba54460426",
+  "records": [
+    {
+      "slate_date": "2026-12-28",
+      "away": "Cleveland Cavaliers",
+      "home": "Boston Celtics",
+      "official_event_id": "401910208",
+      "official_competition_id": "401910208",
+      "scheduled_tip": "2026-12-29T01:00Z",
+      "forecast_freezes": {
+        "R3": [
+          "2026-12-28T13:03:55.530579+00:00"
+        ],
+        "R4": [
+          "2026-12-28T13:03:51.069913+00:00"
+        ]
+      }
+    },
+    {
+      "slate_date": "2026-12-28",
+      "away": "Golden State Warriors",
+      "home": "Phoenix Suns",
+      "official_event_id": "401910209",
+      "official_competition_id": "401910209",
+      "scheduled_tip": "2026-12-29T02:00Z",
+      "forecast_freezes": {
+        "R3": [
+          "2026-12-28T13:03:55.530579+00:00"
+        ],
+        "R4": [
+          "2026-12-28T13:03:51.069913+00:00"
+        ]
+      }
+    },
+    {
+      "slate_date": "2026-12-28",
+      "away": "Minnesota Timberwolves",
+      "home": "Denver Nuggets",
+      "official_event_id": "401910210",
+      "official_competition_id": "401910210",
+      "scheduled_tip": "2026-12-29T03:30Z",
+      "forecast_freezes": {
+        "R3": [
+          "2026-12-28T13:03:55.530579+00:00"
+        ],
+        "R4": [
+          "2026-12-28T13:03:51.069913+00:00"
+        ]
+      }
+    },
+    {
+      "slate_date": "2026-12-28",
+      "away": "New Orleans Pelicans",
+      "home": "Toronto Raptors",
+      "official_event_id": "401910207",
+      "official_competition_id": "401910207",
+      "scheduled_tip": "2026-12-29T00:30Z",
+      "forecast_freezes": {
+        "R3": [
+          "2026-12-28T13:03:55.530579+00:00"
+        ],
+        "R4": [
+          "2026-12-28T13:03:51.069913+00:00"
+        ]
+      }
+    }
+  ],
+  "actual_target_window_finals_read": 0,
+  "private_normalized_forecast_manifest_sha256": "335e1bac90865debf3d624cfa22ba65cbb6ad9a6252669408d872d564701c5a8",
+  "exclusions": [],
+  "classification": "OUTCOME_BLIND_RETROSPECTIVE_SELECTION_NOT_PROSPECTIVE_ADMISSION",
+  "new_finals_queried": 0
+}

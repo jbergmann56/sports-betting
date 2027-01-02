@@ -1,0 +1,129 @@
+{
+  "archived_code_executed": false,
+  "chronology": {
+    "columns": [
+      "game_key",
+      "date",
+      "season",
+      "away",
+      "home",
+      "away_score",
+      "home_score",
+      "source",
+      "original_game_id",
+      "holdout_flag",
+      "market_model_eligible"
+    ],
+    "date_max": "2026-10-23",
+    "date_min": "2018-10-16",
+    "declared_holdout_flags": {
+      "False": 8931,
+      "True": 1321
+    },
+    "declared_market_eligible_flags": {
+      "False": 7023,
+      "True": 3229
+    },
+    "rows": 10252,
+    "unique_game_keys": 10252
+  },
+  "classification": "REFERENCE_IDENTITY_VERIFIED_NOT_ORIGINAL_FIT_CERTIFICATION",
+  "manifest": {
+    "cutoff": "2026-10-23",
+    "date": "2026-10-24",
+    "generated_utc": "2026-10-24T14:48:41.015169+00:00",
+    "historical_games": 10252,
+    "market_rows": 24,
+    "original_frozen_game_level_feature_parity": false,
+    "slate_games": 8,
+    "user_supplied_quotes_no_timestamps": true
+  },
+  "model_metrics_computed": false,
+  "negative_controls": {
+    "passed": 5,
+    "rejected": [
+      "NBA_V27_2026_10_24_PREGAME_FREEZE_MANIFEST.json",
+      "nba_v27_oct24_verified_board.py",
+      "NBA_V27_1_RECONCILED_CHRONOLOGY_10252.csv",
+      "NBA_V27_1_OCT24_DUAL_MODEL_SCORING_REPLAY.csv",
+      "missing-source"
+    ]
+  },
+  "new_certified_untouched_pairs": 0,
+  "original_fit_membership_verified": false,
+  "original_selection_clock_verified": false,
+  "producer_ast_routes": {
+    "chronology_sha256": {
+      "basename": "NBA_V27_1_RECONCILED_CHRONOLOGY_10252.csv",
+      "hash_match": true,
+      "variable": "HIST"
+    },
+    "prior_replay_sha256": {
+      "basename": "NBA_V27_1_OCT24_DUAL_MODEL_SCORING_REPLAY.csv",
+      "hash_match": true,
+      "variable": "REPLAY"
+    }
+  },
+  "replay": {
+    "columns": [
+      "game",
+      "away",
+      "home",
+      "method",
+      "market",
+      "tier",
+      "selection",
+      "american_price",
+      "structural_margin",
+      "structural_total",
+      "structural_home_win_p",
+      "market_away_line",
+      "market_total",
+      "market_no_vig_selected_ml_p",
+      "edge",
+      "calibrated_p_frozen_reference",
+      "ev_frozen_reference",
+      "full_kelly_frozen_reference",
+      "adjusted_kelly_research",
+      "b2b_away",
+      "b2b_home",
+      "status"
+    ],
+    "market_counts": {
+      "ML": 16,
+      "SPREAD": 16,
+      "UNDER": 16
+    },
+    "methods": {
+      "FROZEN_V27_PARAMS_REBUILT_FEATURES": 24,
+      "NEW_EXPANDING_FIT_2026": 24
+    },
+    "rows": 48,
+    "status_counts": {
+      "RESEARCH_OCT24_POINT_IN_TIME_QUOTED_ODDS_UNTIMESTAMPED": 48
+    },
+    "unique_games": 8
+  },
+  "source_pins": [
+    {
+      "bytes": 1307,
+      "name": "NBA_V27_2026_10_24_PREGAME_FREEZE_MANIFEST.json",
+      "sha256": "32271aaddc6378c017c56ac04de76e8fa4d6829b870c839df00f8041f9835acc"
+    },
+    {
+      "bytes": 18177,
+      "name": "nba_v27_oct24_verified_board.py",
+      "sha256": "a213256e3c8c34577dbdc8f66eaef762890c70a7b8c017e0f11f706961b5cde3"
+    },
+    {
+      "bytes": 1619042,
+      "name": "NBA_V27_1_RECONCILED_CHRONOLOGY_10252.csv",
+      "sha256": "0ef20ced8cf7891186020dd7066d7c5166c23d946b68f0ffc32effde7f5a945f"
+    },
+    {
+      "bytes": 13553,
+      "name": "NBA_V27_1_OCT24_DUAL_MODEL_SCORING_REPLAY.csv",
+      "sha256": "831d8c96f5d1dde41efe5ac99a9c67c8a4a03942cded65af6eaf0817f25eb975"
+    }
+  ]
+}

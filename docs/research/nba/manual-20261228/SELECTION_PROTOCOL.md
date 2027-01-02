@@ -1,0 +1,7 @@
+# MOD-01 • Selection and fitting provenance review
+
+Manual December 28, 2026, after complete selected-cohort source verification. Compare dated repository versions of R3/R4 scoring_core.py and v27_coefficients.json with the archived releases used in the 93-pair December comparison. Query path-specific history through the first December 15 forecast, use immutable commit SHA and exact byte hashes. Assess model authority records and already identified original workbook/file metadata. Original authority-message search failed with INVALID_ARGUMENT, including one shorter retry. Use connected source files and repository history independently.
+
+Hypothesis: release code and coefficients were fixed before all selected December forecasts, even though exact original statistical fitting execution membership remains reconstructed. Baseline ALL_CAPTURE_REVIEW.md, zero certified untouched pairs, 154 retrospective capture games, 2,632 historical pairs. No outcome access, fitting, release change, or claim of original raw training script recovery. Distinguish commit chronology, user selection, coefficient identity and fitting membership. Do not impose an unsupported new time-signature requirement as a reason to stop eligible statistical research.
+
+Use the earliest repository versions at legacy_models/nba_r3 and nba_r4 before the first target forecast, trace rename parents if relevant, compare immutable archived code and parameter fingerprints, and record which condition this supports. No duplicate provider audit. Preserve all user restrictions, current PR and Page.

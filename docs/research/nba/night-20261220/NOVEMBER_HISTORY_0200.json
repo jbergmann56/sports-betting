@@ -1,0 +1,83 @@
+{
+  "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "candidate_games": 17,
+  "control_omitting_frozen_r3_overlay": {
+    "checks": 952,
+    "groups": [
+      {
+        "checks": 476,
+        "max_absolute_difference": 0.0009555258980071812,
+        "model": "r3",
+        "passed": 459
+      },
+      {
+        "checks": 476,
+        "max_absolute_difference": 0.0,
+        "model": "r4",
+        "passed": 476
+      }
+    ],
+    "mismatches": {
+      "r3": {
+        "elo_diff_home": {
+          "failures": 17,
+          "max_absolute_difference": 0.0009555258980071812
+        }
+      },
+      "r4": {}
+    },
+    "passed": 935
+  },
+  "correction_master_sha256": "2b9ce96b7f63140468e2e03acecf58dff8080ce553676e4ba0f4e007858e692a",
+  "distinct_features_per_pair": 28,
+  "evidence_class": "INDEPENDENT_NOVEMBER_HISTORY_TO_FEATURE_RECONSTRUCTION",
+  "manifest_sha256": "ee76fffe3d58fb9e5f259fe77a26e869c2cc2803361cdb1dd96c45daf6332846",
+  "minimum_prior_current_season_games": 14,
+  "model_game_pairs": 34,
+  "new_certified_oos_games": 0,
+  "new_error_return_evaluation_games": 0,
+  "overlay_changed_history_rows_by_batch": {
+    "0507e090db46448dbee606da": 82,
+    "e50793d0f367aaaebc88a28c": 82
+  },
+  "passed": true,
+  "primary_with_frozen_r3_overlay": {
+    "checks": 952,
+    "groups": [
+      {
+        "checks": 476,
+        "max_absolute_difference": 0.0,
+        "model": "r3",
+        "passed": 476
+      },
+      {
+        "checks": 476,
+        "max_absolute_difference": 0.0,
+        "model": "r4",
+        "passed": 476
+      }
+    ],
+    "mismatches": {
+      "r3": {},
+      "r4": {}
+    },
+    "passed": 952
+  },
+  "source_pins": {
+    "platform/live_platform/frozen_r3/data/corrected_historical_master.csv": "2b9ce96b7f63140468e2e03acecf58dff8080ce553676e4ba0f4e007858e692a",
+    "platform/live_platform/runs/0507e090db46448dbee606da/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/0507e090db46448dbee606da/PREDICTIONS.csv": "645c8b00f965857082e16634748cf18a85ce9b0dd9512a248037ca470358ba12",
+    "platform/live_platform/runs/0507e090db46448dbee606da/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "54d9de267914b6ae2467cb31d20a07ad7117d01cc02cf447a308b9e34bdcc8dd",
+    "platform/live_platform/runs/0507e090db46448dbee606da/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "1557e2be1dcaaeb6393396db3236990253c4d1db8c67acc58e4de5e3de73e5bc",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/HISTORY_ASOF.csv": "3c3837883d2bbc25564aba3acbe68cfae7f0b0fa6e99a82cb11585f15fa10781",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/PREDICTIONS.csv": "c268a8a40bb747650e79cdb17978f1e37c9523fdc2cc91953efa92b67c8732f4",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/frozen_r3/NBA_V27_OCT29_FEATURES.csv": "139ffddde9a35958d70996aafa8b652eb0437e153cf647ae7b1b1ab5ba9d726b",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/frozen_r4/NBA_V27_OCT29_FEATURES.csv": "f8c89afc43c43422ba79a0250fdea41cdefa48f393cae9afac52bb40af73ac04"
+  },
+  "tests": {
+    "deterministic_repeat": true,
+    "negative_rejections": 4,
+    "synthetic_analytical_feature_checks": 12
+  },
+  "tolerance": 1e-10
+}

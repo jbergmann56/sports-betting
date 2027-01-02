@@ -1,0 +1,104 @@
+{
+  "status": "BLOCKED_HISTORY_DATE_SEASON",
+  "run_id": "NBA_LIVE_20261231T130427Z_2026-12-31",
+  "snapshot_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+  "source_pins": {
+    "features_r3.csv": "1ce7f6cbcf5acbaf53d240b9e031daeab477afca1e78fa9fa7bfd520e001db19",
+    "features_r4.csv": "73ce2eb31a39a375ccd4d99040ca2fd2f67dd4d1698098969df77d1f1305cebc",
+    "inputs/nba_history_through_2026-12-30.csv": "04c56ac8ed39ff67276edf25fdce1aac11a9648a026fca9e3d9764bf413250a8"
+  },
+  "script_sha256": "9926dfecff6a002551bb70162f637519df1236a373aa60883e82ece8d9e53188",
+  "failed_history_rows": 164,
+  "history_rows_checked": 10721,
+  "season_pairs": [
+    [
+      "2019/2020",
+      "2020/2021"
+    ]
+  ],
+  "mismatch_date_min": "2020-08-01",
+  "mismatch_date_max": "2020-10-11",
+  "examples": [
+    {
+      "date": "2020-08-01",
+      "recorded_season": "2019/2020",
+      "expected_season": "2020/2021"
+    },
+    {
+      "date": "2020-08-01",
+      "recorded_season": "2019/2020",
+      "expected_season": "2020/2021"
+    },
+    {
+      "date": "2020-08-01",
+      "recorded_season": "2019/2020",
+      "expected_season": "2020/2021"
+    },
+    {
+      "date": "2020-08-01",
+      "recorded_season": "2019/2020",
+      "expected_season": "2020/2021"
+    },
+    {
+      "date": "2020-08-01",
+      "recorded_season": "2019/2020",
+      "expected_season": "2020/2021"
+    },
+    {
+      "date": "2020-08-02",
+      "recorded_season": "2019/2020",
+      "expected_season": "2020/2021"
+    },
+    {
+      "date": "2020-08-02",
+      "recorded_season": "2019/2020",
+      "expected_season": "2020/2021"
+    },
+    {
+      "date": "2020-08-02",
+      "recorded_season": "2019/2020",
+      "expected_season": "2020/2021"
+    }
+  ],
+  "future_or_target_rows": 0,
+  "actual_feature_comparisons": 0,
+  "negative_controls_executed": 0,
+  "original_earliest_failure_preserved": true,
+  "immutable_query_only_before_after_sha": true,
+  "history_score_fields_used": 0,
+  "outcomes_read": 0,
+  "admissions": 0,
+  "grades": 0,
+  "untouched": 0,
+  "verified_utc": "2027-01-02T11:01:57.095911+00:00",
+  "limitation": "Declared August season mapping conflicts with pinned history. No fallback, relabeling or eligibility lock; window/count comparisons not run.",
+  "original_attempt": {
+    "script_commit": "4a1c532e6e462ec4cd466dae391978a26ac88a41",
+    "exit_code": 1,
+    "error": "ValueError: history date/season",
+    "feature_comparisons": 0,
+    "controls_executed": 0
+  },
+  "recovery": {
+    "cache_initially_absent": true,
+    "compressed_bytes": 74227212,
+    "compressed_sha256": "e52b844c5087840b1417ec2c947280b8fe644f608b4fd0c1011b92efc5493b2e",
+    "restored_bytes": 557715456,
+    "restored_sha256": "1af66bb0a74570638db30c907be16a52a5fc1fabfbaf7ef9fd37f63798570a56",
+    "recovery_only": true
+  },
+  "root_metadata": {
+    "observed_by": "2027-01-02T05:01:30-06:00",
+    "complete_listings": 3,
+    "cursors": 0,
+    "backup_folders": 15,
+    "backup_root_children": 17,
+    "NBA_dates": 27,
+    "capture_folders": 140,
+    "dated_captures": 137,
+    "latest_backup": "db_backup_20270101T130505Z",
+    "latest_NBA_date": "2027-01-01",
+    "latest_capture": "20270101T130427Z_a3b9a6",
+    "unchanged": true
+  }
+}

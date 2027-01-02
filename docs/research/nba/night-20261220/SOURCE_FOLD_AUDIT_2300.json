@@ -1,0 +1,121 @@
+{
+  "decision": "Research only; final-coefficient retrospective summaries do not reproduce fold-specific models",
+  "engine": {
+    "attribute_call_names": [
+      "ArgumentParser",
+      "DictReader",
+      "DictWriter",
+      "add_argument",
+      "append",
+      "date",
+      "decode",
+      "encode",
+      "exists",
+      "hexdigest",
+      "isoformat",
+      "items",
+      "join",
+      "mkdir",
+      "open",
+      "parse_args",
+      "read_bytes",
+      "replace",
+      "sha1",
+      "sort",
+      "splitlines",
+      "strip",
+      "strptime",
+      "writeheader",
+      "writerows"
+    ],
+    "declared_raw_rows": 5620,
+    "declared_training_games": 3962,
+    "declared_unique_games": 5283,
+    "declared_validation_games": 1321,
+    "fit_attribute_calls": 0,
+    "functions": [
+      "git_blob_sha",
+      "parse_int",
+      "load_raw",
+      "canonicalize_season",
+      "prior_metrics",
+      "build_canonical",
+      "write_csv",
+      "main"
+    ],
+    "lines": 361,
+    "output_field_count": 56,
+    "role": "Historical canonical data/feature builder, not original coefficient fitting/export record",
+    "season_labels": [
+      "2021/2022",
+      "2022/2023",
+      "2023/2024",
+      "2024/2025"
+    ]
+  },
+  "evidence_class": "REPORTED_HISTORICAL_SUMMARY_CONSISTENCY",
+  "hash_scope": "Normalized retrieved text; not authenticated original binary bytes",
+  "new_oos_admissions": 0,
+  "original_fit_selection_timestamp_recovered": false,
+  "passed": true,
+  "real_games_added": 0,
+  "reported_summary_comparison": {
+    "ml_brier": {
+      "reconstruction": 0.22764541785526402,
+      "reconstruction_minus_reference": 0.005913584754825674,
+      "reference": 0.22173183310043834
+    },
+    "ml_logloss": {
+      "reconstruction": 0.6482749746756,
+      "reconstruction_minus_reference": 0.014239245390736066,
+      "reference": 0.634035729284864
+    },
+    "spread_mae": {
+      "reconstruction": 11.111294310578378,
+      "reconstruction_minus_reference": 0.2997208181927462,
+      "reference": 10.811573492385632
+    },
+    "spread_rmse": {
+      "reconstruction": 14.154769993574986,
+      "reconstruction_minus_reference": 0.3925794575559003,
+      "reference": 13.762190536019085
+    },
+    "total_mae": {
+      "reconstruction": 14.974218463433248,
+      "reconstruction_minus_reference": -0.06650684591285305,
+      "reference": 15.0407253093461
+    },
+    "total_rmse": {
+      "reconstruction": 18.978394474831067,
+      "reconstruction_minus_reference": -0.10212751489563132,
+      "reference": 19.080521989726698
+    }
+  },
+  "retrieved_text_sha256": {
+    "config": "726c4725a23452812b5548e250398d5305891b731440ee6c6baaab2d68d6e2f0",
+    "engine": "1050d6a52d2b8f35b36b2a3bf781ab4c333f8c0df87096ad16017805c942d5f4",
+    "fold_diagnostic": "9334f5bdc946c0dd44ba4993c807f297c9dd2658d749b8b8499563914e4b02b9",
+    "fold_metrics": "156fe74eb7ed854d8e516b50b2ae0e47fc7db65deeefd74fb3915a16927b357e"
+  },
+  "summary_checks": {
+    "aggregate_reference_max_residual": 1.7763568394002505e-15,
+    "diagnostic_rows": 5,
+    "difference_arithmetic_max_residual": 0.0,
+    "folds": 5,
+    "metric_rows": 30,
+    "reference_max_residual": 0.0,
+    "reported_game_count": 6276,
+    "rounded_diagnostic_max_residual": 9.431863846609545e-07
+  },
+  "tests": {
+    "deterministic_repeat": true,
+    "negative_cases": {
+      "duplicate_key": "rejected",
+      "missing_source": "rejected",
+      "nonfinite": "rejected",
+      "wrong_aggregate": "rejected",
+      "wrong_count": "rejected",
+      "wrong_metric": "rejected"
+    }
+  }
+}

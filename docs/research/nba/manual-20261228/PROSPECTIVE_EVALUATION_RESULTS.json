@@ -1,0 +1,57 @@
+{
+  "classification": "SYNTHETIC_ONLY",
+  "check_groups_passed_before_publication": 55,
+  "synthetic_games": 4,
+  "synthetic_slate_dates": [
+    "2026-12-29",
+    "2027-01-05",
+    "2027-01-12",
+    "2027-01-19"
+  ],
+  "real_validation_games": 0,
+  "new_real_admissions": 0,
+  "target_outcomes_queried": 0,
+  "oracle": {
+    "R3": {
+      "margin_mae": 3,
+      "total_mae": 0,
+      "total_rmse": 0,
+      "brier": 0.16000000000000003,
+      "log_loss": 0.5108256237659907,
+      "mean_p_home": 0.6,
+      "home_win_rate": 1,
+      "fixed_band_ece": 0.4
+    },
+    "R4": {
+      "margin_mae": 5,
+      "total_mae": 1,
+      "total_rmse": 1,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453,
+      "mean_p_home": 0.5,
+      "home_win_rate": 1,
+      "fixed_band_ece": 0.5
+    },
+    "delta_R3_minus_R4": {
+      "margin_mae": -2,
+      "total_mae": -1,
+      "total_rmse": -1,
+      "brier": -0.08999999999999997,
+      "log_loss": -0.18232155679395456
+    }
+  },
+  "synthetic_week_primary_interval": [
+    -2,
+    -2
+  ],
+  "bootstrap_draws": 3000,
+  "bootstrap_seed": 2911,
+  "synthetic_week_clusters": 4,
+  "synthetic_date_clusters": 4,
+  "github_source_repeat": "PENDING_EXECUTOR_RECOVERY",
+  "expanded_suite": "NOT_STARTED_EXEC_SERVER_DISCONNECTED",
+  "added_control_groups_unverified": 6,
+  "tested_module_commit": "59639bec1a8a3322678bc80e06ca825961f75d82",
+  "tested_suite_commit": "c80b53f957b9473bdb9334cb97c641b7632ad9fd",
+  "limitation": "Only the original 55-group version is published. Six later control additions and two related input guards were not executed or published as passing code. Upstream source/time authentication and real forecast normalization are separate gates."
+}

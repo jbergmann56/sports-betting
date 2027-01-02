@@ -1,0 +1,21 @@
+# 11 PM checkpoint for night of December 19, 2026
+
+Plan unchanged. Resume2b3ffe29bb20503320ef6a5e7e3e5350cb07127b. N19-01parsedparameterconsistency complete atopening, N19-02original fitting/selection evidence investigation advanced thisrun.
+
+Hypothesis the saved-source catalog contains a verifiable original V27 coefficient-fitting/exporter or ledger. Read GitHub docs/research/nba/source-catalog.json atbaseline and inspect three catalog-linked source artifacts. Safe inventory SOURCE_ROLES_2300.json records exact Library IDs,readcoverage and roles. Canonicalengine first90of361lines,October24recoveryaudit all27lines,retrospectiveaudit all56lines. No scripts executed. Semantic Librarysearch returned later scoring workbook snippets without a fitting record,not proof of global absence.
+
+New evidence from source inspection
+- Canonical engine declares raw-season ingestion,identity QA,point-in-time features and validation-only2024/25. Its inspected section supplies data-building lineage,not the identified original coefficient exporter.
+- nba_v27_1_recovery_audit.py explicitly constructs original_fold_id_in_master=False,original_game_level_prediction_ledger_recovered=False,original_game_level_selection_ledger_recovered=False. These are October24script declarations,not a new executed audit or independentcurrent inventory. Original-fold IDs are written as NOT_IN_MASTER.
+- nba_v27_1_retrospective_audit.py reads rebuild predictions from a prior parity file. Its warning says those are exploratory reconstructed predictions,not independently fitted chronological folds. It uses assumed-110spread/under prices and untimestamped ML medians. Those returns cannot authenticate historical profitability or original fitting lineage.
+- No original fitting/export script identified in the3inspected artifacts. This is a bounded finding,not exhaustive evidence that no such file exists. Fullparameterconsistency163/163atopening remains intact. A reconstruction is not silently substituted for original records.
+
+Decision N19-02 remainspartial. Target original fold-specific fitting/export record tied to frozen coefficienthash or selection membership manifest. Classify historical fold/selection reconstruction limits separately from December inputchronology,absence alone does not establish December prediction leakage. Avoid introducing an unconditional requirement to recover every historical ledger before any useful descriptive evaluation. December28gameaccuracy remains eligible for its stated retrospectiveclass. Actual unchangedOOS certification remainspendingcurrent documentedprovenance.
+
+Next safe step N19-03consolidate standaloneadmission evidence with explicit status pergate and source references while continuing targetedoriginal record discovery. This permits independent work without rerunning unchangedaccuracy. No userinput requiredcurrently. No planchange.
+
+Population remains28December8,10,11,12,13games from59pairedobservations,31repetitions removed by earliest-recorded cutoff/runID without outcomes/prices,28unique finaljoins/zeroexclusions. OriginalfrozenNBA_R3_20261029,NBA_R4_V27_20261030,NBA_V3_FULL_MARKET_20261122preserved. Perpriorrecords featurehistorythroughpreviousday andpost-coreforecasttimestamps locallyrecorded,not independentclockauthentication. Exactfit/selection provenance and33of47bridge corroborations unresolved. Originalauthorityseasonboundarypre2024/25supported,exactfinalfitdateunknown.
+
+Priorretrospective R3/R4marginMAE13.583007/13.631843,totalMAE14.621056/14.621056,Brier0.272226/0.272618,logloss0.755830/0.754517. These were not rerun. BothMLlosses trailfixed0.5control,Brier0.25/logloss0.693147. Sample28over5dates andselection/provenancelimits prevent confident superiority claims. Zero newlycertifiedOOSgames. Newerror/calibration/EV/ROI/Kelly/prospectiveperformance/actualcashmetrics unavailable/notcomputed.
+
+Validation consisted of successful source reads andcheckingexplicitinput/output roles and warning declarations,notmodeltests.Nofits,operational suite,accounts or newlivequotesread.No rawrows published.Reportingstandardalreadycanonical.Publishedsafeclassificationandcheckpoint onPR60draft.N19-01completeatparsedlevel,N19-02partial,N19-03–05pending.FullPlanBMOD-01inprogress,FEAT-01partial,EXT-01–10,MOD-02–09,FEAT-02–11,SIZE-01–09pending.No promotion or PlanA/scoring/role/tier/sizingchanges.

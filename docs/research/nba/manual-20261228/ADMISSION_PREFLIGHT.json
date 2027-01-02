@@ -1,0 +1,19 @@
+{
+  "snapshot_sha256": "cc5c0384e97f20b293f0605986ec1574f509c1830a4845d107215337165a2056",
+  "protocol_commit": "92a8abcbc32c78b597872781c0185c22783d3000",
+  "window_first": "2026-12-29",
+  "window_last": "2027-01-25",
+  "inventory": {
+    "counts": {
+      "verified_live_manifests": 57
+    },
+    "private_candidates": [],
+    "outcomes_read": 0
+  },
+  "synthetic_tests": {
+    "check_groups_passed": 47,
+    "permutation_orders": 6,
+    "real_validation_credit": 0
+  },
+  "prospective_validation_credit": 0
+}

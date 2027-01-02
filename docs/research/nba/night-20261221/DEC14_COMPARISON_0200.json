@@ -1,0 +1,92 @@
+{
+  "alias_exceptions": 0,
+  "calibration_fit": false,
+  "candidate_games": 11,
+  "coverage_manifest_sha256": "3375c742e2d2b1a41b38cab85f04929b8ab615f710029f41066b60f978a7e7be",
+  "database_sha256": "0e903234109cf8f44f04fcbdde4b5b7b720ba1483b3c1e18c2a29735e742dc0f",
+  "evidence_class": "DEC14_FIXED_RETROSPECTIVE_UNCERTIFIED_OOS",
+  "exact_name_official_joins": 11,
+  "excluded_games": 0,
+  "included_games": 11,
+  "independent_metric_crosschecks": 16,
+  "new_certified_oos_games": 0,
+  "new_retrospective_evaluation_games": 11,
+  "overall": {
+    "models": {
+      "r3": {
+        "margin_bias": -5.723024678848154,
+        "margin_mae": 10.745265534758564,
+        "margin_rmse": 13.748373590311761,
+        "ml_brier": 0.19660347172198753,
+        "ml_logloss": 0.5773534938390398,
+        "total_bias": -7.904803202355794,
+        "total_mae": 14.779929744372549,
+        "total_rmse": 19.24868171308486
+      },
+      "r4": {
+        "margin_bias": -5.400989161637146,
+        "margin_mae": 10.856089237645497,
+        "margin_rmse": 13.871781464948768,
+        "ml_brier": 0.2242075283296835,
+        "ml_logloss": 0.6348978337861374,
+        "total_bias": -7.904803202355794,
+        "total_mae": 14.779929744372549,
+        "total_rmse": 19.24868171308486
+      }
+    },
+    "n": 11,
+    "neutral_controls": {
+      "home_wins": 7,
+      "margin_mae": 12.545454545454545,
+      "margin_rmse": 16.05671765393481,
+      "ml_brier": 0.25,
+      "ml_logloss": 0.6931471805599453
+    },
+    "r3_margin_error_wins_ties_losses": [
+      4,
+      0,
+      7
+    ],
+    "r3_minus_r4": {
+      "margin_bias": -0.32203551721100787,
+      "margin_mae": -0.11082370288693255,
+      "margin_rmse": -0.12340787463700664,
+      "ml_brier": -0.027604056607695965,
+      "ml_logloss": -0.05754433994709762,
+      "total_bias": 0.0,
+      "total_mae": 0.0,
+      "total_rmse": 0.0
+    }
+  },
+  "passed": true,
+  "research_dependency_sha256": {
+    "nba_dec14_outcome_coverage.py": "5aa974eb1cfb394801c753638d7ba0554f490a700facf27c6058af007b1750e3",
+    "nba_november_outcome_coverage.py": "b1d77db81366c88fa0ec1fe2a2bffe4564777079132fdc58ba5616635bffa13c",
+    "nba_november_retrospective.py": "e4870a5fab31dec9fdf582cd93683acc6eee178dcb72575f99ccb9261eb90b8c"
+  },
+  "returns_kelly_actual_cash": "UNAVAILABLE",
+  "source_manifest_sha256": "70b85f6b0c9e09a14acbd08a956bcd1f65eff03a7b5c11f7b1cf2dced2ad7d95",
+  "source_sha256": {
+    "features_r3.csv": "c3ea4222a964084c17491b73d53f9fbadd472eac4104103ba4f67204483c3941",
+    "forecasts.csv": "753e84e3dc691c172debfbe668344f69300ebf90ed0e8640a63803f62f1307cd",
+    "forecasts_r3.csv": "5a641ad60a404c3f9a51a1b18cdf929b11c5fb323def7e59e105b3d4c7b3a032"
+  },
+  "tests": {
+    "analytical_loss_checks": 8,
+    "database_unchanged": true,
+    "independent_metric_checks": 16,
+    "negative_rejections": 15,
+    "repeatability": true
+  },
+  "verified_original_receipts": [
+    {
+      "body_sha256": "5c5ba953bcf67df83c39ccd58d854844c045a874b6b39325a946963b794e65f5",
+      "bytes": 261318,
+      "capture_id": "2606b067631f75002f6d88e934b192c06621f3000236d55c323a1f474e8ecb1f",
+      "collector": "gambling.results.espn/1",
+      "requested_date": "2026-12-14",
+      "retrieved_utc": "2026-12-15T13:00:02.989573+00:00",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214"
+    }
+  ]
+}

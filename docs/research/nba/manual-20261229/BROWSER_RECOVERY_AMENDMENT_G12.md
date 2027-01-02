@@ -1,0 +1,7 @@
+# G12 plan amendment B — independent metadata delta
+
+Recorded 2026-12-29T17:11:21.924Z, America/Chicago, after preparing the recovered ChatGPT sign-in form. The form is identifier-only with an empty email field and alternative providers. No intended account identifier/method is verified; no credential was requested/entered/submitted. Manual sign-in will be handed off once after safe checkpoint/report preparation; the old session/tab is gone.
+
+Advance one independent eligible step while account access is blocked: refresh only the same three approved model-source roots and known latest-backup metadata, following G11's exact bounded method (one200-child page/root, no source bodies/account files/finals). Current time is after11:10Central versus G11 at09:05–09:07; this is a fresh external metadata observation, not an unchanged body/cohort rerun. Baseline16backups/23NBA dates/120captures(117date-named),latestDec28;model70823064bytes modifiedDec28T16:07:09.451Z/providerSHAe116ca07db0cf654c9f01aae53395a608403fdf9d76e374d831eca061badc66f.
+
+If newer metadata appears, record concrete next authentication evidence before any body/unique-final query. Otherwise retain blocked status and scope-limited no-newer finding. No original training or untouched certification from metadata. Preserve all frozen releases, counts/statuses, Page headings/history/39tasks, and manual/scheduled distinction. No refit/promotion or PlanA change.

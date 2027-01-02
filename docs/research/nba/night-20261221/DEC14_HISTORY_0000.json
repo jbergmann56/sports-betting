@@ -1,0 +1,83 @@
+{
+  "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "candidate_games": 11,
+  "control_omitting_frozen_r3_overlay": {
+    "checks": 616,
+    "groups": [
+      {
+        "checks": 308,
+        "max_absolute_difference": 0.0010376623476986424,
+        "model": "r3",
+        "passed": 297
+      },
+      {
+        "checks": 308,
+        "max_absolute_difference": 0.0,
+        "model": "r4",
+        "passed": 308
+      }
+    ],
+    "mismatches": {
+      "r3": {
+        "elo_diff_home": {
+          "failures": 11,
+          "max_absolute_difference": 0.0010376623476986424
+        }
+      },
+      "r4": {}
+    },
+    "passed": 605
+  },
+  "correction_history_rows_changed": 82,
+  "correction_keys_matched": 8909,
+  "correction_master_sha256": "2b9ce96b7f63140468e2e03acecf58dff8080ce553676e4ba0f4e007858e692a",
+  "evidence_class": "DEC14_INDEPENDENT_HISTORY_TO_FEATURE_RECONSTRUCTION",
+  "features_per_pair": 28,
+  "history_first": "2018-10-16",
+  "history_last": "2026-12-13",
+  "history_rows": 10594,
+  "minimum_prior_current_season_games": 23,
+  "model_game_pairs": 22,
+  "new_certified_oos_games": 0,
+  "new_error_return_evaluation_games": 0,
+  "passed": true,
+  "primary_with_frozen_r3_overlay": {
+    "checks": 616,
+    "groups": [
+      {
+        "checks": 308,
+        "max_absolute_difference": 0.0,
+        "model": "r3",
+        "passed": 308
+      },
+      {
+        "checks": 308,
+        "max_absolute_difference": 0.0,
+        "model": "r4",
+        "passed": 308
+      }
+    ],
+    "mismatches": {
+      "r3": {},
+      "r4": {}
+    },
+    "passed": 616
+  },
+  "research_dependency_sha256": {
+    "nba_margin_feature_audit.py": "5ca1ddb3a9ed29f5a9d03a776eeccde2862c38245c65f91c232c42cbe3c28d56",
+    "nba_november_history_features.py": "e10240935681f7b800235ac2a8df14c7d8777a8e304cd08d5c06449269bf7af1",
+    "nba_rolling_feature_audit.py": "539a664ab0b5fa16a0247206e9feda129ccc6f38e3f1a4bda71cfdeb4da303ce"
+  },
+  "source_manifest_sha256": "70b85f6b0c9e09a14acbd08a956bcd1f65eff03a7b5c11f7b1cf2dced2ad7d95",
+  "source_sha256": {
+    "features_r3.csv": "c3ea4222a964084c17491b73d53f9fbadd472eac4104103ba4f67204483c3941",
+    "features_r4.csv": "2ca7d30b014232819aa6c8525f3597360e1b075d52240aa0b31bc711c5667b55",
+    "history.csv": "bbb146f2ac857e4772eebfe0bf496f19d873034cbd78ea0a106e204c616b2ed4"
+  },
+  "tests": {
+    "deterministic_repeat": true,
+    "negative_rejections": 16,
+    "synthetic_analytical_feature_checks": 12
+  },
+  "tolerance": 1e-10
+}

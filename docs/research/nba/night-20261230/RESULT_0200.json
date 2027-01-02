@@ -1,0 +1,104 @@
+{
+  "night": "20261230",
+  "slot": "2026-12-31T02:00:00-06:00",
+  "actual_root_observation": "2026-12-31T01:57:57-06:00",
+  "copy_metadata_observation": "2026-12-31T01:58:17-06:00",
+  "slot_observations_precede_nominal_slot": true,
+  "plan_commit": "89b905b18b29a3e6a6c6965040331d887e217201",
+  "predecessor": "ab42aeb049275c51811592ad50e2dca902f229ab",
+  "root_metadata": [
+    {
+      "root": "Gambling/db_backups",
+      "folders": 15,
+      "date_named": 15,
+      "latest": "db_backup_20261230T215327Z",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/daily/NBA/runs",
+      "folders": 25,
+      "date_named": 25,
+      "latest": "2026-12-30",
+      "cursor": null
+    },
+    {
+      "root": "Gambling/run_archive/captures",
+      "folders": 129,
+      "date_named": 126,
+      "latest": "20261230T215202Z_583790",
+      "cursor": null
+    }
+  ],
+  "listings_complete": true,
+  "run": "NBA_LIVE_20261229T130617Z_2026-12-29",
+  "source_path": "Gambling/run_archive/daily/NBA/runs/2026-12-29/20261229T130617Z/slates/2026-12-29",
+  "expected_source": "RESULT_0000.json at8fbb724437ab1536c38b42d211d3b72c4c24c6b3; snapshot SHAea07be6a7256e109842d756dfa8c3d560c5edae1f238de93bf788d0fc46ab36c",
+  "script_commit": "8e0815821db13584e7f11d7468cd654b8ef05df2",
+  "exact_github_source": true,
+  "comparison": {
+    "admissions": 0,
+    "certified_untouched": 0,
+    "copies": {
+      "forecasts.csv": {
+        "bytes": 12531,
+        "provider_pin_match": true,
+        "registered_pin_match": true,
+        "sha256": "0e747cacde6a39eab04fddba571759059c02d274c858697af9576e95a200e5ad"
+      },
+      "forecasts_r3.csv": {
+        "bytes": 12134,
+        "provider_pin_match": true,
+        "registered_pin_match": true,
+        "sha256": "cb37084823a84f3c3ae4552dcedd11999db20d7d5f37580e47558ca677b394ff"
+      },
+      "run_archive.json": {
+        "bytes": 7344,
+        "provider_pin_match": true,
+        "registered_pin_match": true,
+        "sha256": "44f5617165221838651dc4af573b95d7397b562ac7047b14d6aaa33a27f6a0ca"
+      }
+    },
+    "forecast_values_parsed": 0,
+    "graded_games": 0,
+    "limitation": "Byte equivalence only; provider modification times are recorded metadata, not independent pregame archival authenticity or training exclusion.",
+    "original_copies_matched": 3,
+    "original_copy_bytes": 32009
+  },
+  "controls": {
+    "fictional": true,
+    "groups_passed": 5,
+    "negative_controls": 4
+  },
+  "provider_modified_utc": {
+    "forecasts.csv": "2026-12-29T13:06:24.384Z",
+    "forecasts_r3.csv": "2026-12-29T13:06:30.621Z",
+    "run_archive.json": "2026-12-29T13:06:38.849Z"
+  },
+  "snapshot_not_needed_or_reacquired": true,
+  "old_source_reconstruction_replayed": false,
+  "scope_limits": [
+    "One first recorded Dec29 run only, not all original copies or earliest capture universe.",
+    "Pin equality proves byte equivalence, not independent archival time, original fitting/training exclusion, provider contracts or full source PASS.",
+    "Model values/Result columns not parsed; no outcome/account/context body or final queries."
+  ],
+  "population": {
+    "historical_separate": 2632,
+    "retrospective_unique": 158,
+    "retrospective_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "new_admissions": 0,
+    "new_grades": 0,
+    "untouched": 0
+  },
+  "formal_status": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  },
+  "decision": "Original-copy equivalence advanced for3first-run artifacts. No new model validation, game credit, untouched certification or promotion.",
+  "next": "Inspect exact first-run capture/provider bodies and receipt metadata against contracts, event identities, snapshot/start clocks and pinned snapshot receipt projection; authenticate historical feature availability/full capture earliest ordering. Preserve early Dec30 missing capture/history issues without later fallback; derive current verifier pins before flow, bind/fixed metadata/private eligible pre-outcome lock before unique finals, never backdate."
+}

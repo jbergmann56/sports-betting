@@ -1,0 +1,51 @@
+{
+  "classification": "NAMED_ORIGINAL_CHAT_BROWSER_ACCESS_G05",
+  "observed_at_utc": "2026-12-29T13:15:40.807Z",
+  "observed_central": "12/29/2026, 07:15:40",
+  "plan_commit": "c74fb97afb8ef1c10b3b2c344e2b05a2bc1757c4",
+  "requested_sources": [
+    "Gambling project / NBA Model",
+    "Gambling project / NBA Data Clean"
+  ],
+  "browser_observation": {
+    "URL": "https://chatgpt.com/",
+    "signed_in": false,
+    "visible_state": "Log in or sign up dialog;email/provider/account method not selected",
+    "private_project_or_chat_visible": false,
+    "credentials_entered": false,
+    "sign_in_submitted": false,
+    "new_account_created": false,
+    "robot_or_security_block_claimed": false
+  },
+  "access_result": "AUTHENTICATION_REQUIRED",
+  "named_chats_inspected": 0,
+  "new_original_execution_records_recovered": 0,
+  "absence_claim": false,
+  "private_chat_content_read": false,
+  "chat_messages_sent": 0,
+  "manual_handoff": "SIGN_IN_PAGE_PREPARED;USER_CONTROL_REQUEST_AFTER_REPORT_SYNC",
+  "unblock": "User signs in to the existing ChatGPT account containing the Gambling project in the prepared cloud browser.",
+  "new_model_evaluations": 0,
+  "new_final_queries": 0,
+  "new_game_credit": 0,
+  "source_inventory_refreshed": false,
+  "last_model_source_check_central": "2026-12-29 07:06:32/07:07:44 America/Chicago",
+  "actual_populations": {
+    "retrospective_captures_unpooled": [
+      65,
+      89,
+      4
+    ],
+    "unique_retrospective_captures": 158,
+    "historical_pairs_separate": 2632,
+    "certified_untouched": 0
+  },
+  "executor_status": "RECOVERED",
+  "exact_byte_repeat_status": "VERIFIED",
+  "formal_statuses": {
+    "complete": 0,
+    "in_progress": 1,
+    "partial": 7,
+    "pending": 31
+  }
+}

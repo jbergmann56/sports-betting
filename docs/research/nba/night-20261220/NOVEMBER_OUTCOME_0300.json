@@ -1,0 +1,191 @@
+{
+  "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "candidate_dates": {
+    "2026-11-22": 7,
+    "2026-11-23": 10
+  },
+  "candidate_games": 17,
+  "candidate_manifest": [
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "0363d005d18f87738159d04f23dd1df7307cb15c3d3aba515e0eff40b88e5b6c",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-22",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "0925a41242faed9cd2a69cb245a3156f7aa315e213f92ebf8c6b0378813bd84b",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "1e77d3e43f94e8d9b45de1d19e31cfe9cac8532dd2cf57232c5361bd1f3fdc81",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "41d8554d5cd2919047ba1405c43616a862fbd828be36f67f2b5fcd29eb0e2369",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "44947f286014577212ad205f61e799dad06737302e9ba51dfd8c6a87b62036ff",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "52579a5022d353c1f64cad5bc73c354cf129c4c52bc7f867526b7b176d04cb6d",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "60d522b6303c0fe8086884c824d8ad5174b53a2a2aed09c1dd838ac322cd12b2",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": false,
+      "official_status": "missing",
+      "opaque_game_sha256": "771a434e26fcb2d0967e8765bf626cdc3ca3c612b7367c2d709e89f465fd47e6",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-22",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "7cee9fbcf349045eaef82678f77dccc642961b054019c966850b6c8ff3c2a1f8",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "905accf086880d9f38ba6588865f1bbc610e9d9f48306a98c93aa714f8d6c684",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-22",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "90b4bb96bbce7e9764c94e87b91385487d6764c04fb1132cdb727848c34313fa",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-22",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "adaa73c8a4f4589bf5782ad67532b0d2689f14d260f5b6afcdf6df788c4ddfd2",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "b1e358ca61d4a7c892bcfddffe34ae0ee71d83dd5ff35057d85ade8929c33ad2",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-22",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "c1b9866276c269b9ff4e40420e2f3e5db5f8a9cedb6dd34b0fea9792e159924d",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-23",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "c4afae853770ba8aa74542a1acd6f0befe6dd3a9f38cee1ad045d31e2595348b",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-22",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "e89bb4d0dbe1182692f30916d7e4683f40cfb3b4f852b1346f08dbb967b3920d",
+      "receipt_reconciliation_issues": []
+    },
+    {
+      "date": "2026-11-22",
+      "eligible_for_retrospective_outcome_join": true,
+      "official_status": "official_final_valid",
+      "opaque_game_sha256": "e9d6766df0bb8674b9d57590b17217327ac87452c9697caf424bb9c95c921825",
+      "receipt_reconciliation_issues": []
+    }
+  ],
+  "database_sha256": "15c4ef5a8140896148eeddf22aa146b50d8799dbe834639fed63e806e2c7568d",
+  "eligible_result_joins": 16,
+  "evidence_class": "OFFICIAL_FINAL_AND_ORIGINAL_RECEIPT_COVERAGE_ONLY",
+  "new_certified_oos_games": 0,
+  "new_error_return_evaluation_games": 0,
+  "official_status_counts": {
+    "missing": 1,
+    "official_final_valid": 16
+  },
+  "outcome_observed_max": "2026-11-28T04:34:34.332768+00:00",
+  "outcome_observed_min": "2026-11-28T04:34:34.096724+00:00",
+  "passed": false,
+  "prediction_source_pins": {
+    "platform/live_platform/runs/0507e090db46448dbee606da/PREDICTIONS.csv": "645c8b00f965857082e16634748cf18a85ce9b0dd9512a248037ca470358ba12",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/PREDICTIONS.csv": "c268a8a40bb747650e79cdb17978f1e37c9523fdc2cc91953efa92b67c8732f4"
+  },
+  "receipt_issue_counts": {},
+  "selection_manifest_sha256": "ee76fffe3d58fb9e5f259fe77a26e869c2cc2803361cdb1dd96c45daf6332846",
+  "tests": {
+    "altered_input_rejections": 2,
+    "altered_raw_receipt_rejected": true,
+    "database_unchanged": true,
+    "positive_classifier_checks": 1,
+    "reason_classifier_checks": 7,
+    "repeatability": true
+  },
+  "unadmitted_identity_exception_diagnostics": [
+    {
+      "admitted_by_current_exact_name_rule": false,
+      "date": "2026-11-23",
+      "official_away_label": "LA Clippers",
+      "official_home_label": "Houston Rockets",
+      "opaque_game_sha256": "771a434e26fcb2d0967e8765bf626cdc3ca3c612b7367c2d709e89f465fd47e6",
+      "prediction_away_label": "Los Angeles Clippers",
+      "prediction_home_label": "Houston Rockets",
+      "proposed_espn_event_id": "401910043",
+      "provider_away_id": "12",
+      "provider_home_id": "10",
+      "raw_event_provider_identity_verified": true,
+      "unique_same_date_opponent_candidate": true
+    }
+  ],
+  "verified_original_receipts": [
+    {
+      "body_sha256": "dd1bf61f10c5e44756bbd00bb449f7e22cdd70070e3d9d49c3b3d1ccd2812b9e",
+      "bytes": 167194,
+      "capture_id": "643fcb3847b6d154001ae961cb719053fb28043eecfc268a6731adce83aaa7f7",
+      "collector": "gambling.results.espn/1",
+      "requested_date": "2026-11-22",
+      "retrieved_utc": "2026-11-28T04:34:34.096724+00:00",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261122"
+    },
+    {
+      "body_sha256": "3843296837ecb602a85d15032647ef609d39d13fbe2aca6d1c4e7a5349f3e7e1",
+      "bytes": 239077,
+      "capture_id": "9f090d714e077700328daf845b68f6d80be51db4d871bb0acf79e6f7227e4753",
+      "collector": "gambling.results.espn/1",
+      "requested_date": "2026-11-23",
+      "retrieved_utc": "2026-11-28T04:34:34.332768+00:00",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261123"
+    }
+  ]
+}

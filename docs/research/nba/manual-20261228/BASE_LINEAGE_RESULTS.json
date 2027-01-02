@@ -1,0 +1,181 @@
+{
+  "night": "20261228",
+  "run_kind": "MANUAL_GOAL_CONTINUATION_AFTER_2AM",
+  "latest_verified_scheduled_slot": "2026-12-29T01:00:00-06:00",
+  "scheduled_2AM": "UNVERIFIED",
+  "new_target_source_metadata_refresh": false,
+  "last_target_source_metadata_refresh": "after 2026-12-29T02:02:32-06:00",
+  "actual_lineage": {
+    "base_descriptor": {
+      "blob_sha": "cd90e3464ee8403f9eb35ffbfd9ea44decd87551",
+      "bytes": 1615763,
+      "commit": "39a8f89f2b7d33ab10f39145db87638083c866cd",
+      "path": "legacy_models/nba_r4/data/history.csv",
+      "recorded_commit_utc": "2026-11-12T22:07:32Z",
+      "repository": "jbergmann56/sports-betting",
+      "sha256": "a603842931998dfcbbfad3dd22bf9705de6f2770a14a8158ef1b29c190dbf607"
+    },
+    "evidence_class": "RETROSPECTIVE_FROZEN_INPUT_LINEAGE_NOT_MODEL_VALIDATION",
+    "history_bytes": 1718655,
+    "history_path": "inputs/nba_history_through_2026-12-16.csv",
+    "history_sha256": "6142d46b3330aea92e23794d8a15277ca4031d30c105cbbd83b540550328fa61",
+    "limitation": "Git descriptor provenance is independently retrieved outside this function;recorded commit/source clocks do not attest original fit membership or independent wall time. Exact base equality does not independently reauthenticate original official scores.",
+    "protocol": "NBA_FROZEN_BASE_LINEAGE_V1",
+    "recorded_history_registration_utc": "2026-12-17T18:23:03.889236+00:00",
+    "recorded_input_cutoff_first": "2026-12-17T18:22:26+00:00",
+    "recorded_input_cutoff_last": "2026-12-17T18:22:26+00:00",
+    "result": {
+      "ESPN_rows_not_source_reaudited": 226,
+      "base_first": "2018-10-16",
+      "base_last": "2026-10-29",
+      "base_rows": 10295,
+      "base_source_labels": {
+        "2025_26_REGULAR_EXTENSION": 1230,
+        "2026_27_OPENING_RESULTS": 28,
+        "2026_POSTSEASON_RECOVERED": 85,
+        "BASKETBALL_REFERENCE_FINAL_2026_10_26": 13,
+        "BASKETBALL_REFERENCE_URL": 3,
+        "FINAL_SCORE_PUBLIC_VERIFIED_2026_10_26": 15,
+        "FROZEN_V27_MASTER": 8909,
+        "REALGM_AND_BASKETBALL_REFERENCE_OCT28": 12
+      },
+      "candidate_model_input_fields": 72758,
+      "certified_untouched": 0,
+      "compared_model_input_fields": 72065,
+      "differing_columns": {
+        "away_score": 8909,
+        "home_score": 8909
+      },
+      "model_games_evaluated": 0,
+      "non_ESPN_exact_matches": 1386,
+      "non_ESPN_missing_keys": 99,
+      "non_ESPN_nonexact_rows": 9008,
+      "non_ESPN_rows": 10394,
+      "non_ESPN_semantic_matches": 10295,
+      "source_groups": {
+        "2025_26_REGULAR_EXTENSION": {
+          "exact_matches": 1230,
+          "missing_keys": 0,
+          "rows": 1230,
+          "semantic_matches": 1230
+        },
+        "2026-11-11_CROSS_VERIFIED_KP_SPORTS_AND_WHYNBA": {
+          "exact_matches": 0,
+          "missing_keys": 10,
+          "rows": 10,
+          "semantic_matches": 0
+        },
+        "2026_27_OPENING_RESULTS": {
+          "exact_matches": 28,
+          "missing_keys": 0,
+          "rows": 28,
+          "semantic_matches": 28
+        },
+        "2026_POSTSEASON_RECOVERED": {
+          "exact_matches": 85,
+          "missing_keys": 0,
+          "rows": 85,
+          "semantic_matches": 85
+        },
+        "ARCHIVED_ESPN_20261110_FINALS": {
+          "exact_matches": 0,
+          "missing_keys": 6,
+          "rows": 6,
+          "semantic_matches": 0
+        },
+        "BASKETBALL_REFERENCE_FINAL_2026_10_26": {
+          "exact_matches": 13,
+          "missing_keys": 0,
+          "rows": 13,
+          "semantic_matches": 13
+        },
+        "BASKETBALL_REFERENCE_URL": {
+          "exact_matches": 3,
+          "missing_keys": 0,
+          "rows": 3,
+          "semantic_matches": 3
+        },
+        "ESPN_GAME_URL": {
+          "exact_matches": 0,
+          "missing_keys": 52,
+          "rows": 52,
+          "semantic_matches": 0
+        },
+        "FINAL_SCORE_PUBLIC_VERIFIED_2026_10_26": {
+          "exact_matches": 15,
+          "missing_keys": 0,
+          "rows": 15,
+          "semantic_matches": 15
+        },
+        "FROZEN_NOV11_SCRIPT_MANUAL_FINALS": {
+          "exact_matches": 0,
+          "missing_keys": 31,
+          "rows": 31,
+          "semantic_matches": 0
+        },
+        "FROZEN_V27_MASTER": {
+          "exact_matches": 0,
+          "missing_keys": 0,
+          "rows": 8909,
+          "semantic_matches": 8909
+        },
+        "REALGM_AND_BASKETBALL_REFERENCE_OCT28": {
+          "exact_matches": 12,
+          "missing_keys": 0,
+          "rows": 12,
+          "semantic_matches": 12
+        }
+      },
+      "status": "PARTIAL_OR_UNMATCHED",
+      "uncovered_first": "2026-10-30",
+      "uncovered_last": "2026-11-11",
+      "used_first": "2018-10-16",
+      "used_last": "2026-12-16",
+      "used_rows": 10620,
+      "used_source_labels": {
+        "2025_26_REGULAR_EXTENSION": 1230,
+        "2026-11-11_CROSS_VERIFIED_KP_SPORTS_AND_WHYNBA": 10,
+        "2026_27_OPENING_RESULTS": 28,
+        "2026_POSTSEASON_RECOVERED": 85,
+        "ARCHIVED_ESPN_20261110_FINALS": 6,
+        "BASKETBALL_REFERENCE_FINAL_2026_10_26": 13,
+        "BASKETBALL_REFERENCE_URL": 3,
+        "ESPN_GAME_URL": 52,
+        "ESPN_SCOREBOARD": 226,
+        "FINAL_SCORE_PUBLIC_VERIFIED_2026_10_26": 15,
+        "FROZEN_NOV11_SCRIPT_MANUAL_FINALS": 31,
+        "FROZEN_V27_MASTER": 8909,
+        "REALGM_AND_BASKETBALL_REFERENCE_OCT28": 12
+      }
+    },
+    "retrospective_slate_date": "2026-12-17",
+    "snapshot_sha256": "cc5c0384e97f20b293f0605986ec1574f509c1830a4845d107215337165a2056",
+    "source_metadata_provenance": "NBA live run NBA_LIVE_20261217T182236Z_2026-12-17: inputs/nba_history_through_2026-12-16.csv",
+    "source_run_references": 1
+  },
+  "synthetic_tests": {
+    "certified_untouched": 0,
+    "check_groups_passed": 32,
+    "model_games_evaluated": 0,
+    "synthetic_base_rows": 1
+  },
+  "saved_source_repeat": {
+    "github_source_repeat": "PASS",
+    "modules": 7,
+    "synthetic_groups": 32,
+    "actual_lineage_counts_match": true,
+    "new_model_games_evaluated": 0,
+    "target_game_results": 0
+  },
+  "executor_interruption": "Transport disconnected after verified saved-source repeat;subsequent date probe failed before report persistence.No later computation/source check claimed.",
+  "new_real_model_reports": 0,
+  "new_actual_admissions": 0,
+  "new_actual_game_evaluations": 0,
+  "target_results_read": 0,
+  "current_actual_cohorts": {
+    "historical_pairs": 2632,
+    "graded_retrospective_captures": 154,
+    "pending_Dec28_finals": 4,
+    "certified_untouched_pairs": 0
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "archive_sha256": "52ed64a11d1befbe8d85f662bac5581edc2cccde8e02dfa2c6e027fe97f76e65",
+  "candidate_manifest": [
+    {
+      "away_prior_games": 15,
+      "candidate_sha256": "074c9b0fc2e3ef54410461076e0748531e35cfe4247c564239dc0a66853a1ee7",
+      "date": "2026-11-22",
+      "home_prior_games": 17,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 17,
+      "candidate_sha256": "27ecd44c36886a74017b0a0202da63805b10c920074e73c97fbf6624d4e4d7ea",
+      "date": "2026-11-23",
+      "home_prior_games": 16,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 16,
+      "candidate_sha256": "320e3b09889f14d3294c1f408f3061357107d0bf30725fabb28c14e275aa0f56",
+      "date": "2026-11-22",
+      "home_prior_games": 16,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 17,
+      "candidate_sha256": "3bb2a3b6f2cc47e4b568eaee2dfec6bf3b8aeb2203269d5738bf1bdc7f2b6c50",
+      "date": "2026-11-23",
+      "home_prior_games": 16,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 17,
+      "candidate_sha256": "50bf0f61b3aa03eada8eefc2b905716ee4ab15d2fee4551ea9fbc3185a894548",
+      "date": "2026-11-23",
+      "home_prior_games": 15,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 17,
+      "candidate_sha256": "54ec133eace96451723dd6e07b768b527afcc9bcc4b827c5d802d95924cb5960",
+      "date": "2026-11-23",
+      "home_prior_games": 17,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 14,
+      "candidate_sha256": "6973facfc9459f95b16b53958993aad751a2351f16a655c85ad21c5e1dcda0bb",
+      "date": "2026-11-22",
+      "home_prior_games": 15,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 16,
+      "candidate_sha256": "72a0f6411ba20a8b5d1dced433b05d219edb31f803a4f2dbb8b57da7505101ad",
+      "date": "2026-11-22",
+      "home_prior_games": 15,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 15,
+      "candidate_sha256": "7a5ecc68e5639e954d210359c425562bc008546f9e80445f7153fd0ef2eacc20",
+      "date": "2026-11-23",
+      "home_prior_games": 17,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 16,
+      "candidate_sha256": "83d0e3f6bf268166e3c7a91438fb6e943eeb2dcb9cd40dc309c38e3606e3823d",
+      "date": "2026-11-22",
+      "home_prior_games": 16,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 15,
+      "candidate_sha256": "a7b218cf2c355825e39e1e6171ab76cbe88c8467b504ca585a05f5d5fdcec7c0",
+      "date": "2026-11-22",
+      "home_prior_games": 16,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 17,
+      "candidate_sha256": "c0a48292fe7d647756a522f9d14496bf2d4fbaf318fd6020ab9013b7f65244b3",
+      "date": "2026-11-23",
+      "home_prior_games": 16,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 15,
+      "candidate_sha256": "c1f8b5f85f3890389ea6ff943d2c21de6d9629c8294c776fca94735d64d77636",
+      "date": "2026-11-23",
+      "home_prior_games": 17,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 18,
+      "candidate_sha256": "d756ce6e79629c17a9cd0e0934b69eed6a8ee74b521ea9f429937c307327d15e",
+      "date": "2026-11-23",
+      "home_prior_games": 17,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 15,
+      "candidate_sha256": "eb1c45996309f0a79b1d1b0d7e9849a487a0eb7c711bfd4b7cfd6c16198a2bf7",
+      "date": "2026-11-23",
+      "home_prior_games": 18,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 16,
+      "candidate_sha256": "f699765858105ffd9fa08bd86f15abcf5748be85e92bc0466f2f83ed951cbee9",
+      "date": "2026-11-23",
+      "home_prior_games": 17,
+      "represented_season": "2026/2027"
+    },
+    {
+      "away_prior_games": 16,
+      "candidate_sha256": "fab67dba6c3651b9d8d6271cf8d01252366e15542dd62759b9f80d0b8a5a851e",
+      "date": "2026-11-22",
+      "home_prior_games": 17,
+      "represented_season": "2026/2027"
+    }
+  ],
+  "evidence_class": "RETAINED_FORECAST_EARLY_SEASON_COVERAGE_INVENTORY",
+  "forecast_date_counts": {
+    "2026-11-22": 7,
+    "2026-11-23": 10
+  },
+  "mirror_runs": 1,
+  "mirrored_game_captures": 10,
+  "new_certified_oos_games": 0,
+  "new_evaluation_games": 0,
+  "passed": true,
+  "primary_game_captures": 36,
+  "primary_prediction_rows": 443,
+  "primary_repeated_game_captures": 19,
+  "primary_runs": 5,
+  "run_inventory": [
+    {
+      "coverage": {
+        "games": 7,
+        "maximum_prior_games": 17,
+        "minimum_prior_games": 14,
+        "pair_bins": {
+          "both_at_least_ten": 7,
+          "both_zero": 0,
+          "either_under_ten": 0,
+          "either_zero": 0
+        },
+        "team_bins": {
+          "eleven_plus": 14,
+          "exactly_ten": 0,
+          "one_to_nine": 0,
+          "zero": 0
+        },
+        "team_observations": 14,
+        "team_prior_game_counts": {
+          "14": 1,
+          "15": 4,
+          "16": 7,
+          "17": 2
+        }
+      },
+      "folder": "platform/live_platform/runs/0507e090db46448dbee606da",
+      "forecast_dates": [
+        "2026-11-22"
+      ],
+      "history_first": "2018-10-16",
+      "history_last": "2026-11-21",
+      "history_rows": 10466,
+      "is_mirror": false,
+      "physical_games": 7,
+      "prediction_rows": 86,
+      "represented_seasons": [
+        "2026/2027"
+      ]
+    },
+    {
+      "coverage": {
+        "games": 7,
+        "maximum_prior_games": 17,
+        "minimum_prior_games": 14,
+        "pair_bins": {
+          "both_at_least_ten": 7,
+          "both_zero": 0,
+          "either_under_ten": 0,
+          "either_zero": 0
+        },
+        "team_bins": {
+          "eleven_plus": 14,
+          "exactly_ten": 0,
+          "one_to_nine": 0,
+          "zero": 0
+        },
+        "team_observations": 14,
+        "team_prior_game_counts": {
+          "14": 1,
+          "15": 4,
+          "16": 7,
+          "17": 2
+        }
+      },
+      "folder": "platform/live_platform/runs/2c672c43826fa7e50390ad82",
+      "forecast_dates": [
+        "2026-11-22"
+      ],
+      "history_first": "2018-10-16",
+      "history_last": "2026-11-21",
+      "history_rows": 10466,
+      "is_mirror": false,
+      "physical_games": 7,
+      "prediction_rows": 87,
+      "represented_seasons": [
+        "2026/2027"
+      ]
+    },
+    {
+      "coverage": {
+        "games": 5,
+        "maximum_prior_games": 17,
+        "minimum_prior_games": 14,
+        "pair_bins": {
+          "both_at_least_ten": 5,
+          "both_zero": 0,
+          "either_under_ten": 0,
+          "either_zero": 0
+        },
+        "team_bins": {
+          "eleven_plus": 10,
+          "exactly_ten": 0,
+          "one_to_nine": 0,
+          "zero": 0
+        },
+        "team_observations": 10,
+        "team_prior_game_counts": {
+          "14": 1,
+          "15": 2,
+          "16": 5,
+          "17": 2
+        }
+      },
+      "folder": "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2",
+      "forecast_dates": [
+        "2026-11-22"
+      ],
+      "history_first": "2018-10-16",
+      "history_last": "2026-11-21",
+      "history_rows": 10466,
+      "is_mirror": false,
+      "physical_games": 5,
+      "prediction_rows": 61,
+      "represented_seasons": [
+        "2026/2027"
+      ]
+    },
+    {
+      "coverage": {
+        "games": 7,
+        "maximum_prior_games": 17,
+        "minimum_prior_games": 14,
+        "pair_bins": {
+          "both_at_least_ten": 7,
+          "both_zero": 0,
+          "either_under_ten": 0,
+          "either_zero": 0
+        },
+        "team_bins": {
+          "eleven_plus": 14,
+          "exactly_ten": 0,
+          "one_to_nine": 0,
+          "zero": 0
+        },
+        "team_observations": 14,
+        "team_prior_game_counts": {
+          "14": 1,
+          "15": 4,
+          "16": 7,
+          "17": 2
+        }
+      },
+      "folder": "platform/live_platform/runs/7f8f7630258e0bca2f842b72",
+      "forecast_dates": [
+        "2026-11-22"
+      ],
+      "history_first": "2018-10-16",
+      "history_last": "2026-11-21",
+      "history_rows": 10466,
+      "is_mirror": false,
+      "physical_games": 7,
+      "prediction_rows": 87,
+      "represented_seasons": [
+        "2026/2027"
+      ]
+    },
+    {
+      "coverage": {
+        "games": 10,
+        "maximum_prior_games": 18,
+        "minimum_prior_games": 15,
+        "pair_bins": {
+          "both_at_least_ten": 10,
+          "both_zero": 0,
+          "either_under_ten": 0,
+          "either_zero": 0
+        },
+        "team_bins": {
+          "eleven_plus": 20,
+          "exactly_ten": 0,
+          "one_to_nine": 0,
+          "zero": 0
+        },
+        "team_observations": 20,
+        "team_prior_game_counts": {
+          "15": 4,
+          "16": 4,
+          "17": 10,
+          "18": 2
+        }
+      },
+      "folder": "platform/live_platform/runs/e50793d0f367aaaebc88a28c",
+      "forecast_dates": [
+        "2026-11-23"
+      ],
+      "history_first": "2018-10-16",
+      "history_last": "2026-11-22",
+      "history_rows": 10473,
+      "is_mirror": false,
+      "physical_games": 10,
+      "prediction_rows": 122,
+      "represented_seasons": [
+        "2026/2027"
+      ]
+    },
+    {
+      "coverage": {
+        "games": 10,
+        "maximum_prior_games": 18,
+        "minimum_prior_games": 15,
+        "pair_bins": {
+          "both_at_least_ten": 10,
+          "both_zero": 0,
+          "either_under_ten": 0,
+          "either_zero": 0
+        },
+        "team_bins": {
+          "eleven_plus": 20,
+          "exactly_ten": 0,
+          "one_to_nine": 0,
+          "zero": 0
+        },
+        "team_observations": 20,
+        "team_prior_game_counts": {
+          "15": 4,
+          "16": 4,
+          "17": 10,
+          "18": 2
+        }
+      },
+      "folder": "platform/FROZEN_NATIVE_CAPTURE",
+      "forecast_dates": [
+        "2026-11-23"
+      ],
+      "history_first": "2018-10-16",
+      "history_last": "2026-11-22",
+      "history_rows": 10473,
+      "is_mirror": true,
+      "physical_games": 10,
+      "prediction_rows": 122,
+      "represented_seasons": [
+        "2026/2027"
+      ]
+    }
+  ],
+  "scope_limitation": "Only pinned retained archive; represented history season, no new season-reset rule or global absence claim",
+  "source_sha256": {
+    "platform/FROZEN_NATIVE_CAPTURE/HISTORY_ASOF.csv": "3c3837883d2bbc25564aba3acbe68cfae7f0b0fa6e99a82cb11585f15fa10781",
+    "platform/FROZEN_NATIVE_CAPTURE/PREDICTIONS.csv": "c268a8a40bb747650e79cdb17978f1e37c9523fdc2cc91953efa92b67c8732f4",
+    "platform/live_platform/runs/0507e090db46448dbee606da/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/0507e090db46448dbee606da/PREDICTIONS.csv": "645c8b00f965857082e16634748cf18a85ce9b0dd9512a248037ca470358ba12",
+    "platform/live_platform/runs/2c672c43826fa7e50390ad82/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/2c672c43826fa7e50390ad82/PREDICTIONS.csv": "87904eb6a133ce2275f3f99d0ffe959c15ba8bdf64a29015890887e6a43561bf",
+    "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/4e93ba51cc63cc58e60e35d2/PREDICTIONS.csv": "bb2913e6596358c2c84804b982fa927def8d72c3924af0bd498a1f37327eed71",
+    "platform/live_platform/runs/7f8f7630258e0bca2f842b72/HISTORY_ASOF.csv": "0c5b835a89fe104aef3271e366863f11d96c01ec790487809ff838997d3f443e",
+    "platform/live_platform/runs/7f8f7630258e0bca2f842b72/PREDICTIONS.csv": "7514ab0af46a5999fb9e2fd38f689f5437776f659d428050ee42c54565d9f633",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/HISTORY_ASOF.csv": "3c3837883d2bbc25564aba3acbe68cfae7f0b0fa6e99a82cb11585f15fa10781",
+    "platform/live_platform/runs/e50793d0f367aaaebc88a28c/PREDICTIONS.csv": "c268a8a40bb747650e79cdb17978f1e37c9523fdc2cc91953efa92b67c8732f4"
+  },
+  "tests": {
+    "analytical_count_and_bin_checks": 4,
+    "negative_rejections": 6,
+    "repeatability": true
+  },
+  "training_reference_rows_used_as_forecasts": 0,
+  "unique_coverage": {
+    "games": 17,
+    "maximum_prior_games": 18,
+    "minimum_prior_games": 14,
+    "pair_bins": {
+      "both_at_least_ten": 17,
+      "both_zero": 0,
+      "either_under_ten": 0,
+      "either_zero": 0
+    },
+    "team_bins": {
+      "eleven_plus": 34,
+      "exactly_ten": 0,
+      "one_to_nine": 0,
+      "zero": 0
+    },
+    "team_observations": 34,
+    "team_prior_game_counts": {
+      "14": 1,
+      "15": 8,
+      "16": 11,
+      "17": 12,
+      "18": 2
+    }
+  },
+  "unique_physical_games": 17
+}
