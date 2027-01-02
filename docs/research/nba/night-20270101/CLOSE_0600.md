@@ -75,7 +75,7 @@ Historical/reconstructed and retrospective diagnostics do not certify untouched 
 |N01-02|Original execution/fit/selection/nested/localbytes/freezechronology OPEN|
 |N01-03|Sourceprep advanced;independentmetadata BLOCKED at season compatibility;noadmission|
 |N01-04|Bounded iterations/diagnostic complete;5AMcomparison and plannedcontrols failed/notrun;not a scientificpass|
-|N01-05|Nine-slot ledger/close recorded;Page save/readback pending initialclose;finaldelivery inprogress|
+|N01-05|Nine-slot ledger/close recorded;Page save/readback verified;finaldelivery inprogress|
 
 All39statuses **0complete/1inprogress/7partial/31pending**:MOD-01inprogress;MOD-02–05/MOD-07–08/FEAT-01partial;MOD-06/MOD-09/FEAT-02–11/EXT-01–10/SIZE-01–09pending.REC-01technicalcomplete≠MOD-06complete.
 
@@ -88,3 +88,7 @@ Allwritesdocs/research/scripts/research/draftPR60unmerged/privateoutsideGit/froz
 ## Overnight summary
 
 Night20270101 closes9/9verifiedresearchcheckpoints,zero missingresearchslots;5AMplannedcomparisonFAILEDwithverifieddiagnostic,notretroactivepass. Mostimportantfinding:researchcalendar/historyseasoncompatibility blocksindependentmetadata for164/10721oldrows;closingstaticsourceslocalize declared-labelvscalendar routing. Receipt/originalcopy/source/featurepreparationadvanced;newmodelvalidationmetrics/admissions/grades/untouched/cash/formalcompletionsallzero. CarriedR3−R4marginMAE−0.249760/−0.152816 historical,−0.05683N89/−1.015774N4unchanged;N89intervalspanszero. Originalexecution/availability/seasoncompatibility/fullprospectivegatescarryforward. Older20261228 2AMgap remains. Next source-backedseasonpolicyreview beforemetadataretry;newJan1qualification independent. No refit/promotion/PlanAchange.
+
+
+Closing ledger: https://github.com/jbergmann56/sports-betting/blob/32a7502c38d35fac4eccd3cc90f0bf406de4f5da/docs/research/nba/night-20270101/CLOSE_INDEX.json
+Page saved/readback186blocks/all39rows/all178protected originalblocks/bothheadings/latest6AM/Lastcompletednight20270101nineofnine/useredits/manualnotes/older20261228 2AMgap preserved. Onecloseentry;no manualchangesobserved. https://chatgpt.com/space/page_ce91f1a00c408191a83dc87ab29c9f25
