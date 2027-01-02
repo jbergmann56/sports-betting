@@ -783,8 +783,15 @@ def cmd_nfl_schedule(args, paths: Paths) -> int:
     from .models.nfl.live import NFLVERSE_GAMES_URL, read_games
     dest = paths.data_dir / "nfl" / "nflverse_games.csv"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(NFLVERSE_GAMES_URL, timeout=60) as resp:  # noqa: S310 - fixed https host
-        body = resp.read()
+    try:
+        with urllib.request.urlopen(NFLVERSE_GAMES_URL, timeout=60) as resp:  # noqa: S310 - fixed https host
+            body = resp.read()
+    except (OSError, ValueError) as exc:   # URLError, SSL, timeouts: keep the current copy; `morning NFL` carries on
+        kept = (datetime.fromtimestamp(dest.stat().st_mtime, timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+                if dest.exists() else "none")
+        print(f"NOT REFRESHED: nflverse games.csv download failed ({type(exc).__name__}: {exc}); "
+              f"keeping the current copy (written {kept})")
+        return EXIT_CHECK_FAILED
     tmp = dest.with_suffix(".download")
     tmp.write_bytes(body)
     read_games(tmp)  # refuse anything that is not an nflverse games.csv

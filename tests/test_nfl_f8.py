@@ -47,6 +47,21 @@ class MorningNfl(unittest.TestCase):
         self.assertEqual((rc, [x[0] for x in calls]), (3, ["nfl-schedule", "fetch"]))
 
 
+class ScheduleDownloadFailure(unittest.TestCase):
+    """2026-12-30 and 2027-01-02: a timeout / SSL error on the download raised and stopped the whole board."""
+    def test_network_error_returns_nonzero_and_keeps_copy(self):
+        import urllib.error
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d) / "nfl" / "nflverse_games.csv"
+            dest.parent.mkdir()
+            dest.write_text("kept")
+            paths = SimpleNamespace(data_dir=Path(d))
+            for exc in (urllib.error.URLError("CERTIFICATE_VERIFY_FAILED"), TimeoutError("read timed out")):
+                with mock.patch("urllib.request.urlopen", side_effect=exc):
+                    self.assertEqual(cli.cmd_nfl_schedule(SimpleNamespace(), paths), cli.EXIT_CHECK_FAILED)
+                self.assertEqual(dest.read_text(), "kept")
+
+
 class AutoWeek(unittest.TestCase):
     G = games((13, "2026-12-03"), (13, "2026-12-07"), (14, "2026-12-10"), (14, "2026-12-14"), (15, "2026-12-17"))
 
