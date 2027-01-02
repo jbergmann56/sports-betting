@@ -1,0 +1,336 @@
+{
+  "night": "2027-01-01",
+  "slot": "23:00",
+  "source_chain_verified": true,
+  "observed": "2026-12-31T05:14:24.762546+00:00",
+  "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+  "original_hashes": {
+    "run_receipt.json": {
+      "bytes": 4861,
+      "sha256": "5f30a37f830ff8cc46f463514ecdfcd11d8bf746e4a6d781e7d7226905f9c3bb"
+    },
+    "sources.json": {
+      "bytes": 1253,
+      "sha256": "3b68a2c6286afcc7564f774f5ea40842e1078834bf73ca42ef5f5801bf9c3c8c"
+    },
+    "espn_bowls.json": {
+      "bytes": 808846,
+      "sha256": "e001c67ff10244aee12e8be00a8151bf4515069ad44b0cc8c011187aed5a58c1"
+    }
+  },
+  "source_event_count": 47,
+  "frozen_ids": 34,
+  "participant_matches": 34,
+  "start_matches": 33,
+  "quarantined_ids": [
+    "401874411"
+  ],
+  "coverage": {
+    "FINAL": 22,
+    "QUARANTINED": 1,
+    "PENDING": 11
+  },
+  "active_review_coverage": {
+    "FINAL": 22,
+    "IDENTITY_OR_START_CHANGED": 1,
+    "PENDING": 8
+  },
+  "prior_final_scores_unchanged": 22,
+  "review_grade_margins_verified": 22,
+  "new_final_ids": [],
+  "review_omitted_ids": [
+    "401874320",
+    "401874321",
+    "401874342"
+  ],
+  "dispositions": [
+    {
+      "espn_id": "401874320",
+      "matchup": "Iowa  (#11) @ Notre Dame (#3)",
+      "frozen_start": "2027-01-01T17:00:00+00:00",
+      "source_start": "2027-01-01T17:00Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874321",
+      "matchup": "Texas (#5) @ Wake Forest (#4)",
+      "frozen_start": "2027-01-02T01:00:00+00:00",
+      "source_start": "2027-01-02T01:00Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874342",
+      "matchup": "BYU (#8) @ Georgia (#1)",
+      "frozen_start": "2027-01-01T21:00:00+00:00",
+      "source_start": "2027-01-01T21:00Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874395",
+      "matchup": "Iowa State @ LSU",
+      "frozen_start": "2027-01-03T00:30:00+00:00",
+      "source_start": "2027-01-03T00:30Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874396",
+      "matchup": "SMU @ UCLA (#15)",
+      "frozen_start": "2026-12-31T19:00:00+00:00",
+      "source_start": "2026-12-31T19:00Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874407",
+      "matchup": "Appalachian State @ Middle Tennessee State",
+      "frozen_start": "2026-12-21T16:00:00+00:00",
+      "source_start": "2026-12-21T16:00Z",
+      "state": "FINAL",
+      "home": 10,
+      "away": 45
+    },
+    {
+      "espn_id": "401874408",
+      "matchup": "Western Michigan @ Texas State",
+      "frozen_start": "2026-12-21T19:30:00+00:00",
+      "source_start": "2026-12-21T19:30Z",
+      "state": "FINAL",
+      "home": 65,
+      "away": 17
+    },
+    {
+      "espn_id": "401874409",
+      "matchup": "Delaware @ Miami Ohio",
+      "frozen_start": "2026-12-22T18:30:00+00:00",
+      "source_start": "2026-12-22T18:30Z",
+      "state": "FINAL",
+      "home": 28,
+      "away": 9
+    },
+    {
+      "espn_id": "401874410",
+      "matchup": "Toledo @ Georgia Southern",
+      "frozen_start": "2026-12-22T22:00:00+00:00",
+      "source_start": "2026-12-22T22:00Z",
+      "state": "FINAL",
+      "home": 21,
+      "away": 13
+    },
+    {
+      "espn_id": "401874411",
+      "matchup": "Arizona State @ Washington (#22)",
+      "frozen_start": "2026-12-23T01:30:00+00:00",
+      "source_start": "2026-12-23T01:40Z",
+      "state": "QUARANTINED"
+    },
+    {
+      "espn_id": "401874412",
+      "matchup": "UL Lafayette @ Jacksonville State",
+      "frozen_start": "2026-12-23T19:00:00+00:00",
+      "source_start": "2026-12-23T19:00Z",
+      "state": "FINAL",
+      "home": 25,
+      "away": 31
+    },
+    {
+      "espn_id": "401874413",
+      "matchup": "UTSA @ Air Force",
+      "frozen_start": "2026-12-23T22:30:00+00:00",
+      "source_start": "2026-12-23T22:30Z",
+      "state": "FINAL",
+      "home": 31,
+      "away": 7
+    },
+    {
+      "espn_id": "401874414",
+      "matchup": "Liberty @ New Mexico",
+      "frozen_start": "2026-12-24T02:00:00+00:00",
+      "source_start": "2026-12-24T02:00Z",
+      "state": "FINAL",
+      "home": 34,
+      "away": 20
+    },
+    {
+      "espn_id": "401874415",
+      "matchup": "Wyoming @ Tulane",
+      "frozen_start": "2026-12-24T19:30:00+00:00",
+      "source_start": "2026-12-24T19:30Z",
+      "state": "FINAL",
+      "home": 26,
+      "away": 34
+    },
+    {
+      "espn_id": "401874416",
+      "matchup": "San Diego State @ UNLV",
+      "frozen_start": "2026-12-25T00:00:00+00:00",
+      "source_start": "2026-12-25T00:00Z",
+      "state": "FINAL",
+      "home": 47,
+      "away": 25
+    },
+    {
+      "espn_id": "401874417",
+      "matchup": "Virginia @ Northwestern",
+      "frozen_start": "2026-12-26T17:00:00+00:00",
+      "source_start": "2026-12-26T17:00Z",
+      "state": "FINAL",
+      "home": 20,
+      "away": 14
+    },
+    {
+      "espn_id": "401874418",
+      "matchup": "James Madison @ Pittsburgh",
+      "frozen_start": "2026-12-26T19:00:00+00:00",
+      "source_start": "2026-12-26T19:00Z",
+      "state": "FINAL",
+      "home": 17,
+      "away": 31
+    },
+    {
+      "espn_id": "401874419",
+      "matchup": "Illinois @ North Carolina",
+      "frozen_start": "2026-12-26T20:30:00+00:00",
+      "source_start": "2026-12-26T20:30Z",
+      "state": "FINAL",
+      "home": 14,
+      "away": 35
+    },
+    {
+      "espn_id": "401874420",
+      "matchup": "Marshall @ Central Michigan",
+      "frozen_start": "2026-12-26T22:30:00+00:00",
+      "source_start": "2026-12-26T22:30Z",
+      "state": "FINAL",
+      "home": 24,
+      "away": 41
+    },
+    {
+      "espn_id": "401874422",
+      "matchup": "Minnesota @ Central Florida",
+      "frozen_start": "2026-12-27T00:30:00+00:00",
+      "source_start": "2026-12-27T00:30Z",
+      "state": "FINAL",
+      "home": 24,
+      "away": 3
+    },
+    {
+      "espn_id": "401874423",
+      "matchup": "Army @ Virginia Tech",
+      "frozen_start": "2026-12-28T19:00:00+00:00",
+      "source_start": "2026-12-28T19:00Z",
+      "state": "FINAL",
+      "home": 18,
+      "away": 34
+    },
+    {
+      "espn_id": "401874424",
+      "matchup": "East Carolina @ South Carolina",
+      "frozen_start": "2026-12-29T19:00:00+00:00",
+      "source_start": "2026-12-29T19:00Z",
+      "state": "FINAL",
+      "home": 35,
+      "away": 27
+    },
+    {
+      "espn_id": "401874425",
+      "matchup": "Oklahoma State @ Clemson",
+      "frozen_start": "2026-12-29T22:30:00+00:00",
+      "source_start": "2026-12-29T22:30Z",
+      "state": "FINAL",
+      "home": 21,
+      "away": 44
+    },
+    {
+      "espn_id": "401874426",
+      "matchup": "Houston (#18) @ Oregon (#17)",
+      "frozen_start": "2026-12-30T02:00:00+00:00",
+      "source_start": "2026-12-30T02:00Z",
+      "state": "FINAL",
+      "home": 38,
+      "away": 16
+    },
+    {
+      "espn_id": "401874427",
+      "matchup": "Louisville @ Auburn (#23)",
+      "frozen_start": "2026-12-30T16:30:00+00:00",
+      "source_start": "2026-12-30T16:30Z",
+      "state": "FINAL",
+      "home": 61,
+      "away": 17
+    },
+    {
+      "espn_id": "401874428",
+      "matchup": "Penn State @ Kentucky (#24)",
+      "frozen_start": "2026-12-30T20:00:00+00:00",
+      "source_start": "2026-12-30T20:00Z",
+      "state": "FINAL",
+      "home": 20,
+      "away": 27
+    },
+    {
+      "espn_id": "401874429",
+      "matchup": "Florida (#19) @ Nebraska",
+      "frozen_start": "2026-12-31T17:00:00+00:00",
+      "source_start": "2026-12-31T17:00Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874430",
+      "matchup": "USC (#12) @ Ole Miss (#21)",
+      "frozen_start": "2026-12-31T20:45:00+00:00",
+      "source_start": "2026-12-31T20:45Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874431",
+      "matchup": "Baylor @ Missouri",
+      "frozen_start": "2027-01-01T00:30:00+00:00",
+      "source_start": "2027-01-01T00:30Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874432",
+      "matchup": "Oklahoma (#14) @ Wisconsin (#25)",
+      "frozen_start": "2027-01-02T17:00:00+00:00",
+      "source_start": "2027-01-02T17:00Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401874433",
+      "matchup": "Memphis @ Louisiana Tech",
+      "frozen_start": "2027-01-02T20:30:00+00:00",
+      "source_start": "2027-01-02T20:30Z",
+      "state": "PENDING"
+    },
+    {
+      "espn_id": "401915245",
+      "matchup": "Stanford @ Oregon State",
+      "frozen_start": "2026-12-24T00:30:00+00:00",
+      "source_start": "2026-12-24T00:30Z",
+      "state": "FINAL",
+      "home": 35,
+      "away": 50
+    },
+    {
+      "espn_id": "401915453",
+      "matchup": "Duke @ Arizona (#16)",
+      "frozen_start": "2026-12-28T22:00:00+00:00",
+      "source_start": "2026-12-28T22:00Z",
+      "state": "FINAL",
+      "home": 24,
+      "away": 14
+    },
+    {
+      "espn_id": "401923399",
+      "matchup": "Ohio @ North Dakota State",
+      "frozen_start": "2027-01-02T21:30:00+00:00",
+      "source_start": "2027-01-02T21:30Z",
+      "state": "PENDING"
+    }
+  ],
+  "admissions": 0,
+  "probabilities_rescored": 0,
+  "fits": 0,
+  "bootstrap_replays": 0,
+  "authority_changed": false,
+  "evidence_class": "original archived source refresh crosswalk; no independent pregame possession certification"
+}
