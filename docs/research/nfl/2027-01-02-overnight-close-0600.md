@@ -85,7 +85,7 @@ Missing evidence includes authenticated quote receipt times, feature availabilit
 
 ## Tests, branch, and decision impact
 
-No runtime model test or fit was appropriate for an empty admitted cohort. Research-only protocol checks were inspected but do not authenticate external bytes. PR #209 remains open, draft, mergeable, and unmerged; the current head is the 05:00 checkpoint commit and combined CI reports no statuses. No production model, probability, tier, sizing, registry, allocation, account, or P&L state changed.
+No runtime model test or fit was appropriate for an empty admitted cohort. Research-only protocol checks were inspected but do not authenticate external bytes. PR #209 remains open, draft, mergeable, and unmerged; the current head is this 06:00 close commit (`18effc29b56676f621d9029fdb5eae4d45b5ad9c`) and combined CI reports no statuses. No production model, probability, tier, sizing, registry, allocation, account, or P&L state changed.
 
 ## Overnight summary
 
