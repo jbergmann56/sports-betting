@@ -68,7 +68,7 @@ Historical/reconstructed and retrospective diagnostics do not certify untouched 
 
 **N01-03 is blocked at the all-history season-label compatibility prerequisite.** No current-season count/stage/fatigue comparison or admission conclusion is supported. The 164row diagnostic is new descriptive source evidence; no new retrospective performance evaluation, OOS/prospective validation or actual cash result.
 
-N01-01refresh complete/newJan1pending;N01-02originalexecutionOPEN;N01-03date-only metadata comparisonBLOCKED;N01-04bounded diagnostic iteration complete/planned comparison and controls not passed;N01-05hourlyPage/report update pending initial save/6AMpending.
+N01-01refresh complete/newJan1pending;N01-02originalexecutionOPEN;N01-03date-only metadata comparisonBLOCKED;N01-04bounded diagnostic iteration complete/planned comparison and controls not passed;N01-05hourlyPage/report saved/readback verified/6AMpending.
 
 **Next:** Trace the exact source-backed season-label semantics for the 164 Aug1–Oct11,2020 rows and the current feature-report calendar validator. Determine a supported compatibility policy before deriving counts/flags or calling the full producer. Do not relabel/drop rows, invent an exception, or bypass this failure. If missing original evidence blocks that route, qualify the genuinely new Jan1 model metadata as independent work.
 
@@ -79,3 +79,6 @@ All39formal statuses unchanged **0complete/1inprogress/7partial/31pending**:MOD-
 22/23/00/01/02/03/04 plus this05 research checkpoint count once each when verified;06pending. Thisslot's planned analysis failed, diagnostic checkpoint verified; distinguish from a missing slot. Lastcompletednight20261231 remains9/9;oldernight20261228 2AMgap persists/manualnotes fillnone. LastG15signedout carried/noauthprobe/unreadchatsnotabsence. No new user input needed for next safe investigation.
 
 Standing nine-part detailed per-run reporting remains persisted in PLAN_B.md. Researchpathsonly/draftPR60unmerged/rawprivateoutsideGit/frozenR3R4V3PlanA/no-refit/no-promotion/registry-runtime-capture-tier-sizing-thresholdrestrictions unchanged. Repository checks notmodelvalidation. Overall incomplete/independent work available;nightlyenabled unchanged.
+
+
+Same Page saved/readback:185blocks/all39rows/all180protected originalblocks/bothheadings/latest5AM/manualfollowups/useredits/lastcompletednight20261231nineofnine/older20261228 2AMgap preserved.One5AMentry;no manualchanges observed. https://chatgpt.com/space/page_ce91f1a00c408191a83dc87ab29c9f25
