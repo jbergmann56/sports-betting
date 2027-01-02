@@ -34,7 +34,7 @@ Frozen **R3 NBA_AUTHORITATIVE_R3_20261029**,baseline **R4 NBA_PREVIOUS_PRODUCTIO
 |Totalsignedarithmeticchecks|**48/48pass**|
 |Pairedrawfatigueflagmatches|**48/48**|
 |Knowncrossrelease signed differences now row-bound|**8/8**|
-|Distinctgameswithdifferences|**6**|
+|Distinctgameswithdifferences|**5**|
 |Actualnegativecontrols|**3/3reject**|
 |Newadmissions/grades/untouched|**0/0/0**|
 
@@ -89,7 +89,7 @@ Historical/reconstructed and retrospective diagnostics do not certify untouched 
 
 ## Fullstatus/remainingwork/nexttask
 
-N01-01freshrootrefreshdone/newJan1qualificationpending;N01-02originalexecutionOPEN;N01-03actualrowarithmeticsubstepverified/broadeligibilitypartial;N01-04boundediterationcomplete;N01-05thisslotPage/reportpendingverification/6AMpending.22/23/00/01/02/03countonceuponverifiedcheckpoint;04–06futureunverified. No newfailed/missingslotestablished.
+N01-01freshrootrefreshdone/newJan1qualificationpending;N01-02originalexecutionOPEN;N01-03actualrowarithmeticsubstepverified/broadeligibilitypartial;N01-04boundediterationcomplete;N01-05thisslotPageupdated/readbackverified/6AMpending.22/23/00/01/02/03countonceuponverifiedcheckpoint;04–06futureunverified. No newfailed/missingslotestablished.
 
 All39formalstatusesunchanged **0complete/1inprogress/7partial/31pending**:MOD-01inprogress;MOD-02–05/MOD-07–08/FEAT-01partial;MOD-06/MOD-09/FEAT-02–11/EXT-01–10/SIZE-01–09pending.REC-01technicalcompletionnotMOD-06completion.
 
@@ -99,4 +99,4 @@ Actualfitselectionnested/executedlocalbytes/freezechronology/historyavailability
 
 Researchpathsonly/draftPR60unmerged/rawprivateoutsideGit/frozenR3R4V3PlanA/norefit/nopromotion/registry/runtime/capture/tier/sizing/thresholdrestrictions/standingninepartfullreportingpreserved. Repositorychecksnotmodelvalidation. Overallincomplete/independenteligibleworkavailable/nightlyenabled.
 
-Pageupdate/readbackpending;preservebothheadings/all39rows/useredits/manualnotes/lastclosednight20261231nineofnine/oldernight20261228 2AMgap.
+SamePageupdated/readbackverified:bothheadings/latest3AM/all39rows/178protectedoriginalblocks/useredits/manualnotes/lastclosednight20261231nineofnine/older2AMgap preserved;one3AMentry/no manualchangesobserved. Reporting count corrected6→5distinctgames bydeduplicating8cells,notnewanalysis. Preservepreservebothheadings/all39rows/useredits/manualnotes/lastclosednight20261231nineofnine/oldernight20261228 2AMgap.
