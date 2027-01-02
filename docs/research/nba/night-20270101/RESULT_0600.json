@@ -1,0 +1,51 @@
+{
+  "protocol": "NBA_STATIC_SEASON_ROUTING_V1",
+  "sources": {
+    "R3": {
+      "selector_line": 32,
+      "same_day_label_check_line": 32,
+      "state_assignment_line": 40,
+      "source_sha256": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e"
+    },
+    "R4": {
+      "selector_line": 30,
+      "same_day_label_check_line": 30,
+      "state_assignment_line": 38,
+      "source_sha256": "774d6be233793179e86b8c818108ef0d2bdeb155d96eea0a2b0acde1d1c08864"
+    },
+    "research": {
+      "calendar_line": 31,
+      "history_validator_line": 39,
+      "source_sha256": "2c1aae35d1e2e5a204c489b755acde97a2e58a2a3fb33fdc44d9aac8734b2ed3"
+    }
+  },
+  "source_objects": 5,
+  "negative_controls": {
+    "changed_declared_selector": "REJECTED",
+    "changed_calendar_boundary": "REJECTED"
+  },
+  "checker_sha256": "d38c2fb67c7228c0b8b4b607e735ca871bfd3c43afd95fab919868b66be3c389",
+  "model_execution": false,
+  "actual_metadata_comparisons": 0,
+  "admissions": 0,
+  "grades": 0,
+  "untouched": 0,
+  "decision": "STATIC_ROUTING_DIFFERENCE_VERIFIED_POLICY_NOT_REPAIRED",
+  "limitation": "Frozen source consumes declared history season; research gate derives a calendar label. Does not prove original execution or correctness/availability of history labels. No exception, relabeling or bypass.",
+  "source_ref": "97a99846671b7e55e074b3b7e22950f1cb0cfa18",
+  "verified_by_central": "2027-01-02T06:00:06-06:00",
+  "roots": {
+    "observed_by_central": "2027-01-02T06:00:06-06:00",
+    "complete_listings": 3,
+    "cursors": 0,
+    "backups": 15,
+    "backup_root_children": 17,
+    "NBA_dates": 27,
+    "captures": 140,
+    "date_named": 137,
+    "latest_backup": "db_backup_20270101T130505Z",
+    "latest_NBA_date": "2027-01-01",
+    "latest_capture": "20270101T130427Z_a3b9a6",
+    "unchanged": true
+  }
+}
