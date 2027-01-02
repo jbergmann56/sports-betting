@@ -1,0 +1,117 @@
+{
+  "night": "2027-01-01",
+  "slot_date": "2027-01-02",
+  "slot": "01:00",
+  "outer": {
+    "bytes": 15115185,
+    "sha256": "6d1ad03b2bfcca1bbc87e34d65be0ec5c2f5ec03f04893a06db52e58e6917de6",
+    "members": 15
+  },
+  "football": {
+    "filename": "NCAAFB_week11_complete_dual_score.zip",
+    "bytes": 1606444,
+    "sha256": "d69c731fe77421e122f95f854298c64cbe2417d3bd0e9fd25b017136ca958fdb",
+    "members": 44,
+    "manifest_match": true
+  },
+  "member_hashes": {
+    "NCAAFB_WEEK11_ALL_67_GAMES_DUAL_SCORE.csv": "fbe0b2650108bad70777d93d7b6f2c291ecb6792ca2eeea2fd7871641a0ab2f3",
+    "VERIFICATION.json": "39f8d81924c12bdade4b5c50ea8da35918dc0841547ac99922a6785625ce0134",
+    "build11.py": "aa0ea90f71b9c84698cbf461caccf29c111c072926ee652fb1490394332dea39",
+    "fetch_finals.py": "9309715efab3354f15481e85039f073e026fb4522b943e0500e70243d97dd557",
+    "finals/401856742.json": "4dfffe70a607f8194a336861668cb8d19480ceda7405f8e6037e6dc378ab30e4",
+    "finals/401856850.json": "c4d420424cdf668ae48bf38d19a37caec20e47e8391dcaf68fd627d8dfaa2da1",
+    "finals/401856852.json": "344b4134f99ff8161f5f1356f20f66c5dab88282796d51b34187f79da1d40dbf",
+    "finals/401858287.json": "6883bbe2ccc54c99d3e8cd815d62376a8283874c09cbc9857d68645f56dbe6dc",
+    "finals/401858511.json": "1079433816f77c06711a657d738416092d5b913c2cbbce3868781f51c8ca3c00",
+    "finals/401858516.json": "99095da05679e8264429a9942a4d0be4c7266aedbd9f4350862eb41802e11183",
+    "finals/401858517.json": "6eeb59b6911fecad5d13f6de4f35d14485d27791c08e39d3f7dc52fdb86a838d",
+    "finals/401860912.json": "2ee4aaeacdad8548c040a4d25396f76955964cf92b5f6da896b4df2972410108",
+    "finals/401860913.json": "fba58833b2fc591c9e9eaa043090433ff0b31bfc27ec824a87850cdca102ea65",
+    "finals/401862819.json": "6d7eb771530c62c65745e7b6e31116b8a05f097aa42454d4139dabee991c9107",
+    "finals/401862820.json": "c8d91dd38b5fb3515fa7fee070547c049f637e78c98b807a548cdd349fde8c9c",
+    "finals/401862821.json": "a8fa60d2ae7178a8ef57887471a96bbaeb51dc9b7fafc8028244d6d7165d06b1",
+    "finals/401862823.json": "4e6e7d3f06ed587ca8e711edf0a9490480458a81fdc968c0cdd9cdff147b2db2",
+    "finals/401864532.json": "128adf37b9c2a9e10340b9aebc832924398decb80aedddf1768af1521b5fa2c3",
+    "finals/401864534.json": "da94b2bc75c264f68a9c7f9c895ac22516502059b6174826f9709af1b54f76c0",
+    "finals/401864535.json": "bff9aa57a0612aecf89d910743a273b2e3fb9206b35a4163c1852b06be6812f6",
+    "finals/401869927.json": "ba81574bf354ab959bf950b3f826201f75bba9e8986028f8a04c6c7dbeb7388a",
+    "finals/401869936.json": "61bf501bb78461bec652ac3e17cd6ebe9dc1ca921ce37b2587baba6ea24c7f85",
+    "finals/401869951.json": "59bd26e91d67319ab6a8b8c9114cdc178ac3dbf4a228a71cb288fa268163a228",
+    "finals/401869968.json": "480468aba569c384b9f76146326b3f77a713d040d515d1006de9f16e68698aa1",
+    "finals/401870795.json": "9b9d0e1d52ec4e84841772a819050d3bfad38705bedd001910877b95d7975814",
+    "finals/401871073.json": "7b2221493232cbc625a39fbc8ef301fe64a96be7ca3c85b316563393f95d6d10",
+    "finals/401871074.json": "7125e4594d007f4dd7d7442706f51afd42d64de3bbc791acc6c7cf9414d671ca",
+    "finals/401871075.json": "8b04907a8a4e02392e2f3e3aac32cf8ba49e224854aa9b65eb50b5021ee07cb4",
+    "finals/401871076.json": "9618b1021c688a0ed09af1af32457e790f0e4c6a5205d2bc87998cabdcb9f633",
+    "finals/401871098.json": "7dccff21283fbf5a9cec62cd18927a447545b3665a611e43aa802299723d120c",
+    "inputs/authority.json": "9e5e0678171b31fc595a72d8396aa5437259545b1ba044fb0446dddf36fb96bb",
+    "inputs/evidence/replay.py": "f968eb53dd311a51a2d22fa12b544a57bf9adae26d0fe89bfe62de750959c015",
+    "inputs/posterior_quadrature.csv": "2779e0f259236df43ecd446ba139236006997bfa0cc8d0c24cf2c6faf79828c4",
+    "inputs/quoted_lines.csv": "18a9fa4069249314aa844ed0a1bc2a5bd14fc43494d562a39ae84d7576126a6c",
+    "nov7.json": "c552cbf8f52b949a83cc387caaa0ab595807e6bea101d7f63a0e3bc9bf56697a",
+    "ratings_tail.py": "8c8ec06764f7157339502d061ee566db74e6f43ee45ddd13b3ee4cec55ae9809",
+    "raw_bovada.json": "dc62c4272066b752525ac2dd95988fe233dce7cdb2b4aed9c208274510c95226",
+    "results/features_weeks8_11.csv": "b50b83ed169663e49e219425954a629373e49d2cebe4c02be99080930346a7b3",
+    "results/published_srs_gates.csv": "e944ffb2899b58a3ccd66ce0535e65eea3e81f8b636b8ad20969866d591d616d",
+    "results/schedule_through_week10.csv": "bec42d07a1aae44804168fffae282b1646106d303ab9de43126fdabf42ae069c",
+    "results/week10_result_provenance.csv": "de9af761975db8b136ee8394407753f6632339b714dfe40f44985685dd9500e5",
+    "results/weekly_ratings.csv": "8a5c4a0decc7dd4850df178162e94613ed656e5fd60decc91239c21cd5700758",
+    "score_both.py": "c814b5073ed49b3b91b5135598c45afc4bf6944dc7d27c82e163f4af5da597f6",
+    "week10.json": "cd8ba8c4146148adf76af0e5f972e538b508d7ab95fde5e1b7244f4aadbd8aad"
+  },
+  "features": {
+    "rows": 241,
+    "unique_ids": 241,
+    "week_counts": {
+      "8": 56,
+      "9": 56,
+      "10": 62,
+      "11": 67
+    }
+  },
+  "schedule": {
+    "rows": 761,
+    "unique_ids": 761
+  },
+  "result_provenance": {
+    "rows": 74,
+    "unique_ids": 62,
+    "redundant_rows": 12,
+    "repeated_id_count": 12,
+    "max_rows_per_id": 2,
+    "score_conflicts": 0,
+    "schedule_score_matches": 62
+  },
+  "builder_dependencies_present": [
+    "inputs/evidence/replay.py",
+    "ratings_tail.py",
+    "week10.json",
+    "nov7.json"
+  ],
+  "builder_dependencies_missing": [
+    "results/updated_schedule2026.csv",
+    "results/features_weeks8_10.csv"
+  ],
+  "saved_claims_not_reexecuted": {
+    "Games": 67,
+    "MarketRows": 201,
+    "PriorFeatureParityGames": 174,
+    "MaxPriorSlopeError": 5.8e-14,
+    "MaxPriorZError": 2e-14,
+    "QuoteCaptureCT": "2026-11-08T21:31:31-06:00",
+    "FeatureAsOf": "All completed Week10 FBS-v-FBS games",
+    "CalibrationRefit": false
+  },
+  "safe_authority_projection": {
+    "ModelVersion": "NCAAFB-W8PLUS-SPREAD-PARTIAL-POOLING-V2-20261028",
+    "Scope": "NCAAFB regular-season FBS-versus-FBS Weeks8+ spread markets; existing input feature construction unchanged",
+    "TrainingPopulation": "2023\u201325 frozen41 + four pregame-eligible Week8 2026 contracts;45decisive,25W20L",
+    "ProspectiveValidationCaveat": "These forecasts were frozen before games under continuous calibration; partial pooling adopted after outcomes. Treat as sequential calibration evidence, not untouched validation of the chosen partial-pooling family."
+  },
+  "scope_limits": "Nested weekly scoring snapshot and later recovery catalog; not original August producer or execution indexes; no independent timestamp certification",
+  "new_forecast_scores": 0,
+  "model_fits": 0,
+  "bootstrap_replays": 0,
+  "authority_changed": false
+}
