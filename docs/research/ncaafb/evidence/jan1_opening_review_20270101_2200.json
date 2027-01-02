@@ -1,0 +1,32 @@
+{
+  "games": 31,
+  "grades": 22,
+  "states": {
+    "FINAL": 22,
+    "IDENTITY_OR_START_CHANGED": 1,
+    "PENDING": 8
+  },
+  "prior_final_margins_unchanged": 22,
+  "new_grade_ids": [],
+  "matchups_unchanged": 31,
+  "reported_newest_observation": "2026-12-31T05:14:24.762546+00:00",
+  "reported_newest_source": {
+    "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=2026&seasontype=3&week=1&groups=80&limit=500",
+    "observed": "2026-12-31T05:14:24.762546+00:00",
+    "sha256": "e001c67ff10244aee12e8be00a8151bf4515069ad44b0cc8c011187aed5a58c1",
+    "receipt": "5f30a37f830ff8cc46f463514ecdfcd11d8bf746e4a6d781e7d7226905f9c3bb",
+    "run": "20261231T051418Z_693bd369"
+  },
+  "source_receipt_body_chain_verified": false,
+  "new_admissions": 0,
+  "probabilities_rescored": 0,
+  "authority_changed": false,
+  "night": "2027-01-01",
+  "slot": "22:00",
+  "hashes": {
+    "review.json": "433b763c3e04144205a9b77554cb618d4204985d2087e95c11c299cac14bb97b",
+    "games.csv": "be817a57ae4f1a0fa71e922ae7f49c7fa472d7d54e07a4cabcb3af269a050579",
+    "grades.csv": "b781633ab6d67e03c50f1fdded98f25e881a1aefdca4232ccb9482adc0dbc069"
+  },
+  "evidence_class": "new review bytes/child integrity and source-only comparison; underlying new receipt chain unverified"
+}
