@@ -723,3 +723,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 2, 8:50 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-2-morning-forecast-failure-and-team-sensitivity) recorded the morning issuance failure and [96 comparisons without repeated teams](decisions/2027-01-02-nhl-ml-disjoint.md).
 
 [January 2, 8:59 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-2-equal-team-weights) confirmed the missing forecast rerun and [tested equal team weights](decisions/2027-01-02-nhl-ml-team-weights.md).
+
+[January 2, 9:28 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-2-moneyline-timing-sensitivity) found no new forecast run and [tested moneyline timing sensitivity](decisions/2027-01-02-nhl-ml-timing-weights.md).

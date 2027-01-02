@@ -6844,3 +6844,76 @@ python <file> OUTPUTS         dec30_export.py, dec30_later.py, jan01_starts.py, 
 | [GS020653.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020653.HTM) | 2027-01-02T14:58:47.056455+00:00 | 8ee778a8ca7666608dff09867545d316e648a0ac2f37f1ee3db735445c72f768 |
 | [GS020654.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020654.HTM) | 2027-01-02T14:58:47.397555+00:00 | 68f09e91b8deeb98d0982a021b829e2e9555bded7c22976cd14771a920a8a080 |
 | [2027-01-02](https://api-web.nhle.com/v1/score/2027-01-02?check=20270102T145840Z) | 2027-01-02T14:58:47.749678+00:00 | 3493b563c37f41a9886c9141fa659ecf27586f375e8cffd2fa0f2dc6db1261a8 |
+
+## January 2 moneyline timing sensitivity
+
+**January 2, 2027 Central** · trigger 09:28:24 · schedule 09:28:36 · forecast check 09:28:52 · report 09:31:56. [PR #80](https://github.com/jbergmann56/sports-betting/pull/80) base c19f3ed9ea5bd909e421224913b8cb578f42eab1, main 4e7522456f6649e0449feef23cdb42345f789ee3.
+
+No new native Day-0 OU V1 and V15 Conditional Count V6 pairs available. The latest status file changed in bytes. All 14 NHL game identities, starts and FUT states remained unchanged. The next cutoff is Montreal at Florida at noon Central on January 2. Both NHL feeds agreed on all 14 games. Rechecked all 139 games from December 30 through January 17 by league ID, teams, start and status. No reschedules. The 121 remaining games match all 68 [Central start times](../reproduction/nhl-2026-12-04/jan02_17_start_times_1753.csv). The last check was at 08:59:33 Central. No new missed cutoff. Retain the [overnight gap](#january-2-morning-forecast-failure-and-team-sensitivity). Preserved first and last pregame times, the [December 30 gap](#december-30-afternoon-watch) and [three December 31 follow-up gaps](#december-31-evening-coverage-gap).
+
+**Enrollment.** All 34 Day-0 OU V1 and V15 Conditional Count V6 pairs remain sealed through January 17. Replayed the [January 1 pairs](../reproduction/nhl-2026-12-04/jan01_native_pairs.csv) to SHA-256 090ab5c66861c861e7680c1853c2dff16f96485d92bb50794706e3580a48d2b7. All five games are OFF. Last checks preceded reported starts by 931, 854, 864, 864 and 738 whole seconds. Kept the Pittsburgh revision excluded. Verified 18 official starts across December 30, December 31 and January 1. No results graded or enrollment backfilled.
+
+**Sources.** Read-only gambling.sqlite SHA-256 8c860231ba430a48730c8c05449d130ef330cdc4ac1bec75c3dd1a75ae521b09, prior 8c860231ba430a48730c8c05449d130ef330cdc4ac1bec75c3dd1a75ae521b09. The full database hash was unchanged. All five [NHL table checksums](#january-1-nhl-catalog-baseline) matched SHA-256 27c69003801a44e09afb1b47815aa6ec4da90f62a3a15a524a7ca68588bbafef for the aggregate file. Counts were 23 runs, 737 inputs, 28 release links, 558 score records and two pipeline runs. Only two January catalog runs, both January 1 under NHL_V11_BETSHEET_AUTHORITY_20261128. Matched 44 and 42 input references and verified 42 and 40 local files respectively, excluding the manifest and state snapshot. Both current pointers still reference 20270101T130943Z. Drive's folders extend through January 1. The January 1 publisher archive was the only January export found under Gambling outputs. No new download found. [Delivery](https://chatgpt.com/c/6b26a6aa-1ce0-83e8-aa2f-40bc6f443993) last covered December 31. The January 2 [morning chat](https://chatgpt.com/c/6b2a73fa-7478-83e8-9f0c-cae18170f5a9) requested fresh prices and reported no issued selections or exports. Both chat histories match the last check. The alert predates the failed run and cannot verify a later issuance. Missing inputs remain BLOCKED.
+
+**Morning failure.** Local morning, update and failure receipts have respective SHA-256 values 55b0f02093b0099d80ac6bfc5bd6566974b206b647952a753dac8813f9de596a, 713d57425b6ac8d8f251f675b20c389b57f51558f809018010722075a24372cd, 5257ffc49576529fed96b73f104c5efd02e6966dfc7836e558b6e933e161ad81. Local run 20270102T130842Z still has no capture after the TLS hostname failure on the December 14 history request. No later local run folder. The operational application was untouched.
+
+**Research.** [Timing sensitivity](2027-01-02-nhl-ml-timing-weights.md) retained 13 games from December 20 and 21. Relative to Day-0, Brier gaps after recounting team appearances were -0.007182 for PuckCast, -0.010907 for MomentumNHL and +0.011864 for Week 8. PuckCast moved ahead when the nine December 19 games were omitted, even before recounting. Only two date clusters. See the linked report for full methods, provenance, log loss and checks. Reopened all three original project sources and verified the historical master separately.
+
+**Decision.** The enrollment check measures availability and timing. No fitted models, performance estimates, uncertainty intervals, clustering or multiple testing apply. Original rules and issuance gaps still block v0.1 and dependent discovery. No authority, sizing, P&L or application change. Recheck before each start. Next audit timed Bovada coverage for these 13 moneylines.
+
+**Verification.** All 1,384 scoped tests passed. The first focused test required exact equality of floating point fractions and failed at machine precision. Changed that test to 15 decimal places and reran all checks. No scoring change or replay failure. The 07:08 morning run remains blocked. Used dec30_evening.verify, dec31_starts.run and jan01_starts.run with the current receipt hashes and prior stamp 20270102T145840Z. Each prior ledger hash is listed below. January 2 changed only the two latest check times. Private evidence is in Gambling/outputs/NHL_WINDOW_CHECK_20270102T152835Z. The January 1 through 17 check file january_recheck.csv has SHA-256 419d8800269483cb7da0ea5c1b97a886a50135e7064be5bddbf817f28ba00946.
+
+~~~text
+python -m unittest discover -s docs/research/reproduction/nhl-2026-12-04 -p "test_*.py" -q    1340 passed
+python -m unittest discover -s scripts/research -p "test_nhl*.py" -q    34 passed
+python -m unittest discover -s tests -p "test_nhl*registry*audit.py" -q    10 passed
+From docs/research/reproduction/nhl-2026-12-04 with private OUTPUTS and main DATA
+python <file> OUTPUTS DATA    jan01_native.py, jan01_moneylines.py, dec31_native.py, dec29_native.py, dec31_later.py
+python <file> OUTPUTS         dec30_export.py, dec30_later.py, jan01_starts.py, dec31_starts.py
+~~~
+
+| Ledger | SHA-256 | Prior SHA-256 |
+|---|---|---|
+| [dec30](../reproduction/nhl-2026-12-04/dec30_slate_enrollment_20270102T152835Z.csv) | e7ebd0f7a162c22caee19519523be9f616846942173967836a0d62d187e8a355 | 381b540435b4bb543e603c1dcb76cfb7fd62376e358479e78be49fb6ddbb8ba0 |
+| [dec31](../reproduction/nhl-2026-12-04/dec31_slate_enrollment_20270102T152835Z.csv) | 89ecc26f29106e3de6741846fef30959ae1c463138183e16b090eb7591313def | 4199c8c11d1bdb679776ff4502a780e3a571a874a646b707d0ceb5dc81b82f21 |
+| [jan01](../reproduction/nhl-2026-12-04/jan01_slate_enrollment_20270102T152835Z.csv) | 3dc29a1052233cb2aa3208c2d00ad4c9496a8374ec7410cf8697fb2db29498b1 | 3db9abd1cfa8bfaa93a2afcbbb5ae796b364f59857c2069b3b9d85cbd215837a |
+| [jan02](../reproduction/nhl-2026-12-04/jan02_slate_enrollment_20270102T152835Z.csv) | 082e33d3e56140bd4400582a47aa050b09174f19ce7ac34bd522d80d04e44c79 | 7997b643f30df779ce351b499f90300ac3593ed41031fa5a52e71814af64a2cb |
+
+| Private receipt | SHA-256 |
+|---|---|
+| receipts.json | abe93b354bda5ddc5a77abe880d4a1d5124425fc9687ee29a3b23af0103f14d5 |
+| score31_receipt.json | 16d8807210c165681eac01e6ca3a29cdbec791d8cf236a23da44410e28708ae4 |
+| starts31_receipts.json | 90d4c0bfaca3686057dd6828dd467bfac2f90d1c2030ed3cbd4ecf6aa3540bcc |
+| score01_receipt.json | 7860a46ee92a4be2ccf2157a010ab4a227933869239bbc288a6700759c18cfd1 |
+| starts01_receipts.json | 7758d432134109782c64230b220ac107d6ecee3280ee5c991ec630884b26c159 |
+| score02_receipt.json | a04ff1024770dc8931e5a23d3bb12792a50fa7ec32bb5effb9df2b4fe46f063d |
+| source_check.json | fc02ff34a167f97f52e6ab2af114959571b6dfc8f92bd8302375502478855da7 |
+| chat_recheck.json | e29f0728e374da5bcd7d9ebbfcf66ad7a0196e9187bf6998b166fa36073f7a0b |
+
+| NHL source | Received UTC | SHA-256 |
+|---|---|---|
+| [2026-12-30](https://api-web.nhle.com/v1/score/2026-12-30?check=20270102T152835Z) | 2027-01-02T15:28:35.893360+00:00 | 969448885ea9ed4c869c7a7f326746925e2782962a045dccc50ae3e67e5bfea3 |
+| [2026-12-30](https://api-web.nhle.com/v1/schedule/2026-12-30?check=20270102T152835Z) | 2027-01-02T15:28:36.425057+00:00 | 57735f4bda95e836f4758f58337e8dcf222fc53c6348dcc096b97a87004a1cab |
+| [2027-01-06](https://api-web.nhle.com/v1/schedule/2027-01-06?check=20270102T152835Z) | 2027-01-02T15:28:36.880558+00:00 | dc78b6a160db2da851edcc55f2615b330303797579cd8b1f970d07adaa3ae409 |
+| [2027-01-13](https://api-web.nhle.com/v1/schedule/2027-01-13?check=20270102T152835Z) | 2027-01-02T15:28:37.354991+00:00 | 648e78a10810e2c97f5f255a1e46efa6a6f4fb14375b5eafa6b1f9efaeedc563 |
+| [GS020637.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020637.HTM) | 2027-01-02T15:28:37.613234+00:00 | 9332bbcd7efdb25c6d94be1d24f7947c66340e34fba834b269b8b60b347026c8 |
+| [GS020638.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020638.HTM) | 2027-01-02T15:28:37.849292+00:00 | 0a8f186a503a5b44bba0fc80f6e461db63ba06bb8a0b62bb377ef9125bddfebb |
+| [GS020639.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020639.HTM) | 2027-01-02T15:28:38.094064+00:00 | a2f5df8d079fb21c27e452714ebcec3ac2d4a36f25cfd94a3e554e04328e8a94 |
+| [GS020640.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020640.HTM) | 2027-01-02T15:28:38.377457+00:00 | 21ddb1ca66a72f7661e0920ad54b4e4f4238b55763227e7a0915c803e09350f6 |
+| [GS020641.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020641.HTM) | 2027-01-02T15:28:38.772183+00:00 | d91d4a7e991c56fd86e3fb8ff7b8200b4425b46838c87588bcc7928a7a0b27a9 |
+| [2026-12-31](https://api-web.nhle.com/v1/score/2026-12-31?check=20270102T152835Z) | 2027-01-02T15:28:39.373245+00:00 | ca32e1cf29db93cbd0b77fb1aa850c7e2bee92bfb96df950ec4be574d3d68cff |
+| [GS020642.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020642.HTM) | 2027-01-02T15:28:39.602066+00:00 | 6d17c1663a5123a99df642cc84dfe11a259f56ed39aae09cee904aae26196c2f |
+| [GS020643.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020643.HTM) | 2027-01-02T15:28:39.997596+00:00 | 50d558cbd8e3d3f90c2dd5608a57885508005d6152b3bf0da6767706485f5826 |
+| [GS020644.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020644.HTM) | 2027-01-02T15:28:40.309908+00:00 | d918cbe0082456a2c9a055612c2a668858833d083014a776ea303f7e4621e715 |
+| [GS020645.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020645.HTM) | 2027-01-02T15:28:40.641011+00:00 | f665c6206cf2bef65ef639a6c3644177ab7f9ddde703d856b76cb4ccfd25a0a4 |
+| [GS020646.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020646.HTM) | 2027-01-02T15:28:40.894549+00:00 | 0600bd2eaf22ae04df886e049ff2c53a8c9676116c68a8e45a93d144f90989e9 |
+| [GS020647.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020647.HTM) | 2027-01-02T15:28:41.113413+00:00 | 0862e0a99ced279081058d94ed23961c2550412f4f2190f424b42af2e20b5c83 |
+| [GS020648.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020648.HTM) | 2027-01-02T15:28:41.384112+00:00 | f1082d8b0f1866b5739acd3e8994bf2811d15978f7cbd6bbea0f339b57ac2bfe |
+| [GS020649.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020649.HTM) | 2027-01-02T15:28:41.621103+00:00 | ca9147f021ea94f145e8bf8a49a0295ba257d62f39130b7664e9a23285aa97f3 |
+| [2027-01-01](https://api-web.nhle.com/v1/score/2027-01-01?check=20270102T152835Z) | 2027-01-02T15:28:41.847325+00:00 | 89f71f0a4279f10ee914895e091b9267a3a2abca075c7bfb94b897f25ec01262 |
+| [GS020650.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020650.HTM) | 2027-01-02T15:28:42.041687+00:00 | 6251edaa2b7a60aad1200ea511209f0b64227b745370483780a0e0b1fdf85994 |
+| [GS020651.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020651.HTM) | 2027-01-02T15:28:42.283742+00:00 | 7d7e535d9bca78e8ab5f4d4f7f5ea8abe5bd7b045a418ea265d0574a9a61e877 |
+| [GS020652.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020652.HTM) | 2027-01-02T15:28:42.465826+00:00 | 09e46b0a6cafc0708a03b358ed3e82d258ec4f21b393b6f598dcce2a4c0f033c |
+| [GS020653.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020653.HTM) | 2027-01-02T15:28:42.724474+00:00 | 8ee778a8ca7666608dff09867545d316e648a0ac2f37f1ee3db735445c72f768 |
+| [GS020654.HTM](https://www.nhl.com/scores/htmlreports/20262027/GS020654.HTM) | 2027-01-02T15:28:42.996358+00:00 | 68f09e91b8deeb98d0982a021b829e2e9555bded7c22976cd14771a920a8a080 |
+| [2027-01-02](https://api-web.nhle.com/v1/score/2027-01-02?check=20270102T152835Z) | 2027-01-02T15:28:43.308285+00:00 | 3cba4dd521980ee1d4d51b444c3662f2bba7bf03cedbe84b9c684a1abde1c65f |
