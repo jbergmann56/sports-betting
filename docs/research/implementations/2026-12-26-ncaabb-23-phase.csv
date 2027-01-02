@@ -1,0 +1,10 @@
+season,game_date,price,model_week,model_week_source,model_early_season,model_srs_snapshot_season,away_prior_rating_source,home_prior_rating_source,games,covers
+2022,2021-11-09,equal,1.0,Observed source WEEK,True,2021.0,League-average initialization,Reconstructed previous-season EOY,2,2
+2022,2021-11-09,equal,1.0,Observed source WEEK,True,2021.0,Reconstructed previous-season EOY,Reconstructed previous-season EOY,76,47
+2022,2021-11-09,equal,1.0,Week-2 Sunday inferred from observed source week/date pairs; schedule phase supplies unobserved 90/91 marker,True,2021.0,League-average initialization,Reconstructed previous-season EOY,2,0
+2022,2021-11-09,equal,1.0,Week-2 Sunday inferred from observed source week/date pairs; schedule phase supplies unobserved 90/91 marker,True,2021.0,Reconstructed previous-season EOY,Reconstructed previous-season EOY,1,0
+2022,2021-11-09,unequal,1.0,Observed source WEEK,True,2021.0,Reconstructed previous-season EOY,Reconstructed previous-season EOY,25,13
+2023,2022-11-07,equal,1.0,Inferred Sunday after Thanksgiving; observed 2022 calendar pattern; schedule phase supplies unobserved 90/91 marker,True,2022.0,League-average initialization,Reconstructed previous-season EOY,2,1
+2023,2022-11-07,equal,1.0,Inferred Sunday after Thanksgiving; observed 2022 calendar pattern; schedule phase supplies unobserved 90/91 marker,True,2022.0,Reconstructed previous-season EOY,League-average initialization,1,0
+2023,2022-11-07,equal,1.0,Inferred Sunday after Thanksgiving; observed 2022 calendar pattern; schedule phase supplies unobserved 90/91 marker,True,2022.0,Reconstructed previous-season EOY,Reconstructed previous-season EOY,93,43
+2023,2022-11-07,unequal,1.0,Inferred Sunday after Thanksgiving; observed 2022 calendar pattern; schedule phase supplies unobserved 90/91 marker,True,2022.0,Reconstructed previous-season EOY,Reconstructed previous-season EOY,24,17

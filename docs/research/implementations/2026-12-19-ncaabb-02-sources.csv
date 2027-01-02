@@ -1,0 +1,7 @@
+date,market,rows,priced,exact_open,closed_or_partial,open_difference,fetch_to_processing_s
+2026-11-26,Moneyline,21,21,19,0,2,
+2026-11-26,Spread,21,21,20,0,1,
+2026-11-26,Total,21,21,18,0,3,
+2026-11-28,Moneyline,59,55,51,2,2,106.289596
+2026-11-28,Spread,59,59,55,2,2,106.289596
+2026-11-28,Total,59,59,56,2,1,106.289596
