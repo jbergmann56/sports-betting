@@ -1,0 +1,10 @@
+# Night starting 2027-01-01, 22:00 CT
+Entry checkpoint beb4d8cee8bb52abe0b3ace6df7e6a8c0a59d89a, PR95 draft, PR31 closed unmerged. Baseline P6 Joint Analog, challenger P7 Joint Tilt. Carry forward 7/16 milestones, 22 strict/4 provisional/1 exception/7 pending, 16/160 historical pairs, zero qualified independent joint observations or authenticated standard offers.
+
+1. E2: recover independently frozen disjoint pregame cohorts, original sealed outcomes and quote receipts; preserve time and identity gates. Public outcomes are corroboration only. Hypothesis: additional independent evidence can establish comparative performance; assess paired proper scores and slate-level uncertainty without refitting. Deliver source inventory and admission decisions.
+2. E5.1/E5.3: retry pinned consolidated regression (260 core + 27 self-tests; 30 source fingerprints); ordinary CI not equivalent. Deliver actual execution receipt or blocker.
+3. E1: if E2/E5 blocked, verify untested upstream receipt/payload pairs against manifest; exact hashes, separate historical availability, no duplicates. 144 remain.
+4. E3: only independently frozen joint distributions with distinct physical games qualify for prospective calibration; compare structural constraints and independence using identical marginals, preserve push states. Avoid repeated analysis of the same 26 games.
+5. E4: matched-exposure comparison only with authenticated synchronized combined/constituent quotes, eligibility and settlement terms. Promotions and hypothetical prices excluded from observed offers; no economic or cash P&L claims without evidence.
+
+No production changes, promotion, wagers, personal account records or secrets. Report each run, including blockers and exact new evidence; reconcile at closing. First action E2, then independent E5/E1 if blocked.
