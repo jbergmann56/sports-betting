@@ -1,0 +1,108 @@
+{
+  "protocol": "NBA_STATIC_FATIGUE_WINDOW_CONTRACT_V1",
+  "source_ref": "630684f3192df26a84b11de8f9cd93b3bcb97c36",
+  "source_objects": 10,
+  "frozen_pins_checked": 4,
+  "release_windows": {
+    "R3": {
+      "three4": {
+        "prior_count_threshold": 2,
+        "maximum_day_lag_inclusive": 3,
+        "line": 15
+      },
+      "four6": {
+        "prior_count_threshold": 3,
+        "maximum_day_lag_inclusive": 5,
+        "line": 15
+      },
+      "dates_retention_line": 51,
+      "history_sorted_line": 31,
+      "history_date_rejection_line": 25
+    },
+    "R4": {
+      "three4": {
+        "prior_count_threshold": 2,
+        "maximum_day_lag_inclusive": 3,
+        "line": 14
+      },
+      "four6": {
+        "prior_count_threshold": 3,
+        "maximum_day_lag_inclusive": 5,
+        "line": 14
+      },
+      "dates_retention_line": 49,
+      "history_sorted_line": 29,
+      "history_date_rejection_line": 25
+    }
+  },
+  "common_contract": {
+    "checked_flow_count_call_line": 64,
+    "current_season_count_line": 49,
+    "evaluator_fatigue_line": 87,
+    "evaluator_fields": [
+      "away_b2b",
+      "games_away",
+      "games_home",
+      "home_b2b"
+    ],
+    "evaluator_stage_line": 84,
+    "minimum_current_season_games_supported": 10,
+    "minimum_scope_line": 50,
+    "normalizer_average_check_line": 110,
+    "normalizer_segments_line": 103,
+    "season_boundary_month": 8,
+    "season_definition_line": 31,
+    "three4_four6_evaluation_segments_declared": false
+  },
+  "negative_controls": {
+    "changed_common_stage_threshold": "REJECTED",
+    "changed_frozen_byte": "REJECTED",
+    "changed_window_boundary": "REJECTED",
+    "missing_three4": "REJECTED"
+  },
+  "negative_controls_rejected": 4,
+  "actual_metadata_derived": 0,
+  "source_BLOBs_read": 0,
+  "outcomes_read": 0,
+  "admissions": 0,
+  "grades": 0,
+  "certified_untouched": 0,
+  "execution": {
+    "exit_code": 0,
+    "exact_GitHub_source_readback": true,
+    "model_or_scorer_executed": false,
+    "completed_iteration_count": 1
+  },
+  "limitation": "Static declared rules only; strictly prior history is a precondition. No original execution, historical availability, actual game common metadata or admission certified.",
+  "source_identities": {
+    "legacy_models/nba_r3/RELEASE_HASHES.json": "0b7a7519c686cd576fe61c1aa01672419eca87720b8f8c39b96de54ca91beb22",
+    "legacy_models/nba_r3/nba.py": "d11df93868d1cc664d0d32f26f6a8442340cc52d0b86c46b6223cc6bfc71d238",
+    "legacy_models/nba_r3/scoring_core.py": "d416e0652cab1f25d3ff2b5cee2a4b52268f72b814d80d66a49eeb47343f376e",
+    "legacy_models/nba_r4/RELEASE_HASHES.json": "72aba7903aebc4d8595bcb4fb782f44505cf8b05d5cb2439f93d6b88fa8e558a",
+    "legacy_models/nba_r4/nba.py": "763ae48e734e5272a040466a3f09ab7fb63d75222351e8affe18c6466959be44",
+    "legacy_models/nba_r4/scoring_core.py": "774d6be233793179e86b8c818108ef0d2bdeb155d96eea0a2b0acde1d1c08864",
+    "scripts/research/nba_feature_parity_report.py": "2c1aae35d1e2e5a204c489b755acde97a2e58a2a3fb33fdc44d9aac8734b2ed3",
+    "scripts/research/nba_prospective_evaluation.py": "f6fd9750cac3167572bba646fc76c3594603343107576dcc151cd4f7f39643ea",
+    "scripts/research/nba_prospective_normalization.py": "a0bb1100229fdcc873a086bb2cd9513d381a9334f46a56ea6ff69d4f61458c84",
+    "scripts/research/nba_verified_admission_flow.py": "4b573115c98a31b3a9f211b8bfbc8417df92760d67c87f4c59445bfb9be8d3c9"
+  },
+  "checker_sha256": "f5d835fd580b110c8e98f7e91cf5b2f640c6b1e5a351e6caff5052f2c40b6018",
+  "night": "20270101",
+  "scheduled_slot": "2027-01-02T04:00:00-06:00",
+  "verification_completed_by": "2027-01-02T04:08:07-06:00",
+  "root_metadata": {
+    "observed_by": "2027-01-02T04:06:23-06:00",
+    "complete_listings": 3,
+    "cursors": 0,
+    "backup_folders": 15,
+    "backup_root_children": 17,
+    "NBA_date_folders": 27,
+    "capture_folders": 140,
+    "date_named_captures": 137,
+    "latest_backup": "db_backup_20270101T130505Z",
+    "latest_NBA_date": "2027-01-01",
+    "latest_capture": "20270101T130427Z_a3b9a6",
+    "Jan1_model_qualification": "PENDING",
+    "body_inventory_replayed": false
+  }
+}
