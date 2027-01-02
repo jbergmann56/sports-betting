@@ -725,3 +725,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 2, 8:59 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-2-equal-team-weights) confirmed the missing forecast rerun and [tested equal team weights](decisions/2027-01-02-nhl-ml-team-weights.md).
 
 [January 2, 9:28 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-2-moneyline-timing-sensitivity) found no new forecast run and [tested moneyline timing sensitivity](decisions/2027-01-02-nhl-ml-timing-weights.md).
+
+[January 2, 9:59 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-2-native-pair-freeze) froze all 14 January 2 totals pairs and [audited 13 December price pairs](decisions/2027-01-02-nhl-ml-paste-coverage.md).

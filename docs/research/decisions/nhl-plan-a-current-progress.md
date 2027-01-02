@@ -1,14 +1,14 @@
 # NHL model research plan and progress
 
-**January 2, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80) · [9:28 a.m. Central check](2026-12-29-nhl-prospective-watch.md#january-2-moneyline-timing-sensitivity)**
+**January 2, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80) · [9:59 a.m. Central check](2026-12-29-nhl-prospective-watch.md#january-2-native-pair-freeze)**
 
-**Montreal at Florida starts at noon Central.** No verified Day-0 OU V1 and V15 Conditional Count V6 pairs for [today's 14 games](../reproduction/nhl-2026-12-04/jan02_slate_enrollment_20270102T152835Z.csv). The morning alert was waiting for prices. The 7:08 a.m. run failed certificate verification. No new run or missed cutoff. Recheck before each start.
+**All 14 January 2 pairs frozen before puck drop.** The 9:44 a.m. rerun recovered after the earlier certificate failure. Verified [Day-0 OU V1 and V15 Conditional Count V6](../reproduction/nhl-2026-12-04/jan02_native_pairs.csv) against the original Bovada quotes. [Montreal at Florida](../reproduction/nhl-2026-12-04/jan02_slate_enrollment_20270102T155837Z.csv) starts at noon Central. Recheck status before each start and verify actual starts afterward.
 
-**This run.** [Excluding December 19](2027-01-02-nhl-ml-timing-weights.md) left 13 graded games on two dates with verified pregame captures. MomentumNHL and PuckCast scored better than Day-0 under all three weighting methods. Week 8 trailed. Too little evidence for promotion. All 1,384 scoped tests passed.
+**Coverage through January 17.** 48 sealed pairs, including today's 14 pending actual start checks. No early pair found for 107 games on January 3–17. All [68 upcoming starts](../reproduction/nhl-2026-12-04/jan02_17_start_times_1753.csv) unchanged. No new missed cutoff. Preserve [December 30](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch), [December 31](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [overnight](2026-12-29-nhl-prospective-watch.md#january-2-morning-forecast-failure-and-team-sensitivity) gaps.
 
-**Coverage through January 17.** 34 sealed pairs. No early pair verified for 121 upcoming games across [68 start times](../reproduction/nhl-2026-12-04/jan02_17_start_times_1753.csv). No reschedules. [Five January 1 starts](../reproduction/nhl-2026-12-04/jan01_starts_1723.csv) verified. Retain the [December 31 follow-up gaps](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [December 30 Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch). Never backfill.
+**This run.** [Recovered both moneyline prices for 13 December games](2027-01-02-nhl-ml-paste-coverage.md) from chat. Zero verified bookmaker receipts. Market comparison blocked. All 1,393 scoped tests passed.
 
-**Current plan.** Monitor issuance through January 17, keep results sealed and verify starts. Next audit the 13 games for timed two-sided Bovada moneyline evidence. Continue Grand Salami distribution and authority checks. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) lacks verified joint uncertainty and approval. No sizing, authority or daily app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Keep the holdout sealed through January 17. Next match January 2 moneyline forecasts to the original capture and check publisher timing. Continue Grand Salami distribution and authority checks. Original registry and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) lacks verified joint uncertainty and approval. Authority, sizing and daily app unchanged. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Previous night · January 1–2, 10 p.m. to 6 a.m. Central.**
 
