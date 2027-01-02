@@ -1,0 +1,727 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T12:42:54.742Z",
+  "kind": "A3.12 official start and final verification with a historical score sensitivity. Same 06 CT slot.",
+  "verified_head_before": "3026710e35a76d29d1e60c248a305639b9eb2405",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 119,
+  "reference_heads": {
+    "PR80": "5cda509f513bf01f30c211ea498549b0fbd75049",
+    "PR80_previous": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "Individual NHL games only. Preserve inspected historical roles and sealed native cohorts.",
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-direct-v15-provenance.json",
+      "commit": "3026710e35a76d29d1e60c248a305639b9eb2405",
+      "sha256": "69ee473f882092cbf497d0dbdae94a7b233708b6d92a1925e4c70695f108b003"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "3026710e35a76d29d1e60c248a305639b9eb2405",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "3026710e35a76d29d1e60c248a305639b9eb2405",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "3026710e35a76d29d1e60c248a305639b9eb2405",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "3026710e35a76d29d1e60c248a305639b9eb2405",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-direct-day0.md",
+      "commit": "5cda509f513bf01f30c211ea498549b0fbd75049",
+      "sha256": "fc67c5131ca0191e1e84bec85481872084b8da697197616a6b16d06136c23a52"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-original-training-sources.md",
+      "commit": "5cda509f513bf01f30c211ea498549b0fbd75049",
+      "sha256": "2f0aa3b883cd38062d809fb8e94ec433b3569023094032a3df553a3143e25df2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "5cda509f513bf01f30c211ea498549b0fbd75049",
+      "sha256": "9a8e9dacebc39eee72666481d72fc19717853b5716bad802f0c6dfa3604ba4eb"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "5cda509f513bf01f30c211ea498549b0fbd75049",
+      "sha256": "4ac6d85b3e01e89d04ead8673ed68295576af836f28b525ad074b4e013ba08e9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T123208Z.csv",
+      "commit": "5cda509f513bf01f30c211ea498549b0fbd75049",
+      "sha256": "af4533d83f6a0145536fe695202779bd4bf6b249c0cd5d7a171cfa70ff4d3647"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/direct_day0_games.csv",
+      "commit": "5cda509f513bf01f30c211ea498549b0fbd75049",
+      "sha256": "d50b20d978d63dab86218146fa05c968eea114d151b14ef1dde77a3e450f4b5a"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/direct_day0_metrics.csv",
+      "commit": "5cda509f513bf01f30c211ea498549b0fbd75049",
+      "sha256": "7a0cce00bd1debe10fb23b67718feffc2dd7f1713bf33e1caa35ec185a5d2fa9"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-direct-v15.md",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "01b48b18ea05a6931c3d151c06534d7935ae028cacdf529a8aec7a7578ab08b7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/direct_v15_games.csv",
+      "commit": "5e94b8f0a9f382c0bcb32a787c58408484109d12",
+      "sha256": "0cc8023fccc741e4d43b1fc6f5bb90d7935803b7d2bcc37cfff2095e9bd9cb3d"
+    }
+  ],
+  "hypothesis": "Archived original book observations precede the reported first puck drop on the matched November replay sample. Check official final score pairs. Test whether dropping games with ambiguous reported zone labels reverses the Day-0 versus V15 historical score ranking.",
+  "identity": "Day-0 reconstructed after outcomes using the original NHL-OU-DAY0-V1-2026-10-25 release. V15 NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 recovered score values. Freeze the old game-level releases and original quote editions. Keep Week 8 Structural as regular-season Week 8+ research lead. Week 8 is outside this two-model historical replay.",
+  "population": "Same 20 physical games on Nov 21, 22 and 24, 2026. 60 rows in the reference, one per game and market. Primary internal model comparison only uses 20 exact-line totals decisions with official finals. The sensitivity drops five uncommon zone labels after seeing their differences from the scheduled clock and leaves 11 and four games on Nov 21 and 22. No new physical games, external forecast scores or inferred quote-time model release.",
+  "chronology": "For Day-0 use the original 2025 season end training cutoff reported by PR80. V15 uses strictly earlier league-date features. Book captures at Nov 20 19:24:14.114810 UTC, Nov 22 13:20:13.274018 UTC and Nov 24 20:07:32.134870 UTC. Match original capture, record immutable NHL official reports and preserve scheduled deadlines. The original forecasts have zero verified issue times for a native pair.",
+  "method": [
+    "Read official NHL Game Summary header by stable ID and confirm both ordered teams, league date, Final status and separate scores. Verify both official goals against all 60 reference rows. Match totals to prior V15 on NHL ID, exact line, source event and original UTC snapshot with release held fixed.",
+    "Interpret official local minutes with the venue zone in November, choosing AM/PM nearest scheduled start. Verify the UTC conversion round-trips using the IANA venue zone. For five ABT, MBT or PCT labels, a venue standard time interpretation produces a 68–75 minute gap versus scheduled starts. A conversion one hour earlier is a timing sensitivity only. Official roster reports corroborate the local clock text, with the UTC meaning unresolved. Leave these five withheld for exact actual-start verification. The remaining 15 standard-zone reports give minute-level starts.",
+    "Only compare Day-0 and V15 on the exact identical historical contract, with one game one weight. Use binary logarithmic and Brier loss on decided totals, and three-state loss with the appropriate push mass. Use all 20 and the 15 conventional-zone subgroup. These are archived internal model replay scores with known outcomes. No new performance inference or independent validation."
+  ],
+  "official_report_projection_sha256": "dab2a4e893b83e9b2cf68c5be889c694b63f058db1e0c4b6d4c938ac8e7e500b",
+  "clock_summary": {
+    "2026-11-21": {
+      "n": 14,
+      "min_delay": 8,
+      "max_delay": 75,
+      "min_quote_lead_s": 82305.886,
+      "min_actual_utc": "2026-11-21T18:16:00.000Z"
+    },
+    "2026-11-22": {
+      "n": 5,
+      "min_delay": 8,
+      "max_delay": 72,
+      "min_quote_lead_s": 15466.726,
+      "min_actual_utc": "2026-11-22T17:38:00.000Z"
+    },
+    "2026-11-24": {
+      "n": 1,
+      "min_delay": 69,
+      "max_delay": 69,
+      "min_quote_lead_s": 21687.866,
+      "min_actual_utc": "2026-11-25T02:09:00.000Z"
+    }
+  },
+  "normalized_report_rows": [
+    {
+      "id": "2026020359",
+      "date": "2026-11-21",
+      "teams": [
+        "EDM",
+        "CAR"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020359.HTM",
+      "reported_start": "1:16",
+      "reported_end": "3:54",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-21T18:00:00Z",
+      "actual_start_minute_utc": "2026-11-21T18:16:00.000Z",
+      "end_minute_utc": "2026-11-21T20:54:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 82305.886,
+      "start_delay_minutes": 16,
+      "final_away": 4,
+      "final_home": 7,
+      "final_total": 11,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020360",
+      "date": "2026-11-21",
+      "teams": [
+        "CHI",
+        "CGY"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020360.HTM",
+      "reported_start": "2:38",
+      "reported_end": "5:24",
+      "reported_zone": "ABT",
+      "utc_offset_hours": -7,
+      "scheduled_utc": "2026-11-21T20:30:00Z",
+      "actual_start_minute_utc": "2026-11-21T21:38:00.000Z",
+      "end_minute_utc": "2026-11-22T00:24:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 94425.886,
+      "start_delay_minutes": 68,
+      "final_away": 4,
+      "final_home": 3,
+      "final_total": 7,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020361",
+      "date": "2026-11-21",
+      "teams": [
+        "BUF",
+        "FLA"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020361.HTM",
+      "reported_start": "6:09",
+      "reported_end": "8:37",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-21T23:00:00Z",
+      "actual_start_minute_utc": "2026-11-21T23:09:00.000Z",
+      "end_minute_utc": "2026-11-22T01:37:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 99885.886,
+      "start_delay_minutes": 9,
+      "final_away": 3,
+      "final_home": 4,
+      "final_total": 7,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020362",
+      "date": "2026-11-21",
+      "teams": [
+        "PIT",
+        "NSH"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020362.HTM",
+      "reported_start": "5:09",
+      "reported_end": "7:38",
+      "reported_zone": "CST",
+      "utc_offset_hours": -6,
+      "scheduled_utc": "2026-11-21T23:00:00Z",
+      "actual_start_minute_utc": "2026-11-21T23:09:00.000Z",
+      "end_minute_utc": "2026-11-22T01:38:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 99885.886,
+      "start_delay_minutes": 9,
+      "final_away": 3,
+      "final_home": 4,
+      "final_total": 7,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020363",
+      "date": "2026-11-21",
+      "teams": [
+        "WSH",
+        "BOS"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020363.HTM",
+      "reported_start": "7:08",
+      "reported_end": "9:49",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-22T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T00:08:00.000Z",
+      "end_minute_utc": "2026-11-22T02:49:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 103425.886,
+      "start_delay_minutes": 8,
+      "final_away": 5,
+      "final_home": 7,
+      "final_total": 12,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020364",
+      "date": "2026-11-21",
+      "teams": [
+        "CBJ",
+        "TOR"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020364.HTM",
+      "reported_start": "7:15",
+      "reported_end": "9:48",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-22T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T00:15:00.000Z",
+      "end_minute_utc": "2026-11-22T02:48:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 103845.886,
+      "start_delay_minutes": 15,
+      "final_away": 4,
+      "final_home": 3,
+      "final_total": 7,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020365",
+      "date": "2026-11-21",
+      "teams": [
+        "PHI",
+        "MTL"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020365.HTM",
+      "reported_start": "7:15",
+      "reported_end": "9:38",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-22T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T00:15:00.000Z",
+      "end_minute_utc": "2026-11-22T02:38:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 103845.886,
+      "start_delay_minutes": 15,
+      "final_away": 4,
+      "final_home": 3,
+      "final_total": 7,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020366",
+      "date": "2026-11-21",
+      "teams": [
+        "LAK",
+        "OTT"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020366.HTM",
+      "reported_start": "7:15",
+      "reported_end": "9:50",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-22T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T00:15:00.000Z",
+      "end_minute_utc": "2026-11-22T02:50:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 103845.886,
+      "start_delay_minutes": 15,
+      "final_away": 2,
+      "final_home": 4,
+      "final_total": 6,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020367",
+      "date": "2026-11-21",
+      "teams": [
+        "NYI",
+        "DET"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020367.HTM",
+      "reported_start": "7:08",
+      "reported_end": "9:31",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-22T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T00:08:00.000Z",
+      "end_minute_utc": "2026-11-22T02:31:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 103425.886,
+      "start_delay_minutes": 8,
+      "final_away": 3,
+      "final_home": 2,
+      "final_total": 5,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020368",
+      "date": "2026-11-21",
+      "teams": [
+        "NJD",
+        "STL"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020368.HTM",
+      "reported_start": "6:08",
+      "reported_end": "8:42",
+      "reported_zone": "CST",
+      "utc_offset_hours": -6,
+      "scheduled_utc": "2026-11-22T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T00:08:00.000Z",
+      "end_minute_utc": "2026-11-22T02:42:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 103425.886,
+      "start_delay_minutes": 8,
+      "final_away": 6,
+      "final_home": 9,
+      "final_total": 15,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020369",
+      "date": "2026-11-21",
+      "teams": [
+        "VGK",
+        "WPG"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020369.HTM",
+      "reported_start": "7:15",
+      "reported_end": "10:02",
+      "reported_zone": "MBT",
+      "utc_offset_hours": -6,
+      "scheduled_utc": "2026-11-22T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T01:15:00.000Z",
+      "end_minute_utc": "2026-11-22T04:02:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 107445.886,
+      "start_delay_minutes": 75,
+      "final_away": 5,
+      "final_home": 4,
+      "final_total": 9,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020370",
+      "date": "2026-11-21",
+      "teams": [
+        "ANA",
+        "UTA"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020370.HTM",
+      "reported_start": "7:11",
+      "reported_end": "9:38",
+      "reported_zone": "MST",
+      "utc_offset_hours": -7,
+      "scheduled_utc": "2026-11-22T02:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T02:11:00.000Z",
+      "end_minute_utc": "2026-11-22T04:38:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 110805.886,
+      "start_delay_minutes": 11,
+      "final_away": 2,
+      "final_home": 3,
+      "final_total": 5,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020371",
+      "date": "2026-11-21",
+      "teams": [
+        "MIN",
+        "VAN"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020371.HTM",
+      "reported_start": "8:10",
+      "reported_end": "10:54",
+      "reported_zone": "PCT",
+      "utc_offset_hours": -8,
+      "scheduled_utc": "2026-11-22T03:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T04:10:00.000Z",
+      "end_minute_utc": "2026-11-22T06:54:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 117945.886,
+      "start_delay_minutes": 70,
+      "final_away": 3,
+      "final_home": 4,
+      "final_total": 7,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020372",
+      "date": "2026-11-21",
+      "teams": [
+        "SEA",
+        "SJS"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020372.HTM",
+      "reported_start": "7:09",
+      "reported_end": "9:44",
+      "reported_zone": "PST",
+      "utc_offset_hours": -8,
+      "scheduled_utc": "2026-11-22T03:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T03:09:00.000Z",
+      "end_minute_utc": "2026-11-22T05:44:00.000Z",
+      "quote_observed_utc": "2026-11-20T19:24:14.114810+00:00",
+      "quote_lead_seconds": 114285.886,
+      "start_delay_minutes": 9,
+      "final_away": 3,
+      "final_home": 4,
+      "final_total": 7,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020373",
+      "date": "2026-11-22",
+      "teams": [
+        "CAR",
+        "NYR"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020373.HTM",
+      "reported_start": "12:38",
+      "reported_end": "3:13",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-22T17:30:00Z",
+      "actual_start_minute_utc": "2026-11-22T17:38:00.000Z",
+      "end_minute_utc": "2026-11-22T20:13:00.000Z",
+      "quote_observed_utc": "2026-11-22T13:20:13.274018+00:00",
+      "quote_lead_seconds": 15466.726,
+      "start_delay_minutes": 8,
+      "final_away": 5,
+      "final_home": 2,
+      "final_total": 7,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020374",
+      "date": "2026-11-22",
+      "teams": [
+        "BUF",
+        "TBL"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020374.HTM",
+      "reported_start": "5:12",
+      "reported_end": "7:36",
+      "reported_zone": "EST",
+      "utc_offset_hours": -5,
+      "scheduled_utc": "2026-11-22T22:00:00Z",
+      "actual_start_minute_utc": "2026-11-22T22:12:00.000Z",
+      "end_minute_utc": "2026-11-23T00:36:00.000Z",
+      "quote_observed_utc": "2026-11-22T13:20:13.274018+00:00",
+      "quote_lead_seconds": 31906.726,
+      "start_delay_minutes": 12,
+      "final_away": 6,
+      "final_home": 2,
+      "final_total": 8,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020375",
+      "date": "2026-11-22",
+      "teams": [
+        "EDM",
+        "STL"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020375.HTM",
+      "reported_start": "6:08",
+      "reported_end": "8:56",
+      "reported_zone": "CST",
+      "utc_offset_hours": -6,
+      "scheduled_utc": "2026-11-23T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-23T00:08:00.000Z",
+      "end_minute_utc": "2026-11-23T02:56:00.000Z",
+      "quote_observed_utc": "2026-11-22T13:20:13.274018+00:00",
+      "quote_lead_seconds": 38866.726,
+      "start_delay_minutes": 8,
+      "final_away": 4,
+      "final_home": 5,
+      "final_total": 9,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020376",
+      "date": "2026-11-22",
+      "teams": [
+        "PIT",
+        "DAL"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020376.HTM",
+      "reported_start": "6:08",
+      "reported_end": "8:31",
+      "reported_zone": "CST",
+      "utc_offset_hours": -6,
+      "scheduled_utc": "2026-11-23T00:00:00Z",
+      "actual_start_minute_utc": "2026-11-23T00:08:00.000Z",
+      "end_minute_utc": "2026-11-23T02:31:00.000Z",
+      "quote_observed_utc": "2026-11-22T13:20:13.274018+00:00",
+      "quote_lead_seconds": 38866.726,
+      "start_delay_minutes": 8,
+      "final_away": 0,
+      "final_home": 1,
+      "final_total": 1,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020377",
+      "date": "2026-11-22",
+      "teams": [
+        "CHI",
+        "VAN"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020377.HTM",
+      "reported_start": "6:12",
+      "reported_end": "8:45",
+      "reported_zone": "PCT",
+      "utc_offset_hours": -8,
+      "scheduled_utc": "2026-11-23T01:00:00Z",
+      "actual_start_minute_utc": "2026-11-23T02:12:00.000Z",
+      "end_minute_utc": "2026-11-23T04:45:00.000Z",
+      "quote_observed_utc": "2026-11-22T13:20:13.274018+00:00",
+      "quote_lead_seconds": 46306.726,
+      "start_delay_minutes": 72,
+      "final_away": 6,
+      "final_home": 3,
+      "final_total": 9,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    },
+    {
+      "id": "2026020385",
+      "date": "2026-11-24",
+      "teams": [
+        "VGK",
+        "EDM"
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020385.HTM",
+      "reported_start": "7:09",
+      "reported_end": "9:39",
+      "reported_zone": "ABT",
+      "utc_offset_hours": -7,
+      "scheduled_utc": "2026-11-25T01:00:00Z",
+      "actual_start_minute_utc": "2026-11-25T02:09:00.000Z",
+      "end_minute_utc": "2026-11-25T04:39:00.000Z",
+      "quote_observed_utc": "2026-11-24T20:07:32.134870+00:00",
+      "quote_lead_seconds": 21687.866,
+      "start_delay_minutes": 69,
+      "final_away": 5,
+      "final_home": 3,
+      "final_total": 8,
+      "archived_issue_time": "UNKNOWN",
+      "native_pair": "BLOCKED"
+    }
+  ],
+  "clock_label_sensitivity_rows": [
+    {
+      "id": "2026020360",
+      "second_report": "https://www.nhl.com/scores/htmlreports/20262027/RO020360.HTM",
+      "interpreted_utc": "2026-11-21T21:38:00.000Z",
+      "one_hour_earlier_sensitivity": "2026-11-21T20:38:00.000Z",
+      "offset_anomaly": true
+    },
+    {
+      "id": "2026020369",
+      "second_report": "https://www.nhl.com/scores/htmlreports/20262027/RO020369.HTM",
+      "interpreted_utc": "2026-11-22T01:15:00.000Z",
+      "one_hour_earlier_sensitivity": "2026-11-22T00:15:00.000Z",
+      "offset_anomaly": true
+    },
+    {
+      "id": "2026020371",
+      "second_report": "https://www.nhl.com/scores/htmlreports/20262027/RO020371.HTM",
+      "interpreted_utc": "2026-11-22T04:10:00.000Z",
+      "one_hour_earlier_sensitivity": "2026-11-22T03:10:00.000Z",
+      "offset_anomaly": true
+    },
+    {
+      "id": "2026020377",
+      "second_report": "https://www.nhl.com/scores/htmlreports/20262027/RO020377.HTM",
+      "interpreted_utc": "2026-11-23T02:12:00.000Z",
+      "one_hour_earlier_sensitivity": "2026-11-23T01:12:00.000Z",
+      "offset_anomaly": true
+    },
+    {
+      "id": "2026020385",
+      "second_report": "https://www.nhl.com/scores/htmlreports/20262027/RO020385.HTM",
+      "interpreted_utc": "2026-11-25T02:09:00.000Z",
+      "one_hour_earlier_sensitivity": "2026-11-25T01:09:00.000Z",
+      "offset_anomaly": true
+    }
+  ],
+  "tests": {
+    "clear_utc_start": 15,
+    "ambiguous_utc_start": 5,
+    "official_final_match": 20,
+    "min_standard_delay": 8,
+    "max_standard_delay": 16,
+    "standard_minutes_nearest_scheduled": 15,
+    "custom_offset_sensitivity_delay": [
+      8,
+      15
+    ],
+    "min_lead_under_sensitivity": 15466.726,
+    "quotes_before_scheduled": 20,
+    "quotes_before_both_interpreted_candidates": 20,
+    "original_issuance_verified": 0
+  },
+  "scores": {
+    "all": {
+      "games": 20,
+      "over": 17,
+      "day0": {
+        "log": 0.6785743275519123,
+        "brier": 0.2427480657109419,
+        "joint": 0.7305410199525593,
+        "push": 0.0490783410138249
+      },
+      "v15": {
+        "log": 0.7300175910669094,
+        "brier": 0.26825856289083483,
+        "joint": 0.8082808662875476,
+        "push": 0.07183550199219002
+      }
+    },
+    "conventional_zones": {
+      "games": 15,
+      "over": 12,
+      "day0": {
+        "log": 0.6797730234505411,
+        "brier": 0.24334457191084682,
+        "joint": 0.7336644081623233,
+        "push": 0.050896057347670255
+      },
+      "v15": {
+        "log": 0.7281735341332213,
+        "brier": 0.2673118053647422,
+        "joint": 0.8093777014761258,
+        "push": 0.0745315864982837
+      }
+    },
+    "custom_zone_minute_only": {
+      "games": 5,
+      "over": 5,
+      "day0": {
+        "log": 0.6749782398560255,
+        "brier": 0.2409585471112269,
+        "joint": 0.7211708553232672,
+        "push": 0.04362519201228879
+      },
+      "v15": {
+        "log": 0.7355497618679739,
+        "brier": 0.27109883546911284,
+        "joint": 0.8049903607218134,
+        "push": 0.06374724847390903
+      }
+    }
+  },
+  "differences": {
+    "Day0_minus_V15_log_all": -0.05144326351499717,
+    "Day0_minus_V15_log_conventional_zones": -0.04840051068268014
+  },
+  "decision": "All 20 final score pairs reconcile and 15 minute-level UTC starts are usable. Under both specified interpretations of atypical labels the original quotes predate the reported starts, with the minimum margin 15,466.726 seconds. Five exact UTC clocks remain unresolved. The historical conditional Over advantage persists on the 15-game sensitivity. Two dates and 15 decisions leave substantial sampling uncertainty. Keep the existing research lead and both native cohorts sealed.",
+  "coverage": {
+    "watch_utc": "2026-12-29T12:32:18.714817+00:00",
+    "futures": 11,
+    "eligible_native_dec29": 0,
+    "eligible_before_dec29": [
+      5,
+      41
+    ],
+    "exact65_before_dec29": 4,
+    "new_scored": 0,
+    "first_scheduled_start_ct": "18:00"
+  },
+  "plan": {
+    "A3_12": "Match-day official finals verified for all 20 reference games and venue standard UTC starts verified for 15. Five historical clock label conversions remain ambiguous. Native issuance unchanged and prospectively sealed through Jan 17 and Feb 14. Recover original Dec 15/16 Week 8 vectors and Dec 21 native feature bytes. Latest PR80 watch Dec 29 06:32:18 CT shows 0/11 native pairs."
+  },
+  "missing": "No original issuance gains. No new prospective estimates, price-dependent comparisons, returns, actual cash or modeldata synchronization evidence. A4/A5 original evidence requirements continue separately.",
+  "next": "Secure original Dec 29 Day-0/V15 pairs at the same exact line before scheduled and actual start. Confirm official starts and finals for the 11 publishers. Preserve the five historical zone anomalies until authoritative UTC evidence arrives."
+}

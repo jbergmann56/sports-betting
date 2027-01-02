@@ -1,0 +1,4590 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+  "checked_utc": "2026-12-29T08:52:42.261Z",
+  "scope": "PR #99, individual NHL games, A3.12 training-membership and validation eligibility only. Same 02 CT slot.",
+  "starting_head": "67911265d52addf4bbd99994387aabcc0ab326c8",
+  "heads": {
+    "80": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+    "94": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+    "99": "67911265d52addf4bbd99994387aabcc0ab326c8"
+  },
+  "anchor": {
+    "sha": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+    "ahead_by": 74
+  },
+  "previous_verified": {
+    "commit": "67911265d52addf4bbd99994387aabcc0ab326c8",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0247ct-closeout-identity.json",
+    "sha256": "fe96978c2b2b75acd714102528a34c2b9074473298a75255d4b4d4565fc8e9a4"
+  },
+  "sources": [
+    {
+      "commit": "67911265d52addf4bbd99994387aabcc0ab326c8",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "67911265d52addf4bbd99994387aabcc0ab326c8",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "67911265d52addf4bbd99994387aabcc0ab326c8",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "67911265d52addf4bbd99994387aabcc0ab326c8",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "67911265d52addf4bbd99994387aabcc0ab326c8",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "15f0020e864c5a9e2c07292b8e3abc710413036bd45f3db6016958fbac7eca0f"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/decisions/2026-12-29-nhl-v15-count-training.md",
+      "sha256": "dbd64b2b552d702b26d3757ef77ce602d4202aa73f25fd8862e6dc359ef35252"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/decisions/2026-12-29-nhl-count-forward-protocol.md",
+      "sha256": "ccd66db0774d63eca54dc9a0c9334551cb38fca362e8c502508033a84723eabb"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_coverage.csv",
+      "sha256": "09744d26526ef23c2ded97a3feab1d2bdada4e0ddd42a2a99c695f837bc25687"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/seasonal_fit_checks.csv",
+      "sha256": "dc73505c5cf6a902655245750c257a8e00b5197a6a013d1c5f15db45d88f8780"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_errors.csv",
+      "sha256": "7ece0e571a804b505627f1bd14f53b3ad79a1cca83eeabd94a5ad3479222be82"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/decisions/2026-12-29-nhl-selected-game-boards.md",
+      "sha256": "96a2cc3d0611f8c259a4ed987285883b501097bb60614e7447e5939dc445e540"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/decisions/2026-12-22-nhl-historical-totals-push-coverage.md",
+      "sha256": "8b779b8e91f15d8865656e2665289d40b6e5cf62655fd1538048de785b20ab45"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/oct28_seasonal_games.csv",
+      "sha256": "62ad9933568c495f2d10ac0179716ca9324172a91c33ffe9230f3cff4af4cbe1"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/selected_game_boards.csv",
+      "sha256": "11a4f17b90cf8e6d68317e279fc4b329c710a0ff1d4946c5b827c6357cfe65c5"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/wayback_v4_selected_sides.csv",
+      "sha256": "869357110a9a74c41eac9fb730637ef9a9842af88e5182dce8addef4629e7399"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_forward_replay.csv",
+      "sha256": "a7bf641367aa95988d1ef6a89704d4dcd0dcacb233d0726c0b3313b5d28b11d2"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/october_cohort_games.csv",
+      "sha256": "103e35ef5a983284d88e315ff65f6bd1e0cd1e4dbfc9a02757c99e2cb348f087"
+    },
+    {
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T084045Z.csv",
+      "sha256": "0fc1b54da35e018c2b488ad8cd518c529080cb78b670092399c917ff54e3ca2c"
+    }
+  ],
+  "objective": "Use the newly reproduced V15 Conditional Count V6 training membership to test whether any of the 218 selected historical totals boards, the prior 203-board inventory, or the earlier 2025 holdout labels can provide independent validation of this final binary. Identify the different contract snapshots without double counting games.",
+  "model_and_timing": {
+    "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "archived_binary": "V15_CONDITIONAL_COUNT_V6.joblib",
+    "binary_sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff",
+    "reconstruction": "PR #80 matched 48 preprocessing moments and 13 parameters with maximum absolute coefficient/intercept error 4.45e-16 from 5,599 games. Excluding season end 2025 changes all preprocessing means and all 13 fitted parameters. This is evidence of membership for this binary, not a refit in #99 or authentication of the unique original source.",
+    "sample_dates": [
+      "2021-10-12",
+      "2025-06-17"
+    ],
+    "season_ends": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "seasonal_candidate": "The separate seasonal ancestry flag is only candidate membership. The prior seasonal mean forecast vector and exact fit remain unrecovered; a candidate overlap is not a confirmed seasonal training record.",
+    "feature_and_quote_cutoffs": "Training input date flags do not establish intraday observability. Historic selected board receipts and same-response scope remain as previously documented. These are training and board membership joins only. No price, authenticated issue time, feature clock, grading or financial inference."
+  },
+  "method": "Normalize official ID and validate date/season. Use one selected main Total pair per physical game. Compare archived datasets using game/date, market, exact line, two canonical side IDs, capture UTC, underlying response digest and original book/event/market/outcome/price identity. Keep one game count even when snapshots differ. No forecast for the 218 boards was created or graded. Binary identity is fixed for the training-membership comparison; this does not alter labels for different forecast releases or earlier rolling fits.",
+  "result": {
+    "total": {
+      "fit_members": 5599,
+      "original_holdout_fit": 1398,
+      "selected": {
+        "physical": 218,
+        "verified_in_fit": 218,
+        "selected_role": {
+          "development": 114,
+          "holdout_2025": 104
+        },
+        "source_classes": {
+          "model_inferred": 194,
+          "observed": 24
+        },
+        "game_types": {
+          "P": 13,
+          "R": 205
+        },
+        "seasonal_candidate": 105,
+        "integer_line": 91
+      },
+      "previous": {
+        "physical": 203,
+        "fit_covered": 203,
+        "common_ids": 203,
+        "identical_pairs": 199,
+        "discrepancies": [
+          [
+            "2024021285",
+            {
+              "same_handicap": true,
+              "same_timestamp": false,
+              "same_response": false,
+              "same_side_identity": true
+            }
+          ],
+          [
+            "2024021286",
+            {
+              "same_handicap": true,
+              "same_timestamp": false,
+              "same_response": false,
+              "same_side_identity": false
+            }
+          ],
+          [
+            "2024021287",
+            {
+              "same_handicap": true,
+              "same_timestamp": false,
+              "same_response": false,
+              "same_side_identity": true
+            }
+          ],
+          [
+            "2024021288",
+            {
+              "same_handicap": true,
+              "same_timestamp": false,
+              "same_response": false,
+              "same_side_identity": true
+            }
+          ]
+        ],
+        "only_latest": 15,
+        "only_earlier": 0
+      },
+      "later_individual_totals": {
+        "dec14_18": [
+          35,
+          0
+        ],
+        "oct27_28": [
+          14,
+          0
+        ]
+      }
+    },
+    "by": [
+      {
+        "season": 2023,
+        "n": 21,
+        "source_classes": {
+          "model_inferred": 19,
+          "observed": 2
+        },
+        "game_types": {
+          "P": 1,
+          "R": 20
+        },
+        "population": {
+          "complete_date": 4,
+          "partial_date": 17
+        },
+        "same_with_previous": 21,
+        "common": 21,
+        "seasonal": 20,
+        "imputed": 0,
+        "integer_line": 9
+      },
+      {
+        "season": 2024,
+        "n": 93,
+        "source_classes": {
+          "model_inferred": 93
+        },
+        "game_types": {
+          "P": 7,
+          "R": 86
+        },
+        "population": {
+          "complete_date": 73,
+          "partial_date": 20
+        },
+        "same_with_previous": 90,
+        "common": 90,
+        "seasonal": 85,
+        "imputed": 0,
+        "integer_line": 37
+      },
+      {
+        "season": 2025,
+        "n": 104,
+        "source_classes": {
+          "model_inferred": 82,
+          "observed": 22
+        },
+        "game_types": {
+          "P": 5,
+          "R": 99
+        },
+        "population": {
+          "complete_date": 91,
+          "partial_date": 13
+        },
+        "same_with_previous": 88,
+        "common": 92,
+        "seasonal": 0,
+        "imputed": 19,
+        "integer_line": 45
+      }
+    ],
+    "rows": [
+      {
+        "id": "2022020068",
+        "date": "2022-10-20",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022020070",
+        "date": "2022-10-20",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "observed",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022020071",
+        "date": "2022-10-21",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "observed",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022020902",
+        "date": "2023-02-20",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 7,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022020903",
+        "date": "2023-02-20",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022020904",
+        "date": "2023-02-20",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022020980",
+        "date": "2023-03-02",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022020981",
+        "date": "2023-03-02",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022020982",
+        "date": "2023-03-02",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021004",
+        "date": "2023-03-05",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021005",
+        "date": "2023-03-05",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021006",
+        "date": "2023-03-06",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 7,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021007",
+        "date": "2023-03-06",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021095",
+        "date": "2023-03-18",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021096",
+        "date": "2023-03-18",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021097",
+        "date": "2023-03-18",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021098",
+        "date": "2023-03-18",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021226",
+        "date": "2023-04-03",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021227",
+        "date": "2023-04-03",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022021228",
+        "date": "2023-04-03",
+        "season": 2023,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2022030323",
+        "date": "2023-05-23",
+        "season": 2023,
+        "type": "P",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020327",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020328",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020329",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020330",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020331",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020332",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020333",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020334",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020335",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020336",
+        "date": "2023-11-28",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020356",
+        "date": "2023-12-02",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020357",
+        "date": "2023-12-02",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020358",
+        "date": "2023-12-02",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020359",
+        "date": "2023-12-02",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020360",
+        "date": "2023-12-02",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020364",
+        "date": "2023-12-02",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020392",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020393",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020394",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020395",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 7,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020396",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020397",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020398",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020399",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020400",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020401",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020402",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020403",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020404",
+        "date": "2023-12-07",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020406",
+        "date": "2023-12-08",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020593",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020594",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020595",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020596",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020597",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020598",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020599",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020600",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020601",
+        "date": "2024-01-04",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020603",
+        "date": "2024-01-05",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020635",
+        "date": "2024-01-10",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2023020636",
+        "date": "2024-01-10",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2023020637",
+        "date": "2024-01-10",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2023020638",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 7,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020639",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020640",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 7,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020641",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020642",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020643",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020644",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020645",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020646",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020647",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020648",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020649",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020650",
+        "date": "2024-01-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020681",
+        "date": "2024-01-16",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020682",
+        "date": "2024-01-16",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 7,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020683",
+        "date": "2024-01-16",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020684",
+        "date": "2024-01-16",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020685",
+        "date": "2024-01-16",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020686",
+        "date": "2024-01-16",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020687",
+        "date": "2024-01-16",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020688",
+        "date": "2024-01-16",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 7,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020689",
+        "date": "2024-01-17",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020690",
+        "date": "2024-01-17",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020691",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020692",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020693",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020694",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020695",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020696",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020697",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020698",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020699",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020700",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020701",
+        "date": "2024-01-18",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020819",
+        "date": "2024-02-12",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020820",
+        "date": "2024-02-12",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020821",
+        "date": "2024-02-12",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023020822",
+        "date": "2024-02-12",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023021026",
+        "date": "2024-03-10",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023021027",
+        "date": "2024-03-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023021028",
+        "date": "2024-03-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023021029",
+        "date": "2024-03-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023021030",
+        "date": "2024-03-11",
+        "season": 2024,
+        "type": "R",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": true,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023030113",
+        "date": "2024-04-25",
+        "season": 2024,
+        "type": "P",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023030143",
+        "date": "2024-04-25",
+        "season": 2024,
+        "type": "P",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023030133",
+        "date": "2024-04-26",
+        "season": 2024,
+        "type": "P",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023030245",
+        "date": "2024-05-16",
+        "season": 2024,
+        "type": "P",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023030216",
+        "date": "2024-05-17",
+        "season": 2024,
+        "type": "P",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023030236",
+        "date": "2024-05-17",
+        "season": 2024,
+        "type": "P",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2023030414",
+        "date": "2024-06-15",
+        "season": 2024,
+        "type": "P",
+        "source_role": "development",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020001",
+        "date": "2024-10-04",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020003",
+        "date": "2024-10-08",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020004",
+        "date": "2024-10-08",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020005",
+        "date": "2024-10-08",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020006",
+        "date": "2024-10-09",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020007",
+        "date": "2024-10-09",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020008",
+        "date": "2024-10-09",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020009",
+        "date": "2024-10-09",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020010",
+        "date": "2024-10-09",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020011",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020012",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020013",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020014",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020015",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020016",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020017",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020018",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020019",
+        "date": "2024-10-10",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020020",
+        "date": "2024-10-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020021",
+        "date": "2024-10-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020022",
+        "date": "2024-10-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020023",
+        "date": "2024-10-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020037",
+        "date": "2024-10-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "observed",
+        "in_seasonal_candidate": false,
+        "imputed": true,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020239",
+        "date": "2024-11-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020240",
+        "date": "2024-11-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020241",
+        "date": "2024-11-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020242",
+        "date": "2024-11-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020243",
+        "date": "2024-11-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020244",
+        "date": "2024-11-11",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020257",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020258",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020259",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020260",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020261",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020262",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020263",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020264",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020265",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020266",
+        "date": "2024-11-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024020459",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020460",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020461",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020462",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020463",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020464",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020465",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020466",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020467",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020468",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020469",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020470",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020471",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020472",
+        "date": "2024-12-12",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020484",
+        "date": "2024-12-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020485",
+        "date": "2024-12-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020486",
+        "date": "2024-12-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020487",
+        "date": "2024-12-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020488",
+        "date": "2024-12-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020489",
+        "date": "2024-12-15",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020490",
+        "date": "2024-12-15",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020491",
+        "date": "2024-12-15",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020492",
+        "date": "2024-12-15",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020493",
+        "date": "2024-12-15",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020558",
+        "date": "2024-12-27",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020559",
+        "date": "2024-12-27",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020560",
+        "date": "2024-12-27",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020561",
+        "date": "2024-12-27",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020562",
+        "date": "2024-12-27",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020563",
+        "date": "2024-12-27",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020564",
+        "date": "2024-12-27",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020565",
+        "date": "2024-12-27",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020570",
+        "date": "2024-12-28",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020571",
+        "date": "2024-12-28",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020572",
+        "date": "2024-12-28",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020573",
+        "date": "2024-12-28",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020574",
+        "date": "2024-12-28",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020575",
+        "date": "2024-12-28",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020576",
+        "date": "2024-12-28",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "partial_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020707",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020708",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020709",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020710",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020711",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020712",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020713",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020714",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020715",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020716",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020717",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020718",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020719",
+        "date": "2025-01-16",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020720",
+        "date": "2025-01-17",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024020721",
+        "date": "2025-01-17",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024021285",
+        "date": "2025-04-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": false,
+          "same_response": false,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024021286",
+        "date": "2025-04-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": false,
+          "same_response": false,
+          "same_side_identity": false
+        }
+      },
+      {
+        "id": "2024021287",
+        "date": "2025-04-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": false,
+          "same_response": false,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024021288",
+        "date": "2025-04-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": false,
+          "same_response": false,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024021289",
+        "date": "2025-04-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024021290",
+        "date": "2025-04-14",
+        "season": 2025,
+        "type": "R",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": false,
+        "legacy_overlap": false,
+        "match": null
+      },
+      {
+        "id": "2024030212",
+        "date": "2025-05-07",
+        "season": 2025,
+        "type": "P",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024030231",
+        "date": "2025-05-07",
+        "season": 2025,
+        "type": "P",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024030222",
+        "date": "2025-05-08",
+        "season": 2025,
+        "type": "P",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 5.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024030242",
+        "date": "2025-05-08",
+        "season": 2025,
+        "type": "P",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6.5,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      },
+      {
+        "id": "2024030411",
+        "date": "2025-06-04",
+        "season": 2025,
+        "type": "P",
+        "source_role": "holdout_2025",
+        "input_class": "model_inferred",
+        "in_seasonal_candidate": false,
+        "imputed": false,
+        "line": 6,
+        "population": "complete_date",
+        "legacy_identical_contract_snapshot": true,
+        "legacy_overlap": true,
+        "match": {
+          "same_handicap": true,
+          "same_timestamp": true,
+          "same_response": true,
+          "same_side_identity": true
+        }
+      }
+    ]
+  },
+  "decision": "All 218 selected games and all 203 older games are in the reproduced final V15 Count V6 fit. 104/218 retain source label holdout_2025 but are in-sample here. Keep earlier source labels intact and forbid this specific binary as an independent historical benchmark on those 5,599 rows. The new #80 expanding/one-season structural protocol has different fit boundaries and must use its own frozen fold membership. Thirty-five December 14–18 totals and fourteen October 27–28 physical games show zero fit ID overlap; that establishes date/ID disjointness only. The October group was used in a different posterior experiment, and preserved contemporaneous feature/quote/issue evidence limits further claims.",
+  "tests": [
+    "{\"fit\": 5599, \"historical_role_count\": 1398, \"selected\": 218, \"original\": 203, \"identical\": 199, \"same_game_line_changed_edition\": [2024021285, 2024021286, 2024021287, 2024021288], \"integer_total\": 91, \"seasonal_candidate_overlap\": 105, \"december_overlap\": 0, \"october_overlap\": 0}",
+    "Independent JavaScript and Python reconciled 5,599 unique membership rows, older and newer board IDs and exact snapshot keys, all four differing editions and zero overlap in the two later dated comparison cohorts. No game totals or prices were computed."
+  ],
+  "plan": {
+    "A3_11": "11 December 29 matched external forecasts in frozen separate publisher editions, pending official finals.",
+    "A3_12": "0/11 native December 29 at 02:40:48 CT latest pinned watch. First scheduled group 18 CT. Native 5/41 through Dec 28, four at 6.5; no new pairs. Original Dec 15/16 score outputs and Dec 21 feature bytes still outstanding. Jan 17 and Feb 14 endpoints remain sealed.",
+    "A4": "Original approval, validated exposure and independent proof pending.",
+    "A5": "Dated original rules, dispatch and timely issuance pending."
+  },
+  "next": "Track eligible same-line Dec 29 native forecast receipts before each scheduled start, preserve the frozen external editions, and continue the original Dec 16 and Dec 21 artifact recovery. When reviewing the #80 forward protocol, recognize separate research specifications and independent calendar folds. No role or release change."
+}

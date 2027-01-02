@@ -1,0 +1,823 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:34:18.660Z",
+  "type": "A3.11 closing-slot supplement. Equal-date weighting and date-error attribution for existing individual-game external ML panels.",
+  "verified_head_before": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 137,
+  "reference_heads": {
+    "PR80": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "question": "Do archived moneyline comparisons against fixed 50% and Day-0 survive alternative weighting of the three observed league dates?",
+  "sources": [
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v2-v13-exact-line-admission-audit.json",
+      "sha256": "ccef54ceb6f859e64af9fc1a63303c8c6b42ac1d76c162e62d8f263e2f13c116"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+      "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0123ct.json",
+      "sha256": "ed5cc31a96efe3f89e9940d115eea10cd120285d4bd4225ef4f3653e6e114e3b"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+      "sha256": "3b6170eeb556793f782ad080663112eccacf08f102990cb69e09da5213640094"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-00ct.json",
+      "sha256": "ec22617c7ba65ddfea0aebb28ba36bf22d7acce7b98ed5a2265d89ced669dc61"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2316ct.json",
+      "sha256": "1d70a961e2dd7b192fbd96d7f3a1a7bd56c461009dd1073eb415ac49e7968713"
+    },
+    {
+      "commit": "a6e9d78aa465c42a9fe6b9269c6aafc78d5f8460",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0229ct-publisher-editions.json",
+      "sha256": "4cacbb1aa7d26f17f6b855b9575cbccbd4a0968ce909c5af15e80bf0467c00ff"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/decisions/2026-12-29-nhl-opener-results.md",
+      "sha256": "2c94c28b1aa93252e8013bb378cd037030de7872e64e1edb47fb3eae4cdcd71e"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "1483f144b7fe5b20e15ca36ea9b6425f03aad5d5fd6a0096e46f33cc0a33ad2e"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T142310Z.csv",
+      "sha256": "fd0f06443f5d3b56c0b77cf1c13cad742fb07beb2b1a81b305ea874cb4eec42e"
+    }
+  ],
+  "population": {
+    "earlier": "22 of 23 games in Dec 19–21 archived native/external panel, with 9/8/5 games by date and documented original omission 2026020577. Use only exact home ML and original editions.",
+    "later": "25 of 25 games in Dec 26–28 external-only panel, with 11/7/7 by date. Preserve first eligible MomentumNHL and PuckCast editions. No overlap with earlier games. No new member or outside price comparisons."
+  },
+  "chronology": "Sources pin observed pregame publication or delivery evidence where available and matched official finals, including NHL overtime/shootout convention. Both panels are already examined. No change to allowed early/later editions or cutoffs. Historical archive release Day-0 ML V1 and archived Legacy SegmentChampion only in the earlier panel. V15 remains totals-only and is excluded here.",
+  "method": "Score home win once per physical game by Brier and natural log loss. Use game-weighting as baseline and equal one-third date weights and single-date omissions as sensitivity. Compare original models to Day-0 or fixed 50% as registered. Decompose Brier into the game-weighted mean of each date's squared mean forecast error plus weighted within-date centered squared error. Holding the relative weighting of the other two dates constant, calculate the one-date weight where the paired losses tie. These are deterministic retrospective diagnostics with no new holdout or inference.",
+  "results": {
+    "Dec19_21_archive": {
+      "n": 22,
+      "dates": [
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21"
+      ],
+      "by_date": {
+        "2026-12-19": {
+          "n": 9,
+          "home_wins": 5,
+          "models": {
+            "Day-0": {
+              "n": 9,
+              "brier": 0.23235103637236565,
+              "log_loss": 0.6554048706375074,
+              "bias": -0.021276198197587526,
+              "centered": 0.23189835976262263
+            },
+            "Week 8": {
+              "n": 9,
+              "brier": 0.2413235141702122,
+              "log_loss": 0.6743326979552405,
+              "bias": -0.029473066759778628,
+              "centered": 0.24045485250598586
+            },
+            "PuckCast": {
+              "n": 9,
+              "brier": 0.23481396333333335,
+              "log_loss": 0.6613363592768975,
+              "bias": -0.02929999999999997,
+              "centered": 0.23395547333333333
+            },
+            "MomentumNHL": {
+              "n": 9,
+              "brier": 0.22056977777777778,
+              "log_loss": 0.6331989752899467,
+              "bias": -0.017555555555555553,
+              "centered": 0.22026158024691356
+            },
+            "50%": {
+              "n": 9,
+              "brier": 0.25,
+              "log_loss": 0.6931471805599453,
+              "bias": -0.05555555555555555,
+              "centered": 0.2469135802469136
+            }
+          }
+        },
+        "2026-12-20": {
+          "n": 8,
+          "home_wins": 5,
+          "models": {
+            "Day-0": {
+              "n": 8,
+              "brier": 0.20943470929541222,
+              "log_loss": 0.6074466846722215,
+              "bias": -0.06564610838469631,
+              "centered": 0.2051252977493569
+            },
+            "Week 8": {
+              "n": 8,
+              "brier": 0.20863869807652088,
+              "log_loss": 0.6068988544496563,
+              "bias": -0.07423195835653622,
+              "centered": 0.20312831443507434
+            },
+            "PuckCast": {
+              "n": 8,
+              "brier": 0.20343191249999998,
+              "log_loss": 0.5960262825225935,
+              "bias": -0.06032500000000002,
+              "centered": 0.199792806875
+            },
+            "MomentumNHL": {
+              "n": 8,
+              "brier": 0.21495212500000002,
+              "log_loss": 0.6192739417578509,
+              "bias": -0.073375,
+              "centered": 0.209568234375
+            },
+            "50%": {
+              "n": 8,
+              "brier": 0.25,
+              "log_loss": 0.6931471805599453,
+              "bias": -0.125,
+              "centered": 0.234375
+            }
+          }
+        },
+        "2026-12-21": {
+          "n": 5,
+          "home_wins": 2,
+          "models": {
+            "Day-0": {
+              "n": 5,
+              "brier": 0.3398703498116755,
+              "log_loss": 0.8812284836193301,
+              "bias": 0.04604034405873873,
+              "centered": 0.3377506365306284
+            },
+            "Week 8": {
+              "n": 5,
+              "brier": 0.36990798355443166,
+              "log_loss": 0.9524965828463479,
+              "bias": 0.03013075012371851,
+              "centered": 0.3690001214514137
+            },
+            "PuckCast": {
+              "n": 5,
+              "brier": 0.33482010599999995,
+              "log_loss": 0.8685017020597426,
+              "bias": 0.04489999999999998,
+              "centered": 0.33280409599999994
+            },
+            "MomentumNHL": {
+              "n": 5,
+              "brier": 0.30484220000000006,
+              "log_loss": 0.8066248160421473,
+              "bias": 0.04019999999999997,
+              "centered": 0.3032261600000001
+            },
+            "50%": {
+              "n": 5,
+              "brier": 0.25,
+              "log_loss": 0.6931471805599453,
+              "bias": 0.1,
+              "centered": 0.24000000000000005
+            }
+          }
+        }
+      },
+      "game_weighted": {
+        "Day-0": {
+          "n": 22,
+          "brier": 0.24845403412604394,
+          "log_loss": 0.6892890786914543,
+          "bias": -0.022111496843734754,
+          "centered": 0.24796511583337344
+        },
+        "Week 8": {
+          "n": 22,
+          "brier": 0.25866186954164705,
+          "log_loss": 0.7130303650648252,
+          "bias": -0.03220270532144115,
+          "centered": 0.25762485531162754
+        },
+        "PuckCast": {
+          "n": 22,
+          "brier": 0.24613097727272726,
+          "log_loss": 0.6846702729077973,
+          "bias": -0.023718181818181815,
+          "centered": 0.24556842512396695
+        },
+        "MomentumNHL": {
+          "n": 22,
+          "brier": 0.2376798181818182,
+          "log_loss": 0.6675502905401395,
+          "bias": -0.02472727272727273,
+          "centered": 0.2370683801652893
+        },
+        "50%": {
+          "n": 22,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599453,
+          "bias": -0.045454545454545456,
+          "centered": 0.2479338842975206
+        }
+      },
+      "equal_date_weighted": {
+        "Day-0": {
+          "brier": 0.26055203182648445,
+          "log_loss": 0.7146933463096863,
+          "date_error_component": 0.0022339976482438546,
+          "within_date_component": 0.24622003647780002
+        },
+        "Week 8": {
+          "brier": 0.2732900652670549,
+          "log_loss": 0.7445760450837483,
+          "date_error_component": 0.002565469755668152,
+          "within_date_component": 0.2560963997859789
+        },
+        "PuckCast": {
+          "brier": 0.25768866061111106,
+          "log_loss": 0.7086214479530778,
+          "date_error_component": 0.0021326956818181818,
+          "within_date_component": 0.24399828159090908
+        },
+        "MomentumNHL": {
+          "brier": 0.2467880342592593,
+          "log_loss": 0.6863659110299817,
+          "date_error_component": 0.0024511410353535348,
+          "within_date_component": 0.23522867714646464
+        },
+        "50%": {
+          "brier": 0.25,
+          "log_loss": 0.6931471805599453,
+          "date_error_component": 0.00921717171717172,
+          "within_date_component": 0.2407828282828283
+        }
+      },
+      "contrasts": [
+        {
+          "first": "Week 8",
+          "second": "Day-0",
+          "game_weighted": {
+            "brier": 0.010207835415603106,
+            "log_loss": 0.023741286373370918
+          },
+          "equal_date_weighted": {
+            "brier": 0.012738033440570451,
+            "log_loss": 0.029882698774062022
+          },
+          "by_date": [
+            {
+              "day": "2026-12-19",
+              "brier": 0.008972477797846545,
+              "log_loss": 0.018927827317733126
+            },
+            {
+              "day": "2026-12-20",
+              "brier": -0.0007960112188913349,
+              "log_loss": -0.0005478302225652154
+            },
+            {
+              "day": "2026-12-21",
+              "brier": 0.030037633742756142,
+              "log_loss": 0.07126809922701771
+            }
+          ],
+          "omit_date": [
+            {
+              "day": "2026-12-19",
+              "brier": 0.011063082997126938,
+              "log_loss": 0.02707368110419739
+            },
+            {
+              "day": "2026-12-20",
+              "brier": 0.016495747778171477,
+              "log_loss": 0.03762078157104898
+            },
+            {
+              "day": "2026-12-21",
+              "brier": 0.004375541789969961,
+              "log_loss": 0.009762812004651567
+            }
+          ],
+          "date_bias_difference": 0.0003314721074242975,
+          "within_date_error_difference": 0.009876363308178898,
+          "any_mix_ranking_fixed": {
+            "brier": false,
+            "log_loss": false
+          }
+        },
+        {
+          "first": "PuckCast",
+          "second": "Day-0",
+          "game_weighted": {
+            "brier": -0.002323056853316685,
+            "log_loss": -0.004618805783657032
+          },
+          "equal_date_weighted": {
+            "brier": -0.0028633712153733892,
+            "log_loss": -0.006071898356608485
+          },
+          "by_date": [
+            {
+              "day": "2026-12-19",
+              "brier": 0.0024629269609676985,
+              "log_loss": 0.005931488639390081
+            },
+            {
+              "day": "2026-12-20",
+              "brier": -0.006002796795412241,
+              "log_loss": -0.011420402149628028
+            },
+            {
+              "day": "2026-12-21",
+              "brier": -0.00505024381167557,
+              "log_loss": -0.012726781559587508
+            }
+          ],
+          "omit_date": [
+            {
+              "day": "2026-12-19",
+              "brier": -0.005636430263205816,
+              "log_loss": -0.011922855768843332
+            },
+            {
+              "day": "2026-12-20",
+              "brier": -0.00022034831497635965,
+              "log_loss": -0.0007321792888161927
+            },
+            {
+              "day": "2026-12-21",
+              "brier": -0.0015209430420346226,
+              "log_loss": -0.0022341070260302187
+            }
+          ],
+          "date_bias_difference": -0.00010130196642567282,
+          "within_date_error_difference": -0.002221754886890942,
+          "any_mix_ranking_fixed": {
+            "brier": false,
+            "log_loss": false
+          }
+        },
+        {
+          "first": "MomentumNHL",
+          "second": "Day-0",
+          "game_weighted": {
+            "brier": -0.010774215944225757,
+            "log_loss": -0.021738788151314803
+          },
+          "equal_date_weighted": {
+            "brier": -0.013763997567225156,
+            "log_loss": -0.028327435279704605
+          },
+          "by_date": [
+            {
+              "day": "2026-12-19",
+              "brier": -0.011781258594587868,
+              "log_loss": -0.022205895347560678
+            },
+            {
+              "day": "2026-12-20",
+              "brier": 0.0055174157045878025,
+              "log_loss": 0.011827257085629372
+            },
+            {
+              "day": "2026-12-21",
+              "brier": -0.03502814981167546,
+              "log_loss": -0.07460366757718284
+            }
+          ],
+          "omit_date": [
+            {
+              "day": "2026-12-19",
+              "brier": -0.010077032570898092,
+              "log_loss": -0.021415406246221513
+            },
+            {
+              "day": "2026-12-20",
+              "brier": -0.020083719743547668,
+              "log_loss": -0.04091938542956863
+            },
+            {
+              "day": "2026-12-21",
+              "brier": -0.003640705983211062,
+              "log_loss": -0.006190294202529922
+            }
+          ],
+          "date_bias_difference": 0.00021714338710968019,
+          "within_date_error_difference": -0.010991359331335382,
+          "any_mix_ranking_fixed": {
+            "brier": false,
+            "log_loss": false
+          }
+        }
+      ]
+    },
+    "Dec26_28_publishers": {
+      "n": 25,
+      "dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "by_date": {
+        "2026-12-26": {
+          "n": 11,
+          "home_wins": 10,
+          "models": {
+            "PuckCast": {
+              "n": 11,
+              "brier": 0.22071337181818185,
+              "log_loss": 0.6319743177237712,
+              "bias": -0.33599090909090906,
+              "centered": 0.10782348082644627
+            },
+            "MomentumNHL": {
+              "n": 11,
+              "brier": 0.224128,
+              "log_loss": 0.6392241072559997,
+              "bias": -0.3412727272727272,
+              "centered": 0.1076609256198347
+            },
+            "50%": {
+              "n": 11,
+              "brier": 0.25,
+              "log_loss": 0.6931471805599453,
+              "bias": -0.4090909090909091,
+              "centered": 0.08264462809917356
+            }
+          }
+        },
+        "2026-12-27": {
+          "n": 7,
+          "home_wins": 4,
+          "models": {
+            "PuckCast": {
+              "n": 7,
+              "brier": 0.33083742857142856,
+              "log_loss": 0.8588763757498182,
+              "bias": -0.11000000000000001,
+              "centered": 0.3187374285714286
+            },
+            "MomentumNHL": {
+              "n": 7,
+              "brier": 0.320683,
+              "log_loss": 0.8364216531935343,
+              "bias": -0.1227142857142857,
+              "centered": 0.30562420408163266
+            },
+            "50%": {
+              "n": 7,
+              "brier": 0.25,
+              "log_loss": 0.6931471805599453,
+              "bias": -0.07142857142857142,
+              "centered": 0.24489795918367346
+            }
+          }
+        },
+        "2026-12-28": {
+          "n": 7,
+          "home_wins": 4,
+          "models": {
+            "PuckCast": {
+              "n": 7,
+              "brier": 0.20979942857142858,
+              "log_loss": 0.609116117403966,
+              "bias": 0.0008571428571428499,
+              "centered": 0.20979869387755096
+            },
+            "MomentumNHL": {
+              "n": 7,
+              "brier": 0.22096271428571423,
+              "log_loss": 0.6323684469065814,
+              "bias": -0.015571428571428554,
+              "centered": 0.22072024489795913
+            },
+            "50%": {
+              "n": 7,
+              "brier": 0.25,
+              "log_loss": 0.6931471805599453,
+              "bias": -0.07142857142857142,
+              "centered": 0.24489795918367346
+            }
+          }
+        }
+      },
+      "game_weighted": {
+        "PuckCast": {
+          "n": 25,
+          "brier": 0.24849220360000007,
+          "log_loss": 0.6891065978815188,
+          "bias": -0.17839599999999997,
+          "centered": 0.216667070784
+        },
+        "MomentumNHL": {
+          "n": 25,
+          "brier": 0.25027712,
+          "log_loss": 0.6925198352206724,
+          "bias": -0.18888000000000002,
+          "centered": 0.21460146559999999
+        },
+        "50%": {
+          "n": 25,
+          "brier": 0.25,
+          "log_loss": 0.6931471805599452,
+          "bias": -0.22,
+          "centered": 0.20159999999999997
+        }
+      },
+      "equal_date_weighted": {
+        "PuckCast": {
+          "brier": 0.2537834096536797,
+          "log_loss": 0.6999889369591852,
+          "date_error_component": 0.05305975775064934,
+          "within_date_component": 0.19543244584935063
+        },
+        "MomentumNHL": {
+          "brier": 0.25525790476190474,
+          "log_loss": 0.7026714024520385,
+          "date_error_component": 0.055529867012987,
+          "within_date_component": 0.19474725298701295
+        },
+        "50%": {
+          "brier": 0.25,
+          "log_loss": 0.6931471805599453,
+          "date_error_component": 0.07649350649350652,
+          "within_date_component": 0.17350649350649353
+        }
+      },
+      "contrasts": [
+        {
+          "first": "MomentumNHL",
+          "second": "PuckCast",
+          "game_weighted": {
+            "brier": 0.0017849163999999473,
+            "log_loss": 0.003413237339153552
+          },
+          "equal_date_weighted": {
+            "brier": 0.0014744951082250601,
+            "log_loss": 0.0026824654928533365
+          },
+          "by_date": [
+            {
+              "day": "2026-12-26",
+              "brier": 0.0034146281818181468,
+              "log_loss": 0.0072497895322284345
+            },
+            {
+              "day": "2026-12-27",
+              "brier": -0.010154428571428564,
+              "log_loss": -0.02245472255628389
+            },
+            {
+              "day": "2026-12-28",
+              "brier": 0.011163285714285653,
+              "log_loss": 0.023252329502615465
+            }
+          ],
+          "omit_date": [
+            {
+              "day": "2026-12-26",
+              "brier": 0.0005044285714286278,
+              "log_loss": 0.00039880347316567644
+            },
+            {
+              "day": "2026-12-27",
+              "brier": 0.006427995000000047,
+              "log_loss": 0.013472999520712348
+            },
+            {
+              "day": "2026-12-28",
+              "brier": -0.0018622272222223457,
+              "log_loss": -0.004301965168859723
+            }
+          ],
+          "date_bias_difference": 0.0024701092623376567,
+          "within_date_error_difference": -0.0006851928623376746,
+          "any_mix_ranking_fixed": {
+            "brier": false,
+            "log_loss": false
+          }
+        },
+        {
+          "first": "PuckCast",
+          "second": "50%",
+          "game_weighted": {
+            "brier": -0.0015077963999999278,
+            "log_loss": -0.00404058267842633
+          },
+          "equal_date_weighted": {
+            "brier": 0.0037834096536796813,
+            "log_loss": 0.0068417563992398955
+          },
+          "by_date": [
+            {
+              "day": "2026-12-26",
+              "brier": -0.029286628181818153,
+              "log_loss": -0.06117286283617407
+            },
+            {
+              "day": "2026-12-27",
+              "brier": 0.08083742857142856,
+              "log_loss": 0.16572919518987295
+            },
+            {
+              "day": "2026-12-28",
+              "brier": -0.04020057142857142,
+              "log_loss": -0.0840310631559793
+            }
+          ],
+          "omit_date": [
+            {
+              "day": "2026-12-26",
+              "brier": 0.020318428571428515,
+              "log_loss": 0.04084906601694693
+            },
+            {
+              "day": "2026-12-27",
+              "brier": -0.03353093944444446,
+              "log_loss": -0.0700621629605428
+            },
+            {
+              "day": "2026-12-28",
+              "brier": 0.013539393888888973,
+              "log_loss": 0.027066826396177524
+            }
+          ],
+          "date_bias_difference": -0.023433748742857176,
+          "within_date_error_difference": 0.021925952342857102,
+          "any_mix_ranking_fixed": {
+            "brier": false,
+            "log_loss": false
+          }
+        },
+        {
+          "first": "MomentumNHL",
+          "second": "50%",
+          "game_weighted": {
+            "brier": 0.00027712000000001957,
+            "log_loss": -0.0006273453392727779
+          },
+          "equal_date_weighted": {
+            "brier": 0.005257904761904741,
+            "log_loss": 0.009524221892093232
+          },
+          "by_date": [
+            {
+              "day": "2026-12-26",
+              "brier": -0.025872000000000006,
+              "log_loss": -0.053923073303945634
+            },
+            {
+              "day": "2026-12-27",
+              "brier": 0.070683,
+              "log_loss": 0.14327447263358906
+            },
+            {
+              "day": "2026-12-28",
+              "brier": -0.029037285714285765,
+              "log_loss": -0.06077873365336384
+            }
+          ],
+          "omit_date": [
+            {
+              "day": "2026-12-26",
+              "brier": 0.020822857142857143,
+              "log_loss": 0.04124786949011261
+            },
+            {
+              "day": "2026-12-27",
+              "brier": -0.027102944444444416,
+              "log_loss": -0.05658916343983045
+            },
+            {
+              "day": "2026-12-28",
+              "brier": 0.011677166666666627,
+              "log_loss": 0.0227648612273178
+            }
+          ],
+          "date_bias_difference": -0.02096363948051952,
+          "within_date_error_difference": 0.021240759480519428,
+          "any_mix_ranking_fixed": {
+            "brier": false,
+            "log_loss": false
+          }
+        }
+      ]
+    }
+  },
+  "date_weight_at_change": [
+    {
+      "first": "MomentumNHL",
+      "second": "PuckCast",
+      "metric": "brier",
+      "date": "2026-12-28",
+      "weight_at_tie": 0.1429676690123183,
+      "observed_game_weight": 0.28,
+      "equal_date_weight": 0.3333333333333333
+    },
+    {
+      "first": "MomentumNHL",
+      "second": "PuckCast",
+      "metric": "log_loss",
+      "date": "2026-12-28",
+      "weight_at_tie": 0.15612684774374616,
+      "observed_game_weight": 0.28,
+      "equal_date_weight": 0.3333333333333333
+    },
+    {
+      "first": "PuckCast",
+      "second": "50%",
+      "metric": "brier",
+      "date": "2026-12-27",
+      "weight_at_tie": 0.2931836837943753,
+      "observed_game_weight": 0.28,
+      "equal_date_weight": 0.3333333333333333
+    },
+    {
+      "first": "PuckCast",
+      "second": "50%",
+      "metric": "log_loss",
+      "date": "2026-12-27",
+      "weight_at_tie": 0.297136262796573,
+      "observed_game_weight": 0.28,
+      "equal_date_weight": 0.3333333333333333
+    },
+    {
+      "first": "MomentumNHL",
+      "second": "50%",
+      "metric": "brier",
+      "date": "2026-12-27",
+      "weight_at_tie": 0.2771660548806433,
+      "observed_game_weight": 0.28,
+      "equal_date_weight": 0.3333333333333333
+    },
+    {
+      "first": "MomentumNHL",
+      "second": "50%",
+      "metric": "log_loss",
+      "date": "2026-12-27",
+      "weight_at_tie": 0.28313886683739975,
+      "observed_game_weight": 0.28,
+      "equal_date_weight": 0.3333333333333333
+    }
+  ],
+  "numerical_findings": [
+    "In the 25-game panel PuckCast minus 50% changed from -0.001508 Brier / -0.004041 log loss under game weighting to +0.003783 / +0.006842 under equal-date weighting. MomentumNHL minus 50% likewise became worse on both metrics with equal-date weighting.",
+    "PuckCast stays ahead of MomentumNHL under equal date weighting, but removing Dec 28 reverses the order on both metrics. For the original 25 games, MomentumNHL's +0.001785 Brier gap to PuckCast comprises +0.002470 in the date-level squared-error component and -0.000685 in within-date centered error.",
+    "In the separate 22-game archive, Week 8 minus Day-0 stayed positive on both losses under all three single-date omissions. The Brier range was +0.004376 to +0.016496. This is consistent within the archived subset and does not overturn the established Week 8 research lead."
+  ],
+  "limitations": "Only three adjacent dates per panel. Team repetition and very different home-win prevalence by date constrain generalization. Do not interpret centered error as discrimination or infer a statistically significant difference, prices, return or authority. No outcomes from either native totals window accessed for this analysis.",
+  "verification": "32 checks passed in both identical runs. Verified exact source model order and pinned full-sample scores, date-level Brier decomposition and 47 disjoint physical game IDs. Both workflows passed on the preceding #99 receipt.",
+  "next_plan": {
+    "external": "Grade Dec 29 external ML and goals separately after actual starts and all eligible official finals. No publisher ranking decision on the three earlier dates.",
+    "native": "11/11 December 29 frozen including six exact 6.5. Last verified #80 watch 08:23:14 CT. First start 18 CT. Actual starts and settlements pending. January 17 and February 14 endpoints remain sealed.",
+    "A3 archive": "Original Dec 15–16 Week 8 issue files and Dec 21 exact native features remain missing. Requested IDs 2026020588 and 2026020589 already resolved in the separate Dec 21 ML/PL close and their actual-start clocks are verified.",
+    "A4": "Approval, exposure, timing and independent validation outstanding.",
+    "A5": "Original dated dispatch and matched timely issuance, quote and rules evidence outstanding. Holdout sealed."
+  },
+  "unavailable": "No new eligible games, native calibration, pricing-relative or cash results, or modeldata synchronization evidence.",
+  "next": "Continue once a matching original archive receipt becomes available or the December 29 schedule reaches actual puck drop. Use frozen publisher goal and moneyline evaluators only after official final eligibility."
+}

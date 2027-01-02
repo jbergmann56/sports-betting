@@ -1,0 +1,269 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T16:32:24.820Z",
+  "type": "Closing-slot A3 individual forecast snapshot eligibility. No extra scheduled slot.",
+  "verified_head_before": "8e450061f908855f585be67f691a829afd318371",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 160,
+  "reference_heads": {
+    "PR80": "b9a47cddc3c4d6d060c222652fc84b4c5c38e4a5",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "8e450061f908855f585be67f691a829afd318371",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "8e450061f908855f585be67f691a829afd318371",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "8e450061f908855f585be67f691a829afd318371",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-closure-blocked-1021ct.json",
+      "commit": "8e450061f908855f585be67f691a829afd318371",
+      "sha256": "208cfa0919434ceb5be49f8311a2f1250731e2b9686868b7c67346525a7f2160"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week8-v15-common-ordered-totals.json",
+      "commit": "8e450061f908855f585be67f691a829afd318371",
+      "sha256": "8b6aceb3bca6e8f37840474710e27f992bd92156c768eed895b66648018556c9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_selection_pairs.csv",
+      "commit": "b9a47cddc3c4d6d060c222652fc84b4c5c38e4a5",
+      "sha256": "870bbff751cfc3d426d1ff7befe58fa6f8d9413b3cd0170b43225d01f3db946e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_selection_coverage.csv",
+      "commit": "b9a47cddc3c4d6d060c222652fc84b4c5c38e4a5",
+      "sha256": "2d41a501099a4a544b69265cef85fb250cfbf6e01e57768e227a6fd9030c47f9"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-selection.md",
+      "commit": "b9a47cddc3c4d6d060c222652fc84b4c5c38e4a5",
+      "sha256": "2527fc8661d29beb62eb08a64f74dba894965a586480a362435b92fcae15e18e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "b9a47cddc3c4d6d060c222652fc84b4c5c38e4a5",
+      "sha256": "b282a5ec6108e0380092556d46e0c665be257d8171f48393584227d48e37b15a"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T161904Z.csv",
+      "commit": "b9a47cddc3c4d6d060c222652fc84b4c5c38e4a5",
+      "sha256": "c38ec4aee0da1b393522c1b365b2fc1878dc35881c78b9e523d15034f12fbd6c"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    }
+  ],
+  "objective": "Determine whether the newly surfaced individual V11 snapshots preserve eligible paired evidence for A3 and whether snapshot membership is independent of exact total. Reconcile the snapshots to the original complete research cohort rather than add game counts.",
+  "population": "Five historical December 14–18 2026 regular-season dates, 630 individual forecast rows in full exports, 110 saved rows. The totals audit maps to 35 physical games, not 35 new games. The 11-game December 15 and four-game December 16 subsets use the exact earlier selected run IDs. No archived native settlement evidence opened from December 21 or later.",
+  "releases": {
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "frozen_labels": "Week 8 Structural applies to the regular-season Week 8+ comparison. Day-0 comparator and V15 full-game totals only.",
+    "chronology": "Historical research input issuance unverified. Snapshot capture and ingestion dates do not prove original bookmaker or forecast eligibility. For the current native slate registered pair uses feature cutoff as of 13:13:14 UTC before scheduled first start 18:00 CT."
+  },
+  "method": "Independently join new #80 per-game selection audit to the previously frozen score ledger on official NHL game ID, official slate date, market OU, exact numeric main line and selected run. Count all retained individual forecast rows by date and compare the documented full-file-pair and snapshot-pair indicators. Partition retained release coverage by exact total independent of results. Recompute prior V15 minus Day-0 mean ordered loss from the published paired row scores. No fitting, no filling missing probabilities and no evaluation of the selected-release subset as a new model comparison.",
+  "findings": {
+    "dates": [
+      {
+        "date": "2026-12-14",
+        "run": "NHL_V11_RESEARCH_2026-12-14_5634454602ec",
+        "stored_rows": 16,
+        "all_rows": 90,
+        "retention": 0.17777777777777778,
+        "pairs": 5,
+        "exact_existing_identity": 5,
+        "same_run": true,
+        "by_release": {
+          "NHL-OU-DAY0-V1-2026-10-25": 2,
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 3
+        },
+        "snapshot_pair_status": [
+          "0"
+        ],
+        "complete_file_pair_status": [
+          "1"
+        ]
+      },
+      {
+        "date": "2026-12-15",
+        "run": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542",
+        "stored_rows": 33,
+        "all_rows": 198,
+        "retention": 0.16666666666666666,
+        "pairs": 11,
+        "exact_existing_identity": 11,
+        "same_run": true,
+        "by_release": {
+          "NHL-OU-DAY0-V1-2026-10-25": 6,
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 5
+        },
+        "snapshot_pair_status": [
+          "0"
+        ],
+        "complete_file_pair_status": [
+          "1"
+        ]
+      },
+      {
+        "date": "2026-12-16",
+        "run": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892",
+        "stored_rows": 13,
+        "all_rows": 72,
+        "retention": 0.18055555555555555,
+        "pairs": 4,
+        "exact_existing_identity": 4,
+        "same_run": true,
+        "by_release": {
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 3,
+          "NHL-OU-DAY0-V1-2026-10-25": 1
+        },
+        "snapshot_pair_status": [
+          "0"
+        ],
+        "complete_file_pair_status": [
+          "1"
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "run": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f",
+        "stored_rows": 25,
+        "all_rows": 144,
+        "retention": 0.1736111111111111,
+        "pairs": 8,
+        "exact_existing_identity": 8,
+        "same_run": true,
+        "by_release": {
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 6,
+          "NHL-OU-DAY0-V1-2026-10-25": 2
+        },
+        "snapshot_pair_status": [
+          "0"
+        ],
+        "complete_file_pair_status": [
+          "1"
+        ]
+      },
+      {
+        "date": "2026-12-18",
+        "run": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "stored_rows": 23,
+        "all_rows": 126,
+        "retention": 0.18253968253968253,
+        "pairs": 7,
+        "exact_existing_identity": 7,
+        "same_run": true,
+        "by_release": {
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 5,
+          "NHL-OU-DAY0-V1-2026-10-25": 2
+        },
+        "snapshot_pair_status": [
+          "0"
+        ],
+        "complete_file_pair_status": [
+          "1"
+        ]
+      }
+    ],
+    "by_total": [
+      {
+        "line": "6.0",
+        "games": 13,
+        "complete_snapshot_pairs": 0,
+        "selected": {
+          "NHL-OU-DAY0-V1-2026-10-25": 13
+        }
+      },
+      {
+        "line": "5.5",
+        "games": 3,
+        "complete_snapshot_pairs": 0,
+        "selected": {
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 3
+        }
+      },
+      {
+        "line": "6.5",
+        "games": 18,
+        "complete_snapshot_pairs": 0,
+        "selected": {
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 18
+        }
+      },
+      {
+        "line": "7.0",
+        "games": 1,
+        "complete_snapshot_pairs": 0,
+        "selected": {
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": 1
+        }
+      }
+    ],
+    "sums": {
+      "all": 630,
+      "stored": 110,
+      "full_pairs": 35
+    },
+    "exact_existing_35": 35,
+    "unique_physical_games": 35,
+    "old_delta_replay": 0.00276389194381325,
+    "snapshot_values": [
+      "0"
+    ],
+    "file_values": [
+      "1"
+    ],
+    "issuance": [
+      "UNVERIFIED"
+    ],
+    "clock": {
+      "unique": 11,
+      "pregame": 11,
+      "mismatches": 0,
+      "latest": "2026-12-29T16:19:08.024986+00:00",
+      "first": "2026-12-30T00:00:00Z"
+    }
+  },
+  "interpretation": "All 35 game-date-line-run keys match the existing paired cohort. Full files retain paired Day-0 and V15 for 35 of 35; saved snapshots supply zero complete pairs. At 6.0 all 13 retained model labels are Day-0, and at 5.5, 6.5 or 7.0 all 22 are V15. Apparent head-to-head snapshot coverage is therefore completely confounded with the original total in these five dates. Do not infer a generic selection rule, recover omitted values from the selected rows, or count the two subsets as independent comparative samples.",
+  "validation": {
+    "join": "35/35 exact prior game and main total; all five date run IDs identical. Sum of stored rows 110/630. Recovered V15 minus Day-0 ordered loss +0.00276389194381325 on exactly the previously replayed 35.",
+    "snapshot": "Zero complete saved-snapshot pairs at every line and every date. Native present date inputs and official state chronology remain as pinned.",
+    "previous_CI": [
+      "Research path guard passed",
+      "Verify repository contracts passed"
+    ]
+  },
+  "plan": {
+    "a3_archival": "Retain the original Dec 15 and Dec 16 Week 8 raw bytes and Dec 21 pregame feature source as outstanding. These selected snapshots do not close them.",
+    "a3_external": "Dec 26–28 publisher 25/25 already graded. Dec 21 separate comparison includes 2026020588 and 2026020589. Dec 29 panel has 11 frozen matches awaiting verified official starts and finals.",
+    "a3_native": "11 pregame on Dec 29, six exact 6.5; total across dates 16 frozen candidates, ten exact 6.5. Dec 29 10:19 CT independent watch unchanged. Verify actual starts after first 18:00 CT start. Preserve ordered Jan 17 and exact-6.5 Feb 14 outcome seals.",
+    "a4": "Approval, exposure, market chronology and independent validation remain missing.",
+    "a5": "Original dated v0.1 rules and dispatch and time-matched forecast issuance remain missing."
+  },
+  "limits": "Historical run recheck only. Zero newly admitted games, issued forecast receipts, native prospective scores, external effects, return or cash claims. Do not claim market synchronization or coverage outside these five archived dates.",
+  "delivery": {
+    "all_nine_scheduled_night_slots_verified": true,
+    "preceding_06_ct_receipt": "Missed",
+    "next_scheduled_research_run_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "First official actual-start check after 18:00 CT, then grade the separately frozen publisher panel after eligible official finals. Resume the archive gates only on original bytes. Keep both native endpoints sealed."
+}

@@ -1,0 +1,1136 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "check_utc": "2026-12-29T21:24:24.036Z",
+  "checkpoint_ct": "2026-12-29 15:24 America/Chicago",
+  "verified_head_before": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 regular-season NHL individual-game totals. Archived-cohort push diagnostic. A4 and A5 status only.",
+  "objective": "Determine how much of the prior Week 8 Structural and V15 game-weighted push log-loss difference relative to Day-0 is explained by average push probability at each exact total, and how much by variation within that exact total.",
+  "research_hypothesis": "If the pooled push benefit arises largely from exact-line average levels, replacing each release's game-specific push probabilities with its own exact-line mean will preserve the pooled comparison. Keeping conditional direction fixed separates within-line push variation from directional forecasts.",
+  "releases": {
+    "week8": "Week 8 Structural comparison lead, original archive label Legacy SegmentChampion (research).",
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "chronology": "Pinned archive feature histories precede their league dates per original V11 sources. Resolve the December 16 refresh selected by original native receipt. Its recorded start was 14:25:57.696024 UTC on December 16, 36,242.304 seconds before the first scheduled included game. Original independent forecast dissemination and quote cutoff unavailable. Exact receipt and feature SHA-256 values are retained per date. Release roles are unchanged.",
+    "editions": [
+      {
+        "date": "2026-12-14",
+        "receipt": "NHL_V11_RESEARCH_2026-12-14_5634454602ec/scoring-pinned/native/daily_receipt.json",
+        "receipt_sha256": "2c34615100a15d52ab54b72774c9fad3d67df85bb2400a901f93d319fbed5a84",
+        "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+        "day0_sha256": "a18a2efe4dbb64c823e86073c85841767638f1fcc10fe4717563a55480964ad7",
+        "features_sha256": "9a6aedee0145781815c8aa5332cc1b87a2ab7a8e9cf1dd237848f81205bbd3dc"
+      },
+      {
+        "date": "2026-12-15",
+        "receipt": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542/scored-15/native/daily_receipt.json",
+        "receipt_sha256": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72",
+        "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+        "day0_sha256": "86d68da8612a8aa19e447f9089b01bf4d0114baf5afd4a7f5b2c3cec920b6425",
+        "features_sha256": "ea28dc6f5f1888af9481c397b4c7f82525328a4796bd3672c8ccf7a95aaf2090"
+      },
+      {
+        "date": "2026-12-16",
+        "receipt": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892/refresh16/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0",
+        "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+        "day0_sha256": "4319de2c60057a4a16979af2f54a23ca16175b3e3c31771a24f968df076f0f15",
+        "features_sha256": "e1c0deaa2be1a4b155354a5ea9610f327fc8963e4dba4ecd691dd893b69b8b33"
+      },
+      {
+        "date": "2026-12-17",
+        "receipt": "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513",
+        "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+        "day0_sha256": "94f95b9a61410eb9484e93c3dbcf41063420c203b7266e8790c3f24d6bdb4e10",
+        "features_sha256": "408f63be01a175b2e978ff211b52d62bfaffb94d6c1c62db97e2666055c0fd01"
+      },
+      {
+        "date": "2026-12-18",
+        "receipt": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5/run/scoring/native/daily_receipt.json",
+        "receipt_sha256": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd",
+        "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+        "day0_sha256": "055638dd7b5c0b6ec5799e080543850e7ed8124922768d8ce348b71e2a4a9c7b",
+        "features_sha256": "905edac5f5f1fa16d442aa9bb0a34b8112fd1b228c1ca64d708facab7c0adbc1"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-exact-total-date-weight-sensitivity-1516ct.json",
+      "commit": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+      "sha256": "78414186a02e979c72197ab2038e60fbbdab06507053abbe5df4b4c7f1a09261"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-pl-v1-results.md",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "63b46446ed75eb6b4f5f5f2b230070784a02293e7979e378eb2b46ae370aee63"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "5014980e8e370d48c5ef5acf8a039a707c4bf00553a8260291ccd83d32d873c5"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T210229Z.csv",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "b096c936dff9185cd73be811d9adb1d6c1e94128c7dc26e356786f2c6c5bdfda"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-plan-a-individual-a3-current-checkpoint.md",
+      "commit": "eaa675e55bae664c860279aedc1e13fcca5ad564",
+      "sha256": "112f1aef583b31bf7451fce13f1ee96e5b5df5da94b2cf80dc12fccc89c3b20c"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-december-65-push-direction-1251ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "c0ca9464904fab3834d53f84e1c80f4230c41a983bdac56825e8f53428ed513a"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-official-start-and-settlement-1322ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "613717875ee420003a61ffe3d98b69100b28f0438271d13879cacc3de32e0c58"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week8-conditional-score-identification-1244ct.json",
+      "commit": "a12ff9f821c3ce11173f537397e3bb225ee44a97",
+      "sha256": "00d9cc39009bd2a124946984d9ba470948e683136b85f62657d583852e74f8ee"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_games.csv",
+      "commit": "2cc6a7b289a0e7aff2b552797f1413ee6bde6ae0",
+      "sha256": "d3c8781748cff92b0c3e36284ee7c60ffa908fc4b2a12930c1a9d0928e09e9e3"
+    }
+  ],
+  "chronology": {
+    "archive_release_cutoffs": {
+      "per_date": {
+        "2026-12-11": {
+          "run_start_utc": "2026-12-11T19:30:48.532570+00:00",
+          "first_scheduled_start_utc": "2026-12-12T00:00:00Z",
+          "n": 4
+        },
+        "2026-12-12": {
+          "run_start_utc": "2026-12-12T17:42:23.577932+00:00",
+          "first_scheduled_start_utc": "2026-12-12T18:00:00Z",
+          "n": 13
+        },
+        "2026-12-13": {
+          "run_start_utc": "2026-12-13T17:35:24.797740+00:00",
+          "first_scheduled_start_utc": "2026-12-13T18:00:00Z",
+          "n": 4
+        },
+        "2026-12-14": {
+          "run_start_utc": "2026-12-14T17:41:22.727560+00:00",
+          "first_scheduled_start_utc": "2026-12-14T19:00:00Z",
+          "n": 5
+        },
+        "2026-12-15": {
+          "run_start_utc": "2026-12-15T22:26:44.496527+00:00",
+          "first_scheduled_start_utc": "2026-12-16T00:00:00Z",
+          "n": 11
+        },
+        "2026-12-16": {
+          "run_start_utc": "2026-12-16T14:25:57.696024+00:00",
+          "first_scheduled_start_utc": "2026-12-17T00:30:00Z",
+          "n": 4
+        },
+        "2026-12-17": {
+          "run_start_utc": "2026-12-17T18:24:03.310764+00:00",
+          "first_scheduled_start_utc": "2026-12-18T00:00:00Z",
+          "n": 8
+        },
+        "2026-12-18": {
+          "run_start_utc": "2026-12-18T19:18:41.947854+00:00",
+          "first_scheduled_start_utc": "2026-12-19T00:00:00Z",
+          "n": 7
+        },
+        "2026-12-19": {
+          "run_start_utc": "2026-12-19T15:47:44.187240+00:00",
+          "first_scheduled_start_utc": "2026-12-19T17:00:00Z",
+          "n": 9
+        }
+      },
+      "archive_cutoffs_verified": "Recorded run clocks precede both scheduled starts and official actual-start minutes on all 65 joined games. Retain existing timezone and shootout sensitivity from the pinned official verification.",
+      "forecast_and_features": "Retain archived per-date run and feature cutoffs and published releases. No refit. Four historical fixture artifacts provide published forecast evidence. Original independently timed issuance and quote receipt clocks remain unavailable."
+    },
+    "source_forecast_time_status": "Recorded archive run clocks precede verified official start minutes on the 65 retained comparisons. Independent historical model issuance and bookmaker observation clocks remain unavailable.",
+    "feature_cutoff_policy": "Preserve each already-pinned selected edition's cutoff, line, and forecast vector. No replay of a later replacement edition. No observations after December 19 in the analysis."
+  },
+  "population": {
+    "league_date_range": [
+      "2026-12-11",
+      "2026-12-19"
+    ],
+    "scheduled_games": 66,
+    "matched_games": 65,
+    "dates": 9,
+    "week_blocks": 2,
+    "known_exact_lines": {
+      "6": {
+        "games": 25,
+        "pushes": 2
+      },
+      "7": {
+        "games": 3,
+        "pushes": 1
+      },
+      "5.5": {
+        "games": 6,
+        "pushes": 0
+      },
+      "6.5": {
+        "games": 31,
+        "pushes": 0
+      }
+    },
+    "same_as_prior_games": 65,
+    "new_games": 0,
+    "exclusions": "Chicago at Ottawa, Dec 18, ID 2026020560 lacks archived forecasts. Use only matched original lines and exclude alternate totals, superseded editions and prospective outcomes. The four source ZIPs for 30 Git fixture games are unavailable. These fixtures are archived presence evidence."
+  },
+  "method": [
+    "Match the already-scored archived ledger to official verified facts by game ID, ordered teams, league date, exact total, and archived run time. Preserve official labels and exact release identities. Use three frozen win/push/loss vectors per game and no eligible-price analysis.",
+    "For each release, compute the mean of its push probabilities within each exact total from the saved predictions only. In the diagnostic vector, assign that exact-line mean to push and scale Over and Under to preserve the original conditional direction. Keep half-line push probability at zero. This uses no new fitted scoring parameter and provides a controlled statistical sensitivity.",
+    "Recompute means for ordered loss, push Brier, push log loss and joint log loss. Calculate the original model-minus-Day-0 difference, the matched exact-line-mean difference, and the residual caused by varying the push probability within an exact line. Use equal game weights for continuity with the archived baseline. Pooled results and the exclusion of the three exact-seven games are both reported.",
+    "For exact six and seven, hold the observed count of pushes fixed and enumerate possible placements of those pushes among the retained physical games. Evaluate the original-minus-constant push log-loss range. Check the same extremes by sorting each game's incremental push loss difference. This is a deterministic sensitivity over labels without probability weights or a sampling model. No games beyond the dates in the historical cohort are opened."
+  ],
+  "findings": {
+    "actual_games": 65,
+    "line_means": {
+      "6": {
+        "day0": 0.10906298000000002,
+        "week8": 0.16938796051599997,
+        "v15": 0.159855733208
+      },
+      "7": {
+        "day0": 0.020964360589999998,
+        "week8": 0.16778041903333332,
+        "v15": 0.14318803493333335
+      },
+      "5.5": {
+        "day0": 0,
+        "week8": 0,
+        "v15": 0
+      },
+      "6.5": {
+        "day0": 0,
+        "week8": 0,
+        "v15": 0
+      }
+    },
+    "frozen_ranges": {
+      "6": {
+        "day0": [
+          0.10906298,
+          0.10906298
+        ],
+        "week8": [
+          0.1634162363,
+          0.1712652677
+        ],
+        "v15": [
+          0.1586934803,
+          0.1603759962
+        ]
+      },
+      "7": {
+        "day0": [
+          0.02096436059,
+          0.02096436059
+        ],
+        "week8": [
+          0.1655002557,
+          0.1695076583
+        ],
+        "v15": [
+          0.1429707662,
+          0.1435884446
+        ]
+      },
+      "5.5": {
+        "day0": [
+          0,
+          0
+        ],
+        "week8": [
+          0,
+          0
+        ],
+        "v15": [
+          0,
+          0
+        ]
+      },
+      "6.5": {
+        "day0": [
+          0,
+          0
+        ],
+        "week8": [
+          0,
+          0
+        ],
+        "v15": [
+          0,
+          0
+        ]
+      }
+    },
+    "cohorts": {
+      "all": {
+        "n": 65,
+        "dates": 9,
+        "pushes": 3,
+        "models": {
+          "day0": {
+            "ordered": {
+              "observed": 0.24683506661631435,
+              "flat": 0.2468350666163002,
+              "within_line_original_minus_flat": 1.4155343563970746e-14
+            },
+            "push_log": {
+              "observed": 0.16915447359488447,
+              "flat": 0.16915447359488447,
+              "within_line_original_minus_flat": 0
+            },
+            "push_brier": {
+              "observed": 0.04339240326502848,
+              "flat": 0.04339240326502848,
+              "within_line_original_minus_flat": 0
+            },
+            "joint_log": {
+              "observed": 0.8259022748384287,
+              "flat": 0.8259022748310519,
+              "within_line_original_minus_flat": 7.37676586481939e-12
+            }
+          },
+          "week8": {
+            "ordered": {
+              "observed": 0.24775901710645112,
+              "flat": 0.24775495456500296,
+              "within_line_original_minus_flat": 0.000004062541448163204
+            },
+            "push_log": {
+              "observed": 0.15339600742650442,
+              "flat": 0.15341801000963387,
+              "within_line_original_minus_flat": -0.000022002583129454578
+            },
+            "push_brier": {
+              "observed": 0.04289589330740283,
+              "flat": 0.04290223317071668,
+              "within_line_original_minus_flat": -0.000006339863313852001
+            },
+            "joint_log": {
+              "observed": 0.8133034308575696,
+              "flat": 0.813325433431451,
+              "within_line_original_minus_flat": -0.000022002573881407805
+            }
+          },
+          "v15": {
+            "ordered": {
+              "observed": 0.24384924919046444,
+              "flat": 0.24385165702744618,
+              "within_line_original_minus_flat": -0.0000024078369817437384
+            },
+            "push_log": {
+              "observed": 0.15265019114219738,
+              "flat": 0.1527048512360679,
+              "within_line_original_minus_flat": -0.00005466009387050663
+            },
+            "push_brier": {
+              "observed": 0.04267020995271608,
+              "flat": 0.042685474205111124,
+              "within_line_original_minus_flat": -0.00001526425239504331
+            },
+            "joint_log": {
+              "observed": 0.801868973212022,
+              "flat": 0.8019236333022004,
+              "within_line_original_minus_flat": -0.00005466009017840445
+            }
+          }
+        },
+        "baseline": {
+          "week8": {
+            "ordered": {
+              "overall": 0.0009239504901367712,
+              "flat_exact_line": 0.0009198879487027634,
+              "within_line": 0.00000406254143400786
+            },
+            "push_log": {
+              "overall": -0.01575846616838006,
+              "flat_exact_line": -0.015736463585250604,
+              "within_line": -0.000022002583129454578
+            },
+            "push_brier": {
+              "overall": -0.0004965099576256515,
+              "flat_exact_line": -0.0004901700943117995,
+              "within_line": -0.000006339863313852001
+            },
+            "joint_log": {
+              "overall": -0.012598843980859087,
+              "flat_exact_line": -0.012576841399600913,
+              "within_line": -0.00002200258125817367
+            }
+          },
+          "v15": {
+            "ordered": {
+              "overall": -0.0029858174258499126,
+              "flat_exact_line": -0.0029834095888540135,
+              "within_line": -0.000002407836995899082
+            },
+            "push_log": {
+              "overall": -0.01650428245268709,
+              "flat_exact_line": -0.016449622358816585,
+              "within_line": -0.00005466009387050663
+            },
+            "push_brier": {
+              "overall": -0.0007221933123124011,
+              "flat_exact_line": -0.0007069290599173578,
+              "within_line": -0.00001526425239504331
+            },
+            "joint_log": {
+              "overall": -0.02403330162640671,
+              "flat_exact_line": -0.02397864152885154,
+              "within_line": -0.00005466009755517032
+            }
+          }
+        }
+      },
+      "without_7": {
+        "n": 62,
+        "dates": 9,
+        "pushes": 2,
+        "models": {
+          "day0": {
+            "ordered": {
+              "observed": 0.24789497237003646,
+              "flat": 0.24789497236989005,
+              "within_line_original_minus_flat": 1.4641066137244252e-13
+            },
+            "push_log": {
+              "observed": 0.11431830515276095,
+              "flat": 0.11431830515276094,
+              "within_line_original_minus_flat": 1.3877787807814457e-17
+            },
+            "push_brier": {
+              "observed": 0.03001800677680661,
+              "flat": 0.03001800677680661,
+              "within_line_original_minus_flat": 0
+            },
+            "joint_log": {
+              "observed": 0.7826748402988032,
+              "flat": 0.7826748402897515,
+              "within_line_original_minus_flat": 9.051648319768901e-12
+            }
+          },
+          "week8": {
+            "ordered": {
+              "observed": 0.24823477828086007,
+              "flat": 0.2482483435413075,
+              "within_line_original_minus_flat": -0.000013565260447434557
+            },
+            "push_log": {
+              "observed": 0.12583706130773867,
+              "flat": 0.12612505741088378,
+              "within_line_original_minus_flat": -0.00028799610314511614
+            },
+            "push_brier": {
+              "observed": 0.03281894001811044,
+              "flat": 0.032899277211778204,
+              "within_line_original_minus_flat": -0.00008033719366776215
+            },
+            "joint_log": {
+              "observed": 0.7943339042588242,
+              "flat": 0.7946219003522736,
+              "within_line_original_minus_flat": -0.00028799609344942745
+            }
+          },
+          "v15": {
+            "ordered": {
+              "observed": 0.2478584989900705,
+              "flat": 0.24786330913675328,
+              "within_line_original_minus_flat": -0.0000048101466827710215
+            },
+            "push_log": {
+              "observed": 0.12367451648501376,
+              "flat": 0.12376040576180052,
+              "within_line_original_minus_flat": -0.00008588927678675196
+            },
+            "push_brier": {
+              "observed": 0.032225749971098894,
+              "flat": 0.03224876537346261,
+              "within_line_original_minus_flat": -0.000023015402363713022
+            },
+            "joint_log": {
+              "observed": 0.790612863544627,
+              "flat": 0.7906987528156598,
+              "within_line_original_minus_flat": -0.00008588927103281296
+            }
+          }
+        },
+        "baseline": {
+          "week8": {
+            "ordered": {
+              "overall": 0.00033980591082360956,
+              "flat_exact_line": 0.0003533711714174548,
+              "within_line": -0.000013565260593845219
+            },
+            "push_log": {
+              "overall": 0.011518756154977716,
+              "flat_exact_line": 0.011806752258122846,
+              "within_line": -0.00028799610314513
+            },
+            "push_brier": {
+              "overall": 0.002800933241303833,
+              "flat_exact_line": 0.002881270434971595,
+              "within_line": -0.00008033719366776215
+            },
+            "joint_log": {
+              "overall": 0.011659063960021032,
+              "flat_exact_line": 0.011947060062522108,
+              "within_line": -0.00028799610250107577
+            }
+          },
+          "v15": {
+            "ordered": {
+              "overall": -0.000036473379965956676,
+              "flat_exact_line": -0.00003166323313677499,
+              "within_line": -0.000004810146829181683
+            },
+            "push_log": {
+              "overall": 0.009356211332252812,
+              "flat_exact_line": 0.009442100609039578,
+              "within_line": -0.00008588927678676583
+            },
+            "push_brier": {
+              "overall": 0.0022077431942922852,
+              "flat_exact_line": 0.0022307585966559983,
+              "within_line": -0.000023015402363713022
+            },
+            "joint_log": {
+              "overall": 0.007938023245823822,
+              "flat_exact_line": 0.008023912525908283,
+              "within_line": -0.00008588928008446128
+            }
+          }
+        }
+      },
+      "by_line": {
+        "6": {
+          "n": 25,
+          "dates": 9,
+          "pushes": 2,
+          "models": {
+            "day0": {
+              "ordered": {
+                "observed": 0.25458056597568907,
+                "flat": 0.2545805659753259,
+                "within_line_original_minus_flat": 3.631539513548887e-13
+              },
+              "push_log": {
+                "observed": 0.2835093967788472,
+                "flat": 0.2835093967788471,
+                "within_line_original_minus_flat": 5.551115123125783e-17
+              },
+              "push_brier": {
+                "observed": 0.07444465680648038,
+                "flat": 0.07444465680648038,
+                "within_line_original_minus_flat": 0
+              },
+              "joint_log": {
+                "observed": 0.9348133840245574,
+                "flat": 0.9348133840021089,
+                "within_line_original_minus_flat": 2.244848751331574e-11
+              }
+            },
+            "week8": {
+              "ordered": {
+                "observed": 0.2578439176382535,
+                "flat": 0.2578775594841631,
+                "within_line_original_minus_flat": -0.00003364184590959329
+              },
+              "push_log": {
+                "observed": 0.31207591204319185,
+                "flat": 0.3127901423789918,
+                "within_line_original_minus_flat": -0.0007142303357999258
+              },
+              "push_brier": {
+                "observed": 0.08139097124491389,
+                "flat": 0.08159020748520994,
+                "within_line_original_minus_flat": -0.00019923624029605236
+              },
+              "joint_log": {
+                "observed": 0.9686545459535499,
+                "flat": 0.9693687762653042,
+                "within_line_original_minus_flat": -0.0007142303117542159
+              }
+            },
+            "v15": {
+              "ordered": {
+                "observed": 0.252890253975801,
+                "flat": 0.25290218313957413,
+                "within_line_original_minus_flat": -0.000011929163773127804
+              },
+              "push_log": {
+                "observed": 0.30671280088283415,
+                "flat": 0.3069258062892653,
+                "within_line_original_minus_flat": -0.00021300540643115484
+              },
+              "push_brier": {
+                "observed": 0.07991985992832526,
+                "flat": 0.07997693812618727,
+                "within_line_original_minus_flat": -0.00005707819786200663
+              },
+              "joint_log": {
+                "observed": 0.9514519810812953,
+                "flat": 0.9516649864734564,
+                "within_line_original_minus_flat": -0.00021300539216118075
+              }
+            }
+          },
+          "baseline": {
+            "week8": {
+              "ordered": {
+                "overall": 0.0032633516625644177,
+                "flat_exact_line": 0.003296993508837165,
+                "within_line": -0.000033641846272747244
+              },
+              "push_log": {
+                "overall": 0.028566515264344672,
+                "flat_exact_line": 0.029280745600144653,
+                "within_line": -0.0007142303357999813
+              },
+              "push_brier": {
+                "overall": 0.006946314438433507,
+                "flat_exact_line": 0.007145550678729559,
+                "within_line": -0.00019923624029605236
+              },
+              "joint_log": {
+                "overall": 0.03384116192899256,
+                "flat_exact_line": 0.03455539226319526,
+                "within_line": -0.0007142303342027034
+              }
+            },
+            "v15": {
+              "ordered": {
+                "overall": -0.0016903119998880611,
+                "flat_exact_line": -0.0016783828357517794,
+                "within_line": -0.000011929164136281756
+              },
+              "push_log": {
+                "overall": 0.02320340410398697,
+                "flat_exact_line": 0.02341640951041818,
+                "within_line": -0.00021300540643121035
+              },
+              "push_brier": {
+                "overall": 0.005475203121844879,
+                "flat_exact_line": 0.005532281319706886,
+                "within_line": -0.00005707819786200663
+              },
+              "joint_log": {
+                "overall": 0.01663859705673787,
+                "flat_exact_line": 0.016851602471347538,
+                "within_line": -0.00021300541460966826
+              }
+            }
+          }
+        },
+        "7": {
+          "n": 3,
+          "dates": 3,
+          "pushes": 1,
+          "models": {
+            "day0": {
+              "ordered": {
+                "observed": 0.22493034770605683,
+                "flat": 0.2249303477087773,
+                "within_line_original_minus_flat": -2.720462743965868e-12
+              },
+              "push_log": {
+                "observed": 1.3024352880654357,
+                "flat": 1.302435288065436,
+                "within_line_original_minus_flat": -2.220446049250313e-16
+              },
+              "push_brier": {
+                "observed": 0.3197965973549476,
+                "flat": 0.3197965973549476,
+                "within_line_original_minus_flat": 0
+              },
+              "joint_log": {
+                "observed": 1.7192692553240214,
+                "flat": 1.7192692553512592,
+                "within_line_original_minus_flat": -2.723776759694374e-11
+              }
+            },
+            "week8": {
+              "ordered": {
+                "observed": 0.23792661950200097,
+                "flat": 0.23755824905470946,
+                "within_line_original_minus_flat": 0.00036837044729151613
+              },
+              "push_log": {
+                "observed": 0.7229475605476628,
+                "flat": 0.7174723637171363,
+                "within_line_original_minus_flat": 0.005475196830526552
+              },
+              "push_brier": {
+                "observed": 0.25115292795277905,
+                "flat": 0.2496299896554454,
+                "within_line_original_minus_flat": 0.0015229382973336592
+              },
+              "joint_log": {
+                "observed": 1.2053403138983088,
+                "flat": 1.199865117067782,
+                "within_line_original_minus_flat": 0.005475196830526663
+              }
+            },
+            "v15": {
+              "ordered": {
+                "observed": 0.16099141999860553,
+                "flat": 0.16094418010176792,
+                "within_line_original_minus_flat": 0.00004723989683760865
+              },
+              "push_log": {
+                "observed": 0.751480800723992,
+                "flat": 0.7508900577042601,
+                "within_line_original_minus_flat": 0.000590743019731943
+              },
+              "push_brier": {
+                "observed": 0.2585223829061379,
+                "flat": 0.2583774567258473,
+                "within_line_original_minus_flat": 0.00014492618029060544
+              },
+              "joint_log": {
+                "observed": 1.0344952396715217,
+                "flat": 1.033904496690712,
+                "within_line_original_minus_flat": 0.0005907429808096332
+              }
+            }
+          },
+          "baseline": {
+            "week8": {
+              "ordered": {
+                "overall": 0.012996271795944148,
+                "flat_exact_line": 0.012627901345932169,
+                "within_line": 0.0003683704500119789
+              },
+              "push_log": {
+                "overall": -0.5794877275177729,
+                "flat_exact_line": -0.5849629243482997,
+                "within_line": 0.005475196830526774
+              },
+              "push_brier": {
+                "overall": -0.06864366940216854,
+                "flat_exact_line": -0.0701666076995022,
+                "within_line": 0.0015229382973336592
+              },
+              "joint_log": {
+                "overall": -0.5139289414257127,
+                "flat_exact_line": -0.5194041382834771,
+                "within_line": 0.0054751968577644305
+              }
+            },
+            "v15": {
+              "ordered": {
+                "overall": -0.0639389277074513,
+                "flat_exact_line": -0.06398616760700937,
+                "within_line": 0.000047239899558071397
+              },
+              "push_log": {
+                "overall": -0.5509544873414437,
+                "flat_exact_line": -0.5515452303611759,
+                "within_line": 0.000590743019732165
+              },
+              "push_brier": {
+                "overall": -0.061274214448809705,
+                "flat_exact_line": -0.06141914062910031,
+                "within_line": 0.00014492618029060544
+              },
+              "joint_log": {
+                "overall": -0.6847740156524997,
+                "flat_exact_line": -0.6853647586605471,
+                "within_line": 0.0005907430080474008
+              }
+            }
+          }
+        },
+        "5.5": {
+          "n": 6,
+          "dates": 5,
+          "pushes": 0,
+          "models": {
+            "day0": {
+              "ordered": {
+                "observed": 0.22112402215619809,
+                "flat": 0.22112402215619809,
+                "within_line_original_minus_flat": 0
+              },
+              "push_log": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "push_brier": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "joint_log": {
+                "observed": 0.6352338252196592,
+                "flat": 0.6352338252196592,
+                "within_line_original_minus_flat": 0
+              }
+            },
+            "week8": {
+              "ordered": {
+                "observed": 0.20674708146371149,
+                "flat": 0.20674708146371149,
+                "within_line_original_minus_flat": 0
+              },
+              "push_log": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "push_brier": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "joint_log": {
+                "observed": 0.6060611107500934,
+                "flat": 0.6060611107500934,
+                "within_line_original_minus_flat": 0
+              }
+            },
+            "v15": {
+              "ordered": {
+                "observed": 0.19970523198296075,
+                "flat": 0.19970523198296075,
+                "within_line_original_minus_flat": 0
+              },
+              "push_log": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "push_brier": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "joint_log": {
+                "observed": 0.591609915309955,
+                "flat": 0.591609915309955,
+                "within_line_original_minus_flat": 0
+              }
+            }
+          },
+          "baseline": {
+            "week8": {
+              "ordered": {
+                "overall": -0.0143769406924866,
+                "flat_exact_line": -0.0143769406924866,
+                "within_line": 0
+              },
+              "push_log": {
+                "overall": 0,
+                "flat_exact_line": 0,
+                "within_line": 0
+              },
+              "push_brier": {
+                "overall": 0,
+                "flat_exact_line": 0,
+                "within_line": 0
+              },
+              "joint_log": {
+                "overall": -0.02917271446956582,
+                "flat_exact_line": -0.02917271446956582,
+                "within_line": 0
+              }
+            },
+            "v15": {
+              "ordered": {
+                "overall": -0.021418790173237334,
+                "flat_exact_line": -0.021418790173237334,
+                "within_line": 0
+              },
+              "push_log": {
+                "overall": 0,
+                "flat_exact_line": 0,
+                "within_line": 0
+              },
+              "push_brier": {
+                "overall": 0,
+                "flat_exact_line": 0,
+                "within_line": 0
+              },
+              "joint_log": {
+                "overall": -0.04362390990970422,
+                "flat_exact_line": -0.04362390990970422,
+                "within_line": 0
+              }
+            }
+          }
+        },
+        "6.5": {
+          "n": 31,
+          "dates": 9,
+          "pushes": 0,
+          "models": {
+            "day0": {
+              "ordered": {
+                "observed": 0.24768483885847892,
+                "flat": 0.24768483885847892,
+                "within_line_original_minus_flat": 0
+              },
+              "push_log": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "push_brier": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "joint_log": {
+                "observed": 0.6885194369869008,
+                "flat": 0.6885194369869008,
+                "within_line_original_minus_flat": 0
+              }
+            },
+            "week8": {
+              "ordered": {
+                "observed": 0.2485153491507974,
+                "flat": 0.2485153491507974,
+                "within_line_original_minus_flat": 0
+              },
+              "push_log": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "push_brier": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "joint_log": {
+                "observed": 0.6901926371196062,
+                "flat": 0.6901926371196062,
+                "within_line_original_minus_flat": 0
+              }
+            },
+            "v15": {
+              "ordered": {
+                "observed": 0.25312061922876083,
+                "flat": 0.25312061922876083,
+                "within_line_original_minus_flat": 0
+              },
+              "push_log": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "push_brier": {
+                "observed": 0,
+                "flat": 0,
+                "within_line_original_minus_flat": 0
+              },
+              "joint_log": {
+                "observed": 0.6994205974475728,
+                "flat": 0.6994205974475728,
+                "within_line_original_minus_flat": 0
+              }
+            }
+          },
+          "baseline": {
+            "week8": {
+              "ordered": {
+                "overall": 0.0008305102923184815,
+                "flat_exact_line": 0.0008305102923184815,
+                "within_line": 0
+              },
+              "push_log": {
+                "overall": 0,
+                "flat_exact_line": 0,
+                "within_line": 0
+              },
+              "push_brier": {
+                "overall": 0,
+                "flat_exact_line": 0,
+                "within_line": 0
+              },
+              "joint_log": {
+                "overall": 0.0016732001327054435,
+                "flat_exact_line": 0.0016732001327054435,
+                "within_line": 0
+              }
+            },
+            "v15": {
+              "ordered": {
+                "overall": 0.005435780370281917,
+                "flat_exact_line": 0.005435780370281917,
+                "within_line": 0
+              },
+              "push_log": {
+                "overall": 0,
+                "flat_exact_line": 0,
+                "within_line": 0
+              },
+              "push_brier": {
+                "overall": 0,
+                "flat_exact_line": 0,
+                "within_line": 0
+              },
+              "joint_log": {
+                "overall": 0.010901160460672021,
+                "flat_exact_line": 0.010901160460672021,
+                "within_line": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "envelopes": {
+      "6": {
+        "day0": {
+          "n": 25,
+          "k": 2,
+          "scenarios": 300,
+          "low": 2.2759572004815708e-17,
+          "high": 2.2759572004815708e-17,
+          "observed": 2.2759572004815708e-17
+        },
+        "week8": {
+          "n": 25,
+          "k": 2,
+          "scenarios": 300,
+          "low": -0.0010082959386734202,
+          "high": 0.002717680692237575,
+          "observed": -0.0007142303357997393
+        },
+        "v15": {
+          "n": 25,
+          "k": 2,
+          "scenarios": 300,
+          "low": -0.0003089410471832532,
+          "high": 0.0006468703509018591,
+          "observed": -0.00021300540643105382
+        }
+      },
+      "7": {
+        "day0": {
+          "n": 3,
+          "k": 1,
+          "scenarios": 3,
+          "low": -1.457167719820518e-16,
+          "high": -1.457167719820518e-16,
+          "observed": -1.457167719820518e-16
+        },
+        "week8": {
+          "n": 3,
+          "k": 1,
+          "scenarios": 3,
+          "low": -0.004104502060198328,
+          "high": 0.00547519683052658,
+          "observed": 0.00547519683052658
+        },
+        "v15": {
+          "n": 3,
+          "k": 1,
+          "scenarios": 3,
+          "low": -0.0010865859825501534,
+          "high": 0.0005907430197318875,
+          "observed": 0.0005907430197318875
+        }
+      }
+    },
+    "audits": {
+      "conditional_log_max": 2.220446049250313e-16,
+      "shift_identity_max": 1.206389432795163e-10
+    },
+    "share_of_pooled_push_gain": {
+      "week8": {
+        "exact_line_mean_share": 0.9986037611215232,
+        "within_line_share": 0.0013962388784768641
+      },
+      "v15": {
+        "exact_line_mean_share": 0.9966881266103388,
+        "within_line_share": 0.003311873389661198
+      }
+    },
+    "weekly_date_weight_reference": {
+      "pooled": "Week 8 ordered-loss difference changes sign with equal-date weighting. Both Week 8 and V15 have lower joint log loss across the full 65 on both weightings.",
+      "exact_line": "Across 31 exact-6.5 decisions, Week 8 and V15 both trail Day-0 in conditional log loss and Brier under both weightings. Across 23 exact-6 decisions, V15 direction is better on both weightings and Week 8 direction worse on both. The exact-six push comparison is weight-sensitive.",
+      "exclusion_sensitivity": "After excluding the three exact-seven games, both models trail Day-0 on joint log loss under both weightings. Both conditional-log contrasts and both ordered-loss contrasts reverse signs with the change in weighting. On the two December 16 decisions remaining after exclusion, equal-date reweighting contributes -0.007590 for Week 8 and +0.011878 for V15 to the aggregate conditional-log contrasts.",
+      "limitation": "The date-weighted mean answers a different question than the game-weighted mean. The magnitudes give descriptive sensitivity on the same retrospective cohort. The study gives no new promotion or inference evidence."
+    },
+    "headline": "More than 99.6% of each model's pooled push-log benefit against Day-0 persists with its own line-group mean. Both models still trail Day-0 for push log loss on exact 6.0 and after excluding exact 7.0. Exact-line substitution preserves conditional direction."
+  },
+  "evidence_classes": {
+    "descriptive": "Forecast push probability levels and ranges by exact archived total.",
+    "retrospective": "Reweighting within existing prediction components and known settled labels. The retrospective 65-game cohort is fully inspected.",
+    "out_of_sample": "Unavailable for this diagnostic.",
+    "prospective": "No native outcome inspected. The #80 official watch at 15:02:30 CT on December 29 records 11 FUT games, six exact 6.5. Feature cutoff remains 13:13:14 UTC. First scheduled starts remain 18:00 CT.",
+    "actual_cash": "Unavailable and outside scope. Original historical market cutoffs do not support return metrics."
+  },
+  "decision": "The existing aggregate comparison is dominated by push-probability levels by exact total, with only three pushes on nine dates. The within-line effects are small and sign-sensitive under alternative placements. Preserve the registered prospective comparisons and the Week 8+ lead decision.",
+  "archive_access": "The exact Week 8 package candidate is located in the Library. The last confirmed executor state is offline, so the original bytes and member hashes remain unverified.",
+  "plan_update": {
+    "A3_originals": "Structural binary and exact originals remain scorable only once original files and timestamps are recovered. The candidate in the authorized Library is still pending byte verification.",
+    "A3_push_and_direction": "Existing date-weight checks and fixed-at-line push diagnostics are complete. Preserve the exact-line and conditional endpoints and their existing score definitions.",
+    "A3_external": "December 26–28 remains 25/25 verified. December 21 games 2026020588 and 2026020589 were covered in their separate external research comparison. Await eligible finals for the frozen December 29 publisher panel.",
+    "A3_native": "Eleven candidates through December 29, all FUT at the latest official watch, six exact 6.5. Sixteen candidate games across the two dates, ten exact 6.5. Existing 13:13:14 UTC December 29 feature cutoff. Verify actual starts from 18:00 CT and preserve January 17 and February 14 seals.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "Verify official actual starts game by game at or after the December 29 18:00 CT first scheduled start. In parallel resume exact Week 8 package, feature and quote-clock recovery once original bytes can be read. Evaluate the separate publisher panel only when official finals qualify."
+  },
+  "tests": {
+    "cohort_membership_and_finals_verified": 65,
+    "achieved_conditional_log_preservation_tolerance": 1e-12,
+    "achieved_joint_log_push_shift_tolerance": 1e-9,
+    "exact_line_scenario_extremes_cross_checked": true,
+    "manifest_readback_required": true
+  },
+  "accounting": {
+    "night_20261228_verified_slots": 9,
+    "preceding_dec28_06ct_receipt": "Missing",
+    "this_run_new_slots": 0,
+    "new_games": 0
+  },
+  "delivery": "Verify one additive research record on open draft PR #99 by exact remote bytes, SHA-256 and report key. Track CI separately.",
+  "commits_ahead_before": 192
+}

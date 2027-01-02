@@ -1,0 +1,288 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:53:56.898Z",
+  "type": "A3.12 same-slot supplemental bounds for the regulation-tie offset in a previously examined short-history subgroup.",
+  "verified_head_before": "cb47634c8c3d09c057526ae3341ae8db0eb5e8d3",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 141,
+  "reference_heads": {
+    "PR80": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Determine whether the direction of the exact 6.5 Brier change from the historical regulation-tie offset is identifiable on the already examined short-history cohort without assigning individual outcomes, and contrast it with the full schedule.",
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-plan-a-individual-a3-current-checkpoint.md",
+      "commit": "cb47634c8c3d09c057526ae3341ae8db0eb5e8d3",
+      "sha256": "112f1aef583b31bf7451fce13f1ee96e5b5df5da94b2cf80dc12fccc89c3b20c"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-short-history-sample-overlap.json",
+      "commit": "cb47634c8c3d09c057526ae3341ae8db0eb5e8d3",
+      "sha256": "30b4a546eb2678bb2bd0e13fa67daf8e2c91bd0db15f9d3b04870f0b9d20f4ed"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "cb47634c8c3d09c057526ae3341ae8db0eb5e8d3",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "cb47634c8c3d09c057526ae3341ae8db0eb5e8d3",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "cb47634c8c3d09c057526ae3341ae8db0eb5e8d3",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "cb47634c8c3d09c057526ae3341ae8db0eb5e8d3",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "cb47634c8c3d09c057526ae3341ae8db0eb5e8d3",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-october-expected.md",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "52ac8a5e05b5d760462dbd2d3b9a2b3a765751afefdb800d5b82a95ec7f0438f"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "345f3f5e0b7eeee443637846fb7021f91ddc05473b9a649412656a2efff5c7e8"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-tie-offset-protocol.md",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "3d62c9132a9b37a6bccaeacc32fe0d42932f4605313763a93597da2fc9cd4a9a"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-tie-offset-results.md",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "b46b0c29fe9ade7b4f2ffebe53c495e43634f4d5248df11fae92d379981094bc"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T144059Z.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "5edfb2599403e9f6ba65b82acba2bad6b200859b6231756e700e3e7f9cdf97cf"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_fits.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "cfc2269a7e506756d0af91ba34e3287fef128fe1619b914cf6dd0f00f6ee26d2"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_forecasts.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "0f2f6d0942a2b6d1ae6fd6e5abf664f4a1a8c740c1a58d5873b65126b41138e7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_reliability.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "d85965b3b980c4cd13572bc5028e36f31cb8786821df6238daf4c4959b0edda7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_tests.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "8128d57f2aab49d30bd832bea28d9055b8f8824650a6a0c2ba9d2dcc7963cce5"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/short_history_rates.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "1865832d7b45a90a635e6a71686bf4fb7218fc084d81cd9f5f3af853586ab0bc"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/short_history_finishes.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "716f381a9c78e6c6df4701f84f5d5883a9cd95bef6d6c60d72e5e93933bd7f50"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_schedule.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "dfeedba415571b9af77ed25a2e0c5e1d781ff50cc1fc9788d9251f3fe80f0a69"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "commit": "c22ddb49b36c0393ee9fddd1f0a0ace0fa1d215c",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    }
+  ],
+  "release_identity": "Historical NHL-COUNT-TIE-EXP-v1 parent versus dated research NHL-COUNT-TIE-OFFSET-v1. The offset uses only the preceding season for estimation and preserves expected final goals. Week 8 Structural remains the NHL regular-season Week 8+ comparison lead. Day-0 is comparator and V15 applies only to totals. These historical variants do not implement or replace either release.",
+  "population": "2,798 earlier NHL games across 2023–24 and 2024–25. The identical 288 short-history regular-season games, 147 and 141 respectively, were already examined and are included in that larger set. Team history 1–9 games for the shorter team. Use the previously published within-season counts 71 and 72 Over 6.5, and 31 and 25 regulation ties. All 2,798 dates and physical IDs enter the later frozen V15 fit. No new game observations.",
+  "chronology": "Two separate season-forward fits, using preceding season data with appropriate cutoff. Original forecast issuance and individual quote clocks not part of this calculation. No current prospective outcome accessed.",
+  "method": "Join 288 exact short-history IDs to the 2,798 full-schedule tie-offset predictions by ID, date and season. Outcome counts are the already-reported within-season counts, not individual outcome assignments. For each Brier difference sort p_offset minus p_parent and assign the known number of successes to the highest or lowest shifts, yielding sharp aggregate-count bounds. Ranges are compatibility bounds, not confidence intervals. For fixed y-count K and delta p, the sum of paired Brier changes is sum(p1^2-p0^2)-2*sum(delta p for positives). Assignment to the K largest or smallest shifts gives the numerical endpoints, season by season. Pool bounds weighted by games. Subtract early-cohort bounds from the known full-schedule loss sum to obtain the complement.",
+  "findings": {
+    "checks": 292,
+    "groups": [
+      {
+        "season": "2024",
+        "n": 147,
+        "known_overs": 71,
+        "known_ties": 31,
+        "parent": [
+          0.45741484227673096,
+          0.1654715099618741
+        ],
+        "offset": [
+          0.4651657915145741,
+          0.21424905640047912
+        ],
+        "naively_sharp_brier_delta_bounds": [
+          -0.00039629886604075246,
+          -0.00026794683042746076
+        ],
+        "tie_brier_delta_bounds": [
+          -0.002143392862506386,
+          -0.0019422442185371136
+        ]
+      },
+      {
+        "season": "2025",
+        "n": 141,
+        "known_overs": 72,
+        "known_ties": 25,
+        "parent": [
+          0.4598678268401617,
+          0.1652450956168945
+        ],
+        "offset": [
+          0.4644995325798544,
+          0.19449560400606175
+        ],
+        "naively_sharp_brier_delta_bounds": [
+          -0.00047946981374417166,
+          -0.0004146245625098466
+        ],
+        "tie_brier_delta_bounds": [
+          0.00009568624728090996,
+          0.00021036499051001358
+        ]
+      }
+    ],
+    "paired": {
+      "n": 288,
+      "known_ties": 56,
+      "known_overs": 143,
+      "parent": [
+        0.45861578263591063,
+        0.1653606612721445
+      ],
+      "offset": [
+        0.4648396022444509,
+        0.20457809533237895
+      ],
+      "brier_delta_bounds": [
+        -0.0004370179758538848,
+        -0.0003397578034261288
+      ],
+      "tie_brier_delta_bounds": [
+        -0.0010471770483396889,
+        -0.0008883626266077909
+      ]
+    },
+    "full": [
+      {
+        "n": 2798,
+        "model": "parent",
+        "over65": 0.4618103112349563,
+        "observed65": 0.4403145103645461,
+        "brier65": 0.24657604336940855,
+        "tie_brier": 0.16582173481889137,
+        "observed_ties": 0.2069335239456755,
+        "tie_forecast": 0.1650619264933656
+      },
+      {
+        "n": 2798,
+        "model": "offset",
+        "over65": 0.4680208851481451,
+        "observed65": 0.4403145103645461,
+        "brier65": 0.24685966519113905,
+        "tie_brier": 0.16418510642988784,
+        "observed_ties": 0.2069335239456755,
+        "tie_forecast": 0.20405844138325144
+      }
+    ],
+    "tests": [
+      {
+        "pair": "tie",
+        "n": 2798,
+        "delta": -0.0016366283890035425,
+        "lo": -0.0026478309121834766,
+        "hi": -0.0006254258658236085,
+        "holm": 0.011259558286213816
+      },
+      {
+        "pair": "count",
+        "n": 2798,
+        "delta": 0.0022980887819608604,
+        "lo": -0.0005656982488353559,
+        "hi": 0.005161875812757077,
+        "holm": 0.4563754349266986
+      },
+      {
+        "pair": "over65",
+        "n": 2798,
+        "delta": 0.00028362182173052804,
+        "lo": 0.00004946157813833578,
+        "hi": 0.0005177820653227203,
+        "holm": 0.0913931398532654
+      },
+      {
+        "pair": "three",
+        "n": 163,
+        "delta": -0.0006736503228647397,
+        "lo": -0.005500436600463031,
+        "hi": 0.004153135954733551,
+        "holm": 1
+      },
+      {
+        "pair": "conditional_vs_parent",
+        "n": 156,
+        "delta": -0.00009736893459865534,
+        "lo": -0.0021830027887526676,
+        "hi": 0.0019882649195553568,
+        "holm": 1
+      },
+      {
+        "pair": "conditional_vs_market",
+        "n": 156,
+        "delta": -0.0006305504319238503,
+        "lo": -0.01394192154269547,
+        "hi": 0.01268082067884777,
+        "holm": 1
+      }
+    ],
+    "method": "Join 288 exact short-history IDs to the 2,798 full-schedule tie-offset predictions by ID, date and season. Outcome counts are the already-reported within-season counts, not individual outcome assignments. For each Brier difference sort p_offset minus p_parent and assign the known number of successes to the highest or lowest shifts, yielding sharp aggregate-count bounds. Ranges are compatibility bounds, not confidence intervals."
+  },
+  "complement": {
+    "outside_short_history_n": 2510,
+    "over65_brier_delta": [
+      0.0003551490456528552,
+      0.0003663087785848049
+    ],
+    "tie_brier_delta": [
+      -0.0017224851776768203,
+      -0.0017042626464183397
+    ],
+    "scope": "Complement of the 288 regular-season short-history games inside the 2,798 full games. This includes other regular and postseason games. Bounds are arithmetic, not an independent study."
+  },
+  "interpretation": "For the 288 early games the offset increases mean Over 6.5 probability from 45.86% to 46.48% against 49.65% observed. The Brier change is between -0.0004370 and -0.0003398 under every within-season assignment compatible with the observed Over counts. In the 2,510-game complement, the corresponding change lies between +0.0003551 and +0.0003663. The observed full-schedule Brier difference is +0.0002836. Only the full-schedule tie Brier test passes the six-test Holm adjustment; the subgroup bounds do not carry statistical inference.",
+  "verification": "292 checks passed twice on exact parent mean, dates, NHL IDs, phase, historical overlap and source counts. Independently joined every one of the 2,798 IDs and dates to the later V15 Count V6 fit membership. Current #80 pregame ledger matches all 11 frozen December 29 game IDs, ordered teams and scheduled starts.",
+  "limitations": "The subgroup analysis conditions on already observed aggregate outcomes and known archived forecast shifts. The arithmetic ranges are not uncertainty intervals, holdout evidence or a reason to choose a release. No price-dependent result, sizing, returns, cash or modeldata synchronization. The October expected-total formula evidence is distinct from the three missing December objects.",
+  "status": {
+    "A3_historical": "Archive diagnostic complete for this sample. Original Dec 15–16 Week 8 forecasts and Dec 21 feature files still missing.",
+    "A3_external": "December 26–28 publisher ML panel 25/25. December 21 IDs 2026020588 and 2026020589 resolved in the separate panel. December 29 external results pending official start and finals.",
+    "A3_native": "5 December 21 actual starts independently verified. 11 December 29 pairs frozen, six exact 6.5. Total 16 and ten exact 6.5. No native grades. Jan 17 ordered and Feb 14 exact 6.5 seals intact.",
+    "A4": "Approval, exposure, quote timing and independent validation pending.",
+    "A5": "Dated original dispatch, exact boundaries and pregame issuance pending; holdout sealed."
+  },
+  "latest_watch_utc": "2026-12-29T14:41:03.720243+00:00",
+  "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+  "next": "Verify December 29 actual puck drops as games begin and settle the external publisher cohort after eligible official finals. Revisit missing December source bytes only when a qualifying source appears. Use the A3 checkpoint as the plan."
+}

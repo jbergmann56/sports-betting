@@ -1,0 +1,189 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T17:47:27.938Z",
+  "type": "A3 closing-slot original forecast issuance and quote-cutoff eligibility audit.",
+  "verified_head_before": "e9b8b4ea40493bdf0537e7f1edc1726038260aa7",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 166,
+  "reference_heads": {
+    "PR80": "fea17c59e17e90b8336869ad5f3d6fdc5a12996b",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "e9b8b4ea40493bdf0537e7f1edc1726038260aa7",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "e9b8b4ea40493bdf0537e7f1edc1726038260aa7",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "e9b8b4ea40493bdf0537e7f1edc1726038260aa7",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-publisher-vintage-guard-1127ct.json",
+      "commit": "e9b8b4ea40493bdf0537e7f1edc1726038260aa7",
+      "sha256": "f684f2f00f5a2d40100c7d8752309844d5a774cf7345b4df6425cfefab59cda7"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-early-quotes.md",
+      "commit": "fea17c59e17e90b8336869ad5f3d6fdc5a12996b",
+      "sha256": "4747936fbd303c2ff9aa1701e07fa21f84558ea243a22478d83da02c149401b0"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "fea17c59e17e90b8336869ad5f3d6fdc5a12996b",
+      "sha256": "ea0f217bfafb895a6609899ea9cf2bebd0f40ddad88292c609882ab1a3ba7597"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/early_quotes_boards.csv",
+      "commit": "fea17c59e17e90b8336869ad5f3d6fdc5a12996b",
+      "sha256": "28a90d0740a4acd18985b40ea5c6c55ca007dbf9092d5f57a81562471a707851"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/early_quotes_dates.csv",
+      "commit": "fea17c59e17e90b8336869ad5f3d6fdc5a12996b",
+      "sha256": "a998a916fed6f03d39ebb6448f6c6533041638bd2507422231254cb0ce29859b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T172606Z.csv",
+      "commit": "fea17c59e17e90b8336869ad5f3d6fdc5a12996b",
+      "sha256": "54af5f0162f290682247f244b89b509eeed9153e38a6d1b7ecc5bb2a97724d6c"
+    }
+  ],
+  "objective": "Test whether the newly verified NHL archive quote timing provides a provenance-complete individual-game comparison. Differentiate a captured quote and ready prior inputs from an independently issued original forecast.",
+  "population": "The same 218 physical NHL games in the selected 2022–23 through 2024–25 archival sample. 272 quote snapshots cover those games. No alternate edition adds a unique game. The 24-hour exact price-track matches are two games on October 9, 2024 from the already inspected historical season.",
+  "method": "Preserve one original selected edition per NHL game ID. Within cumulative maximum lead windows relative to each game's scheduled start, count selected physical games, all observations, records passing the published prior-input cutoff and same-line exact price matches. Count any retained edition separately for forensic coverage. A forecast must have independent original issuance evidence to enter a paired model-market score. All inventories preserve the already fixed selection. Check current December 29 NHL ID, ordered teams and schedule independently against the frozen receipt.",
+  "finding": {
+    "observations": 272,
+    "unique_physical_games": 218,
+    "windows": [
+      {
+        "hours": 6,
+        "observations": 118,
+        "physical_games_any": 117,
+        "selected_games": 117,
+        "selected_timing_screen": 117,
+        "observations_timing_screen": 118,
+        "physical_games_timing_screen": 117,
+        "exact_price_games_selected": 1,
+        "exact_price_games_any": 1,
+        "issued_games": 0
+      },
+      {
+        "hours": 12,
+        "observations": 129,
+        "physical_games_any": 126,
+        "selected_games": 126,
+        "selected_timing_screen": 126,
+        "observations_timing_screen": 129,
+        "physical_games_timing_screen": 126,
+        "exact_price_games_selected": 1,
+        "exact_price_games_any": 1,
+        "issued_games": 0
+      },
+      {
+        "hours": 24,
+        "observations": 190,
+        "physical_games_any": 178,
+        "selected_games": 178,
+        "selected_timing_screen": 159,
+        "observations_timing_screen": 171,
+        "physical_games_timing_screen": 159,
+        "exact_price_games_selected": 1,
+        "exact_price_games_any": 2,
+        "issued_games": 0
+      },
+      {
+        "hours": 48,
+        "observations": 234,
+        "physical_games_any": 211,
+        "selected_games": 211,
+        "selected_timing_screen": 172,
+        "observations_timing_screen": 190,
+        "physical_games_timing_screen": 172,
+        "exact_price_games_selected": 3,
+        "exact_price_games_any": 8,
+        "issued_games": 0
+      },
+      {
+        "hours": 168,
+        "observations": 256,
+        "physical_games_any": 218,
+        "selected_games": 218,
+        "selected_timing_screen": 175,
+        "observations_timing_screen": 203,
+        "physical_games_timing_screen": 175,
+        "exact_price_games_selected": 4,
+        "exact_price_games_any": 12,
+        "issued_games": 0
+      },
+      {
+        "hours": null,
+        "observations": 272,
+        "physical_games_any": 218,
+        "selected_games": 218,
+        "selected_timing_screen": 175,
+        "observations_timing_screen": 219,
+        "physical_games_timing_screen": 175,
+        "exact_price_games_selected": 4,
+        "exact_price_games_any": 12,
+        "issued_games": 0
+      }
+    ],
+    "exact_24_hour_cases": [
+      {
+        "game_id": "2024020007",
+        "away": "NYR",
+        "home": "PIT",
+        "date": "2024-10-09",
+        "edition": "selected",
+        "lead_seconds": 19124,
+        "issued": "UNVERIFIED",
+        "replay": "BLOCKED"
+      },
+      {
+        "game_id": "2024020010",
+        "away": "COL",
+        "home": "VGK",
+        "date": "2024-10-09",
+        "edition": "additional_alt",
+        "lead_seconds": 44378,
+        "issued": "UNVERIFIED",
+        "replay": "BLOCKED"
+      }
+    ],
+    "latest_schedule": {
+      "n": 11,
+      "unique": 11,
+      "future": 11,
+      "changes": 0,
+      "utc": "2026-12-29T17:26:09.136858+00:00",
+      "first_utc": "2026-12-30T00:00:00Z"
+    },
+    "archive_pointer_search": "Targeted connected-context lookup for the exact original Dec 15 and 16 selected Week 8 outputs and Dec 21 feature digest surfaced no source pointer. Recovery still relies on the original verified #99 receipt."
+  },
+  "interpretation": "At 24 hours 178 selected games are within the quote lead limit and 159 pass the recorded prior-input clock check. Only one original selected game and two games across all retained editions match the exact totals price track. Both issue times remain UNVERIFIED, yielding zero eligible model-versus-market additions. Respect the occurrence and game denominators. No retrospective scoring or edge estimate was computed from these archival conditions.",
+  "identity": "Keep Week 8 Structural as regular-season Week 8+ comparison lead, Day-0 comparator, V15 game totals only. Quote time and forecast issuance do not follow from archive labels or matching terms.",
+  "plan": {
+    "a3_archival": "Original Week 8 outputs for selected Dec 15 and Dec 16 editions and the original Dec 21 feature object remain missing.",
+    "a3_external": "Dec 26–28 complete at 25/25. Separate Dec 21 close includes 2026020588 and 2026020589. The 11 Dec 29 publisher matches retain the original frozen editions and await verified actual starts and eligible official finals.",
+    "a3_native": "All 11 December 29 games remain FUT at 11:26 CT, with six exact 6.5. Across both dates 16 candidates and ten at 6.5. Inputs as of 13:13:14 UTC. First scheduled starts 18:00 CT. January 17 ordered and February 14 exact-6.5 windows stay sealed.",
+    "a4": "Original approval, exposure, timing and independent validation remain missing.",
+    "a5": "Dated original rules and dispatch and independently verified forecast issuance matched to eligible original quotes remain open."
+  },
+  "validation": "Reconciled 272 archived quote observations to exactly 218 physical IDs and one selected row per ID. Recomputed all six cumulative timing and price ledgers. Checked the 24-hour two-case condition and all 11 current schedule IDs, ordered teams and starts against the prior freeze. The latest prior #99 receipt bytes and both successful CI checks were verified.",
+  "unavailable": "No new eligible games, scores, empirical return, cash or modeldata synchronization conclusions. No archived alternative was selected using outcomes.",
+  "delivery": {
+    "nine_night_receipts_verified": true,
+    "preceding_06_ct": "Missed receipt",
+    "next_run_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Verify official actual starts after the December 29 18:00 CT scheduled first game. Grade only the separate external panel after eligible finals. Keep both native endpoint seals and seek new exact archive objects instead of replaying exhausted searches."
+}

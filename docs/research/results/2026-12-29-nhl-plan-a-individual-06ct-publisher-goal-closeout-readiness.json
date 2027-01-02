@@ -1,0 +1,132 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:12:21.238Z",
+  "type": "A3.11 same-slot supplement. Closeout validation for frozen external publisher goal point forecasts.",
+  "verified_head_before": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+  "first_additive_commit": "64ce338478db85797cf1909760b9d42a3a526f59",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 133,
+  "reference_heads": {
+    "PR80": "04bc8529756f9a88a258041580f9441a26429313",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Make the registered December 29 external goals comparison reproducible once official clocks and finals qualify. Test the primary all-11 panel and the eight-game displayed PuckCast sensitivity on only synthetic labels.",
+  "sources": [
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-closure-coverage.json",
+      "sha256": "7e5e4565e4e9395bcb423163e5c91047c4f371c0b4fc30c908937aa28d12bf07"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-publisher-closeout-readiness.json",
+      "sha256": "6b6d5c3577ea38d4d0535e937124d9aaa2fb06ddd10177f0f5efc79e2f5d0b64"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+      "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+      "sha256": "7d3440338924e9a79834bd18cc570498ea2dfd21a4942257c0b44bde25e95f38"
+    },
+    {
+      "commit": "8040e9c21b1431b49c7537fa5cd1559102f6b14c",
+      "path": "scripts/research/nhl_plan_a_individual_publisher_closeout_20261229.py",
+      "sha256": "1a421d49cbd017cb61058de67b9ca68560cf201428964e99a8f57d3979488295"
+    },
+    {
+      "commit": "04bc8529756f9a88a258041580f9441a26429313",
+      "path": "docs/research/decisions/2026-12-29-nhl-count-input-results.md",
+      "sha256": "2bf61a04501f71e00e31a7cbf31d5f37c4a6c766ffc69762a1b630bf4640e620"
+    },
+    {
+      "commit": "04bc8529756f9a88a258041580f9441a26429313",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "4e6829f779f251dc62c7172983207ebcd0292980ab54eef2c9928584f15124a7"
+    },
+    {
+      "commit": "04bc8529756f9a88a258041580f9441a26429313",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T135254Z.csv",
+      "sha256": "e4884670edde6ea2cadb29de0068ada7f3654346d489adcd1784c39e39868979"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_publisher_goal_closeout_20261229.mjs",
+      "commit": "64ce338478db85797cf1909760b9d42a3a526f59",
+      "sha256": "bb1630bb8093387d614f7d31134978d5a201b3d32a25bc37a99570ccc8c76d7c"
+    }
+  ],
+  "population": "December 29 individual NHL regular season, 11 frozen publisher goal pairs, eight visible score pairs. All games at the 07:52:58 CT #80 check remained future. Keep the original external moneyline evaluator and both sealed native totals studies separate. No eligible actual-start/final pairs exist for today's publisher panel yet.",
+  "releases_and_features": "Original MomentumNHL reported nhl-poisson-v2.2, original goal data observed 08:01:12.841408 UTC. Original PuckCast game-day embedded totals observed 08:20:18.312127 UTC. Exact PuckCast release and original feature timestamp unavailable. Prior nine-game Dec 20 mean fixed at 58/9 goals. No prices or conditional totals model predictions are used.",
+  "methods": "After official adjudication, require immutable source digest, exact ID, ordered teams, NHL local league date, exact scheduled UTC start, original actual-start and official-final digests, and first publisher receipts strictly before scheduled and actual start. Caller verifies receipt bytes and settlement. Report equal-game mean absolute error and mean forecast minus NHL final goals. Compare original MomentumNHL sums with embedded PuckCast totals and the fixed baseline in 11 games. Use the displayed PuckCast total on the fixed eight matching games only. NHL final includes overtime and the official shootout adjustment. Incomplete panels return membership gaps and no scores.",
+  "tests": {
+    "method": "Evaluated the identical research function body in JavaScript with the platform SHA-256 implementation substituted for the standard Node import during the test. Filesystem executor unavailable, so the exact Node module import execution is unverified. No CLI, database, ingestion, scorer or app integration.",
+    "n": 31,
+    "rejected_mutations": [
+      "modified frozen bytes",
+      "duplicate ID",
+      "malformed game ID",
+      "unexpected game ID",
+      "wrong league date",
+      "wrong opponent",
+      "changed schedule",
+      "receipt exactly at actual start",
+      "nonfinal",
+      "tied final",
+      "negative goal count",
+      "string goals",
+      "missing hash",
+      "bad start digest",
+      "naive clock"
+    ],
+    "synthetic_fixture": "Use frozen publisher row order with invented away goals i % 2 + 1 and home goals i % 3 + 4, with hypothetical actual clocks eight minutes after each scheduled start and placeholder digest values for testing only. Assert 11 and eight denominators, no processing of incomplete final panels, invariance to row order and exact independent sums on all six model/sample metrics.",
+    "test_scope": "All labels synthetic. No score, forecast effectiveness or model metric from today's actual outcomes is reported."
+  },
+  "findings": {
+    "actual_starts_verified_today": 0,
+    "actual_finals_admitted_today": 0,
+    "frozen_goal_pairs": 11,
+    "visible_sensitivity_pairs": 8,
+    "baseline": 6.444444444444445,
+    "forecast_mean_gap_goals": 0.23999999999999932,
+    "synthetic_checks": 31,
+    "actual_scores": null
+  },
+  "status": {
+    "A3_external": "Original 25 Dec 26–28 publisher ML finals already graded. December 21 ML/PL, including 2026020588 and 2026020589, is separate. Dec 29 goal and moneyline closeout functions ready for adjudicated inputs.",
+    "A3_native": "Five December 21 start clocks verified. Eleven Dec 29 pairs frozen with six exact 6.5, 16 and ten respectively overall. First scheduled start Dec 29 18:00 CT. January 17 and February 14 seals intact.",
+    "A3_historical": "Original Dec 15–16 Week 8 forecast bytes and Dec 21 feature receipts outside current verified material.",
+    "A4": "Original approval, exposure, timing and independent validation still required.",
+    "A5": "Dated v0.1 rules, dispatch and timely issuance plus qualifying quotes remain required."
+  },
+  "unavailable": "Actual MAE, calibration, Brier, market-relative scores, returns, cash and modeldata synchronization unavailable in this pregame check.",
+  "next": "After verified actual starts and all eligible official finals, use the external goal and moneyline checks without inspecting or grading the sealed native cohorts. First scheduled start 18:00 CT."
+}

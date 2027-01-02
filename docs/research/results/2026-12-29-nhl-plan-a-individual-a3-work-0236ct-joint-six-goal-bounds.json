@@ -1,0 +1,803 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+  "record_kind": "Same-slot A3.12 goal continuation. Count once.",
+  "scope": "NHL individual totals on PR #99, retrospective mathematical identification bounds at exact 6.0.",
+  "checked_utc": "2026-12-29T08:36:10.541Z",
+  "starting_head": "6eeea0b1999971c6421df296d896d3b844068814",
+  "pinned_heads": {
+    "80": "96ce83858a6676d237528caef421814903aebffb",
+    "94": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+    "99": "6eeea0b1999971c6421df296d896d3b844068814"
+  },
+  "anchor": {
+    "sha": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+    "reachable": true,
+    "ahead_by": 70
+  },
+  "previous_verified": {
+    "commit": "6eeea0b1999971c6421df296d896d3b844068814",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0229ct-publisher-editions.json",
+    "sha256": "4cacbb1aa7d26f17f6b855b9575cbccbd4a0968ce909c5af15e80bf0467c00ff"
+  },
+  "sources": [
+    {
+      "commit": "96ce83858a6676d237528caef421814903aebffb",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "404cf0ea2da7d8793309c508c22ee82b192be97560801dd641e4fa8512418055"
+    },
+    {
+      "commit": "6eeea0b1999971c6421df296d896d3b844068814",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "6eeea0b1999971c6421df296d896d3b844068814",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "6eeea0b1999971c6421df296d896d3b844068814",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "6eeea0b1999971c6421df296d896d3b844068814",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "6eeea0b1999971c6421df296d896d3b844068814",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "96ce83858a6676d237528caef421814903aebffb",
+      "path": "docs/research/decisions/2026-12-29-nhl-october-kelly-cohort.md",
+      "sha256": "300e7a89b22ff517be6352155e058116caa1f145eca23e89bc819835abb54e50"
+    },
+    {
+      "commit": "96ce83858a6676d237528caef421814903aebffb",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T082616Z.csv",
+      "sha256": "85b7cd5dbcd3abcd8c37253b148ce1bc28709af149d0296eae534f299d4fd01a"
+    },
+    {
+      "commit": "affed07e68c0bc322db37fbe2604612c90aa26f8",
+      "path": "docs/research/results/2026-12-26-nhl-week8-three-market-loss.csv",
+      "sha256": "2372d5b4baeafcf992700608d0faa5e193533aa7aac473def5942cbdef8f6bd6"
+    },
+    {
+      "commit": "affed07e68c0bc322db37fbe2604612c90aa26f8",
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    },
+    {
+      "commit": "affed07e68c0bc322db37fbe2604612c90aa26f8",
+      "path": "docs/research/results/2026-12-26-nhl-native-push-calibration.csv",
+      "sha256": "6cd143a3bf6954eaef666f9ce95ea72418cb55ec3879db6e0609a8d4cc08615e"
+    },
+    {
+      "commit": "affed07e68c0bc322db37fbe2604612c90aa26f8",
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    {
+      "commit": "6eeea0b1999971c6421df296d896d3b844068814",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0019ct.json",
+      "sha256": "438eedeba171b4c013eda0ebf27c2cad879a3ae9ba858970a8e06d87518e00e7"
+    },
+    {
+      "commit": "6eeea0b1999971c6421df296d896d3b844068814",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0117ct.json",
+      "sha256": "c8bcedbb47e766616987bd8f3ee5130681e2e0419e43eb5402cb8c587204ea82"
+    },
+    {
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    }
+  ],
+  "hypothesis": "At exact 6.0, determine the minimum Week 8 probability assigned to the one observed push needed for Week 8 to be capable of matching Day-0, V15, or both on push Brier and conditional direction Brier simultaneously, while remaining consistent with every archived ordered score.",
+  "population": {
+    "eligible_games": 13,
+    "observed_pushes": 1,
+    "decisions": 12,
+    "date_range": [
+      "2026-12-14",
+      "2026-12-18"
+    ],
+    "observed_push_id": "2026020547",
+    "eligibility": "Existing complete score-to-official-final overlap in the 35-game retrospective cohort. Match NHL ID, game total market, exact 6.0, non-superseded edition, exact releases and source SHA-256. Earlier 35-game cohort is within existing 65-game history. No new historical games, no new forecast records or prospective enrollments. Out-of-window or different exact totals excluded.",
+    "clocks": "Week 8 exclusive league-date feature cutoff in the recorded native run. Original quote time, raw Week 8 issuance and independently verified availability still missing. The historical outcomes and proper scores were already observed in archived, pinned studies. No December 21 onward native outcomes opened."
+  },
+  "releases": {
+    "week8": "Legacy SegmentChampion (research), Week 8 Structural leads regular-season Week 8+ research comparisons",
+    "day0": "NHL-OU-DAY0-V1-2026-10-25 baseline",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, totals comparator only"
+  },
+  "metrics": {
+    "conditional_direction_brier": "mean squared forecast error on the event direction given no push, evaluated across the 12 realized decisions only.",
+    "push_brier": "mean squared error for push occurrence over 13 games.",
+    "comparators": [
+      {
+        "loss": 0.0720388905315321,
+        "nonpush_loss": 0.011894733613181661,
+        "dir": [
+          0.26727846751714873,
+          0.7277789672821727
+        ]
+      },
+      {
+        "loss": 0.07781220329918401,
+        "nonpush_loss": 0.025529633533639864,
+        "dir": [
+          0.25683089457492625,
+          0.7068172331435932
+        ]
+      }
+    ],
+    "push_probability_supported_by_archive": [
+      0.167382947351434,
+      0.41125083594064227
+    ],
+    "simultaneous_target": "No worse than the reference on both Brier scores. For both comparators jointly, impose the smaller comparator score on each component. No actual probability or likelihood of a ranking is inferred. Conditional log loss and returns are not evaluated by this joint-Brier check."
+  },
+  "numerical_method": [
+    "On a decided game of archived normalized ordered score r and push mass q, wrong-direction conditional mass is t(q)=(sqrt(4r−q²)−q)/(2(1−q)), q feasible on [0,sqrt(2r)]. On the actual push, q lies in [1−min(1,2sqrt(r)), 1−sqrt(2r)]. These follow from the two archived squared-error components.",
+    "Fix q on the actual push. The admissible sum of q² on the 12 decided games is at most 13 times reference push Brier minus (1−q)². Minimize total t(q)² over this budget. Convert the minimum budget to the corresponding required q on the actual push by the same identity.",
+    "Let z=q² and use scales 8000 and 16000. For cost k use the clipped cell z in [k/scale,(k+1)/scale] and edge extrema plus the stationary point q=max(0,2r−sqrt(2r−4r²)). Relaxed cells charge their left endpoint and supply per-cell best/worst direction Brier. A minimum-cost convolution over the 12 games yields outer endpoint bounds. Exact left endpoints supply attainable inner bounds. Search cumulative states for the first state able to match the reference direction Brier, then transform the cost endpoints to q. Values assume independent feasibility of each game probability vector, with no common parameter or release consistency assumption. The finite bracket is a deterministic identification bound, not a confidence interval.",
+    "Independent continuous constrained solve directly enforces r=(t(1−q))²/2+(t(1−q)+q)²/2 across all 12 games. Probe 13 deterministic starts for each target; feasible witnesses corroborate inner bounds, not global optimality. Across all cases maximum RPS residual <1.3e-14. No missing model probabilities are reconstructed or enrolled."
+  ],
+  "archived_loss_constraints": [
+    {
+      "id": "2026020531",
+      "date": "2026-12-14",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.20851986857210653,
+      "archived_week8_feasible_push": [
+        0,
+        0.6457861388603916
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025720460168539277
+      ],
+      "day0_v15_conditional_wrong": [
+        0.45889408456404285,
+        0.5049149348897386
+      ]
+    },
+    {
+      "id": "2026020533",
+      "date": "2026-12-14",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.3150730594875317,
+      "archived_week8_feasible_push": [
+        0,
+        0.7938174342851532
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025643476770420708
+      ],
+      "day0_v15_conditional_wrong": [
+        0.5454554022985,
+        0.5056336777230608
+      ]
+    },
+    {
+      "id": "2026020541",
+      "date": "2026-12-15",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.19741549563900804,
+      "archived_week8_feasible_push": [
+        0,
+        0.6283557839934444
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025554472808389243
+      ],
+      "day0_v15_conditional_wrong": [
+        0.4436417354886719,
+        0.4850808164781384
+      ]
+    },
+    {
+      "id": "2026020536",
+      "date": "2026-12-15",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.1996383493088032,
+      "archived_week8_feasible_push": [
+        0,
+        0.6318834533500671
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025183620702948203
+      ],
+      "day0_v15_conditional_wrong": [
+        0.4436417354886719,
+        0.458085840440493
+      ]
+    },
+    {
+      "id": "2026020538",
+      "date": "2026-12-15",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.3150396820528345,
+      "archived_week8_feasible_push": [
+        0,
+        0.7937753864322508
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025234912192492666
+      ],
+      "day0_v15_conditional_wrong": [
+        0.5454554022985,
+        0.5387973539659288
+      ]
+    },
+    {
+      "id": "2026020544",
+      "date": "2026-12-15",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.3012191637541486,
+      "archived_week8_feasible_push": [
+        0,
+        0.776169007052135
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025625667358235456
+      ],
+      "day0_v15_conditional_wrong": [
+        0.5302716792496083,
+        0.5076688428622824
+      ]
+    },
+    {
+      "id": "2026020545",
+      "date": "2026-12-15",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.3150692711061347,
+      "archived_week8_feasible_push": [
+        0,
+        0.793812661912286
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.02572003497109924
+      ],
+      "day0_v15_conditional_wrong": [
+        0.5454554022985,
+        0.4951549339225955
+      ]
+    },
+    {
+      "id": "2026020546",
+      "date": "2026-12-15",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.30740098807021,
+      "archived_week8_feasible_push": [
+        0,
+        0.7840930915015257
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025406953777346836
+      ],
+      "day0_v15_conditional_wrong": [
+        0.5411059154359572,
+        0.5271568211034154
+      ]
+    },
+    {
+      "id": "2026020547",
+      "date": "2026-12-16",
+      "line": 6,
+      "observed_push": true,
+      "archived_week8_rps": 0.17331278909029624,
+      "archived_week8_feasible_push": [
+        0.167382947351434,
+        0.41125083594064227
+      ],
+      "day0_v15_push_brier": [
+        0.7937687735517377,
+        0.7052030404857138
+      ],
+      "day0_v15_conditional_wrong": []
+    },
+    {
+      "id": "2026020555",
+      "date": "2026-12-17",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.31504785299337335,
+      "archived_week8_feasible_push": [
+        0,
+        0.7937856801345983
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.02550861181680901
+      ],
+      "day0_v15_conditional_wrong": [
+        0.5454554022985,
+        0.5190413445840941
+      ]
+    },
+    {
+      "id": "2026020553",
+      "date": "2026-12-17",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.3211211893730456,
+      "archived_week8_feasible_push": [
+        0,
+        0.801400261259061
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.02541940761864089
+      ],
+      "day0_v15_conditional_wrong": [
+        0.5520108096843909,
+        0.5262237536111398
+      ]
+    },
+    {
+      "id": "2026020562",
+      "date": "2026-12-18",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.2337091388980026,
+      "archived_week8_feasible_push": [
+        0,
+        0.683679952752752
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025702816755107903
+      ],
+      "day0_v15_conditional_wrong": [
+        0.49146745118517426,
+        0.5021568815124986
+      ]
+    },
+    {
+      "id": "2026020566",
+      "date": "2026-12-18",
+      "line": 6,
+      "observed_push": false,
+      "archived_week8_rps": 0.31106185249220064,
+      "archived_week8_feasible_push": [
+        0,
+        0.7887481885775721
+      ],
+      "day0_v15_push_brier": [
+        0.01189473361318166,
+        0.025635167463648956
+      ],
+      "day0_v15_conditional_wrong": [
+        0.5411059154359572,
+        0.5065968184555691
+      ]
+    }
+  ],
+  "results": {
+    "joint_bounds": [
+      {
+        "scale": 8000,
+        "comparator": "Day-0",
+        "q_on_push": 0.167382947351434,
+        "decided_push_sum_budget": 0.24325442054873236,
+        "budget_index": 1946,
+        "attainable_min_brier": [
+          0.26647063489026546,
+          0.2664949045902006
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.26727846751714873
+      },
+      {
+        "scale": 8000,
+        "comparator": "Day-0",
+        "q_on_push": 0.23,
+        "decided_push_sum_budget": 0.34360557690991733,
+        "budget_index": 2748,
+        "attainable_min_brier": [
+          0.26189584436552055,
+          0.2619174569291576
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.26727846751714873
+      },
+      {
+        "scale": 8000,
+        "comparator": "Day-0",
+        "q_on_push": 0.41125083594064227,
+        "decided_push_sum_budget": 0.5898799987293248,
+        "budget_index": 4719,
+        "attainable_min_brier": [
+          0.2503932026278401,
+          0.25041490051029464
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.26727846751714873
+      },
+      {
+        "scale": 8000,
+        "comparator": "V15",
+        "q_on_push": 0.167382947351434,
+        "decided_push_sum_budget": 0.3183074865282072,
+        "budget_index": 2546,
+        "attainable_min_brier": [
+          0.26299584950081617,
+          0.2630176714648826
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 8000,
+        "comparator": "V15",
+        "q_on_push": 0.23,
+        "decided_push_sum_budget": 0.41865864288939214,
+        "budget_index": 3349,
+        "attainable_min_brier": [
+          0.25847509636952987,
+          0.258499553228948
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 8000,
+        "comparator": "V15",
+        "q_on_push": 0.41125083594064227,
+        "decided_push_sum_budget": 0.6649330647087996,
+        "budget_index": 5319,
+        "attainable_min_brier": [
+          0.24714807365139535,
+          0.2471698624984496
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 8000,
+        "comparator": "Both",
+        "q_on_push": 0.167382947351434,
+        "decided_push_sum_budget": 0.24325442054873236,
+        "budget_index": 1946,
+        "attainable_min_brier": [
+          0.26647063489026546,
+          0.2664949045902006
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 8000,
+        "comparator": "Both",
+        "q_on_push": 0.23,
+        "decided_push_sum_budget": 0.34360557690991733,
+        "budget_index": 2748,
+        "attainable_min_brier": [
+          0.26189584436552055,
+          0.2619174569291576
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 8000,
+        "comparator": "Both",
+        "q_on_push": 0.41125083594064227,
+        "decided_push_sum_budget": 0.5898799987293248,
+        "budget_index": 4719,
+        "attainable_min_brier": [
+          0.2503932026278401,
+          0.25041490051029464
+        ],
+        "attainable_max_brier": [
+          0.28177950159527704,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 8000,
+        "comp": "Day-0",
+        "critical_decided_sum_bounds": [
+          0.22675,
+          0.22725
+        ],
+        "critical_actual_push_q_bounds": [
+          0.15753007358724236,
+          0.15782687236535664
+        ]
+      },
+      {
+        "scale": 8000,
+        "comp": "V15",
+        "critical_decided_sum_bounds": [
+          0.45225,
+          0.45275
+        ],
+        "critical_actual_push_q_bounds": [
+          0.25213059770479174,
+          0.2524649554105225
+        ]
+      },
+      {
+        "scale": 8000,
+        "comp": "Both",
+        "critical_decided_sum_bounds": [
+          0.45225,
+          0.45275
+        ],
+        "critical_actual_push_q_bounds": [
+          0.30411525601582745,
+          0.3044746036916285
+        ]
+      },
+      {
+        "scale": 16000,
+        "comparator": "Day-0",
+        "q_on_push": 0.167382947351434,
+        "decided_push_sum_budget": 0.24325442054873236,
+        "budget_index": 3892,
+        "attainable_min_brier": [
+          0.2664827346950607,
+          0.26649487063372396
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.26727846751714873
+      },
+      {
+        "scale": 16000,
+        "comparator": "Day-0",
+        "q_on_push": 0.23,
+        "decided_push_sum_budget": 0.34360557690991733,
+        "budget_index": 5497,
+        "attainable_min_brier": [
+          0.26190394804250433,
+          0.2619147547800331
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.26727846751714873
+      },
+      {
+        "scale": 16000,
+        "comparator": "Day-0",
+        "q_on_push": 0.41125083594064227,
+        "decided_push_sum_budget": 0.5898799987293248,
+        "budget_index": 9438,
+        "attainable_min_brier": [
+          0.2504040490871933,
+          0.25041490051029464
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.26727846751714873
+      },
+      {
+        "scale": 16000,
+        "comparator": "V15",
+        "q_on_push": 0.167382947351434,
+        "decided_push_sum_budget": 0.3183074865282072,
+        "budget_index": 5092,
+        "attainable_min_brier": [
+          0.263006744984472,
+          0.2630176574894307
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 16000,
+        "comparator": "V15",
+        "q_on_push": 0.23,
+        "decided_push_sum_budget": 0.41865864288939214,
+        "budget_index": 6698,
+        "attainable_min_brier": [
+          0.2584873168096977,
+          0.2584995440146547
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 16000,
+        "comparator": "V15",
+        "q_on_push": 0.41125083594064227,
+        "decided_push_sum_budget": 0.6649330647087996,
+        "budget_index": 10638,
+        "attainable_min_brier": [
+          0.247158960947234,
+          0.24716985423098814
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 16000,
+        "comparator": "Both",
+        "q_on_push": 0.167382947351434,
+        "decided_push_sum_budget": 0.24325442054873236,
+        "budget_index": 3892,
+        "attainable_min_brier": [
+          0.2664827346950607,
+          0.26649487063372396
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 16000,
+        "comparator": "Both",
+        "q_on_push": 0.23,
+        "decided_push_sum_budget": 0.34360557690991733,
+        "budget_index": 5497,
+        "attainable_min_brier": [
+          0.26190394804250433,
+          0.2619147547800331
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 16000,
+        "comparator": "Both",
+        "q_on_push": 0.41125083594064227,
+        "decided_push_sum_budget": 0.5898799987293248,
+        "budget_index": 9438,
+        "attainable_min_brier": [
+          0.2504040490871933,
+          0.25041490051029464
+        ],
+        "attainable_max_brier": [
+          0.28177950413821246,
+          0.28177950564992515
+        ],
+        "direction_Brier_ref": 0.25683089457492625
+      },
+      {
+        "scale": 16000,
+        "comp": "Day-0",
+        "critical_decided_sum_bounds": [
+          0.2269375,
+          0.2271875
+        ],
+        "critical_actual_push_q_bounds": [
+          0.1576413608741718,
+          0.15778976679814838
+        ]
+      },
+      {
+        "scale": 16000,
+        "comp": "V15",
+        "critical_decided_sum_bounds": [
+          0.4525,
+          0.45275
+        ],
+        "critical_actual_push_q_bounds": [
+          0.2522977578678849,
+          0.2524649554105225
+        ]
+      },
+      {
+        "scale": 16000,
+        "comp": "Both",
+        "critical_decided_sum_bounds": [
+          0.4525,
+          0.45275
+        ],
+        "critical_actual_push_q_bounds": [
+          0.3042949066523105,
+          0.3044746036916285
+        ]
+      }
+    ],
+    "constructive_feasible_check": [
+      {
+        "comp": "Day-0",
+        "constructive_decided_push_square_sum": 0.22717885735442475,
+        "candidate_actual_push_q": 0.15778463588254787,
+        "max_rps_residual": 1.6653345369377348e-16,
+        "candidate_direction_brier": 0.2672784675171488,
+        "successful_starts": 13
+      },
+      {
+        "comp": "V15",
+        "constructive_decided_push_square_sum": 0.45271637568093187,
+        "candidate_actual_push_q": 0.25244246561989603,
+        "max_rps_residual": 1.2295719997723609e-14,
+        "candidate_direction_brier": 0.2568308945749282,
+        "successful_starts": 13
+      },
+      {
+        "comp": "Both",
+        "constructive_decided_push_square_sum": 0.45271637568093187,
+        "candidate_actual_push_q": 0.3044504322271594,
+        "max_rps_residual": 1.2295719997723609e-14,
+        "candidate_direction_brier": 0.2568308945749282,
+        "successful_starts": 13
+      }
+    ],
+    "decision": "At the fine grid, V15's simultaneous-match threshold lies at 25.2298%–25.2465% on the actual push, and matching both comparator pairs requires 30.4295%–30.4475%. The Day-0-only threshold 15.7641%–15.7790% lies below the feasible push probability floor, so dual-metric parity with Day-0 is possible throughout the archived feasibility range. All claims describe possibility. The same archive also permits unfavorable directional scoring, so it cannot establish that Week 8 actually matched either baseline."
+  },
+  "checks": [
+    "Joined 13 exact-line records and verified only one actual push, game 2026020547, with the companion score and push files pinned. Reused archived official labels only.",
+    "The 16000 grid contains tighter brackets than scale 8000. Independent continuous constrained solutions fall inside each fine bracket and satisfy the ordered-score residual tests. Cases q=23% and archived extreme values exercise feasibility/impossibility checks."
+  ],
+  "a3_current": {
+    "A3_11": "No new publisher results. Dec 29 11/11 frozen preliminary and game-day PuckCast snapshots paired to first MomentumNHL. 02:26:20 CT watch kept Momentum and official roster unchanged. First group 18 CT. Grade only after verified finals; previously requested Dec 21 IDs already resolved.",
+    "A3_12": "0/11 Dec 29 native totals. 5/41 enrolled through Dec 28 and four at 6.5, one occupied week. Still require exact Dec 15 and Dec 16 Week 8 outputs, Dec 16 game 2026020547 and Dec 21 exact feature bytes. Jan 17 and Feb 14 endpoints sealed.",
+    "A4": "Independent October evidence identifies 14 fitted games excluded from a fitted-version holdout. Original approval, exposure and independent validation remain outstanding.",
+    "A5": "Authentically dated original definitions, dispatch and timely issue evidence remain missing."
+  },
+  "next": "Seek the exact Dec 16 push-game forecast first; its recovered q would immediately adjudicate whether joint parity with V15 or both is mathematically possible. Then recover the exact December 15 companion vectors and Dec 21 feature bytes. Continue same-line native Dec 29 evidence search before first scheduled starts. No release, operational, price or actual cash claim."
+}

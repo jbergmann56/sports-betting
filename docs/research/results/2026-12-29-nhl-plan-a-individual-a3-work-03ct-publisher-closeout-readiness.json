@@ -1,0 +1,106 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:38:10.658Z",
+  "scope": "A3.11 NHL individual-game moneyline research. Additive pre-final scoring readiness check. Count the slot once.",
+  "heads": {
+    "PR99_start": "70d8db9b5d46956168b288638398dc12fcde9c00",
+    "PR99_module": "a438b5ab7ec6cc6d7bb228f5303607370b7164f5",
+    "PR80": "327d516e373434a343bcb419dc003a2023c3d04e",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-recency-clock-projection.json",
+    "commit": "70d8db9b5d46956168b288638398dc12fcde9c00",
+    "sha256": "c92d22c70c056cd02f5a072c4a435c74c52b4c90fb1122cd152be25aa7868dc2"
+  },
+  "sources": [
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "70d8db9b5d46956168b288638398dc12fcde9c00",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0229ct-publisher-editions.json",
+      "commit": "70d8db9b5d46956168b288638398dc12fcde9c00",
+      "sha256": "4cacbb1aa7d26f17f6b855b9575cbccbd4a0968ce909c5af15e80bf0467c00ff"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0216ct-external.json",
+      "commit": "70d8db9b5d46956168b288638398dc12fcde9c00",
+      "sha256": "f81aca1cbaa93b7889958be9a0ca0899a15c4d2a7896bfcc1ffd6a9818260c76"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "67685788b862d9983a228a4196f50108855cac63a273fc9be009a18de78f859c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T092226Z.csv",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "7dfc917f50a7b272fa765e3820cb2a81ce815681e7593cf4f92a768fadbaba5f"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    }
+  ],
+  "implementation": {
+    "path": "scripts/research/nhl_plan_a_individual_publisher_closeout_20261229.py",
+    "commit": "a438b5ab7ec6cc6d7bb228f5303607370b7164f5",
+    "sha256": "1a421d49cbd017cb61058de67b9ca68560cf201428964e99a8f57d3979488295",
+    "parameters": "evaluate(panel_bytes, receipt_bytes, official_finals)",
+    "interface": "A pure statistical function. Supply the exact frozen publisher-edition record and earlier first-receipt record bytes and an iterable of independently adjudicated official game rows. No file lookup, network, command entry point, storage or schedule.",
+    "official_schema": [
+      "game_id",
+      "date",
+      "away",
+      "home",
+      "scheduled_utc",
+      "actual_start_utc",
+      "status",
+      "away_goals",
+      "home_goals",
+      "actual_start_sha256",
+      "official_final_sha256"
+    ],
+    "official_required": "Verify original NHL game start and final report bytes, exact scheduled and ordered teams, NHL status, goals and receipt digests before supplying rows. NHL final score includes the official overtime/shootout adjustment. A digest-format check is not verification of an external artifact."
+  },
+  "objective": "Make the frozen December 29 external forecast comparison reproducible once official finals are adjudicated, and prevent truncation or late-edition substitution. Test MomentumNHL versus preliminary PuckCast and 50% on Brier and natural log loss. The first game-day PuckCast ledger is a separate sensitivity.",
+  "population": {
+    "date": "2026-12-29 America/Chicago",
+    "league": "NHL regular season",
+    "market": "Binary home win at final incl. official overtime and shootout, no handicap",
+    "frozen_games": 11,
+    "pregame_matched": 11,
+    "verified_actual_finals_scored": 0,
+    "native_pairs": 0,
+    "first_scheduled_start_utc": "2026-12-30T00:00:00Z",
+    "first_scheduled_start_ct": "2026-12-29 18:00 CT"
+  },
+  "method": [
+    "Pin both input byte hashes. Preserve the earlier preliminary PuckCast and first MomentumNHL public home-win probabilities. Confirm source receipt timestamp before both actual and scheduled start. Keep original scheduled time and separate actual start.",
+    "Canonicalize official IDs and join to frozen league date, ordered teams and scheduled start. Never duplicate a physical game. Do not publish aggregate scores on an incomplete primary panel. A late game-day forecast withholds only its sensitivity comparison.",
+    "Report all game-weighted Brier and log losses using official final outcome, with 50% baseline. This addition does not change endpoint, study design, selection rule or publisher data. An official postponement or schedule revision remains for documented adjudication before any aggregate claim."
+  ],
+  "test_fixture": {
+    "description": "Use the actual frozen forecast bytes but synthetic final labels only. In frozen row order give home a 3–2 synthetic result on even indices and a 2–3 result on odd indices. Set the two receipt digest fields to distinct 64-character placeholder hex strings for the fixture only. Give the first synthetic game an early actual start at 23:59:55Z, other actual starts equal their scheduled starts.",
+    "checks": "Verify neutral Brier 0.25 and log loss log(2); independently recompute the other three means; reverse order and parse IDs as integers; test empty and partial populations; simulate the later receipt equal to actual start; reject malformed or duplicate IDs, wrong league date or ordered teams, unadjudicated schedule change, late primary, naive timestamps, nonfinal/tied/invalid scores, missing digests and modified frozen bytes.",
+    "rejection_cases": 16,
+    "passed": true
+  },
+  "results": "No official finals or native endpoint outcomes used. No performance metrics calculated for actual games. No new eligible native enrollment or other sample progress. No investment, pricing, return, portfolio or operational claims.",
+  "current_plan": {
+    "A3_11": "11/11 frozen external forecast pairs. Use the verified scorer after 11 official finals or document exclusions as required by the plan. Withhold full-slate grading in the meantime.",
+    "A3_12": "0/11 native Dec 29 at the latest 03:22:36 CT watch; 5/41 through Dec 28, four at 6.5. January 17 ordered and February 14 exact 6.5 native endpoints remain sealed. Original December 15–16 outputs and December 21 feature bytes still outstanding. Dec 21 named individual IDs remain resolved.",
+    "A4": "Approval, exposure, timing and independent validation evidence pending.",
+    "A5": "Original dated v0.1 rules, dispatch and timely forecast issuance pending."
+  },
+  "next": "Verify same-line native capture evidence before today's scheduled starts. When all publisher outcomes are officially verified and joined to actual start receipts, evaluate the unchanged frozen panel. Continue original archive recovery from a changed source."
+}

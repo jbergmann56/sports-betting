@@ -1,0 +1,15 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+  "checked_utc": "2026-12-29T08:42:35.260Z",
+  "corrects": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0241ct-embedded-goals.json",
+    "commit": "ce2dcc55effc3056229460a59f79204d4a0ce62d",
+    "sha256": "1e2f58e28ae83a4f055911fc381434bfa7d8e4993980e70d7cb67ce295ce80b1",
+    "field": "A3_11.supplemental_official_rechecks[1]"
+  },
+  "official_game_id": "2026020580",
+  "correct_official_recap_url": "https://www.nhl.com/jets/news/topic/jets-news/stars-avoid-weekend-sweep-in-winnipeg",
+  "official_score_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020580.HTM",
+  "verified_final": "Dallas 5, Winnipeg 3",
+  "effect": "Correct the supplemental recap link. The pinned official finals ledger, verified outcome, study results and slot key are unchanged."
+}

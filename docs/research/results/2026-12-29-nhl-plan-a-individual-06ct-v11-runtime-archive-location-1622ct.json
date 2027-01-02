@@ -1,0 +1,236 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T22:22:02.596Z",
+  "checkpoint_ct": "2026-12-29 16:22 America/Chicago",
+  "verified_head_before": "157260b7931eba491eeedbf484f7dcff0ff341f6",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "bbeda7c00c9fab097c16d764b92473287eea6f16",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 NHL individual games. Recovery evidence for the exact Week 8 Structural and V15 model inputs. A4 and A5 status only.",
+  "objective": "Locate the pinned active V11 source archive separately from the earlier historical Structural package and see whether authorized Library evidence supplies candidates for exact byte verification.",
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec29-pregame-clock-readiness-1612ct.json",
+      "commit": "157260b7931eba491eeedbf484f7dcff0ff341f6",
+      "sha256": "e1a1a443f3421a808e79b10d0ff42c37f76d920088b8eb945e05803bf32c0e26"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "157260b7931eba491eeedbf484f7dcff0ff341f6",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "157260b7931eba491eeedbf484f7dcff0ff341f6",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "157260b7931eba491eeedbf484f7dcff0ff341f6",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "157260b7931eba491eeedbf484f7dcff0ff341f6",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-workbook-duplicate-results.md",
+      "commit": "bbeda7c00c9fab097c16d764b92473287eea6f16",
+      "sha256": "9d048ef047200cd3ec4424613de1e346e233daa46c66852f9a7ec7721904dadd"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "bbeda7c00c9fab097c16d764b92473287eea6f16",
+      "sha256": "5524289306fd05f6119936c1dd756f68fea9505df0aaeb9b89e134ec5b2b99b4"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T220918Z.csv",
+      "commit": "bbeda7c00c9fab097c16d764b92473287eea6f16",
+      "sha256": "397ff49686cfa034b84b9b279ccaa92b81860a883bd70a5659f292bed6d84adf"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "commit": "bbeda7c00c9fab097c16d764b92473287eea6f16",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    },
+    {
+      "path": "gambling/betsheets/nhl/v11_runtime_pins.json",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "cf4f47ff60d205ee15ccb25176ecd3e66706fcb6a271717e04e755cd19b1bee1"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-boards.md",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "ab710823781c1b7d629f54e2f6c70bfec01279008e0aede54f5572d707340055"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-features.md",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "e356e6400ff6c8993726196bbc6442f6626dacf1d48db59afa45fbf8075aedb2"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-archive-edition-crosswalk.json",
+      "commit": "157260b7931eba491eeedbf484f7dcff0ff341f6",
+      "sha256": "269b0b0da544aa6c6d7615b760ef083206be476586b2013e6558012517cf225c"
+    }
+  ],
+  "releases": {
+    "week8": "V11 historical archive label Legacy SegmentChampion (research), retained as the Week 8 Structural lead for regular-season Week 8+ research.",
+    "comparator": "NHL-OU-DAY0-V1-2026-10-25",
+    "individual_totals": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+  },
+  "population": {
+    "archive_candidate_metadata_date_range": [
+      "2026-10-22",
+      "2026-11-29"
+    ],
+    "archive_candidate_hits": 6,
+    "standalone_model_candidate_hits": 1,
+    "December_29_frozen_games": 11,
+    "December_29_exact65_frozen_games": 6,
+    "new_games_or_finals": 0
+  },
+  "source_discovery": {
+    "archive": {
+      "filename": "NHL_BETSHEET_AUTHORITY_V11.zip",
+      "preferred_candidate": {
+        "size_bytes": 20348056,
+        "created_utc": "2026-11-24T23:58:43.610108Z",
+        "modified_utc": "2026-11-25T17:35:18.379415Z",
+        "version_reported": true
+      },
+      "metadata_hits": 6,
+      "exact_filename_matches": 2,
+      "all_listed_size_bytes": [
+        20348056
+      ],
+      "byte_groups_verified": 0,
+      "expected_outer_sha256": "9a07e822a91341d8a4f48825e48bba278ca67a7af401f8a69953f88c35ef879a",
+      "expected_nested_sha256": "4e0861ff5003608f8373d7b1ae8f3c26dbea2ef587dfb3f0814733dca4735255",
+      "member_pins": [
+        {
+          "path": "models/NHL_OU_CONDITIONAL_COUNT_V6.joblib",
+          "sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff"
+        },
+        {
+          "path": "models/PRIOR_SRS_FROZEN.csv",
+          "sha256": "717d8b0cd167a6ebfc0c3baa2e6541ee9ad8a70a5a142d0ee2245b02edc8acea"
+        },
+        {
+          "path": "pipeline/score.py",
+          "sha256": "efe1f509b2a5f69f5baffffb8550348a67d5aaf571356993e9df7a3096ed8263"
+        },
+        {
+          "path": "pipeline/structural.py",
+          "sha256": "3f7e8aa3eb32685eab33231ef3293c2c020a08c40b8a7afa1d91ef2b3ef8c01e"
+        },
+        {
+          "path": "outputs/nhl_segments_2025/nhl_segment_champion_challengers.pkl",
+          "sha256": "88002c603be3a74feb3b0f3e3d5b1fa891a0a45b7c369ee72a8ddb347c19f3e0"
+        }
+      ]
+    },
+    "separate_v15_binary": {
+      "filename": "NHL_OU_CONDITIONAL_COUNT_V6.joblib",
+      "listed_bytes": 2670,
+      "modified_utc": "2026-10-22T13:59:15.886705Z",
+      "expected_sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff",
+      "raw_bytes_verified": false
+    },
+    "readme": {
+      "filename": "NHL_BETSHEET_AUTHORITY_V11_README.md",
+      "modified_utc": "2026-11-24T23:58:44.796649Z",
+      "observed_lines": 173,
+      "declared_bytes": 36129,
+      "observed_text_bytes": 36128,
+      "size_matching_form_found": true,
+      "rendered_sha256": "3ec292dd294322f3ad3152061aba6d7993ced1c61801db091077a5644bbab308",
+      "calculated_as": "saved text UTF-8 stream with matching byte count; no pinned source digest"
+    },
+    "shared_source_assumption": "The six hits may be the same archive. Only SHA-256 comparison of each original byte stream can establish identity.",
+    "earlier_historical_package": {
+      "filename": "NHL_SEGMENT_CHAMPION_CHALLENGER_PACKAGE.zip",
+      "listed_size_bytes": 11956451,
+      "expected_sha256": "cf369649bcd18e23375f5903d1bcb89d38db06e0208b00d4a5539d344913ab96",
+      "different_pin_from_active_runtime_nested_archive": true
+    },
+    "pin_ledger": {
+      "path": "gambling/betsheets/nhl/v11_runtime_pins.json",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "cf4f47ff60d205ee15ccb25176ecd3e66706fcb6a271717e04e755cd19b1bee1"
+    },
+    "remaining_dated_originals": {
+      "December_15_Week8": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+      "December_16_Week8": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+      "December_21_feature_member": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31"
+    }
+  },
+  "methods": [
+    "Trace the exact archive name from the pinned PR #80 V11 evidence and verify its committed outer and nested SHA-256 expectations. Search that name and relevant standalone individual-game filenames in authorized Library and Drive metadata.",
+    "Select the exact-title versioned runtime candidate for the first byte verification. Read the separately available README as text and calculate a hash without inferring archive byte identity. Keep metadata matches separate from verified originals.",
+    "When the original bytes become accessible, check the outer SHA-256 first and verify the necessary individual-game members and nested archive before reading their contents. Use read-only statistical primitives and frozen inputs. Archived code is an evidence source and does not authorize execution of its entrypoints.",
+    "Keep raw dated forecast and feature files as separate recovery requirements. The archive pin helps reproduce scorer identity but does not establish original per-slate feature or quote clocks."
+  ],
+  "chronology": {
+    "last_official_watch_utc": "2026-12-29T22:09:19.485041Z",
+    "future_games": 11,
+    "scheduled_ids_clubs_and_start_changes": 0,
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "native_feature_feed_as_of_utc": "2026-12-29T13:13:14Z",
+    "original_bookmaker_observation_and_forecast_issue_clocks": "No new evidence. Library archive metadata is used only for source discovery."
+  },
+  "findings": {
+    "runtime_candidates": 6,
+    "exact_filename_candidates": 2,
+    "exact_versioned_filename_candidates": 1,
+    "common_listed_archive_size": 20348056,
+    "verified_runtime_archive_bytes": 0,
+    "original_V15_binary_candidate_bytes": 2670,
+    "raw_V15_binary_verified": false,
+    "relevant_member_digests_linked": 5,
+    "new_dated_queue_originals_recovered": 0,
+    "README_saved_text_hashed": true,
+    "independent_model_comparison": "Unavailable; the checkpoint recovers source locations only."
+  },
+  "evidence_classes": {
+    "descriptive": "Source identity candidates and exact expected individual-game artifact hashes.",
+    "retrospective": "Existing A3 error and calibration results are carried forward without an added observation.",
+    "out_of_sample": "No new evidence.",
+    "prospective": "No actual starts or native outcomes viewed. The first scheduled group remains at 18:00 CT.",
+    "cash_and_pricing": "Unavailable in this checkpoint."
+  },
+  "reference_status": "PR #80 historical duplicate-price evidence is a separate read-only reference. Its totals/price rows contribute no progress to this source-location check. PR #94 checked for routing status only.",
+  "plan_update": {
+    "A3_archive": "Active V11 runtime archive and standalone V15 binary candidates located. Verify exact outer and relevant member hashes in the authorized executor. Keep the earlier historical package, original December 15–16 Week 8 forecasts and December 21 feature CSV as separate evidence.",
+    "A3_retrospective": "Keep the 65-game same-frame result and record both exact-line and club-omission limits. Do not add already seen physical IDs.",
+    "A3_external": "December 26–28 still has 25/25 existing external grades. Independent actual-start clock conversion reproduced all 25. December 29 finals remain pending.",
+    "A3_native": "The official clock preflight is ready and the Calgary ABT risk has an explicit dated conversion. The latest schedule readback retains all 11 FUT candidates. The 18:00 CT actual-start gate still has zero verified starts.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "Verify official game starts from 18:00 CT and preserve native seals. Verify the original model bytes if the executor reconnects. Grade the December 29 publisher panel only when its eligible finals qualify."
+  },
+  "validation": {
+    "reconnect_state": "The selected executor returned environment_offline on the current reconnection check.",
+    "schedule_identity_no_changes": 11,
+    "versioned_library_candidate_selected": true,
+    "raw_archive_hash_receipt_pending": true,
+    "README_text_hash_only": true
+  },
+  "accounting": {
+    "night_20261228_verified_receipts": 9,
+    "preceding_dec28_morning_06CT": "Missing remote receipt",
+    "new_hourly_slots": 0,
+    "new_scored_games": 0
+  },
+  "delivery": "One additive research record and plan update. Verify remote bytes, key and SHA-256 on draft PR #99. Report CI separately.",
+  "commits_ahead_before": 197
+}

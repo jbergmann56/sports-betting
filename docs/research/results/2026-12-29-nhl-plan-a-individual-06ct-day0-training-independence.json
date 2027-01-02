@@ -1,0 +1,291 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T12:59:09.382Z",
+  "kind": "A3.12 training-set independence supplement within the verified 06 CT slot. Count once.",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "verified_head_before": "1e26d5cbcfce6a902597c198c1504cc073a6cd6f",
+  "commits_ahead_before": 120,
+  "reference_heads": {
+    "PR80": "e061026722c4cce398923d46bac927933e5aab58",
+    "PR80_prior": "bad4419f2d41b51acb4559be4f31fc76b652da82",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "Individual NHL totals research; historical identity and sensitivity only.",
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-early-november-push-attribution.json",
+      "commit": "1e26d5cbcfce6a902597c198c1504cc073a6cd6f",
+      "sha256": "dc54bd81db41b958ff90be089d348f6309108056ebaf8c785ab299d5eb68c75d"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+      "commit": "1e26d5cbcfce6a902597c198c1504cc073a6cd6f",
+      "sha256": "3b6170eeb556793f782ad080663112eccacf08f102990cb69e09da5213640094"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "1e26d5cbcfce6a902597c198c1504cc073a6cd6f",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "1e26d5cbcfce6a902597c198c1504cc073a6cd6f",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "1e26d5cbcfce6a902597c198c1504cc073a6cd6f",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "1e26d5cbcfce6a902597c198c1504cc073a6cd6f",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "1e26d5cbcfce6a902597c198c1504cc073a6cd6f",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-totals-attribution.md",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "6b01fc64e90c7e00d74bbe68139d746fceaca792ac752fa5a8a50a54249012b4"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "afe2a7727756741552fca0accce7bc8e4faaf8fa4fd0b83fe75a299e0788821c"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "b91394dfc1fc9c6105e8733e2196cfd33c44f2c4d2d8af537a31859c660a1595"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T124932Z.csv",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "e77c2057ae438ef5ac7d48a1392e9ff30c03a0c0488c3d1c26da4aa6c4d6fb83"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_attribution.csv",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "21bc31bd16d9487cd3cb77908d75662854c5e70cb89510f74c57551edff62296"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_overlap.csv",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "0fe2e26fef63ebe82bc8484b7cb12d6224860ec7acd22883f5530baaffb92078"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_trace.csv",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "bc85b2b0e9739e2c60ea8c87f7db266aeb6643c8364337158e78c1c8b77964b6"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_training.csv",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "e2c0b282303aa3416d9e057cc7e4826b2cf9dc96b3b567f994cfb9294de7d753"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_v2.csv",
+      "commit": "e061026722c4cce398923d46bac927933e5aab58",
+      "sha256": "809411620f23dad7222141dff58715b57934f9a6da879104a8cde85e430bf1e5"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/integer_totals_fits.csv",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "baab9442ff6451a8d93dea6db233e027e5c87a7dbbdeedfd27be82814961f9c8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/integer_totals.py",
+      "commit": "d538dc134ca60173bb4de2625a013f67006c75c6",
+      "sha256": "d390ae38009033c5fb442cb01e21fa17be2f516a376a2ee22d9fd5ed63eb0d8c"
+    }
+  ],
+  "objective": "Determine whether the later frozen Day-0 October 25 release shares games with earlier historical comparisons or with original V2 holdout rows. Test sensitivity of the high-band conditional Over coefficient to each single training date using the original fixed denominator.",
+  "releases": {
+    "frozen": "NHL-OU-DAY0-V1-2026-10-25 frozen fit",
+    "prior_season": "NHL-DAY0-OU-PRIOR-SEASONS-v1; separately fitted only on previous seasons",
+    "earlier_authority": "NHL-OU-AUTH-V2-2026-10-07 historical role preserved",
+    "totals_comparator": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 only applies to game totals",
+    "lead": "Week 8 Structural for regular-season Week 8+"
+  },
+  "populations": "1,635 unique Day-0 OU training games October 12, 2021 to October 23, 2024. 59 priced 2025 V2 rows retained with same original game, source row and line. Compare unique NHL IDs against the previously verified 204 historical clock audit observations, nested 144-game common panel, and disjoint 23- and 20-game November 2026 replay cohorts. Same numerical line or price never transfers vintage or issuance. No new forecast tests or eligible observations.",
+  "methods": [
+    "Test duplicated IDs, date, exact line, workbook row and historical role. For archive intersections use one selected totals edition per game and distinguish physical overlap from equal lines or terms.",
+    "The 144-game comparison used only the prior-season refit. Confirm per-season training manifest, pre-target last date and zero same-fold intersection asserted in the pinned reference implementation. All eight overlaps with the later full fit are in the 2024-25 test year and after the 2025 fold's final admitted training date of March 2, 2024.",
+    "Using 477 high-band games, sum archived Over residuals on 467 decisions and divide by 667 (K=200). Remove one calendar date's contribution to the numerator each time while retaining the 667 denominator. This is attribution sensitivity without a refit. Compute high-band push from 10/477 independently. Exact sevens carry 10/27 training pushes, with source timing unverified."
+  ],
+  "findings": {
+    "c": {
+      "phase2_204": {
+        "n": 204,
+        "training_ID_overlap": 24,
+        "training_ID_line_overlap": 21,
+        "v2_overlap": 22,
+        "line_mismatch_ids": [
+          "2024020008",
+          "2024020009",
+          "2024020016"
+        ],
+        "affected_ids": [
+          "2022020070",
+          "2022020071",
+          "2024020003",
+          "2024020004",
+          "2024020005",
+          "2024020006",
+          "2024020007",
+          "2024020008",
+          "2024020009",
+          "2024020010",
+          "2024020011",
+          "2024020012",
+          "2024020013",
+          "2024020014",
+          "2024020015",
+          "2024020016",
+          "2024020017",
+          "2024020018",
+          "2024020019",
+          "2024020020",
+          "2024020021",
+          "2024020022",
+          "2024020023",
+          "2024020037"
+        ]
+      },
+      "clock_144": {
+        "n": 144,
+        "training_ID_overlap": 8,
+        "training_ID_line_overlap": 6,
+        "v2_overlap": 8,
+        "line_mismatch_ids": [
+          "2024020008",
+          "2024020009"
+        ],
+        "affected_ids": [
+          "2024020003",
+          "2024020004",
+          "2024020005",
+          "2024020006",
+          "2024020007",
+          "2024020008",
+          "2024020009",
+          "2024020010"
+        ]
+      },
+      "nov_early_23": {
+        "n": 23,
+        "training_ID_overlap": 0,
+        "training_ID_line_overlap": 0,
+        "v2_overlap": 0,
+        "line_mismatch_ids": [],
+        "affected_ids": []
+      },
+      "nov_later_20": {
+        "n": 20,
+        "training_ID_overlap": 0,
+        "training_ID_line_overlap": 0,
+        "v2_overlap": 0,
+        "line_mismatch_ids": [],
+        "affected_ids": []
+      }
+    },
+    "v2_matching_line": 25,
+    "v2_still_unverified": 59,
+    "triples": [
+      [
+        "2024020015",
+        "late",
+        false
+      ],
+      [
+        "2024020014",
+        "late",
+        false
+      ],
+      [
+        "2024020020",
+        "late",
+        false
+      ]
+    ],
+    "selected_comparisons": {
+      "different_price": 11,
+      "same_values_only": 10,
+      "different_line": 3
+    },
+    "coefficient_sensitivity": {
+      "games": 477,
+      "decisions": 467,
+      "dated_groups": 163,
+      "full_coefficient": -0.00015532769089802567,
+      "omit_date_sensitivity": [
+        [
+          "2022-04-02",
+          -0.0039685324927083414
+        ],
+        [
+          "2022-11-12",
+          0.005781058303681178
+        ]
+      ],
+      "positive_after_omit": 67,
+      "negative_after_omit": 96,
+      "most_negative_source_date": [
+        "2022-11-12",
+        10,
+        -0.0059363859945792035
+      ],
+      "most_positive_source_date": [
+        "2022-04-02",
+        5,
+        0.003813204801810316
+      ],
+      "exact_sevens": 27,
+      "exact_seven_pushes": 10,
+      "folds": {
+        "2023": {
+          "training_games": 1262,
+          "last": "2022-04-29",
+          "first_t": "2022-10-20",
+          "sha256": "995a0004797305aa2823925a0b8d7f67d7ed255270ae6f6e92da43936664a61a"
+        },
+        "2024": {
+          "training_games": 1563,
+          "last": "2022-11-27",
+          "first_t": "2023-11-28",
+          "sha256": "791a19a9b3611a8377693cebe8229e049192ec92fc753bec0ac190baea858bab"
+        },
+        "2025": {
+          "training_games": 1576,
+          "last": "2024-03-02",
+          "first_t": "2024-10-04",
+          "sha256": "3a0a4f5e6cab79cd9bc350630dec395d55113174dc2dc6470571fec1b31fac73"
+        }
+      },
+      "high_band_frozen_integer_push": 0.020964360587002098
+    }
+  },
+  "interpretation": "The 144-game panel shares eight physical games (six exact-line matches) with the later frozen fit; this does not invalidate the earlier season-forward refit or authorize reusing the later fit on those games. All 59 V2-priced holdout games are in the later frozen fit; 25 lines equal V2's fixed champion target and three selected archive rows match both price values as well. Those three all failed the Phase 2 quote-time feature screen and do not enter the 144-game common panel. The November 2026 replay cohorts have zero physical fit overlap while their issuance remains unverified. Full-fit high-band conditional Over coefficient is -0.01553 percentage points. Removing one date's contribution at a time yields -0.39685 to +0.57811 points, with 67/163 positive. Keep these as source sensitivity only.",
+  "test_notes": "Verified 1,635 unique training IDs and 59 unique V2 rows with exact metadata, disjoint November 2026 IDs, no matched duplicate archive edition, same numerator/denominator coefficient within 1e-14, exact training cutoffs and proof of later-fit versus prior-season refit distinction.",
+  "coverage": {
+    "watch_utc": "2026-12-29T12:49:34.997491+00:00",
+    "scheduled": 11,
+    "eligible_native": 0,
+    "prior_native": [
+      5,
+      41
+    ],
+    "prior_exact65": 4,
+    "first_scheduled_ct": "18:00 CT on December 29"
+  },
+  "plan": {
+    "A3_12": "Full-fit training overlap reclassified; existing prior-season results remain valid as retrospective. Original December 15/16 Week 8 and December 21 feature bytes missing. Native 0/11 at 06:49:34 CT. Keep ordered Jan 17 and exact 6.5 Feb 14 endpoints sealed."
+  },
+  "unavailable": "No new issued pairs, independent performance, calibration, cash, returns or synchronization evidence. Preserve original labels and no release change.",
+  "next": "Verify the first original complete Dec 29 native same-run exact-line pair before each scheduled and actual start. Continue independent publisher actual-start and final checks when official records permit grading. Keep overlap exclusions tied to the evaluated release."
+}

@@ -1,0 +1,21 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+  "scheduled_ct": "2026-12-29T01:00:00-06:00",
+  "checked_utc": "2026-12-29T07:05:12.679Z",
+  "scope": "A3.11 archival chronology clarification. Same 01 CT receipt, no new games, run, or grade.",
+  "corrects": {
+    "commit": "0739bd7184df802fd2f796e4af2e04cc8cb93816",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-01ct.json",
+    "sha256": "e8380b9eaf4e1a6fc5598ea7bd95c3b024dcff67ddd7af630436ee5ad1824fcc",
+    "field": "current_plan.A3.11"
+  },
+  "source": {
+    "commit": "d6a9ef8484ba3e86c7bcba30e9b25f4d2d763fa8",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0026ct.json",
+    "sha256": "d335e5a444f6ad1c0b2320287dc6319a5f6f04f2f4022eb7d4ae13457765e363"
+  },
+  "correction": "The 22 matched moneyline forecasts are pregame-preserved. The original 01 CT receipt overstated the evidence by calling them delivery-verified. Independent user receipt, quote freshness and publication order remain unverified. No prospective upgrade or performance change.",
+  "population": "December 19–21 2026, 22/23 scheduled games, 9+8+5. Ottawa at Chicago 2026020577 absent on December 20. Both publishers matched the same 22 games. The 13-game later subset is contained in these 22. Keep the earlier 14-game and later 25-game comparisons separate.",
+  "validation": "Yes for preservation. Supersede the earlier absence of an independent completed-export clock. The 13-game post-decision sensitivity remains valid. 22 of 23 scheduled games have pregame-preserved native ML and PL forecasts over Dec 19–21. All 22 match both publisher ML snapshots. This adds nine timing verifications and zero physical games relative to the archive. Actual user receipt, quote freshness, publication order and publisher builds remain unverified.",
+  "plan": "A3 open, with all original 01 CT calculations and exclusions retained. Recover exact Dec 15 archived Week 8 vectors first. Verify Dec 29 native and external pairs before play. Preserve sealed endpoints."
+}

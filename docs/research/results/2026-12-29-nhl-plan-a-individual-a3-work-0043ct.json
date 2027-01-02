@@ -1,0 +1,1119 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|00-CT",
+  "checkpoint": "A3.11 and A3.12 individual-game plan supplement for the existing midnight slot. No extra hourly credit.",
+  "checked_utc": "2026-12-29T06:43:58.865Z",
+  "heads": {
+    "80": "1d97b4d79db9b177157659e19b1a5220ceabbc60",
+    "94": "c8dfca91cf94bd38b955abc184315ba24e9c1168",
+    "99": "d6a9ef8484ba3e86c7bcba30e9b25f4d2d763fa8"
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_since_anchor_before_record": 55,
+  "previous": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0026ct.json",
+    "commit": "d6a9ef8484ba3e86c7bcba30e9b25f4d2d763fa8",
+    "sha256": "d335e5a444f6ad1c0b2320287dc6319a5f6f04f2f4022eb7d4ae13457765e363"
+  },
+  "source_pins": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0026ct.json",
+      "commit": "d6a9ef8484ba3e86c7bcba30e9b25f4d2d763fa8",
+      "sha256": "d335e5a444f6ad1c0b2320287dc6319a5f6f04f2f4022eb7d4ae13457765e363"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "6be79ab025c3699dcd5577802e9a5a2cd2e721e0",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "b022ca787acbb48536935f6878adc7dae7b3a0d3",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "25d5a0cffcb4dcc0e452f47dbfa897ff7fcdef73",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "6d42474650650521f8ca32657932deb9246283c1",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "1b31c1f9a4f18222a8fd930d36e4def52a55f730",
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-direction.json",
+      "sha256": "71351a48280ad3ec322b6a37188e2a869fb152918fb21a958637c208e70290c0"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "1d97b4d79db9b177157659e19b1a5220ceabbc60",
+      "sha256": "d0b304ab5737685b38c8f32e83e267441e14b3e6434a0873e502f5aff1ecc762"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "1d97b4d79db9b177157659e19b1a5220ceabbc60",
+      "sha256": "2ca601f33ad614c59386f92bdc41f2f34a743ca99ce4ee68b44057cfaab59a86"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-alternate-bovada-editions.md",
+      "commit": "1d97b4d79db9b177157659e19b1a5220ceabbc60",
+      "sha256": "51eb297288632b3579dfa2d8ab53c42501140c7f7cc6c5155098d21bde8eaaf5"
+    }
+  ],
+  "objective": "Do the historical Week 8 probability shifts and side comparisons recur on two dates absent from the 80-game December 2–19 direction panel? Evaluate V15 for totals only. Keep all selections retrospective and independent of sealed outcomes.",
+  "eligibility": "Dec 9 and 10, 2026. All 3 and 11 forecast games matched rendered NHL final cards by league date and ordered teams with Gamecenter IDs, using final goals including OT/SO. No additions to the 80 or 88 panels, later 22 ML games or #80. Frozen historical labels. Week 8 Structural is V11 Legacy SegmentChampion (research), Week 8+ lead going forward under the Dec 20 decision. No historical relabeling.",
+  "chronology": "Library JSON creation and modification precede the first listed starts by at least 607 and 515 minutes. Archive clocks only. Exact prior-date feature availability, actual start timestamps, independent issue time and original quote cutoffs unverified. No inference of market eligibility, price performance, returns or synchronization. No external forecasts graded here.",
+  "sources": [
+    {
+      "name": "NHL_BETSHEET_2026-12-09.json",
+      "bytes": 63629,
+      "sha256": "0dc7e76ea4d39c50632f60a0c65bb56d08f94f5e8281717d340a3b1c1d6655cd",
+      "created_and_modified_utc": "2026-12-09T13:52:41.282964+00:00",
+      "first_listed_start_utc": "2026-12-10T00:00:00Z",
+      "lead_minutes": 607,
+      "supported": 42,
+      "excluded_v15_sides": 12,
+      "official": "https://www.nhl.com/scores/2026-12-09",
+      "official_projection_sha256": "fa46b7682902eece7975304cd036aae01c6d6a41f063c7b049354618e1d8fc1c"
+    },
+    {
+      "name": "NHL_BETSHEET_2026-12-10.json",
+      "bytes": 313347,
+      "sha256": "38355d37ea2ccac8a7832a1f7bfc632935ce4bb9624fdeff2fa8711e6e1af32c",
+      "created_and_modified_utc": "2026-12-10T15:24:19.499475+00:00",
+      "first_listed_start_utc": "2026-12-11T00:00:00Z",
+      "lead_minutes": 515,
+      "supported": 154,
+      "excluded_v15_sides": 44,
+      "official": "https://www.nhl.com/scores/2026-12-10",
+      "official_projection_sha256": "475d372d04f7fabb70c744450f93e2bbef19eec5d3b419252955d6bc87d6e32c"
+    }
+  ],
+  "release_map": {
+    "ML Day-0 Champion": "NHL-ML-DAY0-V1-2026-10-25",
+    "ML Week 8 Structural": "Legacy SegmentChampion (research)",
+    "OU Day-0 Champion": "NHL-OU-DAY0-V1-2026-10-25",
+    "OU V15 Conditional Count": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "OU Week 8 Structural": "Legacy SegmentChampion (research)",
+    "PL Day-0 Champion": "NHL-PL-DAY0-V1-2026-10-25",
+    "PL Week 8 Structural": "Legacy SegmentChampion (research)"
+  },
+  "checks": {
+    "matched_games": 14,
+    "raw_sides": 252,
+    "excluded_v15_non_total_sides": 56,
+    "eligible_sides": 196,
+    "unique_pairs": 98,
+    "tests": "One physical game per ID. One market, exact canonical line, forecast_version and original file SHA per game and release. Matched starts, team sides, opposite PL signs, exact OU lines, paired push equality, finite probabilities, normalized vectors, zero half-goal pushes. Compare direction panel date list, no shared dates. No timestamp substitution.",
+    "max_normalization_error": 3.3306690738754696e-16,
+    "independent_recheck": "Raw opposite side PL, winning probabilities, Under and Under+Push CDFs, 1−Over−Under push and decided winning probability divided by Over+Under. Reproduced all date and pooled means. Counts below are metric checks.",
+    "n": 159,
+    "delta": 2.220446049250313e-16
+  },
+  "reproduction": {
+    "ordering": "ML_home and PL_away arrays use Day-0 then Week 8. OU arrays use Day-0, V15, Week 8. Finals are away, home. Outcomes use final winner, away goal margin plus signed line > 0 and final goals versus exact total. Each game weighted equally.",
+    "scores": "ML_home and PL_away columns are binary Brier and natural log loss. OPU counts Over, push, Under. OU results are normalized RPS, mean push probability, push Brier, conditional Over Brier and conditional natural log loss. RPS is half the sum of squared Over and Under indicator errors. Divide Over by 1 minus push and exclude pushes for conditional scores. Lower loss is better.",
+    "fingerprints": "SHA-256 of UTF-8. Official projection is compact JSON in game order for that date with fields date,id,game,final,link as below. It represents transcribed NHL finals, not the raw website. Source JSON files use original bytes.",
+    "shifts": "Week 8 minus Day-0 [min,mean,max] across all contracts, for raw Over, conditional Over, push effect and direction effect. Put q=conditional Over, t=push mass. Effects = −change(t) times midpoint(q) and change(q) times midpoint(1−t)."
+  },
+  "results": {
+    "all": {
+      "n": 14,
+      "ML_home": [
+        [
+          0.2015567954565314,
+          0.5921352416096675
+        ],
+        [
+          0.20003390609453162,
+          0.5873424886527578
+        ]
+      ],
+      "PL_away": [
+        [
+          0.29714139842962567,
+          0.7904342704218779
+        ],
+        [
+          0.292448775977845,
+          0.7818260888108305
+        ]
+      ],
+      "OU": {
+        "6": {
+          "OPU": [
+            4,
+            1,
+            2
+          ],
+          "results": [
+            [
+              0.24081934217953208,
+              0.10906298003072198,
+              0.12359102503297535,
+              0.24432972989582666,
+              0.6817925750157899
+            ],
+            [
+              0.24497118538966597,
+              0.16023001930699157,
+              0.1227207719840606,
+              0.25001626165154817,
+              0.6931784602156958
+            ],
+            [
+              0.2368087249009277,
+              0.16935291674751848,
+              0.12297508590914027,
+              0.23867180756679388,
+              0.6704295124517042
+            ]
+          ]
+        },
+        "pooled": {
+          "OPU": [
+            7,
+            1,
+            6
+          ],
+          "results": [
+            [
+              0.23835354084728747,
+              0.05453149001536099,
+              0.061795512516487676,
+              0.23978404276771229,
+              0.6726678791828771
+            ],
+            [
+              0.2419831567586774,
+              0.08011500965349579,
+              0.0613603859920303,
+              0.24408180513870079,
+              0.6812167351417807
+            ],
+            [
+              0.24150775420274803,
+              0.08467645837375924,
+              0.06148754295457014,
+              0.24272910230251862,
+              0.6783231078094629
+            ]
+          ]
+        },
+        "6.5": {
+          "OPU": [
+            3,
+            0,
+            4
+          ],
+          "results": [
+            [
+              0.23588773951504288,
+              0,
+              0,
+              0.23588773951504288,
+              0.6648467113260946
+            ],
+            [
+              0.23899512812768878,
+              0,
+              0,
+              0.23899512812768878,
+              0.6709638279355679
+            ],
+            [
+              0.2462067835045684,
+              0,
+              0,
+              0.2462067835045684,
+              0.685089046687542
+            ]
+          ]
+        }
+      }
+    },
+    "2026-12-09": {
+      "n": 3,
+      "ML_home": [
+        [
+          0.11197558890400221,
+          0.4071554698093873
+        ],
+        [
+          0.09962427461483121,
+          0.37903712620315777
+        ]
+      ],
+      "PL_away": [
+        [
+          0.3314473937345117,
+          0.857425550103815
+        ],
+        [
+          0.30415168603139414,
+          0.8019985978926271
+        ]
+      ],
+      "OU": {
+        "6": {
+          "OPU": [
+            1,
+            0,
+            1
+          ],
+          "results": [
+            [
+              0.25049318663750353,
+              0.10906298003072197,
+              0.01189473361318166,
+              0.2472731577792417,
+              0.6876811742269944
+            ],
+            [
+              0.25691517870990854,
+              0.16020747879653305,
+              0.02566643646987652,
+              0.25059496813922055,
+              0.6943371551875009
+            ],
+            [
+              0.25565483382793597,
+              0.1685559148417453,
+              0.028412311491574138,
+              0.24863263894446025,
+              0.6903778336226197
+            ]
+          ]
+        },
+        "pooled": {
+          "OPU": [
+            2,
+            0,
+            1
+          ],
+          "results": [
+            [
+              0.25778673289910164,
+              0.07270865335381464,
+              0.007929822408787772,
+              0.2556400469935937,
+              0.7044287068056366
+            ],
+            [
+              0.2733142078507125,
+              0.10680498586435537,
+              0.017110957646584348,
+              0.2691007341369205,
+              0.7314948185237294
+            ],
+            [
+              0.2443408313457401,
+              0.11237060989449688,
+              0.01894154099438276,
+              0.23965936809008961,
+              0.6724217659295445
+            ]
+          ]
+        },
+        "6.5": {
+          "OPU": [
+            1,
+            0,
+            0
+          ],
+          "results": [
+            [
+              0.27237382542229777,
+              0,
+              0,
+              0.27237382542229777,
+              0.737923771962921
+            ],
+            [
+              0.30611226613232034,
+              0,
+              0,
+              0.30611226613232034,
+              0.8058101451961867
+            ],
+            [
+              0.2217128263813484,
+              0,
+              0,
+              0.2217128263813484,
+              0.636509630543394
+            ]
+          ]
+        }
+      }
+    },
+    "2026-12-10": {
+      "n": 11,
+      "ML_home": [
+        [
+          0.2259880336072212,
+          0.6425842702824711
+        ],
+        [
+          0.22741835104354086,
+          0.6441530420481034
+        ]
+      ],
+      "PL_away": [
+        [
+          0.28778521789192946,
+          0.7721639214177131
+        ],
+        [
+          0.28925707323596805,
+          0.7763244954248859
+        ]
+      ],
+      "OU": {
+        "6": {
+          "OPU": [
+            3,
+            1,
+            1
+          ],
+          "results": [
+            [
+              0.23694980439634347,
+              0.10906298003072197,
+              0.16826954160089283,
+              0.24285801595411913,
+              0.6788482754101877
+            ],
+            [
+              0.24019358806156896,
+              0.16023903551117497,
+              0.16154250618973426,
+              0.249726908407712,
+              0.6925991127297934
+            ],
+            [
+              0.22927028133012434,
+              0.16967171750982776,
+              0.1608001956761667,
+              0.23369139187796065,
+              0.6604553518662466
+            ]
+          ]
+        },
+        "pooled": {
+          "OPU": [
+            5,
+            1,
+            5
+          ],
+          "results": [
+            [
+              0.2330535793786109,
+              0.04957408183214635,
+              0.0764861552731331,
+              0.23502724149994786,
+              0.6631396308960491
+            ],
+            [
+              0.2334383246426678,
+              0.07283592523235226,
+              0.07342841190442466,
+              0.23657612643923492,
+              0.6661333101271962
+            ],
+            [
+              0.24073509680011387,
+              0.07712350795901263,
+              0.07309099803462123,
+              0.24365002256624732,
+              0.6800935103734386
+            ]
+          ]
+        },
+        "6.5": {
+          "OPU": [
+            2,
+            0,
+            4
+          ],
+          "results": [
+            [
+              0.22980672519716705,
+              0,
+              0,
+              0.22980672519716702,
+              0.6526672012199568
+            ],
+            [
+              0.2278089384602502,
+              0,
+              0,
+              0.2278089384602502,
+              0.6484894417254647
+            ],
+            [
+              0.2502891096917717,
+              0,
+              0,
+              0.2502891096917717,
+              0.6931856160448998
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "six_excluding_2026020502_sensitivity": {
+    "OPU": [
+      4,
+      0,
+      2
+    ],
+    "results": [
+      [
+        0.24787988316657403,
+        0.10906298003072197,
+        0.011894733613181661,
+        0.24432972989582666,
+        0.6817925750157899
+      ],
+      [
+        0.25642222559595745,
+        0.16021248764348012,
+        0.025668073854516433,
+        0.25001626165154817,
+        0.6931784602156958
+      ],
+      [
+        0.24750024858665876,
+        0.1692495845279963,
+        0.028646771889573156,
+        0.23867180756679388,
+        0.6704295124517042
+      ]
+    ]
+  },
+  "shifts": {
+    "6": [
+      [
+        -0.015200753721256122,
+        -0.014052409329661222,
+        -0.012491813131786433
+      ],
+      [
+        0.020603536257146948,
+        0.02060353625714701,
+        0.02060353625714706
+      ],
+      [
+        -0.032929662681869164,
+        -0.031787769574889956,
+        -0.03024270502232235
+      ],
+      [
+        0.017723780333592752,
+        0.01773536024522872,
+        0.017754926404406783
+      ]
+    ],
+    "6.5": [
+      [
+        0.05103054319765332,
+        0.05103054319765344,
+        0.05103054319765349
+      ],
+      [
+        0.05103054319765332,
+        0.05103054319765344,
+        0.05103054319765349
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0.05103054319765332,
+        0.05103054319765344,
+        0.05103054319765349
+      ]
+    ]
+  },
+  "interpretation": "Week 8 minus Day-0 binary Brier −0.001523 ML, −0.004692 PL. Both signs reverse on Dec 10 alone. The 6.0 ordered difference shrinks from −0.004011 to −0.000380 without the one push. The 6.5 +5.10305 percentage point shift recurs, with conditional Brier worse by 0.010319. Day-0 leads pooled ordered loss. V15 minus Day-0 RPS +0.003630. Two dates and one push cannot establish calibration, independence or superiority. No fit, cross-sample addition or sealed score.",
+  "current_plan": {
+    "A3.11": "IDs 2026020588 and 2026020589 resolved. No new external joins. #80 at 00:28:53 CT had PuckCast 11/11, no Dec 29 MomentumNHL and 0/11 native pairs. Its separate 2022–25 historical quote check admitted zero new cases. #94 status only. No transferred credit.",
+    "A3.12": "Dec 9–10 archive check completed. Dec 14–18 missing 14 exact Week 8 integer vectors still require original hashes. Native Dec 21–28 5/41 pairs, four at 6.5, one occupied week. Jan 17 ordered and Feb 14 exact 6.5 endpoints sealed. Historical data do not increment enrollment.",
+    "A4": "Original approval, exposure, timing and independent validation missing.",
+    "A5": "Dated v0.1 rules, dispatch sequence, original quotes and timely issuance missing. Replay remains blocked."
+  },
+  "next": "Before first scheduled Dec 29 starts at 18 CT, check for new original same-run same-line Day-0 OU V1 and V15 V6 pairs with prior-date features and pre-start capture. Verify any new publisher editions separately. No production or authorization changes.",
+  "records": [
+    {
+      "date": "2026-12-09",
+      "id": "2026020496",
+      "game": "DET @ NJD",
+      "final": [
+        1,
+        7
+      ],
+      "link": "https://www.nhl.com/gamecenter/det-vs-njd/2026/12/09/2026020496",
+      "start": "2026-12-10T00:00:00Z",
+      "ML_home": [
+        0.6790213323386551,
+        0.6967881501877855
+      ],
+      "PL_away": [
+        0.566701561176661,
+        0.5370834875124839
+      ],
+      "OU_over_push_under": [
+        [
+          0.46858113149645303,
+          0.10906298003072197,
+          0.42235588847282496
+        ],
+        [
+          0.42176986261855953,
+          0.1602218848692881,
+          0.4180082525121522
+        ],
+        [
+          0.45502444778432816,
+          0.1674536156825149,
+          0.3775219365331569
+        ]
+      ],
+      "total": 6,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-09",
+      "id": "2026020497",
+      "game": "TOR @ DAL",
+      "final": [
+        0,
+        3
+      ],
+      "link": "https://www.nhl.com/gamecenter/tor-vs-dal/2026/12/09/2026020497",
+      "start": "2026-12-10T00:30:00Z",
+      "ML_home": [
+        0.6445730717267094,
+        0.6659119647072266
+      ],
+      "PL_away": [
+        0.5896516445923762,
+        0.5756844532101599
+      ],
+      "OU_over_push_under": [
+        [
+          0.4627860475832419,
+          0.10906298003072197,
+          0.4281509723860361
+        ],
+        [
+          0.42276965539336747,
+          0.160193072723778,
+          0.4170372718828545
+        ],
+        [
+          0.44841859128156847,
+          0.16965821400097572,
+          0.38192319471745584
+        ]
+      ],
+      "total": 6,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-09",
+      "id": "2026020498",
+      "game": "SJS @ LAK",
+      "final": [
+        3,
+        6
+      ],
+      "link": "https://www.nhl.com/gamecenter/sjs-vs-lak/2026/12/09/2026020498",
+      "start": "2026-12-10T02:30:00Z",
+      "ML_home": [
+        0.6735476140743222,
+        0.6912596841159818
+      ],
+      "PL_away": [
+        0.5705282287433079,
+        0.5409101550791307
+      ],
+      "OU_over_push_under": [
+        [
+          0.47810554187431936,
+          0,
+          0.5218944581256806
+        ],
+        [
+          0.44672586710354845,
+          0,
+          0.5532741328964516
+        ],
+        [
+          0.5291360850719729,
+          0,
+          0.47086391492802715
+        ]
+      ],
+      "total": 6.5,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020499",
+      "game": "EDM @ BUF",
+      "final": [
+        3,
+        1
+      ],
+      "link": "https://www.nhl.com/gamecenter/edm-vs-buf/2026/12/10/2026020499",
+      "start": "2026-12-11T00:00:00Z",
+      "ML_home": [
+        0.44733464475345286,
+        0.42073337946849804
+      ],
+      "PL_away": [
+        0.31918938956446413,
+        0.2975523147897219
+      ],
+      "OU_over_push_under": [
+        [
+          0.47810554187431936,
+          0,
+          0.5218944581256806
+        ],
+        [
+          0.4276624396018108,
+          0,
+          0.5723375603981893
+        ],
+        [
+          0.5291360850719729,
+          0,
+          0.47086391492802715
+        ]
+      ],
+      "total": 6.5,
+      "away_line": -1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020500",
+      "game": "ANA @ MTL",
+      "final": [
+        4,
+        3
+      ],
+      "link": "https://www.nhl.com/gamecenter/ana-vs-mtl/2026/12/10/2026020500",
+      "start": "2026-12-11T00:00:00Z",
+      "ML_home": [
+        0.6067172569128867,
+        0.6280946701570481
+      ],
+      "PL_away": [
+        0.6162875558556966,
+        0.6023203644734805
+      ],
+      "OU_over_push_under": [
+        [
+          0.5562653427315318,
+          0,
+          0.44373465726846817
+        ],
+        [
+          0.4565513725266243,
+          0,
+          0.5434486274733756
+        ],
+        [
+          0.6072958859291853,
+          0,
+          0.39270411407081474
+        ]
+      ],
+      "total": 6.5,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020501",
+      "game": "VGK @ OTT",
+      "final": [
+        2,
+        5
+      ],
+      "link": "https://www.nhl.com/gamecenter/vgk-vs-ott/2026/12/10/2026020501",
+      "start": "2026-12-11T00:00:00Z",
+      "ML_home": [
+        0.5592519871965147,
+        0.5598882620277336
+      ],
+      "PL_away": [
+        0.6726604202645431,
+        0.6673229984619831
+      ],
+      "OU_over_push_under": [
+        [
+          0.4491971651504998,
+          0.10906298003072197,
+          0.4417398548187782
+        ],
+        [
+          0.4164941481932202,
+          0.1603576199269069,
+          0.4231482318798725
+        ],
+        [
+          0.43670535201871336,
+          0.16784524882940793,
+          0.39544939915187866
+        ]
+      ],
+      "total": 6,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020502",
+      "game": "BOS @ TBL",
+      "final": [
+        5,
+        1
+      ],
+      "link": "https://www.nhl.com/gamecenter/bos-vs-tbl/2026/12/10/2026020502",
+      "start": "2026-12-11T00:00:00Z",
+      "ML_home": [
+        0.5978933726902839,
+        0.6192797646963156
+      ],
+      "PL_away": [
+        0.6413138188960599,
+        0.6359763970934997
+      ],
+      "OU_over_push_under": [
+        [
+          0.4491971651504998,
+          0.10906298003072197,
+          0.4417398548187782
+        ],
+        [
+          0.4174440985599544,
+          0.16033520928806025,
+          0.42222069215198516
+        ],
+        [
+          0.4355887795934444,
+          0.1699729100646516,
+          0.39443831034190396
+        ]
+      ],
+      "total": 6,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020503",
+      "game": "PIT @ FLA",
+      "final": [
+        0,
+        2
+      ],
+      "link": "https://www.nhl.com/gamecenter/pit-vs-fla/2026/12/10/2026020503",
+      "start": "2026-12-11T00:00:00Z",
+      "ML_home": [
+        0.6445730717267094,
+        0.6659119647072266
+      ],
+      "PL_away": [
+        0.5845964147389089,
+        0.5792589929363487
+      ],
+      "OU_over_push_under": [
+        [
+          0.5041744263790708,
+          0,
+          0.49582557362092916
+        ],
+        [
+          0.4429028180939633,
+          0,
+          0.5570971819060366
+        ],
+        [
+          0.5552049695767243,
+          0,
+          0.44479503042327573
+        ]
+      ],
+      "total": 6.5,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020504",
+      "game": "CGY @ NYI",
+      "final": [
+        3,
+        2
+      ],
+      "link": "https://www.nhl.com/gamecenter/cgy-vs-nyi/2026/12/10/2026020504",
+      "start": "2026-12-11T00:00:00Z",
+      "ML_home": [
+        0.6258171355930119,
+        0.647175113715622
+      ],
+      "PL_away": [
+        0.6124917637582152,
+        0.5985245723759991
+      ],
+      "OU_over_push_under": [
+        [
+          0.4627860475832419,
+          0.10906298003072197,
+          0.4281509723860361
+        ],
+        [
+          0.42165185401967775,
+          0.16022522091386648,
+          0.41812292506645593
+        ],
+        [
+          0.44797642028130313,
+          0.17047698705190562,
+          0.38154659266679125
+        ]
+      ],
+      "total": 6,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020505",
+      "game": "MIN @ CBJ",
+      "final": [
+        4,
+        7
+      ],
+      "link": "https://www.nhl.com/gamecenter/min-vs-cbj/2026/12/10/2026020505",
+      "start": "2026-12-11T00:00:00Z",
+      "ML_home": [
+        0.3997736162327895,
+        0.3733689791629213
+      ],
+      "PL_away": [
+        0.35607152111173046,
+        0.38127976670090935
+      ],
+      "OU_over_push_under": [
+        [
+          0.4589109287195326,
+          0.10906298003072197,
+          0.4320260912497454
+        ],
+        [
+          0.41340352863557334,
+          0.16042433054798064,
+          0.4261721408164458
+        ],
+        [
+          0.444578783137739,
+          0.1700842940440977,
+          0.38533692281816334
+        ]
+      ],
+      "total": 6,
+      "away_line": -1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020506",
+      "game": "CHI @ WPG",
+      "final": [
+        2,
+        5
+      ],
+      "link": "https://www.nhl.com/gamecenter/chi-vs-wpg/2026/12/10/2026020506",
+      "start": "2026-12-11T00:00:00Z",
+      "ML_home": [
+        0.6894724211980127,
+        0.7073437702219498
+      ],
+      "PL_away": [
+        0.566701561176661,
+        0.5370834875124839
+      ],
+      "OU_over_push_under": [
+        [
+          0.4724386696847509,
+          0.10906298003072197,
+          0.4184983502845271
+        ],
+        [
+          0.43273044803090055,
+          0.15985279687906048,
+          0.407416755090039
+        ],
+        [
+          0.4572379159634948,
+          0.16997914755907595,
+          0.37278293647742927
+        ]
+      ],
+      "total": 6,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020507",
+      "game": "STL @ UTA",
+      "final": [
+        1,
+        3
+      ],
+      "link": "https://www.nhl.com/gamecenter/stl-vs-uta/2026/12/10/2026020507",
+      "start": "2026-12-11T02:00:00Z",
+      "ML_home": [
+        0.586385882569526,
+        0.586994547248682
+      ],
+      "PL_away": [
+        0.6533268414821075,
+        0.6479894196795475
+      ],
+      "OU_over_push_under": [
+        [
+          0.4846609492602104,
+          0,
+          0.5153390507397896
+        ],
+        [
+          0.4432181947038783,
+          0,
+          0.5567818052961218
+        ],
+        [
+          0.5356914924578638,
+          0,
+          0.46430850754213615
+        ]
+      ],
+      "total": 6.5,
+      "away_line": 1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020508",
+      "game": "NSH @ VAN",
+      "final": [
+        5,
+        1
+      ],
+      "link": "https://www.nhl.com/gamecenter/nsh-vs-van/2026/12/10/2026020508",
+      "start": "2026-12-11T02:00:00Z",
+      "ML_home": [
+        0.3108660996973641,
+        0.24689736199123308
+      ],
+      "PL_away": [
+        0.4828809084323373,
+        0.5135770707105214
+      ],
+      "OU_over_push_under": [
+        [
+          0.49551491823913313,
+          0,
+          0.5044850817608668
+        ],
+        [
+          0.45698330535681153,
+          0,
+          0.5430166946431885
+        ],
+        [
+          0.5465454614367866,
+          0,
+          0.4534545385632134
+        ]
+      ],
+      "total": 6.5,
+      "away_line": -1.5
+    },
+    {
+      "date": "2026-12-10",
+      "id": "2026020509",
+      "game": "WSH @ SEA",
+      "final": [
+        6,
+        3
+      ],
+      "link": "https://www.nhl.com/gamecenter/wsh-vs-sea/2026/12/10/2026020509",
+      "start": "2026-12-11T02:30:00Z",
+      "ML_home": [
+        0.3514685077788562,
+        0.33552979261847216
+      ],
+      "PL_away": [
+        0.4171878976028563,
+        0.39555082282811405
+      ],
+      "OU_over_push_under": [
+        [
+          0.5323122047766345,
+          0,
+          0.46768779522336545
+        ],
+        [
+          0.4641053815854681,
+          0,
+          0.5358946184145319
+        ],
+        [
+          0.5833427479742879,
+          0,
+          0.41665725202571213
+        ]
+      ],
+      "total": 6.5,
+      "away_line": -1.5
+    }
+  ]
+}

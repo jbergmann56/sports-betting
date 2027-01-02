@@ -1,0 +1,328 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T17:01:11.736Z",
+  "type": "Same-slot A3 historically revised individual V15 feature audit.",
+  "verified_head_before": "e4a79d819a1cd83537aaa3645ad80fddb930e26d",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 162,
+  "reference_heads": {
+    "PR80": "db670e768d4b74a143c269126045dd2ae8273410",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "e4a79d819a1cd83537aaa3645ad80fddb930e26d",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "e4a79d819a1cd83537aaa3645ad80fddb930e26d",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "e4a79d819a1cd83537aaa3645ad80fddb930e26d",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-transfer-receipt-identity-1045ct.json",
+      "commit": "e4a79d819a1cd83537aaa3645ad80fddb930e26d",
+      "sha256": "f53c1b0b215ed5f6c8913c6ce685763f7e4836d1f94c50b9b4693d022c36894a"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-features.md",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "e356e6400ff6c8993726196bbc6442f6626dacf1d48db59afa45fbf8075aedb2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-history-protocol.md",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "1f40dcd6a14959865d30a10d45a0ebcc53834bf03cc91109f0c30bff50c813f0"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_features_changes.csv",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "cf1b1d7fba77a3fcec3d627c10758f4b84edd5e34465833a429f813dd0021446"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_features_chronology.csv",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "a59aef8f03787fc0470fa7c454405ac367b789b70a677c0db7de81b9b7c2e22e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_features_games.csv",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "ebee1f5ee47299aa83d35f9253b03b4483a52d281ba597fdb725dce14fd13c25"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T164319Z.csv",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "b576f57c27eda76c43373c1fc5e3a1abf15332417c12badc9972ee2539f3f41c"
+    }
+  ],
+  "objective": "Verify whether the exact historical V15 feature reconstruction adds independent A3 evidence or changes how earlier and selected editions are matched. Check the published component estimates, internal cutoff and history-source composition without recomputing a future forecast.",
+  "release": {
+    "native_historical": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, frozen Count V6",
+    "binary_sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff",
+    "comparison": "No new model contrast. Keep Week 8 Structural for regular-season Week 8+, Day-0 comparator and V15 for totals only.",
+    "history_population": "558 prior games September 29–December 17 verified in the upstream historical audit. The final history carries 95 native NHL responses, 384 staging results and 79 user-supplied records. Internal history matched to official schedule records does not establish when it was independently received."
+  },
+  "population": "52 individual forecasts over eight successful attempts across Dec 14–18. 35 distinct physical games, 12 superseded game rows and five duplicate rows. The 35 selected games overlap the existing matched totals cohort. Do not add these row counts or include prospective game results.",
+  "chronology": "The first Dec 16 forecast file is from Dec 15 at 22:26:44 UTC. Its history stops Dec 14 with 535 prior games. The selected Dec 16 refresh is from Dec 16 at 14:25:57 UTC with 546 through Dec 15. On Dec 17 the earlier and selected editions use the same recorded history. Both original quotation observation and pregame issue times remain unverified.",
+  "method": "Validate the 52-row edition ledger against the eight receipt counts; de-duplicate by date and ordered physical matchup; check that each recorded history date precedes its target and each last internal import precedes the recorded run. Verify all provenance bins sum to 20 positions per game and count occurrence totals for transfer-selected rows only. Arithmetic-tie the 12 published expected-goals changes to the ordered history, line and normalized market-input contributions and to the published rounded start/end means. Allow up to 2e-9 for finite printed precision. Do not load or refit the pinned binary in this check; the linked source reports that replay. Treat changed lines as distinct contracts.",
+  "findings": {
+    "differences": [
+      {
+        "game": "NHL:2026-12-16:NYI@COL",
+        "history_changed": true,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": -0.009609089074,
+        "history_first": 0.02135645413,
+        "line_after_history": 0,
+        "price_after_history_and_line": -0.0309655432,
+        "component_sum": -0.00960908907,
+        "continuity_delta": 3.999999984016789e-12,
+        "direct_delta": 7.40004290483709e-11,
+        "isolated_minus_sequential": 0.00010909182000000059
+      },
+      {
+        "game": "NHL:2026-12-16:NYR@PHI",
+        "history_changed": true,
+        "line_changed": true,
+        "market_changed": true,
+        "mean_delta": -0.06313669761,
+        "history_first": 0.002250568954,
+        "line_after_history": 0.0422854849,
+        "price_after_history_and_line": -0.1076727515,
+        "component_sum": -0.063136697646,
+        "continuity_delta": 3.599999465198067e-11,
+        "direct_delta": 6.099999810826873e-10,
+        "isolated_minus_sequential": 0.0007636608999999905
+      },
+      {
+        "game": "NHL:2026-12-16:SJS@VGK",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": 0.03276026863,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": 0.03276026863,
+        "component_sum": 0.03276026863,
+        "continuity_delta": 0,
+        "direct_delta": 3.700006204199191e-10,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-16:VAN@ANA",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": -0.02932055476,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": -0.02932055476,
+        "component_sum": -0.02932055476,
+        "continuity_delta": 0,
+        "direct_delta": 2.399999712854317e-10,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-17:CAR@UTA",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": 0.02813924787,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": 0.02813924787,
+        "component_sum": 0.02813924787,
+        "continuity_delta": 0,
+        "direct_delta": 1.3000045137601113e-10,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-17:CGY@TBL",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": 0.01216572638,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": 0.01216572638,
+        "component_sum": 0.01216572638,
+        "continuity_delta": 0,
+        "direct_delta": 3.799999013370803e-10,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-17:DAL@EDM",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": 0.03163920078,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": 0.03163920078,
+        "component_sum": 0.03163920078,
+        "continuity_delta": 0,
+        "direct_delta": 2.1999994881394258e-10,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-17:DET@WSH",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": -0.01218039136,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": -0.01218039136,
+        "component_sum": -0.01218039136,
+        "continuity_delta": 0,
+        "direct_delta": 3.599997661085652e-10,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-17:LAK@PIT",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": false,
+        "mean_delta": 0,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": 0,
+        "component_sum": 0,
+        "continuity_delta": 0,
+        "direct_delta": 0,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-17:SEA@CBJ",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": 0.01231896313,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": 0.01231896313,
+        "component_sum": 0.01231896313,
+        "continuity_delta": 0,
+        "direct_delta": 1.2999976269079117e-10,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-17:STL@BOS",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": -0.01219915827,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": -0.01219915827,
+        "component_sum": -0.01219915827,
+        "continuity_delta": 0,
+        "direct_delta": 2.6999951233119823e-10,
+        "isolated_minus_sequential": 0
+      },
+      {
+        "game": "NHL:2026-12-17:TOR@NJD",
+        "history_changed": false,
+        "line_changed": false,
+        "market_changed": true,
+        "mean_delta": -0.008125161377,
+        "history_first": 0,
+        "line_after_history": 0,
+        "price_after_history_and_line": -0.008125161377,
+        "component_sum": -0.008125161377,
+        "continuity_delta": 0,
+        "direct_delta": 3.7700028515663675e-10,
+        "isolated_minus_sequential": 0
+      }
+    ],
+    "classification": {
+      "history_also": 2,
+      "market_only": 9,
+      "unchanged": 1
+    },
+    "changed_lines": 1,
+    "component_reconciliation_max_abs": 3.599999465198067e-11,
+    "rounded_forecast_reconciliation_max_abs": 6.099999810826873e-10,
+    "forecast_rows": 52,
+    "unique_physical_keys": 35,
+    "attempts": 8,
+    "by_date": [
+      {
+        "date": "2026-12-14",
+        "replay_rows": 10,
+        "physical_games": 5
+      },
+      {
+        "date": "2026-12-15",
+        "replay_rows": 11,
+        "physical_games": 11
+      },
+      {
+        "date": "2026-12-16",
+        "replay_rows": 8,
+        "physical_games": 4
+      },
+      {
+        "date": "2026-12-17",
+        "replay_rows": 16,
+        "physical_games": 8
+      },
+      {
+        "date": "2026-12-18",
+        "replay_rows": 7,
+        "physical_games": 7
+      }
+    ],
+    "prior_history_violations": 0,
+    "non_twenty_position_rows": 0,
+    "internal_import_clock_violations": 0,
+    "max_stored_replay_error": 4.996003611e-16,
+    "issuance": [
+      "UNVERIFIED"
+    ],
+    "clock": {
+      "n": 11,
+      "unique": 11,
+      "future": 11,
+      "changes": 0,
+      "utc": "2026-12-29T16:43:24.956281+00:00",
+      "start": "2026-12-30T00:00:00Z"
+    }
+  },
+  "selected_history_positions": {
+    "n": 35,
+    "unique_physical_keys": 35,
+    "window_positions": 700,
+    "native_positions": 337,
+    "user_source_positions": 329,
+    "staging_positions": 34,
+    "with_user_source": 35
+  },
+  "interpretation": "Nine of 12 revised games changed only through the normalized market input, two also changed team history and one was unchanged. Exactly one game changed its main line. Rangers at Philadelphia moved from 5.5 to 6.0, so its input changes do not measure same-line movement. The 700 history positions are repeated team-game occurrences, not independent games. Every selected cutoff includes at least one user-supplied source record. This is an edition and source-provenance diagnostic. It adds zero independently issued forecasts or evaluation games.",
+  "gates": {
+    "a3_archival": "Original Dec 15 and Dec 16 Week 8 forecasts and original Dec 21 feature bytes are still required. Historical feature reproduction cannot substitute for these objects or for timely issued forecasts.",
+    "a3_external": "25/25 publisher games graded Dec 26–28. The separate Dec 21 close includes 2026020588 and 2026020589. Dec 29 has 11 frozen publisher matches awaiting official actual starts and eligible finals.",
+    "a3_native": "Latest independent schedule projection confirms 11 FUT games at 10:43 CT, with six exact 6.5 pairs. Day-0 V1/V15 V6 inputs were as of 13:13:14 UTC. Combined two-date cohort 16 frozen candidates and ten at 6.5. First scheduled start stays 18:00 CT. Native outcome seals through January 17 ordered and February 14 exact 6.5 remain intact.",
+    "a4": "Original approval, exposure, timing and independent validation missing.",
+    "a5": "Dated v0.1 rules and dispatch, plus qualifying original forecast and quote receipts are still missing."
+  },
+  "validation": "Zero queried ledger chronology violations, maximum component residual 3.60e-11 goals and maximum rounded old-to-new mean residual 6.10e-10. Distinguish the #80 reported maximum probability replay error from this independent ledger check. No new forecast, error, calibration, out-of-sample, return, cash or synchronization metric.",
+  "delivery": {
+    "current_nine_verified": true,
+    "preceding_06_CT": "Missed receipt",
+    "next_scheduled_ct": "2026-12-29T22:00:00-06:00",
+    "prior_ci": [
+      "Research path guard passed",
+      "Verify repository contracts passed"
+    ]
+  },
+  "next": "Obtain original archives and verify actual start timestamps after 18:00 CT. Grade December 29 publisher data only after all eligible finals. Keep native endpoint outcomes sealed."
+}

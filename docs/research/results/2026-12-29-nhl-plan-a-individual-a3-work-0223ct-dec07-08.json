@@ -1,0 +1,1930 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+  "checkpoint": "A3.12 native December 7–8 edition lineage, follow-up to the verified 02 CT slot. Count the slot once.",
+  "checked_utc": "2026-12-29T08:23:52.257Z",
+  "scope": "PR #99, individual NHL games only.",
+  "starting_head": "96b39dea936f9bf2c27b872875f56f82f29d1946",
+  "heads": {
+    "80": "62f367a610094e4aaa90398d8b2ac8e550ff7f58",
+    "94": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+    "99": "96b39dea936f9bf2c27b872875f56f82f29d1946"
+  },
+  "anchor": {
+    "sha": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+    "ahead_by": 68
+  },
+  "previous_verified": {
+    "commit": "96b39dea936f9bf2c27b872875f56f82f29d1946",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0216ct-external.json",
+    "sha256": "f81aca1cbaa93b7889958be9a0ca0899a15c4d2a7896bfcc1ffd6a9818260c76"
+  },
+  "sources": [
+    {
+      "commit": "96b39dea936f9bf2c27b872875f56f82f29d1946",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "96b39dea936f9bf2c27b872875f56f82f29d1946",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "96b39dea936f9bf2c27b872875f56f82f29d1946",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "96b39dea936f9bf2c27b872875f56f82f29d1946",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "96b39dea936f9bf2c27b872875f56f82f29d1946",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "62f367a610094e4aaa90398d8b2ac8e550ff7f58",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "61d0f9385c66675510f0ba85ec8c46e10c591658c8648c15b2758e3a82ab6d90"
+    },
+    {
+      "commit": "62f367a610094e4aaa90398d8b2ac8e550ff7f58",
+      "path": "docs/research/decisions/2026-12-29-nhl-momentum-editions.md",
+      "sha256": "67f64e482da6f36b9dde63c7e7e61f65b351e0b5932d5dd6a78534f71847a944"
+    },
+    {
+      "commit": "62f367a610094e4aaa90398d8b2ac8e550ff7f58",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T081407Z.csv",
+      "sha256": "692487a538dc3596e20c37b292a4d690fcdfe95bfdafc6bf66899b49b9562f4c"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-80.json",
+      "sha256": "ae2fc84ea2a33f1994ca043c80b8702de2b970e4bf92c92f5bbceaf728db4c8c"
+    }
+  ],
+  "original_inputs": {
+    "work_mode_archive": "af27aaf8e37191e5322386473f5496abcf6cc5f9e30401864bd37bc4d7b68f5f",
+    "archive_name": "NHL_POST_DEC05_RUN_EVIDENCE_2026-12-06_to_10.zip",
+    "producer_clock_and_digest_attestations": [
+      {
+        "run": "2026-12-07_early",
+        "rescore_sha256": "5a7fc194a79e021f91fd023011414313cef07cfb74ba874c3fa381f4070b5d01",
+        "expected_sha256": "5a7fc194a79e021f91fd023011414313cef07cfb74ba874c3fa381f4070b5d01",
+        "registered_hash": "5a7fc194a79e021f91fd023011414313cef07cfb74ba874c3fa381f4070b5d01",
+        "edition_label": "BYTE_MATCH_NATIVE_RECEIPT",
+        "receipt_start_utc": "2026-12-06T23:49:12.731891+00:00",
+        "local_csv_equal": false,
+        "receipt_sha256": "3b0d983d30444c5d13934000eb8873a437d9bcb219b7458124268647163cfcb4"
+      },
+      {
+        "run": "2026-12-07_original",
+        "rescore_sha256": "2f468810d19a8166e4442647142aba35e41184489afb77d6450a3cf8334a198b",
+        "expected_sha256": "2f468810d19a8166e4442647142aba35e41184489afb77d6450a3cf8334a198b",
+        "registered_hash": "2f468810d19a8166e4442647142aba35e41184489afb77d6450a3cf8334a198b",
+        "edition_label": "BYTE_MATCH_SAVED_WORKBOOK_AUDIT",
+        "receipt_start_utc": "",
+        "local_csv_equal": true
+      },
+      {
+        "run": "2026-12-07_updated",
+        "rescore_sha256": "3d0474c38bc03dfe1ea161096c7d2aab23e49c647bd413920db771fdd16af818",
+        "expected_sha256": "3d0474c38bc03dfe1ea161096c7d2aab23e49c647bd413920db771fdd16af818",
+        "registered_hash": "3d0474c38bc03dfe1ea161096c7d2aab23e49c647bd413920db771fdd16af818",
+        "edition_label": "BYTE_MATCH_NATIVE_RECEIPT",
+        "receipt_start_utc": "2026-12-07T22:29:22.406956+00:00",
+        "local_csv_equal": true,
+        "receipt_sha256": "4a6a1decb17170ae3046441daf184bc6e60a96f804003857c42ad6d10e2bc523"
+      },
+      {
+        "run": "2026-12-08_original",
+        "rescore_sha256": "7337296f0f502563b8b33e52602c7dccf1108d7f65abba11f4c9531a6ee697d5",
+        "expected_sha256": "7337296f0f502563b8b33e52602c7dccf1108d7f65abba11f4c9531a6ee697d5",
+        "registered_hash": "7337296f0f502563b8b33e52602c7dccf1108d7f65abba11f4c9531a6ee697d5",
+        "edition_label": "BYTE_MATCH_SAVED_WORKBOOK_AUDIT",
+        "receipt_start_utc": "",
+        "local_csv_equal": false
+      },
+      {
+        "run": "2026-12-08_with_GS",
+        "rescore_sha256": "d94a28c926e5de6be80579ea6acaa8ba27160782273082ecb4a9528cba396b3a",
+        "expected_sha256": "d94a28c926e5de6be80579ea6acaa8ba27160782273082ecb4a9528cba396b3a",
+        "registered_hash": "d94a28c926e5de6be80579ea6acaa8ba27160782273082ecb4a9528cba396b3a",
+        "edition_label": "BYTE_MATCH_NATIVE_RECEIPT",
+        "receipt_start_utc": "2026-12-08T21:51:37.918304+00:00",
+        "local_csv_equal": false,
+        "receipt_sha256": "674d3bde9d0c058aa2ec0d59bd1c1dd77abf8356fa76ea2121a6ba0230fad666"
+      }
+    ],
+    "library_candidates": [
+      {
+        "name": "NHL_BETSHEET_2026-12-07_UPDATED.csv",
+        "created_utc": "2026-12-07T22:30:55.497856Z",
+        "modified_utc": "2026-12-07T22:30:55.497856Z",
+        "sha256": "3d0474c38bc03dfe1ea161096c7d2aab23e49c647bd413920db771fdd16af818",
+        "individual_side_rows": 54,
+        "individual_games": 3
+      },
+      {
+        "name": "NHL_BETSHEET_2026-12-07.csv",
+        "created_utc": "2026-12-07T04:35:03.299675Z",
+        "modified_utc": "2026-12-07T04:35:03.299675Z",
+        "sha256": "2f468810d19a8166e4442647142aba35e41184489afb77d6450a3cf8334a198b",
+        "individual_side_rows": 72,
+        "individual_games": 4
+      },
+      {
+        "name": "NHL_BETSHEET_2026-12-08_WITH_GS.csv",
+        "created_utc": "2026-12-08T21:53:34.723415Z",
+        "modified_utc": "2026-12-08T21:53:34.723415Z",
+        "sha256": "b47fdccc29b4ec7aa72ec1a6021a116270f009cf8fa093f38573606c0f34720b",
+        "individual_side_rows": 180,
+        "individual_games": 10
+      },
+      {
+        "name": "NHL_BETSHEET_2026-12-08.csv",
+        "created_utc": "2026-12-08T13:52:15.543321Z",
+        "modified_utc": "2026-12-08T13:52:15.543321Z",
+        "sha256": "72d54db1f567efafe92ae6b1467388a9aa24cfce36055ee9913b15f3a8c0893f",
+        "individual_side_rows": 180,
+        "individual_games": 10
+      }
+    ],
+    "additional_search": {
+      "archive_checks": [
+        {
+          "name": "Betsheet_Data_2026-12-19.zip",
+          "sha256": "48585f7fc75daa24b3b3e36b6be922f334b291f944abe52bd8e090a289d07b3d"
+        },
+        {
+          "name": "Forecast_Recovery_Audit_2026-12-28.zip",
+          "sha256": "e200e58001a5eff9d00c08d7a137610ac43691060dbfd1ee01421a6e13324977"
+        }
+      ],
+      "statement": "Forecast Recovery Audit's selected forecast tables are aggregates, with no per-game release, timestamp and probability identity. The other recovery bundle contains a December 19 export, so adds no target-dated evidence. Neither supplies a new native first-snapshot pair or the December 15/16 and December 21 exact sources."
+    }
+  },
+  "objective": "Test whether same-line individual-game loss conclusions depend on early versus later archived editions, reproduce saved forecast outputs against pregame receipts where available, and avoid duplicated games or changed contracts.",
+  "eligible_pop": {
+    "official_games": 14,
+    "days": [
+      "2026-12-07",
+      "2026-12-08"
+    ],
+    "baseline_member_games": 13,
+    "paired_ML_PL": 13,
+    "paired_totals": 12,
+    "same_contract_model_vectors": 88,
+    "additional_historical_games_enrolled": 0,
+    "additional_prospective_games": 0,
+    "exclusions": [
+      "COL–NYI 2026020482 appears on pregame archives and existing secondary evidence, but is absent from the late December 7 edition and stays outside the existing 80-game baseline and paired timing comparisons.",
+      "CBJ–TBL 2026020483 changed total 6.0 to 5.5 across editions, departing the exact contract. Retain that exclusion for all three totals releases. Its moneyline and puck line remain eligible."
+    ]
+  },
+  "release_policy": "Week 8 Structural as regular-season Week 8+ lead, original archive label Legacy SegmentChampion (research), comparator NHL-{ML,PL,OU}-DAY0-V1-2026-10-25 and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 for game totals only.",
+  "chronology": "Each immutable archive and preserved producer receipt start precedes the official scheduled and actual start for every included game in its edition. Earlier Dec 7–8 exports have independently pregame Library preservation but lack a byte-linked native receipt. The Colorado first version is byte-matched to a separate native pregame receipt and was already reported in secondary sensitivity evidence. The later Dec 7 export follows Colorado's early start and contains only three later games. Underlying per-feature, per-quote and publisher issuance chronology remain unavailable.",
+  "official_schedules": [
+    "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-7-2026",
+    "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-8-2026"
+  ],
+  "official_finals": [
+    {
+      "id": "2026020482",
+      "date": "2026-12-07",
+      "away": "COL",
+      "home": "NYI",
+      "scheduled": "2026-12-07T18:00:00Z",
+      "actual": "2026-12-07T18:08:00Z",
+      "final": [
+        2,
+        1
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020482.HTM"
+    },
+    {
+      "id": "2026020483",
+      "date": "2026-12-07",
+      "away": "CBJ",
+      "home": "TBL",
+      "scheduled": "2026-12-08T00:00:00Z",
+      "actual": "2026-12-08T00:09:00Z",
+      "final": [
+        3,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020483.HTM"
+    },
+    {
+      "id": "2026020484",
+      "date": "2026-12-07",
+      "away": "NJD",
+      "home": "NYR",
+      "scheduled": "2026-12-08T00:00:00Z",
+      "actual": "2026-12-08T00:08:00Z",
+      "final": [
+        9,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020484.HTM"
+    },
+    {
+      "id": "2026020485",
+      "date": "2026-12-07",
+      "away": "WSH",
+      "home": "VAN",
+      "scheduled": "2026-12-08T02:00:00Z",
+      "actual": "2026-12-08T02:12:00Z",
+      "final": [
+        4,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020485.HTM"
+    },
+    {
+      "id": "2026020486",
+      "date": "2026-12-08",
+      "away": "VGK",
+      "home": "MTL",
+      "scheduled": "2026-12-09T00:00:00Z",
+      "actual": "2026-12-09T00:08:00Z",
+      "final": [
+        5,
+        3
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020486.HTM"
+    },
+    {
+      "id": "2026020487",
+      "date": "2026-12-08",
+      "away": "ANA",
+      "home": "OTT",
+      "scheduled": "2026-12-09T00:00:00Z",
+      "actual": "2026-12-09T00:08:00Z",
+      "final": [
+        1,
+        6
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020487.HTM"
+    },
+    {
+      "id": "2026020488",
+      "date": "2026-12-08",
+      "away": "BOS",
+      "home": "FLA",
+      "scheduled": "2026-12-09T00:00:00Z",
+      "actual": "2026-12-09T00:08:00Z",
+      "final": [
+        3,
+        7
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020488.HTM"
+    },
+    {
+      "id": "2026020489",
+      "date": "2026-12-08",
+      "away": "CHI",
+      "home": "PIT",
+      "scheduled": "2026-12-09T00:30:00Z",
+      "actual": "2026-12-09T00:38:00Z",
+      "final": [
+        3,
+        5
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020489.HTM"
+    },
+    {
+      "id": "2026020490",
+      "date": "2026-12-08",
+      "away": "NYR",
+      "home": "CAR",
+      "scheduled": "2026-12-09T00:00:00Z",
+      "actual": "2026-12-09T00:08:00Z",
+      "final": [
+        0,
+        6
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020490.HTM"
+    },
+    {
+      "id": "2026020491",
+      "date": "2026-12-08",
+      "away": "COL",
+      "home": "STL",
+      "scheduled": "2026-12-09T01:00:00Z",
+      "actual": "2026-12-09T01:09:00Z",
+      "final": [
+        2,
+        5
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020491.HTM"
+    },
+    {
+      "id": "2026020492",
+      "date": "2026-12-08",
+      "away": "PHI",
+      "home": "WPG",
+      "scheduled": "2026-12-09T00:00:00Z",
+      "actual": "2026-12-09T00:14:00Z",
+      "final": [
+        3,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020492.HTM"
+    },
+    {
+      "id": "2026020493",
+      "date": "2026-12-08",
+      "away": "NSH",
+      "home": "CGY",
+      "scheduled": "2026-12-09T01:00:00Z",
+      "actual": "2026-12-09T01:08:00Z",
+      "final": [
+        5,
+        6
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020493.HTM"
+    },
+    {
+      "id": "2026020494",
+      "date": "2026-12-08",
+      "away": "EDM",
+      "home": "MIN",
+      "scheduled": "2026-12-09T01:00:00Z",
+      "actual": "2026-12-09T01:08:00Z",
+      "final": [
+        5,
+        1
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020494.HTM"
+    },
+    {
+      "id": "2026020495",
+      "date": "2026-12-08",
+      "away": "SEA",
+      "home": "SJS",
+      "scheduled": "2026-12-09T03:00:00Z",
+      "actual": "2026-12-09T03:08:00Z",
+      "final": [
+        4,
+        5
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020495.HTM"
+    }
+  ],
+  "analysis": {
+    "method": "Score exact identity by game, market, signed handicap or exact total, canonical selection, exact model release and archive digest. Pair the two editions on the same contract with both digests retained. ML and PL scores are equal-game binary Brier and natural log loss. For totals use ordered normalized RPS, three-state natural log loss, push Brier and conditional direction Brier/log loss on nonpush results. Hold final convention fixed. Check exact lines and single-game omissions. No inference on two previously inspected dates.",
+    "score_columns": [
+      "binary Brier or normalized ordered RPS",
+      "binary or three-state natural log loss",
+      "push Brier for totals",
+      "conditional direction Brier for totals",
+      "conditional direction log loss for totals"
+    ],
+    "archive_to_library_parity": [
+      {
+        "source": [
+          "NHL_BETSHEET_2026-12-07_UPDATED.csv",
+          "2026-12-07_updated"
+        ],
+        "same_n": true,
+        "n": 21,
+        "exact_contract": 21,
+        "identical": 21,
+        "max_abs": 0,
+        "changes": []
+      },
+      {
+        "source": [
+          "NHL_BETSHEET_2026-12-07.csv",
+          "2026-12-07_original"
+        ],
+        "same_n": true,
+        "n": 28,
+        "exact_contract": 28,
+        "identical": 28,
+        "max_abs": 0,
+        "changes": []
+      },
+      {
+        "source": [
+          "NHL_BETSHEET_2026-12-08_WITH_GS.csv",
+          "2026-12-08_with_GS"
+        ],
+        "same_n": true,
+        "n": 70,
+        "exact_contract": 70,
+        "identical": 70,
+        "max_abs": 0,
+        "changes": []
+      },
+      {
+        "source": [
+          "NHL_BETSHEET_2026-12-08.csv",
+          "2026-12-08_original"
+        ],
+        "same_n": true,
+        "n": 70,
+        "exact_contract": 70,
+        "identical": 70,
+        "max_abs": 0,
+        "changes": []
+      }
+    ],
+    "revision_checks": [
+      {
+        "early": "NHL_BETSHEET_2026-12-07.csv",
+        "late": "NHL_BETSHEET_2026-12-07_UPDATED.csv",
+        "early_sha": "2f468810d19a8166e4442647142aba35e41184489afb77d6450a3cf8334a198b",
+        "late_sha": "3d0474c38bc03dfe1ea161096c7d2aab23e49c647bd413920db771fdd16af818",
+        "early_n": 4,
+        "late_n": 3,
+        "changed": [
+          [
+            "2026020483",
+            "OU",
+            "Day-0 Champion",
+            6,
+            5.5
+          ],
+          [
+            "2026020483",
+            "OU",
+            "Week 8 Structural",
+            6,
+            5.5
+          ],
+          [
+            "2026020483",
+            "OU",
+            "V15 Conditional Count",
+            6,
+            5.5
+          ]
+        ],
+        "revised": [
+          [
+            "2026020483",
+            "ML",
+            "Day-0 Champion",
+            null,
+            [
+              -0.018241849659801024,
+              0,
+              0.01824184965980108
+            ]
+          ],
+          [
+            "2026020483",
+            "ML",
+            "Week 8 Structural",
+            null,
+            [
+              -0.01822328762747627,
+              0,
+              0.01822328762747627
+            ]
+          ],
+          [
+            "2026020483",
+            "PL",
+            "Day-0 Champion",
+            1.5,
+            [
+              0.007614050252072735,
+              0,
+              -0.007614050252072735
+            ]
+          ],
+          [
+            "2026020483",
+            "PL",
+            "Week 8 Structural",
+            1.5,
+            [
+              0.007614050252072846,
+              0,
+              -0.00761405025207279
+            ]
+          ],
+          [
+            "2026020484",
+            "ML",
+            "Day-0 Champion",
+            null,
+            [
+              0.005209512042437692,
+              0,
+              -0.005209512042437692
+            ]
+          ],
+          [
+            "2026020484",
+            "ML",
+            "Week 8 Structural",
+            null,
+            [
+              0.005187974723203037,
+              0,
+              -0.005187974723202982
+            ]
+          ],
+          [
+            "2026020484",
+            "OU",
+            "Day-0 Champion",
+            6,
+            [
+              -0.015510657897990776,
+              0,
+              0.015510657897990776
+            ]
+          ],
+          [
+            "2026020484",
+            "OU",
+            "Week 8 Structural",
+            6,
+            [
+              -0.014509536516181476,
+              0,
+              0.014509536516181476
+            ]
+          ],
+          [
+            "2026020484",
+            "OU",
+            "V15 Conditional Count",
+            6,
+            [
+              -0.0051789681090708695,
+              0.00024227895387329834,
+              0.004936689155198182
+            ]
+          ],
+          [
+            "2026020485",
+            "ML",
+            "Day-0 Champion",
+            null,
+            [
+              -0.007497044607924885,
+              0,
+              0.007497044607924885
+            ]
+          ],
+          [
+            "2026020485",
+            "ML",
+            "Week 8 Structural",
+            null,
+            [
+              -0.009976695862269208,
+              0,
+              0.009976695862269236
+            ]
+          ],
+          [
+            "2026020485",
+            "PL",
+            "Day-0 Champion",
+            -1.5,
+            [
+              0.010904894248433772,
+              0,
+              -0.010904894248433772
+            ]
+          ],
+          [
+            "2026020485",
+            "PL",
+            "Week 8 Structural",
+            -1.5,
+            [
+              0.010904894248433772,
+              0,
+              -0.010904894248433716
+            ]
+          ]
+        ],
+        "same_contract_n": 18,
+        "unchanged_contract_n": 5,
+        "forecast_revision_vectors": 13,
+        "pair_vectors_sha256": "ec00b6a5a793e0d1b962ad61c4ab15dd18cb67861d4fd06cd433330101f10124"
+      },
+      {
+        "early": "NHL_BETSHEET_2026-12-08.csv",
+        "late": "NHL_BETSHEET_2026-12-08_WITH_GS.csv",
+        "early_sha": "72d54db1f567efafe92ae6b1467388a9aa24cfce36055ee9913b15f3a8c0893f",
+        "late_sha": "b47fdccc29b4ec7aa72ec1a6021a116270f009cf8fa093f38573606c0f34720b",
+        "early_n": 10,
+        "late_n": 10,
+        "changed": [],
+        "revised": [],
+        "same_contract_n": 70,
+        "unchanged_contract_n": 70,
+        "forecast_revision_vectors": 0,
+        "pair_vectors_sha256": "3590673ae6b42270932ba36a4bd714b5dc7232661d7b62de056f983d5e9f5591"
+      }
+    ],
+    "early": {
+      "market_counts": {
+        "ML": 13,
+        "PL": 13,
+        "OU": 12
+      },
+      "market": {
+        "ML": {
+          "games": 13,
+          "score_counts": {
+            "loss": 5,
+            "win": 8
+          },
+          "means": [
+            [
+              0.20333447994171053,
+              0.5945255203397473
+            ],
+            [
+              0.2014764986429188,
+              0.5898115778823457
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020483",
+              [
+                -0.0020723293422612865,
+                -0.005229492662396029
+              ]
+            ],
+            [
+              "2026020484",
+              [
+                -0.0003116006041343766,
+                -0.001519188198652821
+              ]
+            ],
+            [
+              "2026020485",
+              [
+                0.0009604723082107525,
+                0.002290389985625141
+              ]
+            ],
+            [
+              "2026020487",
+              [
+                -0.0007444855718903021,
+                -0.0023419086238668507
+              ]
+            ],
+            [
+              "2026020488",
+              [
+                -0.000594738674348172,
+                -0.0021464611750094953
+              ]
+            ],
+            [
+              "2026020489",
+              [
+                -0.0011145040429642317,
+                -0.00297426370485232
+              ]
+            ],
+            [
+              "2026020491",
+              [
+                -0.005236630766480316,
+                -0.011591433528269746
+              ]
+            ],
+            [
+              "2026020494",
+              [
+                -0.004199559630228777,
+                -0.009719684740473578
+              ]
+            ],
+            [
+              "2026020493",
+              [
+                -0.004712373449112434,
+                -0.010801044038074581
+              ]
+            ],
+            [
+              "2026020490",
+              [
+                -0.0029686209682900644,
+                -0.007720994008914794
+              ]
+            ],
+            [
+              "2026020492",
+              [
+                -0.0019677005917914103,
+                -0.0050148223723101015
+              ]
+            ],
+            [
+              "2026020495",
+              [
+                -0.001968695303606105,
+                -0.0050165548837051155
+              ]
+            ],
+            [
+              "2026020486",
+              [
+                0.0007770097526044184,
+                0.0005042060046797081
+              ]
+            ]
+          ]
+        },
+        "PL": {
+          "games": 13,
+          "score_counts": {
+            "win": 7,
+            "loss": 6
+          },
+          "means": [
+            [
+              0.24727276060317838,
+              0.687933376428322
+            ],
+            [
+              0.2494945580370029,
+              0.6936619263864823
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020483",
+              [
+                0.0015659574755240713,
+                0.004383593448112233
+              ]
+            ],
+            [
+              "2026020484",
+              [
+                0.00006167567724768563,
+                0.0010474701091738314
+              ]
+            ],
+            [
+              "2026020485",
+              [
+                0.004974021280410551,
+                0.011341766643552464
+              ]
+            ],
+            [
+              "2026020487",
+              [
+                0.0037720719299845773,
+                0.009020535733770596
+              ]
+            ],
+            [
+              "2026020488",
+              [
+                0.0029789801357022194,
+                0.007452002972719973
+              ]
+            ],
+            [
+              "2026020489",
+              [
+                0.005150169213747169,
+                0.01176342219418458
+              ]
+            ],
+            [
+              "2026020491",
+              [
+                0.003481057087032946,
+                0.008774096853553348
+              ]
+            ],
+            [
+              "2026020494",
+              [
+                0.002079919458217061,
+                0.005502568963812515
+              ]
+            ],
+            [
+              "2026020493",
+              [
+                0.0008395211284309423,
+                0.002854700591928494
+              ]
+            ],
+            [
+              "2026020490",
+              [
+                -0.00007317801598827334,
+                0.0012440556214672327
+              ]
+            ],
+            [
+              "2026020492",
+              [
+                0.0020990737204222287,
+                0.005525729649942579
+              ]
+            ],
+            [
+              "2026020495",
+              [
+                0.0020990737204222287,
+                0.005525729649942579
+              ]
+            ],
+            [
+              "2026020486",
+              [
+                -0.00014497617143438557,
+                0.00003547702392359131
+              ]
+            ]
+          ]
+        },
+        "OU": {
+          "games": 12,
+          "score_counts": {
+            "win": 9,
+            "loss": 2,
+            "push": 1
+          },
+          "means": [
+            [
+              0.23964572376585805,
+              0.8506073718421803,
+              0.07110353680147048,
+              0.24045412983115275,
+              0.6740046366907625
+            ],
+            [
+              0.22611480653826385,
+              0.8139748480981797,
+              0.06980853739752928,
+              0.2238583955409343,
+              0.6407866587825276
+            ],
+            [
+              0.2555788792511889,
+              0.877781434304208,
+              0.06944185711791154,
+              0.259281334654071,
+              0.711830703522961
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020484",
+              [
+                -0.014228797595238568,
+                -0.04331418796627062
+              ],
+              [
+                0.015114366291861137,
+                0.020240422653109325
+              ]
+            ],
+            [
+              "2026020485",
+              [
+                -0.019936680453742084,
+                -0.050466118888579214
+              ],
+              [
+                0.023430944277589377,
+                0.04176102813909177
+              ]
+            ],
+            [
+              "2026020487",
+              [
+                -0.01021627815361359,
+                -0.0308619487379328
+              ],
+              [
+                0.012749386376233796,
+                0.02031514313776739
+              ]
+            ],
+            [
+              "2026020488",
+              [
+                -0.013836854183409991,
+                -0.042757656284789225
+              ],
+              [
+                0.0151329877339339,
+                0.020004201738032634
+              ]
+            ],
+            [
+              "2026020489",
+              [
+                -0.01021627815361359,
+                -0.0308619487379328
+              ],
+              [
+                0.012030002287412439,
+                0.018850748016407737
+              ]
+            ],
+            [
+              "2026020491",
+              [
+                -0.010155455244561934,
+                -0.030743285773498275
+              ],
+              [
+                0.012987384360666043,
+                0.020780019808610106
+              ]
+            ],
+            [
+              "2026020494",
+              [
+                -0.012603552669208817,
+                -0.0018913496421950615
+              ],
+              [
+                0.01944022077382429,
+                0.06459052947717547
+              ]
+            ],
+            [
+              "2026020493",
+              [
+                -0.013840824098981047,
+                -0.04279415030638112
+              ],
+              [
+                0.015750015263770373,
+                0.02149081780501627
+              ]
+            ],
+            [
+              "2026020490",
+              [
+                -0.019334194701703666,
+                -0.04911872168076836
+              ],
+              [
+                0.02126276984288622,
+                0.037512749251176314
+              ]
+            ],
+            [
+              "2026020492",
+              [
+                -0.013753601741613747,
+                -0.04266907863939884
+              ],
+              [
+                0.01516859374545887,
+                0.01994667846732079
+              ]
+            ],
+            [
+              "2026020495",
+              [
+                -0.01035715699633133,
+                -0.03112539684862381
+              ],
+              [
+                0.013800309793474436,
+                0.0224675812184133
+              ]
+            ],
+            [
+              "2026020486",
+              [
+                -0.0138913327391125,
+                -0.042986441421637545
+              ],
+              [
+                0.014330885076858896,
+                0.018128829832211535
+              ]
+            ]
+          ]
+        }
+      },
+      "totals_by_exact_line": {
+        "6": {
+          "games": 6,
+          "score_counts": {
+            "win": 5,
+            "push": 1
+          },
+          "means": [
+            [
+              0.2200455265524978,
+              0.9895665664877278,
+              0.14220707360294096,
+              0.2179039804534741,
+              0.6288323880837181
+            ],
+            [
+              0.2082919520385689,
+              0.9467331993709526,
+              0.13961707479505855,
+              0.19976327694450496,
+              0.5922708531310725
+            ],
+            [
+              0.23719209941933725,
+              1.0142526027484724,
+              0.13888371423582307,
+              0.2416601453393076,
+              0.6764552287185819
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020484",
+              [
+                -0.012933442780013377,
+                -0.05877319708032447
+              ],
+              [
+                0.015587920117507897,
+                0.0089344234408677
+              ]
+            ],
+            [
+              "2026020488",
+              [
+                -0.012071167273990546,
+                -0.05754882738106504
+              ],
+              [
+                0.015628887290067894,
+                0.008414737427699048
+              ]
+            ],
+            [
+              "2026020494",
+              [
+                -0.009357903942747908,
+                0.03235704723264221
+              ],
+              [
+                0.02510479997782672,
+                0.10650465845381363
+              ]
+            ],
+            [
+              "2026020493",
+              [
+                -0.012079901088246858,
+                -0.0576291142285672
+              ],
+              [
+                0.016986347855708073,
+                0.011685292775062806
+              ]
+            ],
+            [
+              "2026020492",
+              [
+                -0.011888011902038781,
+                -0.05735395656120601
+              ],
+              [
+                0.015707220515422893,
+                0.008288186232132677
+              ]
+            ],
+            [
+              "2026020486",
+              [
+                -0.012191020096536054,
+                -0.05805215468213132
+              ],
+              [
+                0.013864261444502979,
+                0.0042889192348922744
+              ]
+            ]
+          ]
+        },
+        "6.5": {
+          "games": 6,
+          "score_counts": {
+            "loss": 2,
+            "win": 4
+          },
+          "means": [
+            [
+              0.25924592097921834,
+              0.7116481771966328,
+              0,
+              0.25924592097921834,
+              0.7116481771966328
+            ],
+            [
+              0.24393766103795878,
+              0.681216496825407,
+              0,
+              0.24393766103795878,
+              0.681216496825407
+            ],
+            [
+              0.27396565908304055,
+              0.7413102658599436,
+              0,
+              0.27396565908304055,
+              0.7413102658599436
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020485",
+              [
+                -0.029756407581517874,
+                -0.059625421014743885
+              ],
+              [
+                0.03097218997048945,
+                0.06225101839310876
+              ]
+            ],
+            [
+              "2026020487",
+              [
+                -0.008371522521235158,
+                -0.016496246683321836
+              ],
+              [
+                0.007472762587506954,
+                0.015070071390194562
+              ]
+            ],
+            [
+              "2026020489",
+              [
+                -0.008371522521235158,
+                -0.016496246683321836
+              ],
+              [
+                0.005890117592100008,
+                0.011848402123203483
+              ]
+            ],
+            [
+              "2026020491",
+              [
+                -0.008237712121321628,
+                -0.01623518816156555
+              ],
+              [
+                0.007996358153257943,
+                0.01609280006604863
+              ]
+            ],
+            [
+              "2026020490",
+              [
+                -0.028430938927033356,
+                -0.056661147157559766
+              ],
+              [
+                0.02620220621414232,
+                0.052904804839694064
+              ]
+            ],
+            [
+              "2026020495",
+              [
+                -0.008681455975214247,
+                -0.01707583252684186
+              ],
+              [
+                0.009784794105436478,
+                0.01980543516761546
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "late": {
+      "market_counts": {
+        "ML": 13,
+        "PL": 13,
+        "OU": 12
+      },
+      "market": {
+        "ML": {
+          "games": 13,
+          "score_counts": {
+            "loss": 5,
+            "win": 8
+          },
+          "means": [
+            [
+              0.20168268613022128,
+              0.5910438491352499
+            ],
+            [
+              0.19978513054188413,
+              0.5861173674664945
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020483",
+              [
+                -0.0021151105240457824,
+                -0.005458142947777689
+              ]
+            ],
+            [
+              "2026020484",
+              [
+                -0.0003301879830279464,
+                -0.0017158129436830594
+              ]
+            ],
+            [
+              "2026020485",
+              [
+                0.0009360965748736461,
+                0.002255163391437054
+              ]
+            ],
+            [
+              "2026020487",
+              [
+                -0.0007873577188978742,
+                -0.002572159436166732
+              ]
+            ],
+            [
+              "2026020488",
+              [
+                -0.0006376108213557163,
+                -0.0023767119873095988
+              ]
+            ],
+            [
+              "2026020489",
+              [
+                -0.0011573761899718038,
+                -0.0032045145171523126
+              ]
+            ],
+            [
+              "2026020491",
+              [
+                -0.005279502913487888,
+                -0.011821684340569738
+              ]
+            ],
+            [
+              "2026020494",
+              [
+                -0.0042424317772363496,
+                -0.00994993555277357
+              ]
+            ],
+            [
+              "2026020493",
+              [
+                -0.004755245596120006,
+                -0.011031294850374462
+              ]
+            ],
+            [
+              "2026020490",
+              [
+                -0.0030114931152976365,
+                -0.007951244821214676
+              ]
+            ],
+            [
+              "2026020492",
+              [
+                -0.0020105727387989547,
+                -0.005245073184610094
+              ]
+            ],
+            [
+              "2026020495",
+              [
+                -0.0020115674506136494,
+                -0.005246805696005108
+              ]
+            ],
+            [
+              "2026020486",
+              [
+                0.0007341376055968463,
+                0.00027395519237971566
+              ]
+            ]
+          ]
+        },
+        "PL": {
+          "games": 13,
+          "score_counts": {
+            "win": 7,
+            "loss": 6
+          },
+          "means": [
+            [
+              0.24600379992952803,
+              0.6853138005678466
+            ],
+            [
+              0.24826073451818514,
+              0.6911241354291533
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020483",
+              [
+                0.001621747209436808,
+                0.004493662912556595
+              ]
+            ],
+            [
+              "2026020484",
+              [
+                0.00009974092831632753,
+                0.0011360704209157912
+              ]
+            ],
+            [
+              "2026020485",
+              [
+                0.0049562967975664285,
+                0.011320297490849951
+              ]
+            ],
+            [
+              "2026020487",
+              [
+                0.003810137181053247,
+                0.009109136045512667
+              ]
+            ],
+            [
+              "2026020488",
+              [
+                0.0030170453867708336,
+                0.007540603284462044
+              ]
+            ],
+            [
+              "2026020489",
+              [
+                0.0051882344648158385,
+                0.011852022505926652
+              ]
+            ],
+            [
+              "2026020491",
+              [
+                0.003519122338101588,
+                0.008862697165295419
+              ]
+            ],
+            [
+              "2026020494",
+              [
+                0.0021179847092856474,
+                0.005591169275554586
+              ]
+            ],
+            [
+              "2026020493",
+              [
+                0.0008775863794995842,
+                0.002943300903670565
+              ]
+            ],
+            [
+              "2026020490",
+              [
+                -0.000035112764919631445,
+                0.0013326559332094146
+              ]
+            ],
+            [
+              "2026020492",
+              [
+                0.002137138971490815,
+                0.00561432996168465
+              ]
+            ],
+            [
+              "2026020495",
+              [
+                0.002137138971490815,
+                0.00561432996168465
+              ]
+            ],
+            [
+              "2026020486",
+              [
+                -0.00010691092036574368,
+                0.00012407733566566215
+              ]
+            ]
+          ]
+        },
+        "OU": {
+          "games": 12,
+          "score_counts": {
+            "win": 9,
+            "loss": 2,
+            "push": 1
+          },
+          "means": [
+            [
+              0.24083853723569995,
+              0.853277883845441,
+              0.07110353680147048,
+              0.2418997217610216,
+              0.6769179225125016
+            ],
+            [
+              0.22720293655998403,
+              0.8165655751127879,
+              0.06980853739752928,
+              0.2252510343651313,
+              0.6436129064348276
+            ],
+            [
+              0.2559845798373695,
+              0.8787603401200034,
+              0.0694482976921521,
+              0.25980091927954146,
+              0.7128723957147637
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020484",
+              [
+                -0.014228797595238568,
+                -0.04331418796627062
+              ],
+              [
+                0.015114366291861137,
+                0.020240422653109325
+              ]
+            ],
+            [
+              "2026020485",
+              [
+                -0.020050880578965757,
+                -0.05055315705801822
+              ],
+              [
+                0.022572275677231662,
+                0.03991563957094768
+              ]
+            ],
+            [
+              "2026020487",
+              [
+                -0.010330478278837235,
+                -0.03094898690737191
+              ],
+              [
+                0.011890717775875997,
+                0.018469754569623187
+              ]
+            ],
+            [
+              "2026020488",
+              [
+                -0.013951054308633665,
+                -0.04284469445422834
+              ],
+              [
+                0.014274319133576102,
+                0.018158813169888433
+              ]
+            ],
+            [
+              "2026020489",
+              [
+                -0.010330478278837235,
+                -0.03094898690737191
+              ],
+              [
+                0.011171333687054669,
+                0.017005359448263535
+              ]
+            ],
+            [
+              "2026020491",
+              [
+                -0.010269655369785635,
+                -0.030830323942937166
+              ],
+              [
+                0.012128715760308273,
+                0.018934631240465793
+              ]
+            ],
+            [
+              "2026020494",
+              [
+                -0.012717752794432519,
+                -0.0019783878116339526
+              ],
+              [
+                0.018581552173466492,
+                0.0627451409090315
+              ]
+            ],
+            [
+              "2026020493",
+              [
+                -0.013955024224204748,
+                -0.04288118847582001
+              ],
+              [
+                0.014891346663412575,
+                0.01964542923687229
+              ]
+            ],
+            [
+              "2026020490",
+              [
+                -0.019448394826927368,
+                -0.049205759850207365
+              ],
+              [
+                0.020404101242528422,
+                0.035667360683032
+              ]
+            ],
+            [
+              "2026020492",
+              [
+                -0.01386780186683742,
+                -0.04275611680883773
+              ],
+              [
+                0.014309925145101127,
+                0.018101289899176587
+              ]
+            ],
+            [
+              "2026020495",
+              [
+                -0.010471357121555003,
+                -0.031212435018062812
+              ],
+              [
+                0.012941641193116665,
+                0.02062219265026921
+              ]
+            ],
+            [
+              "2026020486",
+              [
+                -0.014005532864336173,
+                -0.043073479591076436
+              ],
+              [
+                0.013472216476501153,
+                0.016283441264067333
+              ]
+            ]
+          ]
+        }
+      },
+      "totals_by_exact_line": {
+        "6": {
+          "games": 6,
+          "score_counts": {
+            "win": 5,
+            "push": 1
+          },
+          "means": [
+            [
+              0.2224311534921816,
+              0.9949075904942495,
+              0.14220707360294096,
+              0.2210842826991855,
+              0.6352416168915441
+            ],
+            [
+              0.21046821208200928,
+              0.951914653400169,
+              0.13961707479505855,
+              0.20282708235773836,
+              0.5984885979661325
+            ],
+            [
+              0.23800350059169847,
+              1.016210414380063,
+              0.1388965953843042,
+              0.24280323151534264,
+              0.6787469515405478
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020484",
+              [
+                -0.012933442780013377,
+                -0.05877319708032447
+              ],
+              [
+                0.015587920117507897,
+                0.0089344234408677
+              ]
+            ],
+            [
+              "2026020488",
+              [
+                -0.01232240754948255,
+                -0.057740311353831286
+              ],
+              [
+                0.013739816369280872,
+                0.004354882577781716
+              ]
+            ],
+            [
+              "2026020494",
+              [
+                -0.009609144218240023,
+                0.03216556325987607
+              ],
+              [
+                0.02321572905703964,
+                0.1024448036038964
+              ]
+            ],
+            [
+              "2026020493",
+              [
+                -0.012331141363738973,
+                -0.05782059820133345
+              ],
+              [
+                0.015097276934921022,
+                0.007625437925145473
+              ]
+            ],
+            [
+              "2026020492",
+              [
+                -0.012139252177530896,
+                -0.05754544053397215
+              ],
+              [
+                0.013818149594635842,
+                0.004228331382215567
+              ]
+            ],
+            [
+              "2026020486",
+              [
+                -0.012442260372028197,
+                -0.058243638654897456
+              ],
+              [
+                0.0119751905237159,
+                0.0002290643849751639
+              ]
+            ]
+          ]
+        },
+        "6.5": {
+          "games": 6,
+          "score_counts": {
+            "loss": 2,
+            "win": 4
+          },
+          "means": [
+            [
+              0.25924592097921834,
+              0.7116481771966328,
+              0,
+              0.25924592097921834,
+              0.7116481771966328
+            ],
+            [
+              0.24393766103795878,
+              0.681216496825407,
+              0,
+              0.24393766103795878,
+              0.681216496825407
+            ],
+            [
+              0.27396565908304055,
+              0.7413102658599436,
+              0,
+              0.27396565908304055,
+              0.7413102658599436
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020485",
+              [
+                -0.029756407581517874,
+                -0.059625421014743885
+              ],
+              [
+                0.03097218997048945,
+                0.06225101839310876
+              ]
+            ],
+            [
+              "2026020487",
+              [
+                -0.008371522521235158,
+                -0.016496246683321836
+              ],
+              [
+                0.007472762587506954,
+                0.015070071390194562
+              ]
+            ],
+            [
+              "2026020489",
+              [
+                -0.008371522521235158,
+                -0.016496246683321836
+              ],
+              [
+                0.005890117592100008,
+                0.011848402123203483
+              ]
+            ],
+            [
+              "2026020491",
+              [
+                -0.008237712121321628,
+                -0.01623518816156555
+              ],
+              [
+                0.007996358153257943,
+                0.01609280006604863
+              ]
+            ],
+            [
+              "2026020490",
+              [
+                -0.028430938927033356,
+                -0.056661147157559766
+              ],
+              [
+                0.02620220621414232,
+                0.052904804839694064
+              ]
+            ],
+            [
+              "2026020495",
+              [
+                -0.008681455975214247,
+                -0.01707583252684186
+              ],
+              [
+                0.009784794105436478,
+                0.01980543516761546
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "delta_week8_vs_day0": {
+      "early": {
+        "ML": [
+          [
+            -0.0018579812987917221,
+            -0.004713942457401532
+          ]
+        ],
+        "PL": [
+          [
+            0.0022217974338245294,
+            0.0057285499581603005
+          ]
+        ],
+        "OU": [
+          [
+            -0.013530917227594197,
+            -0.03663252374400061
+          ],
+          [
+            0.015933155485330835,
+            0.027174062462027693
+          ]
+        ]
+      },
+      "late": {
+        "ML": [
+          [
+            -0.001897555588337152,
+            -0.0049264816687554225
+          ]
+        ],
+        "PL": [
+          [
+            0.0022569345886571113,
+            0.005810334861306665
+          ]
+        ],
+        "OU": [
+          [
+            -0.013635600675715925,
+            -0.036712308732653076
+          ],
+          [
+            0.015146042601669546,
+            0.02548245627456236
+          ]
+        ]
+      }
+    },
+    "early_native_colorado_alternate": {
+      "source": [
+        "NHL_BETSHEET_2026-12-07.csv",
+        "2026-12-07_early"
+      ],
+      "same_n": true,
+      "n": 7,
+      "exact_contract": 7,
+      "identical": 4,
+      "max_abs": 0.006555407385891054,
+      "id": "2026020482",
+      "changes": [
+        {
+          "id": "2026020482",
+          "m": "OU",
+          "model": "Day-0 Champion",
+          "part": [
+            -0.006555407385891054,
+            0,
+            0.006555407385890999
+          ]
+        },
+        {
+          "id": "2026020482",
+          "m": "OU",
+          "model": "Week 8 Structural",
+          "part": [
+            -0.006555407385890999,
+            0,
+            0.006555407385890999
+          ]
+        },
+        {
+          "id": "2026020482",
+          "m": "OU",
+          "model": "V15 Conditional Count",
+          "part": [
+            -0.0019372497004628841,
+            0,
+            0.0019372497004628286
+          ]
+        }
+      ]
+    },
+    "week8_6_5_uplift": {
+      "n": 6,
+      "min": 0.05103054319765332,
+      "max": 0.05103054319765349,
+      "state": "Same exact contracts on both editions."
+    },
+    "finding": "All 189 audited library vectors match their corresponding archive projections. December 7 revises 13 of 18 matched vectors and changes one total across three releases. December 8 has 70/70 identical across the two editions. Week 8 retains lower totals RPS and log loss than Day-0 on the 12 same-line games, with the exact 6.5 uplift repeating. Day-0 retains better paired puck-line Brier. Two historical dates supply no independent validation. Zero additions to the 80-game primary count."
+  },
+  "plan": {
+    "A3_11": "Dec 29 11/11 fixed publisher forecasts, no new matches here. #80 02:14:10 CT recheck preserved the first December 29 MomentumNHL body and all 11 pregame schedules. #80's separate 41-game audit identifies populated publisher market fields on the seven December 28 games only. Preserve original grading edition and treat market independence as unverified. No outcome or performance result added.",
+    "A3_12": "0/11 native December 29, 5/41 native through Dec 28, four at 6.5. The missing Dec 15/16 exact Week 8 outputs and Dec 21 feature bytes remain open. Retain the Jan 17 and Feb 14 sealed endpoints. The Dec 21 requested IDs remain resolved.",
+    "A4": "Original approval, exposure/timing and independent validation unavailable.",
+    "A5": "Dated v0.1 definitions, dispatch and independently timely original forecasts unavailable."
+  },
+  "tests": [
+    "Verified all five dated run-index score SHA-256 hashes, all three original recovered receipt hashes, exact identity and clocks for 14 officials, model release identities, complementary probabilities, same-line comparisons and 189 projection identities.",
+    "Independent Python validated 201 pooled, exact-line and leave-one-game-out comparisons per edition, 402 total at tolerance 1e-12."
+  ],
+  "unavailable": "Independent prospective scores, price-dependent calibration/returns, synchronized operational evidence and actual cash evidence unavailable. No recommendation to change a release.",
+  "next": "Verify new original December 29 native pregame pairs before their scheduled starts. Resolve the exact December 15/16 raw Week 8 score outputs and December 21 feature file with expected hashes. Grade the separate first publisher editions only after official finals; keep native holdouts sealed."
+}

@@ -1,0 +1,392 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:38:43.140Z",
+  "type": "A3.12 same-slot alternate capture footprint and A3 checklist checkpoint.",
+  "verified_head_before": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 138,
+  "reference_heads": {
+    "PR80": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Test whether alternative retained October 2024 boards increase the set of independent admissible original V2 exact-6.5 comparisons. Preserve selected snapshots as the primary archive comparison and distinguish prior-only V2 from current-history inputs.",
+  "sources": [
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-publisher-date-weighting-sensitivity.json",
+      "sha256": "18c46c0e4daa88cf330cb21e2072dc7ef477cb1fbcba39f2ece46dca6d8f7cb2"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v2-v13-exact-line-admission-audit.json",
+      "sha256": "ccef54ceb6f859e64af9fc1a63303c8c6b42ac1d76c162e62d8f263e2f13c116"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+      "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec29-team-history-cutoff.json",
+      "sha256": "acaad52edcd22d358b6ed71601433e42c7f0cce5e01da919ce0c80074b444095"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-publisher-goal-closeout-readiness.json",
+      "sha256": "da58e14f199d6ac865dcc8e386f18114ba1af350373321a7edcc918bf7b36ab2"
+    },
+    {
+      "commit": "0558e4805e850cc214887f9ab3d13e01a21d66cf",
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/reproduction/nhl-2026-12-04/opener_v2_terms.csv",
+      "sha256": "9e0e3cd8b2179c4b703db496a5597914fb484ef9c6c4546209a6d0845c3de9d4"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/reproduction/nhl-2026-12-04/opener_clocks.csv",
+      "sha256": "c67a153e506cbf5f981b290a4da64c6e108863c1c8254812651c765d931bf42d"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/decisions/2026-12-29-nhl-opener-results.md",
+      "sha256": "2c94c28b1aa93252e8013bb378cd037030de7872e64e1edb47fb3eae4cdcd71e"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "1483f144b7fe5b20e15ca36ea9b6425f03aad5d5fd6a0096e46f33cc0a33ad2e"
+    },
+    {
+      "commit": "e3214b24bcd118f44e2386777f6c8c503ed96140",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T142310Z.csv",
+      "sha256": "fd0f06443f5d3b56c0b77cf1c13cad742fb07beb2b1a81b305ea874cb4eec42e"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_v2.csv",
+      "sha256": "809411620f23dad7222141dff58715b57934f9a6da879104a8cde85e430bf1e5"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    },
+    {
+      "commit": "0085338da5b64f6832fb96339465948ccd990e83",
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_totals_training.csv",
+      "sha256": "e2c0b282303aa3416d9e057cc7e4826b2cf9dc96b3b567f994cfb9294de7d753"
+    }
+  ],
+  "matched_release_identity": "NHL-OU-AUTH-V2-2026-10-07 fixed 6.5 prior-only reference, compared to original archived 6.5 contracts. Later independence checked against NHL-OU-DAY0-V1-2026-10-25 and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 training membership. Keep Week 8 Structural regular-season Week 8+ lead and V15 only for totals.",
+  "population": "104 unique 2024–25 archived board games, 146 alternative snapshots, league dates October 4 2024 to June 4 2025. The 104 originally selected rows are included exactly once in the expanded ledger. At exact 6.5, 48 snapshots cover 32 games. Nine exact original matches occur October 9–11 2024. Compare only archived main individual totals, one physical ID for any game count. Multiple response rows supply timing diagnostics only.",
+  "protocol": "Validate response/game/event/market/side IDs and retain all timestamped alternate observations without substituting a new primary board. Match archived original line and both price values according to the validated receipt ledger. Keep history readiness, release identity, quote timing and original issuance as distinct gates. Verify original 6.5 identity and later-fit memberships by exact game ID and league date.",
+  "analysis": {
+    "checks": 7,
+    "selected_totals": {
+      "snapshots": 104,
+      "games": 104,
+      "responses": 14,
+      "league_dates": 19,
+      "date_range": [
+        "2024-10-04",
+        "2025-06-04"
+      ],
+      "exact_snapshots": 10,
+      "exact_games": 10,
+      "exact_responses": 2,
+      "exact_capture_times": [
+        "20241007181130",
+        "20241009181116"
+      ],
+      "statuses": {
+        "away home|complete": 3,
+        "away|home": 2,
+        "home|away": 1,
+        "home|complete": 1,
+        "populated|away": 2,
+        "populated|away home": 1
+      },
+      "complete_team_history": 0,
+      "prior_reference_ready": 3,
+      "timed_original_issue": 0,
+      "exact_game_ids": [
+        "2024020005",
+        "2024020007",
+        "2024020011",
+        "2024020014",
+        "2024020015",
+        "2024020019",
+        "2024020020",
+        "2024020022",
+        "2024020023",
+        "2024020037"
+      ]
+    },
+    "selected_65": {
+      "snapshots": 31,
+      "games": 31,
+      "responses": 11,
+      "league_dates": 14,
+      "date_range": [
+        "2024-10-04",
+        "2025-05-08"
+      ],
+      "exact_snapshots": 3,
+      "exact_games": 3,
+      "exact_responses": 1,
+      "exact_capture_times": [
+        "20241009181116"
+      ],
+      "statuses": {
+        "away home|complete": 1,
+        "home|away": 1,
+        "populated|away": 1
+      },
+      "complete_team_history": 0,
+      "prior_reference_ready": 3,
+      "timed_original_issue": 0,
+      "exact_game_ids": [
+        "2024020014",
+        "2024020015",
+        "2024020020"
+      ]
+    },
+    "expanded_totals": {
+      "snapshots": 146,
+      "games": 104,
+      "responses": 18,
+      "league_dates": 19,
+      "date_range": [
+        "2024-10-04",
+        "2025-06-04"
+      ],
+      "exact_snapshots": 34,
+      "exact_games": 20,
+      "exact_responses": 6,
+      "exact_capture_times": [
+        "20240830183136",
+        "20240907174241",
+        "20241002162329",
+        "20241007181130",
+        "20241009134022",
+        "20241009181116"
+      ],
+      "statuses": {
+        "away home|complete": 15,
+        "away|complete": 2,
+        "away|home": 4,
+        "home|away": 3,
+        "home|complete": 3,
+        "populated|away": 4,
+        "populated|away home": 2,
+        "populated|home": 1
+      },
+      "complete_team_history": 0,
+      "prior_reference_ready": 14,
+      "timed_original_issue": 0,
+      "exact_game_ids": [
+        "2024020005",
+        "2024020006",
+        "2024020007",
+        "2024020008",
+        "2024020009",
+        "2024020010",
+        "2024020011",
+        "2024020012",
+        "2024020013",
+        "2024020014",
+        "2024020015",
+        "2024020016",
+        "2024020017",
+        "2024020018",
+        "2024020019",
+        "2024020020",
+        "2024020021",
+        "2024020022",
+        "2024020023",
+        "2024020037"
+      ]
+    },
+    "expanded_65": {
+      "snapshots": 48,
+      "games": 32,
+      "responses": 15,
+      "league_dates": 14,
+      "date_range": [
+        "2024-10-04",
+        "2025-05-08"
+      ],
+      "exact_snapshots": 14,
+      "exact_games": 9,
+      "exact_responses": 3,
+      "exact_capture_times": [
+        "20241007181130",
+        "20241009134022",
+        "20241009181116"
+      ],
+      "statuses": {
+        "away home|complete": 7,
+        "away|complete": 2,
+        "home|away": 3,
+        "populated|away": 2
+      },
+      "complete_team_history": 0,
+      "prior_reference_ready": 14,
+      "timed_original_issue": 0,
+      "exact_game_ids": [
+        "2024020006",
+        "2024020008",
+        "2024020010",
+        "2024020012",
+        "2024020013",
+        "2024020014",
+        "2024020015",
+        "2024020018",
+        "2024020020"
+      ]
+    },
+    "new_exact_65_ids": [
+      "2024020006",
+      "2024020008",
+      "2024020010",
+      "2024020012",
+      "2024020013",
+      "2024020018"
+    ]
+  },
+  "exact_later_fit_matches": [
+    {
+      "id": "2024020006",
+      "date": "2024-10-09",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    },
+    {
+      "id": "2024020008",
+      "date": "2024-10-09",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    },
+    {
+      "id": "2024020010",
+      "date": "2024-10-09",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    },
+    {
+      "id": "2024020012",
+      "date": "2024-10-10",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    },
+    {
+      "id": "2024020013",
+      "date": "2024-10-10",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    },
+    {
+      "id": "2024020014",
+      "date": "2024-10-10",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    },
+    {
+      "id": "2024020015",
+      "date": "2024-10-10",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    },
+    {
+      "id": "2024020018",
+      "date": "2024-10-10",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    },
+    {
+      "id": "2024020020",
+      "date": "2024-10-11",
+      "v2_original_6_5": true,
+      "later_day0_same_line": true,
+      "later_v15_fit": true,
+      "timing_cross_valid": true
+    }
+  ],
+  "interpretation": [
+    "Expanding the retained snapshot set adds six exact 6.5 game IDs, bringing three exact selected matches to nine across 14 observations and three responses. This is a nested archive reconciliation.",
+    "All 14 exact 6.5 observations have a completed prior-season reference. At the 14 captured clocks, 12 observations have an empty current-season team history and the other two have a pending previous game. None has two completed nonempty team histories.",
+    "All nine matched physical games are in the later Day-0 totals controls at the same line and in V15 Count V6 training. No original V2 pregame issuance receipt is verified, so the expanded archive adds zero independent matched forecasts."
+  ],
+  "plan_state": {
+    "A3_retrospective_compare": "Available paired retrospective comparisons are reproducible. The original Dec 15–16 Week 8 per-game forecast files and the Dec 21 exact original features remain outstanding. Alternative historical quotes do not supply missing forecast files.",
+    "A3_seasonal": "Seasonal weight/recency studies and sensitivity checks remain complete for the available historical cohorts. No holdout enlargement or role decision supported.",
+    "A3_external": "Dec 26–28 verified 25/25. Dec 21 five-game ML/PL panel is distinct and already includes 2026020588 and 2026020589. Dec 29 external goals and ML scoring awaiting official puck drops and eligible finals.",
+    "A3_prospective": "Dec 21 all five actual clocks verified. Dec 29 futures remain 11/11 frozen, with six at exact 6.5 and confirmed team history dates. Overall 16 frozen, ten at 6.5. First start 18:00 CT. January 17 ordered and February 14 fixed-6.5 endpoints sealed.",
+    "A3_disposition": "No new eligible original out-of-sample board/forecast pair. Keep A3 open and preserve the existing comparison lead.",
+    "A4": "Original approval, exposure, chronology and independent validation pending.",
+    "A5": "Original dated registry rules, dispatch and issued forecasts with eligible receipt evidence pending."
+  },
+  "latest_native_watch_utc": "2026-12-29T14:23:13.702362+00:00",
+  "checks": "Two independent executions matched the complete snapshot ledger and 7 scope assertions. Verified 9/9 exact 6.5 games against both later fit records, and checked all 11 frozen December 29 names, numbers, schedule and FUT flags. Price values and native outcomes were not summarized or scored.",
+  "preceding_ci": [
+    {
+      "name": "Verify repository contracts",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Research path guard",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "unavailable": "Original pregame release dispatch, presently eligible December 29 finals and native performance, calibration, returns, cash and modeldata synchronization.",
+  "next": "Verify actual puck drops and complete the external-only December 29 comparison when official finals are admissible. Resume missing original file recovery when a new source appears. Retain native outcome seals until the fixed endpoints."
+}

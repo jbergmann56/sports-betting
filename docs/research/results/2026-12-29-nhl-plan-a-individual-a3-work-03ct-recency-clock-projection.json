@@ -1,0 +1,438 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:32:33.443Z",
+  "scope": "A3.12 individual NHL totals. Same-slot addendum covering original archive quote clocks and pre-outcome model probability shifts.",
+  "heads": {
+    "PR99": "0589e3300034b459ee6ebbedda34482c6430b2c2",
+    "PR80": "327d516e373434a343bcb419dc003a2023c3d04e",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-dec16-edition-route-correction.json",
+    "commit": "0589e3300034b459ee6ebbedda34482c6430b2c2",
+    "sha256": "21b532eabf97ee6ec5a4aaa223df9684c6f2c6e0d511db1e4cc710107544dd0f"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-market-protocol.md",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "2adb3d488ae3ee31953bbbbdaac61e812ed5f706c9c99917ae17616282dd5b48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-results.md",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "ad5942bc3023d3f758ded40333ad19069ef70a1cf28914c4e1f1006e624d144c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "67685788b862d9983a228a4196f50108855cac63a273fc9be009a18de78f859c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_clock.csv",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "628148ad7d3220c0f1c23247d43c856ce80052e19477212eccdc355f8292899e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_history.csv",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "5db22d90be4e5f050c241ccbf14b7c3d915bf292ff94dd6d098d66f3dd69b8c9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_metrics.csv",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "dd14d19c5d4938b58fdae1214106c1033a0e7c201bd3710b6117e92cf706bd77"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_predictions.csv",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "e9151d7339b5d44abe636ab2375f9304d390b2f0c57a1e1690f75bd4cb9fad04"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_recency_tests.csv",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "65be44ef1674d102d780ded10dfebc575b957001494d36e696cdaa14591ab4da"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T092226Z.csv",
+      "commit": "327d516e373434a343bcb419dc003a2023c3d04e",
+      "sha256": "7dfc917f50a7b272fa765e3820cb2a81ce815681e7593cf4f92a768fadbaba5f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_pairs.csv",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-protocol.md",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "944a5a423d95c4288e948e63c9902463612973c5b3e938fbe05fa8306aa44299"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_tie_market_predictions.csv",
+      "commit": "393d01636d29aa1739c0ad0b229c999fd8ead9c7",
+      "sha256": "3fa98901c2170d6abf0780aab03d1aa43176da7ac05fd0a2ed0f7c04178b85ba"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-archive-edition-crosswalk.json",
+      "commit": "153d3eb3b2779eec21f3a803d61b6dd51484331d",
+      "sha256": "269b0b0da544aa6c6d7615b760ef083206be476586b2013e6558012517cf225c"
+    }
+  ],
+  "objective": "Verify whether the recency variants' calibration inputs would have been available at original archived quotes, and quantify forecast changes on the same fixed exact lines before any outcome-based matched-market score.",
+  "models": {
+    "parent": "NHL-COUNT-TIE-EXP-v1",
+    "variants": [
+      "NHL-COUNT-TIE-PRIOR-v1",
+      "NHL-COUNT-TIE-POOL-v1",
+      "NHL-COUNT-TIE-DECAY60-v1"
+    ],
+    "method": "Each forecast mean is the fixed expanding parent times a multiplier. Ratio is (600 + weighted prior observed goals)/(600 + weighted parent forecasts). History must end at least three league-date days earlier and predate the quote under the archive bridge. The 60-day half-life is prespecified. The tie transform keeps the shifted mean."
+  },
+  "populations": {
+    "retrospective_unconditional": {
+      "date_range": [
+        "2023-10-10",
+        "2025-06-17"
+      ],
+      "n": 2798,
+      "weeks": 75,
+      "history_rows": 1368,
+      "training_labels": "Original 2024 development and previously inspected 2025 holdout. No new independent historical sample."
+    },
+    "primary_archived": {
+      "date_range": [
+        "2023-11-28",
+        "2025-06-04"
+      ],
+      "n": 163,
+      "selected_before_screen": 197,
+      "earlier_observations": 46,
+      "new_games": 0
+    },
+    "excluded": "The original selected parent clock filters exclude 34 selected and 10 earlier observations. Nine more earlier observations fail recency chronology for pooled and decay. Use exact official ID, market and totals line with original capture and response/event/market IDs."
+  },
+  "checks": [
+    "Recomputed all 1,368 multipliers and matched all 2,798 means per variant to the independently pinned expanding parent and day multiplier.",
+    "Joined all 243 primary-period archive rows on official identity and quote capture, response digest, bookmaker event ID and market ID. Verified nine earlier pooled/decay exclusions predate their latest calibration-game start. These nine observations involve three physical games, each already counted.",
+    "Reproduced the 163 selected parent Over, Push and Under projections, then applied the frozen variant rules on the original exact line. Check half-line push remains zero. No outcomes were read for projected differences.",
+    {
+      "roster_unchanged": true,
+      "pregame": 11,
+      "all_future": true,
+      "latest_input_start_after_quote": 9,
+      "prediction_digest": "e9151d7339b5d44abe636ab2375f9304d390b2f0c57a1e1690f75bd4cb9fad04",
+      "clock_digest": "628148ad7d3220c0f1c23247d43c856ce80052e19477212eccdc355f8292899e"
+    }
+  ],
+  "results": {
+    "rows": 2798,
+    "history_rows": 1368,
+    "historical_age_min_calendar_days": {
+      "PRIOR": 102,
+      "POOL": 3,
+      "DECAY60": 3
+    },
+    "formula_max_abs_error": 0,
+    "prediction_mean_max_abs_error": 0,
+    "tie_projection_max_abs_error": 3.608224830031759e-16,
+    "published_conditionless_parent_max_abs_error": 6.106226635438361e-16,
+    "clock": {
+      "selected": {
+        "examined": 197,
+        "parent": 163,
+        "prior": 163,
+        "pool_decay": 163
+      },
+      "earlier": {
+        "examined": 46,
+        "parent": 36,
+        "prior": 36,
+        "pool_decay": 27
+      }
+    },
+    "earlier_failures": [
+      {
+        "game_id": "2024020003",
+        "date": "2024-10-08",
+        "capture_utc": "20240830183136",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      },
+      {
+        "game_id": "2024020003",
+        "date": "2024-10-08",
+        "capture_utc": "20240907174241",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      },
+      {
+        "game_id": "2024020003",
+        "date": "2024-10-08",
+        "capture_utc": "20241002162329",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      },
+      {
+        "game_id": "2024020004",
+        "date": "2024-10-08",
+        "capture_utc": "20240830183136",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      },
+      {
+        "game_id": "2024020004",
+        "date": "2024-10-08",
+        "capture_utc": "20240907174241",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      },
+      {
+        "game_id": "2024020004",
+        "date": "2024-10-08",
+        "capture_utc": "20241002162329",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      },
+      {
+        "game_id": "2024020005",
+        "date": "2024-10-08",
+        "capture_utc": "20240830183136",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      },
+      {
+        "game_id": "2024020005",
+        "date": "2024-10-08",
+        "capture_utc": "20240907174241",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      },
+      {
+        "game_id": "2024020005",
+        "date": "2024-10-08",
+        "capture_utc": "20241002162329",
+        "latest_calibration_start": "2024-10-05T14:00:00+00:00",
+        "history_through": "2024-10-05",
+        "pending": "2024020001 2024020002"
+      }
+    ],
+    "unique_earlier_affected_games": [
+      "2024020003",
+      "2024020004",
+      "2024020005"
+    ],
+    "n_primary": 163,
+    "no_new_games": true,
+    "by_exact_total": {
+      "6": {
+        "n": 68,
+        "mean_parent_push": 0.11027736066971111,
+        "models": {
+          "PRIOR": {
+            "mean_goals_shift": -0.03815193664557469,
+            "mean_delta_push": -0.00003251686443337251,
+            "mean_delta_conditional_over": -0.007029564973928772,
+            "mean_abs_delta_conditional_over": 0.014602788299824957,
+            "conditional_over_shift_range": [
+              -0.018473912484156862,
+              0.009207729242571627
+            ]
+          },
+          "POOL": {
+            "mean_goals_shift": -0.05020184845338971,
+            "mean_delta_push": -0.000010130847405509881,
+            "mean_delta_conditional_over": -0.009207452175353853,
+            "mean_abs_delta_conditional_over": 0.014115408024461831,
+            "conditional_over_shift_range": [
+              -0.025809897460705167,
+              0.010612322591036505
+            ]
+          },
+          "DECAY60": {
+            "mean_goals_shift": -0.0727991320909117,
+            "mean_delta_push": 0.000024134968090580945,
+            "mean_delta_conditional_over": -0.013299945820438,
+            "mean_abs_delta_conditional_over": 0.01443997253216645,
+            "conditional_over_shift_range": [
+              -0.03873314892615409,
+              0.012331488554261139
+            ]
+          }
+        }
+      },
+      "7": {
+        "n": 5,
+        "mean_parent_push": 0.19128987332657563,
+        "models": {
+          "PRIOR": {
+            "mean_goals_shift": 0.051657103982587674,
+            "mean_delta_push": 0.0008605808463893472,
+            "mean_delta_conditional_over": 0.009561048704669884,
+            "mean_abs_delta_conditional_over": 0.009561048704669884,
+            "conditional_over_shift_range": [
+              0.009145544175507725,
+              0.009941727174943737
+            ]
+          },
+          "POOL": {
+            "mean_goals_shift": 0.03351614877784002,
+            "mean_delta_push": 0.0005698324942741084,
+            "mean_delta_conditional_over": 0.006199081032923404,
+            "mean_abs_delta_conditional_over": 0.006199081032923404,
+            "conditional_over_shift_range": [
+              0.005023518929488269,
+              0.007263454844481709
+            ]
+          },
+          "DECAY60": {
+            "mean_goals_shift": -0.02168147655361974,
+            "mean_delta_push": -0.0003904174584964448,
+            "mean_delta_conditional_over": -0.003994101278521534,
+            "mean_abs_delta_conditional_over": 0.003994101278521534,
+            "conditional_over_shift_range": [
+              -0.006745467273065853,
+              -0.001985148608326326
+            ]
+          }
+        }
+      },
+      "6.5": {
+        "n": 57,
+        "mean_parent_push": 0,
+        "models": {
+          "PRIOR": {
+            "mean_goals_shift": -0.018032360833189213,
+            "mean_delta_push": 0,
+            "mean_delta_conditional_over": -0.0029807868710536663,
+            "mean_abs_delta_conditional_over": 0.011995405056410294,
+            "conditional_over_shift_range": [
+              -0.01666832532845075,
+              0.008357402172286976
+            ]
+          },
+          "POOL": {
+            "mean_goals_shift": -0.025445536793069858,
+            "mean_delta_push": 0,
+            "mean_delta_conditional_over": -0.004172052073802788,
+            "mean_abs_delta_conditional_over": 0.011039880637713408,
+            "conditional_over_shift_range": [
+              -0.021481707166348785,
+              0.009629458912083666
+            ]
+          },
+          "DECAY60": {
+            "mean_goals_shift": -0.04574271408265608,
+            "mean_delta_push": 0,
+            "mean_delta_conditional_over": -0.007437654902601528,
+            "mean_abs_delta_conditional_over": 0.010177931736643627,
+            "conditional_over_shift_range": [
+              -0.03419711995222463,
+              0.011191586022863076
+            ]
+          }
+        }
+      },
+      "5.5": {
+        "n": 33,
+        "mean_parent_push": 0,
+        "models": {
+          "PRIOR": {
+            "mean_goals_shift": -0.059047126038446376,
+            "mean_delta_push": 0,
+            "mean_delta_conditional_over": -0.009667039419408618,
+            "mean_abs_delta_conditional_over": 0.014102875734640655,
+            "conditional_over_shift_range": [
+              -0.016360167124736202,
+              0.00815388102574477
+            ]
+          },
+          "POOL": {
+            "mean_goals_shift": -0.08353161751757583,
+            "mean_delta_push": 0,
+            "mean_delta_conditional_over": -0.013661918335576645,
+            "mean_abs_delta_conditional_over": 0.015063741487055023,
+            "conditional_over_shift_range": [
+              -0.022867469542089514,
+              0.0070530446301823035
+            ]
+          },
+          "DECAY60": {
+            "mean_goals_shift": -0.12139627420197022,
+            "mean_delta_push": 0,
+            "mean_delta_conditional_over": -0.019901055309432248,
+            "mean_abs_delta_conditional_over": 0.019924932946073896,
+            "conditional_over_shift_range": [
+              -0.03445653143831906,
+              0.0003939810045872072
+            ]
+          }
+        }
+      }
+    },
+    "overall": {
+      "n": 163,
+      "mean_parent_push": 0.05187306682314869,
+      "models": {
+        "PRIOR": {
+          "mean_goals_shift": -0.032591692630347585,
+          "mean_delta_push": 0.000012832867794339909,
+          "mean_delta_conditional_over": -0.0056387872834009235,
+          "mean_abs_delta_conditional_over": 0.013435140094294319,
+          "conditional_over_shift_range": [
+            -0.018473912484156862,
+            0.009941727174943737
+          ]
+        },
+        "POOL": {
+          "mean_goals_shift": -0.04572444126519193,
+          "mean_delta_push": 0.000013253158575434786,
+          "mean_delta_conditional_over": -0.007875838135216149,
+          "mean_abs_delta_conditional_over": 0.012989078627303684,
+          "conditional_over_shift_range": [
+            -0.025809897460705167,
+            0.010612322591036505
+          ]
+        },
+        "DECAY60": {
+          "mean_goals_shift": -0.07160834427194178,
+          "mean_delta_push": -0.000001907420014249815,
+          "mean_delta_conditional_over": -0.012300907833386157,
+          "mean_abs_delta_conditional_over": 0.013739592237969639,
+          "conditional_over_shift_range": [
+            -0.03873314892615409,
+            0.012331488554261139
+          ]
+        }
+      }
+    }
+  },
+  "independent_historical_source_summary": {
+    "observed_mean": 6.14153,
+    "parent_bias": 0.13585,
+    "decay60_bias": 0.05149,
+    "decay60_minus_parent_exact_log_loss": -0.000893,
+    "interval95": [
+      -0.002793,
+      0.001007
+    ],
+    "holm": 1
+  },
+  "decision": "A three-day lag indexed to the target game date can still use information unavailable at an earlier quote. Keep the exact selected editions for matched scoring. On 68 selected 6.0 boards, the decay forecast moves conditional Over down 1.33 pp while mean push changes by +0.00241 pp. These are outcome-free projections. Matched pricing performance, new calibration and return metrics unavailable. No release or operational decision.",
+  "plan": {
+    "A3_11": "11/11 frozen publisher pairs for December 29, grade only after verified finals versus fixed 50%.",
+    "A3_12": "December 29 native 0/11 at 03:22:36 CT, first starts 18 CT. 5/41 native through December 28, four at 6.5. Keep January 17 and February 14 endpoints sealed. Original December 15–16 scores and December 21 feature bytes remain outstanding. December 16 selected refresh16 route from prior receipt. The December 21 named individual IDs remain resolved.",
+    "A4": "Approval, exposure, timing and independent evidence outstanding.",
+    "A5": "Original dated v0.1 rules, dispatch and timely issuance outstanding."
+  },
+  "next": "Prioritize original same-line native forecast receipts before scheduled starts. Reconcile #80's prespecified recency market comparison after it becomes available, with all original selected editions fixed. Continue archive recovery on new source evidence."
+}

@@ -1,0 +1,693 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+  "slot_ct": "2026-12-29T04:00:00-06:00",
+  "live_readback_ct": "2026-12-29T04:51:19-06:00",
+  "run_type": "04 CT work-mode addendum",
+  "scope": "Individual NHL A3.11 publisher goal-count forecasts, plus original frozen moneyline consistency. No native totals outcomes opened.",
+  "pr99_head_before": "57f9b29c27d691ddd1a3bd589c4b4e00f0deb690",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "verified_read_only_heads": {
+    "PR80": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "evidence": [
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec20_official_finals.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "sha256": "961d5f890d944c5d4a2c63fce221d9dcb5f69ebc780b6cdaf59035bf3687959c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_edition_audit.csv",
+      "commit": "affed07e68c0bc322db37fbe2604612c90aa26f8",
+      "sha256": "48b5b6a638e2e6b7f2cf7ed11a24036c04fd44e66b2f8df53e05eb7f5904503d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_edition_sources.csv",
+      "commit": "affed07e68c0bc322db37fbe2604612c90aa26f8",
+      "sha256": "36525c13968cf35e60d413ae0978ccce54b9a18547e6dc658cef8b4f763a47c8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_gameday_ml.csv",
+      "commit": "affed07e68c0bc322db37fbe2604612c90aa26f8",
+      "sha256": "e8e0e50c8e5c5e184b9bee40c7eb58a3e283255a7ca744fe4e8a82ee902b172c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/momentum_dec29_pregame.csv",
+      "commit": "5443a49118e5605245a41f1c77f304a5dde188fa",
+      "sha256": "c48f71725e9ab27d431f25853f08c0f9d0d9a8e6d14dabffb7bb93d1e992452b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-puckcast-editions.md",
+      "commit": "affed07e68c0bc322db37fbe2604612c90aa26f8",
+      "sha256": "ccd50912805410834a761c3379e4df8d8ed3ef93abff373f0f35da4e9959c86c"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0216ct-external.json",
+      "commit": "57f9b29c27d691ddd1a3bd589c4b4e00f0deb690",
+      "sha256": "f81aca1cbaa93b7889958be9a0ca0899a15c4d2a7896bfcc1ffd6a9818260c76"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0229ct-publisher-editions.json",
+      "commit": "57f9b29c27d691ddd1a3bd589c4b4e00f0deb690",
+      "sha256": "4cacbb1aa7d26f17f6b855b9575cbccbd4a0968ce909c5af15e80bf0467c00ff"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "ad9c207e050fc3045fb1c01fccabf3f61b26aa9d",
+      "sha256": "ae3cbc3b47b425bfae39e7802cdecb921ee129a7fb9a510706b8238056ec8522"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-seasonal-anchor-selected-market.json",
+      "commit": "57f9b29c27d691ddd1a3bd589c4b4e00f0deb690",
+      "sha256": "5d80c597c44f8992650d0f8e41bc63eb6b54a2b8615af66b0eecb2ad74279736"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    }
+  ],
+  "objective": "Freeze the previously prescribed December 29 external goal point-forecast comparison on all 11 teams-paired physical games. Check whether the primary PuckCast embedded expected-total field and MomentumNHL displayed rates still match the pregame source and quantify missing visible-score selection without using outcomes.",
+  "population": {
+    "league_date": "2026-12-29",
+    "official_final_count_used": 0,
+    "official_pregame_games": 11,
+    "matched_point_forecast_games": 11,
+    "matched_visible_goal_games": 8,
+    "excluded_from_visible_only": [
+      [
+        "2026020628",
+        "NSH",
+        "TBL"
+      ],
+      [
+        "2026020632",
+        "SJS",
+        "CGY"
+      ],
+      [
+        "2026020636",
+        "TOR",
+        "ANA"
+      ]
+    ],
+    "quote_lines_used": 0,
+    "unique_sample_rule": "One result per physical game. The external goal and moneyline forecasts use the same 11 games and cannot be counted as 22 games. Visible PuckCast score sensitivity is nested inside the full point-forecast comparison."
+  },
+  "sources_and_chronology": {
+    "original_momentum": {
+      "observed_utc": "2026-12-29T08:01:12.841408+00:00",
+      "receipt_sha256": "a0642042ed216f2c7931934a38e7ec4c4598f0631d10ffcde8d192c810024691",
+      "version": "Publisher-reported nhl-poisson-v2.2; original feature and binary identities unverified."
+    },
+    "original_puckcast": {
+      "observed_utc": "2026-12-29T08:20:18.312127+00:00",
+      "receipt_sha256": "b95d0739289f07f4f34c257e042d24a79a7db43343ecc6e81f42724dd571986d",
+      "version": "Exact model release unavailable. Earlier dated preliminary page remains the primary moneyline reference."
+    },
+    "live_confirmation": {
+      "puck": {
+        "observed_utc": "2026-12-29T10:50:59.077Z",
+        "visible_ml_observed_utc": "2026-12-29T10:50:51.285Z",
+        "url": "https://puckcast.ai/predictions",
+        "published_update_text": "Updated Dec 29, 2:17 AM ET",
+        "model_release": "unavailable"
+      },
+      "momentum": {
+        "observed_utc": "2026-12-29T10:50:51.314Z",
+        "url": "https://www.renenunez.dev/nhl/games",
+        "model_release": "Publisher previously reported nhl-poisson-v2.2; latest live view does not establish a binary or feature timestamp."
+      },
+      "official": {
+        "observed_utc": "2026-12-29T10:51:19.592Z",
+        "url": "https://api-web.nhle.com/v1/score/2026-12-29",
+        "rendered_date": "2026-12-29",
+        "game_state": "FUT",
+        "schedule_state": "OK",
+        "season_game_type": 2
+      }
+    },
+    "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+    "notes": "All recorded goal forecasts precede each listed scheduled start. Verify actual starts and final settlement before scoring. The same-day dated PuckCast route returned a not-found page in the live check; the current slate displayed the December 29 schedule and same 2:17 AM ET game-day update. Used the original saved 11-game embedded goal receipt, with only visible DOM fields rechecked now. The original archive supplies the three omitted goal values."
+  },
+  "method": {
+    "primary_point_forecast": "For each game compare the first game-day PuckCast embedded expected-total field to the sum of the original two-decimal MomentumNHL away and home expected goals. Preserve the three omitted PuckCast visible pairs as present in the embedded source.",
+    "visible_sensitivity": "Restrict to the eight original visible PuckCast score pairs and use the sum of the one-decimal displayed away and home scores. Do not replace the stored embedded expectedTotal with their sum. Estimate display-rounding tolerance of up to 0.11 combined goals under nearest-rounding assumptions.",
+    "benchmark": "The predeclared point baseline of 58/9 goals per game is independently verified from the nine December 20 official finals. It is frozen before December 29 outcomes. There is no valid original native Day-0 pair to add to this external forecast comparison.",
+    "grading_after_finals": "Evaluate paired absolute error and mean forecast-minus-official-total goals on the 11-game primary goal-count panel and the eight-game display-sensitivity overlap. Include overtime and the NHL official shootout adjustment. Keep the original preliminary PuckCast and first MomentumNHL moneylines primary, with fixed 50% and the game-day PuckCast sensitivity as already registered. Verify actual game start precedes admission of results and each forecast predates actual start."
+  },
+  "findings": {
+    "full": {
+      "n": 11,
+      "momentum_mean": 6.251818181818181,
+      "puckcast_mean": 6.011818181818182,
+      "difference": 0.23999999999999932,
+      "mean_absolute_gap": 0.34545454545454535,
+      "n_higher": 8,
+      "n_lower": 3
+    },
+    "visible_subset_from_embedded": {
+      "n": 8,
+      "momentum_mean": 6.2225,
+      "puckcast_mean": 5.90375,
+      "difference": 0.31875000000000053,
+      "mean_absolute_gap": 0.41874999999999996,
+      "n_higher": 6,
+      "n_lower": 2
+    },
+    "omitted_display_subset_from_embedded": {
+      "n": 3,
+      "momentum_mean": 6.329999999999999,
+      "puckcast_mean": 6.3,
+      "difference": 0.02999999999999936,
+      "mean_absolute_gap": 0.14999999999999977,
+      "n_higher": 2,
+      "n_lower": 1
+    },
+    "simultaneous_live_rounded_display": {
+      "both": 8,
+      "absDiff": 0.3975,
+      "signedDiff": 0.3225,
+      "momMean": 6.2225,
+      "puckMean": 5.9,
+      "allMomentumMean": 6.251818181818181,
+      "missing": [
+        [
+          "2026020628",
+          "NSH",
+          "TBL"
+        ],
+        [
+          "2026020632",
+          "SJS",
+          "CGY"
+        ],
+        [
+          "2026020636",
+          "TOR",
+          "ANA"
+        ]
+      ],
+      "robustSigns": 7,
+      "pos": 6,
+      "neg": 2,
+      "zero": 0,
+      "largest": [
+        [
+          "2026020627",
+          99
+        ]
+      ],
+      "oldMlMismatch": {
+        "momentum": [],
+        "puckcast": []
+      }
+    },
+    "dec20_benchmark": {
+      "game_count": 9,
+      "official_goals": 58,
+      "forecast": 6.444444444444445
+    },
+    "current_original_ml_consistency": {
+      "momentum": 11,
+      "puckcast_gameday": 11
+    },
+    "puckcast_omitted_and_direction_conflict": 3,
+    "raw_puckcast_team_sum_differs_from_total": 3
+  },
+  "rows": [
+    {
+      "game_id": "2026020626",
+      "league_date": "2026-12-29",
+      "away": "CBJ",
+      "home": "MTL",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        2.67,
+        3.23
+      ],
+      "puckcastGoals": [
+        2.5,
+        3.5
+      ],
+      "momentumTotal": 5.9,
+      "puckcastTotal": 6,
+      "differenceCents": -10,
+      "momentumVisibleHome": 0.589,
+      "puckcastVisibleHome": 0.561,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": -0.00029999999999996696,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          2.66931037982375,
+          3.2260606424038
+        ],
+        "momentum_reported_raw_total": 5.89537102222755,
+        "momentum_card_sum": 5.9,
+        "puckcast_embedded_goals": [
+          2.49,
+          3.55
+        ],
+        "puckcast_expected_total": 6.04,
+        "puckcast_display_sum": 6
+      },
+      "momentum_minus_puckcast_expected_total": -0.13999999999999968,
+      "puckcast_goal_direction_vs_ml_conflict": false
+    },
+    {
+      "game_id": "2026020627",
+      "league_date": "2026-12-29",
+      "away": "DAL",
+      "home": "OTT",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        2.7,
+        3.09
+      ],
+      "puckcastGoals": [
+        2.1,
+        2.7
+      ],
+      "momentumTotal": 5.79,
+      "puckcastTotal": 4.8,
+      "differenceCents": 99,
+      "momentumVisibleHome": 0.563,
+      "puckcastVisibleHome": 0.493,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": 0.00009999999999998899,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          2.7013621594429,
+          3.08989428120735
+        ],
+        "momentum_reported_raw_total": 5.79125644065025,
+        "momentum_card_sum": 5.79,
+        "puckcast_embedded_goals": [
+          2.06,
+          2.69
+        ],
+        "puckcast_expected_total": 4.75,
+        "puckcast_display_sum": 4.8
+      },
+      "momentum_minus_puckcast_expected_total": 1.04,
+      "puckcast_goal_direction_vs_ml_conflict": true
+    },
+    {
+      "game_id": "2026020628",
+      "league_date": "2026-12-29",
+      "away": "NSH",
+      "home": "TBL",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        2.83,
+        3.04
+      ],
+      "puckcastGoals": null,
+      "momentumTotal": 5.87,
+      "puckcastTotal": null,
+      "differenceCents": null,
+      "momentumVisibleHome": 0.532,
+      "puckcastVisibleHome": 0.554,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": 0.000500000000000056,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          2.834874955877,
+          3.03649562568118
+        ],
+        "momentum_reported_raw_total": 5.87137058155818,
+        "momentum_card_sum": 5.87,
+        "puckcast_embedded_goals": [
+          2.85,
+          2.76
+        ],
+        "puckcast_expected_total": 5.61,
+        "puckcast_display_sum": null
+      },
+      "momentum_minus_puckcast_expected_total": 0.2599999999999998,
+      "puckcast_goal_direction_vs_ml_conflict": true
+    },
+    {
+      "game_id": "2026020629",
+      "league_date": "2026-12-29",
+      "away": "DET",
+      "home": "NYR",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        2.52,
+        3.47
+      ],
+      "puckcastGoals": [
+        2.7,
+        2.8
+      ],
+      "momentumTotal": 5.99,
+      "puckcastTotal": 5.5,
+      "differenceCents": 49,
+      "momentumVisibleHome": 0.648,
+      "puckcastVisibleHome": 0.583,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": -0.000200000000000089,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          2.52403342894604,
+          3.47271061742665
+        ],
+        "momentum_reported_raw_total": 5.99674404637269,
+        "momentum_card_sum": 5.99,
+        "puckcast_embedded_goals": [
+          2.67,
+          2.8
+        ],
+        "puckcast_expected_total": 5.47,
+        "puckcast_display_sum": 5.5
+      },
+      "momentum_minus_puckcast_expected_total": 0.5200000000000005,
+      "puckcast_goal_direction_vs_ml_conflict": false
+    },
+    {
+      "game_id": "2026020630",
+      "league_date": "2026-12-29",
+      "away": "CAR",
+      "home": "PIT",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        3.8,
+        2.88
+      ],
+      "puckcastGoals": [
+        4.1,
+        2.2
+      ],
+      "momentumTotal": 6.68,
+      "puckcastTotal": 6.3,
+      "differenceCents": 38,
+      "momentumVisibleHome": 0.362,
+      "puckcastVisibleHome": 0.367,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": -0.00030000000000002247,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          3.80301943563715,
+          2.87717126934806
+        ],
+        "momentum_reported_raw_total": 6.68019070498521,
+        "momentum_card_sum": 6.68,
+        "puckcast_embedded_goals": [
+          4.12,
+          2.24
+        ],
+        "puckcast_expected_total": 6.36,
+        "puckcast_display_sum": 6.3
+      },
+      "momentum_minus_puckcast_expected_total": 0.3199999999999994,
+      "puckcast_goal_direction_vs_ml_conflict": false
+    },
+    {
+      "game_id": "2026020631",
+      "league_date": "2026-12-29",
+      "away": "VGK",
+      "home": "CHI",
+      "scheduled_utc": "2026-12-30T01:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        3.48,
+        2.71
+      ],
+      "puckcastGoals": [
+        3.5,
+        2.2
+      ],
+      "momentumTotal": 6.19,
+      "puckcastTotal": 5.7,
+      "differenceCents": 49,
+      "momentumVisibleHome": 0.38,
+      "puckcastVisibleHome": 0.481,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": 0.00009999999999998899,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          3.48499635235543,
+          2.71285468931174
+        ],
+        "momentum_reported_raw_total": 6.19785104166716,
+        "momentum_card_sum": 6.19,
+        "puckcast_embedded_goals": [
+          3.46,
+          2.21
+        ],
+        "puckcast_expected_total": 5.67,
+        "puckcast_display_sum": 5.7
+      },
+      "momentum_minus_puckcast_expected_total": 0.5200000000000005,
+      "puckcast_goal_direction_vs_ml_conflict": false
+    },
+    {
+      "game_id": "2026020632",
+      "league_date": "2026-12-29",
+      "away": "SJS",
+      "home": "CGY",
+      "scheduled_utc": "2026-12-30T01:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        2.98,
+        3.28
+      ],
+      "puckcastGoals": null,
+      "momentumTotal": 6.26,
+      "puckcastTotal": null,
+      "differenceCents": null,
+      "momentumVisibleHome": 0.546,
+      "puckcastVisibleHome": 0.618,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": 0,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          2.98205403470034,
+          3.27935372258328
+        ],
+        "momentum_reported_raw_total": 6.26140775728362,
+        "momentum_card_sum": 6.26,
+        "puckcast_embedded_goals": [
+          3.2,
+          3.05
+        ],
+        "puckcast_expected_total": 6.25,
+        "puckcast_display_sum": null
+      },
+      "momentum_minus_puckcast_expected_total": 0.009999999999999787,
+      "puckcast_goal_direction_vs_ml_conflict": true
+    },
+    {
+      "game_id": "2026020633",
+      "league_date": "2026-12-29",
+      "away": "STL",
+      "home": "COL",
+      "scheduled_utc": "2026-12-30T02:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        2.82,
+        3.77
+      ],
+      "puckcastGoals": [
+        3.1,
+        3.1
+      ],
+      "momentumTotal": 6.59,
+      "puckcastTotal": 6.2,
+      "differenceCents": 39,
+      "momentumVisibleHome": 0.642,
+      "puckcastVisibleHome": 0.692,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": 0.0004999999999999449,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          2.81958339978264,
+          3.76859436622612
+        ],
+        "momentum_reported_raw_total": 6.58817776600876,
+        "momentum_card_sum": 6.59,
+        "puckcast_embedded_goals": [
+          3.13,
+          3.13
+        ],
+        "puckcast_expected_total": 6.25,
+        "puckcast_display_sum": 6.2
+      },
+      "momentum_minus_puckcast_expected_total": 0.33999999999999986,
+      "puckcast_goal_direction_vs_ml_conflict": false
+    },
+    {
+      "game_id": "2026020634",
+      "league_date": "2026-12-29",
+      "away": "NJD",
+      "home": "UTA",
+      "scheduled_utc": "2026-12-30T02:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        3.44,
+        3.2
+      ],
+      "puckcastGoals": [
+        3.7,
+        2.8
+      ],
+      "momentumTotal": 6.64,
+      "puckcastTotal": 6.5,
+      "differenceCents": 14,
+      "momentumVisibleHome": 0.464,
+      "puckcastVisibleHome": 0.483,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": 0.00040000000000001146,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          3.43770738485981,
+          3.20072732444051
+        ],
+        "momentum_reported_raw_total": 6.63843470930033,
+        "momentum_card_sum": 6.64,
+        "puckcast_embedded_goals": [
+          3.66,
+          2.77
+        ],
+        "puckcast_expected_total": 6.43,
+        "puckcast_display_sum": 6.5
+      },
+      "momentum_minus_puckcast_expected_total": 0.20999999999999996,
+      "puckcast_goal_direction_vs_ml_conflict": false
+    },
+    {
+      "game_id": "2026020635",
+      "league_date": "2026-12-29",
+      "away": "PHI",
+      "home": "SEA",
+      "scheduled_utc": "2026-12-30T02:40:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        3.17,
+        2.83
+      ],
+      "puckcastGoals": [
+        2.8,
+        3.4
+      ],
+      "momentumTotal": 6,
+      "puckcastTotal": 6.2,
+      "differenceCents": -20,
+      "momentumVisibleHome": 0.446,
+      "puckcastVisibleHome": 0.496,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": -0.00009999999999998899,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          3.17361359675466,
+          2.83096064064245
+        ],
+        "momentum_reported_raw_total": 6.00457423739711,
+        "momentum_card_sum": 6,
+        "puckcast_embedded_goals": [
+          2.83,
+          3.42
+        ],
+        "puckcast_expected_total": 6.26,
+        "puckcast_display_sum": 6.2
+      },
+      "momentum_minus_puckcast_expected_total": -0.2599999999999998,
+      "puckcast_goal_direction_vs_ml_conflict": true
+    },
+    {
+      "game_id": "2026020636",
+      "league_date": "2026-12-29",
+      "away": "TOR",
+      "home": "ANA",
+      "scheduled_utc": "2026-12-30T03:00:00Z",
+      "official_state": "FUT",
+      "momentumGoals": [
+        2.99,
+        3.87
+      ],
+      "puckcastGoals": null,
+      "momentumTotal": 6.86,
+      "puckcastTotal": null,
+      "differenceCents": null,
+      "momentumVisibleHome": 0.629,
+      "puckcastVisibleHome": 0.573,
+      "momentumDeltaFromFrozen": 0,
+      "puckcastDeltaFromFrozen": 0.00039999999999995595,
+      "momentum_original_received_utc": "2026-12-29T08:01:12.841408+00:00",
+      "puckcast_original_received_utc": "2026-12-29T08:20:18.312127+00:00",
+      "original_goal_estimates": {
+        "momentum_raw_goals": [
+          2.99359489640231,
+          3.86723381166296
+        ],
+        "momentum_reported_raw_total": 6.86082870806528,
+        "momentum_card_sum": 6.86,
+        "puckcast_embedded_goals": [
+          3.58,
+          3.45
+        ],
+        "puckcast_expected_total": 7.04,
+        "puckcast_display_sum": null
+      },
+      "momentum_minus_puckcast_expected_total": -0.17999999999999972,
+      "puckcast_goal_direction_vs_ml_conflict": true
+    }
+  ],
+  "validation": [
+    "11 exact NHL ID, ordered teams and scheduled UTC joins across both saved publisher captures and direct official FUT schedule. Both observed home percentages agree with the original game-day moneyline editions at display precision.",
+    "All 11 original MomentumNHL goal pairs match the visible two-decimal values. All eight original visible PuckCast pairs match the live one-decimal values, and the same three remain omitted in the main slate.",
+    "The archived PuckCast expected total differs from the sum of its embedded team rates in three games. Use the total field. All three omitted score pairs point against the published ML favorite in the original evidence. Avoid extrapolating the eight-game subset.",
+    "No official December 29 outcome or original native outcome opened. No extra game from matching another edition. No market prices or inferred cash fields used."
+  ],
+  "status": {
+    "A3_11": "11 matched pregame publisher moneylines preserved earlier. 11 matched original publisher goal point forecasts now cross-checked, with eight display sensitivity pairs. No prospective loss or bias scored. Await official actual-start and final receipts.",
+    "A3_12": "At the latest accessible #80 native check 4:33:22 AM CT, 0/11 December 29 native totals pairs. Cumulative 5/41 through Dec 28, four exact 6.5. Keep January 17 and February 14 sealed. Original Dec 15/16 Week 8 forecasts and Dec 21 feature bytes remain open.",
+    "A4": "Original approval, exposure and independent validation remain open.",
+    "A5": "Original dated v0.1 rules, dispatch order and timed issuance remain open."
+  },
+  "decision": "Use the complete pregame expected-total projection when the official target becomes available. The eight displayed scores are a sensitivity sample and overstate the difference in average team goal totals relative to all eleven. Preserve existing research roles and prior forecast definitions.",
+  "next": "Check original native pairs before each December 29 scheduled start, beginning at 6 PM CT. Then independently verify actual starts and official finals and grade the frozen external moneyline and goal-count panels. With primary endpoints sealed, do not score native ordered or exact-line outcomes.",
+  "validation_projection_sha256": "7b42ad46fbc7759ae403975ac71d6ed22c9385b4a08833951ac2eb1e8d8dc1d7",
+  "commits_ahead_before": 103
+}

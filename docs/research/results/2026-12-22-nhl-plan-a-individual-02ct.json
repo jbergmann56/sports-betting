@@ -1,0 +1,189 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-21|PR99|02-CT",
+  "generated_at_utc": "2026-12-22T08:05:19Z",
+  "scope": "NHL Plan A individual games A3-A5 research only",
+  "assigned_pr": {
+    "number": 99,
+    "branch": "research/nhl-plan-a-20261219",
+    "starting_head": "6350d9f3638901e92e68f5efd7e2a0960911371b",
+    "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f"
+  },
+  "read_only_heads": {
+    "pr80": "bf1e776a5178f8ef94205c76c76dc2e7c50686b5",
+    "pr94": "11fb180c156017dc3cb6550335093af48223acc0"
+  },
+  "previous_verified_receipt": {
+    "report_key": "nhl-plan-a-individual|2026-12-21|PR99|00-CT",
+    "sha256": "321f8073157704940b41af7f8a142acc1f5043b80a4cf8190b489b4cdae186fa"
+  },
+  "A3": {
+    "december_21": {
+      "status": "complete and unchanged; five games scored once",
+      "games": 5,
+      "resolved_fallback_ids": [
+        "2026020588",
+        "2026020589"
+      ],
+      "note": "Both requested fallback IDs were already final and included in the verified 00 CT result; no duplicate scoring."
+    },
+    "december_22_enrollment": {
+      "target_ids": [
+        "2026020590",
+        "2026020591",
+        "2026020592",
+        "2026020593",
+        "2026020594",
+        "2026020595",
+        "2026020596",
+        "2026020597",
+        "2026020598",
+        "2026020599",
+        "2026020600"
+      ],
+      "physical_games": 11,
+      "external_ml_release": "PuckCast dated 2026-12-22 page",
+      "puckcast_freeze_utc": "2026-12-22T06:08:10.7624697Z",
+      "goal_baseline_freeze_utc": "2026-12-22T06:12:33.534731Z",
+      "first_scheduled_start_utc": "2026-12-23T00:00:00Z",
+      "puckcast_identity_matches": "11/11",
+      "native_day0_pairs": 0,
+      "native_v15_total_pairs": 0,
+      "target_finals_available": 0,
+      "status": "prospective external ML and descriptive goal baselines frozen; native comparison and scoring pending"
+    }
+  },
+  "A4": {
+    "status": "unchanged",
+    "blockers": [
+      "original production approval",
+      "original exposure state",
+      "market timing",
+      "independent validation"
+    ],
+    "production_adjusted_kelly": "unavailable"
+  },
+  "A5": {
+    "objective": "Quantify the evidence funnel from archived prices to contract-matched, timely, release-identified price forecasts without opening the holdout.",
+    "price_complete": {
+      "dates": 30,
+      "games": 168,
+      "two_sided_markets": 504,
+      "date_range": [
+        "2023-04-03",
+        "2025-06-04"
+      ]
+    },
+    "complete_date_history_safe": {
+      "dates": 25,
+      "games": 135,
+      "market_contracts": 405,
+      "date_pass_rate": 0.8333333333333334,
+      "game_retention_rate": 0.8035714285714286
+    },
+    "outcome_contract_matches": {
+      "total": 270,
+      "rate": 0.6666666666666666,
+      "ML": {
+        "matches": 135,
+        "denominator": 135,
+        "rate": 1
+      },
+      "PL": {
+        "matches": 86,
+        "denominator": 135,
+        "rate": 0.6370370370370371
+      },
+      "OU": {
+        "matches": 49,
+        "denominator": 135,
+        "rate": 0.362962962962963
+      }
+    },
+    "price_specific_tracks": {
+      "any_track_rows": 8,
+      "any_rate": 0.019753086419753086,
+      "exact_line_and_both_prices": 2,
+      "exact_rate": 0.0049382716049382715,
+      "exact_games": [
+        {
+          "game_id": "2024020005",
+          "date": "2024-10-08",
+          "matchup": "Chicago at Utah",
+          "line": 6,
+          "over": -122,
+          "under": 102,
+          "workbook_row": 2599,
+          "book_market_id": "347628697"
+        },
+        {
+          "game_id": "2024020007",
+          "date": "2024-10-09",
+          "matchup": "NY Rangers at Pittsburgh",
+          "line": 6,
+          "over": -115,
+          "under": -105,
+          "workbook_row": 2601,
+          "book_market_id": "352253003"
+        }
+      ],
+      "independently_verified_forecast_issuance": 0,
+      "independently_verified_workbook_capture_time": 0
+    },
+    "delivery_overlap": {
+      "quote_time_safe_game_ids": 206,
+      "first_sheet_revisions_screened": 17,
+      "timely_delivery_rows": 0,
+      "complete_slate_games": 135,
+      "complete_slate_timely_delivery_rows": 0,
+      "latest_parsed_revision_game_date": "2022-11-27",
+      "earliest_complete_slate_date": "2023-04-03"
+    },
+    "frozen_v0_1_dispatch": "missing",
+    "eligible_holdout_rows": 0,
+    "decision": "A5 remains blocked. Numerical price equality alone does not establish bookmaker, timestamp, release, or forecast issuance."
+  },
+  "evidence_class": {
+    "A3_dec22": "prospective enrollment only; no target outcomes",
+    "A5": "retrospective provenance and coverage audit; no outcome scoring",
+    "actual_cash": "unavailable"
+  },
+  "evidence_sha256": {
+    "previous_result": "321f8073157704940b41af7f8a142acc1f5043b80a4cf8190b489b4cdae186fa",
+    "price_track": "8dd1159b908a48247a884c1435be52bd6f2090c577b833dc7d0c0a89942ab14e",
+    "delivery": "4c99df9d40ec6f1b9d315c5cdf43facfcf123b5c6f32709b7a19a430569d6bd9",
+    "history_coverage": "45b4430c98df478a84cdff265e9f387aaddda4bfc56b2578c46a159800ea910c",
+    "contracts_doc": "8758c37341cd55427c4a86c5bccea90684d70e3b9fc7dea5cbea23263a508926",
+    "excel_totals": "a75a757938d5af3cbdc572cf9c9de80103852334b236b2861001e2df3e8b094b",
+    "contract_csv": "e8612282d05ac1c54a5dd860997ca34c48b65061065c6eb324a1668cf418b41c",
+    "puckcast_csv": "e0ee11d82048e21877058415b0a5319380e811543847439e306a9f006dfd0c71",
+    "goal_baseline": "e7eff451f652de1f9040f45e531feb19d9b3ab83bb5384ac0cdd15ac452faa4a",
+    "original_thread": "b7bdec87050865c80f7321eff4dd8320c9375aea8aaa9e646361f1e800f25da8",
+    "market_csv": "9d2ed95fbef204bf00c4bb0ef6690cc721f1a1c8a10cb514330cd998462a981f"
+  },
+  "tests": {
+    "local_deterministic_checks": [
+      "405 unique game-track contracts parsed",
+      "270 MATCH and 135 DIFFERENT_LINE classifications reproduced",
+      "30 price-complete dates and 168 games reproduced",
+      "11 December 22 PuckCast identities and target IDs reconciled"
+    ],
+    "source_pr80_reported": "34 scoped NHL research tests and 10 registry audit tests passed",
+    "limitations": "Private raw caches, workbook bytes, and publisher binary were not independently replayed in this connector run."
+  },
+  "unavailable_metrics": [
+    "December 22 Brier score",
+    "December 22 log loss",
+    "December 22 calibration",
+    "A5 price-based EV",
+    "A5 ROI",
+    "A5 cash P&L",
+    "production Adjusted Kelly"
+  ],
+  "plan_status": {
+    "A3": "December 21 complete; December 22 enrolled externally and awaiting native pairs/finals",
+    "A4": "blocked unchanged",
+    "A5": "coverage funnel quantified; zero eligible holdout rows",
+    "next_task": "Before first start, check only for an explicitly game-day PuckCast edition and native Day-0/V15 exports. For A5, resume only on independently dated v0.1 rules or original forecast-delivery evidence."
+  },
+  "decision": "No model, role, tier, sizing, wagering, registry, frozen V11, application, database, or betsheet change."
+}

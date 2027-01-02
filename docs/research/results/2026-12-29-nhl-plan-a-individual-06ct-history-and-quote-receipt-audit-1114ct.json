@@ -1,0 +1,205 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T17:14:17.727Z",
+  "type": "A3 closing-slot historical individual-game source revision.",
+  "verified_head_before": "b89732f121d5a3652e3d2724128d1ce1bfe56642",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 164,
+  "reference_heads": {
+    "PR80": "c1249ac3e507c2dc867397abf8ef7818e5d4b49e",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "b89732f121d5a3652e3d2724128d1ce1bfe56642",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "b89732f121d5a3652e3d2724128d1ce1bfe56642",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "b89732f121d5a3652e3d2724128d1ce1bfe56642",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-local-closeout-validation-1110ct.json",
+      "commit": "b89732f121d5a3652e3d2724128d1ce1bfe56642",
+      "sha256": "27999ef7085048cdd8abd6685f5b1849588b838d86c82dac3f9e030a9d94901b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-history.md",
+      "commit": "c1249ac3e507c2dc867397abf8ef7818e5d4b49e",
+      "sha256": "8a9c9edae363e348a23556f9d4a8bde1a8b730b333c01a2c972d7ef57f82d401"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "c1249ac3e507c2dc867397abf8ef7818e5d4b49e",
+      "sha256": "f799ef6e28eb35126f8f196ddd58eb277d2c02af104583823f283e4972bd9853"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_history_imports.csv",
+      "commit": "c1249ac3e507c2dc867397abf8ef7818e5d4b49e",
+      "sha256": "dbf94d2aa17330a222925c1000c00c3aaf32b37b32ed01c1ed6e7db9b7dcbc6a"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_history_positions.csv",
+      "commit": "c1249ac3e507c2dc867397abf8ef7818e5d4b49e",
+      "sha256": "2688aa91d3c716a5e4b8681e15a89da81e28c038b48035c6cca92d03544f72c7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_history_quotes.csv",
+      "commit": "c1249ac3e507c2dc867397abf8ef7818e5d4b49e",
+      "sha256": "03567fa87e7fc22bef48b0dadd7a2225a8652acd02f82efe99c7935ae4020d97"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_history_windows.csv",
+      "commit": "c1249ac3e507c2dc867397abf8ef7818e5d4b49e",
+      "sha256": "36cdbec36f59472a732b442cc253375fffe0b01ce86d59334f1e54a6aa80e32b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T165844Z.csv",
+      "commit": "c1249ac3e507c2dc867397abf8ef7818e5d4b49e",
+      "sha256": "b43c1066315745221b5af61b2bdcba5ac626d0f8ba94ece20ad04f036d88eb05"
+    }
+  ],
+  "objective": "Verify whether the recovered historical result imports and original individual board pastes close the A3 evidence gaps. Reconcile which window positions have native, separately receipted or import-only provenance and distinguish original result bytes from the missing Dec 21 feature object.",
+  "population": "The same 35 transfer-selected regular-season games on five December 14–18 dates. Two teams per forecast and two nested five- and ten-game history windows. Complete prior state covers 558 distinct Sep 29–Dec 17 games in the upstream audit. The 700 ten-game positions represent 192 unique prior games and are dependent. Avoid counting the nested 350 five-game positions as further observations. Pasted market evidence covers 70 sides each for ML, PL and OU.",
+  "model": "Historical NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 result inputs. No model refit or outcome calculation. Preserve Week 8 Structural as Week 8+ comparison lead, Day-0 comparator and V15 game totals only.",
+  "method": "Independently rejoin the pinned history position and import ledgers by original source SHA-256 and exact internal import UTC time, not by display path. Split multi-timestamp import rows preserving repeated imports as distinct receipt events without counting them as new results. Audit exactly ten ranks for both teams in each forecast. Recompute preceding five and ten coverage and all source groups and reconcile matched market sides against verified bookmaker identifiers, response counts and time eligibility flags.",
+  "findings": {
+    "forecast_games": 35,
+    "team_history_windows": 70,
+    "windows": [
+      {
+        "last": 5,
+        "clock": "ALL",
+        "positions": 350,
+        "unique_prior": 107,
+        "forecasts_affected": 35,
+        "source_files": 19
+      },
+      {
+        "last": 5,
+        "clock": "NATIVE_IMPORT",
+        "positions": 320,
+        "unique_prior": 91,
+        "forecasts_affected": 35,
+        "source_files": 14
+      },
+      {
+        "last": 5,
+        "clock": "SEPARATE_RECEIPT",
+        "positions": 27,
+        "unique_prior": 13,
+        "forecasts_affected": 17,
+        "source_files": 2
+      },
+      {
+        "last": 5,
+        "clock": "IMPORT_ONLY",
+        "positions": 3,
+        "unique_prior": 3,
+        "forecasts_affected": 3,
+        "source_files": 3
+      },
+      {
+        "last": 10,
+        "clock": "ALL",
+        "positions": 700,
+        "unique_prior": 192,
+        "forecasts_affected": 35,
+        "source_files": 26
+      },
+      {
+        "last": 10,
+        "clock": "NATIVE_IMPORT",
+        "positions": 337,
+        "unique_prior": 91,
+        "forecasts_affected": 35,
+        "source_files": 14
+      },
+      {
+        "last": 10,
+        "clock": "SEPARATE_RECEIPT",
+        "positions": 71,
+        "unique_prior": 16,
+        "forecasts_affected": 34,
+        "source_files": 2
+      },
+      {
+        "last": 10,
+        "clock": "IMPORT_ONLY",
+        "positions": 292,
+        "unique_prior": 85,
+        "forecasts_affected": 35,
+        "source_files": 10
+      }
+    ],
+    "short_window_no_import_only": 32,
+    "long_window_no_import_only": 0,
+    "source_and_import_joins": 700,
+    "import_ledger_rows": 26,
+    "timestamped_import_identities": 27,
+    "duplicate_import_positions": 13,
+    "distinct_recovered_nonnative_hashes": 12,
+    "direct_nonnative_receipt_hashes": 2,
+    "nonnative_source_hashes_include_missing_dec21_feature": false,
+    "quote": {
+      "dates": 5,
+      "games": 35,
+      "ml": 70,
+      "pl": 70,
+      "ou": 70,
+      "eligible": 0,
+      "book_ids": 0,
+      "book_responses": 0
+    },
+    "all_market_sides": 210,
+    "clock": {
+      "rows": 11,
+      "unique": 11,
+      "future": 11,
+      "changes": 0,
+      "utc": "2026-12-29T16:58:48.116504+00:00",
+      "first_utc": "2026-12-30T00:00:00Z"
+    }
+  },
+  "interpretation": "Recovered raw bytes improve source identity for 12 non-native imports. Two separately saved receipt hashes corroborate recorded capture clocks. The exact original Dec 21 feature digest matches none of these source files. Recent five-game windows have import-only positions for three forecasts, while all 35 have at least one in the ten-game window. Neither receipt category validates an original forecast publication time. Every archived market side matches the saved paste according to #80; 0 of 210 has a qualifying original bookmaker observation or receipt and no new time-matched replay is authorized.",
+  "validation": "All 700 per-team history positions join to exact source digest and included import timestamp. Recovered 27 import timestamp identities from 26 ledger rows. One native source with two recorded import timestamps accounts for 13 positions. The printed window counts all reconcile, and both teams in every game have ranks one through ten. The latest Dec 29 watch matches all 11 frozen NHL IDs, ordered teams and exact starts. This check validates published ledger consistency and does not rematerialize private files.",
+  "coverage_status": {
+    "a3_archival": "Original Dec 15 and Dec 16 Week 8 forecast bytes and Dec 21 original pregame feature object still required.",
+    "a3_external": "25/25 Dec 26–28 publisher games graded. Separate Dec 21 close includes 2026020588 and 2026020589. Dec 29 holds 11 frozen publisher matches pending verified actual starts and official finals.",
+    "a3_native": "11 Dec 29 FUT at 10:58 CT, original Day-0/V15 inputs as of 13:13:14 UTC. First scheduled start 18:00 CT. Six at exact 6.5 today, sixteen combined native candidates and ten at 6.5. Zero new grades. Keep Jan 17 ordered and Feb 14 exact-6.5 seals.",
+    "a4": "Original approval, exposure, market timing and independent validation remain required.",
+    "a5": "Dated v0.1 rules, dispatch, confirmed original pregame forecast issuance and bookmaker receipts remain required."
+  },
+  "new_scores": 0,
+  "new_independent_games": 0,
+  "new_eligible_quote_sides": 0,
+  "availability": "No new prospective calibration, forecast performance, returns, cash or synchronization evidence.",
+  "delivery": {
+    "prior_ci": [
+      [
+        "Verify repository contracts",
+        "in_progress",
+        null,
+        52571659712
+      ],
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52571659606
+      ]
+    ],
+    "nine_verified_current_night": true,
+    "prior_06_CT": "Missed receipt",
+    "next_scheduled_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Verify actual starts after the 18:00 CT first scheduled start and grade the separate frozen publishers after eligible official finals. Preserve both native seals and use exact original bytes as the archive recovery criterion."
+}

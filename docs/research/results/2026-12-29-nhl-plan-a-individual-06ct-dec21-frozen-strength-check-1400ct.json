@@ -1,0 +1,996 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T20:00:39.736Z",
+  "type": "A3 same-slot December 21 frozen-strength input projection from reconciled December 14–18 V11 controls.",
+  "verified_head_before": "0d4e0ceb236840fc1585a52564b11678b8298abf",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 182,
+  "reference_heads": {
+    "PR80": "c3be3084ee83203ea9869acea2a331f23acc06f2",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "0d4e0ceb236840fc1585a52564b11678b8298abf",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "0d4e0ceb236840fc1585a52564b11678b8298abf",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "0d4e0ceb236840fc1585a52564b11678b8298abf",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "0d4e0ceb236840fc1585a52564b11678b8298abf",
+      "sha256": "d2dd6e05d8be1bb63c63d8d21a24e76fa4dc2c9e1166f28b1df13e6f92d4ff16"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "0d4e0ceb236840fc1585a52564b11678b8298abf",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-nonprice-feature-check-1354ct.json",
+      "commit": "0d4e0ceb236840fc1585a52564b11678b8298abf",
+      "sha256": "8c8783a02ef2303eba045ca556cfeed3b3f5b5cf4cd6efeddd4ce1e8c0b4546a"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1331ct.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "5537d57c82233a1a1a2c5d50eaab657031850abe8da3c96fb9034a14d565929b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-base-training-results.md",
+      "commit": "c3be3084ee83203ea9869acea2a331f23acc06f2",
+      "sha256": "860744ee6941383f593d09eb9f713b1df58d4198fe1b198b18d7e1e8323ee3bf"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v11_features_games.csv",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "ebee1f5ee47299aa83d35f9253b03b4483a52d281ba597fdb725dce14fd13c25"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-features.md",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "e356e6400ff6c8993726196bbc6442f6626dacf1d48db59afa45fbf8075aedb2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-native-freeze.md",
+      "commit": "c3be3084ee83203ea9869acea2a331f23acc06f2",
+      "sha256": "8032bb77c0940af53124d752b8e62dfa683782ebe63adc7cf0cd00a4f537dab9"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/oct28_seasonal.py",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "4c410e0b1d301be691d015d7508eca77b7fb8346004a90e84221ab82266391a8"
+    }
+  ],
+  "objective": "Determine whether the published archive fixes both prior-team-strength inputs for each December 21 matchup, conditional on use of the same frozen prior table as the V11 historical editions. Keep raw original provenance separate from numerical field identifiability.",
+  "population": {
+    "input_dates": "2026-12-14 through 2026-12-18 NHL league dates",
+    "published_edition_rows": 52,
+    "unique_control_games": 35,
+    "extra_edition_rows": 17,
+    "covered_teams": 31,
+    "all_league_teams": 32,
+    "uncovered_teams": [
+      "CHI"
+    ],
+    "target_league_date": "2026-12-21",
+    "target_frozen_same_run_pairs": 5,
+    "target_teams": 10,
+    "additional_forecast_games": 0,
+    "prospective_outcomes_read": 0
+  },
+  "releases": {
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, archived individual game totals",
+    "day0": "NHL-OU-DAY0-V1-2026-10-25, frozen comparator retained",
+    "fixed_prior_table_SHA_in_source": "717d8b0cd167a6ebfc0c3baa2e6541ee9ad8a70a5a142d0ee2245b02edc8acea",
+    "fixed_prior_table_original_bytes_available_here": false,
+    "original_dec21_features_expected_sha256": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31",
+    "original_dec21_history_expected_sha256": "c50b39b5cf13cd30bd9f8a934bb7d783d73f44e99f5397900aaf92aee99b3f6d",
+    "recorded_dec21_archive_utc": "2026-12-21T16:04:29.373357Z",
+    "feature_cutoff_exclusive": "2026-12-21 NHL league date for rolling inputs. Prior strength is a frozen input rather than an in-season rolling estimate.",
+    "independent_issued_forecast_clock": "Unavailable. The archive proof has its own recorded timestamp.",
+    "quote_cutoff": "Unverified original bookmaker source time and normalized market covariate.",
+    "columns": [
+      "raw10_env",
+      "scoring_accel",
+      "home_match_env",
+      "away_match_env",
+      "srs_sum",
+      "abs_srs_diff",
+      "rest_diff",
+      "b2b_count",
+      "week1_7",
+      "postseason",
+      "market_total_line",
+      "market_no_vig_over_p"
+    ],
+    "column_provenance": {
+      "raw10_env": "independent non-price reconstruction from dated NHL schedule files",
+      "scoring_accel": "independent non-price reconstruction from dated NHL schedule files",
+      "home_match_env": "independent non-price reconstruction from dated NHL schedule files",
+      "away_match_env": "independent non-price reconstruction from dated NHL schedule files",
+      "srs_sum": "Conditional projection from to-printed-precision frozen archived prior strengths. December 21 original input value not verified.",
+      "abs_srs_diff": "Conditional projection from to-printed-precision frozen archived prior strengths. December 21 original input value not verified.",
+      "rest_diff": "independent non-price reconstruction from dated NHL schedule files",
+      "b2b_count": "independent non-price reconstruction from dated NHL schedule files",
+      "week1_7": "independent non-price reconstruction from dated NHL schedule files",
+      "postseason": "independent non-price reconstruction from dated NHL schedule files",
+      "market_total_line": "exact original line from preserved forecast ledger",
+      "market_no_vig_over_p": "original December 21 input not verified"
+    }
+  },
+  "method": [
+    "Read the immutable V11 December 14–18 feature audit and report on the fixed prior-strength table. Keep dates, original run receipt identity and matchup order. Aggregate only identical matchup constraint pairs; require all 17 additional forecast-edition rows to agree on the two archived strength values. This adds no game observations.",
+    "Each game records the sum and absolute difference of the two prior ratings. Taking half of sum plus difference and half of sum minus difference gives the unordered pair. At recorded two-decimal precision express constraints in integral hundredths. Intersect feasible values for a shared team across games. For every connected component, enumerate the first team's feasible values and propagate each edge's sum and absolute difference. Reject inconsistencies and retain only satisfying assignments. Reproduce both stored strength inputs for all 35 matches with no printed-precision residual.",
+    "Apply the identified prior strengths to the five preserved December 21 game IDs and lines as a conditional feature check. Carry the eight previous non-price feature projections and the original main total lines from the first-pair ledger. Keep the normalized market covariate explicitly missing. These are conditional projected inputs and do not quote the original feature CSV.",
+    "Omit each one of the five source dates once to check identifiability, preserving other games and input definitions. Report where fewer teams are identifiable and compare the values whenever the remaining evidence identifies them. No outcome, price, model score or probability is evaluated or generated."
+  ],
+  "findings": {
+    "teams_with_unique_published_precision_prior": 31,
+    "components": [
+      {
+        "teams": 31,
+        "unique_solution": true,
+        "covered_team_labels": [
+          "ANA",
+          "BOS",
+          "BUF",
+          "CAR",
+          "CBJ",
+          "CGY",
+          "COL",
+          "DAL",
+          "DET",
+          "EDM",
+          "FLA",
+          "LAK",
+          "MIN",
+          "MTL",
+          "NJD",
+          "NSH",
+          "NYI",
+          "NYR",
+          "OTT",
+          "PHI",
+          "PIT",
+          "SEA",
+          "SJS",
+          "STL",
+          "TBL",
+          "TOR",
+          "UTA",
+          "VAN",
+          "VGK",
+          "WPG",
+          "WSH"
+        ]
+      }
+    ],
+    "static_priors_hundredths": {
+      "ANA": -24,
+      "BOS": 31,
+      "BUF": 59,
+      "CAR": 69,
+      "CBJ": 4,
+      "CGY": -59,
+      "COL": 114,
+      "DAL": 61,
+      "DET": -16,
+      "EDM": 9,
+      "FLA": -25,
+      "LAK": -32,
+      "MIN": 35,
+      "MTL": 37,
+      "NJD": -24,
+      "NSH": -28,
+      "NYI": -6,
+      "NYR": -10,
+      "OTT": 40,
+      "PHI": 13,
+      "PIT": 33,
+      "SEA": -48,
+      "SJS": -53,
+      "STL": -35,
+      "TBL": 73,
+      "TOR": -50,
+      "UTA": 30,
+      "VAN": -122,
+      "VGK": 13,
+      "WPG": -36,
+      "WSH": 25
+    },
+    "extra_edition_rows_checked": 17,
+    "all_70_archived_control_scalars_reproduced_exactly": true,
+    "targets": [
+      {
+        "id": "2026020585",
+        "date": "2026-12-21",
+        "away": "WSH",
+        "home": "TOR",
+        "reported_prior_strength": {
+          "away": 0.25,
+          "home": -0.5
+        },
+        "projection": {
+          "raw10_env": 5.55,
+          "scoring_accel": -0.04999999999999982,
+          "home_match_env": 2.15,
+          "away_match_env": 3.4000000000000004,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0,
+          "srs_sum": -0.25,
+          "abs_srs_diff": 0.75,
+          "market_total_line": 6.5,
+          "market_no_vig_over_p": null
+        }
+      },
+      {
+        "id": "2026020586",
+        "date": "2026-12-21",
+        "away": "STL",
+        "home": "FLA",
+        "reported_prior_strength": {
+          "away": -0.35,
+          "home": -0.25
+        },
+        "projection": {
+          "raw10_env": 6.3999999999999995,
+          "scoring_accel": 0.5000000000000009,
+          "home_match_env": 3.45,
+          "away_match_env": 2.95,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0,
+          "srs_sum": -0.6,
+          "abs_srs_diff": 0.1,
+          "market_total_line": 6.5,
+          "market_no_vig_over_p": null
+        }
+      },
+      {
+        "id": "2026020587",
+        "date": "2026-12-21",
+        "away": "CBJ",
+        "home": "PHI",
+        "reported_prior_strength": {
+          "away": 0.04,
+          "home": 0.13
+        },
+        "projection": {
+          "raw10_env": 6.1,
+          "scoring_accel": 0.6000000000000005,
+          "home_match_env": 3.25,
+          "away_match_env": 2.85,
+          "rest_diff": -1,
+          "b2b_count": 1,
+          "week1_7": 0,
+          "postseason": 0,
+          "srs_sum": 0.17,
+          "abs_srs_diff": 0.09,
+          "market_total_line": 6,
+          "market_no_vig_over_p": null
+        }
+      },
+      {
+        "id": "2026020588",
+        "date": "2026-12-21",
+        "away": "UTA",
+        "home": "VAN",
+        "reported_prior_strength": {
+          "away": 0.3,
+          "home": -1.22
+        },
+        "projection": {
+          "raw10_env": 5.6,
+          "scoring_accel": -0.5,
+          "home_match_env": 2.25,
+          "away_match_env": 3.35,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0,
+          "srs_sum": -0.92,
+          "abs_srs_diff": 1.52,
+          "market_total_line": 6.5,
+          "market_no_vig_over_p": null
+        }
+      },
+      {
+        "id": "2026020589",
+        "date": "2026-12-21",
+        "away": "CAR",
+        "home": "VGK",
+        "reported_prior_strength": {
+          "away": 0.69,
+          "home": 0.13
+        },
+        "projection": {
+          "raw10_env": 6.1,
+          "scoring_accel": 0.09999999999999964,
+          "home_match_env": 2.55,
+          "away_match_env": 3.55,
+          "rest_diff": 0,
+          "b2b_count": 0,
+          "week1_7": 0,
+          "postseason": 0,
+          "srs_sum": 0.82,
+          "abs_srs_diff": 0.56,
+          "market_total_line": 6.5,
+          "market_no_vig_over_p": null
+        }
+      }
+    ],
+    "prior_values_added": 10,
+    "previous_non_price_controls": 280,
+    "previous_non_price_target_cells": 40,
+    "known_frozen_line_cells": 5,
+    "qualified_projections_and_lines": 55,
+    "missing_original_market_input_cells": 5,
+    "projection_hash_encoding": "UTF-8 JSON array of rows [id,...12 ordered fields], with one trailing newline. A null marks unknown archived market input. This proves the reproducible projection bytes only.",
+    "projection_sha256": "1b782e00efdb4d25e8bb3da15681685e31c503c7ad653fb856be8bc104a1de38",
+    "leave_one_date_out": {
+      "2026-12-14": {
+        "teams": 30,
+        "full_target_pairs": [
+          "2026020585",
+          "2026020586",
+          "2026020587",
+          "2026020588",
+          "2026020589"
+        ],
+        "not_pinned_targets": []
+      },
+      "2026-12-15": {
+        "teams": 24,
+        "full_target_pairs": [
+          "2026020587",
+          "2026020588",
+          "2026020589"
+        ],
+        "not_pinned_targets": [
+          "2026020585",
+          "2026020586"
+        ]
+      },
+      "2026-12-16": {
+        "teams": 29,
+        "full_target_pairs": [
+          "2026020585",
+          "2026020586",
+          "2026020587",
+          "2026020589"
+        ],
+        "not_pinned_targets": [
+          "2026020588"
+        ]
+      },
+      "2026-12-17": {
+        "teams": 27,
+        "full_target_pairs": [
+          "2026020587",
+          "2026020588",
+          "2026020589"
+        ],
+        "not_pinned_targets": [
+          "2026020585",
+          "2026020586"
+        ]
+      },
+      "2026-12-18": {
+        "teams": 31,
+        "full_target_pairs": [
+          "2026020585",
+          "2026020586",
+          "2026020587",
+          "2026020588",
+          "2026020589"
+        ],
+        "not_pinned_targets": []
+      }
+    }
+  },
+  "validation": {
+    "previous_checkpoint_verified_remote_bytes": true,
+    "same_known_five_ids_ordered_teams_and_lines": true,
+    "any_edition_changed_prior_inputs": false,
+    "any_identified_target_value_changed_on_single_date_omission": false,
+    "all_day28_overnight_existing_slots_verified": 9,
+    "source_manifest_hashed": true,
+    "original_file_recovered": false,
+    "pregame_watch": {
+      "games": 11,
+      "future": 11,
+      "check_utc": "2026-12-29T19:42:59.549564+00:00",
+      "first_scheduled_utc": "2026-12-30T00:00:00Z"
+    },
+    "controls": [
+      {
+        "k": "2026-12-14|NHL:2026-12-14:BUF@OTT",
+        "date": "2026-12-14",
+        "away": "BUF",
+        "home": "OTT",
+        "sum": 99,
+        "diff": 19,
+        "snapshots": [
+          {
+            "edition": "DUPLICATE",
+            "receipt": "2c34615100a15d52ab54b72774c9fad3d67df85bb2400a901f93d319fbed5a84"
+          },
+          {
+            "edition": "TRANSFER",
+            "receipt": "a2ca29ddeb031e97cd8b185ef0c47326b25240ae60f22c92265d67e5dc08c028"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-14|NHL:2026-12-14:FLA@PHI",
+        "date": "2026-12-14",
+        "away": "FLA",
+        "home": "PHI",
+        "sum": -12,
+        "diff": 38,
+        "snapshots": [
+          {
+            "edition": "DUPLICATE",
+            "receipt": "2c34615100a15d52ab54b72774c9fad3d67df85bb2400a901f93d319fbed5a84"
+          },
+          {
+            "edition": "TRANSFER",
+            "receipt": "a2ca29ddeb031e97cd8b185ef0c47326b25240ae60f22c92265d67e5dc08c028"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-14|NHL:2026-12-14:EDM@MTL",
+        "date": "2026-12-14",
+        "away": "EDM",
+        "home": "MTL",
+        "sum": 46,
+        "diff": 28,
+        "snapshots": [
+          {
+            "edition": "DUPLICATE",
+            "receipt": "2c34615100a15d52ab54b72774c9fad3d67df85bb2400a901f93d319fbed5a84"
+          },
+          {
+            "edition": "TRANSFER",
+            "receipt": "a2ca29ddeb031e97cd8b185ef0c47326b25240ae60f22c92265d67e5dc08c028"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-14|NHL:2026-12-14:UTA@COL",
+        "date": "2026-12-14",
+        "away": "UTA",
+        "home": "COL",
+        "sum": 144,
+        "diff": 84,
+        "snapshots": [
+          {
+            "edition": "DUPLICATE",
+            "receipt": "2c34615100a15d52ab54b72774c9fad3d67df85bb2400a901f93d319fbed5a84"
+          },
+          {
+            "edition": "TRANSFER",
+            "receipt": "a2ca29ddeb031e97cd8b185ef0c47326b25240ae60f22c92265d67e5dc08c028"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-14|NHL:2026-12-14:VAN@SJS",
+        "date": "2026-12-14",
+        "away": "VAN",
+        "home": "SJS",
+        "sum": -175,
+        "diff": 69,
+        "snapshots": [
+          {
+            "edition": "DUPLICATE",
+            "receipt": "2c34615100a15d52ab54b72774c9fad3d67df85bb2400a901f93d319fbed5a84"
+          },
+          {
+            "edition": "TRANSFER",
+            "receipt": "a2ca29ddeb031e97cd8b185ef0c47326b25240ae60f22c92265d67e5dc08c028"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:CAR@CBJ",
+        "date": "2026-12-15",
+        "away": "CAR",
+        "home": "CBJ",
+        "sum": 73,
+        "diff": 65,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:CGY@BUF",
+        "date": "2026-12-15",
+        "away": "CGY",
+        "home": "BUF",
+        "sum": 0,
+        "diff": 118,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:FLA@BOS",
+        "date": "2026-12-15",
+        "away": "FLA",
+        "home": "BOS",
+        "sum": 6,
+        "diff": 56,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:NYR@NJD",
+        "date": "2026-12-15",
+        "away": "NYR",
+        "home": "NJD",
+        "sum": -34,
+        "diff": 14,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:TBL@PIT",
+        "date": "2026-12-15",
+        "away": "TBL",
+        "home": "PIT",
+        "sum": 106,
+        "diff": 40,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:LAK@DET",
+        "date": "2026-12-15",
+        "away": "LAK",
+        "home": "DET",
+        "sum": -48,
+        "diff": 16,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:SEA@NSH",
+        "date": "2026-12-15",
+        "away": "SEA",
+        "home": "NSH",
+        "sum": -76,
+        "diff": 20,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:TOR@MIN",
+        "date": "2026-12-15",
+        "away": "TOR",
+        "home": "MIN",
+        "sum": -15,
+        "diff": 85,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:WPG@STL",
+        "date": "2026-12-15",
+        "away": "WPG",
+        "home": "STL",
+        "sum": -71,
+        "diff": 1,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:NYI@UTA",
+        "date": "2026-12-15",
+        "away": "NYI",
+        "home": "UTA",
+        "sum": 24,
+        "diff": 36,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-15|NHL:2026-12-15:WSH@DAL",
+        "date": "2026-12-15",
+        "away": "WSH",
+        "home": "DAL",
+        "sum": 86,
+        "diff": 36,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-16|NHL:2026-12-16:NYR@PHI",
+        "date": "2026-12-16",
+        "away": "NYR",
+        "home": "PHI",
+        "sum": 3,
+        "diff": 23,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "7724845bd173f1dea886117a7fc5eceb79e852d099bec598e67ddd9f45beff74"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-16|NHL:2026-12-16:NYI@COL",
+        "date": "2026-12-16",
+        "away": "NYI",
+        "home": "COL",
+        "sum": 108,
+        "diff": 120,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "7724845bd173f1dea886117a7fc5eceb79e852d099bec598e67ddd9f45beff74"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-16|NHL:2026-12-16:VAN@ANA",
+        "date": "2026-12-16",
+        "away": "VAN",
+        "home": "ANA",
+        "sum": -146,
+        "diff": 98,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "7724845bd173f1dea886117a7fc5eceb79e852d099bec598e67ddd9f45beff74"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-16|NHL:2026-12-16:SJS@VGK",
+        "date": "2026-12-16",
+        "away": "SJS",
+        "home": "VGK",
+        "sum": -40,
+        "diff": 66,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "7724845bd173f1dea886117a7fc5eceb79e852d099bec598e67ddd9f45beff74"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-17|NHL:2026-12-17:CGY@TBL",
+        "date": "2026-12-17",
+        "away": "CGY",
+        "home": "TBL",
+        "sum": 14,
+        "diff": 132,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "b83f97baa22c4239a9230d255c5e8eff899344cd6bceb031c638c3b23cab8f42"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-17|NHL:2026-12-17:DET@WSH",
+        "date": "2026-12-17",
+        "away": "DET",
+        "home": "WSH",
+        "sum": 9,
+        "diff": 41,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "b83f97baa22c4239a9230d255c5e8eff899344cd6bceb031c638c3b23cab8f42"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-17|NHL:2026-12-17:LAK@PIT",
+        "date": "2026-12-17",
+        "away": "LAK",
+        "home": "PIT",
+        "sum": 1,
+        "diff": 65,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "b83f97baa22c4239a9230d255c5e8eff899344cd6bceb031c638c3b23cab8f42"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-17|NHL:2026-12-17:SEA@CBJ",
+        "date": "2026-12-17",
+        "away": "SEA",
+        "home": "CBJ",
+        "sum": -44,
+        "diff": 52,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "b83f97baa22c4239a9230d255c5e8eff899344cd6bceb031c638c3b23cab8f42"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-17|NHL:2026-12-17:STL@BOS",
+        "date": "2026-12-17",
+        "away": "STL",
+        "home": "BOS",
+        "sum": -4,
+        "diff": 66,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "b83f97baa22c4239a9230d255c5e8eff899344cd6bceb031c638c3b23cab8f42"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-17|NHL:2026-12-17:TOR@NJD",
+        "date": "2026-12-17",
+        "away": "TOR",
+        "home": "NJD",
+        "sum": -74,
+        "diff": 26,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "b83f97baa22c4239a9230d255c5e8eff899344cd6bceb031c638c3b23cab8f42"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-17|NHL:2026-12-17:DAL@EDM",
+        "date": "2026-12-17",
+        "away": "DAL",
+        "home": "EDM",
+        "sum": 70,
+        "diff": 52,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "b83f97baa22c4239a9230d255c5e8eff899344cd6bceb031c638c3b23cab8f42"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-17|NHL:2026-12-17:CAR@UTA",
+        "date": "2026-12-17",
+        "away": "CAR",
+        "home": "UTA",
+        "sum": 99,
+        "diff": 39,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "2e872bc696dcb1359116979390914eccccf189b3b47a4eb45919eb135a9ec513"
+          },
+          {
+            "edition": "SUPERSEDED",
+            "receipt": "b83f97baa22c4239a9230d255c5e8eff899344cd6bceb031c638c3b23cab8f42"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-18|NHL:2026-12-18:DET@PHI",
+        "date": "2026-12-18",
+        "away": "DET",
+        "home": "PHI",
+        "sum": -3,
+        "diff": 29,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-18|NHL:2026-12-18:NSH@NYR",
+        "date": "2026-12-18",
+        "away": "NSH",
+        "home": "NYR",
+        "sum": -38,
+        "diff": 18,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-18|NHL:2026-12-18:SEA@PIT",
+        "date": "2026-12-18",
+        "away": "SEA",
+        "home": "PIT",
+        "sum": -15,
+        "diff": 81,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-18|NHL:2026-12-18:MTL@BUF",
+        "date": "2026-12-18",
+        "away": "MTL",
+        "home": "BUF",
+        "sum": 96,
+        "diff": 22,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-18|NHL:2026-12-18:ANA@MIN",
+        "date": "2026-12-18",
+        "away": "ANA",
+        "home": "MIN",
+        "sum": 11,
+        "diff": 59,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-18|NHL:2026-12-18:CAR@COL",
+        "date": "2026-12-18",
+        "away": "CAR",
+        "home": "COL",
+        "sum": 183,
+        "diff": 45,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd"
+          }
+        ]
+      },
+      {
+        "k": "2026-12-18|NHL:2026-12-18:NYI@VGK",
+        "date": "2026-12-18",
+        "away": "NYI",
+        "home": "VGK",
+        "sum": 7,
+        "diff": 19,
+        "snapshots": [
+          {
+            "edition": "TRANSFER",
+            "receipt": "baefd7161eb87cbf2bcbad1d95dbab0a08fd5904a0ae149a63a8448b14c69fdd"
+          }
+        ]
+      }
+    ]
+  },
+  "decision": "All ten December 21 prior strength inputs are numerically identified to the recorded precision if that run used the same frozen prior table. The profile now has 50 independently projected non-price cells and five preserved exact lines, out of 60 documented field positions. The five original market covariates and the exact original feature bytes still require recovery. Consistency with prior archived V11 editions is not proof of the raw December 21 feature file, original timing, or actual native performance.",
+  "gates": {
+    "A3_archive": "December 21 official history and non-price profile now have independent checks. The original December 21 raw feature file and the two original Week 8 forecasts for December 15 and 16 remain outstanding.",
+    "A3_external": "December 26–28 graded 25/25. Separate December 21 comparison includes 2026020588 and 2026020589. December 29 publisher panel remains frozen, awaiting actual starts and accepted finals.",
+    "A3_native": "December 29 has 11 frozen candidates including six exact 6.5. Combined 16 candidates with ten exact 6.5. December 29 feature cutoff 13:13:14 UTC. Preserve the January 17 ordered and February 14 exact 6.5 outcome seals.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required."
+  },
+  "limits": "Algebra based on archived features recorded to two decimals. No rehash of the original 32-team strength table or original December 21 feature CSV; no independent substitute source for the exact normalized market covariate. No grading, price-relative return, actual cash performance or model synchronization estimate. Missing forecast inputs stay visible.",
+  "next": "Verify the December 29 first actual-start clocks after the original scheduled 18:00 CT cutoff, then grade frozen external publishers after eligible official finals. Search exact original bytes only when new source evidence appears. Keep the fixed prospective endpoints sealed.",
+  "delivery": "This is a same-slot continuation of the 06 CT close. Verify one additive research file and exact remote bytes, SHA-256 and report key at active PR #99. Separate CI status. Prior night's missing 06 CT receipt remains flagged."
+}

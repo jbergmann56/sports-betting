@@ -1,0 +1,4450 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+  "checkpoint": "A3.12 manual continuation of the verified 02 CT slot",
+  "asof_utc": "2026-12-29T08:12:16.089Z",
+  "scope": "PR #99 individual NHL games only.",
+  "pinned_heads": {
+    "80": "4c90b70329bc035932b282ecaf6279186bb065b0",
+    "94": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+    "99": "feef67fd3f241aeecbce6da42c1d1d4c6179ee91"
+  },
+  "anchor": {
+    "sha": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+    "ahead_by": 66
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-02ct.json",
+    "commit": "feef67fd3f241aeecbce6da42c1d1d4c6179ee91",
+    "sha256": "9b6b28efee03ba94fba5afe6668d2ece08bbe26f5cb74f041391e4497f87bc25",
+    "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT"
+  },
+  "sources": [
+    {
+      "commit": "feef67fd3f241aeecbce6da42c1d1d4c6179ee91",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "feef67fd3f241aeecbce6da42c1d1d4c6179ee91",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "feef67fd3f241aeecbce6da42c1d1d4c6179ee91",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "feef67fd3f241aeecbce6da42c1d1d4c6179ee91",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "feef67fd3f241aeecbce6da42c1d1d4c6179ee91",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "feef67fd3f241aeecbce6da42c1d1d4c6179ee91",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-02ct.json",
+      "sha256": "9b6b28efee03ba94fba5afe6668d2ece08bbe26f5cb74f041391e4497f87bc25"
+    },
+    {
+      "commit": "312a337604c0a42df395070679aeec0fa412fba9",
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-80.json",
+      "sha256": "ae2fc84ea2a33f1994ca043c80b8702de2b970e4bf92c92f5bbceaf728db4c8c"
+    },
+    {
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "commit": "739c2dd14b4d0377ac3067f015079de89d6b697d",
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "commit": "4c90b70329bc035932b282ecaf6279186bb065b0",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "0f53bb33af5f63de867ff0b14664cf92d764673605ccc070cb94b3b781a16013"
+    },
+    {
+      "commit": "4c90b70329bc035932b282ecaf6279186bb065b0",
+      "path": "docs/research/decisions/2026-12-29-nhl-oct27-authority.md",
+      "sha256": "771a868e2bf14339520f909411275c80d1c11d14a6eb8b66fd5a2235c42141b1"
+    },
+    {
+      "role": "Existing historical study, original ZIP and its results.json",
+      "archive": "NHL_Plan_A_79_Games_2026-12-19.zip",
+      "outer_sha256": "c5fd5007cf07cbf6afcd96e8e78b0933e04b5d03e8e03f2e7ef62535537af52a",
+      "member_sha256": "271ca087ad0a5a34c6d83a0fea0170a647ac339051f11ab58428ef52cc2cf3dc"
+    }
+  ],
+  "method": {
+    "hypothesis": "Reference CSV and JSON projections reproduce the individual-game probabilities in the existing 80-game cohort. Alternate timely snapshots may alter loss rankings even for identical contracts. Check whether the previously observed Week 8 Over-probability increase at exact 6.5 persists without pooling any games across cohorts.",
+    "observation": "One official game, market, canonical selection and signed PL or exact OU line, exact forecast release, plus source file SHA-256. In revision comparisons omit SHA from the join key and retain both distinct digests to assess revisions explicitly. Different lines or selections do not qualify as same contract.",
+    "clock": "Dec 2–6, 2026 American Central slate date. Match archive source clocks and producer receipt starts strictly before each official scheduled start and actual puck drop. The same-date earliest complete CSV is the alternate condition, with the recorded baseline edition for reference. Dec 3 mixed-date file contributes 12 games to Dec 3 plus four Dec 4 previews used only in revision diagnostics. Dec 5's baseline is the later verified pregame edition. The Dec 6 refresh covers only four later games on that date. Its December 7 preview was excluded. Original per-feature and per-quote timestamps remain unverified.",
+    "releases": "Week 8 Structural archive label Legacy SegmentChampion (research). Day-0 ML/PL/OU V1 released 2026-10-25 as comparator. V15 NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22 only in totals.",
+    "metrics": "ML and PL binary Brier and natural log loss. OU normalized ordered RPS, three-state natural log loss, push Brier and conditional direction Brier/log loss on decided games. Equal game weights on matched common games. Analyze exact lines and study editions independently. Diagnostic leave-one-game-out, no inferential claim for five previously inspected dates.",
+    "book_outcomes": "Use official finals including overtime or the official shootout increment, confirm identities and correct Buf/Sea 3–5 final as in earlier pinned baseline. No quote evaluation, verified pricing or cash metrics."
+  },
+  "forecast_source_hashes": [
+    {
+      "filename": "NHL_BETSHEET_2026-12-02.csv",
+      "size": 21746,
+      "archive_created": "2026-12-02T17:30:41.038437Z",
+      "archive_modified": "2026-12-02T17:30:41.038437Z",
+      "sha256": "a4dc71bd86756b0a0a048c2224655a9f1f07061675524e51385e45d6c3f3ca45",
+      "archive_game_count": 3,
+      "primarily_individual_side_rows": 54,
+      "producer_receipt": null
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-03.csv",
+      "size": 129318,
+      "archive_created": "2026-12-03T22:30:47.942965Z",
+      "archive_modified": "2026-12-03T22:30:47.942965Z",
+      "sha256": "65a28956eb73c8b48b32670a0248a76e1554de273c4cf5c08a2fe76027a8c17a",
+      "archive_game_count": 16,
+      "primarily_individual_side_rows": 288,
+      "producer_receipt": null
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-04.csv",
+      "size": 29033,
+      "archive_created": "2026-12-04T14:04:48.793581Z",
+      "archive_modified": "2026-12-04T14:04:48.793581Z",
+      "sha256": "8c5a9bc5865b6247a2ec98f9cdfb465118f1e0bdf680b3f7730fe84f3f8f8cb4",
+      "archive_game_count": 4,
+      "primarily_individual_side_rows": 72,
+      "producer_receipt": null
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-05.csv",
+      "size": 76170,
+      "archive_created": "2026-12-05T13:05:57.136229Z",
+      "archive_modified": "2026-12-05T13:05:57.136229Z",
+      "sha256": "f3900563747aa5d77c315fa59022f051858f4532ec016fc07687ef4b1c1cbe86",
+      "archive_game_count": 12,
+      "primarily_individual_side_rows": 216,
+      "producer_receipt": null
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-06_UPDATED.csv",
+      "size": 35916,
+      "archive_created": "2026-12-06T23:51:09.150868Z",
+      "archive_modified": "2026-12-06T23:51:09.150868Z",
+      "sha256": "4840482fe06e4645dfddf173cd7ccb993c49e4869cd52c667a258047606b07b1",
+      "archive_game_count": 5,
+      "primarily_individual_side_rows": 90,
+      "producer_receipt": null
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-06.csv",
+      "size": 39930,
+      "archive_created": "2026-12-06T15:43:17.617793Z",
+      "archive_modified": "2026-12-06T15:43:17.617793Z",
+      "sha256": "af895f6ece52a2f91345a78fc5ea4b9da739d02b83fac8f9a815b29d111bde05",
+      "archive_game_count": 6,
+      "primarily_individual_side_rows": 108,
+      "producer_receipt": null
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-02.json",
+      "size": 85479,
+      "archive_created": "2026-12-02T17:30:44.340924Z",
+      "archive_modified": "2026-12-02T17:30:44.340924Z",
+      "sha256": "554c2a26581c0a4a9c2f41535ecd55214cd646078aea555beed8c59c54c9ae6c",
+      "archive_game_count": 3,
+      "primarily_individual_side_rows": 54,
+      "producer_receipt": {
+        "date": "2026-12-02",
+        "started_utc": "2026-12-02T17:28:48.195314+00:00",
+        "frozen_assets_verified": 8
+      }
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-03.json",
+      "size": 499806,
+      "archive_created": "2026-12-03T22:30:51.798384Z",
+      "archive_modified": "2026-12-03T22:30:51.798384Z",
+      "sha256": "f9450c1d84f427d41183469743919ad879da06f24c545c4cff8a8bd87439bd6e",
+      "archive_game_count": 16,
+      "primarily_individual_side_rows": 288,
+      "producer_receipt": {
+        "date": "2026-12-03",
+        "started_utc": "2026-12-03T22:28:39.453626+00:00",
+        "frozen_assets_verified": 8
+      }
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-04.json",
+      "size": 119201,
+      "archive_created": "2026-12-04T14:04:52.939960Z",
+      "archive_modified": "2026-12-04T14:04:52.939960Z",
+      "sha256": "fa234687e35cc1bf2d21c7853418e1eadaae406c81939eb0db302236e377a456",
+      "archive_game_count": 4,
+      "primarily_individual_side_rows": 72,
+      "producer_receipt": {
+        "date": "2026-12-04",
+        "started_utc": "2026-12-04T14:02:52.665280+00:00",
+        "frozen_assets_verified": 8
+      }
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-05_UPDATED_WITH_GS.json",
+      "size": 370221,
+      "archive_created": "2026-12-05T16:25:47.780725Z",
+      "archive_modified": "2026-12-05T16:25:47.780725Z",
+      "sha256": "075a4905c06eaa16ef0d12ff53a937f79849d9effff64a522f609f47724b11ab",
+      "archive_game_count": 12,
+      "primarily_individual_side_rows": 216,
+      "producer_receipt": {
+        "date": "2026-12-05",
+        "started_utc": "2026-12-05T16:23:15.687582+00:00",
+        "frozen_assets_verified": 8
+      }
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-05_UPDATED_WITH_GS.csv",
+      "size": 78128,
+      "archive_created": "2026-12-05T16:25:40.482046Z",
+      "archive_modified": "2026-12-05T16:25:40.482046Z",
+      "sha256": "19f2f2ec09692007232156b516fb902064dfbe995c945efdb57649c8cbae6d00",
+      "archive_game_count": 12,
+      "primarily_individual_side_rows": 216,
+      "producer_receipt": null
+    },
+    {
+      "filename": "NHL_BETSHEET_2026-12-06.json",
+      "size": 176974,
+      "archive_created": "2026-12-06T15:43:23.047676Z",
+      "archive_modified": "2026-12-06T15:43:23.047676Z",
+      "sha256": "7ffb85c5678a2948b681bc6742d730083e8b7ef67e5910997c9bcd9d2b34495a",
+      "archive_game_count": 6,
+      "primarily_individual_side_rows": 108,
+      "producer_receipt": {
+        "date": "2026-12-06",
+        "started_utc": "2026-12-06T15:41:10.260249+00:00",
+        "frozen_assets_verified": 8
+      }
+    }
+  ],
+  "official_finals": [
+    {
+      "id": "2026020445",
+      "date": "2026-12-02",
+      "away": "TBL",
+      "home": "MTL",
+      "scheduled": "2026-12-03T00:30:00Z",
+      "actual": "2026-12-03T00:45:00Z",
+      "final": [
+        2,
+        1
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020445.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-2-2026"
+    },
+    {
+      "id": "2026020446",
+      "date": "2026-12-02",
+      "away": "PIT",
+      "home": "STL",
+      "scheduled": "2026-12-03T01:00:00Z",
+      "actual": "2026-12-03T01:08:00Z",
+      "final": [
+        3,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020446.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-2-2026"
+    },
+    {
+      "id": "2026020447",
+      "date": "2026-12-02",
+      "away": "WPG",
+      "home": "UTA",
+      "scheduled": "2026-12-03T02:30:00Z",
+      "actual": "2026-12-03T02:38:00Z",
+      "final": [
+        5,
+        6
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020447.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-2-2026"
+    },
+    {
+      "id": "2026020448",
+      "date": "2026-12-03",
+      "away": "FLA",
+      "home": "TOR",
+      "scheduled": "2026-12-04T00:00:00Z",
+      "actual": "2026-12-04T00:09:00Z",
+      "final": [
+        2,
+        1
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020448.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020449",
+      "date": "2026-12-03",
+      "away": "NJD",
+      "home": "OTT",
+      "scheduled": "2026-12-04T00:00:00Z",
+      "actual": "2026-12-04T00:08:00Z",
+      "final": [
+        5,
+        1
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020449.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020450",
+      "date": "2026-12-03",
+      "away": "COL",
+      "home": "DET",
+      "scheduled": "2026-12-04T00:00:00Z",
+      "actual": "2026-12-04T00:08:00Z",
+      "final": [
+        4,
+        0
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020450.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020451",
+      "date": "2026-12-03",
+      "away": "SJS",
+      "home": "NYR",
+      "scheduled": "2026-12-04T00:00:00Z",
+      "actual": "2026-12-04T00:09:00Z",
+      "final": [
+        3,
+        10
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020451.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020452",
+      "date": "2026-12-03",
+      "away": "NYI",
+      "home": "PHI",
+      "scheduled": "2026-12-04T00:30:00Z",
+      "actual": "2026-12-04T00:38:00Z",
+      "final": [
+        3,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020452.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020453",
+      "date": "2026-12-03",
+      "away": "CBJ",
+      "home": "CAR",
+      "scheduled": "2026-12-04T00:00:00Z",
+      "actual": "2026-12-04T00:08:00Z",
+      "final": [
+        3,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020453.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020454",
+      "date": "2026-12-03",
+      "away": "CHI",
+      "home": "NSH",
+      "scheduled": "2026-12-04T01:00:00Z",
+      "actual": "2026-12-04T01:09:00Z",
+      "final": [
+        0,
+        6
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020454.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020455",
+      "date": "2026-12-03",
+      "away": "BUF",
+      "home": "CGY",
+      "scheduled": "2026-12-04T01:00:00Z",
+      "actual": "2026-12-04T01:08:00Z",
+      "final": [
+        4,
+        0
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020455.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020456",
+      "date": "2026-12-03",
+      "away": "WSH",
+      "home": "EDM",
+      "scheduled": "2026-12-04T01:00:00Z",
+      "actual": "2026-12-04T01:08:00Z",
+      "final": [
+        2,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020456.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020457",
+      "date": "2026-12-03",
+      "away": "DAL",
+      "home": "SEA",
+      "scheduled": "2026-12-04T03:00:00Z",
+      "actual": "2026-12-04T03:08:00Z",
+      "final": [
+        3,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020457.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020458",
+      "date": "2026-12-03",
+      "away": "UTA",
+      "home": "VGK",
+      "scheduled": "2026-12-04T03:00:00Z",
+      "actual": "2026-12-04T03:08:00Z",
+      "final": [
+        1,
+        6
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020458.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020459",
+      "date": "2026-12-03",
+      "away": "MIN",
+      "home": "LAK",
+      "scheduled": "2026-12-04T03:00:00Z",
+      "actual": "2026-12-04T03:08:00Z",
+      "final": [
+        5,
+        3
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020459.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026"
+    },
+    {
+      "id": "2026020460",
+      "date": "2026-12-04",
+      "away": "SJS",
+      "home": "NYI",
+      "scheduled": "2026-12-05T00:00:00Z",
+      "actual": "2026-12-05T00:09:00Z",
+      "final": [
+        3,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020460.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-4-2026"
+    },
+    {
+      "id": "2026020461",
+      "date": "2026-12-04",
+      "away": "CHI",
+      "home": "STL",
+      "scheduled": "2026-12-05T01:00:00Z",
+      "actual": "2026-12-05T01:08:00Z",
+      "final": [
+        0,
+        3
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020461.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-4-2026"
+    },
+    {
+      "id": "2026020462",
+      "date": "2026-12-04",
+      "away": "BUF",
+      "home": "VAN",
+      "scheduled": "2026-12-05T02:00:00Z",
+      "actual": "2026-12-05T02:09:00Z",
+      "final": [
+        6,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020462.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-4-2026"
+    },
+    {
+      "id": "2026020463",
+      "date": "2026-12-04",
+      "away": "SEA",
+      "home": "ANA",
+      "scheduled": "2026-12-05T03:00:00Z",
+      "actual": "2026-12-05T03:08:00Z",
+      "final": [
+        4,
+        7
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020463.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-4-2026"
+    },
+    {
+      "id": "2026020464",
+      "date": "2026-12-05",
+      "away": "DET",
+      "home": "BOS",
+      "scheduled": "2026-12-05T18:00:00Z",
+      "actual": "2026-12-05T18:08:00Z",
+      "final": [
+        3,
+        6
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020464.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020465",
+      "date": "2026-12-05",
+      "away": "FLA",
+      "home": "MTL",
+      "scheduled": "2026-12-05T18:00:00Z",
+      "actual": "2026-12-05T18:08:00Z",
+      "final": [
+        2,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020465.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020466",
+      "date": "2026-12-05",
+      "away": "CBJ",
+      "home": "NSH",
+      "scheduled": "2026-12-05T19:00:00Z",
+      "actual": "2026-12-05T19:08:00Z",
+      "final": [
+        2,
+        1
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020466.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020467",
+      "date": "2026-12-05",
+      "away": "NJD",
+      "home": "PIT",
+      "scheduled": "2026-12-05T20:00:00Z",
+      "actual": "2026-12-05T20:08:00Z",
+      "final": [
+        7,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020467.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020468",
+      "date": "2026-12-05",
+      "away": "WSH",
+      "home": "CGY",
+      "scheduled": "2026-12-05T20:30:00Z",
+      "actual": "2026-12-05T20:38:00Z",
+      "final": [
+        10,
+        3
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020468.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020469",
+      "date": "2026-12-05",
+      "away": "TBL",
+      "home": "OTT",
+      "scheduled": "2026-12-06T00:00:00Z",
+      "actual": "2026-12-06T00:15:00Z",
+      "final": [
+        0,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020469.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020470",
+      "date": "2026-12-05",
+      "away": "COL",
+      "home": "NYR",
+      "scheduled": "2026-12-06T00:00:00Z",
+      "actual": "2026-12-06T00:08:00Z",
+      "final": [
+        4,
+        3
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020470.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020471",
+      "date": "2026-12-05",
+      "away": "TOR",
+      "home": "CAR",
+      "scheduled": "2026-12-06T00:00:00Z",
+      "actual": "2026-12-06T00:15:00Z",
+      "final": [
+        3,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020471.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020472",
+      "date": "2026-12-05",
+      "away": "WPG",
+      "home": "VGK",
+      "scheduled": "2026-12-06T00:00:00Z",
+      "actual": "2026-12-06T00:15:00Z",
+      "final": [
+        2,
+        3
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020472.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020473",
+      "date": "2026-12-05",
+      "away": "PHI",
+      "home": "MIN",
+      "scheduled": "2026-12-06T01:00:00Z",
+      "actual": "2026-12-06T01:08:00Z",
+      "final": [
+        1,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020473.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020474",
+      "date": "2026-12-05",
+      "away": "UTA",
+      "home": "LAK",
+      "scheduled": "2026-12-06T03:00:00Z",
+      "actual": "2026-12-06T03:09:00Z",
+      "final": [
+        1,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020474.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020475",
+      "date": "2026-12-05",
+      "away": "DAL",
+      "home": "VAN",
+      "scheduled": "2026-12-06T03:00:00Z",
+      "actual": "2026-12-06T03:10:00Z",
+      "final": [
+        5,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020475.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-5-2026"
+    },
+    {
+      "id": "2026020476",
+      "date": "2026-12-06",
+      "away": "SJS",
+      "home": "PIT",
+      "scheduled": "2026-12-06T20:00:00Z",
+      "actual": "2026-12-06T20:08:00Z",
+      "final": [
+        2,
+        3
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020476.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-6-2026"
+    },
+    {
+      "id": "2026020477",
+      "date": "2026-12-06",
+      "away": "NSH",
+      "home": "STL",
+      "scheduled": "2026-12-06T22:00:00Z",
+      "actual": "2026-12-06T22:08:00Z",
+      "final": [
+        4,
+        5
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020477.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-6-2026"
+    },
+    {
+      "id": "2026020478",
+      "date": "2026-12-06",
+      "away": "OTT",
+      "home": "MTL",
+      "scheduled": "2026-12-07T00:00:00Z",
+      "actual": "2026-12-07T00:12:00Z",
+      "final": [
+        2,
+        1
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020478.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-6-2026"
+    },
+    {
+      "id": "2026020479",
+      "date": "2026-12-06",
+      "away": "EDM",
+      "home": "CHI",
+      "scheduled": "2026-12-07T00:00:00Z",
+      "actual": "2026-12-07T00:08:00Z",
+      "final": [
+        4,
+        2
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020479.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-6-2026"
+    },
+    {
+      "id": "2026020480",
+      "date": "2026-12-06",
+      "away": "WPG",
+      "home": "ANA",
+      "scheduled": "2026-12-07T01:00:00Z",
+      "actual": "2026-12-07T01:08:00Z",
+      "final": [
+        3,
+        4
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020480.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-6-2026"
+    },
+    {
+      "id": "2026020481",
+      "date": "2026-12-06",
+      "away": "BUF",
+      "home": "SEA",
+      "scheduled": "2026-12-07T01:00:00Z",
+      "actual": "2026-12-07T01:08:00Z",
+      "final": [
+        3,
+        5
+      ],
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020481.HTM",
+      "official_schedule_url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-6-2026"
+    }
+  ],
+  "coverage": {
+    "n_games": 37,
+    "n_dates": 5,
+    "date_counts": [
+      3,
+      12,
+      4,
+      12,
+      6
+    ],
+    "input_individual_sides_per_scored_edition": 666,
+    "unsupported_v15_mlands_pl_sides": 148,
+    "retained_side_rows_per_scored_edition": 518,
+    "unique_event_market_model_vectors_per_scored_edition": 259,
+    "eligible_new_games": 0,
+    "eligible_new_prospective": 0,
+    "exact_baseline_output_attestation": [
+      {
+        "date": "2026-12-02",
+        "native_start": "2026-12-02T17:28:48.195314+00:00",
+        "archive_json_sha_matches_79_pin": true,
+        "raw_csv_matches_receipt": true,
+        "reference_output_digest": "a4dc71bd86756b0a0a048c2224655a9f1f07061675524e51385e45d6c3f3ca45",
+        "baseline_games": 3,
+        "same_receipt_start": true
+      },
+      {
+        "date": "2026-12-03",
+        "native_start": "2026-12-03T22:28:39.453626+00:00",
+        "archive_json_sha_matches_79_pin": true,
+        "raw_csv_matches_receipt": false,
+        "reference_output_digest": "67c0f4e505126a157960e6f21c3a1da932c411deaaba83f18c305a0f072a066c",
+        "baseline_games": 12,
+        "same_receipt_start": true,
+        "specific_date_projection_matches_receipt": true
+      },
+      {
+        "date": "2026-12-04",
+        "native_start": "2026-12-04T14:02:52.665280+00:00",
+        "archive_json_sha_matches_79_pin": true,
+        "raw_csv_matches_receipt": true,
+        "reference_output_digest": "8c5a9bc5865b6247a2ec98f9cdfb465118f1e0bdf680b3f7730fe84f3f8f8cb4",
+        "baseline_games": 4,
+        "same_receipt_start": true
+      },
+      {
+        "date": "2026-12-05",
+        "native_start": "2026-12-05T16:23:15.687582+00:00",
+        "archive_json_sha_matches_79_pin": true,
+        "raw_csv_matches_receipt": true,
+        "reference_output_digest": "19f2f2ec09692007232156b516fb902064dfbe995c945efdb57649c8cbae6d00",
+        "baseline_games": 12,
+        "same_receipt_start": true
+      },
+      {
+        "date": "2026-12-06",
+        "native_start": "2026-12-06T15:41:10.260249+00:00",
+        "archive_json_sha_matches_79_pin": false,
+        "raw_csv_matches_receipt": true,
+        "reference_output_digest": "af895f6ece52a2f91345a78fc5ea4b9da739d02b83fac8f9a815b29d111bde05",
+        "baseline_games": 6,
+        "same_receipt_start": true
+      }
+    ],
+    "subset": "All 37 belong to the prior 80-game cohort. No sample count addition. Compare 37 to themselves in alternate same-contract snapshots. The other 43 historical games remain as recorded. The 16 observed 6.5 games include 9 Over and 7 Under. The 18 game exact 6.0 group includes 7 Over, 8 Under, 3 pushes."
+  },
+  "format_parity_and_revisions": [
+    {
+      "a": "NHL_BETSHEET_2026-12-02.csv",
+      "b": "NHL_BETSHEET_2026-12-02.json",
+      "a_sha": "a4dc71bd86756b0a0a048c2224655a9f1f07061675524e51385e45d6c3f3ca45",
+      "b_sha": "554c2a26581c0a4a9c2f41535ecd55214cd646078aea555beed8c59c54c9ae6c",
+      "date": "2026-12-02",
+      "kind": "csv_parity",
+      "source_counts": [
+        21,
+        21
+      ],
+      "same_contract": 21,
+      "unchanged": 21,
+      "changed_same_contract": 0,
+      "changed_contracts": [],
+      "largest_mass_revision": 0,
+      "revision_projection_hash": "b34080b44b3036e69429ffe35c400c0abf58e17c94ab44c35c08785fddd3a64b",
+      "largest_mass_revision_keys": []
+    },
+    {
+      "a": "NHL_BETSHEET_2026-12-03.csv",
+      "b": "NHL_BETSHEET_2026-12-03.json",
+      "a_sha": "65a28956eb73c8b48b32670a0248a76e1554de273c4cf5c08a2fe76027a8c17a",
+      "b_sha": "f9450c1d84f427d41183469743919ad879da06f24c545c4cff8a8bd87439bd6e",
+      "date": "2026-12-03",
+      "kind": "csv_parity",
+      "source_counts": [
+        84,
+        84
+      ],
+      "same_contract": 84,
+      "unchanged": 84,
+      "changed_same_contract": 0,
+      "changed_contracts": [],
+      "largest_mass_revision": 0,
+      "revision_projection_hash": "5e6c7fcadda53171233615fe59dcde98d34e754fe03f9fb5bc5c0b314567e979",
+      "largest_mass_revision_keys": []
+    },
+    {
+      "a": "NHL_BETSHEET_2026-12-04.csv",
+      "b": "NHL_BETSHEET_2026-12-04.json",
+      "a_sha": "8c5a9bc5865b6247a2ec98f9cdfb465118f1e0bdf680b3f7730fe84f3f8f8cb4",
+      "b_sha": "fa234687e35cc1bf2d21c7853418e1eadaae406c81939eb0db302236e377a456",
+      "date": "2026-12-04",
+      "kind": "csv_parity",
+      "source_counts": [
+        28,
+        28
+      ],
+      "same_contract": 28,
+      "unchanged": 28,
+      "changed_same_contract": 0,
+      "changed_contracts": [],
+      "largest_mass_revision": 0,
+      "revision_projection_hash": "eb0aff742e6a97692d5b8b6e0bae813ee9fd5ec92124a1850aea9ef5323a1698",
+      "largest_mass_revision_keys": []
+    },
+    {
+      "a": "NHL_BETSHEET_2026-12-05_UPDATED_WITH_GS.csv",
+      "b": "NHL_BETSHEET_2026-12-05_UPDATED_WITH_GS.json",
+      "a_sha": "19f2f2ec09692007232156b516fb902064dfbe995c945efdb57649c8cbae6d00",
+      "b_sha": "075a4905c06eaa16ef0d12ff53a937f79849d9effff64a522f609f47724b11ab",
+      "date": "2026-12-05",
+      "kind": "csv_parity",
+      "source_counts": [
+        84,
+        84
+      ],
+      "same_contract": 84,
+      "unchanged": 84,
+      "changed_same_contract": 0,
+      "changed_contracts": [],
+      "largest_mass_revision": 0,
+      "revision_projection_hash": "dbdeabcb79a25d06205fd763d9a9e802c02c5599f90066f4d7d557058994b4d6",
+      "largest_mass_revision_keys": []
+    },
+    {
+      "a": "NHL_BETSHEET_2026-12-06.csv",
+      "b": "NHL_BETSHEET_2026-12-06.json",
+      "a_sha": "af895f6ece52a2f91345a78fc5ea4b9da739d02b83fac8f9a815b29d111bde05",
+      "b_sha": "7ffb85c5678a2948b681bc6742d730083e8b7ef67e5910997c9bcd9d2b34495a",
+      "date": "2026-12-06",
+      "kind": "csv_parity",
+      "source_counts": [
+        42,
+        42
+      ],
+      "same_contract": 42,
+      "unchanged": 42,
+      "changed_same_contract": 0,
+      "changed_contracts": [],
+      "largest_mass_revision": 0,
+      "revision_projection_hash": "84aabd9b5c481be742958a6e18f9043f771800b43176f51ed78e41e0ff4fb174",
+      "largest_mass_revision_keys": []
+    },
+    {
+      "a": "NHL_BETSHEET_2026-12-03.csv",
+      "b": "NHL_BETSHEET_2026-12-04.csv",
+      "a_sha": "65a28956eb73c8b48b32670a0248a76e1554de273c4cf5c08a2fe76027a8c17a",
+      "b_sha": "8c5a9bc5865b6247a2ec98f9cdfb465118f1e0bdf680b3f7730fe84f3f8f8cb4",
+      "date": "2026-12-04",
+      "kind": "prior_date_preview",
+      "source_counts": [
+        28,
+        28
+      ],
+      "same_contract": 28,
+      "unchanged": 2,
+      "changed_same_contract": 26,
+      "changed_contracts": [],
+      "largest_mass_revision": 0.054883007983953624,
+      "revision_projection_hash": "6bfec7dd01a9cb1c4f0b99db41a74c235525fc85ee03b7251a3b29b0d7c03fbb",
+      "largest_mass_revision_keys": [
+        {
+          "id": "2026020461",
+          "market": "PL",
+          "model": "Week 8 Structural",
+          "line": 1.5,
+          "delta": [
+            0.054883007983953624,
+            0,
+            -0.05488300798395357
+          ]
+        }
+      ]
+    },
+    {
+      "a": "NHL_BETSHEET_2026-12-05.csv",
+      "b": "NHL_BETSHEET_2026-12-05_UPDATED_WITH_GS.json",
+      "a_sha": "f3900563747aa5d77c315fa59022f051858f4532ec016fc07687ef4b1c1cbe86",
+      "b_sha": "075a4905c06eaa16ef0d12ff53a937f79849d9effff64a522f609f47724b11ab",
+      "date": "2026-12-05",
+      "kind": "early_vs_baseline",
+      "source_counts": [
+        84,
+        84
+      ],
+      "same_contract": 84,
+      "unchanged": 31,
+      "changed_same_contract": 53,
+      "changed_contracts": [],
+      "largest_mass_revision": 0.026086585261719808,
+      "revision_projection_hash": "078a664b241ce3cdf22f28aa54445933a3d13017579acd003fc6a955355828f5",
+      "largest_mass_revision_keys": [
+        {
+          "id": "2026020469",
+          "market": "OU",
+          "model": "Day-0 Champion",
+          "line": 5.5,
+          "delta": [
+            -0.026086585261719808,
+            0,
+            0.026086585261719808
+          ]
+        }
+      ]
+    },
+    {
+      "a": "NHL_BETSHEET_2026-12-06.csv",
+      "b": "NHL_BETSHEET_2026-12-06_UPDATED.csv",
+      "a_sha": "af895f6ece52a2f91345a78fc5ea4b9da739d02b83fac8f9a815b29d111bde05",
+      "b_sha": "4840482fe06e4645dfddf173cd7ccb993c49e4869cd52c667a258047606b07b1",
+      "date": "2026-12-06",
+      "kind": "baseline_vs_refresh",
+      "source_counts": [
+        42,
+        28
+      ],
+      "same_contract": 28,
+      "unchanged": 2,
+      "changed_same_contract": 26,
+      "changed_contracts": [],
+      "largest_mass_revision": 0.03289593705150701,
+      "revision_projection_hash": "91fc0545696df5af572bdfce1a6f230f9c4d36c8d9c0b2d95b01a6c821d322d5",
+      "largest_mass_revision_keys": [
+        {
+          "id": "2026020478",
+          "market": "OU",
+          "model": "Day-0 Champion",
+          "line": 6,
+          "delta": [
+            -0.03289593705150701,
+            0,
+            0.03289593705150701
+          ]
+        }
+      ]
+    }
+  ],
+  "same_day_earliest": {
+    "by_market": {
+      "ML": {
+        "games": 37,
+        "observed": {
+          "loss": 18,
+          "win": 19
+        },
+        "mean": [
+          [
+            0.2081093462747762,
+            0.6078885331725584
+          ],
+          [
+            0.2003041240483138,
+            0.5907622055605404
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            -0.007805222226462405,
+            -0.017126327612018044
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020446",
+            [
+              -0.008041842389424347,
+              -0.01764243264789389
+            ]
+          ],
+          [
+            "2026020445",
+            [
+              -0.008041831245002656,
+              -0.017642326294354027
+            ]
+          ],
+          [
+            "2026020447",
+            [
+              -0.008005853753714848,
+              -0.01756937802648817
+            ]
+          ],
+          [
+            "2026020455",
+            [
+              -0.0074647885956297955,
+              -0.016419572661112714
+            ]
+          ],
+          [
+            "2026020453",
+            [
+              -0.007049548520007887,
+              -0.015081957771371002
+            ]
+          ],
+          [
+            "2026020454",
+            [
+              -0.00761332601008638,
+              -0.01669735661962557
+            ]
+          ],
+          [
+            "2026020450",
+            [
+              -0.007427156070407143,
+              -0.016366951343720126
+            ]
+          ],
+          [
+            "2026020457",
+            [
+              -0.00911182486958631,
+              -0.02010884350659703
+            ]
+          ],
+          [
+            "2026020448",
+            [
+              -0.007454963131789755,
+              -0.0164061980022856
+            ]
+          ],
+          [
+            "2026020459",
+            [
+              -0.007446868209085078,
+              -0.016394989313195718
+            ]
+          ],
+          [
+            "2026020449",
+            [
+              -0.008041855757195682,
+              -0.01764259239908672
+            ]
+          ],
+          [
+            "2026020452",
+            [
+              -0.0070920930128768045,
+              -0.015731733267841386
+            ]
+          ],
+          [
+            "2026020451",
+            [
+              -0.0075726573598171865,
+              -0.01664676559649725
+            ]
+          ],
+          [
+            "2026020458",
+            [
+              -0.00759925812104173,
+              -0.016680438144023535
+            ]
+          ],
+          [
+            "2026020456",
+            [
+              -0.008005146041456218,
+              -0.017568085756093144
+            ]
+          ],
+          [
+            "2026020462",
+            [
+              -0.007501801934686997,
+              -0.01641251641175623
+            ]
+          ],
+          [
+            "2026020461",
+            [
+              -0.008385444259570773,
+              -0.018509418273215505
+            ]
+          ],
+          [
+            "2026020463",
+            [
+              -0.007697368224985013,
+              -0.016870914636290868
+            ]
+          ],
+          [
+            "2026020460",
+            [
+              -0.00877727119416935,
+              -0.019234635578635917
+            ]
+          ],
+          [
+            "2026020466",
+            [
+              -0.00804185575719571,
+              -0.01764259239908672
+            ]
+          ],
+          [
+            "2026020470",
+            [
+              -0.00744135630303025,
+              -0.0163872569045993
+            ]
+          ],
+          [
+            "2026020475",
+            [
+              -0.00713556402173135,
+              -0.015164061693512254
+            ]
+          ],
+          [
+            "2026020464",
+            [
+              -0.007563102651225173,
+              -0.01663409844250119
+            ]
+          ],
+          [
+            "2026020465",
+            [
+              -0.007592597365552706,
+              -0.016742321361916335
+            ]
+          ],
+          [
+            "2026020467",
+            [
+              -0.007446868209085078,
+              -0.016394989313195718
+            ]
+          ],
+          [
+            "2026020473",
+            [
+              -0.007709517909852914,
+              -0.016881034698871922
+            ]
+          ],
+          [
+            "2026020469",
+            [
+              -0.008005853753714848,
+              -0.01756937802648817
+            ]
+          ],
+          [
+            "2026020471",
+            [
+              -0.00838046364656736,
+              -0.018505211893183993
+            ]
+          ],
+          [
+            "2026020474",
+            [
+              -0.007593117254530268,
+              -0.01674285021841282
+            ]
+          ],
+          [
+            "2026020472",
+            [
+              -0.00756765224262726,
+              -0.01664016934227408
+            ]
+          ],
+          [
+            "2026020468",
+            [
+              -0.0074905026237320205,
+              -0.016453428806008308
+            ]
+          ],
+          [
+            "2026020481",
+            [
+              -0.008952151857347435,
+              -0.019612618782705815
+            ]
+          ],
+          [
+            "2026020479",
+            [
+              -0.007501801934686969,
+              -0.01641251641175645
+            ]
+          ],
+          [
+            "2026020477",
+            [
+              -0.007556982783955779,
+              -0.01662581722849299
+            ]
+          ],
+          [
+            "2026020478",
+            [
+              -0.00846754932535973,
+              -0.018493442235890334
+            ]
+          ],
+          [
+            "2026020476",
+            [
+              -0.008007328031613636,
+              -0.017571986897303105
+            ]
+          ],
+          [
+            "2026020480",
+            [
+              -0.008008058006767793,
+              -0.0175732407383854
+            ]
+          ]
+        ]
+      },
+      "PL": {
+        "games": 37,
+        "observed": {
+          "win": 22,
+          "loss": 15
+        },
+        "mean": [
+          [
+            0.2584746890396981,
+            0.7112392333441804
+          ],
+          [
+            0.25291330323466105,
+            0.6996377228587387
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            -0.005561385805037067,
+            -0.011601510485441668
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020446",
+            [
+              -0.005818493243917422,
+              -0.012150507822725531
+            ]
+          ],
+          [
+            "2026020445",
+            [
+              -0.005813723935481019,
+              -0.01214506471855048
+            ]
+          ],
+          [
+            "2026020447",
+            [
+              -0.005813723935481019,
+              -0.01214506471855048
+            ]
+          ],
+          [
+            "2026020455",
+            [
+              -0.004852009925345457,
+              -0.01009560338458182
+            ]
+          ],
+          [
+            "2026020453",
+            [
+              -0.004916353734943146,
+              -0.010323096753877437
+            ]
+          ],
+          [
+            "2026020454",
+            [
+              -0.007226345352474434,
+              -0.015076383331416587
+            ]
+          ],
+          [
+            "2026020450",
+            [
+              -0.0057371517738205036,
+              -0.011970871691105889
+            ]
+          ],
+          [
+            "2026020457",
+            [
+              -0.007051673224029553,
+              -0.014658003129641162
+            ]
+          ],
+          [
+            "2026020448",
+            [
+              -0.00527763171754736,
+              -0.010977817431208958
+            ]
+          ],
+          [
+            "2026020459",
+            [
+              -0.004831725443241591,
+              -0.010023724976893522
+            ]
+          ],
+          [
+            "2026020449",
+            [
+              -0.005818493243917422,
+              -0.012150507822725531
+            ]
+          ],
+          [
+            "2026020452",
+            [
+              -0.005374579780761168,
+              -0.01108437723945721
+            ]
+          ],
+          [
+            "2026020451",
+            [
+              -0.005251712796933428,
+              -0.010958141895400897
+            ]
+          ],
+          [
+            "2026020458",
+            [
+              -0.005260827174063343,
+              -0.010985572461449489
+            ]
+          ],
+          [
+            "2026020456",
+            [
+              -0.005515705567612494,
+              -0.011467527837221825
+            ]
+          ],
+          [
+            "2026020462",
+            [
+              -0.003941399971833792,
+              -0.008307916694149431
+            ]
+          ],
+          [
+            "2026020461",
+            [
+              -0.006585467398386058,
+              -0.013669378049649739
+            ]
+          ],
+          [
+            "2026020463",
+            [
+              -0.0052835144689366564,
+              -0.01104753077184406
+            ]
+          ],
+          [
+            "2026020460",
+            [
+              -0.006036782250853079,
+              -0.012585400752459952
+            ]
+          ],
+          [
+            "2026020466",
+            [
+              -0.005815264885675908,
+              -0.012146794568315467
+            ]
+          ],
+          [
+            "2026020470",
+            [
+              -0.006221520373269118,
+              -0.013019842592853714
+            ]
+          ],
+          [
+            "2026020475",
+            [
+              -0.004937917867420982,
+              -0.010355415918121724
+            ]
+          ],
+          [
+            "2026020464",
+            [
+              -0.005235234086252261,
+              -0.01090424836001136
+            ]
+          ],
+          [
+            "2026020465",
+            [
+              -0.005508236671760397,
+              -0.011429190780930298
+            ]
+          ],
+          [
+            "2026020467",
+            [
+              -0.006494641747835095,
+              -0.013631130938991265
+            ]
+          ],
+          [
+            "2026020473",
+            [
+              -0.0050340820522831176,
+              -0.01051900112841786
+            ]
+          ],
+          [
+            "2026020469",
+            [
+              -0.005514254689210435,
+              -0.011460552877224917
+            ]
+          ],
+          [
+            "2026020471",
+            [
+              -0.004934199281038776,
+              -0.01035623410046227
+            ]
+          ],
+          [
+            "2026020474",
+            [
+              -0.005511135784034477,
+              -0.011444812515583824
+            ]
+          ],
+          [
+            "2026020472",
+            [
+              -0.006013286011752106,
+              -0.012552912017223972
+            ]
+          ],
+          [
+            "2026020468",
+            [
+              -0.004862565014046694,
+              -0.010130895148809715
+            ]
+          ],
+          [
+            "2026020481",
+            [
+              -0.005274383414356654,
+              -0.01097377659872123
+            ]
+          ],
+          [
+            "2026020479",
+            [
+              -0.004729631757419639,
+              -0.009900790310743757
+            ]
+          ],
+          [
+            "2026020477",
+            [
+              -0.0058248779979857,
+              -0.012158228051435516
+            ]
+          ],
+          [
+            "2026020478",
+            [
+              -0.005806026682244503,
+              -0.01213681070983108
+            ]
+          ],
+          [
+            "2026020476",
+            [
+              -0.005820692093502278,
+              -0.012153108540104207
+            ]
+          ],
+          [
+            "2026020480",
+            [
+              -0.005826009436707191,
+              -0.012159651320651665
+            ]
+          ]
+        ]
+      },
+      "OU": {
+        "games": 37,
+        "observed": {
+          "loss": 17,
+          "win": 17,
+          "push": 3
+        },
+        "mean": [
+          [
+            0.24773759138276089,
+            0.8651164513746471,
+            0.06918181959061993,
+            0.2509055638435429,
+            0.6949881272158417
+          ],
+          [
+            0.24773962345703882,
+            0.8591200981795755,
+            0.06750824997875157,
+            0.2517114221554255,
+            0.6966252495841
+          ],
+          [
+            0.25227490540325176,
+            0.8668072001197671,
+            0.06755416251370573,
+            0.25575557371447205,
+            0.7048131171112201
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            0.0000020320742779300627,
+            -0.005996353195071635,
+            -0.0016735696118683613,
+            0.0008058583118826235,
+            0.0016371223682583036
+          ],
+          [
+            0.0045373140204908735,
+            0.0016907487451199854,
+            -0.0016276570769142018,
+            0.004850009870929151,
+            0.009824989895378389
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020446",
+            [
+              -0.0014442764612678793,
+              -0.009059469027316691
+            ],
+            [
+              0.0056940131610839495,
+              0.0038103262978965713
+            ]
+          ],
+          [
+            "2026020445",
+            [
+              -0.0006031454151738669,
+              -0.009331343034642114
+            ],
+            [
+              0.004979233156842233,
+              0.0010700151781735112
+            ]
+          ],
+          [
+            "2026020447",
+            [
+              0.000220810622839962,
+              -0.007116879348665228
+            ],
+            [
+              0.003724617233236971,
+              -0.0017125605810492939
+            ]
+          ],
+          [
+            "2026020455",
+            [
+              -0.0005249062193891652,
+              -0.009459003228532104
+            ],
+            [
+              0.00582022429301135,
+              0.002901492884702983
+            ]
+          ],
+          [
+            "2026020453",
+            [
+              -0.0005723940157353891,
+              -0.00931836211714998
+            ],
+            [
+              0.005467874547303964,
+              0.0021468625949911946
+            ]
+          ],
+          [
+            "2026020454",
+            [
+              0.0006788004296145178,
+              0.005853772040586902
+            ],
+            [
+              0.005291738760351106,
+              0.012370556628468421
+            ]
+          ],
+          [
+            "2026020450",
+            [
+              -0.0005853005717997017,
+              -0.009348517957180613
+            ],
+            [
+              0.004923642769422809,
+              0.0008918340605447161
+            ]
+          ],
+          [
+            "2026020457",
+            [
+              0.00025267553362087747,
+              -0.007102755776466352
+            ],
+            [
+              0.003765678905401554,
+              -0.0016721997330030325
+            ]
+          ],
+          [
+            "2026020448",
+            [
+              -0.001425691683502095,
+              -0.009021147884895275
+            ],
+            [
+              0.005794675816117423,
+              0.00401949590342443
+            ]
+          ],
+          [
+            "2026020459",
+            [
+              0.00022935383953612276,
+              -0.007156234539268835
+            ],
+            [
+              0.0045718033570855965,
+              0.00018316609207735812
+            ]
+          ],
+          [
+            "2026020449",
+            [
+              0.0006506722133632625,
+              -0.004852807557255812
+            ],
+            [
+              0.0057953294841035785,
+              0.004035399751996738
+            ]
+          ],
+          [
+            "2026020452",
+            [
+              -0.0008130469632613158,
+              -0.007823057378633647
+            ],
+            [
+              0.0034539320563964915,
+              -0.0007348181190636183
+            ]
+          ],
+          [
+            "2026020451",
+            [
+              0.0013907537163795614,
+              -0.003382117205747437
+            ],
+            [
+              0.0028768103782267074,
+              -0.0018694086949775368
+            ]
+          ],
+          [
+            "2026020458",
+            [
+              0.0013599823867770366,
+              -0.0034401399526767795
+            ],
+            [
+              0.003527232265152863,
+              -0.0005410463471940963
+            ]
+          ],
+          [
+            "2026020456",
+            [
+              -0.0014995977577706987,
+              -0.009179880465064238
+            ],
+            [
+              0.0062524850211253535,
+              0.004928102158253456
+            ]
+          ],
+          [
+            "2026020462",
+            [
+              0.0013046610902742173,
+              -0.003538580540924152
+            ],
+            [
+              0.002935949207960864,
+              -0.0017247396521593572
+            ]
+          ],
+          [
+            "2026020461",
+            [
+              -0.00045150343718622366,
+              -0.009040161119259982
+            ],
+            [
+              0.0053836284265041945,
+              0.0019065392082744381
+            ]
+          ],
+          [
+            "2026020463",
+            [
+              0.001286076312508433,
+              -0.0035700716371989127
+            ],
+            [
+              0.0026999203094109636,
+              -0.0021983227917274917
+            ]
+          ],
+          [
+            "2026020460",
+            [
+              -0.001530369087373168,
+              -0.00925129690434967
+            ],
+            [
+              0.006524255815393287,
+              0.0054710108729206786
+            ]
+          ],
+          [
+            "2026020466",
+            [
+              -0.0005519529156071956,
+              -0.00941090192175642
+            ],
+            [
+              0.005621379626514711,
+              0.0024661449224939735
+            ]
+          ],
+          [
+            "2026020470",
+            [
+              0.00028105471672984494,
+              -0.007048255783240198
+            ],
+            [
+              0.00414787049914489,
+              -0.0007944750014102775
+            ]
+          ],
+          [
+            "2026020475",
+            [
+              0.0002227204897500834,
+              -0.007101742524660226
+            ],
+            [
+              0.0041452439259247464,
+              -0.0006966270170097877
+            ]
+          ],
+          [
+            "2026020464",
+            [
+              0.000312011321739053,
+              -0.007062913108140445
+            ],
+            [
+              0.004223857935029662,
+              -0.000673076651307003
+            ]
+          ],
+          [
+            "2026020465",
+            [
+              0.0007253419941331551,
+              0.006368754121645281
+            ],
+            [
+              0.005284374675766174,
+              0.01245939815274455
+            ]
+          ],
+          [
+            "2026020467",
+            [
+              0.0013046610902742173,
+              -0.0035385805409243742
+            ],
+            [
+              0.002833068680170414,
+              -0.001932337706697207
+            ]
+          ],
+          [
+            "2026020473",
+            [
+              -0.0004714640301146933,
+              -0.008927803674764312
+            ],
+            [
+              0.004972417017357567,
+              0.0009800183177588462
+            ]
+          ],
+          [
+            "2026020469",
+            [
+              -0.0008038657350694922,
+              -0.0077989602291838045
+            ],
+            [
+              0.003699557450798141,
+              -0.00022138573442809228
+            ]
+          ],
+          [
+            "2026020471",
+            [
+              0.0013046610902742173,
+              -0.0035385805409243742
+            ],
+            [
+              0.001698285947239614,
+              -0.004244401382460072
+            ]
+          ],
+          [
+            "2026020474",
+            [
+              -0.001425691683502095,
+              -0.009021147884895275
+            ],
+            [
+              0.005478682154758163,
+              0.0033782121610129723
+            ]
+          ],
+          [
+            "2026020472",
+            [
+              -0.0014442764612678793,
+              -0.009059469027316691
+            ],
+            [
+              0.005906735941367286,
+              0.004241914494773402
+            ]
+          ],
+          [
+            "2026020468",
+            [
+              0.0014093384941453735,
+              -0.003345859077725555
+            ],
+            [
+              0.0030268047800637576,
+              -0.0015706780531129505
+            ]
+          ],
+          [
+            "2026020481",
+            [
+              0.0013599823867770922,
+              -0.0034401399526766685
+            ],
+            [
+              0.003254049726068936,
+              -0.0010925114038395911
+            ]
+          ],
+          [
+            "2026020479",
+            [
+              0.0006874949407590647,
+              0.005938068200859847
+            ],
+            [
+              0.005294035233480987,
+              0.012437254869107406
+            ]
+          ],
+          [
+            "2026020477",
+            [
+              0.0001896435148132647,
+              -0.0071414787234598265
+            ],
+            [
+              0.0038538026103604184,
+              -0.0014598896482200807
+            ]
+          ],
+          [
+            "2026020478",
+            [
+              -0.0005524616676621519,
+              -0.00946219772021184
+            ],
+            [
+              0.005733982230902435,
+              0.002731262114661903
+            ]
+          ],
+          [
+            "2026020476",
+            [
+              -0.0016085019966255165,
+              -0.009448815982646686
+            ],
+            [
+              0.006763977440212815,
+              0.005947454750928283
+            ]
+          ],
+          [
+            "2026020480",
+            [
+              0.0012129366662816943,
+              -0.0036869902129894605
+            ],
+            [
+              0.0024594479188686513,
+              -0.0026802793281063275
+            ]
+          ]
+        ]
+      }
+    },
+    "ou_by_line": {
+      "6": {
+        "games": 18,
+        "observed": {
+          "loss": 8,
+          "win": 7,
+          "push": 3
+        },
+        "mean": [
+          [
+            0.2454611134862451,
+            1.046834746901886,
+            0.14220707360294096,
+            0.25218655548471447,
+            0.6975542045807083
+          ],
+          [
+            0.24656274197279282,
+            1.036705591112847,
+            0.13876695828965602,
+            0.25533010939228673,
+            0.7039010328830906
+          ],
+          [
+            0.23893092183712314,
+            1.0183210176873265,
+            0.1388613340559507,
+            0.24415163996266342,
+            0.6814371930481313
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            0.0011016284865477122,
+            -0.010129155789038835,
+            -0.003440115313284947,
+            0.0031435539075722607,
+            0.0063468283023823124
+          ],
+          [
+            -0.006530191649121969,
+            -0.028513729214559413,
+            -0.003345739546990273,
+            -0.008034915522051045,
+            -0.01611701153257694
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020445",
+            [
+              -0.00011524170215787555,
+              -0.017434593248950803
+            ],
+            [
+              -0.006245392635060937,
+              -0.031604957824544755
+            ]
+          ],
+          [
+            "2026020447",
+            [
+              0.0016296063783421133,
+              -0.012745140737470573
+            ],
+            [
+              -0.008902226355636728,
+              -0.03749747119701663
+            ]
+          ],
+          [
+            "2026020455",
+            [
+              0.00005044130068032615,
+              -0.017704932483070923
+            ],
+            [
+              -0.004464470229055745,
+              -0.027726534446012252
+            ]
+          ],
+          [
+            "2026020453",
+            [
+              -0.00005012109158214484,
+              -0.017407104247203042
+            ],
+            [
+              -0.0052106226317300275,
+              -0.029324575059519464
+            ]
+          ],
+          [
+            "2026020454",
+            [
+              0.002599467145629364,
+              0.014722121028004631
+            ],
+            [
+              -0.005583616062924485,
+              -0.007674399459215109
+            ]
+          ],
+          [
+            "2026020450",
+            [
+              -0.00007745262207137227,
+              -0.01747096367315004
+            ],
+            [
+              -0.006363113455478575,
+              -0.0319822825442293
+            ]
+          ],
+          [
+            "2026020457",
+            [
+              0.0016970850129369164,
+              -0.01271523199634328
+            ],
+            [
+              -0.00881527222634712,
+              -0.037412001165859854
+            ]
+          ],
+          [
+            "2026020459",
+            [
+              0.0016476978960515698,
+              -0.012828481141101689
+            ],
+            [
+              -0.007108185152192692,
+              -0.03348299118333675
+            ]
+          ],
+          [
+            "2026020461",
+            [
+              0.00020588248652178565,
+              -0.01681797272225949
+            ],
+            [
+              -0.005389026181659123,
+              -0.02983349517256695
+            ]
+          ],
+          [
+            "2026020466",
+            [
+              -0.00000683405601673015,
+              -0.017603070892252104
+            ],
+            [
+              -0.0048855530522250445,
+              -0.028648447777748887
+            ]
+          ],
+          [
+            "2026020470",
+            [
+              0.001757182106579519,
+              -0.012599820245982052
+            ],
+            [
+              -0.008005925321949381,
+              -0.0355532899695461
+            ]
+          ],
+          [
+            "2026020475",
+            [
+              0.0016336508023870044,
+              -0.012713086286636255
+            ],
+            [
+              -0.008011487477003892,
+              -0.035346082473168394
+            ]
+          ],
+          [
+            "2026020464",
+            [
+              0.0018227372701282163,
+              -0.012630859286947294
+            ],
+            [
+              -0.007845010751840492,
+              -0.03529621111050396
+            ]
+          ],
+          [
+            "2026020465",
+            [
+              0.002698025752845168,
+              0.01581267131730446
+            ],
+            [
+              -0.005599210594986637,
+              -0.007486264466630366
+            ]
+          ],
+          [
+            "2026020473",
+            [
+              0.0001636129956144594,
+              -0.01658003931038632
+            ],
+            [
+              -0.006259826812793273,
+              -0.03179553941130586
+            ]
+          ],
+          [
+            "2026020479",
+            [
+              0.002617879051582478,
+              0.014900630543876803
+            ],
+            [
+              -0.005578752943355331,
+              -0.0075331561260971736
+            ]
+          ],
+          [
+            "2026020477",
+            [
+              0.0015636054436971858,
+              -0.01279723353115303
+            ],
+            [
+              -0.008628657321728267,
+              -0.03696240333926104
+            ]
+          ],
+          [
+            "2026020478",
+            [
+              -0.000007911413309552584,
+              -0.01771169728898081
+            ],
+            [
+              -0.004647100478227639,
+              -0.028087023135511036
+            ]
+          ]
+        ]
+      },
+      "5.5": {
+        "games": 3,
+        "observed": {
+          "win": 1,
+          "loss": 2
+        },
+        "mean": [
+          [
+            0.27362825075276326,
+            0.7406126094304034,
+            0,
+            0.27362825075276326,
+            0.7406126094304034
+          ],
+          [
+            0.28529832332065713,
+            0.7644454431936306,
+            0,
+            0.28529832332065713,
+            0.7644454431936306
+          ],
+          [
+            0.2861230416153457,
+            0.7662199622177829,
+            0,
+            0.2861230416153457,
+            0.7662199622177829
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            0.011670072567893874,
+            0.0238328337632272,
+            0,
+            0.011670072567893874,
+            0.0238328337632272
+          ],
+          [
+            0.012494790862582428,
+            0.025607352787379467,
+            0,
+            0.012494790862582428,
+            0.025607352787379467
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020449",
+            [
+              0.02917961531823765,
+              0.05933124872306317
+            ],
+            [
+              0.03911780762865802,
+              0.07976937293229303
+            ]
+          ],
+          [
+            "2026020452",
+            [
+              0.0028326701389949638,
+              0.005866751938261805
+            ],
+            [
+              -0.0030273460700701027,
+              -0.006094548746793604
+            ]
+          ],
+          [
+            "2026020469",
+            [
+              0.0029979322464488978,
+              0.006300500628356964
+            ],
+            [
+              0.001393911029159256,
+              0.00314723417663898
+            ]
+          ]
+        ]
+      },
+      "6.5": {
+        "games": 16,
+        "observed": {
+          "loss": 7,
+          "win": 9
+        },
+        "mean": [
+          [
+            0.24544413038446583,
+            0.6840278392710488,
+            0,
+            0.24544413038446583,
+            0.6840278392710488
+          ],
+          [
+            0.24202135890238716,
+            0.6770879164395093,
+            0,
+            0.24202135890238716,
+            0.6770879164395093
+          ],
+          [
+            0.2609403613753789,
+            0.7152142624628852,
+            0,
+            0.2609403613753789,
+            0.7152142624628852
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            -0.0034227714820786737,
+            -0.006939922831539547,
+            0,
+            -0.0034227714820786737,
+            -0.006939922831539547
+          ],
+          [
+            0.015496230990913074,
+            0.0311864231918364,
+            0,
+            0.015496230990913074,
+            0.0311864231918364
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020446",
+            [
+              -0.00712223220447894,
+              -0.01435430547135863
+            ],
+            [
+              0.0190029033930314,
+              0.038239787614948506
+            ]
+          ],
+          [
+            "2026020448",
+            [
+              -0.007077628737841096,
+              -0.014262334729547077
+            ],
+            [
+              0.019244493765111642,
+              0.03874179466821459
+            ]
+          ],
+          [
+            "2026020451",
+            [
+              -0.00031815977812515994,
+              -0.0007286610995922427
+            ],
+            [
+              0.012241616714173925,
+              0.024608423632050402
+            ]
+          ],
+          [
+            "2026020458",
+            [
+              -0.00039201096917113043,
+              -0.000867915692222776
+            ],
+            [
+              0.013802629242796599,
+              0.027796493266730504
+            ]
+          ],
+          [
+            "2026020456",
+            [
+              -0.007255003316085695,
+              -0.014643292921952433
+            ],
+            [
+              0.020343235857130743,
+              0.04092244967980474
+            ]
+          ],
+          [
+            "2026020462",
+            [
+              -0.0005247820807778858,
+              -0.0011041731040168923
+            ],
+            [
+              0.012383549905536001,
+              0.024955629334813323
+            ]
+          ],
+          [
+            "2026020463",
+            [
+              -0.0005693855474157294,
+              -0.0011797517350763398
+            ],
+            [
+              0.011817080549016284,
+              0.02381902979985029
+            ]
+          ],
+          [
+            "2026020460",
+            [
+              -0.007328854507131666,
+              -0.014814692376237781
+            ],
+            [
+              0.020995485763373928,
+              0.042225430595006164
+            ]
+          ],
+          [
+            "2026020467",
+            [
+              -0.0005247820807778858,
+              -0.0011041731040170033
+            ],
+            [
+              0.012136636638838932,
+              0.02445739400392266
+            ]
+          ],
+          [
+            "2026020471",
+            [
+              -0.0005247820807778858,
+              -0.0011041731040170033
+            ],
+            [
+              0.009413158079805056,
+              0.018908441182091895
+            ]
+          ],
+          [
+            "2026020474",
+            [
+              -0.007077628737841096,
+              -0.014262334729547077
+            ],
+            [
+              0.018486108977849552,
+              0.037202713686427025
+            ]
+          ],
+          [
+            "2026020472",
+            [
+              -0.00712223220447894,
+              -0.01435430547135863
+            ],
+            [
+              0.019513438065711486,
+              0.03927559928745217
+            ]
+          ],
+          [
+            "2026020468",
+            [
+              -0.0002735563114873163,
+              -0.0006416415923403695
+            ],
+            [
+              0.012601603278582896,
+              0.02532537717252492
+            ]
+          ],
+          [
+            "2026020481",
+            [
+              -0.00039201096917113043,
+              -0.000867915692222776
+            ],
+            [
+              0.013146991148995285,
+              0.02647297713078056
+            ]
+          ],
+          [
+            "2026020476",
+            [
+              -0.007516373489337286,
+              -0.015288738164151106
+            ],
+            [
+              0.02157081766294064,
+              0.04336889590222359
+            ]
+          ],
+          [
+            "2026020480",
+            [
+              -0.0007449206983600742,
+              -0.001460356316973499
+            ],
+            [
+              0.01123994681171464,
+              0.022662334112540816
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "reference_80_subset": {
+    "by_market": {
+      "ML": {
+        "games": 37,
+        "observed": {
+          "loss": 18,
+          "win": 19
+        },
+        "mean": [
+          [
+            0.20813846152765567,
+            0.6080094199807068
+          ],
+          [
+            0.20033093200936608,
+            0.5908756037391225
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            -0.007807529518289585,
+            -0.017133816241584277
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020446",
+            [
+              -0.0080442137726911,
+              -0.017650129294947692
+            ]
+          ],
+          [
+            "2026020445",
+            [
+              -0.008044202628269409,
+              -0.017650022941407828
+            ]
+          ],
+          [
+            "2026020447",
+            [
+              -0.008008225136981573,
+              -0.01757707467354208
+            ]
+          ],
+          [
+            "2026020455",
+            [
+              -0.007467159978896548,
+              -0.016427269308166625
+            ]
+          ],
+          [
+            "2026020453",
+            [
+              -0.007051919903274584,
+              -0.015089654418425025
+            ]
+          ],
+          [
+            "2026020454",
+            [
+              -0.0076156973933531324,
+              -0.01670505326667948
+            ]
+          ],
+          [
+            "2026020450",
+            [
+              -0.007429527453673951,
+              -0.016374647990773927
+            ]
+          ],
+          [
+            "2026020457",
+            [
+              -0.009114196252853007,
+              -0.02011654015365094
+            ]
+          ],
+          [
+            "2026020448",
+            [
+              -0.00745733451505648,
+              -0.01641389464933951
+            ]
+          ],
+          [
+            "2026020459",
+            [
+              -0.007449239592351803,
+              -0.01640268596024952
+            ]
+          ],
+          [
+            "2026020449",
+            [
+              -0.008044227140462434,
+              -0.01765028904614052
+            ]
+          ],
+          [
+            "2026020452",
+            [
+              -0.007094464396143585,
+              -0.01573942991489541
+            ]
+          ],
+          [
+            "2026020451",
+            [
+              -0.007575028743083967,
+              -0.01665446224355105
+            ]
+          ],
+          [
+            "2026020458",
+            [
+              -0.0076016295043084825,
+              -0.016688134791077447
+            ]
+          ],
+          [
+            "2026020456",
+            [
+              -0.00800751742472297,
+              -0.017575782403147167
+            ]
+          ],
+          [
+            "2026020462",
+            [
+              -0.007504173317953777,
+              -0.01642021305881014
+            ]
+          ],
+          [
+            "2026020461",
+            [
+              -0.008387815642837554,
+              -0.018517114920269306
+            ]
+          ],
+          [
+            "2026020463",
+            [
+              -0.0076997396082517655,
+              -0.01687861128334478
+            ]
+          ],
+          [
+            "2026020460",
+            [
+              -0.008779642577436103,
+              -0.019242332225689607
+            ]
+          ],
+          [
+            "2026020466",
+            [
+              -0.008044233938978962,
+              -0.017650395691996112
+            ]
+          ],
+          [
+            "2026020470",
+            [
+              -0.00745733451505648,
+              -0.016413894649339622
+            ]
+          ],
+          [
+            "2026020475",
+            [
+              -0.0071498091936302854,
+              -0.01518120102665188
+            ]
+          ],
+          [
+            "2026020464",
+            [
+              -0.007570023625894012,
+              -0.016647865989327992
+            ]
+          ],
+          [
+            "2026020465",
+            [
+              -0.007594968748819486,
+              -0.016750018008970247
+            ]
+          ],
+          [
+            "2026020467",
+            [
+              -0.007429527453673951,
+              -0.016374647990773927
+            ]
+          ],
+          [
+            "2026020473",
+            [
+              -0.007703215237398142,
+              -0.016881575047555164
+            ]
+          ],
+          [
+            "2026020469",
+            [
+              -0.008009367844275528,
+              -0.01757910604055868
+            ]
+          ],
+          [
+            "2026020471",
+            [
+              -0.008387815642837526,
+              -0.018517114920269417
+            ]
+          ],
+          [
+            "2026020474",
+            [
+              -0.007595488637797049,
+              -0.016750546865466842
+            ]
+          ],
+          [
+            "2026020472",
+            [
+              -0.0075654740344919535,
+              -0.0166417950895551
+            ]
+          ],
+          [
+            "2026020468",
+            [
+              -0.007487278081926146,
+              -0.016453894897179078
+            ]
+          ],
+          [
+            "2026020481",
+            [
+              -0.008954523240614243,
+              -0.01962031542975995
+            ]
+          ],
+          [
+            "2026020479",
+            [
+              -0.007504173317953777,
+              -0.016420213058810362
+            ]
+          ],
+          [
+            "2026020477",
+            [
+              -0.0075593541672225595,
+              -0.016633513875547012
+            ]
+          ],
+          [
+            "2026020478",
+            [
+              -0.008469920708626538,
+              -0.018501138882944357
+            ]
+          ],
+          [
+            "2026020476",
+            [
+              -0.008009699414880417,
+              -0.01757968354435724
+            ]
+          ],
+          [
+            "2026020480",
+            [
+              -0.008010429390034601,
+              -0.01758093738543942
+            ]
+          ]
+        ]
+      },
+      "PL": {
+        "games": 37,
+        "observed": {
+          "win": 22,
+          "loss": 15
+        },
+        "mean": [
+          [
+            0.25837044404225623,
+            0.7109412672490593
+          ],
+          [
+            0.25248040450100995,
+            0.6986846141529596
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            -0.005890039541246284,
+            -0.01225665309609969
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020446",
+            [
+              -0.006156276250576964,
+              -0.012823848839235041
+            ]
+          ],
+          [
+            "2026020445",
+            [
+              -0.0061515069421405055,
+              -0.012818405735060101
+            ]
+          ],
+          [
+            "2026020447",
+            [
+              -0.0061515069421405055,
+              -0.012818405735060101
+            ]
+          ],
+          [
+            "2026020455",
+            [
+              -0.005189792932004972,
+              -0.01076894440109133
+            ]
+          ],
+          [
+            "2026020453",
+            [
+              -0.0052541367416026885,
+              -0.010996437770387057
+            ]
+          ],
+          [
+            "2026020454",
+            [
+              -0.007564128359133948,
+              -0.01574972434792621
+            ]
+          ],
+          [
+            "2026020450",
+            [
+              -0.006074934780480018,
+              -0.012644212707615288
+            ]
+          ],
+          [
+            "2026020457",
+            [
+              -0.00738945623068904,
+              -0.015331344146150672
+            ]
+          ],
+          [
+            "2026020448",
+            [
+              -0.005615414724206791,
+              -0.01165115844771858
+            ]
+          ],
+          [
+            "2026020459",
+            [
+              -0.00516950844990105,
+              -0.010697065993403143
+            ]
+          ],
+          [
+            "2026020449",
+            [
+              -0.006156276250576964,
+              -0.012823848839235041
+            ]
+          ],
+          [
+            "2026020452",
+            [
+              -0.005712362787420711,
+              -0.01175771825596672
+            ]
+          ],
+          [
+            "2026020451",
+            [
+              -0.005589495803592914,
+              -0.011631482911910407
+            ]
+          ],
+          [
+            "2026020458",
+            [
+              -0.005598610180722774,
+              -0.011658913477958999
+            ]
+          ],
+          [
+            "2026020456",
+            [
+              -0.005853488574271953,
+              -0.012140868853731335
+            ]
+          ],
+          [
+            "2026020462",
+            [
+              -0.004279182978493279,
+              -0.00898125771065894
+            ]
+          ],
+          [
+            "2026020461",
+            [
+              -0.0069232504050456,
+              -0.01434271906615936
+            ]
+          ],
+          [
+            "2026020463",
+            [
+              -0.005621297475596143,
+              -0.011720871788353682
+            ]
+          ],
+          [
+            "2026020460",
+            [
+              -0.00637456525751251,
+              -0.013258741768969462
+            ]
+          ],
+          [
+            "2026020466",
+            [
+              -0.006154636930835344,
+              -0.012821947972219583
+            ]
+          ],
+          [
+            "2026020470",
+            [
+              -0.006565137604424454,
+              -0.013700378864739848
+            ]
+          ],
+          [
+            "2026020475",
+            [
+              -0.005285290227613204,
+              -0.01104481640523125
+            ]
+          ],
+          [
+            "2026020464",
+            [
+              -0.005575113941621773,
+              -0.011584778829152098
+            ]
+          ],
+          [
+            "2026020465",
+            [
+              -0.0058460196784199114,
+              -0.012102531797439808
+            ]
+          ],
+          [
+            "2026020467",
+            [
+              -0.006840696759041864,
+              -0.014338524776179695
+            ]
+          ],
+          [
+            "2026020473",
+            [
+              -0.005015005008293383,
+              -0.010454217290838286
+            ]
+          ],
+          [
+            "2026020469",
+            [
+              -0.005856524458859813,
+              -0.012154804728374824
+            ]
+          ],
+          [
+            "2026020471",
+            [
+              -0.005261287947622206,
+              -0.011009883682798427
+            ]
+          ],
+          [
+            "2026020474",
+            [
+              -0.0058489187906939355,
+              -0.012118153532093445
+            ]
+          ],
+          [
+            "2026020472",
+            [
+              -0.006348972169701483,
+              -0.013223508084165059
+            ]
+          ],
+          [
+            "2026020468",
+            [
+              -0.005200348020706125,
+              -0.010804236165319336
+            ]
+          ],
+          [
+            "2026020481",
+            [
+              -0.00561216642101614,
+              -0.01164711761523074
+            ]
+          ],
+          [
+            "2026020479",
+            [
+              -0.00506741476407907,
+              -0.010574131327253378
+            ]
+          ],
+          [
+            "2026020477",
+            [
+              -0.006162661004645187,
+              -0.012831569067945026
+            ]
+          ],
+          [
+            "2026020478",
+            [
+              -0.006143809688903934,
+              -0.012810151726340702
+            ]
+          ],
+          [
+            "2026020476",
+            [
+              -0.006158475100161764,
+              -0.012826449556613717
+            ]
+          ],
+          [
+            "2026020480",
+            [
+              -0.006163792443366678,
+              -0.012832992337161286
+            ]
+          ]
+        ]
+      },
+      "OU": {
+        "games": 37,
+        "observed": {
+          "loss": 17,
+          "win": 17,
+          "push": 3
+        },
+        "mean": [
+          [
+            0.24747664638690448,
+            0.8646193866661578,
+            0.06918181959061993,
+            0.25063758783289236,
+            0.6944472038566033
+          ],
+          [
+            0.24740737356729967,
+            0.8584991595923744,
+            0.06750824997875157,
+            0.25137890939971347,
+            0.6959495222980284
+          ],
+          [
+            0.2522075049052258,
+            0.8666714429461201,
+            0.06755226326233274,
+            0.25568707295263193,
+            0.7046730304758432
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            -0.0000692728196048098,
+            -0.006120227073783346,
+            -0.0016735696118683613,
+            0.0007413215668211071,
+            0.0015023184414251212
+          ],
+          [
+            0.004730858518321335,
+            0.0020520562799623,
+            -0.0016295563282871933,
+            0.005049485119739572,
+            0.010225826619239875
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020446",
+            [
+              -0.0015175620466472972,
+              -0.009186783847103586
+            ],
+            [
+              0.005892933894965313,
+              0.004181670153151407
+            ]
+          ],
+          [
+            "2026020445",
+            [
+              -0.000676431000553368,
+              -0.009458657854429009
+            ],
+            [
+              0.005178153890723569,
+              0.0014413590334283466
+            ]
+          ],
+          [
+            "2026020447",
+            [
+              0.00014752503746051637,
+              -0.007244194168452234
+            ],
+            [
+              0.003923537967118307,
+              -0.0013412167257944585
+            ]
+          ],
+          [
+            "2026020455",
+            [
+              -0.0005981918047685553,
+              -0.009586318048318998
+            ],
+            [
+              0.006019145026892686,
+              0.0032728367399577074
+            ]
+          ],
+          [
+            "2026020453",
+            [
+              -0.0006456796011148347,
+              -0.009445676936936875
+            ],
+            [
+              0.005666795281185327,
+              0.002518206450245808
+            ]
+          ],
+          [
+            "2026020454",
+            [
+              0.0006055148442350999,
+              0.0057264572208000075
+            ],
+            [
+              0.005490659494232442,
+              0.012741900483723145
+            ]
+          ],
+          [
+            "2026020450",
+            [
+              -0.0006585861571791751,
+              -0.009475832776967508
+            ],
+            [
+              0.005122563503304145,
+              0.0012631779157995515
+            ]
+          ],
+          [
+            "2026020457",
+            [
+              0.00017938994824143184,
+              -0.007230070596253357
+            ],
+            [
+              0.00396459963928289,
+              -0.0013008558777483081
+            ]
+          ],
+          [
+            "2026020448",
+            [
+              -0.0014989772688815406,
+              -0.00914846270468217
+            ],
+            [
+              0.005993596549998703,
+              0.004390839758678933
+            ]
+          ],
+          [
+            "2026020459",
+            [
+              0.00015606825415667713,
+              -0.007283549359055841
+            ],
+            [
+              0.004770724090966877,
+              0.0005545099473319715
+            ]
+          ],
+          [
+            "2026020449",
+            [
+              0.0005773866279837614,
+              -0.004980122377042817
+            ],
+            [
+              0.005994250217984914,
+              0.004406743607251462
+            ]
+          ],
+          [
+            "2026020452",
+            [
+              -0.0008863325486407614,
+              -0.007950372198420541
+            ],
+            [
+              0.0036528527902778274,
+              -0.0003634742638087829
+            ]
+          ],
+          [
+            "2026020451",
+            [
+              0.0013174681310001435,
+              -0.0035094320255344424
+            ],
+            [
+              0.0030757311121080155,
+              -0.0014980648397227014
+            ]
+          ],
+          [
+            "2026020458",
+            [
+              0.0012866968013976188,
+              -0.003567454772463674
+            ],
+            [
+              0.0037261529990341713,
+              -0.00016970249193948295
+            ]
+          ],
+          [
+            "2026020456",
+            [
+              -0.0015728833431501443,
+              -0.009307195284851133
+            ],
+            [
+              0.0064514057550066894,
+              0.00529944601350818
+            ]
+          ],
+          [
+            "2026020462",
+            [
+              0.0012313755048947994,
+              -0.0036658953607111577
+            ],
+            [
+              0.0031348699418422,
+              -0.0013533957969047439
+            ]
+          ],
+          [
+            "2026020461",
+            [
+              -0.0005247890225657248,
+              -0.009167475939046987
+            ],
+            [
+              0.00558254916038553,
+              0.0022778830635290515
+            ]
+          ],
+          [
+            "2026020463",
+            [
+              0.0012127907271290428,
+              -0.0036973864569858073
+            ],
+            [
+              0.0028988410432923273,
+              -0.0018269789364726563
+            ]
+          ],
+          [
+            "2026020460",
+            [
+              -0.001603654672752669,
+              -0.009378611724136454
+            ],
+            [
+              0.006723176549274623,
+              0.005842354728175625
+            ]
+          ],
+          [
+            "2026020466",
+            [
+              -0.0006252385009866968,
+              -0.009538216741543426
+            ],
+            [
+              0.005820300360396047,
+              0.002837488777748587
+            ]
+          ],
+          [
+            "2026020470",
+            [
+              0.00020776913135042707,
+              -0.007175570603027093
+            ],
+            [
+              0.004346791233026254,
+              -0.00042313114615566416
+            ]
+          ],
+          [
+            "2026020475",
+            [
+              0.0001587978077887131,
+              -0.007221246128639058
+            ],
+            [
+              0.004408347671264218,
+              -0.00018725933276697582
+            ]
+          ],
+          [
+            "2026020464",
+            [
+              0.00023872573635955185,
+              -0.007190227927927451
+            ],
+            [
+              0.004422778668910998,
+              -0.0003017327960523897
+            ]
+          ],
+          [
+            "2026020465",
+            [
+              0.0006600039949988257,
+              0.006241439301858387
+            ],
+            [
+              0.005477814166692407,
+              0.01284048872841681
+            ]
+          ],
+          [
+            "2026020467",
+            [
+              0.0012313755048947994,
+              -0.0036658953607113798
+            ],
+            [
+              0.00303198941405175,
+              -0.0015609938514425936
+            ]
+          ],
+          [
+            "2026020473",
+            [
+              -0.0005447496154941944,
+              -0.009055118494551317
+            ],
+            [
+              0.0051713377512389025,
+              0.0013513621730134595
+            ]
+          ],
+          [
+            "2026020469",
+            [
+              -0.0008396166278226702,
+              -0.007834631134946979
+            ],
+            [
+              0.003361727678637766,
+              -0.0009204704170665545
+            ]
+          ],
+          [
+            "2026020471",
+            [
+              0.0012621468344972964,
+              -0.0036120370526185885
+            ],
+            [
+              0.002089993008092955,
+              -0.0034935714235057036
+            ]
+          ],
+          [
+            "2026020474",
+            [
+              -0.0014989772688815406,
+              -0.00914846270468217
+            ],
+            [
+              0.005677602888639499,
+              0.0037495560162675856
+            ]
+          ],
+          [
+            "2026020472",
+            [
+              -0.0015298929731599464,
+              -0.009212782465241043
+            ],
+            [
+              0.006191998351933792,
+              0.004785086379561099
+            ]
+          ],
+          [
+            "2026020468",
+            [
+              0.0013360529087659,
+              -0.0034731738975125603
+            ],
+            [
+              0.0032257255139451213,
+              -0.0011993341978583372
+            ]
+          ],
+          [
+            "2026020481",
+            [
+              0.0012866968013976188,
+              -0.003567454772463563
+            ],
+            [
+              0.0034529704599502997,
+              -0.0007211675485850888
+            ]
+          ],
+          [
+            "2026020479",
+            [
+              0.0006142093553795636,
+              0.005810753381073064
+            ],
+            [
+              0.005492955967362323,
+              0.01280859872436213
+            ]
+          ],
+          [
+            "2026020477",
+            [
+              0.00011635792943376355,
+              -0.007268793543246721
+            ],
+            [
+              0.004052723344241754,
+              -0.0010885457929654674
+            ]
+          ],
+          [
+            "2026020478",
+            [
+              -0.000625747253041653,
+              -0.009589512539998735
+            ],
+            [
+              0.005932902964783715,
+              0.0031026059699166275
+            ]
+          ],
+          [
+            "2026020476",
+            [
+              -0.00168178758200499,
+              -0.009576130802433691
+            ],
+            [
+              0.006962898174094151,
+              0.006318798606182896
+            ]
+          ],
+          [
+            "2026020480",
+            [
+              0.0011396510809021931,
+              -0.003814305032776466
+            ],
+            [
+              0.0026583686527499872,
+              -0.002308935472851714
+            ]
+          ]
+        ]
+      }
+    },
+    "ou_by_line": {
+      "6": {
+        "games": 18,
+        "observed": {
+          "loss": 8,
+          "win": 7,
+          "push": 3
+        },
+        "mean": [
+          [
+            0.24564625485778213,
+            1.0472705701532392,
+            0.14220707360294096,
+            0.25244497716286346,
+            0.6980771924823321
+          ],
+          [
+            0.24671326236500338,
+            1.037125791932584,
+            0.13876695828965602,
+            0.2555765880113486,
+            0.7044052738667753
+          ],
+          [
+            0.23899865967165393,
+            1.0184612998398683,
+            0.13885743003923953,
+            0.24424391153239344,
+            0.6816228696193235
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            0.001067007507221246,
+            -0.010144778220655182,
+            -0.003440115313284947,
+            0.0031316108484851224,
+            0.006328081384443185
+          ],
+          [
+            -0.006647595186128202,
+            -0.028809270313370883,
+            -0.003349643563701432,
+            -0.008201065630470017,
+            -0.01645432286300863
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020445",
+            [
+              -0.00015189920968006199,
+              -0.017451134647132882
+            ],
+            [
+              -0.006369702262479321,
+              -0.03191788369387427
+            ]
+          ],
+          [
+            "2026020447",
+            [
+              0.0015929488708199269,
+              -0.01276168213565243
+            ],
+            [
+              -0.00902653598305514,
+              -0.03781039706634637
+            ]
+          ],
+          [
+            "2026020455",
+            [
+              0.000013783793158167468,
+              -0.01772147388125256
+            ],
+            [
+              -0.004588779856474129,
+              -0.028039460315341547
+            ]
+          ],
+          [
+            "2026020453",
+            [
+              -0.00008677859910430352,
+              -0.0174236456453849
+            ],
+            [
+              -0.005334932259148412,
+              -0.029637500928849203
+            ]
+          ],
+          [
+            "2026020454",
+            [
+              0.002562809638107233,
+              0.014705579629822552
+            ],
+            [
+              -0.005707925690342841,
+              -0.007987325328544848
+            ]
+          ],
+          [
+            "2026020450",
+            [
+              -0.0001141101295935587,
+              -0.017487505071331677
+            ],
+            [
+              -0.0064874230828969315,
+              -0.032295208413558596
+            ]
+          ],
+          [
+            "2026020457",
+            [
+              0.0016604275054147577,
+              -0.012731773394525137
+            ],
+            [
+              -0.008939581853765505,
+              -0.03772492703518937
+            ]
+          ],
+          [
+            "2026020459",
+            [
+              0.0016110403885293834,
+              -0.012845022539283546
+            ],
+            [
+              -0.007232494779611021,
+              -0.03379591705266649
+            ]
+          ],
+          [
+            "2026020461",
+            [
+              0.00016922497899962696,
+              -0.016834514120441346
+            ],
+            [
+              -0.0055133358090775075,
+              -0.030146421041896465
+            ]
+          ],
+          [
+            "2026020466",
+            [
+              -0.00004349156353888883,
+              -0.01761961229043396
+            ],
+            [
+              -0.005009862679643373,
+              -0.028961373647078403
+            ]
+          ],
+          [
+            "2026020470",
+            [
+              0.0017205245990573603,
+              -0.01261636164416391
+            ],
+            [
+              -0.00813023494936771,
+              -0.03586621583887584
+            ]
+          ],
+          [
+            "2026020475",
+            [
+              0.001616820619750159,
+              -0.012713086286636255
+            ],
+            [
+              -0.007999880138981369,
+              -0.035366722586994026
+            ]
+          ],
+          [
+            "2026020464",
+            [
+              0.0017860797626060576,
+              -0.012647400685129151
+            ],
+            [
+              -0.00796932037925882,
+              -0.03560913697983348
+            ]
+          ],
+          [
+            "2026020465",
+            [
+              0.0026781984279598547,
+              0.01579612991912238
+            ],
+            [
+              -0.005735127560427489,
+              -0.007778550222134362
+            ]
+          ],
+          [
+            "2026020473",
+            [
+              0.00012695548809230073,
+              -0.016596580708568176
+            ],
+            [
+              -0.006384136440211602,
+              -0.0321084652806356
+            ]
+          ],
+          [
+            "2026020479",
+            [
+              0.0025812215440602915,
+              0.014884089145694834
+            ],
+            [
+              -0.005703062570773687,
+              -0.007846081995426912
+            ]
+          ],
+          [
+            "2026020477",
+            [
+              0.0015269479361750271,
+              -0.012813774929334887
+            ],
+            [
+              -0.008752966949146651,
+              -0.03727532920859056
+            ]
+          ],
+          [
+            "2026020478",
+            [
+              -0.00004456892083173902,
+              -0.017728238687162667
+            ],
+            [
+              -0.004771410105646023,
+              -0.028399949004840552
+            ]
+          ]
+        ]
+      },
+      "5.5": {
+        "games": 3,
+        "observed": {
+          "win": 1,
+          "loss": 2
+        },
+        "mean": [
+          [
+            0.2643389098924327,
+            0.7219420013775126,
+            0,
+            0.2643389098924327,
+            0.7219420013775126
+          ],
+          [
+            0.2755585661488111,
+            0.7446751081724553,
+            0,
+            0.2755585661488111,
+            0.7446751081724553
+          ],
+          [
+            0.28327470682751477,
+            0.7603944966196087,
+            0,
+            0.28327470682751477,
+            0.7603944966196087
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            0.011219656256378385,
+            0.02273310679494267,
+            0,
+            0.011219656256378385,
+            0.02273310679494267
+          ],
+          [
+            0.018935796935082072,
+            0.03845249524209604,
+            0,
+            0.018935796935082072,
+            0.03845249524209604
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020449",
+            [
+              0.02850399085096439,
+              0.057681658270636094
+            ],
+            [
+              0.048779316737407485,
+              0.09903708661436794
+            ]
+          ],
+          [
+            "2026020452",
+            [
+              0.0021570456717217856,
+              0.004217161485834731
+            ],
+            [
+              0.006634163038679447,
+              0.013173164935281423
+            ]
+          ],
+          [
+            "2026020469",
+            [
+              0.0029979322464488978,
+              0.006300500628356964
+            ],
+            [
+              0.001393911029159256,
+              0.00314723417663898
+            ]
+          ]
+        ]
+      },
+      "6.5": {
+        "games": 16,
+        "observed": {
+          "loss": 7,
+          "win": 9
+        },
+        "mean": [
+          [
+            0.2463741624498807,
+            0.6858888149848119,
+            0,
+            0.2463741624498807,
+            0.6858888149848119
+          ],
+          [
+            0.2429099000608497,
+            0.6788862078508732,
+            0,
+            0.2429099000608497,
+            0.6788862078508732
+          ],
+          [
+            0.261242355432565,
+            0.7158347813768746,
+            0,
+            0.261242355432565,
+            0.7158347813768746
+          ]
+        ],
+        "delta_vs_day0": [
+          [
+            -0.0034642623890309976,
+            -0.007002607133938743,
+            0,
+            -0.0034642623890309976,
+            -0.007002607133938743
+          ],
+          [
+            0.014868192982684325,
+            0.029945966392062706,
+            0,
+            0.014868192982684325,
+            0.029945966392062706
+          ]
+        ],
+        "leave_one_game_out_delta": [
+          [
+            "2026020446",
+            [
+              -0.007166489171894719,
+              -0.014421168727251299
+            ],
+            [
+              0.018332996184254075,
+              0.03691663369518994
+            ]
+          ],
+          [
+            "2026020448",
+            [
+              -0.007121885705256847,
+              -0.014329197985439857
+            ],
+            [
+              0.01857458655633437,
+              0.03741864074845602
+            ]
+          ],
+          [
+            "2026020451",
+            [
+              -0.0003624167455409111,
+              -0.0007955243554850222
+            ],
+            [
+              0.011571709505396599,
+              0.023285269712291723
+            ]
+          ],
+          [
+            "2026020458",
+            [
+              -0.0004362679365869093,
+              -0.0009347789481155555
+            ],
+            [
+              0.0131327220340193,
+              0.026473339346971825
+            ]
+          ],
+          [
+            "2026020456",
+            [
+              -0.007299260283501446,
+              -0.014710156177845102
+            ],
+            [
+              0.019673328648353444,
+              0.03959929576004617
+            ]
+          ],
+          [
+            "2026020462",
+            [
+              -0.0005690390481936369,
+              -0.0011710363599095608
+            ],
+            [
+              0.01171364269675873,
+              0.023632475415054754
+            ]
+          ],
+          [
+            "2026020463",
+            [
+              -0.0006136425148314806,
+              -0.0012466149909687863
+            ],
+            [
+              0.011147173340238958,
+              0.02249587588009161
+            ]
+          ],
+          [
+            "2026020460",
+            [
+              -0.007373111474547417,
+              -0.014881555632130228
+            ],
+            [
+              0.02032557855459663,
+              0.040902276675247484
+            ]
+          ],
+          [
+            "2026020467",
+            [
+              -0.0005690390481936369,
+              -0.0011710363599096718
+            ],
+            [
+              0.011466729430061662,
+              0.02313424008416398
+            ]
+          ],
+          [
+            "2026020471",
+            [
+              -0.0004951878571476942,
+              -0.0010417764204871949
+            ],
+            [
+              0.009205938055760587,
+              0.01849605391121245
+            ]
+          ],
+          [
+            "2026020474",
+            [
+              -0.007121885705256903,
+              -0.014329197985439857
+            ],
+            [
+              0.017816201769072254,
+              0.035879559766668456
+            ]
+          ],
+          [
+            "2026020472",
+            [
+              -0.007196083395524966,
+              -0.014483565410780996
+            ],
+            [
+              0.019050750880978573,
+              0.03836483263857304
+            ]
+          ],
+          [
+            "2026020468",
+            [
+              -0.00031781327890312294,
+              -0.000708504848232927
+            ],
+            [
+              0.01193169606980557,
+              0.02400222325276624
+            ]
+          ],
+          [
+            "2026020481",
+            [
+              -0.0004362679365869371,
+              -0.0009347789481155555
+            ],
+            [
+              0.012477083940217987,
+              0.025149823211021882
+            ]
+          ],
+          [
+            "2026020476",
+            [
+              -0.00756063045675312,
+              -0.015355601420043552
+            ],
+            [
+              0.020900910454163257,
+              0.042045741982465135
+            ]
+          ],
+          [
+            "2026020480",
+            [
+              -0.0007891776657758531,
+              -0.0015272195728659455
+            ],
+            [
+              0.010570039602937342,
+              0.021339180192782137
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "exact_conditional_over_shifts": [
+    {
+      "line": 6,
+      "n": 18,
+      "min": 0.016729035842065865,
+      "max": 0.02060353625714706,
+      "mean": 0.019742536164906774,
+      "observed_push_differences": [
+        0.06203437790324039,
+        0.06081928656300757,
+        0.060082233071491783,
+        0.059535721654288845,
+        0.05903152908575433,
+        0.06128159384710767,
+        0.06123227290944473,
+        0.05811826035553817,
+        0.056972122797901883,
+        0.06068138180850781,
+        0.06022535296497787,
+        0.06036681083415944,
+        0.06157795643890117,
+        0.062176959887168884,
+        0.05490694977998893,
+        0.059542413855458595,
+        0.05663332482815929,
+        0.06221315757904193
+      ],
+      "d": [
+        [
+          "2026020445",
+          0.020603536257147004,
+          0.06203437790324039
+        ],
+        [
+          "2026020447",
+          0.02060353625714706,
+          0.06081928656300757
+        ],
+        [
+          "2026020455",
+          0.02060353625714706,
+          0.060082233071491783
+        ],
+        [
+          "2026020453",
+          0.02060353625714706,
+          0.059535721654288845
+        ],
+        [
+          "2026020454",
+          0.020603536257146948,
+          0.05903152908575433
+        ],
+        [
+          "2026020450",
+          0.02060353625714706,
+          0.06128159384710767
+        ],
+        [
+          "2026020457",
+          0.02060353625714706,
+          0.06123227290944473
+        ],
+        [
+          "2026020459",
+          0.016729035842065976,
+          0.05811826035553817
+        ],
+        [
+          "2026020461",
+          0.016729035842065865,
+          0.056972122797901883
+        ],
+        [
+          "2026020466",
+          0.020603536257146948,
+          0.06068138180850781
+        ],
+        [
+          "2026020470",
+          0.020603536257146948,
+          0.06022535296497787
+        ],
+        [
+          "2026020475",
+          0.02060353625714706,
+          0.06036681083415944
+        ],
+        [
+          "2026020464",
+          0.02060353625714706,
+          0.06157795643890117
+        ],
+        [
+          "2026020465",
+          0.02060353625714706,
+          0.062176959887168884
+        ],
+        [
+          "2026020473",
+          0.016729035842065865,
+          0.05490694977998893
+        ],
+        [
+          "2026020479",
+          0.02060353625714706,
+          0.059542413855458595
+        ],
+        [
+          "2026020477",
+          0.016729035842065865,
+          0.05663332482815929
+        ],
+        [
+          "2026020478",
+          0.020603536257146948,
+          0.06221315757904193
+        ]
+      ]
+    },
+    {
+      "line": 5.5,
+      "n": 3,
+      "min": 0.025899306501594,
+      "max": 0.02589930650159411,
+      "mean": 0.025899306501594072,
+      "observed_push_differences": [
+        0,
+        0,
+        0
+      ],
+      "d": [
+        [
+          "2026020449",
+          0.02589930650159411,
+          0
+        ],
+        [
+          "2026020452",
+          0.02589930650159411,
+          0
+        ],
+        [
+          "2026020469",
+          0.025899306501594,
+          0
+        ]
+      ]
+    },
+    {
+      "line": 6.5,
+      "n": 16,
+      "min": 0.05103054319765332,
+      "max": 0.05103054319765349,
+      "mean": 0.05103054319765341,
+      "observed_push_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "d": [
+        [
+          "2026020446",
+          0.05103054319765343,
+          0
+        ],
+        [
+          "2026020448",
+          0.05103054319765349,
+          0
+        ],
+        [
+          "2026020451",
+          0.05103054319765343,
+          0
+        ],
+        [
+          "2026020458",
+          0.05103054319765349,
+          0
+        ],
+        [
+          "2026020456",
+          0.05103054319765343,
+          0
+        ],
+        [
+          "2026020462",
+          0.05103054319765332,
+          0
+        ],
+        [
+          "2026020463",
+          0.05103054319765343,
+          0
+        ],
+        [
+          "2026020460",
+          0.05103054319765332,
+          0
+        ],
+        [
+          "2026020467",
+          0.05103054319765332,
+          0
+        ],
+        [
+          "2026020471",
+          0.05103054319765332,
+          0
+        ],
+        [
+          "2026020474",
+          0.05103054319765349,
+          0
+        ],
+        [
+          "2026020472",
+          0.05103054319765343,
+          0
+        ],
+        [
+          "2026020468",
+          0.05103054319765349,
+          0
+        ],
+        [
+          "2026020481",
+          0.05103054319765349,
+          0
+        ],
+        [
+          "2026020476",
+          0.05103054319765343,
+          0
+        ],
+        [
+          "2026020480",
+          0.05103054319765332,
+          0
+        ]
+      ]
+    }
+  ],
+  "key_finding": "259/259 same-edition vectors agree by format. Signed line and release identity preserved. 105 of 140 matched cross-edition vectors change. Pooled Week 8 minus Day-0 RPS is +0.0000020321 in the earliest same-date copy and -0.0000692728 in the reference editions. Week 8 game-total three-state log loss remains about 0.006 lower in both. At 6.5, Week 8 conditional Over mass exceeds Day-0 by exactly 0.0510305432 (machine precision) in 16/16 of these forecasts, with lower exact-6.5 Brier on both editions. This describes a repeatable forecast difference and small descriptive loss movement.",
+  "a3_checklist": {
+    "on_plan": "The Dec 28 nightly plan and its historical model lead remain the active plan. This addendum is follow-up to the verified 02 CT receipt. Do not count a second 02 CT slot.",
+    "forecast_comparison": "A3.12. Re-attested the original versions of 37 already counted games against official pair identity, baseline receipts, and archived copies. 105/140 cross-edition changes. Distinct Nov 29–30 and Dec 1 archival checks remain separately documented.",
+    "seasonal_recency": "The earlier two day-50+ sensitivities used one matched 2,937-game historical cohort, three seasons. No new fit, chronology promotion or independent holdout under this addendum.",
+    "external": "A3.11. Latest #80 check 01:48:36 CT. 11/11 PuckCast pregame ML forecasts, 0 matching MomentumNHL, 0/11 native Dec 29 pairs. First scheduled group at 18:00 CT. The requested Dec 21 game IDs 2026020588/589 remain resolved.",
+    "native_prospective": "5/41 through Dec 28, four at exact 6.5. Registered Jan 17 and Feb 14 endpoints remain open and sealed. No new enrollments or opened outcomes.",
+    "decision": "Retain Week 8 Structural as the research comparison lead. Native issuance, feature cutoff evidence and sufficient independent prospective coverage remain open. The small mixed edition effects support preserving snapshot identity."
+  },
+  "A4": "Original approval, exposure, quote timing and independent validation still pending.",
+  "A5": "Dated rules, dispatch ordering and independently timely issuance still pending. The new #80 Oct 27 archive describes a separate 10-game BetUS comparison source with no independently captured price or jointly issued forecast evidence. Do not use it to certify segment eligibility.",
+  "source_recovery": "Targeted Library and Google Drive title searches returned no in-scope original Dec 15/16 outputs or Dec 21 feature file. Personal Context lookup returned a connector error without context. Identified and repaired a Library transfer authentication failure through the authorized prepared materialization route.",
+  "tests": [
+    "Exact native receipts and source files for five historical dates. Four CSVs byte-match the producer digest; December 3's expanded copy includes the next date, and restricting the original rows to its receipt date reproduces the exact producer digest. All five CSV/JSON canonical vectors match.",
+    "Official identity and scheduled/actual chronology for the 37 historical games. Probabilities normalized and half-line push zero. Paired alternative forecast checks keep exact version, official ID, market, selection and line.",
+    "Independent Python reproduced 512 further score and omission checks per edition, 1024 in all, using 1e-12 tolerance."
+  ],
+  "metrics_unavailable": "No new prospective results, independent out-of-sample inference, price-dependent returns, feature chronology certification or actual cash evidence.",
+  "next": "Before December 29 first starts, seek original pregame releases and exact total lines and check for matched publisher editions. For prior A3 evidence, prioritize the December 15/16 original score outputs (including game 2026020547 at 6.0), then the exact December 21 feature artifact. Use the registered endpoint chronology and keep both endpoints sealed."
+}

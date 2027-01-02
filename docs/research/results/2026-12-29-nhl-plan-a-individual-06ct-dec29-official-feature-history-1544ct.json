@@ -1,0 +1,695 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T21:44:55.911Z",
+  "checkpoint_ct": "2026-12-29 15:44 America/Chicago",
+  "verified_head_before": "ab566e0bfd5992ed994e269d3dcfa0322ea8c59d",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 prospective NHL individual-game totals feature chronology. December 29 frozen records only. No holdout outcome access. A4 and A5 status only.",
+  "objective_and_hypothesis": "Test whether the 22 cutoff history dates in the December 29 Day-0 and V15 retained pair ledger match the latest completed official games before the cutoff. Focus on Seattle's recorded seven league-date days between games and determine whether its cutoff reflects a schedule gap.",
+  "releases": {
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "week8": "Week 8 Structural retained as separate descriptive lead under prior decision. No extra model evaluated here."
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-exact-line-push-variation-1524ct.json",
+      "commit": "ab566e0bfd5992ed994e269d3dcfa0322ea8c59d",
+      "sha256": "b0d0cdf9771a94fe683dc8c806512d8037bd14b1b06f1e09e1ad027cc7b0af56"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "ab566e0bfd5992ed994e269d3dcfa0322ea8c59d",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "ab566e0bfd5992ed994e269d3dcfa0322ea8c59d",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "ab566e0bfd5992ed994e269d3dcfa0322ea8c59d",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "ab566e0bfd5992ed994e269d3dcfa0322ea8c59d",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-pl-v1-timing-results.md",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "04181413ed65e62949ac804b80c331a833ea00d422b2aa9b53fc1727dbce6906"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-schema-market-results.md",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "7a474c90914f0a434e2cda752629eb15c7806efeb171899c2a8236306ded5af2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "71ddbf2ed498c0636ffe4019dd13ed7d4cf9283cf9a3439f90d28f144d305d0e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T212942Z.csv",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "8307ddc26efe87b37ccd3d8c2ceff57f229505b229a770a679af19f431a47e97"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-native-freeze.md",
+      "commit": "b4d359b912b1ec04b54fb001a108c8e474c3fead",
+      "sha256": "8032bb77c0940af53124d752b8e62dfa683782ebe63adc7cf0cd00a4f537dab9"
+    }
+  ],
+  "official_sources": {
+    "current_native_game_count": 11,
+    "team_history_fields_total": 22,
+    "team_history_fields_matched": 22,
+    "independent_historical_official_game_reports": 26,
+    "holiday_late_coverage": {
+      "2026-12-26": 11,
+      "2026-12-27": 7,
+      "2026-12-28": 7
+    },
+    "identical_game_dates": true,
+    "ordinal_counts": {
+      "1": 6,
+      "2": 11,
+      "3": 4,
+      "7": 1
+    },
+    "team_report": [
+      {
+        "id": "2026020626",
+        "team": "MTL",
+        "expected_opponent": "CBJ",
+        "history_through": "2026-12-27",
+        "side": "home",
+        "line": 6,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": true,
+        "confirmed_latest_completed_game_id": "2026020615",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020615.HTM",
+        "additional_calendar_source": "https://www.nhl.com/canadiens/schedule"
+      },
+      {
+        "id": "2026020626",
+        "team": "CBJ",
+        "expected_opponent": "MTL",
+        "history_through": "2026-12-27",
+        "side": "away",
+        "line": 6,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020613",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020613.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020627",
+        "team": "OTT",
+        "expected_opponent": "DAL",
+        "history_through": "2026-12-27",
+        "side": "home",
+        "line": 5.5,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020617",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020617.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020627",
+        "team": "DAL",
+        "expected_opponent": "OTT",
+        "history_through": "2026-12-27",
+        "side": "away",
+        "line": 5.5,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020615",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020615.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020628",
+        "team": "TBL",
+        "expected_opponent": "NSH",
+        "history_through": "2026-12-28",
+        "side": "home",
+        "line": 6,
+        "recorded_history_age_days": 1,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020623",
+        "confirmed_league_date": "2026-12-28",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020623.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020628",
+        "team": "NSH",
+        "expected_opponent": "TBL",
+        "history_through": "2026-12-28",
+        "side": "away",
+        "line": 6,
+        "recorded_history_age_days": 1,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020621",
+        "confirmed_league_date": "2026-12-28",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020621.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020629",
+        "team": "NYR",
+        "expected_opponent": "DET",
+        "history_through": "2026-12-27",
+        "side": "home",
+        "line": 6,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": true,
+        "confirmed_latest_completed_game_id": "2026020614",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020614.HTM",
+        "additional_calendar_source": "https://www.nhl.com/rangers/schedule"
+      },
+      {
+        "id": "2026020629",
+        "team": "DET",
+        "expected_opponent": "NYR",
+        "history_through": "2026-12-28",
+        "side": "away",
+        "line": 6,
+        "recorded_history_age_days": 1,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020620",
+        "confirmed_league_date": "2026-12-28",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020620.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020630",
+        "team": "PIT",
+        "expected_opponent": "CAR",
+        "history_through": "2026-12-26",
+        "side": "home",
+        "line": 6.5,
+        "recorded_history_age_days": 3,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020606",
+        "confirmed_league_date": "2026-12-26",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020606.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020630",
+        "team": "CAR",
+        "expected_opponent": "PIT",
+        "history_through": "2026-12-28",
+        "side": "away",
+        "line": 6.5,
+        "recorded_history_age_days": 1,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020623",
+        "confirmed_league_date": "2026-12-28",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020623.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020631",
+        "team": "CHI",
+        "expected_opponent": "VGK",
+        "history_through": "2026-12-27",
+        "side": "home",
+        "line": 6,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020612",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/ES020612.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020631",
+        "team": "VGK",
+        "expected_opponent": "CHI",
+        "history_through": "2026-12-28",
+        "side": "away",
+        "line": 6,
+        "recorded_history_age_days": 1,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020619",
+        "confirmed_league_date": "2026-12-28",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020619.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020632",
+        "team": "CGY",
+        "expected_opponent": "SJS",
+        "history_through": "2026-12-26",
+        "side": "home",
+        "line": 6.5,
+        "recorded_history_age_days": 3,
+        "official_calendar_verified": true,
+        "confirmed_latest_completed_game_id": "2026020609",
+        "confirmed_league_date": "2026-12-26",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020609.HTM",
+        "additional_calendar_source": "https://www.nhl.com/flames/schedule"
+      },
+      {
+        "id": "2026020632",
+        "team": "SJS",
+        "expected_opponent": "CGY",
+        "history_through": "2026-12-28",
+        "side": "away",
+        "line": 6.5,
+        "recorded_history_age_days": 1,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020624",
+        "confirmed_league_date": "2026-12-28",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020624.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020633",
+        "team": "COL",
+        "expected_opponent": "STL",
+        "history_through": "2026-12-27",
+        "side": "home",
+        "line": 6.5,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020618",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020618.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020633",
+        "team": "STL",
+        "expected_opponent": "COL",
+        "history_through": "2026-12-27",
+        "side": "away",
+        "line": 6.5,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020614",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020614.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020634",
+        "team": "UTA",
+        "expected_opponent": "NJD",
+        "history_through": "2026-12-26",
+        "side": "home",
+        "line": 6.5,
+        "recorded_history_age_days": 3,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020610",
+        "confirmed_league_date": "2026-12-26",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020610.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020634",
+        "team": "NJD",
+        "expected_opponent": "UTA",
+        "history_through": "2026-12-27",
+        "side": "away",
+        "line": 6.5,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020616",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020616.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020635",
+        "team": "SEA",
+        "expected_opponent": "PHI",
+        "history_through": "2026-12-22",
+        "side": "home",
+        "line": 6.5,
+        "recorded_history_age_days": 7,
+        "official_calendar_verified": true,
+        "confirmed_latest_completed_game_id": "2026020599",
+        "confirmed_league_date": "2026-12-22",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020599.HTM",
+        "additional_calendar_source": "https://www.nhl.com/kraken/schedule"
+      },
+      {
+        "id": "2026020635",
+        "team": "PHI",
+        "expected_opponent": "SEA",
+        "history_through": "2026-12-27",
+        "side": "away",
+        "line": 6.5,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020612",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/ES020612.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020636",
+        "team": "ANA",
+        "expected_opponent": "TOR",
+        "history_through": "2026-12-27",
+        "side": "home",
+        "line": 6.5,
+        "recorded_history_age_days": 2,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020618",
+        "confirmed_league_date": "2026-12-27",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020618.HTM",
+        "additional_calendar_source": null
+      },
+      {
+        "id": "2026020636",
+        "team": "TOR",
+        "expected_opponent": "ANA",
+        "history_through": "2026-12-26",
+        "side": "away",
+        "line": 6.5,
+        "recorded_history_age_days": 3,
+        "official_calendar_verified": false,
+        "confirmed_latest_completed_game_id": "2026020604",
+        "confirmed_league_date": "2026-12-26",
+        "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020604.HTM",
+        "additional_calendar_source": null
+      }
+    ],
+    "official_history_projection": [
+      {
+        "id": "2026020599",
+        "away": "SAN JOSE SHARKS",
+        "home": "SEATTLE KRAKEN",
+        "date": "2026-12-22",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020599.HTM"
+      },
+      {
+        "id": "2026020601",
+        "away": "TAMPA BAY LIGHTNING",
+        "home": "FLORIDA PANTHERS",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020601.HTM"
+      },
+      {
+        "id": "2026020602",
+        "away": "NEW YORK ISLANDERS",
+        "home": "BOSTON BRUINS",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020602.HTM"
+      },
+      {
+        "id": "2026020603",
+        "away": "NEW JERSEY DEVILS",
+        "home": "BUFFALO SABRES",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020603.HTM"
+      },
+      {
+        "id": "2026020604",
+        "away": "TORONTO MAPLE LEAFS",
+        "home": "MONTRÉAL CANADIENS",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020604.HTM"
+      },
+      {
+        "id": "2026020605",
+        "away": "COLUMBUS BLUE JACKETS",
+        "home": "WASHINGTON CAPITALS",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020605.HTM"
+      },
+      {
+        "id": "2026020606",
+        "away": "PITTSBURGH PENGUINS",
+        "home": "CAROLINA HURRICANES",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020606.HTM"
+      },
+      {
+        "id": "2026020607",
+        "away": "DETROIT RED WINGS",
+        "home": "NASHVILLE PREDATORS",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020607.HTM"
+      },
+      {
+        "id": "2026020608",
+        "away": "WINNIPEG JETS",
+        "home": "MINNESOTA WILD",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020608.HTM"
+      },
+      {
+        "id": "2026020609",
+        "away": "VANCOUVER CANUCKS",
+        "home": "CALGARY FLAMES",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020609.HTM"
+      },
+      {
+        "id": "2026020610",
+        "away": "UTAH MAMMOTH",
+        "home": "LOS ANGELES KINGS",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020610.HTM"
+      },
+      {
+        "id": "2026020611",
+        "away": "VEGAS GOLDEN KNIGHTS",
+        "home": "SAN JOSE SHARKS",
+        "date": "2026-12-26",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020611.HTM"
+      },
+      {
+        "id": "2026020612",
+        "away": "PHILADELPHIA FLYERS",
+        "home": "CHICAGO BLACKHAWKS",
+        "date": "2026-12-27",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/ES020612.HTM"
+      },
+      {
+        "id": "2026020613",
+        "away": "EDMONTON OILERS",
+        "home": "COLUMBUS BLUE JACKETS",
+        "date": "2026-12-27",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020613.HTM"
+      },
+      {
+        "id": "2026020614",
+        "away": "NEW YORK RANGERS",
+        "home": "ST. LOUIS BLUES",
+        "date": "2026-12-27",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020614.HTM"
+      },
+      {
+        "id": "2026020615",
+        "away": "DALLAS STARS",
+        "home": "MONTRÉAL CANADIENS",
+        "date": "2026-12-27",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020615.HTM"
+      },
+      {
+        "id": "2026020616",
+        "away": "BOSTON BRUINS",
+        "home": "NEW JERSEY DEVILS",
+        "date": "2026-12-27",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020616.HTM"
+      },
+      {
+        "id": "2026020617",
+        "away": "OTTAWA SENATORS",
+        "home": "NEW YORK ISLANDERS",
+        "date": "2026-12-27",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020617.HTM"
+      },
+      {
+        "id": "2026020618",
+        "away": "COLORADO AVALANCHE",
+        "home": "ANAHEIM DUCKS",
+        "date": "2026-12-27",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020618.HTM"
+      },
+      {
+        "id": "2026020619",
+        "away": "VEGAS GOLDEN KNIGHTS",
+        "home": "MINNESOTA WILD",
+        "date": "2026-12-28",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020619.HTM"
+      },
+      {
+        "id": "2026020620",
+        "away": "DETROIT RED WINGS",
+        "home": "BUFFALO SABRES",
+        "date": "2026-12-28",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020620.HTM"
+      },
+      {
+        "id": "2026020621",
+        "away": "NASHVILLE PREDATORS",
+        "home": "FLORIDA PANTHERS",
+        "date": "2026-12-28",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020621.HTM"
+      },
+      {
+        "id": "2026020622",
+        "away": "EDMONTON OILERS",
+        "home": "WASHINGTON CAPITALS",
+        "date": "2026-12-28",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020622.HTM"
+      },
+      {
+        "id": "2026020623",
+        "away": "TAMPA BAY LIGHTNING",
+        "home": "CAROLINA HURRICANES",
+        "date": "2026-12-28",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020623.HTM"
+      },
+      {
+        "id": "2026020624",
+        "away": "SAN JOSE SHARKS",
+        "home": "WINNIPEG JETS",
+        "date": "2026-12-28",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020624.HTM"
+      },
+      {
+        "id": "2026020625",
+        "away": "LOS ANGELES KINGS",
+        "home": "VANCOUVER CANUCKS",
+        "date": "2026-12-28",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM"
+      }
+    ],
+    "uniquely_extended_verification": {
+      "id": "2026020635",
+      "team": "SEA",
+      "expected_opponent": "PHI",
+      "history_through": "2026-12-22",
+      "side": "home",
+      "line": 6.5,
+      "recorded_history_age_days": 7,
+      "official_calendar_verified": true,
+      "confirmed_latest_completed_game_id": "2026020599",
+      "confirmed_league_date": "2026-12-22",
+      "confirmed_game_report_source": "https://www.nhl.com/scores/htmlreports/20262027/GS020599.HTM",
+      "additional_calendar_source": "https://www.nhl.com/kraken/schedule"
+    },
+    "ordered_minimum_projection_fields": [
+      "game_id",
+      "date",
+      "away_team_name",
+      "home_team_name"
+    ],
+    "projection_sha256": "216c48ac6deedfc19fd3c819d2c2bb459bf396f0d0bfacdcd0bd07a127934b76",
+    "projection_encoding": "UTF-8 compact JSON matrix of listed fields in chronological game ID order, followed by one LF.",
+    "seattle_official_preview_url": "https://www.nhl.com/kraken/news/kraken-playoff-race-after-holiday-break-matty-beniers-brandon-montour"
+  },
+  "population": {
+    "target_league_date": "2026-12-29",
+    "current_fixture_games": 11,
+    "team_cutoffs": 22,
+    "exact_65_candidates": 6,
+    "official_history_coverage": "December 26–28 completed 11, 7, and 7 games respectively, one per original ID in range 2026020601–2026020625. Also include Seattle’s December 22 prior game 2026020599 and the complete club calendar through December 28.",
+    "official_prior_game_reports": 26,
+    "unique_new_eval_rows": 0,
+    "native_outcomes_seen": 0
+  },
+  "chronology": {
+    "frozen_input_feed_as_of_utc": "2026-12-29T13:13:14Z",
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "latest_official_watch_receipt_utc": "2026-12-29T21:29:43.107832Z",
+    "official_watch_count_future": 11,
+    "latest_schedule_change_count": 0,
+    "bookmaker_and_issuance_status": "This check provides schedule and history-date verification. Full private original provenance and source issuance are separate gates.",
+    "team_results_history_cutoff_exclusive_league_date": "2026-12-29"
+  },
+  "methods": [
+    "Re-read the unchanged native pair ledger SHA-256 and reconstruct one away and home feature-history-through date per game, preserving the exact release and total.",
+    "Verify two ordered clubs, league date, NHL ID and final status in the official NHL Game Summary or Event Summary. Use only metadata fields. Search-result extracts supplied official header data where the report opener did not return it. Cover the 25 unique December 26–28 IDs already used by the separate external study. Keep that sample counted once in its own research.",
+    "Identify the latest prior game by league date for every target team. Reconcile the official Kraken game calendar across December 22–29 and its pregame report for Seattle, the only current club with recorded history ending before December 26.",
+    "Recheck the post-analysis official schedule projection against the previous tracker row by ID, ordered teams, scheduled UTC start and status. Compare complete dates with the stored history-through dates, preserving raw clocks and centering on NHL league date."
+  ],
+  "result": {
+    "matched_history_dates": 22,
+    "history_days_distribution": {
+      "1": 6,
+      "2": 11,
+      "3": 4,
+      "7": 1
+    },
+    "late_december_official_fixtures_by_league_date": {
+      "2026-12-26": 11,
+      "2026-12-27": 7,
+      "2026-12-28": 7
+    },
+    "seattle": {
+      "current_id": "2026020635",
+      "current_line": 6.5,
+      "home_last_league_date": "2026-12-22",
+      "away_last_league_date": "2026-12-27",
+      "seattle_prior_game_id": "2026020599",
+      "seattle_prior_opponent": "SJS",
+      "scheduled_gap_days": 7,
+      "official_calendar_dates_without_seattle_fixture": "2026-12-23 through 2026-12-28"
+    },
+    "no_schedule_changes_across_last_two_pinned_receipts": true
+  },
+  "interpretation": {
+    "descriptive": "All 22 recorded feature-history dates agree with the official latest completed dated game. The Seattle date check removes a suspected missing-game explanation for the longest observed last-game gap. Calendar-day gaps are not elapsed-hour rest measurements.",
+    "retrospective": "The 26 read-only official records describe earlier schedule membership and completion. Exclude any grade or forecast-score inference from these facts.",
+    "prospective": "No terminal game outcome or model metric examined for either frozen native cohort. This verifies pregame feature date coverage only.",
+    "out_of_sample": "No new scored games or error/calibration estimates.",
+    "pricing_and_cash": "Unavailable in this check. Raw original forecast or bookmaker clocks are separate. No cash conclusions."
+  },
+  "reference_review": "PR #80 puck-line timing and historical workbook coverage are read-only independent references. They introduce no overlapping observations in this date audit. PR #94 checked for routing only.",
+  "plan_update": {
+    "A3_originals": "Week 8 Structural candidate package bytes and original December 15–16 forecasts and December 21 raw feature file remain unresolved. The last confirmed executor state is offline.",
+    "A3_push_and_direction": "Existing date-weight checks and fixed-at-line push diagnostics are complete. Preserve the exact-line and conditional endpoints and their existing score definitions.",
+    "A3_external": "December 26–28 remains 25/25 verified. December 21 games 2026020588 and 2026020589 were covered in their separate external research comparison. Await eligible finals for the frozen December 29 publisher panel.",
+    "A3_native": "Official calendar chronology verified for 22 of 22 cutoff dates in the December 29 frozen pairs. Retain all 11 FUT games and exact-line membership, six at 6.5. Actual-start eligibility and registered native closeouts remain pending.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "Verify official starts at or after 18:00 CT. Keep native endpoint outcomes sealed. Grade the separate publisher panel only after eligible official finals, and continue exact archive recovery once original bytes are accessible."
+  },
+  "tests": {
+    "current_fixture_rows_unchanged": 11,
+    "full_late_date_coverage": 25,
+    "extra_Seattle_prior_fixtures": 1,
+    "duplicate_recent_game_ids": 0,
+    "distinct_current_teams": 22,
+    "history_cutoff_field_matches": 22,
+    "native_outcomes_read": 0
+  },
+  "accounting": {
+    "night_20261228_verified_slots": 9,
+    "previous_dec28_06CT": "Missing remote receipt",
+    "additional_slots": 0,
+    "additional_evaluation_games": 0
+  },
+  "delivery": "Save this additive checkpoint to PR #99, verify exact remote bytes and report key, and report CI separately.",
+  "commits_ahead_before": 193
+}

@@ -1,0 +1,1032 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+  "slot_ct": "2026-12-29T04:00:00-06:00",
+  "frozen_utc": "2026-12-29T10:37:05Z",
+  "run_type": "04 CT work-mode addendum",
+  "scope": "Individual NHL A3.12 exploratory historical calibration only.",
+  "assigned_pr": {
+    "head_before": "90efb2633422137982d3dd2ffe3ff87bc072ea1c",
+    "branch": "research/nhl-plan-a-20261219",
+    "original_anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+    "commits_ahead_of_original_anchor_before": 97
+  },
+  "reference_pr_heads": {
+    "PR80": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "source_records": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-anchor-season-protocol.md",
+      "commit": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+      "sha256": "8e6edec120f571a158fcf58537a10d45a3aeeaca45f8a03faabbd4cc4a48351d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-structural-anchor-results.md",
+      "commit": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+      "sha256": "6548e2900076f8477b3c7e2f5ad2299b514066eda8c2feffa21f458b0ed32f84"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/structural_anchor_games.csv",
+      "commit": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+      "sha256": "62cb4891bef695b15355da6ba5cd6d1eb697d682a79d5e5b1a041ae5f066e237"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/structural_anchor_folds.csv",
+      "commit": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+      "sha256": "ffa82eea3908c5c3224fdf79b9ddb9e0bb83999b0cc679b3a6661e44ba02d66e"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-historical-cohort-reconciliation.json",
+      "commit": "90efb2633422137982d3dd2ffe3ff87bc072ea1c",
+      "sha256": "100eb1d340be7a6a49f22818f7bc7bc64b94f414b73549f4cd21d975f2f81a2a"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-structural-anchor-replay.json",
+      "commit": "16991bfebab6f970afe352dd55be264c3f2efc1f",
+      "sha256": "7bac6f9eec800097adbeab76ffedfe45c02f0236af69a5866032ccc84576c0ed"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_anchor_replay_20261229.py",
+      "commit": "b3f471a4588d6ef7de9df79b2753910f51e7713b",
+      "sha256": "a861cdf3c43f055cd791f7201691cf96ec2d631619979e6a03a596751e199b29"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_historical_calibration_20261229.py",
+      "commit": "4caa9d1b152dcce733f5b67c067610d04d95edef",
+      "sha256": "90ef44ec5a607a128f78aa0052e04ff0724f925c9f3aa98431464e93666ad045"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "37f7dd3293d385af9482ee170e08db4ea83b0e26",
+      "sha256": "aaacc006285eacc19d8b2e17760280aa4722983ffc21192b67d1c99ffd751cd9"
+    }
+  ],
+  "original_inputs": {
+    "archive": "NHL_SEGMENT_CHAMPION_CHALLENGER_PACKAGE.zip",
+    "saved_version": 4,
+    "sha256": "cf369649bcd18e23375f5903d1bcb89d38db06e0208b00d4a5539d344913ab96",
+    "walk_forward_csv_sha256": "d79c2470637b94667948698c4dabd824ee230636d16ea4121b34d651aadcf902",
+    "base_pseudo_history_sha256": "efbe22cf54d97d5c88ae32f216ab5df22988371716290c650eb4f64d9b22289b",
+    "official_club_zip_sha256": "509b1af1f5b9b201a2729e81100fd51d4b51a8682b1b1cb7c54fcec17b0da9c4",
+    "official_nhl_receipts_sha256": "db8a42eca28e8302457b2dcd2aa72cb4427f78160dd719ce116d5d0c42b9929e",
+    "full_input_ledger_sha256": "62cb4891bef695b15355da6ba5cd6d1eb697d682a79d5e5b1a041ae5f066e237"
+  },
+  "question": "Does a slope-one recalibration that adds current-season outcomes after a fixed seven-day lag improve historical forecast accuracy relative to the original anchor or an equal-weight preceding-season intercept?",
+  "releases": {
+    "reference": "Original archived Anchor_probability, independently verified from pinned base-calibrated probabilities and reconstructed distribution tails. Distinct from the current Week 8 Structural, Day-0 and V15 releases.",
+    "prior": "NHL-ANCHOR-PRIOR-v1, preceding-season-only fixed intercept",
+    "update": "NHL-ANCHOR-UPDATE-v1, preceding-season total weight 100 plus unit weight on eligible current games"
+  },
+  "population": {
+    "initialization_2022_23": 1400,
+    "forward_validation_2023_24": 1400,
+    "inspected_test_2024_25": 1398,
+    "postselection_unique_games": 2798,
+    "postselection_contracts": 8394,
+    "new_unique_games": 0,
+    "coverage": "One original unpriced record per eligible game and market. Full-game home ML, home −1.5 and Over 6.5. Same official regular season and playoffs dates, sides and finals in all comparisons. No new quote set or played season exposed."
+  },
+  "method": {
+    "chronology": "Past feature inputs are strictly before league date. Original ML and goal distribution anchors retain prior-season fit and calibration labels. Prior-only uses every previous-season outcome. The daily update excludes all outcomes fewer than seven league dates before its target. Starting gap, lag and weight fixed by the registered protocol. No quote-time or original issued timestamp is verified for this unpriced study.",
+    "test": "Brier, loss, mean prediction, calibration-in-the-large and joint intercept/slope by market and season. Fixed nine binary log-loss contrasts only on 2024–25. Equal-weight games, Monday league weeks, G/(G−1) variance adjustment, t intervals, week deletion and two-sided Holm. 2023–24 descriptive. No pooling or post-hoc thresholds."
+  },
+  "results": {
+    "2024|ML": {
+      "contrasts": {
+        "NHL-ANCHOR-PRIOR-v1|original": {
+          "difference": 0.0019759522716813194,
+          "test": null
+        },
+        "NHL-ANCHOR-UPDATE-v1|NHL-ANCHOR-PRIOR-v1": {
+          "difference": -0.0012442978269336272,
+          "test": null
+        },
+        "NHL-ANCHOR-UPDATE-v1|original": {
+          "difference": 0.000731654444747692,
+          "test": null
+        }
+      },
+      "dates": 232,
+      "games": 1400,
+      "invariance_checked_on": "2024-02-12",
+      "last": "2024-06-24",
+      "max_current_games": 1397,
+      "metrics": {
+        "NHL-ANCHOR-PRIOR-v1": {
+          "brier": 0.23770045981395105,
+          "forecast_minus_observed": -0.03292062925327488,
+          "joint_intercept_slope": [
+            0.14037129430936002,
+            0.8909304890994463
+          ],
+          "log": 0.6682746760079697,
+          "mean": 0.5042222278895823,
+          "offset_intercept": 0.1402928357266819
+        },
+        "NHL-ANCHOR-UPDATE-v1": {
+          "brier": 0.23712315148155388,
+          "forecast_minus_observed": -0.007253696083223793,
+          "joint_intercept_slope": [
+            0.045017231795126636,
+            0.8729651282891445
+          ],
+          "log": 0.667030378181036,
+          "mean": 0.5298891610596334,
+          "offset_intercept": 0.030991428945453467
+        },
+        "original": {
+          "brier": 0.2367785441858821,
+          "forecast_minus_observed": -0.012462246189499981,
+          "joint_intercept_slope": [
+            0.06277680572816376,
+            0.8909304890994528
+          ],
+          "log": 0.6662987237362884,
+          "mean": 0.5246806109533572,
+          "offset_intercept": 0.0531990730475906
+        }
+      },
+      "observed": 0.5371428571428571,
+      "opening_dates_no_current_games": 7,
+      "phase_counts": {
+        "2": 1312,
+        "3": 88
+      },
+      "prior_intercept": -0.08709376267909136,
+      "start": "2023-10-10",
+      "update_intercept_range": [
+        -0.08709376267909134,
+        0.12667873344444966
+      ],
+      "weeks": 38
+    },
+    "2024|OU": {
+      "contrasts": {
+        "NHL-ANCHOR-PRIOR-v1|original": {
+          "difference": -0.0002686955272366437,
+          "test": null
+        },
+        "NHL-ANCHOR-UPDATE-v1|NHL-ANCHOR-PRIOR-v1": {
+          "difference": -0.0007534789052298246,
+          "test": null
+        },
+        "NHL-ANCHOR-UPDATE-v1|original": {
+          "difference": -0.0010221744324664683,
+          "test": null
+        }
+      },
+      "dates": 232,
+      "games": 1400,
+      "invariance_checked_on": "2024-02-12",
+      "last": "2024-06-24",
+      "max_current_games": 1397,
+      "metrics": {
+        "NHL-ANCHOR-PRIOR-v1": {
+          "brier": 0.2481927195247016,
+          "forecast_minus_observed": 0.029539752507850126,
+          "joint_intercept_slope": [
+            -0.14167831243506904,
+            0.6888589300215319
+          ],
+          "log": 0.6895142882272577,
+          "mean": 0.48168260965070725,
+          "offset_intercept": -0.11921910232345592
+        },
+        "NHL-ANCHOR-UPDATE-v1": {
+          "brier": 0.24782238872336498,
+          "forecast_minus_observed": 0.02420095398227018,
+          "joint_intercept_slope": [
+            -0.12781545608746828,
+            0.678867075867113
+          ],
+          "log": 0.6887608093220279,
+          "mean": 0.4763438111251273,
+          "offset_intercept": -0.09785209659538371
+        },
+        "original": {
+          "brier": 0.24832584205350347,
+          "forecast_minus_observed": 0.03172088037450005,
+          "joint_intercept_slope": [
+            -0.14772113743355045,
+            0.6888589300215321
+          ],
+          "log": 0.6897829837544943,
+          "mean": 0.4838637375173572,
+          "offset_intercept": -0.12799132655562537
+        }
+      },
+      "observed": 0.4521428571428571,
+      "opening_dates_no_current_games": 7,
+      "phase_counts": {
+        "2": 1312,
+        "3": 88
+      },
+      "prior_intercept": -0.008772224232169484,
+      "start": "2023-10-10",
+      "update_intercept_range": [
+        -0.12313475274186064,
+        0.0905475839411265
+      ],
+      "weeks": 38
+    },
+    "2024|PL": {
+      "contrasts": {
+        "NHL-ANCHOR-PRIOR-v1|original": {
+          "difference": 0.0007552854129060833,
+          "test": null
+        },
+        "NHL-ANCHOR-UPDATE-v1|NHL-ANCHOR-PRIOR-v1": {
+          "difference": -0.001420968992835234,
+          "test": null
+        },
+        "NHL-ANCHOR-UPDATE-v1|original": {
+          "difference": -0.0006656835799291508,
+          "test": null
+        }
+      },
+      "dates": 232,
+      "games": 1400,
+      "invariance_checked_on": "2024-02-12",
+      "last": "2024-06-24",
+      "max_current_games": 1397,
+      "metrics": {
+        "NHL-ANCHOR-PRIOR-v1": {
+          "brier": 0.21532234368984743,
+          "forecast_minus_observed": -0.031196970582058503,
+          "joint_intercept_slope": [
+            -0.008159648776329837,
+            0.8050982448004639
+          ],
+          "log": 0.6209553468460445,
+          "mean": 0.3002316008465129,
+          "offset_intercept": 0.15214592728885165
+        },
+        "NHL-ANCHOR-UPDATE-v1": {
+          "brier": 0.2147960377429841,
+          "forecast_minus_observed": -0.015426768905259347,
+          "joint_intercept_slope": [
+            -0.07824036125879863,
+            0.7951096253720707
+          ],
+          "log": 0.6195343778532092,
+          "mean": 0.31600180252331206,
+          "offset_intercept": 0.07428805903790345
+        },
+        "original": {
+          "brier": 0.21529040103572092,
+          "forecast_minus_observed": 0.026553685930921445,
+          "joint_intercept_slope": [
+            -0.23056519713785564,
+            0.8050982448004639
+          ],
+          "log": 0.6202000614331383,
+          "mean": 0.35798225735949285,
+          "offset_intercept": -0.12410054299956245
+        }
+      },
+      "observed": 0.3314285714285714,
+      "opening_dates_no_current_games": 7,
+      "phase_counts": {
+        "2": 1312,
+        "3": 88
+      },
+      "prior_intercept": -0.2762464702884142,
+      "start": "2023-10-10",
+      "update_intercept_range": [
+        -0.2762464702884142,
+        -0.05245378892275964
+      ],
+      "weeks": 38
+    },
+    "2025|ML": {
+      "contrasts": {
+        "NHL-ANCHOR-PRIOR-v1|original": {
+          "difference": -0.0014208565847077957,
+          "test": {
+            "difference": -0.0014208565847077957,
+            "holm_p": 0.16670971352979166,
+            "interval": [
+              -0.002588999866200389,
+              -0.0002527133032152024
+            ],
+            "loo_range": [
+              -0.0015999982050330908,
+              -0.0011537063760148642
+            ],
+            "p": 0.018523301503310184,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        },
+        "NHL-ANCHOR-UPDATE-v1|NHL-ANCHOR-PRIOR-v1": {
+          "difference": -0.00018136622896194757,
+          "test": {
+            "difference": -0.00018136622896194757,
+            "holm_p": 1,
+            "interval": [
+              -0.001249658340108971,
+              0.0008869258821850759
+            ],
+            "loo_range": [
+              -0.00041370852584216825,
+              0.00008745546470397332
+            ],
+            "p": 0.7326135388672914,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        },
+        "NHL-ANCHOR-UPDATE-v1|original": {
+          "difference": -0.0016022228136697433,
+          "test": {
+            "difference": -0.0016022228136697433,
+            "holm_p": 0.4339527742898565,
+            "interval": [
+              -0.00323523687405013,
+              0.0000307912467106433
+            ],
+            "loo_range": [
+              -0.0017865441294476476,
+              -0.0010662509113108908
+            ],
+            "p": 0.054244096786232064,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        }
+      },
+      "dates": 224,
+      "games": 1398,
+      "invariance_checked_on": "2025-01-30",
+      "last": "2025-06-17",
+      "max_current_games": 1395,
+      "metrics": {
+        "NHL-ANCHOR-PRIOR-v1": {
+          "brier": 0.23773131208581624,
+          "forecast_minus_observed": -0.020411165766765493,
+          "joint_intercept_slope": [
+            0.10889070437952085,
+            0.8644536399633151
+          ],
+          "log": 0.6679600448329652,
+          "mean": 0.5446818242189283,
+          "offset_intercept": 0.08668296830380309
+        },
+        "NHL-ANCHOR-UPDATE-v1": {
+          "brier": 0.2376251920851719,
+          "forecast_minus_observed": -0.023047346321264928,
+          "joint_intercept_slope": [
+            0.1176231878752199,
+            0.8707883908000271
+          ],
+          "log": 0.6677786786040032,
+          "mean": 0.5420456436644289,
+          "offset_intercept": 0.09786444692096835
+        },
+        "original": {
+          "brier": 0.23841491721772642,
+          "forecast_minus_observed": -0.03301317394184544,
+          "joint_intercept_slope": [
+            0.1548788367179942,
+            0.8644536399638961
+          ],
+          "log": 0.6693809014176729,
+          "mean": 0.5320798160438484,
+          "offset_intercept": 0.13988204135139465
+        }
+      },
+      "observed": 0.5650929899856938,
+      "opening_dates_no_current_games": 5,
+      "phase_counts": {
+        "2": 1312,
+        "3": 86
+      },
+      "prior_intercept": 0.05319907304759059,
+      "start": "2024-10-04",
+      "update_intercept_range": [
+        -0.06115432543252738,
+        0.14416372620463128
+      ],
+      "weeks": 37
+    },
+    "2025|OU": {
+      "contrasts": {
+        "NHL-ANCHOR-PRIOR-v1|original": {
+          "difference": -0.002458573827741063,
+          "test": {
+            "difference": -0.002458573827741063,
+            "holm_p": 1,
+            "interval": [
+              -0.0068177802181491505,
+              0.0019006325626670238
+            ],
+            "loo_range": [
+              -0.003221164391986481,
+              -0.0015152681429834247
+            ],
+            "p": 0.26024057438105047,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        },
+        "NHL-ANCHOR-UPDATE-v1|NHL-ANCHOR-PRIOR-v1": {
+          "difference": 0.001341694740690657,
+          "test": {
+            "difference": 0.001341694740690657,
+            "holm_p": 1,
+            "interval": [
+              -0.0006054470406315173,
+              0.0032888365220128312
+            ],
+            "loo_range": [
+              0.0008037512906996351,
+              0.0016704984673630917
+            ],
+            "p": 0.17082420098662532,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        },
+        "NHL-ANCHOR-UPDATE-v1|original": {
+          "difference": -0.0011168790870504058,
+          "test": {
+            "difference": -0.0011168790870504058,
+            "holm_p": 1,
+            "interval": [
+              -0.006237278531728235,
+              0.004003520357627424
+            ],
+            "loo_range": [
+              -0.0019386812183730502,
+              0.00015523032437966694
+            ],
+            "p": 0.660864486849829,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        }
+      },
+      "dates": 224,
+      "games": 1398,
+      "invariance_checked_on": "2025-01-30",
+      "last": "2025-06-17",
+      "max_current_games": 1395,
+      "metrics": {
+        "NHL-ANCHOR-PRIOR-v1": {
+          "brier": 0.24621280596393003,
+          "forecast_minus_observed": 0.0034788408437950724,
+          "joint_intercept_slope": [
+            -0.37154981891428673,
+            -0.3033186825170003
+          ],
+          "log": 0.6856033554817595,
+          "mean": 0.43194808261775786,
+          "offset_intercept": -0.014239622101207553
+        },
+        "NHL-ANCHOR-UPDATE-v1": {
+          "brier": 0.24686157720464041,
+          "forecast_minus_observed": 0.000759891742490082,
+          "joint_intercept_slope": [
+            -0.4355745887033916,
+            -0.5142591120466422
+          ],
+          "log": 0.6869450502224501,
+          "mean": 0.42922913351645287,
+          "offset_intercept": -0.00311476572587702
+        },
+        "original": {
+          "brier": 0.24745491051834184,
+          "forecast_minus_observed": 0.03500889410321889,
+          "joint_intercept_slope": [
+            -0.33272765836977336,
+            -0.30331868251672056
+          ],
+          "log": 0.6880619293095005,
+          "mean": 0.4634781358771817,
+          "offset_intercept": -0.1422309486568331
+        }
+      },
+      "observed": 0.4284692417739628,
+      "opening_dates_no_current_games": 5,
+      "phase_counts": {
+        "2": 1312,
+        "3": 86
+      },
+      "prior_intercept": -0.1279913265556254,
+      "start": "2024-10-04",
+      "update_intercept_range": [
+        -0.20506577863104927,
+        0.0404017433944256
+      ],
+      "weeks": 37
+    },
+    "2025|PL": {
+      "contrasts": {
+        "NHL-ANCHOR-PRIOR-v1|original": {
+          "difference": 0.0010361774258810593,
+          "test": {
+            "difference": 0.0010361774258810593,
+            "holm_p": 1,
+            "interval": [
+              -0.0020849886171212077,
+              0.004157343468883326
+            ],
+            "loo_range": [
+              0.0005244359069347103,
+              0.0015374730025017416
+            ],
+            "p": 0.5050594582953791,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        },
+        "NHL-ANCHOR-UPDATE-v1|NHL-ANCHOR-PRIOR-v1": {
+          "difference": -0.00006935607098550832,
+          "test": {
+            "difference": -0.00006935607098550832,
+            "holm_p": 1,
+            "interval": [
+              -0.0013555424739644293,
+              0.0012168303319934127
+            ],
+            "loo_range": [
+              -0.00036424559365370174,
+              0.00018643705753387007
+            ],
+            "p": 0.9135222805853467,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        },
+        "NHL-ANCHOR-UPDATE-v1|original": {
+          "difference": 0.000966821354895551,
+          "test": {
+            "difference": 0.000966821354895551,
+            "holm_p": 1,
+            "interval": [
+              -0.0021084202405818957,
+              0.004042062950372998
+            ],
+            "loo_range": [
+              0.00030646307778464123,
+              0.0014765308711831683
+            ],
+            "p": 0.5277624558923252,
+            "week_counts": {
+              "2024-09-30": 2,
+              "2024-10-07": 38,
+              "2024-10-14": 49,
+              "2024-10-21": 49,
+              "2024-10-28": 52,
+              "2024-11-04": 47,
+              "2024-11-11": 49,
+              "2024-11-18": 46,
+              "2024-11-25": 59,
+              "2024-12-02": 50,
+              "2024-12-09": 51,
+              "2024-12-16": 51,
+              "2024-12-23": 41,
+              "2024-12-30": 51,
+              "2025-01-06": 52,
+              "2025-01-13": 51,
+              "2025-01-20": 54,
+              "2025-01-27": 50,
+              "2025-02-03": 48,
+              "2025-02-17": 24,
+              "2025-02-24": 51,
+              "2025-03-03": 54,
+              "2025-03-10": 52,
+              "2025-03-17": 52,
+              "2025-03-24": 53,
+              "2025-03-31": 52,
+              "2025-04-07": 55,
+              "2025-04-14": 34,
+              "2025-04-21": 26,
+              "2025-04-28": 16,
+              "2025-05-05": 13,
+              "2025-05-12": 10,
+              "2025-05-19": 6,
+              "2025-05-26": 4,
+              "2025-06-02": 2,
+              "2025-06-09": 3,
+              "2025-06-16": 1
+            },
+            "weeks": 37
+          }
+        }
+      },
+      "dates": 224,
+      "games": 1398,
+      "invariance_checked_on": "2025-01-30",
+      "last": "2025-06-17",
+      "max_current_games": 1395,
+      "metrics": {
+        "NHL-ANCHOR-PRIOR-v1": {
+          "brier": 0.2262923784982442,
+          "forecast_minus_observed": -0.02178982339764457,
+          "joint_intercept_slope": [
+            -0.10478385283093018,
+            0.6929949504011219
+          ],
+          "log": 0.6446265691372086,
+          "mean": 0.3358639677325414,
+          "offset_intercept": 0.1003452461994341
+        },
+        "NHL-ANCHOR-UPDATE-v1": {
+          "brier": 0.2263081073793874,
+          "forecast_minus_observed": -0.019028513858289575,
+          "joint_intercept_slope": [
+            -0.11683814648485853,
+            0.6881255501886525
+          ],
+          "log": 0.6445572130662232,
+          "mean": 0.3386252772718964,
+          "offset_intercept": 0.08746067015570927
+        },
+        "original": {
+          "brier": 0.2259808482010406,
+          "forecast_minus_observed": 0.005246414982117309,
+          "joint_intercept_slope": [
+            -0.1907849024716232,
+            0.69299495040137
+          ],
+          "log": 0.6435903917113276,
+          "mean": 0.3629002061123033,
+          "offset_intercept": -0.023755296800128316
+        }
+      },
+      "observed": 0.35765379113018597,
+      "opening_dates_no_current_games": 5,
+      "phase_counts": {
+        "2": 1312,
+        "3": 86
+      },
+      "prior_intercept": -0.12410054299956257,
+      "start": "2024-10-04",
+      "update_intercept_range": [
+        -0.24141533084404285,
+        -0.028076251086467056
+      ],
+      "weeks": 37
+    }
+  },
+  "tests": {
+    "fit_dates": 1368,
+    "opening_checks": 36,
+    "score_equation_max_abs_error": 1.4864715014439867e-10,
+    "full_result_sha256": "35d8e7576b3958d637e4e2723eb67f1cfb8146c56b6d1f9516dc17867bb62d1c",
+    "nine_independent_tests": 9,
+    "deterministic": true,
+    "original_anchor_error": 1.383188563686133e-10,
+    "published_ledger_error": 0,
+    "unpriced_anchor_contracts": 12594,
+    "verified_games": 4198,
+    "verified_independent_club_receipts": 96,
+    "validation_description": "Reproduced all anchor forecasts 2022–25 and the pinned outcome ledger. Solved independent score equations for all 1,368 date/market fits, audited dates and counts, and checked each of 36 opening date/market fits against its prior intercept. Perturbing all still-ineligible current outcomes at each midpoint preserved the target-date fit. The nine contrasts, week intervals, deletion ranges, and Holm corrections followed independent direct calculations.",
+    "script": {
+      "path": "scripts/research/nhl_plan_a_individual_anchor_season_20261229.py",
+      "sha256": "58ee9db0c7731f0b972f2dd334fd4736abe4e8595861d469450e1ef5289ceeeb",
+      "function": "analyze(paths)",
+      "arguments": {
+        "predictions_zip": "pinned saved package",
+        "official_zip": "original NHL club receipts zip",
+        "official_receipts": "NHL receipt digest metadata",
+        "games_csv": "structural_anchor_games.csv"
+      },
+      "environment": "Python with NumPy and SciPy. Function returns a dict of aggregate findings, date adjustment tables and research forecast rows. Use sorted-key JSON with 2-space indentation and newline for the output digest. No runtime, package, CLI or storage changes.",
+      "commit": "a4275db6a4b8c61430b60c4bdf715018dbf58d74"
+    }
+  },
+  "decision": "None of the nine 2024–25 Holm tests passes at 5%. The prior-only moneyline interval is nominally below zero but does not survive correction. Rolling updates yield mixed results across markets and do not establish gain over prior-only. Preserve current research lead and all release roles. These inspected data are exploratory, not independent native evidence.",
+  "status": {
+    "A3_11": "December 29 11 paired publisher forecasts remain frozen pending official actual starts and finals.",
+    "A3_12": "Prior-season and seven-day-lag current-season calibration now tested on the fixed original historical panel. December 29 native enrollment 0/11 in #80 watch 04:21:36 CT, with 5/41 cumulative through December 28 including four exact 6.5. January 17 ordered and February 14 exact 6.5 remain sealed. Original Dec 15/16 prediction output bytes and Dec 21 feature bytes remain unavailable.",
+    "A4": "Requires original approval, exposure, timing and independent validation.",
+    "A5": "Requires original dated v0.1 rules, dispatch order and verified issuance."
+  },
+  "next": "Preserve native pairs before each scheduled start and verify final outcomes only in authorized cohorts. Today's first scheduled start is 6 PM CT. Continue original artifact recovery with new evidence."
+}

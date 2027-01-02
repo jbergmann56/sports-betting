@@ -1,0 +1,2212 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|05-CT",
+  "scheduled_ct": "2026-12-29T05:00:00-06:00",
+  "stage": "Pregame quote-eligibility freeze before joining historical outcomes",
+  "pr99_head_before": "7eb5792c5978aca5d52a212a1eaf8a6f7a083070",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead": 104,
+  "reference_heads": {
+    "PR80": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "protocol": {
+    "path": "docs/research/decisions/2026-12-29-nhl-capture-sensitivity-protocol.md",
+    "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+    "sha256": "6f245df79e517ddd8f356388fa625d3ddc22f1562546ddc3c0c25e1b3c54b686"
+  },
+  "method": "Use earliest strictly prior quote passing exactly matched NHL game, Bovada event/market/both selection IDs and side/line, original market cutoff, team and conditional league strength timing, and more than 24 hours between all additional seasonal calibration inputs' latest scheduled start and the capture. Do not choose by price or result. Retain both observed receipts and price IDs. Restrict performance input to originally matched contracts in 2023–24 and 2024–25. Exclude 2022–23 from performance. This uses only metadata and prices with no outcome join.",
+  "decision": "Freeze the 45 eligible market keys and chronology. Do not add new physical games or market samples to full selected cohorts.",
+  "case_freeze_sha256": "8e833367fdad3b0fa283928780349265ff4e4c73b43b0bb978ccd45d381ef8a2",
+  "scope_hashes": [
+    [
+      "docs/research/JOB_SCOPE_RULES.md",
+      "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    ],
+    [
+      "ROADMAP.md",
+      "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    ],
+    [
+      "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    ]
+  ],
+  "inputs": {
+    "market": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb",
+    "board": "ebc490c9f1ace248e5dedb006e215edcba49a9b60f42f3ac75e02cce79e77ad6",
+    "clock": "1bf487a5f28667941b57c42d213ccc1642e2ae3c983f1fb219c4a60d7646eedf",
+    "receipts": "950094f7bea951f62347f3d0ac6e14dfb4d32624f488cb65bd3a1aa6285ad550",
+    "selected": "79b2cf2195be4d63db9059fd9b5711ac36a136b6863b4018a50c34f2ac8cb419"
+  },
+  "quote_inventory": {
+    "2022-23|ML": {
+      "selected": 21,
+      "earlier": 0,
+      "gameMarketsWithEarlier": 0,
+      "changedEvent": 0,
+      "changedContract": 0,
+      "changedInstrument": 0,
+      "unchangedPrices": 0,
+      "changedPrices": 0
+    },
+    "2022-23|OU": {
+      "selected": 21,
+      "earlier": 0,
+      "gameMarketsWithEarlier": 0,
+      "changedEvent": 0,
+      "changedContract": 0,
+      "changedInstrument": 0,
+      "unchangedPrices": 0,
+      "changedPrices": 0
+    },
+    "2022-23|PL": {
+      "selected": 21,
+      "earlier": 0,
+      "gameMarketsWithEarlier": 0,
+      "changedEvent": 0,
+      "changedContract": 0,
+      "changedInstrument": 0,
+      "unchangedPrices": 0,
+      "changedPrices": 0
+    },
+    "2023-24|ML": {
+      "selected": 93,
+      "earlier": 4,
+      "gameMarketsWithEarlier": 4,
+      "changedEvent": 0,
+      "changedContract": 0,
+      "changedInstrument": 0,
+      "unchangedPrices": 0,
+      "changedPrices": 4
+    },
+    "2023-24|OU": {
+      "selected": 93,
+      "earlier": 4,
+      "gameMarketsWithEarlier": 4,
+      "changedEvent": 0,
+      "changedContract": 1,
+      "changedInstrument": 0,
+      "unchangedPrices": 1,
+      "changedPrices": 2
+    },
+    "2023-24|PL": {
+      "selected": 93,
+      "earlier": 4,
+      "gameMarketsWithEarlier": 4,
+      "changedEvent": 0,
+      "changedContract": 0,
+      "changedInstrument": 0,
+      "unchangedPrices": 0,
+      "changedPrices": 4
+    },
+    "2024-25|ML": {
+      "selected": 104,
+      "earlier": 42,
+      "gameMarketsWithEarlier": 28,
+      "changedEvent": 4,
+      "changedContract": 0,
+      "changedInstrument": 0,
+      "unchangedPrices": 15,
+      "changedPrices": 23
+    },
+    "2024-25|OU": {
+      "selected": 104,
+      "earlier": 42,
+      "gameMarketsWithEarlier": 28,
+      "changedEvent": 4,
+      "changedContract": 4,
+      "changedInstrument": 0,
+      "unchangedPrices": 18,
+      "changedPrices": 16
+    },
+    "2024-25|PL": {
+      "selected": 104,
+      "earlier": 42,
+      "gameMarketsWithEarlier": 28,
+      "changedEvent": 4,
+      "changedContract": 3,
+      "changedInstrument": 0,
+      "unchangedPrices": 18,
+      "changedPrices": 17
+    }
+  },
+  "non_earlier_alternatives": 0,
+  "exclusions": {
+    "no_earlier": 277,
+    "original_feature_clock": 4
+  },
+  "inspected_earlier_candidates": 77,
+  "eligible_earlier_candidates": 62,
+  "frozen_comparisons": [
+    {
+      "game_id": "2023020358",
+      "date": "2023-12-02",
+      "season": "2023-24",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2023-11-27",
+      "selected": {
+        "capture_utc": "2023-12-02T20:14:59Z",
+        "response_sha256": "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f",
+        "market_id": "294238294",
+        "event_id": "12722421",
+        "selection_ids": [
+          "1480945651",
+          "1480945650"
+        ],
+        "price_ids": [
+          "15200186522",
+          "15200186521"
+        ],
+        "request_utc": "2026-12-22T06:55:47.680870+00:00",
+        "retrieved_utc": "2026-12-22T06:55:54.343534+00:00",
+        "schedule_cutoff_utc": "2023-12-02T21:30:00Z",
+        "calibration_gap_seconds": 580499
+      },
+      "earlier": {
+        "capture_utc": "2023-12-02T08:35:09Z",
+        "response_sha256": "26559fa2140be7425c806bc40633418e5c0c4535020c6354c4a0088e532ca2eb",
+        "market_id": "294238294",
+        "event_id": "12722421",
+        "selection_ids": [
+          "1480945651",
+          "1480945650"
+        ],
+        "price_ids": [
+          "15193047763",
+          "15193047764"
+        ],
+        "request_utc": "2026-12-22T06:55:42.236000+00:00",
+        "retrieved_utc": "2026-12-22T06:55:50.082574+00:00",
+        "schedule_cutoff_utc": "2023-12-02T21:30:00Z",
+        "calibration_gap_seconds": 538509
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2023020359",
+      "date": "2023-12-02",
+      "season": "2023-24",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2023-11-27",
+      "selected": {
+        "capture_utc": "2023-12-02T20:14:59Z",
+        "response_sha256": "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f",
+        "market_id": "294238322",
+        "event_id": "12722422",
+        "selection_ids": [
+          "1480945735",
+          "1480945734"
+        ],
+        "price_ids": [
+          "15200293850",
+          "15200293849"
+        ],
+        "request_utc": "2026-12-22T06:55:47.680870+00:00",
+        "retrieved_utc": "2026-12-22T06:55:54.343534+00:00",
+        "schedule_cutoff_utc": "2023-12-02T23:00:00Z",
+        "calibration_gap_seconds": 580499
+      },
+      "earlier": {
+        "capture_utc": "2023-12-02T08:35:09Z",
+        "response_sha256": "26559fa2140be7425c806bc40633418e5c0c4535020c6354c4a0088e532ca2eb",
+        "market_id": "294238322",
+        "event_id": "12722422",
+        "selection_ids": [
+          "1480945735",
+          "1480945734"
+        ],
+        "price_ids": [
+          "15192391037",
+          "15192391038"
+        ],
+        "request_utc": "2026-12-22T06:55:42.236000+00:00",
+        "retrieved_utc": "2026-12-22T06:55:50.082574+00:00",
+        "schedule_cutoff_utc": "2023-12-02T23:00:00Z",
+        "calibration_gap_seconds": 538509
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2023020359",
+      "date": "2023-12-02",
+      "season": "2023-24",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2023-11-27",
+      "selected": {
+        "capture_utc": "2023-12-02T20:14:59Z",
+        "response_sha256": "5a8ccbbc2b196fd9bc9d9bc2dd33a53992d3e177cfac8d4a653267133a77364f",
+        "market_id": "294238323",
+        "event_id": "12722422",
+        "selection_ids": [
+          "1480945743",
+          "1480945742"
+        ],
+        "price_ids": [
+          "15200293856",
+          "15200293855"
+        ],
+        "request_utc": "2026-12-22T06:55:47.680870+00:00",
+        "retrieved_utc": "2026-12-22T06:55:54.343534+00:00",
+        "schedule_cutoff_utc": "2023-12-02T23:00:00Z",
+        "calibration_gap_seconds": 580499
+      },
+      "earlier": {
+        "capture_utc": "2023-12-02T08:35:09Z",
+        "response_sha256": "26559fa2140be7425c806bc40633418e5c0c4535020c6354c4a0088e532ca2eb",
+        "market_id": "294238323",
+        "event_id": "12722422",
+        "selection_ids": [
+          "1480945743",
+          "1480945742"
+        ],
+        "price_ids": [
+          "15193208273",
+          "15193208274"
+        ],
+        "request_utc": "2026-12-22T06:55:42.236000+00:00",
+        "retrieved_utc": "2026-12-22T06:55:50.082574+00:00",
+        "schedule_cutoff_utc": "2023-12-02T23:00:00Z",
+        "calibration_gap_seconds": 538509
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2023020689",
+      "date": "2024-01-17",
+      "season": "2023-24",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-01-15",
+      "selected": {
+        "capture_utc": "2024-01-17T23:31:25Z",
+        "response_sha256": "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2",
+        "market_id": "298733162",
+        "event_id": "12834524",
+        "selection_ids": [
+          "1503784843",
+          "1503784844"
+        ],
+        "price_ids": [
+          "15547903589",
+          "15547903590"
+        ],
+        "request_utc": "2026-12-22T06:53:28.075472+00:00",
+        "retrieved_utc": "2026-12-22T06:53:34.191340+00:00",
+        "schedule_cutoff_utc": "2024-01-18T00:00:00Z",
+        "calibration_gap_seconds": 592285
+      },
+      "earlier": {
+        "capture_utc": "2024-01-16T23:22:04Z",
+        "response_sha256": "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d",
+        "market_id": "298733162",
+        "event_id": "12834524",
+        "selection_ids": [
+          "1503784843",
+          "1503784844"
+        ],
+        "price_ids": [
+          "15538503210",
+          "15538503209"
+        ],
+        "request_utc": "2026-12-22T06:53:27.338533+00:00",
+        "retrieved_utc": "2026-12-22T06:53:34.809581+00:00",
+        "schedule_cutoff_utc": "2024-01-18T00:00:00Z",
+        "calibration_gap_seconds": 505324
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2023020690",
+      "date": "2024-01-17",
+      "season": "2023-24",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-01-15",
+      "selected": {
+        "capture_utc": "2024-01-17T23:31:25Z",
+        "response_sha256": "84692c58e6e4fbd16e352377d82827484fcd1369a4b400ecc1956460c4611bc2",
+        "market_id": "298733206",
+        "event_id": "12834525",
+        "selection_ids": [
+          "1503785075",
+          "1503785076"
+        ],
+        "price_ids": [
+          "15548029027",
+          "15548029028"
+        ],
+        "request_utc": "2026-12-22T06:53:28.075472+00:00",
+        "retrieved_utc": "2026-12-22T06:53:34.191340+00:00",
+        "schedule_cutoff_utc": "2024-01-18T00:00:00Z",
+        "calibration_gap_seconds": 592285
+      },
+      "earlier": {
+        "capture_utc": "2024-01-16T23:22:04Z",
+        "response_sha256": "204b62627a9550f7160f677fd4a374996b07c485b91fb25d8dd5c2076071b87d",
+        "market_id": "298733206",
+        "event_id": "12834525",
+        "selection_ids": [
+          "1503785075",
+          "1503785076"
+        ],
+        "price_ids": [
+          "15538519564",
+          "15538519563"
+        ],
+        "request_utc": "2026-12-22T06:53:27.338533+00:00",
+        "retrieved_utc": "2026-12-22T06:53:34.809581+00:00",
+        "schedule_cutoff_utc": "2024-01-18T00:00:00Z",
+        "calibration_gap_seconds": 505324
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020001",
+      "date": "2024-10-04",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-02T16:23:29Z",
+        "response_sha256": "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14",
+        "market_id": "346744378",
+        "event_id": "13895097",
+        "selection_ids": [
+          "1689622941",
+          "1689622940"
+        ],
+        "price_ids": [
+          "17904517367",
+          "17904517368"
+        ],
+        "request_utc": "2026-12-22T06:53:40.670927+00:00",
+        "retrieved_utc": "2026-12-22T06:53:48.219735+00:00",
+        "schedule_cutoff_utc": "2024-10-04T17:00:00Z",
+        "calibration_gap_seconds": 8612609
+      },
+      "earlier": {
+        "capture_utc": "2024-08-30T18:31:36Z",
+        "response_sha256": "3be2270448834d7040209bd74e256169738a8d4b25e37969bf6cb577ae8fe8ca",
+        "market_id": "346744378",
+        "event_id": "13895097",
+        "selection_ids": [
+          "1689622941",
+          "1689622940"
+        ],
+        "price_ids": [
+          "17532979770",
+          "17532979771"
+        ],
+        "request_utc": "2026-12-22T06:56:03.281325+00:00",
+        "retrieved_utc": "2026-12-22T06:56:09.806914+00:00",
+        "schedule_cutoff_utc": "2024-10-04T17:00:00Z",
+        "calibration_gap_seconds": 5769096
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020001",
+      "date": "2024-10-04",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-02T16:23:29Z",
+        "response_sha256": "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14",
+        "market_id": "346744372",
+        "event_id": "13895097",
+        "selection_ids": [
+          "1689622944",
+          "1689622945"
+        ],
+        "price_ids": [
+          "17676584347",
+          "17676584346"
+        ],
+        "request_utc": "2026-12-22T06:53:40.670927+00:00",
+        "retrieved_utc": "2026-12-22T06:53:48.219735+00:00",
+        "schedule_cutoff_utc": "2024-10-04T17:00:00Z",
+        "calibration_gap_seconds": 8612609
+      },
+      "earlier": {
+        "capture_utc": "2024-08-30T18:31:36Z",
+        "response_sha256": "3be2270448834d7040209bd74e256169738a8d4b25e37969bf6cb577ae8fe8ca",
+        "market_id": "346744372",
+        "event_id": "13895097",
+        "selection_ids": [
+          "1689622944",
+          "1689622945"
+        ],
+        "price_ids": [
+          "17532979775",
+          "17532979774"
+        ],
+        "request_utc": "2026-12-22T06:56:03.281325+00:00",
+        "retrieved_utc": "2026-12-22T06:56:09.806914+00:00",
+        "schedule_cutoff_utc": "2024-10-04T17:00:00Z",
+        "calibration_gap_seconds": 5769096
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020003",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352808622",
+        "event_id": "14026994",
+        "selection_ids": [
+          "1709563556",
+          "1709563555"
+        ],
+        "price_ids": [
+          "17988431319",
+          "17988431320"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "earlier": {
+        "capture_utc": "2024-10-02T16:23:29Z",
+        "response_sha256": "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14",
+        "market_id": "352808622",
+        "event_id": "14026994",
+        "selection_ids": [
+          "1709563556",
+          "1709563555"
+        ],
+        "price_ids": [
+          "17729588976",
+          "17729588977"
+        ],
+        "request_utc": "2026-12-22T06:53:40.670927+00:00",
+        "retrieved_utc": "2026-12-22T06:53:48.219735+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 8612609
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020003",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352808626",
+        "event_id": "14026994",
+        "selection_ids": [
+          "1709563564",
+          "1709563563"
+        ],
+        "price_ids": [
+          "17988591760",
+          "17988591759"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "earlier": {
+        "capture_utc": "2024-10-02T16:23:29Z",
+        "response_sha256": "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14",
+        "market_id": "352808626",
+        "event_id": "14026994",
+        "selection_ids": [
+          "1709563564",
+          "1709563563"
+        ],
+        "price_ids": [
+          "17729588978",
+          "17729588979"
+        ],
+        "request_utc": "2026-12-22T06:53:40.670927+00:00",
+        "retrieved_utc": "2026-12-22T06:53:48.219735+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 8612609
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020004",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "354916963",
+        "event_id": "14074353",
+        "selection_ids": [
+          "1716774172",
+          "1716774171"
+        ],
+        "price_ids": [
+          "17988593538",
+          "17988593539"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "earlier": {
+        "capture_utc": "2024-10-02T16:23:29Z",
+        "response_sha256": "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14",
+        "market_id": "354916963",
+        "event_id": "14074353",
+        "selection_ids": [
+          "1716774172",
+          "1716774171"
+        ],
+        "price_ids": [
+          "17729606999",
+          "17729606998"
+        ],
+        "request_utc": "2026-12-22T06:53:40.670927+00:00",
+        "retrieved_utc": "2026-12-22T06:53:48.219735+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 8612609
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020004",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "354916936",
+        "event_id": "14074353",
+        "selection_ids": [
+          "1716774180",
+          "1716774179"
+        ],
+        "price_ids": [
+          "17988593577",
+          "17988593576"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "earlier": {
+        "capture_utc": "2024-10-02T16:23:29Z",
+        "response_sha256": "12d3bf0976bbdaa8fa713a384ca83be14f38873415d6514f8c38331b0db80f14",
+        "market_id": "354916936",
+        "event_id": "14074353",
+        "selection_ids": [
+          "1716774180",
+          "1716774179"
+        ],
+        "price_ids": [
+          "17729626630",
+          "17729626629"
+        ],
+        "request_utc": "2026-12-22T06:53:40.670927+00:00",
+        "retrieved_utc": "2026-12-22T06:53:48.219735+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 8612609
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020005",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "347628681",
+        "event_id": "13912670",
+        "selection_ids": [
+          "1692352685",
+          "1692352684"
+        ],
+        "price_ids": [
+          "17987015123",
+          "17987015124"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "earlier": {
+        "capture_utc": "2024-08-30T18:31:36Z",
+        "response_sha256": "3be2270448834d7040209bd74e256169738a8d4b25e37969bf6cb577ae8fe8ca",
+        "market_id": "347628681",
+        "event_id": "13912670",
+        "selection_ids": [
+          "1692352685",
+          "1692352684"
+        ],
+        "price_ids": [
+          "17532984739",
+          "17532984740"
+        ],
+        "request_utc": "2026-12-22T06:56:03.281325+00:00",
+        "retrieved_utc": "2026-12-22T06:56:09.806914+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 5769096
+      },
+      "other_eligible_alternatives": 2
+    },
+    {
+      "game_id": "2024020005",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "347628687",
+        "event_id": "13912670",
+        "selection_ids": [
+          "1692352693",
+          "1692352692"
+        ],
+        "price_ids": [
+          "17987015154",
+          "17987015153"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "earlier": {
+        "capture_utc": "2024-08-30T18:31:36Z",
+        "response_sha256": "3be2270448834d7040209bd74e256169738a8d4b25e37969bf6cb577ae8fe8ca",
+        "market_id": "347628687",
+        "event_id": "13912670",
+        "selection_ids": [
+          "1692352693",
+          "1692352692"
+        ],
+        "price_ids": [
+          "17532984753",
+          "17532984754"
+        ],
+        "request_utc": "2026-12-22T06:56:03.281325+00:00",
+        "retrieved_utc": "2026-12-22T06:56:09.806914+00:00",
+        "schedule_cutoff_utc": "2024-10-08T20:30:00Z",
+        "calibration_gap_seconds": 5769096
+      },
+      "other_eligible_alternatives": 2
+    },
+    {
+      "game_id": "2024020006",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352252749",
+        "event_id": "14015150",
+        "selection_ids": [
+          "1707665018",
+          "1707665017"
+        ],
+        "price_ids": [
+          "18004817610",
+          "18004817611"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352252749",
+        "event_id": "14015150",
+        "selection_ids": [
+          "1707665018",
+          "1707665017"
+        ],
+        "price_ids": [
+          "17984870455",
+          "17984870454"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020006",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352252745",
+        "event_id": "14015150",
+        "selection_ids": [
+          "1707665021",
+          "1707665022"
+        ],
+        "price_ids": [
+          "18003334695",
+          "18003334696"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352252745",
+        "event_id": "14015150",
+        "selection_ids": [
+          "1707665021",
+          "1707665022"
+        ],
+        "price_ids": [
+          "17729716574",
+          "17729716575"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020007",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352253005",
+        "event_id": "14015155",
+        "selection_ids": [
+          "1707666300",
+          "1707666299"
+        ],
+        "price_ids": [
+          "18003579427",
+          "18003579426"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352253005",
+        "event_id": "14015155",
+        "selection_ids": [
+          "1707666300",
+          "1707666299"
+        ],
+        "price_ids": [
+          "17934140401",
+          "17934140400"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020008",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352253717",
+        "event_id": "14015176",
+        "selection_ids": [
+          "1707669951",
+          "1707669950"
+        ],
+        "price_ids": [
+          "18004604100",
+          "18004604101"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352253717",
+        "event_id": "14015176",
+        "selection_ids": [
+          "1707669951",
+          "1707669950"
+        ],
+        "price_ids": [
+          "17982732716",
+          "17982732715"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020008",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352253703",
+        "event_id": "14015176",
+        "selection_ids": [
+          "1707669959",
+          "1707669958"
+        ],
+        "price_ids": [
+          "18004533244",
+          "18004533243"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352253703",
+        "event_id": "14015176",
+        "selection_ids": [
+          "1707669959",
+          "1707669958"
+        ],
+        "price_ids": [
+          "17982732725",
+          "17982732724"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020009",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352254569",
+        "event_id": "14015206",
+        "selection_ids": [
+          "1707674385",
+          "1707674384"
+        ],
+        "price_ids": [
+          "18004817672",
+          "18004817673"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352254569",
+        "event_id": "14015206",
+        "selection_ids": [
+          "1707674385",
+          "1707674384"
+        ],
+        "price_ids": [
+          "17729777510",
+          "17729777511"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020009",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352254580",
+        "event_id": "14015206",
+        "selection_ids": [
+          "1707674388",
+          "1707674389"
+        ],
+        "price_ids": [
+          "18003400144",
+          "18003400143"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "352254580",
+        "event_id": "14015206",
+        "selection_ids": [
+          "1707674388",
+          "1707674389"
+        ],
+        "price_ids": [
+          "18002596392",
+          "18002596391"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020009",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352254568",
+        "event_id": "14015206",
+        "selection_ids": [
+          "1707674393",
+          "1707674392"
+        ],
+        "price_ids": [
+          "18003593275",
+          "18003593274"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352254568",
+        "event_id": "14015206",
+        "selection_ids": [
+          "1707674393",
+          "1707674392"
+        ],
+        "price_ids": [
+          "17729777512",
+          "17729777513"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020010",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352255089",
+        "event_id": "14015216",
+        "selection_ids": [
+          "1707677092",
+          "1707677091"
+        ],
+        "price_ids": [
+          "18003508195",
+          "18003508196"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352255089",
+        "event_id": "14015216",
+        "selection_ids": [
+          "1707677092",
+          "1707677091"
+        ],
+        "price_ids": [
+          "17729783581",
+          "17729783580"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020010",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352255075",
+        "event_id": "14015216",
+        "selection_ids": [
+          "1707677095",
+          "1707677096"
+        ],
+        "price_ids": [
+          "18004817703",
+          "18004817702"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352255075",
+        "event_id": "14015216",
+        "selection_ids": [
+          "1707677095",
+          "1707677096"
+        ],
+        "price_ids": [
+          "17729783585",
+          "17729783584"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-09T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020012",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352253488",
+        "event_id": "14015169",
+        "selection_ids": [
+          "1707668871",
+          "1707668870"
+        ],
+        "price_ids": [
+          "17729809070",
+          "17729809069"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352253488",
+        "event_id": "14015169",
+        "selection_ids": [
+          "1707668871",
+          "1707668870"
+        ],
+        "price_ids": [
+          "17729809070",
+          "17729809069"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020012",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352253505",
+        "event_id": "14015169",
+        "selection_ids": [
+          "1707668874",
+          "1707668875"
+        ],
+        "price_ids": [
+          "18004817795",
+          "18004817794"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-07T18:11:30Z",
+        "response_sha256": "542d096b7981e0ef34341290f03bc9974154c65aa9fa2625a03bc58661191884",
+        "market_id": "352253505",
+        "event_id": "14015169",
+        "selection_ids": [
+          "1707668874",
+          "1707668875"
+        ],
+        "price_ids": [
+          "17729809085",
+          "17729809086"
+        ],
+        "request_utc": "2026-12-22T06:53:44.964538+00:00",
+        "retrieved_utc": "2026-12-22T06:53:51.656737+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9051090
+      },
+      "other_eligible_alternatives": 1
+    },
+    {
+      "game_id": "2024020013",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352254913",
+        "event_id": "14015210",
+        "selection_ids": [
+          "1707676038",
+          "1707676037"
+        ],
+        "price_ids": [
+          "18004817944",
+          "18004817945"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "352254913",
+        "event_id": "14015210",
+        "selection_ids": [
+          "1707676038",
+          "1707676037"
+        ],
+        "price_ids": [
+          "17999340032",
+          "17999340031"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020013",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352254900",
+        "event_id": "14015210",
+        "selection_ids": [
+          "1707676041",
+          "1707676042"
+        ],
+        "price_ids": [
+          "18004818291",
+          "18004818290"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "352254900",
+        "event_id": "14015210",
+        "selection_ids": [
+          "1707676041",
+          "1707676042"
+        ],
+        "price_ids": [
+          "17999340035",
+          "17999340036"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020016",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "359657208",
+        "event_id": "14167352",
+        "selection_ids": [
+          "1733341925",
+          "1733341924"
+        ],
+        "price_ids": [
+          "18004817753",
+          "18004817754"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "359657208",
+        "event_id": "14167352",
+        "selection_ids": [
+          "1733341925",
+          "1733341924"
+        ],
+        "price_ids": [
+          "17987570735",
+          "17987570734"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020016",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "359657221",
+        "event_id": "14167352",
+        "selection_ids": [
+          "1733341933",
+          "1733341932"
+        ],
+        "price_ids": [
+          "18004818192",
+          "18004818191"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "359657221",
+        "event_id": "14167352",
+        "selection_ids": [
+          "1733341933",
+          "1733341932"
+        ],
+        "price_ids": [
+          "17987570737",
+          "17987570736"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020017",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352255391",
+        "event_id": "14015234",
+        "selection_ids": [
+          "1707678883",
+          "1707678882"
+        ],
+        "price_ids": [
+          "18004817743",
+          "18004817744"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "352255391",
+        "event_id": "14015234",
+        "selection_ids": [
+          "1707678883",
+          "1707678882"
+        ],
+        "price_ids": [
+          "17729905471",
+          "17729905472"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020018",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "359657244",
+        "event_id": "14167353",
+        "selection_ids": [
+          "1733342156",
+          "1733342155"
+        ],
+        "price_ids": [
+          "18004818991",
+          "18004818992"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "359657244",
+        "event_id": "14167353",
+        "selection_ids": [
+          "1733342156",
+          "1733342155"
+        ],
+        "price_ids": [
+          "17987573626",
+          "17987573625"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020018",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "359657253",
+        "event_id": "14167353",
+        "selection_ids": [
+          "1733342159",
+          "1733342160"
+        ],
+        "price_ids": [
+          "18004819136",
+          "18004819135"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "359657253",
+        "event_id": "14167353",
+        "selection_ids": [
+          "1733342159",
+          "1733342160"
+        ],
+        "price_ids": [
+          "17987573637",
+          "17987573636"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020018",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "359657241",
+        "event_id": "14167353",
+        "selection_ids": [
+          "1733342164",
+          "1733342163"
+        ],
+        "price_ids": [
+          "18004818954",
+          "18004818953"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "359657241",
+        "event_id": "14167353",
+        "selection_ids": [
+          "1733342164",
+          "1733342163"
+        ],
+        "price_ids": [
+          "17987573635",
+          "17987573634"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020019",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352255877",
+        "event_id": "14015250",
+        "selection_ids": [
+          "1707681707",
+          "1707681706"
+        ],
+        "price_ids": [
+          "18004818161",
+          "18004818162"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9223876
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "352255877",
+        "event_id": "14015250",
+        "selection_ids": [
+          "1707681707",
+          "1707681706"
+        ],
+        "price_ids": [
+          "17946073851",
+          "17946073852"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-10T23:00:00Z",
+        "calibration_gap_seconds": 9207622
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020020",
+      "date": "2024-10-11",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352256634",
+        "event_id": "14015277",
+        "selection_ids": [
+          "1707685445",
+          "1707685444"
+        ],
+        "price_ids": [
+          "17729996084",
+          "17729996085"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-11T23:00:00Z",
+        "calibration_gap_seconds": 436276
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "352256634",
+        "event_id": "14015277",
+        "selection_ids": [
+          "1707685445",
+          "1707685444"
+        ],
+        "price_ids": [
+          "17729996084",
+          "17729996085"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-11T23:00:00Z",
+        "calibration_gap_seconds": 420022
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020020",
+      "date": "2024-10-11",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352256616",
+        "event_id": "14015277",
+        "selection_ids": [
+          "1707685448",
+          "1707685449"
+        ],
+        "price_ids": [
+          "17729996091",
+          "17729996090"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-11T23:00:00Z",
+        "calibration_gap_seconds": 436276
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "352256616",
+        "event_id": "14015277",
+        "selection_ids": [
+          "1707685448",
+          "1707685449"
+        ],
+        "price_ids": [
+          "17729996091",
+          "17729996090"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-11T23:00:00Z",
+        "calibration_gap_seconds": 420022
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020020",
+      "date": "2024-10-11",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2024-09-30",
+      "selected": {
+        "capture_utc": "2024-10-09T18:11:16Z",
+        "response_sha256": "4ea3e9ef72f59f506489b07ba8a3d355aa8f28a3d3a0114b9acf2f407358d156",
+        "market_id": "352256614",
+        "event_id": "14015277",
+        "selection_ids": [
+          "1707685453",
+          "1707685452"
+        ],
+        "price_ids": [
+          "17729996088",
+          "17729996089"
+        ],
+        "request_utc": "2026-12-22T06:53:46.583093+00:00",
+        "retrieved_utc": "2026-12-22T06:53:56.351857+00:00",
+        "schedule_cutoff_utc": "2024-10-11T23:00:00Z",
+        "calibration_gap_seconds": 436276
+      },
+      "earlier": {
+        "capture_utc": "2024-10-09T13:40:22Z",
+        "response_sha256": "8a62c5f7f9be3a4b075f44fcb02ed522e4f4a2f06136f354c4f0df0953006a55",
+        "market_id": "352256614",
+        "event_id": "14015277",
+        "selection_ids": [
+          "1707685453",
+          "1707685452"
+        ],
+        "price_ids": [
+          "17729996088",
+          "17729996089"
+        ],
+        "request_utc": "2026-12-29T06:27:02.843249+00:00",
+        "retrieved_utc": "2026-12-29T06:27:15.495572+00:00",
+        "schedule_cutoff_utc": "2024-10-11T23:00:00Z",
+        "calibration_gap_seconds": 420022
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020564",
+      "date": "2024-12-27",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2024-12-23",
+      "selected": {
+        "capture_utc": "2024-12-27T22:20:26Z",
+        "response_sha256": "3af406d9bc4a78ab1ac77db456cd2ff3f837f269292b15ce50f195d5f66aa169",
+        "market_id": "368846481",
+        "event_id": "14451531",
+        "selection_ids": [
+          "1776155171",
+          "1776155170"
+        ],
+        "price_ids": [
+          "18766168683",
+          "18766168682"
+        ],
+        "request_utc": "2026-12-22T06:54:34.203447+00:00",
+        "retrieved_utc": "2026-12-22T06:54:40.818093+00:00",
+        "schedule_cutoff_utc": "2024-12-28T00:00:00Z",
+        "calibration_gap_seconds": 588026
+      },
+      "earlier": {
+        "capture_utc": "2024-12-27T21:59:46Z",
+        "response_sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+        "market_id": "368846481",
+        "event_id": "14451531",
+        "selection_ids": [
+          "1776155171",
+          "1776155170"
+        ],
+        "price_ids": [
+          "18765996841",
+          "18765996840"
+        ],
+        "request_utc": "2026-12-22T06:53:58.100646+00:00",
+        "retrieved_utc": "2026-12-22T06:54:03.901580+00:00",
+        "schedule_cutoff_utc": "2024-12-28T00:00:00Z",
+        "calibration_gap_seconds": 586786
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024020564",
+      "date": "2024-12-27",
+      "season": "2024-25",
+      "market": "OU",
+      "side": "O",
+      "line": "6.5",
+      "block": "2024-12-23",
+      "selected": {
+        "capture_utc": "2024-12-27T22:20:26Z",
+        "response_sha256": "3af406d9bc4a78ab1ac77db456cd2ff3f837f269292b15ce50f195d5f66aa169",
+        "market_id": "368846499",
+        "event_id": "14451531",
+        "selection_ids": [
+          "1776155174",
+          "1776155175"
+        ],
+        "price_ids": [
+          "18765069068",
+          "18765069067"
+        ],
+        "request_utc": "2026-12-22T06:54:34.203447+00:00",
+        "retrieved_utc": "2026-12-22T06:54:40.818093+00:00",
+        "schedule_cutoff_utc": "2024-12-28T00:00:00Z",
+        "calibration_gap_seconds": 588026
+      },
+      "earlier": {
+        "capture_utc": "2024-12-27T21:59:46Z",
+        "response_sha256": "3d1684b444a570e9fb31de34219a4315c27c2397c2fe0a5e2309e6aca52e98c5",
+        "market_id": "368846499",
+        "event_id": "14451531",
+        "selection_ids": [
+          "1776155174",
+          "1776155175"
+        ],
+        "price_ids": [
+          "18765069068",
+          "18765069067"
+        ],
+        "request_utc": "2026-12-22T06:53:58.100646+00:00",
+        "retrieved_utc": "2026-12-22T06:54:03.901580+00:00",
+        "schedule_cutoff_utc": "2024-12-28T00:00:00Z",
+        "calibration_gap_seconds": 586786
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024021285",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2025-04-14",
+      "selected": {
+        "capture_utc": "2025-04-14T07:06:09Z",
+        "response_sha256": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+        "market_id": "391022801",
+        "event_id": "15055665",
+        "selection_ids": [
+          "1883062559",
+          "1883062557"
+        ],
+        "price_ids": [
+          "20817152235",
+          "20817152236"
+        ],
+        "request_utc": "2026-12-22T06:54:34.203447+00:00",
+        "retrieved_utc": "2026-12-22T06:54:40.285947+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 534969
+      },
+      "earlier": {
+        "capture_utc": "2025-04-14T06:02:28Z",
+        "response_sha256": "7c6c33595ca43921c5a6134a749a3c5fe6fe078edafeac083bb709d05bd7efff",
+        "market_id": "391022801",
+        "event_id": "15055665",
+        "selection_ids": [
+          "1883062559",
+          "1883062557"
+        ],
+        "price_ids": [
+          "20817152235",
+          "20817152236"
+        ],
+        "request_utc": "2026-12-22T06:55:55.393532+00:00",
+        "retrieved_utc": "2026-12-22T06:56:03.057854+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 531148
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024021285",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2025-04-14",
+      "selected": {
+        "capture_utc": "2025-04-14T07:06:09Z",
+        "response_sha256": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+        "market_id": "391022808",
+        "event_id": "15055665",
+        "selection_ids": [
+          "1883062577",
+          "1883062574"
+        ],
+        "price_ids": [
+          "20817820079",
+          "20817820078"
+        ],
+        "request_utc": "2026-12-22T06:54:34.203447+00:00",
+        "retrieved_utc": "2026-12-22T06:54:40.285947+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 534969
+      },
+      "earlier": {
+        "capture_utc": "2025-04-14T06:02:28Z",
+        "response_sha256": "7c6c33595ca43921c5a6134a749a3c5fe6fe078edafeac083bb709d05bd7efff",
+        "market_id": "391022808",
+        "event_id": "15055665",
+        "selection_ids": [
+          "1883062577",
+          "1883062574"
+        ],
+        "price_ids": [
+          "20817820079",
+          "20817820078"
+        ],
+        "request_utc": "2026-12-22T06:55:55.393532+00:00",
+        "retrieved_utc": "2026-12-22T06:56:03.057854+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 531148
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024021286",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2025-04-14",
+      "selected": {
+        "capture_utc": "2025-04-14T07:06:09Z",
+        "response_sha256": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+        "market_id": "391022091",
+        "event_id": "15055642",
+        "selection_ids": [
+          "1883057868",
+          "1883057866"
+        ],
+        "price_ids": [
+          "20817148760",
+          "20817148761"
+        ],
+        "request_utc": "2026-12-22T06:54:34.203447+00:00",
+        "retrieved_utc": "2026-12-22T06:54:40.285947+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 534969
+      },
+      "earlier": {
+        "capture_utc": "2025-04-14T06:02:28Z",
+        "response_sha256": "7c6c33595ca43921c5a6134a749a3c5fe6fe078edafeac083bb709d05bd7efff",
+        "market_id": "391022091",
+        "event_id": "15055642",
+        "selection_ids": [
+          "1883057868",
+          "1883057866"
+        ],
+        "price_ids": [
+          "20817148760",
+          "20817148761"
+        ],
+        "request_utc": "2026-12-22T06:55:55.393532+00:00",
+        "retrieved_utc": "2026-12-22T06:56:03.057854+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 531148
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024021287",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2025-04-14",
+      "selected": {
+        "capture_utc": "2025-04-14T07:06:09Z",
+        "response_sha256": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+        "market_id": "391022470",
+        "event_id": "15055655",
+        "selection_ids": [
+          "1883060299",
+          "1883060298"
+        ],
+        "price_ids": [
+          "20812177849",
+          "20812177850"
+        ],
+        "request_utc": "2026-12-22T06:54:34.203447+00:00",
+        "retrieved_utc": "2026-12-22T06:54:40.285947+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 534969
+      },
+      "earlier": {
+        "capture_utc": "2025-04-14T06:02:28Z",
+        "response_sha256": "7c6c33595ca43921c5a6134a749a3c5fe6fe078edafeac083bb709d05bd7efff",
+        "market_id": "391022470",
+        "event_id": "15055655",
+        "selection_ids": [
+          "1883060299",
+          "1883060298"
+        ],
+        "price_ids": [
+          "20812177849",
+          "20812177850"
+        ],
+        "request_utc": "2026-12-22T06:55:55.393532+00:00",
+        "retrieved_utc": "2026-12-22T06:56:03.057854+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 531148
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024021287",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "PL",
+      "side": "H",
+      "line": "-1.5",
+      "block": "2025-04-14",
+      "selected": {
+        "capture_utc": "2025-04-14T07:06:09Z",
+        "response_sha256": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+        "market_id": "391022461",
+        "event_id": "15055655",
+        "selection_ids": [
+          "1883060314",
+          "1883060312"
+        ],
+        "price_ids": [
+          "20812540929",
+          "20812540928"
+        ],
+        "request_utc": "2026-12-22T06:54:34.203447+00:00",
+        "retrieved_utc": "2026-12-22T06:54:40.285947+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 534969
+      },
+      "earlier": {
+        "capture_utc": "2025-04-14T06:02:28Z",
+        "response_sha256": "7c6c33595ca43921c5a6134a749a3c5fe6fe078edafeac083bb709d05bd7efff",
+        "market_id": "391022461",
+        "event_id": "15055655",
+        "selection_ids": [
+          "1883060314",
+          "1883060312"
+        ],
+        "price_ids": [
+          "20812540929",
+          "20812540928"
+        ],
+        "request_utc": "2026-12-22T06:55:55.393532+00:00",
+        "retrieved_utc": "2026-12-22T06:56:03.057854+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 531148
+      },
+      "other_eligible_alternatives": 0
+    },
+    {
+      "game_id": "2024021288",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "ML",
+      "side": "H",
+      "line": "",
+      "block": "2025-04-14",
+      "selected": {
+        "capture_utc": "2025-04-14T07:06:09Z",
+        "response_sha256": "343a323da49096cf1f48e25005cdb98fd3c0c2288650c6ce45b5d939f0f5ad70",
+        "market_id": "391022790",
+        "event_id": "15055666",
+        "selection_ids": [
+          "1883062314",
+          "1883062313"
+        ],
+        "price_ids": [
+          "20811096225",
+          "20811096226"
+        ],
+        "request_utc": "2026-12-22T06:54:34.203447+00:00",
+        "retrieved_utc": "2026-12-22T06:54:40.285947+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 534969
+      },
+      "earlier": {
+        "capture_utc": "2025-04-14T06:02:28Z",
+        "response_sha256": "7c6c33595ca43921c5a6134a749a3c5fe6fe078edafeac083bb709d05bd7efff",
+        "market_id": "391022790",
+        "event_id": "15055666",
+        "selection_ids": [
+          "1883062314",
+          "1883062313"
+        ],
+        "price_ids": [
+          "20811096225",
+          "20811096226"
+        ],
+        "request_utc": "2026-12-22T06:55:55.393532+00:00",
+        "retrieved_utc": "2026-12-22T06:56:03.057854+00:00",
+        "schedule_cutoff_utc": "2025-04-14T23:00:00Z",
+        "calibration_gap_seconds": 531148
+      },
+      "other_eligible_alternatives": 0
+    }
+  ]
+}

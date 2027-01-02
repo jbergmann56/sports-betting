@@ -1,0 +1,1146 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|23-CT",
+  "checkpoint": "A3 work-mode supplement to 23 CT. Synthetic closure validation only.",
+  "checked_utc": "2026-12-29T05:55:55.809Z",
+  "scope": "A3 individual NHL game totals. No real prospective outcomes opened or scored.",
+  "starting_head": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+  "heads": {
+    "80": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "updated_at": "2026-12-29T05:49:18Z"
+    },
+    "94": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "e442d9cf36d3cc426bd085b2f262160d2547567a",
+      "updated_at": "2026-12-29T05:02:30Z"
+    },
+    "99": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+      "updated_at": "2026-12-29T05:47:53Z"
+    }
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2347ct.json",
+    "commit": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+    "blob": "331301fea7abeb5e32e84dea4c6dbfef7c55ee20",
+    "sha256": "4d79cc768bbc69fc6d40acfc7d444d7edff6f2705a27583afdc269f8f72df16b"
+  },
+  "sources": {
+    "llast": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2347ct.json",
+      "commit": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+      "blob": "331301fea7abeb5e32e84dea4c6dbfef7c55ee20",
+      "sha256": "4d79cc768bbc69fc6d40acfc7d444d7edff6f2705a27583afdc269f8f72df16b"
+    },
+    "lroad": {
+      "path": "ROADMAP.md",
+      "commit": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    "lrules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "lshared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "lnews": {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "a4d1979c04e217ef8393e7138fe341416cbb13e3",
+      "sha256": "0d9fd114f678cc382d3683f4a964ea5449a24c80793a445aa627be99e50ff989"
+    },
+    "lwatch": {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "5f08e1bd4bf6143c89be6b88d208e2327815cf71",
+      "sha256": "96762c55b2b21e19297c7787feb0a142641455811208e26a87390f63e9037ba1"
+    },
+    "lv3": {
+      "path": "docs/research/decisions/2026-12-29-nhl-v3-full-replay.md",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "2b8874f679e73e54cf31698c963c82b3282e5c78",
+      "sha256": "0c4872d8c7d68105f3af31da5a80148f918d4078b6304ef73873ee0c015234d5"
+    },
+    "lv3csv": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v3_full_replay.csv",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "f8210a0f347e64ff82e6ad464db7243136e01fe5",
+      "sha256": "36b8b942d399f4870f811527481fcb561ed48ab6eef062eef9d8951e810ba880"
+    },
+    "lv3clocks": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/v3_exact_pair_clocks.csv",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "48e9ea915ced7babcde970c9fb34e81d04828752",
+      "sha256": "f4f6a85bca9d940ca091dae16dfff4655a231883e21b1f9fb9a3f36bd2505094"
+    },
+    "ldec29": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T054628Z.csv",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "21ac7fa1f28fc41168c85f2c0d5734bd382186fa",
+      "sha256": "9acf0f8bed3d70196784dea9fb33a9526949f3ee86e10709dda164b299043c5e"
+    },
+    "l29pc": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "7b8d6bbad9fbe9f41ba366284ec78e7cac51e966",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    },
+    "lp1": {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    "lp2": {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "a05392fd8040ae661ac67f47c90d002b74e33147",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    "lwindowcode": {
+      "path": "scripts/research/nhl_plan_a_windows_20261221.py",
+      "commit": "2ec5eb171963c061f5e261e3cdf03367f3f15460",
+      "blob": "e1a505c7ed38d60935e199d0adee5330b13eeaec",
+      "sha256": "bf5420a0a042038944f7c2cc6656d3beacf3926c9f784916302f5a2610bbf383"
+    },
+    "schedule_reconciliation": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2332ct.json",
+      "commit": "4a5b6e8af4340f56ea4777ad007814644352733d",
+      "blob": "1e4226d104205295523c0fc958b5f6a1d0cccb0a",
+      "sha256": "a78fc4bcb46b35919c87c8fdf9707bf60cd97c5f02cd417207de01e51db7aa09"
+    },
+    "strict_external": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2340ct.json",
+      "commit": "368b8b4cdfe121aa6ee9b140414b6b3dc494816a",
+      "blob": "09a14affa742a623546dbb4ed071da702917aab6",
+      "sha256": "cc178b2997af1ad73d32f16ad0cf49180bfd84413e624d8e9cb6c191495fffdd"
+    }
+  },
+  "objective": "Independently check the registered closing and scoring rules before eligible outcomes can be used. The ordered study tests whether V15 lowers normalized RPS versus Day-0 at matched exact lines. The 6.5 study tests V15 versus Day-0 on Over calibration and Brier.",
+  "releases": {
+    "Day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "V15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "Week8": "Frozen V11 research lead. Descriptive in the ordered study when available, outside these two-model tests."
+  },
+  "methods": {
+    "design": "Invented one-game rows in Over/push/Under order. January ordered study uses four seven-day blocks ending Jan 17. Exact 6.5 study uses eight ISO weeks ending Feb 14. Both begin Dec 21. The pinned Python evaluator expects the caller to verify first immutable capture, exact release, prior-date features, original quote and schedule identity, official start and final disposition.",
+    "ordered": "RPS = half the sum of the squared errors for the Over and Under indicators. At an integer push both indicators are zero. Paired difference V15 minus Day-0, one weight per game. Enumerate 256 ordered whole-week resamples only with all four weeks populated. Linear inclusive 2.5th and 97.5th percentiles.",
+    "exact_6_5": "Over-only Brier and observed Over rate minus mean prediction. One occupied week has no interval. Two or more require 10,000 occupied-week bootstrap samples with the registered seed. This reference covers the exact support for two occupied weeks, without running the seeded Python draws.",
+    "provenance": "Read the original locked evaluator and both protocols. Run separate JavaScript reference calculations and hand-check all five ordered game losses. The selected Python executor was unavailable during this work. Original Python fixture execution remains unverified. No design change or same-window fitting."
+  },
+  "validation": {
+    "fixtures": {
+      "ordered_full": [
+        {
+          "game_id": "synthetic-A",
+          "date": "2026-12-21",
+          "line": 6,
+          "final_goals": 6,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.5,
+            0.2,
+            0.3
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.4,
+            0.35,
+            0.25
+          ]
+        },
+        {
+          "game_id": "synthetic-B",
+          "date": "2026-12-23",
+          "line": 6.5,
+          "final_goals": 7,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.6,
+            0,
+            0.4
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.65,
+            0,
+            0.35
+          ]
+        },
+        {
+          "game_id": "synthetic-C",
+          "date": "2026-12-30",
+          "line": 6.5,
+          "final_goals": 5,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.55,
+            0,
+            0.45
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.6,
+            0,
+            0.4
+          ]
+        },
+        {
+          "game_id": "synthetic-D",
+          "date": "2027-01-04",
+          "line": 6,
+          "final_goals": 4,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.5,
+            0.15,
+            0.35
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.4,
+            0.22,
+            0.38
+          ]
+        },
+        {
+          "game_id": "synthetic-E",
+          "date": "2027-01-17",
+          "line": 7,
+          "final_goals": 9,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.45,
+            0.15,
+            0.4
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.55,
+            0.1,
+            0.35
+          ]
+        }
+      ],
+      "ordered_sparse": [
+        {
+          "game_id": "synthetic-A",
+          "date": "2026-12-21",
+          "line": 6,
+          "final_goals": 6,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.5,
+            0.2,
+            0.3
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.4,
+            0.35,
+            0.25
+          ]
+        },
+        {
+          "game_id": "synthetic-B",
+          "date": "2026-12-23",
+          "line": 6.5,
+          "final_goals": 7,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.6,
+            0,
+            0.4
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.65,
+            0,
+            0.35
+          ]
+        },
+        {
+          "game_id": "synthetic-D",
+          "date": "2027-01-04",
+          "line": 6,
+          "final_goals": 4,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.5,
+            0.15,
+            0.35
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.4,
+            0.22,
+            0.38
+          ]
+        },
+        {
+          "game_id": "synthetic-E",
+          "date": "2027-01-17",
+          "line": 7,
+          "final_goals": 9,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.45,
+            0.15,
+            0.4
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.55,
+            0.1,
+            0.35
+          ]
+        }
+      ],
+      "exact_one_week": [
+        {
+          "game_id": "synthetic-B",
+          "date": "2026-12-23",
+          "line": 6.5,
+          "final_goals": 7,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.6,
+            0,
+            0.4
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.65,
+            0,
+            0.35
+          ]
+        }
+      ],
+      "exact_two_weeks": [
+        {
+          "game_id": "synthetic-B",
+          "date": "2026-12-23",
+          "line": 6.5,
+          "final_goals": 7,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.6,
+            0,
+            0.4
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.65,
+            0,
+            0.35
+          ]
+        },
+        {
+          "game_id": "synthetic-F",
+          "date": "2027-02-08",
+          "line": 6.5,
+          "final_goals": 6,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.42,
+            0,
+            0.58
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.31,
+            0,
+            0.69
+          ]
+        },
+        {
+          "game_id": "synthetic-G",
+          "date": "2027-02-14",
+          "line": 6.5,
+          "final_goals": 8,
+          "eligible": true,
+          "NHL-OU-DAY0-V1-2026-10-25": [
+            0.44,
+            0,
+            0.56
+          ],
+          "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+            0.53,
+            0,
+            0.47
+          ]
+        }
+      ]
+    },
+    "fixture_sha256": "499a800617df2178c17a4ed403d838e7bafc695b7f4cdf94d733b46e430a985a",
+    "hand_checked_ordered_losses": [
+      [
+        0.17,
+        0.11125
+      ],
+      [
+        0.16,
+        0.1225
+      ],
+      [
+        0.3025,
+        0.36
+      ],
+      [
+        0.33625,
+        0.2722
+      ],
+      [
+        0.23125,
+        0.1625
+      ]
+    ],
+    "expected_reference": {
+      "ordered_full": {
+        "block_sizes": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "occupied": 4,
+        "by_week": [
+          {
+            "mean": [
+              0.165,
+              0.116875
+            ],
+            "difference": -0.048125,
+            "bias": [
+              -0.04999999999999999,
+              -0.025000000000000022
+            ]
+          },
+          {
+            "mean": [
+              0.30250000000000005,
+              0.36
+            ],
+            "difference": 0.05749999999999994,
+            "bias": [
+              -0.55,
+              -0.6
+            ]
+          },
+          {
+            "mean": [
+              0.33625000000000005,
+              0.2722
+            ],
+            "difference": -0.06405000000000005,
+            "bias": [
+              -0.5,
+              -0.4
+            ]
+          },
+          {
+            "mean": [
+              0.23125000000000004,
+              0.16249999999999998
+            ],
+            "difference": -0.06875000000000006,
+            "bias": [
+              0.55,
+              0.44999999999999996
+            ]
+          }
+        ],
+        "leave": [
+          -0.025100000000000122,
+          -0.05726250000000002,
+          -0.026875000000000038,
+          -0.02570000000000003
+        ],
+        "estimate": {
+          "mean": [
+            0.24000000000000005,
+            0.20568999999999998
+          ],
+          "difference": -0.03431000000000006,
+          "bias": [
+            -0.11999999999999997,
+            -0.12000000000000002
+          ]
+        },
+        "interval_rule": "all_four_weeks",
+        "interval": [
+          -0.06640000000000007,
+          0.025937499999999947
+        ],
+        "n": 5,
+        "draws": 256
+      },
+      "ordered_sparse": {
+        "block_sizes": [
+          2,
+          0,
+          1,
+          1
+        ],
+        "occupied": 3,
+        "by_week": [
+          {
+            "mean": [
+              0.165,
+              0.116875
+            ],
+            "difference": -0.048125,
+            "bias": [
+              -0.04999999999999999,
+              -0.025000000000000022
+            ]
+          },
+          null,
+          {
+            "mean": [
+              0.33625000000000005,
+              0.2722
+            ],
+            "difference": -0.06405000000000005,
+            "bias": [
+              -0.5,
+              -0.4
+            ]
+          },
+          {
+            "mean": [
+              0.23125000000000004,
+              0.16249999999999998
+            ],
+            "difference": -0.06875000000000006,
+            "bias": [
+              0.55,
+              0.44999999999999996
+            ]
+          }
+        ],
+        "leave": [
+          -0.06640000000000007,
+          -0.05500000000000002,
+          -0.05343333333333333
+        ],
+        "estimate": {
+          "mean": [
+            0.22437500000000002,
+            0.1671125
+          ],
+          "difference": -0.05726250000000002,
+          "bias": [
+            -0.012499999999999983,
+            -2.7755575615628914e-17
+          ]
+        },
+        "interval_rule": "all_four_weeks",
+        "interval": null,
+        "n": 4
+      },
+      "exact_one_week": {
+        "block_sizes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "occupied": 1,
+        "by_week": [
+          {
+            "mean": [
+              0.16000000000000003,
+              0.12249999999999998
+            ],
+            "difference": -0.03750000000000005,
+            "bias": [
+              0.4,
+              0.35
+            ]
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "leave": [],
+        "estimate": {
+          "mean": [
+            0.16000000000000003,
+            0.12249999999999998
+          ],
+          "difference": -0.03750000000000005,
+          "bias": [
+            0.4,
+            0.35
+          ]
+        },
+        "interval_rule": "at_least_two_occupied_weeks",
+        "interval": null,
+        "n": 1
+      },
+      "exact_two_weeks": {
+        "block_sizes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "occupied": 2,
+        "by_week": [
+          {
+            "mean": [
+              0.16000000000000003,
+              0.12249999999999998
+            ],
+            "difference": -0.03750000000000005,
+            "bias": [
+              0.4,
+              0.35
+            ]
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "mean": [
+              0.245,
+              0.1585
+            ],
+            "difference": -0.0865,
+            "bias": [
+              0.07000000000000003,
+              0.07999999999999999
+            ]
+          }
+        ],
+        "leave": [
+          -0.0865,
+          -0.03750000000000005
+        ],
+        "estimate": {
+          "mean": [
+            0.2166666666666667,
+            0.1465
+          ],
+          "difference": -0.07016666666666671,
+          "bias": [
+            0.18000000000000002,
+            0.17
+          ]
+        },
+        "interval_rule": "at_least_two_occupied_weeks",
+        "interval": null,
+        "n": 3,
+        "two_week_bootstrap_possible_values": [
+          -0.0865,
+          -0.07016666666666671,
+          -0.07016666666666668,
+          -0.03750000000000005
+        ],
+        "pinned_python_draws": 10000
+      }
+    },
+    "rejected": [
+      {
+        "name": "premature_ordered",
+        "rows": [
+          {
+            "game_id": "synthetic-A",
+            "date": "2026-12-21",
+            "line": 6,
+            "final_goals": 6,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.5,
+              0.2,
+              0.3
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.4,
+              0.35,
+              0.25
+            ]
+          },
+          {
+            "game_id": "synthetic-B",
+            "date": "2026-12-23",
+            "line": 6.5,
+            "final_goals": 7,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.6,
+              0,
+              0.4
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.65,
+              0,
+              0.35
+            ]
+          },
+          {
+            "game_id": "synthetic-C",
+            "date": "2026-12-30",
+            "line": 6.5,
+            "final_goals": 5,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.55,
+              0,
+              0.45
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.6,
+              0,
+              0.4
+            ]
+          },
+          {
+            "game_id": "synthetic-D",
+            "date": "2027-01-04",
+            "line": 6,
+            "final_goals": 4,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.5,
+              0.15,
+              0.35
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.4,
+              0.22,
+              0.38
+            ]
+          },
+          {
+            "game_id": "synthetic-E",
+            "date": "2027-01-17",
+            "line": 7,
+            "final_goals": 9,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.45,
+              0.15,
+              0.4
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.55,
+              0.1,
+              0.35
+            ]
+          }
+        ],
+        "mode": "ordered",
+        "through": "2027-01-16",
+        "coverage_closed": true
+      },
+      {
+        "name": "window_coverage_open",
+        "rows": [
+          {
+            "game_id": "synthetic-A",
+            "date": "2026-12-21",
+            "line": 6,
+            "final_goals": 6,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.5,
+              0.2,
+              0.3
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.4,
+              0.35,
+              0.25
+            ]
+          },
+          {
+            "game_id": "synthetic-B",
+            "date": "2026-12-23",
+            "line": 6.5,
+            "final_goals": 7,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.6,
+              0,
+              0.4
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.65,
+              0,
+              0.35
+            ]
+          },
+          {
+            "game_id": "synthetic-C",
+            "date": "2026-12-30",
+            "line": 6.5,
+            "final_goals": 5,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.55,
+              0,
+              0.45
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.6,
+              0,
+              0.4
+            ]
+          },
+          {
+            "game_id": "synthetic-D",
+            "date": "2027-01-04",
+            "line": 6,
+            "final_goals": 4,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.5,
+              0.15,
+              0.35
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.4,
+              0.22,
+              0.38
+            ]
+          },
+          {
+            "game_id": "synthetic-E",
+            "date": "2027-01-17",
+            "line": 7,
+            "final_goals": 9,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.45,
+              0.15,
+              0.4
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.55,
+              0.1,
+              0.35
+            ]
+          }
+        ],
+        "mode": "ordered",
+        "through": "2027-01-17",
+        "coverage_closed": false
+      },
+      {
+        "name": "repeated_physical_game",
+        "rows": [
+          {
+            "game_id": "synthetic-A",
+            "date": "2026-12-21",
+            "line": 6,
+            "final_goals": 6,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.5,
+              0.2,
+              0.3
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.4,
+              0.35,
+              0.25
+            ]
+          },
+          {
+            "game_id": "synthetic-A",
+            "date": "2026-12-21",
+            "line": 6,
+            "final_goals": 6,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.5,
+              0.2,
+              0.3
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.4,
+              0.35,
+              0.25
+            ]
+          }
+        ],
+        "mode": "ordered",
+        "through": "2027-01-17",
+        "coverage_closed": true
+      },
+      {
+        "name": "outside_ordered_window",
+        "rows": [
+          {
+            "game_id": "synthetic-F",
+            "date": "2027-02-08",
+            "line": 6.5,
+            "final_goals": 6,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.42,
+              0,
+              0.58
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.31,
+              0,
+              0.69
+            ]
+          }
+        ],
+        "mode": "ordered",
+        "through": "2027-02-14",
+        "coverage_closed": true
+      },
+      {
+        "name": "non_eligible_snapshot",
+        "rows": [
+          {
+            "game_id": "synthetic-B",
+            "date": "2026-12-23",
+            "line": 6.5,
+            "final_goals": 7,
+            "eligible": false,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.6,
+              0,
+              0.4
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.65,
+              0,
+              0.35
+            ]
+          }
+        ],
+        "mode": "ordered",
+        "through": "2027-01-17",
+        "coverage_closed": true
+      },
+      {
+        "name": "unsupported_line",
+        "rows": [
+          {
+            "game_id": "synthetic-A",
+            "date": "2026-12-21",
+            "line": 6.25,
+            "final_goals": 6,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.5,
+              0.2,
+              0.3
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.4,
+              0.35,
+              0.25
+            ]
+          }
+        ],
+        "mode": "ordered",
+        "through": "2027-01-17",
+        "coverage_closed": true
+      },
+      {
+        "name": "half_line_push_mass",
+        "rows": [
+          {
+            "game_id": "synthetic-B",
+            "date": "2026-12-23",
+            "line": 6.5,
+            "final_goals": 7,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.6,
+              0.01,
+              0.39
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.65,
+              0,
+              0.35
+            ]
+          }
+        ],
+        "mode": "ordered",
+        "through": "2027-01-17",
+        "coverage_closed": true
+      },
+      {
+        "name": "non_unit_vector",
+        "rows": [
+          {
+            "game_id": "synthetic-B",
+            "date": "2026-12-23",
+            "line": 6.5,
+            "final_goals": 7,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.6,
+              0,
+              0.4
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.65,
+              0,
+              0.36
+            ]
+          }
+        ],
+        "mode": "ordered",
+        "through": "2027-01-17",
+        "coverage_closed": true
+      },
+      {
+        "name": "premature_6_5",
+        "rows": [
+          {
+            "game_id": "synthetic-B",
+            "date": "2026-12-23",
+            "line": 6.5,
+            "final_goals": 7,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.6,
+              0,
+              0.4
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.65,
+              0,
+              0.35
+            ]
+          },
+          {
+            "game_id": "synthetic-F",
+            "date": "2027-02-08",
+            "line": 6.5,
+            "final_goals": 6,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.42,
+              0,
+              0.58
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.31,
+              0,
+              0.69
+            ]
+          },
+          {
+            "game_id": "synthetic-G",
+            "date": "2027-02-14",
+            "line": 6.5,
+            "final_goals": 8,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.44,
+              0,
+              0.56
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.53,
+              0,
+              0.47
+            ]
+          }
+        ],
+        "mode": "exact",
+        "through": "2027-02-13",
+        "coverage_closed": true
+      },
+      {
+        "name": "integer_not_6_5",
+        "rows": [
+          {
+            "game_id": "synthetic-A",
+            "date": "2026-12-21",
+            "line": 6,
+            "final_goals": 6,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.5,
+              0.2,
+              0.3
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.4,
+              0.35,
+              0.25
+            ]
+          }
+        ],
+        "mode": "exact",
+        "through": "2027-02-14",
+        "coverage_closed": true
+      },
+      {
+        "name": "outside_exact_window",
+        "rows": [
+          {
+            "game_id": "synthetic-G",
+            "date": "2027-02-15",
+            "line": 6.5,
+            "final_goals": 8,
+            "eligible": true,
+            "NHL-OU-DAY0-V1-2026-10-25": [
+              0.44,
+              0,
+              0.56
+            ],
+            "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22": [
+              0.53,
+              0,
+              0.47
+            ]
+          }
+        ],
+        "mode": "exact",
+        "through": "2027-02-16",
+        "coverage_closed": true
+      }
+    ],
+    "outcome": "Four positive synthetic cases checked. Eleven invalid reference cases rejected. Ordered case with all four weeks yields -0.03431, 256 whole-week resamples and interval [-0.06640,+0.0259375]. Sparse ordered case has no interval. The exact 6.5 one-week case has no interval. The exact 6.5 two-week fixture has observed-minus-predicted gaps +0.18 and +0.17; the expected support of its whole-week bootstrap is included, without an executed Python interval.",
+    "python_reproduction": "Use the pinned nhl_plan_a_windows_20261221.py evaluate with a closed coverage flag and a date object for the fixture's ending date. Ordered fixtures use ordered=True and date through 2027-01-17; exact fixtures use ordered=False and date through 2027-02-14. Reference results do not replace the locked routine. The authentic coverage gate is external to the scoring function."
+  },
+  "native_coverage": {
+    "through_dec28": 41,
+    "ordered_pairs": 5,
+    "exact_65_pairs": 4,
+    "occupied_week_count": 1,
+    "dec29": {
+      "pregame_games": 11,
+      "puckcast": 11,
+      "momentum": 0,
+      "native_pairs": 0,
+      "first_start_ct": "2026-12-29 18:00 CT",
+      "source_check_ct": "23:46 CT #80"
+    }
+  },
+  "independent_80": "The updated V3 full replay matches 44,768 values across 5,596 games (eight models). Both tree variants now reproduce from full-precision features; 8,269 of 11,192 boosted predictions fail with rounded inputs. Original executable missing. Latest clock check corroborates the eight timing passes on the same ten historical numeric matches from the prior #99 supplement. No newly verified issuance or new independent sample.",
+  "status": "A3 remains open. No actual outcome performance, calibration, ROI or cash metrics estimated in this synthetic check. Existing historical and external findings retained. Continue original pregame enrollment and keep both endpoints sealed up to the registered closes.",
+  "next": "Inspect new original December 29 snapshots before eligible starts. Execute the Python closure fixtures when the executor reconnects, and preserve the registered Jan 17 and Feb 14 closes."
+}

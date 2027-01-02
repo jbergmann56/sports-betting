@@ -1,0 +1,326 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T18:33:31.651Z",
+  "type": "A3 same-slot resolution of the retrospective exact-6.0 Week 8 joint push-direction screen.",
+  "verified_head_before": "17c01d6326c5eb8edfbce2ce1cc220566f92ca57",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 172,
+  "reference_heads": {
+    "PR80": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "17c01d6326c5eb8edfbce2ce1cc220566f92ca57",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "17c01d6326c5eb8edfbce2ce1cc220566f92ca57",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "17c01d6326c5eb8edfbce2ce1cc220566f92ca57",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-seasonal-matched-market-control-1221ct.json",
+      "commit": "17c01d6326c5eb8edfbce2ce1cc220566f92ca57",
+      "sha256": "f018f33641000b02e11ac2b9109a48dc5a507eccca46e85f32cddee2e28c9b24"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-week8-editions-results.md",
+      "commit": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+      "sha256": "1318a25791d031761b5149a43532f6a614f9f9e414e9fefc216bbf337733e8f8"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-december-three-model-protocol.md",
+      "commit": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+      "sha256": "5df6476fe89e1387d09ce2310dbf132977af4da41c681378a7fe706ec4373993"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+      "sha256": "b998c0df1969de625131b8af13b87a0e44a529172abaf9571326ff3fc1668eb3"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/week8_editions_games.csv",
+      "commit": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+      "sha256": "fb7a47aa9bf3807c0084bee00365b43b6e6f9d7e5fd4555ba4eb47227bf75fa8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/week8_editions_metrics.csv",
+      "commit": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+      "sha256": "5dd5c82b3490db6db4d31238d818dd1f0e50106f6d8c04eb9dbea08b3ed72f55"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/week8_editions_overlap.csv",
+      "commit": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+      "sha256": "781e882cd84e9bfe7e6633b3be18c98a0e3bf4031a8eaf83e561ee78d7fd963d"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/week8_editions_sources.csv",
+      "commit": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+      "sha256": "15313cac037bfc3031082496da9879d7f871b2c50dccef1a8115423564164f18"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T182023Z.csv",
+      "commit": "3777f4eb0fed94afb39c88e6476ad06fc26578f5",
+      "sha256": "e0c691622e0d079a0e569dbfbb042cd128ba690c6da1a3838945e53071739d79"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0236ct-joint-six-goal-bounds.json",
+      "commit": "17c01d6326c5eb8edfbce2ce1cc220566f92ca57",
+      "sha256": "6a4fe104fa6c9347fc3e69dbae71a9cdf5dbc7878089d9c694e1eacdf6c48f06"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-dec16-edition-route-correction.json",
+      "commit": "17c01d6326c5eb8edfbce2ce1cc220566f92ca57",
+      "sha256": "21b532eabf97ee6ec5a4aaa223df9684c6f2c6e0d511db1e4cc710107544dd0f"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-week8-v15-common-ordered-totals.json",
+      "commit": "17c01d6326c5eb8edfbce2ce1cc220566f92ca57",
+      "sha256": "8b6aceb3bca6e8f37840474710e27f992bd92156c768eed895b66648018556c9"
+    }
+  ],
+  "objective": "Resolve whether the earlier exact-6.0 Week 8 joint push and conditional-direction parity claim could still hold after the exact observed-push row becomes available, without substituting full original files or estimating unobserved probability vectors.",
+  "population": "Thirteen distinct exact-main-total 6.0 NHL games from the existing December 14–18, 2026 refreshed V11 evidence. Twelve decisions, one official push, game 2026020547. All 13 use the same original physical games, lines and selected edition as the prior matched 35-game study and fine-grid bounds. Earlier delivered 5.5 is a different contract and excluded here. No price, issuer, quote or prospective grades added.",
+  "models": {
+    "week8": "Original Legacy SegmentChampion (research) Week 8 archive files. Week 8 Structural lead for regular-season Week 8+ comparisons.",
+    "day0": "NHL-OU-DAY0-V1-2026-10-25.",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, game totals only.",
+    "forecast_timing": "The source marks saved research input chronology with prior-feature cutoffs. Raw original quote time and independently verified pregame issue remain unavailable. The received #80 bytes are research ledgers, not original forecast file exports."
+  },
+  "method": "Check both released archive forecast digests against the newly published #80 original-identity ledger. Select the approved Dec 16 refresh by receipt path and hash, excluding earlier scored-16. Match the 13 exact-6.0 refreshed scores to prior #99 by ID, date, total, and archived Week 8 ranked loss. Match the provided Over and Under projections for the actual push row, check complementary wins and losses, and reproduce its ranked, push and log loss. For all 13 compute only the identified push Brier component as full three-class Brier minus twice the normalized ordered score. This uses the two released score components and requires no missing push probability reconstruction. Retain the existing V15 push component from the pinned prior comparison. Keep conditional direction restricted to the 12 decisions, and do not report an unverified full Week 8 conditional score from incomplete raw projections.",
+  "findings": {
+    "source_parents": [
+      {
+        "source_branch_receipt": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542/scored-15/native/daily_receipt.json",
+        "forecast_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+        "receipt_sha256": "6dd55f3c0bd9fe7f2e12601385d34d19cf7e7658d5a51e27dede25f8b7ca2d72"
+      },
+      {
+        "source_branch_receipt": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892/refresh16/run/scoring/native/daily_receipt.json",
+        "forecast_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+        "receipt_sha256": "71a32f9821eedddf295a19c329e9c5f34852f67b25fd2ea7775e94a3245d17b0"
+      }
+    ],
+    "superseded_forecast_sha256": "694b7943b52d5881903106c95dec384d5193af65a1c40b4e8fd31e3bf3330206",
+    "n": 13,
+    "decisions": 12,
+    "sole_push": {
+      "id": "2026020547",
+      "over_ranked_source_sha256": "4284bbd35d523825be4a1f20130bdc8eed196e8645200651885df0c05ec8f72a",
+      "under_ranked_source_sha256": "212b682c322ef48b43ae472f49fe9abf49655c4f7080839f91fcc2a22ef2652a",
+      "original_edition_total": 5.5,
+      "selected_edition_total": 6,
+      "verified_final_total": 6,
+      "week8_exact_vector_over_under_push": [
+        0.4482124054249304,
+        0.38174758388729885,
+        0.17004001068777075
+      ],
+      "day0_exact_vector_over_under_push": [
+        0.4627860475832419,
+        0.4281509723860361,
+        0.10906298003072197
+      ],
+      "week8_raw_scores": {
+        "ranked": 0.17331278909029624,
+        "push_brier": 0.6888335838591557,
+        "log_loss": 1.7717215126370993
+      },
+      "day0_raw_scores": {
+        "ranked": 0.19874209049641345,
+        "push_brier": 0.7937687735517377,
+        "log_loss": 2.215829765167254
+      },
+      "v15_score": 0.7052030404857138,
+      "max_row_log_error": 3.6290059846066924e-10
+    },
+    "entire": {
+      "w8": 0.07928658126923079,
+      "d0": 0.0720388905846154,
+      "v15": 0.07781220329918401
+    },
+    "decided": {
+      "w8": 0.028490997725000005,
+      "d0": 0.011894733633333371,
+      "v15": 0.025529633533639864
+    },
+    "push": {
+      "w8": 0.6888335837999999,
+      "d0": 0.7937687739999999,
+      "v15": 0.7052030404857138
+    },
+    "week8_minus_day0": 0.007247690684615379,
+    "week8_minus_v15": 0.001474377970046778,
+    "prior_both_threshold": [
+      0.3042949066523105,
+      0.3044746036916285
+    ],
+    "prior_V15_threshold": [
+      0.2522977578678849,
+      0.2524649554105225
+    ],
+    "below_both_threshold_by_pp": 13.425489596453977,
+    "per_game": [
+      {
+        "id": "2026020531",
+        "date": "2026-12-14",
+        "push": false,
+        "w8": 0.028634663000000005,
+        "d0": 0.011894733700000049,
+        "v15": 0.025720460168539277,
+        "w8_rps_residual": 2.7893465315287358e-11
+      },
+      {
+        "id": "2026020533",
+        "date": "2026-12-14",
+        "push": false,
+        "w8": 0.029268379800000077,
+        "d0": 0.011894733700000049,
+        "v15": 0.025643476770420708,
+        "w8_rps_residual": 1.2468248655750358e-11
+      },
+      {
+        "id": "2026020536",
+        "date": "2026-12-15",
+        "push": false,
+        "w8": 0.02753044250000003,
+        "d0": 0.01189473360000004,
+        "v15": 0.025183620702948203,
+        "w8_rps_residual": -8.803208162433407e-12
+      },
+      {
+        "id": "2026020538",
+        "date": "2026-12-15",
+        "push": false,
+        "w8": 0.028284481300000053,
+        "d0": 0.011894733700000049,
+        "v15": 0.025234912192492666,
+        "w8_rps_residual": 4.716549373284806e-11
+      },
+      {
+        "id": "2026020541",
+        "date": "2026-12-15",
+        "push": false,
+        "w8": 0.028873973900000016,
+        "d0": 0.01189473360000004,
+        "v15": 0.025554472808389243,
+        "w8_rps_residual": -3.900804679268788e-11
+      },
+      {
+        "id": "2026020544",
+        "date": "2026-12-15",
+        "push": false,
+        "w8": 0.028724685199999933,
+        "d0": 0.01189473360000004,
+        "v15": 0.025625667358235456,
+        "w8_rps_residual": 4.585143376090173e-11
+      },
+      {
+        "id": "2026020545",
+        "date": "2026-12-15",
+        "push": false,
+        "w8": 0.029161943800000034,
+        "d0": 0.011894733700000049,
+        "v15": 0.02572003497109924,
+        "w8_rps_residual": -6.134703856019996e-12
+      },
+      {
+        "id": "2026020546",
+        "date": "2026-12-15",
+        "push": false,
+        "w8": 0.02670486620000001,
+        "d0": 0.011894733500000032,
+        "v15": 0.025406953777346836,
+        "w8_rps_residual": 2.979000379710328e-11
+      },
+      {
+        "id": "2026020547",
+        "date": "2026-12-16",
+        "push": true,
+        "w8": 0.6888335837999999,
+        "d0": 0.7937687739999999,
+        "v15": 0.7052030404857138,
+        "w8_rps_residual": 9.703765568858103e-12
+      },
+      {
+        "id": "2026020553",
+        "date": "2026-12-17",
+        "push": false,
+        "w8": 0.028232331699999946,
+        "d0": 0.01189473360000004,
+        "v15": 0.02541940761864089,
+        "w8_rps_residual": 2.695438316990817e-11
+      },
+      {
+        "id": "2026020555",
+        "date": "2026-12-17",
+        "push": false,
+        "w8": 0.028535781500000024,
+        "d0": 0.011894733700000049,
+        "v15": 0.02550861181680901,
+        "w8_rps_residual": 6.626643678231403e-12
+      },
+      {
+        "id": "2026020562",
+        "date": "2026-12-18",
+        "push": false,
+        "w8": 0.029148280299999996,
+        "d0": 0.011894733699999993,
+        "v15": 0.025702816755107903,
+        "w8_rps_residual": 1.997402243603119e-12
+      },
+      {
+        "id": "2026020566",
+        "date": "2026-12-18",
+        "push": false,
+        "w8": 0.028792143499999923,
+        "d0": 0.011894733500000032,
+        "v15": 0.025635167463648956,
+        "w8_rps_residual": 7.799372259142956e-12
+      }
+    ],
+    "max_archived_week8_rps_reconciliation": 4.716549373284806e-11
+  },
+  "decision": "The earlier exact-6.0 possibility of Week 8 matching both push and conditional Brier against Day-0 and V15 is now ruled out for these 13 archived games. The exact recorded one-push probability is 17.004001%, below the prior 30.4295%–30.4475% simultaneous-match threshold. Independently the identified actual push Brier is 0.07928658 for Week 8, higher than both Day-0 0.07203889 and V15 0.07781220. Week 8 scores the sole push better but has a higher average push error across the 12 non-push decisions, so it cannot satisfy joint parity. This closes the retrospective parity question only. The full-sample conditional-direction score remains unavailable for Week 8, and this is no independent market or generalization evidence.",
+  "verification": "Two expected exact Week 8 original archive SHA-256 values matched the published identities. The earlier Dec 16 SHA differed and was rejected. Opposite side vectors matched to 1e-14. Reproduced the single held row natural log score within 3.63e-10 and all 13 Week 8 ranked values within 4.72e-11, consistent with the printed precision. Both prior CI checks passed. No full original raw files downloaded or verified locally.",
+  "gates": {
+    "a3_archive_route": "The precise two Week 8 forecast digests now corroborated in #80 alongside their native parent receipts and an exact six-goal projection for the critical push. Full original Dec 15–16 bytes and the Dec 21 feature member still need authorized recovery for archival completeness. The specific exact-6.0 joint parity uncertainty from the missing push is resolved.",
+    "a3_external": "25/25 Dec 26–28 publisher games already graded. The separate Dec 21 comparison includes 2026020588 and 2026020589. Dec 29 has 11 first-edition matches pending verified actual starts and eligible official finals.",
+    "a3_native": {
+      "watch": {
+        "n": 11,
+        "unique": 11,
+        "future": 11,
+        "changes": 0,
+        "utc": "2026-12-29T18:20:26.733326+00:00",
+        "first": "2026-12-30T00:00:00Z"
+      },
+      "candidates_dec29": 11,
+      "exact_65_dec29": 6,
+      "candidates_combined": 16,
+      "exact_65_combined": 10,
+      "native_cutoff_utc": "2026-12-29T13:13:14Z",
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "ordered_sealed_until": "2027-01-17",
+      "exact_65_sealed_until": "2027-02-14",
+      "new_scores_opened": 0
+    },
+    "a4": "Original approval, exposure, market timing and independent validation remain outstanding.",
+    "a5": "Dated rules, original dispatch, time-matched forecast issuance and original market receipts remain required."
+  },
+  "limits": "Retrospective only. No new physical games from this join. No prospective grades, no release-label or role changes, no price-based performance, returns, cash or synchronization claim.",
+  "delivery": {
+    "nine_current_night_receipts_verified": true,
+    "prior_06_ct": "Missed receipt",
+    "next_scheduled_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Recover the original three archived objects separately from the now-resolved six-goal joint parity subquestion. Verify actual starts after the scheduled 18:00 CT first game, then grade the separately frozen publishers after eligible official finals. Both native outcomes stay sealed."
+}

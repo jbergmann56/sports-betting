@@ -1,0 +1,458 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T14:22:18.214Z",
+  "type": "A3.12 same-slot December 29 prior-date feature-availability check.",
+  "verified_head_before": "55154e505a4bd05dedd5500339994c09fff7c859",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 135,
+  "reference_heads": {
+    "PR80": "09982555714da3b55a2c61e724af50f61f11e1a4",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Check whether complete last-league-date results were available before the frozen December 29 run, and test whether every recorded team history-through date agrees with the latest official played game known before the feature cutoff.",
+  "source_files": [
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-publisher-goal-closeout-readiness.json",
+      "sha256": "da58e14f199d6ac865dcc8e386f18114ba1af350373321a7edcc918bf7b36ab2"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0123ct.json",
+      "sha256": "ed5cc31a96efe3f89e9940d115eea10cd120285d4bd4225ef4f3653e6e114e3b"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-23ct.json",
+      "sha256": "354fa3e2e32558fc5438cf702109eaa7d64ce739ed353f062469c31d2a2d43a3"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0117ct.json",
+      "sha256": "c8bcedbb47e766616987bd8f3ee5130681e2e0419e43eb5402cb8c587204ea82"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+      "sha256": "3b6170eeb556793f782ad080663112eccacf08f102990cb69e09da5213640094"
+    },
+    {
+      "commit": "55154e505a4bd05dedd5500339994c09fff7c859",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+      "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_sources.csv",
+      "sha256": "499ab2ded5f6097b281ed346bd8791ae2958b906af90181261c9ad9ded18d45d"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/reproduction/nhl-2026-12-04/momentum_dec28_pregame_ml.csv",
+      "sha256": "7d27ec975981f4e5040c9bef26b3e82c6a9a3a7c68c970893f27c10341d536e8"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec28_pregame_ml.csv",
+      "sha256": "ad146cf60726ca78779a0582c2f763d649c07a7786ab84013bf0fa2cbd8ac1e8"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/decisions/2026-12-22-nhl-prospective-window-schedule.md",
+      "sha256": "ea920a82b4a4acb2c8a53abc93826cdf170485edc9a266bd60c72722770a6a3a"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/decisions/2026-12-29-nhl-native-freeze.md",
+      "sha256": "8032bb77c0940af53124d752b8e62dfa683782ebe63adc7cf0cd00a4f537dab9"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "8e3820460ce62067821c2a70d2d09149d29368431a944b7a0806d496b339ad6a"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/decisions/2026-12-29-nhl-v13-selections.md",
+      "sha256": "1511fe223d881a3998f90be5bcb19a7ca2e6569d62bfc24d7405e98f5652d949"
+    },
+    {
+      "commit": "09982555714da3b55a2c61e724af50f61f11e1a4",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T140336Z.csv",
+      "sha256": "49adcc5fc22165c35430ef2293c7333405661d53d984b63e7bfc0d17ad05fff5"
+    }
+  ],
+  "release_identity": "NHL-OU-DAY0-V1-2026-10-25 and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, frozen same run NHL_V11_RESEARCH_2026-12-29_6796531045f2. Week 8 Structural retains regular-season Week 8+ lead in comparisons. V15 only for totals.",
+  "population": "Seven completed December 28 regular-season NHL games in the earlier timestamped #99 external panel, matching both intact seven-game publisher ledgers. For the 11 immutable Dec 29 pairs, compare 22 distinct pregame team slots against previously verified official IDs from Dec 26–28. Seattle was outside those three days and matched using the Dec 22 schedule and official team recap. No evaluation outcomes for Dec 29. Count already-graded Dec 28 games once.",
+  "methodology": "Use the timestamped #99 complete external check as a conservative upper bound on the seven December 28 finals. Compare it with upstream feed as-of, receipt and native computation timestamps independently. Check both publisher membership sets against the official join and team-history dates by official league day, not UTC calendar day. Inspect only validated history dates, IDs and times. For the latest scheduled Dec 28 game the official indexed report and PCT offset provide a separate clock witness. No changes to forecast records.",
+  "official_clock_evidence": [
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM",
+      "normalized_facts": "2026020625|2026-12-28|LAK|VAN|End 22:13 PCT|2026-12-29T05:13:00Z",
+      "normalized_facts_sha256": "b3a12c333cbbb230eede37e16be5083a50a333add7eb6ed226c648cd07fdc975"
+    },
+    {
+      "url": "https://www.nhl.com/kraken/news/final-buzzer-seattle-kraken-vs-san-jose-sharks-game-recap-122226",
+      "normalized_facts": "2026020599|2026-12-22|SJS|SEA|last Seattle game before holiday break",
+      "normalized_facts_sha256": "c43a20c120deb0e28ec235cfa3340c2d12aaf5d58e26d58a0ee576ad5396b582"
+    },
+    {
+      "url": "https://news.gov.bc.ca/releases/2026AG0013-000209",
+      "normalized_facts": "British Columbia Pacific Time UTC-7 following March 8, 2026 transition",
+      "normalized_facts_sha256": "7f4ba7a60c64ffe6ef2de821b018796405ec558415dbd3593e8d3dbf58a76955"
+    }
+  ],
+  "findings": {
+    "upstream_final_bound_utc": "2026-12-29T07:23:32.362Z",
+    "feature_exclusive_league_date": "2026-12-29",
+    "published_feed_as_of_utc": "2026-12-29T13:13:14+00:00",
+    "native_input_receive_utc": "2026-12-29T13:13:35.475268+00:00",
+    "original_processing_utc": "2026-12-29T13:13:36.124361Z",
+    "seconds_from_final_bound_to_feed_as_of": 20981.638,
+    "seconds_from_final_bound_to_processing": 21003.762,
+    "prior_league_date": "2026-12-28",
+    "scheduled_and_previously_graded_games": 7,
+    "matchups_with_sides_played_previous_date": 5,
+    "team_slots": 22,
+    "team_slots_played_prior_date": 6,
+    "matched_by_Dec26_28": 21,
+    "matched_by_Dec22_snapshot": 1,
+    "unexpected_staleness_by_date": 0,
+    "last_scheduled_game_note": "The official indexed NHL Game Summary for 2026020625 reports 10:13 p.m. PCT on Dec 28. British Columbia PCT is UTC-7, so reported end is 05:13 UTC Dec 29. The last scheduled game need not be assumed to be the last completed game.",
+    "last_scheduled_game_report": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM",
+    "seattle": {
+      "id": "2026020599",
+      "date": "2026-12-22",
+      "scheduled": "2026-12-23T02:40:00Z",
+      "through": "2026-12-22",
+      "official_url": "https://www.nhl.com/kraken/news/final-buzzer-seattle-kraken-vs-san-jose-sharks-game-recap-122226"
+    },
+    "market_scope": "Timing and membership only. The exact original feature values, intraday history ingestion receipt and modeldata synchronization were not reproduced.",
+    "rows": [
+      {
+        "new_game_id": "2026020626",
+        "team": "CBJ",
+        "side": "away",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020613",
+        "officialActualStart": "2026-12-27T23:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020626",
+        "team": "MTL",
+        "side": "home",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020615",
+        "officialActualStart": "2026-12-28T00:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020627",
+        "team": "DAL",
+        "side": "away",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020615",
+        "officialActualStart": "2026-12-28T00:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020627",
+        "team": "OTT",
+        "side": "home",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020617",
+        "officialActualStart": "2026-12-28T00:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020628",
+        "team": "NSH",
+        "side": "away",
+        "through": "2026-12-28",
+        "prior_day_id": "2026020621",
+        "prior_day_status": "date aligned",
+        "lastVerifiedOfficialDate": "2026-12-28",
+        "lastVerifiedOfficialId": "2026020621",
+        "officialActualStart": "2026-12-29T00:08:00.000Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020628",
+        "team": "TBL",
+        "side": "home",
+        "through": "2026-12-28",
+        "prior_day_id": "2026020623",
+        "prior_day_status": "date aligned",
+        "lastVerifiedOfficialDate": "2026-12-28",
+        "lastVerifiedOfficialId": "2026020623",
+        "officialActualStart": "2026-12-29T00:08:00.000Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020629",
+        "team": "DET",
+        "side": "away",
+        "through": "2026-12-28",
+        "prior_day_id": "2026020620",
+        "prior_day_status": "date aligned",
+        "lastVerifiedOfficialDate": "2026-12-28",
+        "lastVerifiedOfficialId": "2026020620",
+        "officialActualStart": "2026-12-29T00:08:00.000Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020629",
+        "team": "NYR",
+        "side": "home",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020614",
+        "officialActualStart": "2026-12-27T22:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020630",
+        "team": "CAR",
+        "side": "away",
+        "through": "2026-12-28",
+        "prior_day_id": "2026020623",
+        "prior_day_status": "date aligned",
+        "lastVerifiedOfficialDate": "2026-12-28",
+        "lastVerifiedOfficialId": "2026020623",
+        "officialActualStart": "2026-12-29T00:08:00.000Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020630",
+        "team": "PIT",
+        "side": "home",
+        "through": "2026-12-26",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-26",
+        "lastVerifiedOfficialId": "2026020606",
+        "officialActualStart": "2026-12-27T00:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020631",
+        "team": "VGK",
+        "side": "away",
+        "through": "2026-12-28",
+        "prior_day_id": "2026020619",
+        "prior_day_status": "date aligned",
+        "lastVerifiedOfficialDate": "2026-12-28",
+        "lastVerifiedOfficialId": "2026020619",
+        "officialActualStart": "2026-12-28T19:08:00.000Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020631",
+        "team": "CHI",
+        "side": "home",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020612",
+        "officialActualStart": "2026-12-27T20:10:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020632",
+        "team": "SJS",
+        "side": "away",
+        "through": "2026-12-28",
+        "prior_day_id": "2026020624",
+        "prior_day_status": "date aligned",
+        "lastVerifiedOfficialDate": "2026-12-28",
+        "lastVerifiedOfficialId": "2026020624",
+        "officialActualStart": "2026-12-29T00:12:00.000Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020632",
+        "team": "CGY",
+        "side": "home",
+        "through": "2026-12-26",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-26",
+        "lastVerifiedOfficialId": "2026020609",
+        "officialActualStart": "2026-12-27T03:13:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020633",
+        "team": "STL",
+        "side": "away",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020614",
+        "officialActualStart": "2026-12-27T22:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020633",
+        "team": "COL",
+        "side": "home",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020618",
+        "officialActualStart": "2026-12-28T01:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020634",
+        "team": "NJD",
+        "side": "away",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020616",
+        "officialActualStart": "2026-12-28T00:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020634",
+        "team": "UTA",
+        "side": "home",
+        "through": "2026-12-26",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-26",
+        "lastVerifiedOfficialId": "2026020610",
+        "officialActualStart": "2026-12-27T03:08:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020635",
+        "team": "PHI",
+        "side": "away",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020612",
+        "officialActualStart": "2026-12-27T20:10:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020635",
+        "team": "SEA",
+        "side": "home",
+        "through": "2026-12-22",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-22",
+        "lastVerifiedOfficialId": "2026020599",
+        "officialActualStart": null,
+        "match": true
+      },
+      {
+        "new_game_id": "2026020636",
+        "team": "TOR",
+        "side": "away",
+        "through": "2026-12-26",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-26",
+        "lastVerifiedOfficialId": "2026020604",
+        "officialActualStart": "2026-12-27T00:16:00Z",
+        "match": true
+      },
+      {
+        "new_game_id": "2026020636",
+        "team": "ANA",
+        "side": "home",
+        "through": "2026-12-27",
+        "prior_day_id": null,
+        "prior_day_status": "other history date",
+        "lastVerifiedOfficialDate": "2026-12-27",
+        "lastVerifiedOfficialId": "2026020618",
+        "officialActualStart": "2026-12-28T01:08:00Z",
+        "match": true
+      }
+    ]
+  },
+  "verification": "Seven preceding-date IDs and ordered teams match all 7 lines on each independent publisher sheet. All prior finals documented by 07:23:32.362 UTC, before the 13:13:14 UTC feed as-of. Among the 22 sides, 21 match by Dec 26–28 and one by Dec 22. The 6 prior-date appearances affect 5 of 11 pairs. No unexplained stale team date or late preceding-date result. This is a coverage and chronology check rather than an exact feature replay.",
+  "limitations": "Original Dec 29 per-game feature payloads and a verified ingestion receipt were not interpreted or reconstructed. History-through dates only corroborate membership and availability. Published historical V13 selection audit does not add a qualifying forecast or pricing pair. No modeldata synchronization, model-fit, release-role, returns or cash claim.",
+  "prospective": {
+    "last_watch_utc": "2026-12-29T14:03:39.028166+00:00",
+    "December29_frozen": 11,
+    "Dec29_actual_starts_pending": 11,
+    "Dec29_exact65": 6,
+    "overall_frozen_candidates": 16,
+    "overall_exact65": 10,
+    "newly_admitted_scores": 0,
+    "first_scheduled_CT": "2026-12-29T18:00:00-06:00",
+    "sealed_endpoints": [
+      "2027-01-17",
+      "2027-02-14"
+    ]
+  },
+  "plan": {
+    "A3_historical": "No new original Dec 15–16 Week 8 forecasts or Dec 21 feature receipts.",
+    "A3_external": "Prior Dec 26–28 outside ML 25/25. Games 2026020588 and 2026020589 belong to the separate Dec 21 panel. December 29 goals and ML panels require verified actual starts and official finals.",
+    "A3_native": "December 21 5/5 official clocks verified. Dec 29 11/11 frozen, 22/22 team cutoff dates corroborated. Seal both native endpoints.",
+    "A4": "Original approval, exposure, timing and independent validation outstanding.",
+    "A5": "Dated original dispatch and matched timely issuance records outstanding; holdout sealed."
+  },
+  "next": "Verify actual Dec 29 puck drops once available. Evaluate separate outside publisher forecasts against official finals. Preserve native outcome seals and missing original Dec 15–16 and Dec 21 bytes."
+}

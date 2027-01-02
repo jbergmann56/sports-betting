@@ -1,0 +1,497 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T20:34:50.657Z",
+  "checkpoint_ct": "2026-12-29 14:34 America/Chicago",
+  "verified_head_before": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 186,
+  "reference_heads": {
+    "PR80": "10c3085b4707ad0928ef67c26098641cfb2b8c07",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 NHL individual game totals. A4 and A5 status only.",
+  "objective": "Test whether the December 15 native-library partial export recovers the exact missing Week 8 object or can be joined to the later retained native Day-0 totals at the same forecast edition.",
+  "source_archive": {
+    "filename": "NHL_20261215_DAY0_PARTIAL_RESEARCH.json",
+    "creation_utc": "2026-12-15T16:23:24.424710+00:00",
+    "modified_utc": "2026-12-15T16:23:31.759222+00:00",
+    "sha256": "a4fcceb14572011cc0e44c72e795f8bcf1db0bdf33cefafa949c2fae580f0d78",
+    "bytes": 164962,
+    "metadata_bytes": 164962,
+    "window_count": 24,
+    "lines": 5849,
+    "original_week8_expected_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+    "original_week8_dec16_expected_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+    "original_dec21_features_expected_sha256": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "d2dd6e05d8be1bb63c63d8d21a24e76fa4dc2c9e1166f28b1df13e6f92d4ff16"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-original-display-covariate-1423ct.json",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "a740446ea535e6e1763a443018f098838eaa080c48442c406d44c5700df1085a"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1331ct.md",
+      "commit": "97f080488e054a27a78e52b6968f278e77fe6d0c",
+      "sha256": "5537d57c82233a1a1a2c5d50eaab657031850abe8da3c96fb9034a14d565929b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/december_three_games.csv",
+      "commit": "10c3085b4707ad0928ef67c26098641cfb2b8c07",
+      "sha256": "d3c8781748cff92b0c3e36284ee7c60ffa908fc4b2a12930c1a9d0928e09e9e3"
+    }
+  ],
+  "releases": {
+    "retained_day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "partial_label": "Day-0 Champion",
+    "retained_snapshot_run": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542",
+    "structural_label": "Week 8 Structural as designated for Week 8+ regular season. No corresponding probabilities in the partial export.",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22. The partial export has no V15 totals probabilities."
+  },
+  "chronology": {
+    "nhl_league_date": "2026-12-15",
+    "native_run_utc": "2026-12-15T22:26:44.496527+00:00",
+    "library_archive_utc": "2026-12-15T16:23:24.424710+00:00",
+    "first_scheduled_utc": "2026-12-16T00:00:00Z",
+    "archive_seconds_before_first_scheduled": 27395.576,
+    "native_seconds_before_first_scheduled": 5595.504,
+    "native_seconds_after_saved_archive": 21800.072,
+    "feature_cutoff": "Exact partial-export feature cutoff and feature bytes are unavailable. No independent issuance or bookmaker-observation cutoff was verified in this check."
+  },
+  "population": {
+    "unique_physical_games": 11,
+    "retained_native_rows": 11,
+    "matched_line_and_scheduled_start": 10,
+    "forecast_editions_authenticated_as_equal": 0,
+    "market": "Main full-game individual totals",
+    "exclusions": [
+      "Ignore markets outside individual-game totals.",
+      "Exclude Tampa Bay at Pittsburgh (2026020540) from numerical probability differences because displayed 6.0 and retained 5.5 are different contracts.",
+      "Keep all rows out of a pooled score sample without release, snapshot and quote-timing parity."
+    ]
+  },
+  "method": [
+    "Read 24 contiguous windows of one version of the saved JSON, reassemble text, join with LF, verify 164,962 bytes and compute SHA-256. Count model labels and forecast availability only in the totals table.",
+    "Identify the same 11 physical games by NHL league date and ordered clubs. Link to official game IDs and UTC scheduled starts from the retained native cohort. Match exact lines for the 10-game comparison and retain each edition's clock and identity.",
+    "Compare the published three-component Day-0 probability vector against the later retained native vector. Mark agreement at 1e-10 and repeat at 1e-6. Compute absolute Over and conditional-Over deltas. Exact numeric agreement does not establish common executable version or snapshot."
+  ],
+  "comparison": {
+    "unique_games": 11,
+    "matched_exact_line_and_scheduled_start": 10,
+    "release_counts": [
+      {
+        "label": "Day-0 Champion",
+        "sides": 22,
+        "has_probability": 22
+      },
+      {
+        "label": "Week 8 Structural",
+        "sides": 22,
+        "has_probability": 0
+      },
+      {
+        "label": "V15 Conditional Count",
+        "sides": 22,
+        "has_probability": 0
+      }
+    ],
+    "saved_vector_sum_max_error": 0,
+    "forecast_vectors_within_1e10": 2,
+    "forecast_vectors_within_1e6": 2,
+    "mean_abs_over_delta": 0.010467458740902796,
+    "max_abs_probability_delta": 0.027055481949745275,
+    "mean_abs_conditional_over_delta": 0.01108371863988904,
+    "display_lines": {
+      "6": {
+        "games": 6,
+        "mean_abs_over_delta": 0.008390392940592952,
+        "exact_1e10": 2
+      },
+      "6.5": {
+        "games": 4,
+        "mean_abs_over_delta": 0.013583057441367563,
+        "exact_1e10": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "2026020536",
+        "game": "FLA @ BOS",
+        "total_retained": 6,
+        "total_display": 6,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T00:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.49568017421900207,
+          "push": 0.10906298003072197,
+          "under": 0.3952568457502759
+        },
+        "retained_day0_ou": {
+          "over": 0.4956801742,
+          "push": 0.10906298,
+          "under": 0.3952568458
+        },
+        "display_minus_retained": {
+          "over": 1.9002077689123098e-11,
+          "push": 3.072196663733706e-11,
+          "under": -4.972405820424797e-11
+        },
+        "max_abs": 4.972405820424797e-11,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020537",
+        "game": "CGY @ BUF",
+        "total_retained": 6.5,
+        "total_display": 6.5,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T00:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.47810554187431936,
+          "push": 0,
+          "under": 0.5218944581256806
+        },
+        "retained_day0_ou": {
+          "over": 0.4955149182,
+          "push": 0,
+          "under": 0.5044850818
+        },
+        "display_minus_retained": {
+          "over": -0.017409376325680626,
+          "push": 0,
+          "under": 0.017409376325680626
+        },
+        "max_abs": 0.017409376325680626,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020538",
+        "game": "LAK @ DET",
+        "total_retained": 6,
+        "total_display": 6,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T00:30:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.4589109287195327,
+          "push": 0.10906298003072197,
+          "under": 0.4320260912497453
+        },
+        "retained_day0_ou": {
+          "over": 0.4859664106,
+          "push": 0.10906298,
+          "under": 0.4049706093
+        },
+        "display_minus_retained": {
+          "over": -0.027055481880467303,
+          "push": 3.072196663733706e-11,
+          "under": 0.027055481949745275
+        },
+        "max_abs": 0.027055481949745275,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020539",
+        "game": "NYR @ NJD",
+        "total_retained": 6.5,
+        "total_display": 6.5,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T00:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.4846609492602104,
+          "push": 0,
+          "under": 0.5153390507397896
+        },
+        "retained_day0_ou": {
+          "over": 0.4998446723,
+          "push": 0,
+          "under": 0.5001553277
+        },
+        "display_minus_retained": {
+          "over": -0.015183723039789598,
+          "push": 0,
+          "under": 0.015183723039789543
+        },
+        "max_abs": 0.015183723039789598,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020540",
+        "game": "TBL @ PIT",
+        "total_retained": 5.5,
+        "total_display": 6,
+        "line_match": false,
+        "scheduled_utc": "2026-12-16T00:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.4491971651504999,
+          "push": 0.10906298003072197,
+          "under": 0.4417398548187781
+        },
+        "retained_day0_ou": {
+          "over": 0.5471879939,
+          "push": 0,
+          "under": 0.4528120061
+        },
+        "display_minus_retained": {
+          "over": -0.09799082874950005,
+          "push": 0.10906298003072197,
+          "under": -0.01107215128122191
+        },
+        "max_abs": 0.10906298003072197,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020541",
+        "game": "CAR @ CBJ",
+        "total_retained": 6,
+        "total_display": 6,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T00:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.48596641064996926,
+          "push": 0.10906298003072197,
+          "under": 0.4049706093193087
+        },
+        "retained_day0_ou": {
+          "over": 0.4956801742,
+          "push": 0.10906298,
+          "under": 0.3952568458
+        },
+        "display_minus_retained": {
+          "over": -0.00971376355003073,
+          "push": 3.072196663733706e-11,
+          "under": 0.009713763519308749
+        },
+        "max_abs": 0.00971376355003073,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020542",
+        "game": "WPG @ STL",
+        "total_retained": 6.5,
+        "total_display": 6.5,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T01:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.4846609492602104,
+          "push": 0,
+          "under": 0.5153390507397896
+        },
+        "retained_day0_ou": {
+          "over": 0.4781055419,
+          "push": 0,
+          "under": 0.5218944581
+        },
+        "display_minus_retained": {
+          "over": 0.00655540736021043,
+          "push": 0,
+          "under": -0.00655540736021043
+        },
+        "max_abs": 0.00655540736021043,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020543",
+        "game": "SEA @ NSH",
+        "total_retained": 6.5,
+        "total_display": 6.5,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T01:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.4846609492602104,
+          "push": 0,
+          "under": 0.5153390507397896
+        },
+        "retained_day0_ou": {
+          "over": 0.4998446723,
+          "push": 0,
+          "under": 0.5001553277
+        },
+        "display_minus_retained": {
+          "over": -0.015183723039789598,
+          "push": 0,
+          "under": 0.015183723039789543
+        },
+        "max_abs": 0.015183723039789598,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020544",
+        "game": "TOR @ MIN",
+        "total_retained": 6,
+        "total_display": 6,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T01:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.47629620787304877,
+          "push": 0.10906298003072197,
+          "under": 0.4146408120962292
+        },
+        "retained_day0_ou": {
+          "over": 0.4724386697,
+          "push": 0.10906298,
+          "under": 0.4184983503
+        },
+        "display_minus_retained": {
+          "over": 0.003857538173048791,
+          "push": 3.072196663733706e-11,
+          "under": -0.0038575382037707717
+        },
+        "max_abs": 0.0038575382037707717,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020545",
+        "game": "NYI @ UTA",
+        "total_retained": 6,
+        "total_display": 6,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T02:00:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.48596641064996926,
+          "push": 0.10906298003072197,
+          "under": 0.4049706093193087
+        },
+        "retained_day0_ou": {
+          "over": 0.4859664106,
+          "push": 0.10906298,
+          "under": 0.4049706093
+        },
+        "display_minus_retained": {
+          "over": 4.996925095923643e-11,
+          "push": 3.072196663733706e-11,
+          "under": 1.9308721288524566e-11
+        },
+        "max_abs": 4.996925095923643e-11,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      },
+      {
+        "id": "2026020546",
+        "game": "WSH @ DAL",
+        "total_retained": 6,
+        "total_display": 6,
+        "line_match": true,
+        "scheduled_utc": "2026-12-16T02:30:00Z",
+        "clock_match": true,
+        "native_run_clock": "2026-12-15T22:26:44.496527+00:00",
+        "saved_display_ou": {
+          "over": 0.49180686577103955,
+          "push": 0.10906298003072197,
+          "under": 0.39913015419823844
+        },
+        "retained_day0_ou": {
+          "over": 0.4820912918,
+          "push": 0.10906298,
+          "under": 0.4088457282
+        },
+        "display_minus_retained": {
+          "over": 0.00971557397103956,
+          "push": 3.072196663733706e-11,
+          "under": -0.00971557400176154
+        },
+        "max_abs": 0.00971557400176154,
+        "stored_side_push_agrees": true,
+        "saved_sum_error": 0
+      }
+    ],
+    "retained_run_times": [
+      "2026-12-15T22:26:44.496527+00:00"
+    ]
+  },
+  "validation": {
+    "unique_physical_ids": 11,
+    "matching_scheduled_start": 11,
+    "half_line_push_in_both_editions": true,
+    "exact_six_push_max_abs_delta": 3.072196663733706e-11,
+    "digest_differs_from_original_week8": true
+  },
+  "supporting_search": {
+    "library_metadata_dates": "Targeted creation windows around December 15, 16 and 21. Listings overlap, and their counts are not pooled.",
+    "records_per_window": [
+      18,
+      7,
+      17
+    ],
+    "drive_exact_name_matches": 0,
+    "local_executor": "Disconnected. The metadata identifies an archive near the December 21 delivery, but its member list was unavailable and was not used to infer contents.",
+    "missing_original_queue_objects_recovered": 0
+  },
+  "interpretation": {
+    "descriptive": "The same ten exact game totals produced two numerically identical vectors, and eight differing vectors. This is evidence of different editions. No cause is assigned from the comparison alone.",
+    "retrospective": "The early Day-0-only export is useful as a chronology and edition check. It does not replace the retained larger native cohort or the missing Week 8 object.",
+    "out_of_sample": "Unavailable in this file identity comparison.",
+    "prospective": "No outcome inspected. Keep all registered endpoints sealed.",
+    "actual_cash": "Unavailable. No scores, calibration, pricing-dependent return, cash or synchronization assessment."
+  },
+  "plan_update": {
+    "A3_originals": "December 15 partial export has been excluded as a replacement for the missing Week 8 archive. Preserve the verified December 21 original display. Recover exact December 15 and 16 Week 8 originals, December 21 original feature bytes and timestamped quote/issuance evidence.",
+    "A3_external": "December 26–28 external panel graded 25/25 in the previous close. December 21 games 2026020588 and 2026020589 were covered in the separate external analysis, with no new scored rows here. Await actual starts and accepted finals for the frozen December 29 publisher panel.",
+    "A3_native": "Keep January 17 ordered and February 14 exact 6.5 endpoints sealed. Capture official start status as eligible and preserve the frozen evidence.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "Check verified actual start timing at or after 18:00 CT for the frozen December 29 slate, and recover exact original archive members if new source evidence appears. Grade the separate external panel only once official finals pass its full coverage rules."
+  },
+  "evidence_accounting": {
+    "new_qualifying_games": 0,
+    "new_scored_games": 0,
+    "overnight_receipts_verified": 9,
+    "extra_scheduled_receipts": 0,
+    "preceding_dec28_morning_06ct": "Missing remote receipt"
+  },
+  "delivery": "Additive same-slot checkpoint and plan update. Verify remote bytes, report key and scope. Report CI separately."
+}

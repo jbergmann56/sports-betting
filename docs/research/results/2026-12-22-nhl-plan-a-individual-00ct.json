@@ -1,0 +1,113 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-21|PR99|00-CT",
+  "generated_at_utc": "2026-12-22T06:00:00Z",
+  "scope": "NHL Plan A individual games A3-A5 research only",
+  "assigned_pr": {
+    "number": 99,
+    "branch": "research/nhl-plan-a-20261219",
+    "parent_head": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f"
+  },
+  "read_only_heads": {
+    "pr80": "f34100aee3272efb40b952aec398f81396439f85",
+    "pr94": "567fc16764d933e41361210b95753b180c41cb45"
+  },
+  "sources": {
+    "native_first_pairs_sha256": "b0a31662dae69995021bd18612700a0d4b2ffec0364bc14fe27f530e3c16c662",
+    "native_export_sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+    "features_sha256": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31",
+    "history_sha256": "c50b39b5cf13cd30bd9f8a934bb7d783d73f44e99f5397900aaf92aee99b3f6d",
+    "official_final_snapshot_sha256": "c29c2563b7f4b2cdb5a54b85a9230a69d5c7210fa18149e968d5f3728b04cc3b",
+    "pr80_full_slate_csv_git_blob_sha": "b0be845c8b4dcf540af2a68091bfb53f697b57b5",
+    "pr80_full_slate_record_git_blob_sha": "0bb4f8139403198c087477c7807eee15412c101a"
+  },
+  "population": {
+    "schedule_date": "2026-12-21",
+    "physical_games": 5,
+    "markets": ["ML", "PL"],
+    "scored_rows": 30,
+    "calendar_dates": 1,
+    "feature_cutoff_exclusive": "2026-12-21",
+    "native_snapshot_utc": "2026-12-21T16:04:29.373357Z"
+  },
+  "resolved_games": [
+    {
+      "game_id": "2026020588",
+      "matchup": "UTA @ VAN",
+      "final": "UTA 1, VAN 5",
+      "period_type": "REG",
+      "ml_away": 0,
+      "pl_away": 0,
+      "total_line": 6.5,
+      "total_outcome": "Under",
+      "push": false
+    },
+    {
+      "game_id": "2026020589",
+      "matchup": "CAR @ VGK",
+      "final": "CAR 1, VGK 4",
+      "period_type": "REG",
+      "ml_away": 0,
+      "pl_away": 0,
+      "total_line": 6.5,
+      "total_outcome": "Under",
+      "push": false
+    }
+  ],
+  "totals_settlement_only": {
+    "6.0": {"games": 1, "over": 1, "under": 0, "push": 0},
+    "6.5": {"games": 4, "over": 1, "under": 3, "push": 0},
+    "note": "Settlements recorded only. Fixed Day-0 versus V15 totals studies remain sealed through their preregistered endpoints."
+  },
+  "paired_loss": {
+    "ML": {
+      "Week 8 Structural": {"n": 5, "brier": 0.36990798355443166, "log_loss": 0.9524965828463478},
+      "Day-0": {
+        "n": 5,
+        "brier": 0.3398703498116755,
+        "log_loss": 0.8812284836193301,
+        "delta_brier_vs_week8": -0.030037633742756142,
+        "delta_log_loss_vs_week8": -0.07126809922701771,
+        "omit_one_delta_log_loss": [-0.0997275004949254, -0.03148773400897076]
+      },
+      "PuckCast": {
+        "n": 5,
+        "brier": 0.334820106,
+        "log_loss": 0.8685017020597426,
+        "delta_brier_vs_week8": -0.03508787755443166,
+        "delta_log_loss_vs_week8": -0.08399488078660522,
+        "omit_one_delta_log_loss": [-0.12374174066577193, -0.038288526267863165]
+      },
+      "MomentumNHL": {
+        "n": 5,
+        "brier": 0.3048422,
+        "log_loss": 0.8066248160421473,
+        "delta_brier_vs_week8": -0.06506578355443166,
+        "delta_log_loss_vs_week8": -0.14587176680420055,
+        "omit_one_delta_log_loss": [-0.2003266069150783, -0.08443184083738786]
+      }
+    },
+    "PL": {
+      "Week 8 Structural": {"n": 5, "brier": 0.22212609937109234, "log_loss": 0.6356173133217766},
+      "Day-0": {
+        "n": 5,
+        "brier": 0.20505091828744026,
+        "log_loss": 0.599828754769941,
+        "delta_brier_vs_week8": -0.01707518108365208,
+        "delta_log_loss_vs_week8": -0.0357885585518356,
+        "omit_one_delta_log_loss": [-0.042852126252730494, -0.029632915524111403]
+      }
+    }
+  },
+  "gates": {
+    "A3_11": "complete for the five December 21 games",
+    "A3_12": "complete descriptive five-game, one-date comparison; no promotion inference",
+    "A4": "unchanged; original approval, exposure, timing and independent validation remain missing",
+    "A5": "unchanged; PR80 exact price matches lack independent timestamps and frozen v0.1 dispatch evidence"
+  },
+  "limitations": [
+    "One calendar date cannot estimate between-date uncertainty.",
+    "No original eligible prices enter the loss comparison.",
+    "Publisher binary release identities remain unavailable.",
+    "No cash, wager, sizing, role or authorization conclusion."
+  ]
+}

@@ -1,0 +1,633 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+  "slot_ct": "2026-12-29T04:00:00-06:00",
+  "calculated_utc": "2026-12-29T10:32:27Z",
+  "run_type": "04 CT work-mode addendum",
+  "scope": "Individual NHL A3.12. Descriptive overlap and coverage reconciliation only.",
+  "verified_start_head": "16991bfebab6f970afe352dd55be264c3f2efc1f",
+  "pr99_anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "heads_read_only": {
+    "PR80": "5f005b4461809c442af642293e833ff6368a8bc5",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "pins": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-structural-anchor-replay.json",
+      "commit": "16991bfebab6f970afe352dd55be264c3f2efc1f",
+      "sha256": "7bac6f9eec800097adbeab76ffedfe45c02f0236af69a5866032ccc84576c0ed"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-historical-structural-calibration.json",
+      "commit": "42c586592100b635375c3b1ed687c613df42d014",
+      "sha256": "6391ee3641a049d23b738e8be6b890fac67c5ab2b095e1d0efb9152577ab7b89"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/structural_calibration_pairs.csv",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "561e1b89347d14159738bab08c795a66486f8a13d29f769b939c6d00470cb2f8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/structural_calibration_tests.csv",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "7df9665052b4857a7d2fa22a3c784a5388664394b20a478d442b3d2ebefdcb43"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T100952Z.csv",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "987aac7e2d1f05a2fc1cb1623ec5b206f602078ebc51f8108134739001709a83"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-structural-anchor-protocol.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "f13aa7541f9a559f0e0f045663a6d4c028cb4f42ae3321b07388bf4d788fe93b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-structural-calibration-results.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "59d759b62510a2088e2ed61508920c63e3a9d81f5c1963d9aed6f2295180f4ec"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "34021d1e2f1c9d3df9345be810e2771d235067dd7ef7d4aa7cce0ac5212289e9"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-early-season-srs-replay.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "59d2a4d40eb904fd6800374666c27b3b5eec6c45b4d00af97c0db58965b03783"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-training-window-results.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "50a06b5e2a745de026f6593d67d0bf5f806aba51d9a82defe9abc3031fe316e2"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-results.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "ad5942bc3023d3f758ded40333ad19069ef70a1cf28914c4e1f1006e624d144c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-forward-results.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "ed5dfc462ab9ae0b59c9b2549954eac8fda536dfed43381119c1a95ef88e33ff"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v3-ml-validation.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "d27d6f4e9f1b9f60077942cbdebd6e5b3967bd6d78818a9f95f2d5ed5b0dfdc8"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-forward-results.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "51b1bb48710626b18f1a3de0e9ed804374aac02c3e475e0c3a979f010793e9a6"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-league-srs-clock.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "642ea2a69240ab948b0daddd433927289173680848290cb8213e6736a5371633"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    }
+  ],
+  "objective": "Test whether eligible historical quote coverage changes the original structural outcome model's base-anchor and prior-rate comparisons. The two existing studies share a release and outcomes but different eligible populations.",
+  "release": {
+    "artifact": "NHL_SEGMENT_CHAMPION_CHALLENGER_PACKAGE.zip",
+    "package_sha256": "cf369649bcd18e23375f5903d1bcb89d38db06e0208b00d4a5539d344913ab96",
+    "prediction_member_sha256": "d79c2470637b94667948698c4dabd824ee230636d16ea4121b34d651aadcf902",
+    "exact_forecast": "SegmentChampion_probability on the original unpriced outcome tracks, ML schema 1, PL and OU schema 0. Compare only with that same archive's Anchor_probability and preceding-season RateBenchmark_probability. Separate from today's Week 8, Day-0, and V15."
+  },
+  "population": {
+    "full_forward_2023_24": 1400,
+    "full_inspected_2024_25": 1398,
+    "full_unique_games": 2798,
+    "full_contracts": 8394,
+    "selected_quote_games": 174,
+    "quote_matched_contracts": 326,
+    "same_as_quote_study_game_ids": true,
+    "new_unique_games": 0,
+    "new_independent_replication_samples": 0,
+    "inclusion": "Use only selected archived quotes satisfying the earlier research protocol, exact full-game home ML, home −1.5 or Over 6.5, with original quote and market-specific feature cutoff. Preserve historical regular-season and playoff phases and original year roles.",
+    "chronology": "Quote matches retain capture and scheduled start, original fit season, exclusive game-date cutoffs and feature history. Original model issuance at quote remains unverified throughout. Final targets are published in the earlier two studies and no native prospective outcome is opened."
+  },
+  "methods": [
+    "Join the 326 source quote contracts to the 8,394-contract archive on NHL game ID, official league date and exact outcome market. On every row match the archived forecast track/model probability, signed line, original role, fit, official start, ordered teams, observed target and Monday league week. No alternate odds snapshots or line substitution.",
+    "Keep all 326 quote contracts inside their full-cohort counterpart. Compare structural-minus-anchor and structural-minus-rate natural log-loss and Brier using the same probabilities in each cohort. Subset minus full is descriptive only: cohorts are dependent, and no additional fit, selection, threshold, or inferential test is performed.",
+    "Compare full-cohort contrasts with the earlier anchor replay. Check the matched model and original no-vig means against the existing fixed market calibration. Differences in comparison signs reflect cohort coverage and cannot establish causality."
+  ],
+  "results": {
+    "2024|ML": {
+      "full": {
+        "dates": 232,
+        "deltas": {
+          "anchor": {
+            "brier": 0.0015334171022553522,
+            "log": 0.0030622616153104243
+          },
+          "rate": {
+            "brier": -0.01060232442614828,
+            "log": -0.02161382103538778
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.2367785441858821,
+            "log": 0.6662987237362884,
+            "mean": 0.5246806109533572
+          },
+          "rate": {
+            "brier": 0.24891428571428573,
+            "log": 0.6909748063869866,
+            "mean": 0.52
+          },
+          "structural": {
+            "brier": 0.23831196128813745,
+            "log": 0.6693609853515988,
+            "mean": 0.5160576853112857
+          }
+        },
+        "n": 1400,
+        "observed": 0.5371428571428571,
+        "phase_counts": {
+          "P": 88,
+          "R": 1312
+        }
+      },
+      "matched": {
+        "dates": 14,
+        "deltas": {
+          "anchor": {
+            "brier": 0.0022096474925344944,
+            "log": 0.004235686114885229
+          },
+          "rate": {
+            "brier": -0.013266671028728916,
+            "log": -0.027274545754523594
+          }
+        },
+        "market_brier": 0.2251957662799697,
+        "market_log": 0.6421515497369583,
+        "models": {
+          "anchor": {
+            "brier": 0.2341017636705174,
+            "log": 0.6607928762026494,
+            "mean": 0.5263183754506849
+          },
+          "rate": {
+            "brier": 0.24957808219178082,
+            "log": 0.6923031080720582,
+            "mean": 0.52
+          },
+          "structural": {
+            "brier": 0.2363114111630519,
+            "log": 0.6650285623175346,
+            "mean": 0.5206235627589041
+          }
+        },
+        "n": 73,
+        "observed": 0.5205479452054794,
+        "phase_counts": {
+          "P": 7,
+          "R": 66
+        }
+      },
+      "matched_minus_full_model_anchor_delta_log": 0.0011734244995748044,
+      "matched_minus_full_model_rate_delta_log": -0.005660724719135812,
+      "matched_minus_full_observed": -0.01659491193737772
+    },
+    "2024|OU": {
+      "full": {
+        "dates": 232,
+        "deltas": {
+          "anchor": {
+            "brier": 0.0008112960719880713,
+            "log": 0.0016438212109158856
+          },
+          "rate": {
+            "brier": 0.0004840768983691013,
+            "log": 0.0009744429961036083
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.24832584205350347,
+            "log": 0.6897829837544943,
+            "mean": 0.4838637375173572
+          },
+          "rate": {
+            "brier": 0.24865306122712244,
+            "log": 0.6904523619693066,
+            "mean": 0.4828571429
+          },
+          "structural": {
+            "brier": 0.24913713812549154,
+            "log": 0.6914268049654102,
+            "mean": 0.48300207219742863
+          }
+        },
+        "n": 1400,
+        "observed": 0.4521428571428571,
+        "phase_counts": {
+          "P": 88,
+          "R": 1312
+        }
+      },
+      "matched": {
+        "dates": 13,
+        "deltas": {
+          "anchor": {
+            "brier": 0.0027598226550897,
+            "log": 0.00555944088382565
+          },
+          "rate": {
+            "brier": 0.0029626141491000957,
+            "log": 0.0059086722913578305
+          }
+        },
+        "market_brier": 0.25137353890964853,
+        "market_log": 0.6959040270168191,
+        "models": {
+          "anchor": {
+            "brier": 0.24756983978258582,
+            "log": 0.6882285589741136,
+            "mean": 0.5029415502634146
+          },
+          "rate": {
+            "brier": 0.24736704828857542,
+            "log": 0.6878793275665814,
+            "mean": 0.4828571429
+          },
+          "structural": {
+            "brier": 0.2503296624376755,
+            "log": 0.6937879998579393,
+            "mean": 0.507230405104878
+          }
+        },
+        "n": 41,
+        "observed": 0.4146341463414634,
+        "phase_counts": {
+          "R": 41
+        }
+      },
+      "matched_minus_full_model_anchor_delta_log": 0.003915619672909765,
+      "matched_minus_full_model_rate_delta_log": 0.004934229295254222,
+      "matched_minus_full_observed": -0.03750871080139373
+    },
+    "2024|PL": {
+      "full": {
+        "dates": 232,
+        "deltas": {
+          "anchor": {
+            "brier": 0.00024291070992238373,
+            "log": 0.0011100660494641756
+          },
+          "rate": {
+            "brier": -0.006297300499703673,
+            "log": -0.014442169932659898
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.21529040103572092,
+            "log": 0.6202000614331383,
+            "mean": 0.35798225735949285
+          },
+          "rate": {
+            "brier": 0.22183061224534698,
+            "log": 0.6357522974152624,
+            "mean": 0.3157142857
+          },
+          "structural": {
+            "brier": 0.2155333117456433,
+            "log": 0.6213101274826025,
+            "mean": 0.3160320636541428
+          }
+        },
+        "n": 1400,
+        "observed": 0.3314285714285714,
+        "phase_counts": {
+          "P": 88,
+          "R": 1312
+        }
+      },
+      "matched": {
+        "dates": 10,
+        "deltas": {
+          "anchor": {
+            "brier": 0.009215426660778736,
+            "log": 0.019940320823335966
+          },
+          "rate": {
+            "brier": -0.01002196844925074,
+            "log": -0.021996996875483732
+          }
+        },
+        "market_brier": 0.25876008001649464,
+        "market_log": 0.7119509369507697,
+        "models": {
+          "anchor": {
+            "brier": 0.2602290558655196,
+            "log": 0.7147779789173238,
+            "mean": 0.4106260011341463
+          },
+          "rate": {
+            "brier": 0.27946645097554906,
+            "log": 0.7567152966161435,
+            "mean": 0.3157142857
+          },
+          "structural": {
+            "brier": 0.2694444825262983,
+            "log": 0.7347182997406597,
+            "mean": 0.36193388305121954
+          }
+        },
+        "n": 41,
+        "observed": 0.4878048780487805,
+        "phase_counts": {
+          "P": 2,
+          "R": 39
+        }
+      },
+      "matched_minus_full_model_anchor_delta_log": 0.01883025477387179,
+      "matched_minus_full_model_rate_delta_log": -0.0075548269428238335,
+      "matched_minus_full_observed": 0.15637630662020907
+    },
+    "2025|ML": {
+      "full": {
+        "dates": 224,
+        "deltas": {
+          "anchor": {
+            "brier": -0.00047408229828682646,
+            "log": -0.0009547647041032725
+          },
+          "rate": {
+            "brier": -0.008603277663610714,
+            "log": -0.01779906179691848
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.23841491721772642,
+            "log": 0.6693809014176729,
+            "mean": 0.5320798160438484
+          },
+          "rate": {
+            "brier": 0.2465441125830503,
+            "log": 0.6862251985104881,
+            "mean": 0.5371428571
+          },
+          "structural": {
+            "brier": 0.2379408349194396,
+            "log": 0.6684261367135697,
+            "mean": 0.5284660237732475
+          }
+        },
+        "n": 1398,
+        "observed": 0.5650929899856938,
+        "phase_counts": {
+          "P": 86,
+          "R": 1312
+        }
+      },
+      "matched": {
+        "dates": 16,
+        "deltas": {
+          "anchor": {
+            "brier": -0.0031633459504117334,
+            "log": -0.006020055536940849
+          },
+          "rate": {
+            "brier": -0.01908350015473151,
+            "log": -0.03972838938922196
+          }
+        },
+        "market_brier": 0.23827811612386907,
+        "market_log": 0.6685422785777586,
+        "models": {
+          "anchor": {
+            "brier": 0.23628483445367568,
+            "log": 0.6638595118983333,
+            "mean": 0.53833627326
+          },
+          "rate": {
+            "brier": 0.25220498865799545,
+            "log": 0.6975678457506144,
+            "mean": 0.5371428571
+          },
+          "structural": {
+            "brier": 0.23312148850326395,
+            "log": 0.6578394563613924,
+            "mean": 0.5373110953566667
+          }
+        },
+        "n": 90,
+        "observed": 0.4888888888888889,
+        "phase_counts": {
+          "P": 5,
+          "R": 85
+        }
+      },
+      "matched_minus_full_model_anchor_delta_log": -0.005065290832837577,
+      "matched_minus_full_model_rate_delta_log": -0.021929327592303482,
+      "matched_minus_full_observed": -0.07620410109680492
+    },
+    "2025|OU": {
+      "full": {
+        "dates": 224,
+        "deltas": {
+          "anchor": {
+            "brier": -0.0010234399105261138,
+            "log": -0.002062017308450348
+          },
+          "rate": {
+            "brier": 0.0009876799176023465,
+            "log": 0.00198608535515743
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.24745491051834184,
+            "log": 0.6880619293095005,
+            "mean": 0.4634781358771817
+          },
+          "rate": {
+            "brier": 0.24544379069021338,
+            "log": 0.6840138266458927,
+            "mean": 0.4521428571000001
+          },
+          "structural": {
+            "brier": 0.24643147060781573,
+            "log": 0.6859999120010501,
+            "mean": 0.4486474093161659
+          }
+        },
+        "n": 1398,
+        "observed": 0.4284692417739628,
+        "phase_counts": {
+          "P": 86,
+          "R": 1312
+        }
+      },
+      "matched": {
+        "dates": 13,
+        "deltas": {
+          "anchor": {
+            "brier": 0.0003424883504777321,
+            "log": 0.000751110732831628
+          },
+          "rate": {
+            "brier": 0.00979800359357022,
+            "log": 0.019735745957094153
+          }
+        },
+        "market_brier": 0.24933031994144642,
+        "market_log": 0.6918055243507353,
+        "models": {
+          "anchor": {
+            "brier": 0.2564283610474213,
+            "log": 0.70606596244706,
+            "mean": 0.4773540538518518
+          },
+          "rate": {
+            "brier": 0.2469728458043288,
+            "log": 0.6870813272227975,
+            "mean": 0.4521428571
+          },
+          "structural": {
+            "brier": 0.256770849397899,
+            "log": 0.7068170731798916,
+            "mean": 0.462249515962963
+          }
+        },
+        "n": 27,
+        "observed": 0.4444444444444444,
+        "phase_counts": {
+          "P": 1,
+          "R": 26
+        }
+      },
+      "matched_minus_full_model_anchor_delta_log": 0.002813128041281976,
+      "matched_minus_full_model_rate_delta_log": 0.017749660601936723,
+      "matched_minus_full_observed": 0.015975202670481636
+    },
+    "2025|PL": {
+      "full": {
+        "dates": 224,
+        "deltas": {
+          "anchor": {
+            "brier": 0.0004026132480313971,
+            "log": 0.001244415373485075
+          },
+          "rate": {
+            "brier": -0.0040418575212158026,
+            "log": -0.008753957456106853
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.2259808482010406,
+            "log": 0.6435903917113276,
+            "mean": 0.3629002061123033
+          },
+          "rate": {
+            "brier": 0.2304253189702878,
+            "log": 0.6535887645409195,
+            "mean": 0.3314285714
+          },
+          "structural": {
+            "brier": 0.226383461449072,
+            "log": 0.6448348070848127,
+            "mean": 0.32697351065557223
+          }
+        },
+        "n": 1398,
+        "observed": 0.35765379113018597,
+        "phase_counts": {
+          "P": 86,
+          "R": 1312
+        }
+      },
+      "matched": {
+        "dates": 14,
+        "deltas": {
+          "anchor": {
+            "brier": -0.008184029658177827,
+            "log": -0.016217394550422926
+          },
+          "rate": {
+            "brier": 0.022058381439770458,
+            "log": 0.045989103620249994
+          }
+        },
+        "market_brier": 0.24645313502283603,
+        "market_log": 0.6860049025370365,
+        "models": {
+          "anchor": {
+            "brier": 0.2524682614381932,
+            "log": 0.6987288453804554,
+            "mean": 0.42404774234259257
+          },
+          "rate": {
+            "brier": 0.2222258503402449,
+            "log": 0.6365223472097825,
+            "mean": 0.3314285714
+          },
+          "structural": {
+            "brier": 0.24428423178001535,
+            "log": 0.6825114508300325,
+            "mean": 0.37838225875000003
+          }
+        },
+        "n": 54,
+        "observed": 0.3333333333333333,
+        "phase_counts": {
+          "P": 2,
+          "R": 52
+        }
+      },
+      "matched_minus_full_model_anchor_delta_log": -0.017461809923908,
+      "matched_minus_full_model_rate_delta_log": 0.05474306107635685,
+      "matched_minus_full_observed": -0.024320457796852657
+    }
+  },
+  "finding": "Three of the six inspected-test directions differ between the full outcome and quote-covered cohorts. Structural minus its own anchor changes from +0.001244 to −0.016217 for home −1.5, and from −0.002062 to +0.000751 at Over 6.5. Structural minus the prior rate changes from −0.008754 to +0.045989 at home −1.5. Home ML retains the anchor sign. All six forward-season signs are preserved. No generalization from the selected-price sample to the broader sample or current releases is supported.",
+  "validation": {
+    "joined_contracts": 326,
+    "full_contracts": 8394,
+    "duplicate_contracts": 0,
+    "exact_forecast_and_identity": true,
+    "maximum_full_replay_error": 1.2836953722228372e-16,
+    "maximum_market_replay_error": 1.1102230246251565e-16,
+    "checkpoint_output_sha256": "73e46b3ae5255e67758da44c9709bd3375e30c6c3c594d349d0150478763aaaa",
+    "output_serialization": "JSON of results, sorted keys, indent=2, one trailing line feed. Each season-market entry summarizes the full and quote-matched rows and differences."
+  },
+  "checklist": {
+    "native_market_comparisons": "Historical ML and PL on verified archives; totals push and conditional direction by exact line. These are repeat analyses of documented matched games. Outstanding native evidence includes exact Dec 15/16 refresh16 outputs and Dec 21 original feature bytes.",
+    "season_weights": "Independent prior/current-season SRS and early-season reconstruction checked, with chronology and market-specific training data restrictions reported. No historical alternative establishes a robust change to incumbent identity.",
+    "recency_and_calibration": "Fixed recency, Day-0 training window, conditional OU calibration and exact-line sensitivity evidence are recorded. Unconditional goal-count bias changes did not establish matched-market gains.",
+    "A3_11_external": "Seven Dec 28 primary comparisons closed earlier. Dec 29 11 publisher pairs frozen but actual starts and official finals not yet available.",
+    "A3_12_prospective": "Latest verified #80 watch 4:10:03 AM CT remains 0/11 for Dec 29, five of 41 cumulatively through Dec 28 and four at exact 6.5. Keep January 17 ordered and February 14 exact-line endpoints sealed.",
+    "A4": "Original approval, exposure, timing and independent validation remain open.",
+    "A5": "Dated v0.1 rules, dispatch and eligible price-linked forecast issuance remain open."
+  },
+  "decision": "Retain the existing Week 8 regular-season lead. The historical coverage check clarifies the scope of prior evidence. It adds no independently verified forecast or gameplay outcome and warrants no model or authorization change.",
+  "next": "Verify original same-line NHL native pairs before each Dec 29 scheduled start, beginning at 6 PM CT. After external official actual-start and final receipts, run the frozen publisher comparison. Retry exact native artifact recovery when a source changes.",
+  "pr99_anchor_ahead": 96
+}

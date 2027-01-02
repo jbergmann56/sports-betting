@@ -1,0 +1,1644 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|22-CT",
+  "checkpoint": "A3 work-mode supplement to the verified 22 CT opening. No additional scheduled receipt or replacement of earlier records. Supplemental analysis started before 23 CT. Evidence cutoff 22:57:22 CT. Preserve the scheduled 23 CT slot separately.",
+  "scope": "A3 only. Individual NHL games. Retain the existing Week 8+ comparison lead and historical labels. No application change.",
+  "heads": {
+    "80": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "b3584495c059524be5716e26e96789e990ef2b9c",
+      "updated_at": "2026-12-29T04:56:31Z"
+    },
+    "94": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "4e6c225be10467384cee338bab8fbcef28724c8d",
+      "updated_at": "2026-12-28T12:05:38Z"
+    },
+    "99": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "updated_at": "2026-12-29T04:06:31Z"
+    }
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "sources": {
+    "rules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "plan": {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "6be79ab025c3699dcd5577802e9a5a2cd2e721e0",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    "shared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "night": {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "b022ca787acbb48536935f6878adc7dae7b3a0d3",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    "latest": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-22ct.json",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "9cdca20dbe07521304f97a1f8c63e1080fe9c65e",
+      "sha256": "33562dca5fbf1842b4444f102c62a7f8d47e67fa610fd81de51fdde84b04439a"
+    },
+    "lead": {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "25d5a0cffcb4dcc0e452f47dbfa897ff7fcdef73",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    "past": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-05ct.json",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "fb80a78be2db947efc1587caa42cba000d266373",
+      "sha256": "9afe3d90c5b82c127c10267b2c6becb0a2f43bf2aaccb336579603fc298fdfb6"
+    },
+    "dec26": {
+      "path": "docs/research/results/2026-12-27-nhl-plan-a-individual-23ct.json",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "fe30673a42ad53f271a45ba36ed4aecce7e89461",
+      "sha256": "b3d1250f0fb04e51d4a3074289898f1f19731b4f71cdcf1de68ad85e80cfb420"
+    },
+    "dec27": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-00ct.json",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "cd9a359356fdbdedc282719d6a5798cc432f724b",
+      "sha256": "8d5acf8007804f43dd6502f7bb85f2020768f47e22f20d7444b703f1c9ef41bf"
+    },
+    "news": {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "e3143c04fa8214a10811c542d0cccf40b33f8884",
+      "sha256": "2aad233c241c803f09b94422727a1f82eb21e1e055f302865ea6879de95a179b"
+    },
+    "training": {
+      "path": "docs/research/decisions/2026-12-29-nhl-original-training-sources.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "fe62cdea4da4c79258be2a7f683021d1a7da0c9b",
+      "sha256": "c2b780bbfc5a3b2d8f0a6f23719c0a1186e63568350898534b3b11393601b9fd"
+    },
+    "early": {
+      "path": "docs/research/decisions/2026-12-29-nhl-early-season-srs-replay.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "b6d751b8919f7c3a4c7edea98641658fb747681b",
+      "sha256": "59d2a4d40eb904fd6800374666c27b3b5eec6c45b4d00af97c0db58965b03783"
+    },
+    "srs": {
+      "path": "docs/research/decisions/2026-12-29-nhl-league-srs-clock.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "85d40a35484f1dd9e18cb07a1f39b6625c6a185a",
+      "sha256": "642ea2a69240ab948b0daddd433927289173680848290cb8213e6736a5371633"
+    },
+    "ratings": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/early_season_srs_replay.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "7da42e87d3da7a4037ac94373233797396758b3c",
+      "sha256": "261b376d3def46102fed6cc4be71869748fad4102720aceeabcb3dc1b54be40f"
+    },
+    "league_srs_clock.py": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/league_srs_clock.py",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "cd9fc0313670f1fdc70f54bb7641344070ee5ad3",
+      "sha256": "e82b92befcb595f49c4ab4d8312cbe61fdf279837e3771e56f674f1b18a52063"
+    },
+    "clock": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/league_srs_clock.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "4e86a7c585dc708168efdd4edd63e173e086f139",
+      "sha256": "48ec025d74b04e8448101036f4e288bcf56ea53eb6c98ae21ec808c35453247b"
+    },
+    "struct": {
+      "path": "docs/research/decisions/2026-12-29-nhl-structural-totals-replay.md",
+      "commit": "b3584495c059524be5716e26e96789e990ef2b9c",
+      "blob": "c28342f51f6158653256c6d00e2bfc205554cf50",
+      "sha256": "6aa6801ebb142926d5c62137a94ef0403d8d630b6d645b0803bbf2ee8874c63b"
+    },
+    "structcsv": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/structural_totals_timing.csv",
+      "commit": "b3584495c059524be5716e26e96789e990ef2b9c",
+      "blob": "82c00f77a2995bf499390ee64c81da9a0b1fbb3e",
+      "sha256": "7b119e42e2cedfc742bcf4f1fdb3512749af8e7edcafc9385d55d3a9d73b7b17"
+    },
+    "watch2": {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "b3584495c059524be5716e26e96789e990ef2b9c",
+      "blob": "5f116489034c7bd664442f7dbee9cfd02cb42859",
+      "sha256": "b1a44fe635c2554b704892305eaec3e71d477f5045e036bdc0ed82684e807862"
+    },
+    "native": {
+      "path": "docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "c10d6425b8fe4ac96a56c84c51921ba64ff3792c",
+      "sha256": "815126bffe83c41291a3e580a19823955919e6bf356bffe9860347d97c12acce"
+    },
+    "tri": {
+      "path": "docs/research/results/2026-12-26-nhl-week8-three-market-loss.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "41dafad4d215aab62228db22a036f4062f62ad2a",
+      "sha256": "2372d5b4baeafcf992700608d0faa5e193533aa7aac473def5942cbdef8f6bd6"
+    },
+    "v15": {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "893d386e0e6db11f4407c89bb079121296288d83",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    },
+    "ident": {
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "1f0c972c23fcdc12b40d66b4eeb7804c04984df9",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    "push65": {
+      "path": "docs/research/results/2026-12-26-nhl-native-push-calibration.csv",
+      "commit": "b3584495c059524be5716e26e96789e990ef2b9c",
+      "blob": "8869ab679be1fab1b8d3a538ac11f4bfdaa6cc92",
+      "sha256": "6cd143a3bf6954eaef666f9ce95ea72418cb55ec3879db6e0609a8d4cc08615e"
+    },
+    "n80": {
+      "path": "docs/research/decisions/2026-12-26-nhl-nine-date-totals.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "f9d5794ebc722b0b53c2d80b0251a8f0ea91e8c6",
+      "sha256": "dc97749807821d95488c9438288b1465929feef63a3596301666fb2abe2c397f"
+    },
+    "cross": {
+      "path": "docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "9ffec3f8df71911e0078e4df91809115051630a9",
+      "sha256": "508a402de541d4bc57eef0a324b33e72d678583ab36b0a844970f149740be461"
+    },
+    "native21": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec21_native_totals_schedule.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "8160b4885baa78a95071e80b9245535bdd58f71d",
+      "sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e"
+    },
+    "sched": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "3437c82dd5368695c46ee81e9924157e257e9c20",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082"
+    },
+    "base21": {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "5bdb47f10dfd780b7a1dced2c834ad19b2a10bb1",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    "prot": {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    "ord": {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    "n28": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_enrollment_check_20261229T025409Z.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "b02dc723a6effc9c3bb5c49f63b4b99fdb1434ac",
+      "sha256": "5b08ff11c1fee5e5cd01b773d17d56d920cbffea470c47816d59359c8c851436"
+    },
+    "n29b": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T045420Z.csv",
+      "commit": "b3584495c059524be5716e26e96789e990ef2b9c",
+      "blob": "84568e0cf4aea038aa7c2a829a5dfeaafced323e",
+      "sha256": "8aff5e544105cb2a77183720dd1b990b5fe2b3c1296333fc1e889c6f19930cb1"
+    },
+    "p29": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "commit": "4e456fe7b8e92fc7c8bfbc3ab95b4a5aeff5304d",
+      "blob": "7b8d6bbad9fbe9f41ba366284ec78e7cac51e966",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    },
+    "road99": {
+      "path": "ROADMAP.md",
+      "commit": "20b72b40b873faf30ca7e3494d217bc568d4add3",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    "prior_policy_pin": {
+      "path": "docs/engineering-policy.md",
+      "commit": "6d42474650650521f8ca32657932deb9246283c1",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "analysis": {
+      "commit": "ae299ccc258916fde32c7632d3980bc2f4f76bae",
+      "path": "scripts/research/nhl-plan-a-individual-a3-srs-20261228.py",
+      "sha256": "89ff3b8b63b615872ff0be2066c0120577d648e7dd18ddcc27cc81b3242a824f",
+      "blob": "cbf298799d73457dcd53ae8159152290fafbec55",
+      "verified": true
+    }
+  },
+  "A3_11": {
+    "status": "Open. IDs 2026020588 and 2026020589 already resolved. No new final at this check.",
+    "live": [
+      {
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM",
+        "sha256": "a5ffa71bdac6ce5ad7e88bac4e12af00db90a5278893c518a8b86ab28f91be2e",
+        "at": "2026-12-29T04:57:09.435221+00:00",
+        "summary": "2 LOS ANGELES KINGS Game 37 Away Game 20 Game Summary Monday, December 28, 2026 Rogers Arena Start 7:44 PCT Game 0625 Period 3 (08:49 Remaining) HOME 2 VANCOUVER CANUCKS Game 41 Home Game 19"
+      },
+      {
+        "url": "https://api-web.nhle.com/v1/score/2026-12-28",
+        "sha256": "371aab47448256795b68c30ea4fc0847309996d9ce7330ea729e3c60a871b202",
+        "at": "2026-12-29T04:57:11.718220+00:00",
+        "id": 2026020625,
+        "gameState": "LIVE",
+        "startTimeUTC": "2026-12-29T02:30:00Z",
+        "clock": {
+          "timeRemaining": "08:49",
+          "secondsRemaining": 529,
+          "running": false,
+          "inIntermission": false
+        },
+        "game": [
+          [
+            "LAK",
+            2
+          ],
+          [
+            "VAN",
+            2
+          ]
+        ]
+      },
+      {
+        "url": "https://www.renenunez.dev/nhl/games",
+        "sha256": "ceed6f4a515fd3a7530ac4dace15f8b984fb2ae1b98e733fb0839b5891937d42",
+        "at": "2026-12-29T04:57:22.180150+00:00",
+        "dates": [
+          "Dec 28, 2026"
+        ]
+      }
+    ],
+    "excluded": "2026020625",
+    "dec28": "6/7 complete. Early ML only for primary comparison. Require both pregame and actual-start evidence plus matching NHL Final and OFF. No grading from a live state.",
+    "rolling": {
+      "previous": [
+        [
+          0.263539393888889,
+          0.7202140069561228
+        ],
+        [
+          0.2616771666666666,
+          0.7159120417872631
+        ]
+      ],
+      "updated": [
+        [
+          0.25414204541666674,
+          0.700757992397178
+        ],
+        [
+          0.2551238333333334,
+          0.7023870648321623
+        ]
+      ],
+      "unique": 24
+    },
+    "order": "Descriptive only. Previous 18 and updated 24 distinct games. PuckCast then MomentumNHL, Brier then log loss. Frozen pairs by date, not a uniform forecast horizon.",
+    "dec29": "11/11 PuckCast identities matched by ID, ordered teams and UTC start. 0/11 verified MomentumNHL pairs. First start Dec 29 at 18 CT. Preserve separate editions."
+  },
+  "A3_12": {
+    "status": "Active. No new qualifying native pair verified.",
+    "enrollment": "Five native pairs out of 41 scheduled games Dec 21–28, all on Dec 21, four at 6.5. No native results inspected. Dec 29 has 0/11 pairs so far. Enroll first complete same-run same-line main totals only, hashed with remote pre-start evidence and prior-date features.",
+    "releases": {
+      "W": "Week 8 Structural, frozen V11 Legacy SegmentChampion (research)",
+      "D": "NHL-OU-DAY0-V1-2026-10-25",
+      "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    "cutoffs": "Week 8 exclusive league-date feature cutoff. Original feature availability, quote timestamps and independent issuance for archived tests unverified.",
+    "holdout": "January 17 ordered totals and February 14 exact 6.5 endpoints sealed.",
+    "evidence_check": "#80 watch ledger states checked by scheduled ID and time. No new exact-line original pregame pair. Separate push and nonpush conditional direction by exact total. V15 totals only. No holdout scores.",
+    "side_releases": [
+      "NHL-ML-DAY0-V1-2026-10-25",
+      "NHL-PL-DAY0-V1-2026-10-25"
+    ],
+    "question": "Does V15 reduce error relative to the Week 8 lead on the same 35 games? Does push or conditional direction explain the Day-0 comparison?",
+    "method": "Dec 14–18, 2026. One exact game, date, OU line and selected forecast edition per ID. Check Week 8 source hash and run, match Day-0 score within 1e-12. Already inside the 65-game series. Ordered RPS = half sum of squared errors on under and over indicators. Array order W,D,V. For decided outcomes and push probability p, conditional error magnitude = (sqrt(4 RPS - p^2) - p)/(2(1-p)). Square then average. Day-0 then V15. Week 8 push split unavailable here. Half-line push mass is zero. Rechecked all 34 decisions against the push fixture within 3e-16 by line. Date differences, leave-one-date means and 95% interval use V minus W, game weighted, all 5^5 ordered date resamples. No independent validation.",
+    "retrospective": {
+      "runs": {
+        "2026-12-14": [
+          "NHL_V11_RESEARCH_2026-12-14_5634454602ec",
+          "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31"
+        ],
+        "2026-12-15": [
+          "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542",
+          "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6"
+        ],
+        "2026-12-16": [
+          "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892",
+          "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56"
+        ],
+        "2026-12-17": [
+          "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f",
+          "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d"
+        ],
+        "2026-12-18": [
+          "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+          "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244"
+        ]
+      },
+      "all": {
+        "n": 35,
+        "rps": [
+          0.2453500513799252,
+          0.247481519175758,
+          0.25024541111957127
+        ],
+        "pushes": 1,
+        "push_brier_DV": [
+          0.026769859466421127,
+          0.029485972645521236
+        ],
+        "conditional_brier_DV": [
+          0.24857269948710026,
+          0.2499554713298359
+        ]
+      },
+      "by_line": {
+        "5.5": {
+          "n": 3,
+          "rps": [
+            0.18349807569188362,
+            0.20635739952766438,
+            0.17683469765619636
+          ],
+          "pushes": 0,
+          "push_brier_DV": [
+            0,
+            0
+          ],
+          "conditional_brier_DV": [
+            0.20635739952766438,
+            0.17683469765619636
+          ]
+        },
+        "6.0": {
+          "n": 13,
+          "rps": [
+            0.2702791308336689,
+            0.26283713450070134,
+            0.2554648488549287
+          ],
+          "pushes": 1,
+          "push_brier_DV": [
+            0.07203889053153212,
+            0.07781220329918402
+          ],
+          "conditional_brier_DV": [
+            0.26727846751714873,
+            0.25683089457492625
+          ]
+        },
+        "6.5": {
+          "n": 18,
+          "rps": [
+            0.2364201205839862,
+            0.24507134015961218,
+            0.2649169865682775
+          ],
+          "pushes": 0,
+          "push_brier_DV": [
+            0,
+            0
+          ],
+          "conditional_brier_DV": [
+            0.24507134015961218,
+            0.2649169865682775
+          ]
+        },
+        "7.0": {
+          "n": 1,
+          "rps": [
+            0.2675666998722834,
+            0.2146141011864005,
+            0.1385365028733365
+          ],
+          "pushes": 0,
+          "push_brier_DV": [
+            0.0004395044148218469,
+            0.020450399703851138
+          ],
+          "conditional_brier_DV": [
+            0.21377385089961176,
+            0.11750543911772073
+          ]
+        }
+      },
+      "by_date": {
+        "2026-12-14": -0.006759731907138656,
+        "2026-12-15": -0.00583507404166555,
+        "2026-12-16": 0.03046014116435785,
+        "2026-12-17": -0.0025933394092529545,
+        "2026-12-18": 0.02403260221403125
+      },
+      "omit": {
+        "2026-12-14": 0.006837875014110182,
+        "2026-12-15": 0.009813475222747219,
+        "2026-12-16": 0.001596678265489703,
+        "2026-12-17": 0.007114233561542067,
+        "2026-12-18": 0.00011104912104976541
+      },
+      "interval": [
+        -0.005417891581551307,
+        0.020234774102800262
+      ]
+    },
+    "interpretation": "V15 minus W +0.004895. Poorer 6.5 results outweigh improvements at the other lines. Only one push. The five-date interval spans zero. ML and PL results remain as in the native source. No counts pooled with the 22 external/native games or 88 mixed-score history."
+  },
+  "timing": {
+    "question": "Which archived Over 6.5 timing candidates remain in a regular-season elapsed Week 8+ analysis?",
+    "method": "Joined 83 archived contracts to league timing on game ID, league date, labeled population, OU and original capture UTC. Matched the 82 regular-season dates to NHL schedules. Excluded playoff 2024030242 and first 49 calendar days. Elapsed weeks are a diagnostic proxy. Retain the archive's original conventions for reproduction.",
+    "order": [
+      "exact contracts",
+      "team timing",
+      "shared timing"
+    ],
+    "counts": {
+      "early development": [
+        3,
+        3,
+        3
+      ],
+      "day50+ development": [
+        49,
+        48,
+        35
+      ],
+      "early holdout_2025": [
+        17,
+        15,
+        15
+      ],
+      "day50+ holdout_2025": [
+        13,
+        11,
+        10
+      ],
+      "playoff holdout_2025": [
+        1,
+        1,
+        1
+      ]
+    },
+    "result": "62 day-50+ contracts, 59 team-timely, 45 shared. The 14 additional matches are not common comparisons. Only 10 of 13 original holdout contracts clear both. These are eligibility ceilings. No original issuance verified."
+  },
+  "season_weighting": {
+    "release": "A3-SRS-20261228-v1, independent ML mechanism study",
+    "hypothesis": "Partial pooling toward last season's team ratings improves game error versus current-only form. Test separate recency effects. Equal-penalty shrinkage toward zero added after seeing the five initial diagnostics.",
+    "data": "https://api-web.nhle.com/v1/club-schedule-season/{team}/{start_year}{end_year} with end_year=start_year+1. Columns below are start year, club, SHA-256 of response. Use regular season type 2 OFF only. Each of 160 club seasons contains 82 games. Both clubs agree on 6,560 distinct ID/date/away/home/away goals/home goals tuples. Sort tuples by ID as compact JSON. No playoff, pre-season, quote or live features.",
+    "manifest": [
+      [
+        2021,
+        "ANA",
+        "026368f7b2ae4b3a1bdfb76e45c604f0288b149a118b8c0389c6785af88e8df3"
+      ],
+      [
+        2021,
+        "ARI",
+        "ec1d0b1fbecdafce3bff9ec3241f950999678c163727b2e1b760e2dc3093da44"
+      ],
+      [
+        2021,
+        "BOS",
+        "0a179d6e5cbd4c3e08b5f939c499b06fa70b3f8723a1ef0a5773d84d9d1fc793"
+      ],
+      [
+        2021,
+        "BUF",
+        "be3f2c662536a459d24ff0efd5f088b98a17e5ef20566b79c9cecff428fb5148"
+      ],
+      [
+        2021,
+        "CAR",
+        "bc0cf907a0c9f45f2b1858b12f48c88ae70324890902881354b111ae9350ba97"
+      ],
+      [
+        2021,
+        "CBJ",
+        "e2862198724f2d5b0542436cd64618c431dcaff840ec990bf27331279738af94"
+      ],
+      [
+        2021,
+        "CGY",
+        "11994ba85157fba856a92422edf5fd35b6341a5d77250f0996a85a12300b61ea"
+      ],
+      [
+        2021,
+        "CHI",
+        "9f04f9ea90c6ff870c78ae84ed848c7d5f69718d62eef7178b1faf61d0bbaee7"
+      ],
+      [
+        2021,
+        "COL",
+        "0f22446b8038b1ddeecc2a62e7420646ce05834323da9f4323c1234003d0eed7"
+      ],
+      [
+        2021,
+        "DAL",
+        "3120b163ab3ab4f9bdc9a8c8b301b8ad12df7d1ac5060fa22feec646adf25c40"
+      ],
+      [
+        2021,
+        "DET",
+        "24510fe8dd056866c05f8e4fb9656eb4c5b6c35a1c9f677f0a412e7a62bc0573"
+      ],
+      [
+        2021,
+        "EDM",
+        "000bbcb557caf30d3457bbb3c38444108e953fd8760a667f43b4e8529dcf603d"
+      ],
+      [
+        2021,
+        "FLA",
+        "2dbc3af713683318601f96211985c075a4459c869f35ab3fcb1cb8e7fe3b897e"
+      ],
+      [
+        2021,
+        "LAK",
+        "161149b9933ae925d25a4ffb4693fece554541216f7e75fe36c451ec717f5531"
+      ],
+      [
+        2021,
+        "MIN",
+        "c8ef95ba64f18bbcf98131ce170609d0132933dc4e01ecf0d3335fe0feed7824"
+      ],
+      [
+        2021,
+        "MTL",
+        "a9e03200e61866f075da8e97d39ac39fb20f0366eeb814fb734606b914f78b23"
+      ],
+      [
+        2021,
+        "NJD",
+        "7262314e9df3b15877b3fc97b4079320a9ed65cc8b5a77500e83708604a41cd8"
+      ],
+      [
+        2021,
+        "NSH",
+        "77202183a0d84a4623855746884d0be2216b0acfb51bdcc2b19245785633a07b"
+      ],
+      [
+        2021,
+        "NYI",
+        "e1beb8b5dc5f6725626d8deb20282464b165da61e92ab523273b9216707944eb"
+      ],
+      [
+        2021,
+        "NYR",
+        "667620ede09299bae846abef63ff0c32a7037afeba34c9e4730ddc04bc99e6a3"
+      ],
+      [
+        2021,
+        "OTT",
+        "ce02db401148cf3f96378bcb38b2d0cec4bb90f37a76ddc7c4a8a196faba5c09"
+      ],
+      [
+        2021,
+        "PHI",
+        "11cfd0025a2660f72beb245f14f4efc39a369fe94e5c62e792270c37a5fc0d66"
+      ],
+      [
+        2021,
+        "PIT",
+        "575a581422e52614c38460d240568332a141a37f12659144a5ebe0a6605e476e"
+      ],
+      [
+        2021,
+        "SEA",
+        "97a9d41463505e47af1e96e9b47a87c81f2b66bbd2b47ad12a7adbfe96d55801"
+      ],
+      [
+        2021,
+        "SJS",
+        "eb0b98593df304269e8acdada183dac42f89c2a01232cef0e343ff7eb8462987"
+      ],
+      [
+        2021,
+        "STL",
+        "5340d3939f58aca47abc2ceb8683a1b28db12b6aa815a6d031d219fadb93aabd"
+      ],
+      [
+        2021,
+        "TBL",
+        "72def741e533b3b52deab989ebbe4c0c5eca32fd4480004fc86729772c7071f7"
+      ],
+      [
+        2021,
+        "TOR",
+        "5104b4192fde9b2034fe7e36167ec90d0b01d3f900015adc29137c2a97c973d8"
+      ],
+      [
+        2021,
+        "VAN",
+        "e4b5e62010b8e60798da02d209623538d70bb9f3c7682d772657ea21f11df675"
+      ],
+      [
+        2021,
+        "VGK",
+        "2476a60c5d28bb69f99be332e8a6b89dac62548872577e78a59739ebe5bd1987"
+      ],
+      [
+        2021,
+        "WPG",
+        "e4c3152f92a220edf06239a7ac37beee7ec930b13d03ed03a871189364da0efd"
+      ],
+      [
+        2021,
+        "WSH",
+        "354aeb2540236d1848a51908f039d80cd7aa43b91e7b10c09d7ba309a6376cad"
+      ],
+      [
+        2022,
+        "ANA",
+        "6c999e522afd6c1ec81a3e673a4790da7510e1dc1ded351adcf2ba705b5f2812"
+      ],
+      [
+        2022,
+        "ARI",
+        "220677745349e8132e0eb22a1867ff83a90df57bc2a5713803bf8cb453037b1f"
+      ],
+      [
+        2022,
+        "BOS",
+        "40d6d26c095b805588aaeb25705d9c6de65262ee70e355235d8858b81a2986da"
+      ],
+      [
+        2022,
+        "BUF",
+        "09c4fe3ed4f5e13c27b1d46b0305d759a35fad70607bb97a892ed8cf6c9e2fdc"
+      ],
+      [
+        2022,
+        "CAR",
+        "6f104cf808e24f7eea02e186b30723ba586a97354b8a456022a7d5ff60c13d32"
+      ],
+      [
+        2022,
+        "CBJ",
+        "a16f5c827b2a030b26a39307db7b22cac3b6c117ab25fc61d4e5c949b8b80b20"
+      ],
+      [
+        2022,
+        "CGY",
+        "eceec3a9f05c591da747ce32f0d49ded80d4046cb292b236de5137db63aac7b2"
+      ],
+      [
+        2022,
+        "CHI",
+        "7c2a1e48e3a3a521b3c959328e29cb9abb604407ee6e1a58be33aa7a488e40bd"
+      ],
+      [
+        2022,
+        "COL",
+        "c635aec2f5537776f4e62598ff9bd94f62c2f0a1e341c34e60510a6144948b57"
+      ],
+      [
+        2022,
+        "DAL",
+        "f6e994fbe0e1060c1783a583e063c2819f2cdeb4048fee5b3aa158f9c993c0f7"
+      ],
+      [
+        2022,
+        "DET",
+        "868e99df698b70df1568e44d29eb1709dadd7286978e9259f001d9377ac19bf5"
+      ],
+      [
+        2022,
+        "EDM",
+        "d48465cacc7c7bcce58aad0e71b8e8e7f4b4f5ccea57b97984e2a86d36e5662f"
+      ],
+      [
+        2022,
+        "FLA",
+        "ad18f9fa4f5b05b9fd506c4c781a9beeac56d3a53e36cacbfdb53247803d4289"
+      ],
+      [
+        2022,
+        "LAK",
+        "17cbedf97fadc726b0a3990489ac0cc4ff388136d5340ecd4323952311d69c54"
+      ],
+      [
+        2022,
+        "MIN",
+        "43aa26c84237ed1db4eff7e205ea6cf3cf8bcc58aea602285a086ad54f982dae"
+      ],
+      [
+        2022,
+        "MTL",
+        "0cca6328395ab52b34fde1f8b38e7b26a515d9cfac2268f13e649eddd175f4b9"
+      ],
+      [
+        2022,
+        "NJD",
+        "4262142427b51f78c9e3f6dba257dac7b61594d63c240992c36049040b7ac3cd"
+      ],
+      [
+        2022,
+        "NSH",
+        "0ebec787a82933f92366ec670c4e6e34e91610aa20d862c9fda6d819abc2291e"
+      ],
+      [
+        2022,
+        "NYI",
+        "f933db1400a03227cba461b2cab759c9197e4cf417feb7ed4eb7c2e86bb26d62"
+      ],
+      [
+        2022,
+        "NYR",
+        "12a30fcd70bec951e8cb4fba3f53fe90e9d1ba4bac9f250e4d1eca709ebf0e51"
+      ],
+      [
+        2022,
+        "OTT",
+        "fd2fe5a6dc4304794dc2a98c0285012ce5acfa2a8d13d8fa5c146c552c4a1ce1"
+      ],
+      [
+        2022,
+        "PHI",
+        "a56baee76435af34b7d40b03e3bc1cf122090aa0d9ca0480f2b9a59134861290"
+      ],
+      [
+        2022,
+        "PIT",
+        "82baaed12a97b13bc344f0e4d7efc548bb86581180fa58c5e0ce04956982b32a"
+      ],
+      [
+        2022,
+        "SEA",
+        "dd230974c9656f1953c45f128d86c5d4a1fce0afa41f623bc90b82604e3725fe"
+      ],
+      [
+        2022,
+        "SJS",
+        "acf821419e6c9d725a17604b1ff9956b03efc184a3d0c73812a5083d087c8111"
+      ],
+      [
+        2022,
+        "STL",
+        "993dd439ade3a9f72fa9603830c2fa70942aa30d7ce655bc0086b873a870bb6f"
+      ],
+      [
+        2022,
+        "TBL",
+        "12a2dfc772271fef3f2234e4bf98a5d4f174544b37a1e14484ad950ee6c583a6"
+      ],
+      [
+        2022,
+        "TOR",
+        "5cc100560866e16cec7a46a602f6a33a8a9a458905b062f2381cb79c99bbca73"
+      ],
+      [
+        2022,
+        "VAN",
+        "37ed3581b162a556de04e3aeba72813203e102c9bb0ee3d4ad08eeb5c01645ac"
+      ],
+      [
+        2022,
+        "VGK",
+        "71d7b302b8a058fc61a925b6c38f35ff003acc624c16e36e86ee0036b1808e6e"
+      ],
+      [
+        2022,
+        "WPG",
+        "a9d8614fd24c6dff4e11e2f3d6273a8d0f1a0aba0037515e0f10ebd47219eef4"
+      ],
+      [
+        2022,
+        "WSH",
+        "dd6440de5b9eafc5c1bf6e3aac3aa787810cce38015c9238b5e372569ba1a3bb"
+      ],
+      [
+        2023,
+        "ANA",
+        "fd3bb93cddbec6a45712eeba5d557586a9bca930ae866a4042eb3beb03795797"
+      ],
+      [
+        2023,
+        "ARI",
+        "e8c9a21546debc980e97108c13fd72c33d387d145e14442bb37af5eb4b18bce5"
+      ],
+      [
+        2023,
+        "BOS",
+        "6b86ff795274061ed1075d4ff22bf066c12f3f6e1e6fc6688e9e4a8e166bdd08"
+      ],
+      [
+        2023,
+        "BUF",
+        "243811cc35e9a7e2a120fd35922823bf340f6ad62cec8f7f29d5e961a9444083"
+      ],
+      [
+        2023,
+        "CAR",
+        "25d800f0523cf42798ab3d24721d732abac6ce9dd9e3fe9474af8860e5d7091d"
+      ],
+      [
+        2023,
+        "CBJ",
+        "d256b0b3afba7b16f4d6312907a17852266057189b5415564070d2f628ecdbed"
+      ],
+      [
+        2023,
+        "CGY",
+        "256676d7504c6644e2ad6bc73ccfe9550754a1beb8cfe40399338f4ac0cd7bc4"
+      ],
+      [
+        2023,
+        "CHI",
+        "75974bcd983a7c875f8ed0de10ab944d95f98bbacd26d8b6a13e3482d2692d0c"
+      ],
+      [
+        2023,
+        "COL",
+        "7d28978e9bfc593da17ed35873142196551f3e51f819a080d88a382be5bd8477"
+      ],
+      [
+        2023,
+        "DAL",
+        "b36f962ccad6c2fc3bcad42118db2f900bb57b88e944e5ffff5a33d109b67e9e"
+      ],
+      [
+        2023,
+        "DET",
+        "eebd6a2dfceed8e21078c79f7f9d2569da841d9a58dea311eed8f88d62f5700b"
+      ],
+      [
+        2023,
+        "EDM",
+        "3620a921b6354f3974d9806fe72d5e311bf88e900140ffa4cbe93d5273bd0f71"
+      ],
+      [
+        2023,
+        "FLA",
+        "93063596771e3a29117e72c251100acd3e3e2e33ac04af5f5b1d90f6ce6e0f76"
+      ],
+      [
+        2023,
+        "LAK",
+        "57463d19a40a2d18ead36db3ed4f20b6f7f1fc43957b614a82a5bf83f7e13e68"
+      ],
+      [
+        2023,
+        "MIN",
+        "c935a79af0d4fb82e8b071418f5db9e267136061d82279e25ac0d1e71e9dba98"
+      ],
+      [
+        2023,
+        "MTL",
+        "98c679d2701ac872e4217bdcd23b0c90f590d4d3a5a000bb2d79a6c901cd8f3a"
+      ],
+      [
+        2023,
+        "NJD",
+        "807958c155ae46f6bf2e7a78438fc77a521996185ccb2eb8acaf180e725ad279"
+      ],
+      [
+        2023,
+        "NSH",
+        "2665eca8681a10daf4dfe11b7f7c12834ff348a8497158eac59dc5b0e883dc3e"
+      ],
+      [
+        2023,
+        "NYI",
+        "747b79799ed08f1290c0b153b3d60728648f8366c2e9bb6334a0f252a6d35793"
+      ],
+      [
+        2023,
+        "NYR",
+        "8641500d3464a8fbf08ad1fb0ecb72526d971ceacfbaba269c1e4edd49ac935e"
+      ],
+      [
+        2023,
+        "OTT",
+        "a9488769f5b0df9728f8cd4cd673adf78e1561c37d5f3df575bef5035e976031"
+      ],
+      [
+        2023,
+        "PHI",
+        "37f7ff0db134221505b8885875647694b636aadac205d6fa164c0adfa4342204"
+      ],
+      [
+        2023,
+        "PIT",
+        "f8f88c81d740808a88e5155264941d3766914125838c143fc8df26a6dd61724f"
+      ],
+      [
+        2023,
+        "SEA",
+        "31d2b6d8e24e84ff1e0054a804a3b5e205b67bff0deccbc1fe4c318eecb550e9"
+      ],
+      [
+        2023,
+        "SJS",
+        "60c9f44c6bf521919c28a0e7d1162410860664274b3338f6d188e02ad3314534"
+      ],
+      [
+        2023,
+        "STL",
+        "985b21265300a224aa97819e7879d2f0f25f03e9ee97612971077495cc782d57"
+      ],
+      [
+        2023,
+        "TBL",
+        "fea62157702aec02535ec7a62bb6af93115a433d7db94a96ce59f0fe6bfe879e"
+      ],
+      [
+        2023,
+        "TOR",
+        "f4537c21cc23ca5556f46c642c407097c9c19f628b0d96b0bbccd825e0863631"
+      ],
+      [
+        2023,
+        "VAN",
+        "dd3f9f3f2a13f526f4856a3117355a69ab74d73e5199d0df223da9daf6a03bdc"
+      ],
+      [
+        2023,
+        "VGK",
+        "8ad826f309660909b2fdc9949d1db69523fdd967eae8a629abbd9b01077e08ce"
+      ],
+      [
+        2023,
+        "WPG",
+        "25ab5f0b0cc6da6bab4e86ea2219d59ee12d9c53bf46770869cd0a5717ef61d2"
+      ],
+      [
+        2023,
+        "WSH",
+        "d1173e20281475011b1f1db95b77daf126da82681484dc48311314ce5508f54b"
+      ],
+      [
+        2024,
+        "ANA",
+        "599a4f0daf16e9482f8b72c09527b3e4e346f30d92fde2fbfb183ed6daacf0e3"
+      ],
+      [
+        2024,
+        "UTA",
+        "7f133b28b50da3fa286e0303a25b383ea4f4b2331eaea457734b3bd7f5ef3b43"
+      ],
+      [
+        2024,
+        "BOS",
+        "a35aad08fd98efadc736d6768fcda982a5ba8117a9be3a6ab7c6620304d915b5"
+      ],
+      [
+        2024,
+        "BUF",
+        "d61f26d59d7877fb5947404d1913e917d92f799b87a4fe91ae29b728b5f0cdb0"
+      ],
+      [
+        2024,
+        "CAR",
+        "5060cfe0a479900e72dcee1943d9f46dd1b286f2343968a40ae3d2bb100cf552"
+      ],
+      [
+        2024,
+        "CBJ",
+        "f4e0934cdd7cb81bec15b84fffe30766e2975e06ca1ab0978085644ec8251b2a"
+      ],
+      [
+        2024,
+        "CGY",
+        "59fc83ea39de2fe0182382bc7c3cdd606cb85150b4554fc052e9a6640e765b39"
+      ],
+      [
+        2024,
+        "CHI",
+        "2da596482c61b93a082e3b7ca896506fadfe464a1f2488ce797a092d9fade01d"
+      ],
+      [
+        2024,
+        "COL",
+        "66ece1a0782d19ec82d1853ab02fef17dd008d986c8abb94ebdaf1cfdbcdb2f1"
+      ],
+      [
+        2024,
+        "DAL",
+        "c93cbc98756a3b88a995fc50cc825107735f173a5f135583ffffe748822140bd"
+      ],
+      [
+        2024,
+        "DET",
+        "19ff6b388d0aff2322b8ee4db0674752e2546319838851e878915d875a7c922f"
+      ],
+      [
+        2024,
+        "EDM",
+        "d37f0464a6865575d8965a252a78e922b364a6baa9d3cb623bccffe4ac83d458"
+      ],
+      [
+        2024,
+        "FLA",
+        "501a33b03437c41f7619a4cc01c7ade7de1d0b2133bbcc2a7c7a3c6093ca05c0"
+      ],
+      [
+        2024,
+        "LAK",
+        "178cc4c47266c662397c568fe5ea43e98cc8aaa172886bd4630d599219877c72"
+      ],
+      [
+        2024,
+        "MIN",
+        "8beb4b8ce68e64ffedacac26dc24494ee3a9f34a55ed7990a4228cd7e2002cb3"
+      ],
+      [
+        2024,
+        "MTL",
+        "5463bb6cfdc9ce02e09d21978feb8caf9082d4ad7d9f2a1351b47e5196525e46"
+      ],
+      [
+        2024,
+        "NJD",
+        "f78f8ed9b64acff0c4fb022c5d607c90a708396f120a4cb0166315c2df5effa6"
+      ],
+      [
+        2024,
+        "NSH",
+        "e90ae361d7caa65a0db5fb1014f86c6c6bb3cd8cbaa8037a558f4dee5a54aca3"
+      ],
+      [
+        2024,
+        "NYI",
+        "d1216624af89cfd9b887ade2eeef5a0af8c66bbdd60c924e733d915812e50375"
+      ],
+      [
+        2024,
+        "NYR",
+        "8b00c3e44af3d81f5389d5a52f6382f8be1af8682c55ac9bd1edebe5ecb6b821"
+      ],
+      [
+        2024,
+        "OTT",
+        "c504715e9c54475a97f0b6950125d5644357c1df34eee47149fe3a214139ed09"
+      ],
+      [
+        2024,
+        "PHI",
+        "fae455f77794f7ccfb6613876007d78947b55852b8394c2b032f3281b773a6d2"
+      ],
+      [
+        2024,
+        "PIT",
+        "35f8ae54840992c7f690d6117ae6942b32129d408f60f0beb38fcc784c75a14f"
+      ],
+      [
+        2024,
+        "SEA",
+        "5e8753a0cb935ee31350429589f8c97064ceaa8c950d07e14d1f33f11f07fc5f"
+      ],
+      [
+        2024,
+        "SJS",
+        "3cab4d6778ac55968581869f48e25fd549f1fd60bbcc5fd352b6aae35861fc06"
+      ],
+      [
+        2024,
+        "STL",
+        "98ea98fcc462c268c5efcd6b9a103d62f387f846dfdeb99f90ba1a1cd8ff3ca6"
+      ],
+      [
+        2024,
+        "TBL",
+        "c0dba173997f587c74d38a0bc84fc7c451c70619d5afaa8a49317cc2798248c8"
+      ],
+      [
+        2024,
+        "TOR",
+        "75d73cf3f46e7b4a2a067f696ec4796a80bd20f68827819e9b2b5d8df2bf7359"
+      ],
+      [
+        2024,
+        "VAN",
+        "4f6d4487197ab4c5cbee585bb3836d25be1b73981faf0c2927fe1582ecea4560"
+      ],
+      [
+        2024,
+        "VGK",
+        "c04ab1815367ce2b9c8481f2619c0c7a8dac8455fab854e8616b013ad8ea42c9"
+      ],
+      [
+        2024,
+        "WPG",
+        "39881292cc9f867195d4710972e7b120bd266fa3132b87668d92d12da764b50f"
+      ],
+      [
+        2024,
+        "WSH",
+        "c2408e23fc9402335784cd0b31a75313f62650a36fa1731a1ff1add29ad22882"
+      ],
+      [
+        2025,
+        "ANA",
+        "60a734ac4274f71fbea28a4faf8ef226dd842a653b22cdc2131623c14dd3677d"
+      ],
+      [
+        2025,
+        "UTA",
+        "c9157ac3b576cca82c38386cbe391fb87a56a1f617a167af4775ac81c0b5637c"
+      ],
+      [
+        2025,
+        "BOS",
+        "782d4df368e8acbf75424389f03b8106a3986012033aad2eda60c569907d9ba6"
+      ],
+      [
+        2025,
+        "BUF",
+        "6a3d3ab98a07611bdf11ac65e3167aecfa83d0730ecc818f3fc2e1b0cc9561b1"
+      ],
+      [
+        2025,
+        "CAR",
+        "cdc6448b319a9e8483cd1803c01f1ba579aab60351847be662754eec3a7d1243"
+      ],
+      [
+        2025,
+        "CBJ",
+        "96d30cc14d52f8f289e0890e70f201d31efeb8d530ed39c3d8f32226fe9c7d37"
+      ],
+      [
+        2025,
+        "CGY",
+        "1435140e62732cf707bdac62a99a8483598858387de5df0c1b15151bb9f9aa6f"
+      ],
+      [
+        2025,
+        "CHI",
+        "70f99f8cd7d1c64119789d78388efdb1db0387453b0b14a595cc029bb728b55a"
+      ],
+      [
+        2025,
+        "COL",
+        "fd6e289bed657c54c3998ec1c137e03b7b7cb6fd54f47f2e6dbcd50c2fc6cf2a"
+      ],
+      [
+        2025,
+        "DAL",
+        "109e97d69c1a175d6748f3b4dd0d10c4f3464edd88d105368f61661c5cab773b"
+      ],
+      [
+        2025,
+        "DET",
+        "06fe8394a0a4298a5aa60f2b11e96cbad28ebbf91669079495b5bdc613b1ff0f"
+      ],
+      [
+        2025,
+        "EDM",
+        "84b3e9f7313930185a8b011cf207754d7429a58eb38bea344e059b48f12d25d5"
+      ],
+      [
+        2025,
+        "FLA",
+        "be04d2bcd98bbf2713869ad5c4124bc67ba584d10076bbf26a1c1b65070648f8"
+      ],
+      [
+        2025,
+        "LAK",
+        "1fbeb32b8abcafc95a730b56496aa8c4bdf036ae89ef13063e1531af9e016430"
+      ],
+      [
+        2025,
+        "MIN",
+        "0a6156a5bc11c6fb1fa5faeb837ec4d401c1ed5aef4d8a31f015f3ed92586ae9"
+      ],
+      [
+        2025,
+        "MTL",
+        "5ad934cc9e75d9a4f5574bc9d2aa5d3cd8f815aa5335821262fe3f74c72cc2ac"
+      ],
+      [
+        2025,
+        "NJD",
+        "9816f5136a49ff57730d02ac4ffcf2da4ed589b0f8069f82d5131c0a8d76837a"
+      ],
+      [
+        2025,
+        "NSH",
+        "b639325b477e2015f9e6903c50b7935d406057bbda5f0af3aa0c3fcac8008b46"
+      ],
+      [
+        2025,
+        "NYI",
+        "f67fa865975912ce5d23e58799948503bd1bb8c542bd0351e05543c75c05578f"
+      ],
+      [
+        2025,
+        "NYR",
+        "8823f6c1c773ebb7a3827a18633dc3658c61487ebc3632785e77466a54731f47"
+      ],
+      [
+        2025,
+        "OTT",
+        "d97f4ccae0ec9377988fd8e7ad03c55dc626fb4b747eb8a657300af479d4b5fa"
+      ],
+      [
+        2025,
+        "PHI",
+        "11e5d966a67dbc0ccdaa439d1aaec8e4e3b8cf71b732cf2fceda9d643e795da6"
+      ],
+      [
+        2025,
+        "PIT",
+        "1b590c747fe0aa42eaf063704e6a568c870a62db95c25b4d891bf47c927361e6"
+      ],
+      [
+        2025,
+        "SEA",
+        "5b5fbbb27ce0c9adab648828003ca0066f1043aa9f8a648580b775bf96239540"
+      ],
+      [
+        2025,
+        "SJS",
+        "481bdac1079689319eeb6052a9a804ff39ba5622df763b1242708928bf3faa7a"
+      ],
+      [
+        2025,
+        "STL",
+        "c1ecc3c0587782484ecb243934ba54aeb6db5e75d127ff942cc3d0f08baa84c2"
+      ],
+      [
+        2025,
+        "TBL",
+        "7b824fb9c7fb0a37a397b8fe433c04d7ac8f5ad19170258cdf24de2ab6cd6d76"
+      ],
+      [
+        2025,
+        "TOR",
+        "1ea5444b1f1ee5acdb480af23093ab1025c3814e9d3b8ca1e0ddfc4849e4b424"
+      ],
+      [
+        2025,
+        "VAN",
+        "a3b7f5517a5fc2e28e2ec715bb5d4258a214c18c8d4d566a0d7dabcae62efd6b"
+      ],
+      [
+        2025,
+        "VGK",
+        "bd5e9fb5181639d7e189cc1025ae30273cba704e1291d2ed40004132de13c869"
+      ],
+      [
+        2025,
+        "WPG",
+        "214934b41882d448bdce6ceeb61ec4122b7372ba2eac9590cf9914263302e873"
+      ],
+      [
+        2025,
+        "WSH",
+        "f9e5b2df378e4334e031e910352f4ee8074cf5ee11174d52c3047944e7b4b772"
+      ]
+    ],
+    "dates": {
+      "2021": {
+        "first": "2021-10-12",
+        "last": "2022-05-01",
+        "day50plus_first": "2021-11-30",
+        "n": 980
+      },
+      "2022": {
+        "first": "2022-10-07",
+        "last": "2023-04-14",
+        "day50plus_first": "2022-11-25",
+        "n": 995
+      },
+      "2023": {
+        "first": "2023-10-10",
+        "last": "2024-04-18",
+        "day50plus_first": "2023-11-28",
+        "n": 986
+      },
+      "2024": {
+        "first": "2024-10-04",
+        "last": "2025-04-17",
+        "day50plus_first": "2024-11-22",
+        "n": 998
+      },
+      "2025": {
+        "first": "2025-10-07",
+        "last": "2026-04-16",
+        "day50plus_first": "2025-11-25",
+        "n": 953
+      }
+    },
+    "design": "2021–22 seed. Starting 2022–23, day 50+ season-opening-relative. Earlier games update history only. OLS margin ratings with ARI to UTA, using strictly prior league dates. Prior only or current only, or penalty 5 centered on the prior (reference), 42-day half-life for observations with the same prior, 180-day half-life for past logistic training only, and penalty 5 toward zero. Separate intercept/slope expanding logistic fits using earlier seasons only. Preserve archive development and original 2025 holdout labels on overlapping historical games. 2025–26 later fold. These are retrospective forecast simulations with prior-day availability assumed, not independently timestamped issuance or an untouched holdout.",
+    "metrics": "Results key 0 is pooled. Calibration = mean predicted home win minus observed fraction. Logarithms natural. Paired differences are alternative minus prior5. Resample 10,000 sets of season-relative weeks within each season, fixed predictions, seed 20261228. Marginal percentile intervals and descriptive simultaneous 95% max absolute standardized deviations over five contrasts. Dependence across weeks, season shifts, post hoc control and model selection remain. No causal or frozen-model superiority inference.",
+    "tests": "Verified schedule reconciliation, rank 31, no same-day results, disjoint calibration and evaluation seasons, score-equation convergence and valid probabilities. All 32 prior anchors match the 2023–24 replay within 5.1e-13. Missing-row negative test rejected. Second run reproduced the rounded prediction hash. Added control left first five pooled scores unchanged. NumPy 2.3.5 and SciPy 1.17.0.",
+    "result": {
+      "order": [
+        "prior",
+        "current",
+        "prior5",
+        "prior5_decay42",
+        "prior5_cal180",
+        "zero5"
+      ],
+      "simultaneous": {
+        "prior": [
+          -0.0018180346535861679,
+          0.0053377243522986645
+        ],
+        "current": [
+          0.00023710498196919847,
+          0.0013236647699529625
+        ],
+        "prior5_decay42": [
+          -0.0013054009584657074,
+          0.0014931249201999273
+        ],
+        "prior5_cal180": [
+          -0.0002564043893876674,
+          0.0007551744330006042
+        ],
+        "zero5": [
+          0.00006361257892528233,
+          0.0008925432630399845
+        ]
+      },
+      "counts": {
+        "2022": [
+          738435,
+          738624,
+          995
+        ],
+        "2023": [
+          738803,
+          738994,
+          986
+        ],
+        "2024": [
+          739163,
+          739358,
+          998
+        ],
+        "2025": [
+          739531,
+          739722,
+          953
+        ]
+      },
+      "fits": [
+        {
+          "start_year": 2023,
+          "n_train": 995,
+          "n_test": 986,
+          "beta": [
+            [
+              0.07662168288073591,
+              0.4176180780984933
+            ],
+            [
+              0.08620122471533938,
+              0.5778323339185015
+            ],
+            [
+              0.08714204199589412,
+              0.6288774265554914
+            ],
+            [
+              0.08964244809900668,
+              0.5893525887763638
+            ],
+            [
+              0.09778347719113709,
+              0.6523155712720924
+            ],
+            [
+              0.08727667377747368,
+              0.6456627849674197
+            ]
+          ]
+        },
+        {
+          "start_year": 2024,
+          "n_train": 1981,
+          "n_test": 998,
+          "beta": [
+            [
+              0.13076530467822026,
+              0.4575065166854149
+            ],
+            [
+              0.1339896275885752,
+              0.5408383774039984
+            ],
+            [
+              0.13507222494235296,
+              0.5917553137992256
+            ],
+            [
+              0.13496082153204528,
+              0.5520166877057154
+            ],
+            [
+              0.1712557519947884,
+              0.5906465726802438
+            ],
+            [
+              0.13477672880383193,
+              0.6087267109378796
+            ]
+          ]
+        },
+        {
+          "start_year": 2025,
+          "n_train": 2979,
+          "n_test": 953,
+          "beta": [
+            [
+              0.18180813610985339,
+              0.43610579274987443
+            ],
+            [
+              0.18407333582927063,
+              0.49278244791195264
+            ],
+            [
+              0.18543518730025307,
+              0.5438992113432908
+            ],
+            [
+              0.18645488626578824,
+              0.5185892751046849
+            ],
+            [
+              0.27376525200713464,
+              0.4908257019185586
+            ],
+            [
+              0.1846130909356497,
+              0.5576760918717291
+            ]
+          ]
+        }
+      ],
+      "results": {
+        "0": {
+          "n": 2937,
+          "weeks": 60,
+          "home_rate": 0.54341164453524,
+          "calibration": [
+            -0.011988353913796428,
+            -0.010935775962712758,
+            -0.0108407040085618,
+            -0.010629093349910966,
+            -0.00015362954670419135,
+            -0.010801613544426408
+          ],
+          "brier": [
+            0.2430726538243182,
+            0.24209319385092276,
+            0.24131280897496238,
+            0.2414066709558291,
+            0.24156219399676807,
+            0.24179088689594508
+          ],
+          "log_loss": [
+            0.6788972158873843,
+            0.6771462740233296,
+            0.6754668061302498,
+            0.6755393121948821,
+            0.6759783874441865,
+            0.6764440704461782
+          ]
+        },
+        "2023": {
+          "n": 986,
+          "weeks": 21,
+          "home_rate": 0.5456389452332657,
+          "calibration": [
+            -0.025720630325294407,
+            -0.02277803791465463,
+            -0.02272992666898282,
+            -0.021613603026907763,
+            -0.02027793291639091,
+            -0.022606587397870737
+          ],
+          "brier": [
+            0.23506648077806366,
+            0.23780735409386106,
+            0.2363277989453475,
+            0.23669011371588777,
+            0.2363846255771521,
+            0.23737703094738843
+          ],
+          "log_loss": [
+            0.6624203867863702,
+            0.6679392519920591,
+            0.6646882274298431,
+            0.6655466000071462,
+            0.6648077777707695,
+            0.666880423626556
+          ]
+        },
+        "2024": {
+          "n": 998,
+          "weeks": 20,
+          "home_rate": 0.5661322645290581,
+          "calibration": [
+            -0.036690409548514255,
+            -0.03634443377214808,
+            -0.03637165721773909,
+            -0.03705958741061727,
+            -0.027829631442623837,
+            -0.03610953469093353
+          ],
+          "brier": [
+            0.24051167612235874,
+            0.2413747660212496,
+            0.2404673720456582,
+            0.24057022872873363,
+            0.23989443509126315,
+            0.24114755739874588
+          ],
+          "log_loss": [
+            0.6734995132005065,
+            0.6760427579175804,
+            0.6741494809965075,
+            0.6740403030885499,
+            0.6729610713135359,
+            0.6754838898209653
+          ]
+        },
+        "2025": {
+          "n": 953,
+          "weeks": 19,
+          "home_rate": 0.5173137460650578,
+          "calibration": [
+            0.02808790638545374,
+            0.02792499085620756,
+            0.028196719754223127,
+            0.028414306035297633,
+            0.049650371517974703,
+            0.02791508060427263
+          ],
+          "brier": [
+            0.25403796586016625,
+            0.24727979298468722,
+            0.24735579527574436,
+            0.24716248919425904,
+            0.2486655579521062,
+            0.24703129067714183
+          ],
+          "log_loss": [
+            0.7015971747279953,
+            0.6878277355095589,
+            0.68799814829402,
+            0.6874478382234531,
+            0.6906955990248582,
+            0.6873444020601445
+          ]
+        }
+      },
+      "delta_interval": [
+        [
+          -0.0009945993143913678,
+          0.0003659360733868106,
+          0,
+          -0.0009948194024396659,
+          -0.00013370192895169398,
+          0.0001622169698596028
+        ],
+        [
+          0.004527910834162727,
+          0.001210356196625978,
+          0,
+          0.0011771690281911973,
+          0.0006476888274800016,
+          0.0008037435994932041
+        ]
+      ],
+      "ledger_sha256": "c633fbffee9a3019a39232ac4fef5c9b404c85154f4bf3677c76d20450d6e96b",
+      "anchor_max_abs": 5.048184092970587e-13,
+      "input_sha256": "8e321722bca77bbdc0ca76c011843391b50f4be508de051e0ed834b023eb507b"
+    },
+    "result_compact_json_sha256": "d4d8b227e1d440276eb9f332acdfdae34a49794c848d92938069003c80541712",
+    "interpretation": "Prior5 reduces pooled Brier by 0.000780 vs current and 0.000478 vs zero5. Both reverse in 2025–26. No consistent decay improvement. Retain these as research sensitivities only."
+  },
+  "status": "A3 remains active. No tier, authorization, financial, sync or deployment inference. No ordered or 6.5 endpoint estimates.",
+  "next": "Check 2026020625 for final agreement and Dec 29 external and native enrollment. Obtain original release-specific pregame features, quotes and issued probability vectors for paired comparison. Respect Jan 17 and Feb 14 closes, including sparse coverage rules.",
+  "frozen_at_utc": "2026-12-29T05:00:07Z"
+}

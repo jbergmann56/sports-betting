@@ -1,0 +1,705 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+  "checkpoint": "A3.12 December 21 history end-time audit. Additional work for the existing 01 CT slot.",
+  "checked_utc": "2026-12-29T07:38:29.742Z",
+  "scope": "Individual NHL games only. Pre-forecast original history and known external observation timing. No outcome from the sealed Dec 21 pair population read or graded.",
+  "starting_head": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_since_anchor_before_record": 62,
+  "heads": {
+    "80": "a4cd0b4f073b127e2a2763ceb3f0ae03922b3a7c",
+    "94": "65e00ad6547642bd34f6db3c7b279af98947de45",
+    "99": "54872e75594d1d86772ebb204ca24d2cd83e7786"
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0130ct.json",
+    "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+    "sha256": "e7804e76e68992b45ebf5f05ddc66284b6128e60989041ed7390e164cbb14550"
+  },
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0130ct.json",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "e7804e76e68992b45ebf5f05ddc66284b6128e60989041ed7390e164cbb14550"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0123ct.json",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "ed5cc31a96efe3f89e9940d115eea10cd120285d4bd4225ef4f3653e6e114e3b"
+    },
+    {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2322ct.json",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "6773b45b6b7cbf4ac17cf9ffb605ef798e21649a3470cd5eacd11c1c5bc82430"
+    },
+    {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-expansion-input.json",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "364e6f4af3cc93b5b4b0ad77307df0582df4308fa241f3c6820e02e10d06deb2"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "54872e75594d1d86772ebb204ca24d2cd83e7786",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "blob": "5bdb47f10dfd780b7a1dced2c834ad19b2a10bb1",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec19_final_publisher_scores.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "9985abe490fadf8c9f13e3f1d2e081c98d8a7136",
+      "sha256": "ae5ba23091064c02d29a96b0a2369e1d1db9950e257f16a33c38f9deaa72bb71"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec20_official_finals.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "blob": "6820a7fe7fe3637d5a9b95a7269e93da344fd265",
+      "sha256": "961d5f890d944c5d4a2c63fce221d9dcb5f69ebc780b6cdaf59035bf3687959c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-ml-source-mix-results.md",
+      "commit": "a4cd0b4f073b127e2a2763ceb3f0ae03922b3a7c",
+      "sha256": "c1feed9c595a8416da1635939e718a7bd89b050f4983b08fc2d898229e208100"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "a4cd0b4f073b127e2a2763ceb3f0ae03922b3a7c",
+      "sha256": "d289ec1b5e5708ca1a216940fae30e46dfebf5141b93aa883eba86798382159d"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "a4cd0b4f073b127e2a2763ceb3f0ae03922b3a7c",
+      "sha256": "6bf98f010a68d48310c717c9495de0dbde6ad3f5afce08de408f967067c93715"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T072307Z.csv",
+      "commit": "a4cd0b4f073b127e2a2763ceb3f0ae03922b3a7c",
+      "sha256": "3bcde694938b24794b8d3ee3bdff58a66d5cb565f3f4280edd1cd96ecf063825"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "commit": "a4cd0b4f073b127e2a2763ceb3f0ae03922b3a7c",
+      "blob": "7b8d6bbad9fbe9f41ba366284ec78e7cac51e966",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    }
+  ],
+  "objective": "Resolve whether the newest input games in the original December 21 history actually ended before the original Day-0/V15 archive was preserved. Check whether an hour of time-zone normalization error could affect the answer.",
+  "source_bytes": {
+    "library_workflow": "NHL_Morning_Workflow_2026-12-21.zip",
+    "workflow_sha256": "bc1ed9606c27e0c4587c3bb407b33abe8281779fba4bf01fda3da7cf135e0e8c",
+    "history_member": "results_through_2026-12-20.csv",
+    "history_sha256": "c50b39b5cf13cd30bd9f8a934bb7d783d73f44e99f5397900aaf92aee99b3f6d",
+    "native_capture": {
+      "bytes": 133711,
+      "file": "NHL_Betsheet_2026-12-21.json",
+      "sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+      "timestamp": "2026-12-21T16:04:29.373357Z"
+    },
+    "feature_sha256_unrecovered": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31"
+  },
+  "provenance": {
+    "schedule": "Pinned Dec 18 NHL official schedule A3.12 source, Dec 19 expansion input and Dec 20 official finals fixture. Join each official ID, ordered home and away, league date and scheduled UTC to original history row and NHL Game Summary. ISO timestamps resolve missing AM/PM on local clocks.",
+    "timezones": [
+      {
+        "zone": "MBT",
+        "offset_hours": -5,
+        "url": "https://gov.mb.ca/timechange/index.html",
+        "effect": "Manitoba provincial guidance specifies no switch back Nov 1 2026 and UTC−5. Runtime IANA lookup returned UTC−6 in December."
+      },
+      {
+        "zone": "ABT",
+        "offset_hours": -6,
+        "url": "https://www.alberta.ca/albertas-new-time-system-abt",
+        "effect": "Alberta switched to year-round UTC−6 November 1, 2026."
+      },
+      {
+        "zone": "PCT",
+        "offset_hours": -7,
+        "url": "https://news.gov.bc.ca/releases/2026CITZ0009-001073",
+        "effect": "British Columbia entered year-round UTC−7. Its September 2026 notice uses the PCT label.",
+        "offset_source_ref": "B.C. permanent daylight saving time announcement, March 2, 2026 (initial UTC−7 rule), and September 17 PCT notice.",
+        "offset_source_url": "https://news.gov.bc.ca/releases/2026AG0013-000209"
+      }
+    ],
+    "checks": "Sample all 18 Dec 19–20 prior finals with missing REG/OT/SO tags, plus the two Dec 18 histories needed for Carolina and Vegas. Support the nine most recent events across the ten franchises in the admitted slate. No prediction information or outcome from Dec 21 affected the selection."
+  },
+  "model_and_timing": {
+    "Day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "V15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "cutoff_exclusive": "2026-12-21",
+    "feature_clock": "Exclusive league date and preserved first snapshot. Original exact feature bytes and each result's ingestion or posting time remain unavailable.",
+    "quotes": "Original quote timestamp not verified. No financial analysis."
+  },
+  "method": [
+    "Use the published governing offsets where the report has MBT, ABT or PCT. For each clock anchor the actual start to the AM/PM candidate nearest the independently archived scheduled UTC, and take the first later occurrence of the end clock. Verify local date and each converted duration. Correct the stale Manitoba offset by one hour. Keep candidate times at report minute precision.",
+    "Match all 20 scored finals to the original 584-row pre-December 21 history file. Calculate the margin from each prior game end to the Dec 21 original forecast export timestamp. Determine the latest preceding game for each of the ten admitted teams, counting the shared game once in the distinct game ledger.",
+    "No look at actual December 21 outcomes, no recomputing forecasts or moving date cutoffs. Event end is an earliest plausible availability bound and cannot establish when a data provider posted a verified final or which exact feature values a model used."
+  ],
+  "results": {
+    "games_verified": 20,
+    "teams_with_latest_history_end_checked": 10,
+    "distinct_latest_team_games": 9,
+    "last_two_league_dates_verified": 18,
+    "latest_checked": {
+      "id": "2026020584",
+      "end_utc": "2026-12-21T03:42:00Z",
+      "seconds_before_preservation": 44549.373357
+    },
+    "latest_admitted_team": {
+      "id": "2026020576",
+      "end_utc": "2026-12-20T20:37:00Z",
+      "seconds_before_export": 70049.373357
+    },
+    "start_delay_minutes": [
+      8,
+      19
+    ],
+    "elapsed_minutes": [
+      147,
+      175
+    ],
+    "manitoba": [
+      {
+        "id": "2026020574",
+        "correct": "2026-12-20T02:45:00Z",
+        "stale_zoneinfo_end_utc": "2026-12-20T03:45:00.000Z",
+        "before_export_either": true
+      },
+      {
+        "id": "2026020580",
+        "correct": "2026-12-21T00:39:00Z",
+        "stale_zoneinfo_end_utc": "2026-12-21T01:39:00.000Z",
+        "before_export_either": true
+      }
+    ],
+    "sha256_all_rows_compact_json": "2152cf369c8aae2b1e22809d9c7565c8b7e3824bc6ce33f38421776063fee6d8",
+    "rows": [
+      {
+        "id": "2026020565",
+        "away": "CAR",
+        "home": "COL",
+        "scheduled": "2026-12-19T02:00:00Z",
+        "date": "2026-12-18",
+        "time_start": "7:12",
+        "time_end": "10:00",
+        "zone": "MST",
+        "goals": [
+          4,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020565.HTM",
+        "start_utc": "2026-12-19T02:12:00Z",
+        "end_utc": "2026-12-19T05:00:00Z",
+        "delay_from_scheduled_minutes": 12,
+        "duration_minutes": 168,
+        "seconds_before_export": 212669.373357,
+        "archive_termination_tag_present": true
+      },
+      {
+        "id": "2026020566",
+        "away": "NYI",
+        "home": "VGK",
+        "scheduled": "2026-12-19T03:00:00Z",
+        "date": "2026-12-18",
+        "time_start": "7:08",
+        "time_end": "9:46",
+        "zone": "PST",
+        "goals": [
+          3,
+          2
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020566.HTM",
+        "start_utc": "2026-12-19T03:08:00Z",
+        "end_utc": "2026-12-19T05:46:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 158,
+        "seconds_before_export": 209909.373357,
+        "archive_termination_tag_present": true
+      },
+      {
+        "id": "2026020567",
+        "away": "BOS",
+        "home": "NJD",
+        "scheduled": "2026-12-19T17:00:00Z",
+        "date": "2026-12-19",
+        "time_start": "12:08",
+        "time_end": "2:41",
+        "zone": "EST",
+        "goals": [
+          2,
+          5
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020567.HTM",
+        "start_utc": "2026-12-19T17:08:00Z",
+        "end_utc": "2026-12-19T19:41:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 153,
+        "seconds_before_export": 159809.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020568",
+        "away": "CGY",
+        "home": "FLA",
+        "scheduled": "2026-12-19T18:00:00Z",
+        "date": "2026-12-19",
+        "time_start": "1:08",
+        "time_end": "3:37",
+        "zone": "EST",
+        "goals": [
+          1,
+          4
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020568.HTM",
+        "start_utc": "2026-12-19T18:08:00Z",
+        "end_utc": "2026-12-19T20:37:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 149,
+        "seconds_before_export": 156449.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020569",
+        "away": "UTA",
+        "home": "EDM",
+        "scheduled": "2026-12-19T20:30:00Z",
+        "date": "2026-12-19",
+        "time_start": "2:45",
+        "time_end": "5:14",
+        "zone": "ABT",
+        "goals": [
+          2,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020569.HTM",
+        "start_utc": "2026-12-19T20:45:00Z",
+        "end_utc": "2026-12-19T23:14:00Z",
+        "delay_from_scheduled_minutes": 15,
+        "duration_minutes": 149,
+        "seconds_before_export": 147029.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020570",
+        "away": "TBL",
+        "home": "TOR",
+        "scheduled": "2026-12-20T00:00:00Z",
+        "date": "2026-12-19",
+        "time_start": "7:15",
+        "time_end": "9:48",
+        "zone": "EST",
+        "goals": [
+          5,
+          1
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020570.HTM",
+        "start_utc": "2026-12-20T00:15:00Z",
+        "end_utc": "2026-12-20T02:48:00Z",
+        "delay_from_scheduled_minutes": 15,
+        "duration_minutes": 153,
+        "seconds_before_export": 134189.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020571",
+        "away": "STL",
+        "home": "WSH",
+        "scheduled": "2026-12-20T00:00:00Z",
+        "date": "2026-12-19",
+        "time_start": "7:08",
+        "time_end": "9:35",
+        "zone": "EST",
+        "goals": [
+          5,
+          2
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020571.HTM",
+        "start_utc": "2026-12-20T00:08:00Z",
+        "end_utc": "2026-12-20T02:35:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 147,
+        "seconds_before_export": 134969.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020572",
+        "away": "LAK",
+        "home": "CBJ",
+        "scheduled": "2026-12-20T00:00:00Z",
+        "date": "2026-12-19",
+        "time_start": "7:09",
+        "time_end": "10:04",
+        "zone": "EST",
+        "goals": [
+          5,
+          6
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020572.HTM",
+        "start_utc": "2026-12-20T00:09:00Z",
+        "end_utc": "2026-12-20T03:04:00Z",
+        "delay_from_scheduled_minutes": 9,
+        "duration_minutes": 175,
+        "seconds_before_export": 133229.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020573",
+        "away": "MTL",
+        "home": "MIN",
+        "scheduled": "2026-12-20T00:00:00Z",
+        "date": "2026-12-19",
+        "time_start": "6:15",
+        "time_end": "8:45",
+        "zone": "CST",
+        "goals": [
+          4,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020573.HTM",
+        "start_utc": "2026-12-20T00:15:00Z",
+        "end_utc": "2026-12-20T02:45:00Z",
+        "delay_from_scheduled_minutes": 15,
+        "duration_minutes": 150,
+        "seconds_before_export": 134369.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020574",
+        "away": "DAL",
+        "home": "WPG",
+        "scheduled": "2026-12-20T00:00:00Z",
+        "date": "2026-12-19",
+        "time_start": "7:16",
+        "time_end": "9:45",
+        "zone": "MBT",
+        "goals": [
+          2,
+          4
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020574.HTM",
+        "start_utc": "2026-12-20T00:16:00Z",
+        "end_utc": "2026-12-20T02:45:00Z",
+        "delay_from_scheduled_minutes": 16,
+        "duration_minutes": 149,
+        "seconds_before_export": 134369.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020575",
+        "away": "SJS",
+        "home": "VAN",
+        "scheduled": "2026-12-20T03:00:00Z",
+        "date": "2026-12-19",
+        "time_start": "8:10",
+        "time_end": "10:47",
+        "zone": "PCT",
+        "goals": [
+          2,
+          1
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020575.HTM",
+        "start_utc": "2026-12-20T03:10:00Z",
+        "end_utc": "2026-12-20T05:47:00Z",
+        "delay_from_scheduled_minutes": 10,
+        "duration_minutes": 157,
+        "seconds_before_export": 123449.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020576",
+        "away": "PHI",
+        "home": "BOS",
+        "scheduled": "2026-12-20T18:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "1:08",
+        "time_end": "3:37",
+        "zone": "EST",
+        "goals": [
+          4,
+          1
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020576.HTM",
+        "start_utc": "2026-12-20T18:08:00Z",
+        "end_utc": "2026-12-20T20:37:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 149,
+        "seconds_before_export": 70049.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020577",
+        "away": "OTT",
+        "home": "CHI",
+        "scheduled": "2026-12-20T13:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "2:19",
+        "time_end": "4:52",
+        "zone": "CET",
+        "goals": [
+          5,
+          2
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020577.HTM",
+        "start_utc": "2026-12-20T13:19:00Z",
+        "end_utc": "2026-12-20T15:52:00Z",
+        "delay_from_scheduled_minutes": 19,
+        "duration_minutes": 153,
+        "seconds_before_export": 87149.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020578",
+        "away": "TBL",
+        "home": "DET",
+        "scheduled": "2026-12-20T22:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "5:08",
+        "time_end": "7:41",
+        "zone": "EST",
+        "goals": [
+          1,
+          4
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020578.HTM",
+        "start_utc": "2026-12-20T22:08:00Z",
+        "end_utc": "2026-12-21T00:41:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 153,
+        "seconds_before_export": 55409.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020579",
+        "away": "LAK",
+        "home": "BUF",
+        "scheduled": "2026-12-20T23:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "6:08",
+        "time_end": "8:42",
+        "zone": "EST",
+        "goals": [
+          2,
+          5
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020579.HTM",
+        "start_utc": "2026-12-20T23:08:00Z",
+        "end_utc": "2026-12-21T01:42:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 154,
+        "seconds_before_export": 51749.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020580",
+        "away": "DAL",
+        "home": "WPG",
+        "scheduled": "2026-12-20T22:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "5:11",
+        "time_end": "7:39",
+        "zone": "MBT",
+        "goals": [
+          5,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020580.HTM",
+        "start_utc": "2026-12-20T22:11:00Z",
+        "end_utc": "2026-12-21T00:39:00Z",
+        "delay_from_scheduled_minutes": 11,
+        "duration_minutes": 148,
+        "seconds_before_export": 55529.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020581",
+        "away": "NSH",
+        "home": "NJD",
+        "scheduled": "2026-12-21T00:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "7:08",
+        "time_end": "9:39",
+        "zone": "EST",
+        "goals": [
+          3,
+          2
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020581.HTM",
+        "start_utc": "2026-12-21T00:08:00Z",
+        "end_utc": "2026-12-21T02:39:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 151,
+        "seconds_before_export": 48329.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020582",
+        "away": "NYR",
+        "home": "NYI",
+        "scheduled": "2026-12-21T00:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "7:09",
+        "time_end": "9:46",
+        "zone": "EST",
+        "goals": [
+          3,
+          4
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020582.HTM",
+        "start_utc": "2026-12-21T00:09:00Z",
+        "end_utc": "2026-12-21T02:46:00Z",
+        "delay_from_scheduled_minutes": 9,
+        "duration_minutes": 157,
+        "seconds_before_export": 47909.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020583",
+        "away": "ANA",
+        "home": "EDM",
+        "scheduled": "2026-12-21T00:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "6:08",
+        "time_end": "8:47",
+        "zone": "ABT",
+        "goals": [
+          2,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020583.HTM",
+        "start_utc": "2026-12-21T00:08:00Z",
+        "end_utc": "2026-12-21T02:47:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 159,
+        "seconds_before_export": 47849.373357,
+        "archive_termination_tag_present": false
+      },
+      {
+        "id": "2026020584",
+        "away": "SEA",
+        "home": "COL",
+        "scheduled": "2026-12-21T01:00:00Z",
+        "date": "2026-12-20",
+        "time_start": "6:08",
+        "time_end": "8:42",
+        "zone": "MST",
+        "goals": [
+          4,
+          5
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020584.HTM",
+        "start_utc": "2026-12-21T01:08:00Z",
+        "end_utc": "2026-12-21T03:42:00Z",
+        "delay_from_scheduled_minutes": 8,
+        "duration_minutes": 154,
+        "seconds_before_export": 44549.373357,
+        "archive_termination_tag_present": false
+      }
+    ],
+    "latest_per_team": {
+      "WSH": {
+        "id": "2026020571",
+        "end_utc": "2026-12-20T02:35:00Z",
+        "seconds_before_export": 134969.373357
+      },
+      "TOR": {
+        "id": "2026020570",
+        "end_utc": "2026-12-20T02:48:00Z",
+        "seconds_before_export": 134189.373357
+      },
+      "STL": {
+        "id": "2026020571",
+        "end_utc": "2026-12-20T02:35:00Z",
+        "seconds_before_export": 134969.373357
+      },
+      "FLA": {
+        "id": "2026020568",
+        "end_utc": "2026-12-19T20:37:00Z",
+        "seconds_before_export": 156449.373357
+      },
+      "CBJ": {
+        "id": "2026020572",
+        "end_utc": "2026-12-20T03:04:00Z",
+        "seconds_before_export": 133229.373357
+      },
+      "PHI": {
+        "id": "2026020576",
+        "end_utc": "2026-12-20T20:37:00Z",
+        "seconds_before_export": 70049.373357
+      },
+      "UTA": {
+        "id": "2026020569",
+        "end_utc": "2026-12-19T23:14:00Z",
+        "seconds_before_export": 147029.373357
+      },
+      "VAN": {
+        "id": "2026020575",
+        "end_utc": "2026-12-20T05:47:00Z",
+        "seconds_before_export": 123449.373357
+      },
+      "CAR": {
+        "id": "2026020565",
+        "end_utc": "2026-12-19T05:00:00Z",
+        "seconds_before_export": 212669.373357
+      },
+      "VGK": {
+        "id": "2026020566",
+        "end_utc": "2026-12-19T05:46:00Z",
+        "seconds_before_export": 209909.373357
+      }
+    },
+    "prior_admissions_at_exact65": 4,
+    "same_ordered_pairs": 5,
+    "new_games_admitted": 0
+  },
+  "finding": "All 20 final scores agree with the sealed cohort's prior-day history file. Latest checked game was Seattle at Colorado (2026020584), end 03:42 UTC Dec 21, more than 12h22m before 16:04:29 UTC preservation. Latest among the ten forecast teams was Philadelphia at Boston (2026020576), end 20:37 UTC Dec 20, more than 19h27m before preservation. Manitoba's revised offset reduces two apparent delays from 76/71 to 16/11 minutes, with no admission change. No same-day league history or on-ice target result was used.",
+  "separate_publisher_check": {
+    "case": "2026020609, Vancouver at Calgary, Dec 26",
+    "summary_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020609.HTM",
+    "scheduled_utc": "2026-12-27T03:00:00Z",
+    "start_utc": "2026-12-27T03:13:00Z",
+    "result": "ABT UTC−6 independently matches the recorded actual start supporting the earlier 25-game publisher panel. The two Dec 28 Western Canada rows retain prior verified clocks. This is one supplemental identity check, not a new result."
+  },
+  "validation": "Python joins verified original ISO league date, official counts and 20 final scores. Independent JavaScript fixed-offset conversions reproduced the 20 starts, 20 ends and 20 margins (1 ms for export precision). Initial 45-minute clock discrepancy screen flagged Winnipeg; government rule resolved the systemic 60-minute difference. No early prospective scores or hash-based inference of missing forecasts.",
+  "next": {
+    "A3_11": "December 21 IDs 2026020588 and 2026020589 resolved. At 01:23:09 CT Dec 29, 11 saved PuckCast, 0/11 matching MomentumNHL and 0/11 native totals. First starts 18 CT. Exact external PL/OU probability comparisons remain unavailable.",
+    "A3_12": "Original historical Week 8 Dec 15–16 vectors and December 21 exact feature file missing. Retain 5/41 ordered pairs through Dec 28, four at 6.5, one occupied week. Keep prospective endpoints sealed through Jan 17 and Feb 14.",
+    "A4_A5": "Original approval, exposure and independent validation, and original dated rules, dispatch and timely issuance remain missing.",
+    "scope_limits": "No new outcomes, forecast admissions, OOS comparisons, returns, cash or synchronization claims. PR #94 status only. Original reporting setting already persisted."
+  }
+}

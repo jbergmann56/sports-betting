@@ -1,0 +1,213 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T18:03:21.330Z",
+  "type": "A3 same-slot independent verification of the historical Day-0 moneyline coverage comparison.",
+  "verified_head_before": "ae6d937860514586a9d456fd45921a87631ba46e",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 168,
+  "reference_heads": {
+    "PR80": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "ae6d937860514586a9d456fd45921a87631ba46e",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "ae6d937860514586a9d456fd45921a87631ba46e",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "ae6d937860514586a9d456fd45921a87631ba46e",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-market-issuance-funnel-1156ct.json",
+      "commit": "ae6d937860514586a9d456fd45921a87631ba46e",
+      "sha256": "78da06d95837bb5044d605dfdd243fcefe09d2d3d2f8bc18f7b7e597ea00b5dc"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-coverage-results.md",
+      "commit": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+      "sha256": "d79672dd62f0e1dfdd431eb1d6db6cf7a54fa7f9de9d2b19e295c06da8ebab15"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-day0-pair-protocol.md",
+      "commit": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+      "sha256": "9f50ac54b6d204b7b28e21f95804200aefae80c01800d2905963ff3e1c601723"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+      "sha256": "375f7a1d4eab0feebadf671b30b1930cda1b7cb2fa0b3d029360de95ea830a33"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_coverage_games.csv",
+      "commit": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+      "sha256": "5a86ff1af8548f3a8d2dd5fe0f9235250ba8519656a7e621a49c1bb6cd1da310"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_coverage_groups.csv",
+      "commit": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+      "sha256": "8744c6119c1005b7731b4fb106b9cf989471ea986d1ed597d94fa52093e2faec"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/day0_coverage_primary.csv",
+      "commit": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+      "sha256": "772f03062f8260195e7218886d1126b350995ac87125fc1d756d1817c0fc36dc"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T175444Z.csv",
+      "commit": "9180bc5ff74a191aefdd5029e37fe15f92c1d5f9",
+      "sha256": "653099e492bd7a37d91aa1928f2db6e84aec66a574bddb81e871bd3a09627a82"
+    }
+  ],
+  "objective": "Verify whether conditioning on a retained original Bovada board changes the historical Day-0 versus same-source no-vig moneyline comparison. Maintain fixed coverage and prior season boundaries.",
+  "population": "2,622 distinct regular-season moneyline games across 360 dates, October 10, 2023 to April 17, 2025. One home result per game, not two sides. 184 are among the retained original Bovada boards and 2,438 are outside that selected archive. The development season ending 2024 and previously inspected test ending 2025 are distinct. The 1,311 descriptive 2023 games used for schema selection are excluded from the primary pooled result.",
+  "models_and_clock": "Historical expanded October Day-0 folds with prior-season training only and the matching V13 SportsbookReview dated multi-book no-vig market reference. Bovada is a coverage flag only and does not replace the price comparator. The comparison does not prove original pregame issue time. Continue using Week 8 Structural for regular-season Week 8+ and Day-0 as the comparator in native A3; V15 applies only to totals.",
+  "method": "Mean natural log loss excess is Day-0 minus same-source market. Compute covered minus remaining difference from distinct game rows. Independently center each group's loss contribution, aggregate signed normalized contributions by receipt-linked Monday week cluster, and compute cluster standard error with G/(G−1) scaling. Repeat after omitting each individual Monday week to verify leverage. Keep the single previously registered pointwise inference and both season roles. No additional candidate selection.",
+  "findings": {
+    "games": 2622,
+    "distinct_games": 2622,
+    "dates": 360,
+    "first_date": "2023-10-10",
+    "last_date": "2025-04-17",
+    "covered": 184,
+    "other": 2438,
+    "sources": [
+      "SportsbookReview dated multi-book page"
+    ],
+    "raw_delta_covered": -0.0014014169647282618,
+    "raw_delta_other": 0.0004904327774897457,
+    "full_delta": 0.0003576713920709383,
+    "clusters": 54,
+    "covered_clusters": 13,
+    "cluster_se": 0.0018937417824980837,
+    "coverage_gap": -0.0018918497422180077,
+    "source_interval": [
+      -0.005690214739,
+      0.001906515254
+    ],
+    "p_value": 0.3223336106,
+    "omission_range": [
+      -0.0032347768433992896,
+      -0.0012269460162930871
+    ],
+    "max_reproduction_error": 7.819923094481984e-13,
+    "group_metrics": [
+      {
+        "market": "ML",
+        "season_end": "2024+2025",
+        "covered": "1",
+        "games": "184",
+        "pushes": "0",
+        "decisive": "184",
+        "dates": "30",
+        "weeks": "15",
+        "blocks": "13",
+        "observed": "0.5434782609",
+        "day0_loss": "0.6478286491",
+        "market_loss": "0.6492300661",
+        "excess": "-0.001401416965",
+        "contribution": "-9.834505019e-05",
+        "day0_bias": "0.003639858696",
+        "market_bias": "0.006117103313"
+      },
+      {
+        "market": "ML",
+        "season_end": "2024+2025",
+        "covered": "0",
+        "games": "2438",
+        "pushes": "0",
+        "decisive": "2438",
+        "dates": "338",
+        "weeks": "56",
+        "blocks": "54",
+        "observed": "0.5520918786",
+        "day0_loss": "0.6585828318",
+        "market_loss": "0.658092399",
+        "excess": "0.0004904327776",
+        "contribution": "0.0004560164423",
+        "day0_bias": "-0.02177810148",
+        "market_bias": "-0.01906630531"
+      }
+    ],
+    "season": [
+      {
+        "season": "2023",
+        "c": 20,
+        "u": 1291,
+        "covered_delta": -0.0061806222324999995,
+        "other_delta": -0.0007630728087916343,
+        "gap": -0.005417549423708365
+      },
+      {
+        "season": "2024",
+        "c": 85,
+        "u": 1225,
+        "covered_delta": -0.004814936934117649,
+        "other_delta": 0.0010413349519265312,
+        "gap": -0.00585627188604418
+      },
+      {
+        "season": "2025",
+        "c": 99,
+        "u": 1213,
+        "covered_delta": 0.0015293830089898987,
+        "other_delta": -0.0000659193772382513,
+        "gap": 0.00159530238622815
+      }
+    ],
+    "watch": {
+      "rows": 11,
+      "unique": 11,
+      "future": 11,
+      "changes": 0,
+      "utc": "2026-12-29T17:54:46.602041+00:00",
+      "start": "2026-12-30T00:00:00Z"
+    }
+  },
+  "interpretation": "The 184 archive-covered rows favor Day-0 by 0.001401 log loss, but the other games favor market by 0.000490 and the full sample favors market by 0.000358. Covered minus other interval spans zero. The coverage contrast is negative in development and positive in the previously inspected test year. This is existing retrospective evidence with no new prospectively issued forecasts, never a pricing-dependent return claim. Keep the existing model comparison setup.",
+  "validation": "2,622 unique physical game IDs, no moneyline pushes, 54 linked blocks with 13 covered blocks. Recomputed pooled and grouped means, clustered SE and leave-one-week-out extrema within 7.82e-13 of printed reference values. Source log losses and biases are preserved separately from reproduced excess scores. Official watch reproduced all 11 December 29 matchup and schedule rows with zero changes. Prior CI passed both checks.",
+  "plan": {
+    "a3_archival": "Selected Dec 15 and Dec 16 Week 8 original forecast bytes and Dec 21 original pregame feature object remain absent.",
+    "a3_external": "Dec 26–28 complete 25/25. Separate Dec 21 close includes 2026020588 and 2026020589. The 11 Dec 29 publisher matches await independent starts and official finals. Preserve earlier frozen publisher editions.",
+    "a3_native": {
+      "releases": [
+        "NHL-OU-DAY0-V1-2026-10-25",
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      ],
+      "feature_clock_utc": "2026-12-29T13:13:14Z",
+      "watch": {
+        "rows": 11,
+        "unique": 11,
+        "future": 11,
+        "changes": 0,
+        "utc": "2026-12-29T17:54:46.602041+00:00",
+        "start": "2026-12-30T00:00:00Z"
+      },
+      "dec29_pairs": 11,
+      "dec29_exact65": 6,
+      "combined_pairs": 16,
+      "combined_exact65": 10,
+      "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+      "ordered_endpoint": "2027-01-17",
+      "fixed65_endpoint": "2027-02-14",
+      "native_outcomes": "Sealed, no new grades."
+    },
+    "a4": "Original approval, exposure, market timing and independent validation missing.",
+    "a5": "Dated original rules and dispatch and time-matched independently issued original forecasts and quotes missing."
+  },
+  "limits": "Retrospective archive composition on previously examined seasons only. No new independent holdout or prospective grades, new pricing-dependent expected return, actual returns, cash or sync evidence.",
+  "overnight": {
+    "nine_receipts_verified": true,
+    "preceding_06_ct": "Missed receipt",
+    "next_scheduled_run_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Verify official Dec 29 puck drops after 18:00 CT and grade only the separately frozen publisher panel after eligible finals. Keep both native outcome seals and recover exact original source artifacts."
+}

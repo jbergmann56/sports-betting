@@ -1,0 +1,163 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:52:04.049Z",
+  "type": "Closing-slot A3 original-object audit. Count the scheduled receipt once.",
+  "verified_head_before": "6e13851dcebede45180fd1eeac0a0a89d9d8aca3",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 152,
+  "reference_heads": {
+    "PR80": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "6e13851dcebede45180fd1eeac0a0a89d9d8aca3",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "6e13851dcebede45180fd1eeac0a0a89d9d8aca3",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "6e13851dcebede45180fd1eeac0a0a89d9d8aca3",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-slot-reconciliation-0946ct.json",
+      "commit": "6e13851dcebede45180fd1eeac0a0a89d9d8aca3",
+      "sha256": "042b619e8be85def2adfbd7104782fc486e6091d41f192a1e9e3e7ffb1df2eb9"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-complete-board-push-direction-0941ct.json",
+      "commit": "6e13851dcebede45180fd1eeac0a0a89d9d8aca3",
+      "sha256": "5469be2aa78d2f0a266a56bd3450b8335bb3132b3571c0b403354906eab2cead"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "e9a12c1ba0be98bb309c2f5b7ca7f02811482dbe6cefbd429f2604185e100e2b"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T151923Z.csv",
+      "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+      "sha256": "868da3da41ee247363655cc15023fa02b0cec14cdab1233e8c6ef1afb9050a33"
+    }
+  ],
+  "objective": "Verify whether changed-file inventories from the two research PRs contain recoverable original December 15 and 16 Week 8 forecast bytes or the December 21 pregame feature member. Only their documented SHA-256 values can close the original-byte gate.",
+  "scope": {
+    "github_changed_paths": [
+      {
+        "pull_request": 80,
+        "count": 1236
+      },
+      {
+        "pull_request": 99,
+        "count": 204
+      }
+    ],
+    "filters": "Research-only known native forecast, archive route, date schedule, exact original target dates, enrollment and feature records. Ignore other job paths and outcome dumps. This is a bounded changed-path check, not a search of every branch blob, private archive or attachment.",
+    "files_hashed": [
+      {
+        "path": "docs/research/decisions/2026-12-21-nhl-first-native-enrollment-cutoff.md",
+        "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+        "sha256": "a3d606ce95cfbd93e4b7eabf9e1888b3381b4db53fa8f36c200f896a6bd30b0d",
+        "is_original": false,
+        "digest_is_referenced": []
+      },
+      {
+        "path": "docs/research/decisions/2026-12-21-nhl-native-recovery.md",
+        "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+        "sha256": "b43d304fa5aff78caf72f69fc9ac44c2eecba4064d721192406198b5674f9716",
+        "is_original": false,
+        "digest_is_referenced": []
+      },
+      {
+        "path": "docs/research/reproduction/nhl-2026-12-04/dec21_native_totals_schedule.csv",
+        "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+        "sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e",
+        "is_original": false,
+        "digest_is_referenced": []
+      },
+      {
+        "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+        "commit": "494de2966dd031f83cbbe43ab077e32e2fad3fbd",
+        "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733",
+        "is_original": false,
+        "digest_is_referenced": [
+          "dec21_original_features"
+        ]
+      },
+      {
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+        "commit": "6e13851dcebede45180fd1eeac0a0a89d9d8aca3",
+        "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb",
+        "is_original": false,
+        "digest_is_referenced": []
+      },
+      {
+        "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-dec16-edition-route-correction.json",
+        "commit": "6e13851dcebede45180fd1eeac0a0a89d9d8aca3",
+        "sha256": "21b532eabf97ee6ec5a4aaa223df9684c6f2c6e0d511db1e4cc710107544dd0f",
+        "is_original": false,
+        "digest_is_referenced": [
+          "dec15_week8",
+          "dec16_week8",
+          "dec21_original_features"
+        ]
+      }
+    ],
+    "required_original_sha256": {
+      "dec15_week8": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+      "dec16_week8": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+      "dec21_original_features": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31"
+    },
+    "recovered_original_objects": 0
+  },
+  "finding": "The native first-pair record confirms the expected December 21 feature hash as metadata and the routing correction confirms the selected earlier forecast hashes. Their bytes do not match the missing originals. Ledger-derived or recreated data cannot close the three evidence gaps. No eligible game was added.",
+  "model_baseline": {
+    "native_release_ids": [
+      "NHL-OU-DAY0-V1-2026-10-25",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    ],
+    "dec29_run": "NHL_V11_RESEARCH_2026-12-29_6796531045f2",
+    "dec29_feature_as_of": "2026-12-29T13:13:14+00:00",
+    "comparison_hierarchy": "Week 8 Structural for regular season Week 8+ comparisons, Day-0 comparator, V15 totals only.",
+    "historical_reference": "126 games across 21 dates, November 2023–June 2025, count mean adjustment versus historical tie-offset model. Joint log loss +0.004622, push −0.000025, conditional direction contribution +0.004647. This checkpoint does not rescore that population. Original quote-time forecast issuance remains unverified."
+  },
+  "status": {
+    "a3_replay": "Blocked on three exact originals. Resume on new authorized source material or path.",
+    "a3_external": "Dec 26–28 is graded 25/25. The separate Dec 21 close covers 2026020588 and 2026020589. Dec 29 publisher cohort has 11 frozen matches, waiting for verified actual starts, eligible finals and settlement.",
+    "a3_prospective": {
+      "latest_official_schedule_projection": {
+        "size": 11,
+        "unique": 11,
+        "future": 11,
+        "mismatch": 0,
+        "checked_utc": "2026-12-29T15:19:26.841625+00:00",
+        "first_scheduled_utc": "2026-12-30T00:00:00Z"
+      },
+      "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+      "current_dec29_pairs": 11,
+      "dec29_exact65": 6,
+      "combined_candidates": 16,
+      "combined_exact65": 10,
+      "ordered_endpoint": "2027-01-17",
+      "fixed65_endpoint": "2027-02-14",
+      "scores_opened": 0
+    },
+    "a4": "Original approval, exposure, market timing and independent validation remain required.",
+    "a5": "Original dated rules and v0.1 dispatch, with time-matched original forecasts and quotes, remain required."
+  },
+  "testing": "Prior delivery reconciliation byte-matched at pinned #99 head. Prior CI research path and repository contracts passed. Read the six source bytes for digest comparison only. Do not infer individual finals or calculate any new forecasts or scores.",
+  "availability": "No new loss, calibration, forecast issuance, return, cash or synchronization metrics. None of this audit produces an independent historical or prospective observation.",
+  "overnight": {
+    "verified_nine": true,
+    "previous_close": "2026-12-28 06 CT remains a missed receipt despite scheduler completion.",
+    "next_scheduled_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "After the first scheduled start, verify actual times from official sources and separately grade the publisher cohort after eligible finals. Maintain both native outcome seals and obtain the original archived objects before archival closure."
+}

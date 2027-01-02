@@ -1,0 +1,110 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T16:14:48.438Z",
+  "type": "Closing-slot A3 blocker supplement. No additional scheduled slot or research sample.",
+  "verified_head_before": "2abdad4f6bb19d28398cfa74d53a2ccd8561504f",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 157,
+  "reference_heads": {
+    "PR80": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "2abdad4f6bb19d28398cfa74d53a2ccd8561504f",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "2abdad4f6bb19d28398cfa74d53a2ccd8561504f",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "2abdad4f6bb19d28398cfa74d53a2ccd8561504f",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1001ct.md",
+      "commit": "2abdad4f6bb19d28398cfa74d53a2ccd8561504f",
+      "sha256": "c191aad62336ba4e3bbd000f1e87f6aa4501e0e8b709660e041154f1a7bf8d5f"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-historical-moneyline-eligibility-1011ct.json",
+      "commit": "2abdad4f6bb19d28398cfa74d53a2ccd8561504f",
+      "sha256": "3f7c26510dbe650c8a4be8c5f21aa6a0999bda12fa6a47308bdf53d7b3d2df01"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T155337Z.csv",
+      "commit": "1f4840a4d2308a687d3ab98cd2388479f04510dd",
+      "sha256": "45e48e56bcbb29afdc9717c361022f6472aa56cab8c8aba00d023b52c6553e99"
+    }
+  ],
+  "objective": "Determine whether the pinned research references contain new original bytes, independent matched forecasts or actual-start evidence that can advance the A3 checklist. Preserve native endpoint seals.",
+  "validation": {
+    "prior_receipt": "Exact key and bytes matched at the pinned #99 head.",
+    "reference_head_delta": {
+      "PR80": 0,
+      "PR94_status_only": 0
+    },
+    "prior_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52560759244
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52560759238
+      ]
+    ],
+    "last_verified_watch": {
+      "total": 11,
+      "unique": 11,
+      "pregame": 11,
+      "changes": 0,
+      "latest": "2026-12-29T15:53:39.299000+00:00",
+      "first": "2026-12-30T00:00:00Z"
+    }
+  },
+  "carry_forward": {
+    "archival": "Exact original December 15 and December 16 Week 8 forecasts and the December 21 feature member are still missing. Previous bounded repository and archive checks were not repeated.",
+    "historical": "Original matched December 14–18 five-date totals comparison, 35 unique games, Week 8 minus V15 normalized ordered loss −0.00490, date-resampled 95% interval −0.02023 to +0.00542. Latest 2021–22 seven-game moneyline normalization adds no qualifying pricing evidence.",
+    "comparison_baseline": "Week 8 Structural lead in regular season Week 8+ comparisons, Day-0 comparator, V15 for game totals only. December 29 native releases NHL-OU-DAY0-V1-2026-10-25 and NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22; shared inputs as of 13:13:14 UTC.",
+    "external": "25/25 December 26–28 publisher games graded. December 21 separate completed panel includes 2026020588 and 2026020589. This date has 11 frozen external publisher matches pending actual starts and official finals. Keep predeclared 0.50 and 58/9 baselines for the relevant panels.",
+    "native": {
+      "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+      "frozen_dec29": 11,
+      "dec29_actual_start_verified": 0,
+      "frozen_dec29_exact65": 6,
+      "frozen_across_dates": 16,
+      "exact65_across_dates": 10,
+      "ordered_endpoint": "2027-01-17",
+      "exact65_endpoint": "2027-02-14",
+      "outcome_gate": "Sealed, no outcomes opened"
+    }
+  },
+  "new_observations": {
+    "independent_historical": 0,
+    "prospective_grades": 0,
+    "publisher_finals": 0,
+    "eligible_original_quotes": 0
+  },
+  "blocked": {
+    "reason": "No new evidence at either referenced head. The first December 29 game is scheduled later, and independent actual start and publisher settlement cannot be confirmed now. Native study windows remain open and sealed.",
+    "a4": "Missing original approval, exposure, timing and independent validation.",
+    "a5": "Missing dated v0.1 rules and original dispatch, with qualifying forecast and quote chronology."
+  },
+  "unavailable": "No new out-of-sample or prospective scores, forecast error or calibration, pricing-dependent performance, returns or cash measures.",
+  "overnight": {
+    "verified_scheduled_night_receipts": 9,
+    "prior_night_06_CT": "Missing despite scheduler completion",
+    "next_scheduled_research_run_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "After the first scheduled start, prioritize official actual-puck-drop evidence, then score the separately frozen publisher panel after official finals qualify. Preserve original captures, retain native outcome seals and resume original-byte recovery when a newly identified source is available."
+}

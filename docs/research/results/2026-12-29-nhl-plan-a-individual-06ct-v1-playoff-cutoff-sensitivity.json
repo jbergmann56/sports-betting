@@ -1,0 +1,394 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:23:42.738Z",
+  "type": "A3.12 closing-slot supplement. Point-in-time sensitivity of original V1 adaptive Over 6.5 reconstruction.",
+  "verified_head_before": "3f0dff2cd768c7a1f4214e460481949103549568",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 125,
+  "reference_heads": {
+    "PR80": "9cf164bc66be53bf551009254300ce4da6c1812d",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": {
+    "objective": "Quantify forecast and loss sensitivity to the one confirmed 2024 Round 1-to-2 calendar collision, separately for a per-game as-of rule and a single round forecast frozen before Game 1.",
+    "cases": {
+      "archive": "Reconstruction matching V1 aggregate",
+      "per_game": "Remove 2023030157 from 2023030221 forecast only, with later Round 2 games all after May 5",
+      "round_freeze": "Remove 2023030157 from all Round 2 forecasts. Round 3 and onward resume ordinary update."
+    },
+    "cohorts": [
+      "Round 2",
+      "All playoffs",
+      "Full season",
+      "Week 8+ regular"
+    ],
+    "baseline": "Original fixed preceding-season rate",
+    "conditions": "2024 NHL regular and playoff only, Over 6.5. No feature re-fit or selection. Same fixtures and outcomes in all variants, count once."
+  },
+  "sources": [
+    {
+      "commit": "3f0dff2cd768c7a1f4214e460481949103549568",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v1-v2-playoff-chronology.json",
+      "sha256": "aac4b073405709dd01ae7f3fdbc35647b3ea9b97db6f66091f4a3cd0af16a361"
+    },
+    {
+      "commit": "3f0dff2cd768c7a1f4214e460481949103549568",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "3f0dff2cd768c7a1f4214e460481949103549568",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "3f0dff2cd768c7a1f4214e460481949103549568",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "3f0dff2cd768c7a1f4214e460481949103549568",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "3f0dff2cd768c7a1f4214e460481949103549568",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "9cf164bc66be53bf551009254300ce4da6c1812d",
+      "path": "docs/research/decisions/2026-12-29-nhl-adaptive-earlier.md",
+      "sha256": "29c17180b66194b022092179a29e053ac4d168f003c123dfbbdf01992bbe0966"
+    },
+    {
+      "commit": "9cf164bc66be53bf551009254300ce4da6c1812d",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "6ce0b611f8fa2867ee2d307c04363480784fe2797019c5207c52f86f4dee056e"
+    },
+    {
+      "commit": "9cf164bc66be53bf551009254300ce4da6c1812d",
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "sha256": "11075297e16e0b90419c2ddcf5a8bf2e4df82e3103fabdcc3c1ab6c0edc867d7"
+    },
+    {
+      "commit": "9cf164bc66be53bf551009254300ce4da6c1812d",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T131248Z.csv",
+      "sha256": "2a36c605deed8d1947129cb3937e5c06ce3df129cc09c1ca0a92f50681928261"
+    },
+    {
+      "commit": "9cf164bc66be53bf551009254300ce4da6c1812d",
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_earlier_blocks.csv",
+      "sha256": "d30343b5b6280861eeca7d9be87738a59285577d00d1bf3ea6b11d0fb4d47c89"
+    },
+    {
+      "commit": "9cf164bc66be53bf551009254300ce4da6c1812d",
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_earlier_conflicts.csv",
+      "sha256": "bb9e0e9f1d746d9e70414cdb24a27bdb909c61be3f29ca41e77913b2f3c2b64f"
+    },
+    {
+      "commit": "9cf164bc66be53bf551009254300ce4da6c1812d",
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_earlier_metrics.csv",
+      "sha256": "30c443a5c41c075281a27f48d852caf06a0bf701cda253cc3cdf3c03bef562b1"
+    }
+  ],
+  "frozen_sources": [
+    {
+      "name": "NHL_TOTAL_MODEL_AUTHORITY_V1.xlsx",
+      "sha256": "4ab153cb00dcb57b35ecf9a94648f50fc1c95731e6edf782daadd914574ab987"
+    },
+    {
+      "name": "NHL_TOTAL_MODEL_AUTHORITY_V2_PACKAGE.zip",
+      "sha256": "2ee416d4e51e6d70ef0bcd49982484b01b7ebe4abb192e1bf1480d310148eecd"
+    },
+    {
+      "name": "NHL_TOTAL_2025_FROZEN_SCORES_V2.csv",
+      "sha256": "d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3"
+    },
+    {
+      "name": "NHL_DB_CLEAN_REBUILT_2025.csv",
+      "sha256": "9eeb84d9a7a201380aa6118c14bfa03b59330172ee6ddbc351041274c2cb341f"
+    }
+  ],
+  "official_source_chain": [
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20232024/GS030221.HTM",
+      "normalized_facts": "2023030221 May 5 2024 CAR 3 NYR 4 Final. Actual start 16:08 EDT; end 18:44 EDT.",
+      "normalized_facts_sha256": "cc66d2c0318839a778404e1d228eff576fdbad49546ff96e79abf1267e952ed1"
+    },
+    {
+      "url": "https://www.nhl.com/stars/news/nhl-announces-start-time-for-dallas-stars-vegas-golden-knights-game-7-on-may-5",
+      "normalized_facts": "2023030157 May 5 2024 VGK at DAL. First Round Game 7 scheduled 18:30 CDT.",
+      "normalized_facts_sha256": "3e3a8c97090bf05b5b0d0241f0d74991e71482f59f41851d144d32badcba0711"
+    },
+    {
+      "url": "https://www.nhl.com/news/vegas-golden-knights-dallas-stars-game-7-recap-may-5",
+      "normalized_facts": "2023030157 May 5 2024 VGK 1 DAL 2 Final. First Round Game 7.",
+      "normalized_facts_sha256": "a13df674214e8a832e48294f947cf74d09bdda23ed74fa4639647a29c33599e0"
+    }
+  ],
+  "source_clock_supplement": {
+    "url": "https://moneypuck.com/moneypuck/nhl/eventSummary/20232024/ES030157.HTM",
+    "normalized_facts": "Game 0157 May 5 2024 VGK 1 DAL 2. Clock from archived NHL-style Event Summary on MoneyPuck: start 18:40 CDT, end 21:06 CDT.",
+    "normalized_facts_sha256": "e566ad6d524f2858e1a994e0a0f8aeedc1e49d22ab4c583067df197e1b06cd7a",
+    "status": "Archived event-summary mirror. Direct NHL HTML clock was unavailable. Official NHL schedule and recap independently establish schedule and final score.",
+    "training_game_final_utc": "2024-05-06T02:06:00Z",
+    "next_round2_game_id": "2023030211",
+    "next_round2_scheduled_start_utc": "2024-05-07T00:00:00Z",
+    "minutes_from_mirrored_final_to_next_scheduled_round2": 1314
+  },
+  "population": "Original historical season ending 2024, October 10 2023–June 24 2024. 1,400 unique games, 88 playoff and 25 second-round games, no added game IDs. 1,400 distinct preceding-season games supply fixed rate 676/1400. Exact 6.5 binary target has no pushes. No price, cash or synchronization metrics.",
+  "method": "Use frozen #80 analysis-week block counts and #99's V1 source check. Derive Round 2's 12 Overs independently from the archived 633 minus 621 in the 1,375 screened games, and from the following round's cumulative count 627 minus 615. Group the log loss and squared loss by hit counts because forecasts are constant inside blocks. For the first-game scenario, adjust one Over at 45.5553375% to 45.5866470%; for the round-freeze scenario adjust all 25. Preserve baseline, original model labels, target outcomes and all remaining predictions.",
+  "cutoff": "Feature reconstruction uses lower week or round. At the witnessed boundary, Round 2 game 2023030221 began 20:08 UTC and finished 22:44 UTC on May 5 before the Round 1 game scheduled at 23:30 UTC. Counterfactuals use exclusion from first fixture only or from all 25 Round 2 forecasts. These are hypothetical release semantics. Original issue, feature and quote receipts are unavailable for this test.",
+  "outcomes": {
+    "results": {
+      "round2": {
+        "n": 25,
+        "overs": 12,
+        "first": "2024-05-05",
+        "last": "2024-05-20",
+        "scores": {
+          "fixed": {
+            "logloss": 0.6923633150621546,
+            "brier": 0.2496081632653061,
+            "mean_probability": 0.48285714285714293
+          },
+          "reconstructed": {
+            "logloss": 0.6935487381929135,
+            "brier": 0.2501976374642962,
+            "mean_probability": 0.45555337519623235
+          },
+          "per_game": {
+            "logloss": 0.693521256226872,
+            "brier": 0.25018400429966237,
+            "mean_probability": 0.45556589900036143
+          },
+          "round_freeze": {
+            "logloss": 0.6935180771914234,
+            "brier": 0.25018242725580686,
+            "mean_probability": 0.4558664702994601
+          }
+        },
+        "adaptive_minus_fixed_logloss": {
+          "reconstructed": 0.001185423130758867,
+          "per_game": 0.0011579411647173465,
+          "round_freeze": 0.0011547621292687937
+        }
+      },
+      "playoffs": {
+        "n": 88,
+        "overs": 34,
+        "first": "2024-04-20",
+        "last": "2024-06-24",
+        "scores": {
+          "fixed": {
+            "logloss": 0.6859400181682426,
+            "brier": 0.24639777365491652,
+            "mean_probability": 0.48285714285714276
+          },
+          "reconstructed": {
+            "logloss": 0.6774323118559473,
+            "brier": 0.242159319599161,
+            "mean_probability": 0.4569429255120278
+          },
+          "per_game": {
+            "logloss": 0.677424504479231,
+            "brier": 0.2421554465410264,
+            "mean_probability": 0.45694648341092814
+          },
+          "round_freeze": {
+            "logloss": 0.6774236013441604,
+            "brier": 0.24215499851720382,
+            "mean_probability": 0.4570318729845356
+          }
+        },
+        "adaptive_minus_fixed_logloss": {
+          "reconstructed": -0.008507706312295249,
+          "per_game": -0.0085155136890116,
+          "round_freeze": -0.008516416824082218
+        }
+      },
+      "full": {
+        "n": 1400,
+        "overs": 633,
+        "first": "2023-10-10",
+        "last": "2024-06-24",
+        "scores": {
+          "fixed": {
+            "logloss": 0.6904523619640351,
+            "brier": 0.2486530612244898,
+            "mean_probability": 0.48285714285714254
+          },
+          "reconstructed": {
+            "logloss": 0.6890493016735136,
+            "brier": 0.24795372437922647,
+            "mean_probability": 0.47530250205153146
+          },
+          "per_game": {
+            "logloss": 0.6890488109241201,
+            "brier": 0.24795348092985803,
+            "mean_probability": 0.4753027256908909
+          },
+          "round_freeze": {
+            "logloss": 0.6890487541556298,
+            "brier": 0.2479534527683606,
+            "mean_probability": 0.4753080930355177
+          }
+        },
+        "adaptive_minus_fixed_logloss": {
+          "reconstructed": -0.0014030602905215073,
+          "per_game": -0.0014035510399150741,
+          "round_freeze": -0.001403607808405316
+        }
+      },
+      "regular_week8_on": {
+        "n": 986,
+        "overs": 439,
+        "first": "2023-11-28",
+        "last": "2024-04-18",
+        "scores": {
+          "fixed": {
+            "logloss": 0.6899783756258164,
+            "brier": 0.24841616094713745,
+            "mean_probability": 0.4828571428571426
+          },
+          "reconstructed": {
+            "logloss": 0.6887455092452399,
+            "brier": 0.2478014676140116,
+            "mean_probability": 0.4744433030990435
+          },
+          "per_game": {
+            "logloss": 0.6887455092452399,
+            "brier": 0.2478014676140116,
+            "mean_probability": 0.4744433030990435
+          },
+          "round_freeze": {
+            "logloss": 0.6887455092452399,
+            "brier": 0.2478014676140116,
+            "mean_probability": 0.4744433030990435
+          }
+        },
+        "adaptive_minus_fixed_logloss": {
+          "reconstructed": -0.0012328663805765139,
+          "per_game": -0.0012328663805765139,
+          "round_freeze": -0.0012328663805765139
+        }
+      },
+      "round2_excluded": {
+        "n": 1375,
+        "overs": 621,
+        "first": "2023-10-10",
+        "last": "2024-06-24",
+        "scores": {
+          "fixed": {
+            "logloss": 0.6904176173622512,
+            "brier": 0.24863569573283856,
+            "mean_probability": 0.48285714285714254
+          },
+          "reconstructed": {
+            "logloss": 0.6889674937367973,
+            "brier": 0.24791292595949793,
+            "mean_probability": 0.47566157708526413
+          },
+          "per_game": {
+            "logloss": 0.6889674937367973,
+            "brier": 0.24791292595949793,
+            "mean_probability": 0.47566157708526413
+          },
+          "round_freeze": {
+            "logloss": 0.6889674937367973,
+            "brier": 0.24791292595949793,
+            "mean_probability": 0.47566157708526413
+          }
+        },
+        "adaptive_minus_fixed_logloss": {
+          "reconstructed": -0.0014501236254538252,
+          "per_game": -0.0014501236254538252,
+          "round_freeze": -0.0014501236254538252
+        }
+      }
+    },
+    "round2": {
+      "phase": "playoffs",
+      "block": 92,
+      "first": "2024-05-05",
+      "last": "2024-05-20",
+      "games": 25,
+      "overs": 12,
+      "adaptive": 0.45555337519623235,
+      "baseline": 0.4828571428571429,
+      "conflicts": 1,
+      "previousGames": 1356
+    },
+    "scope": {
+      "whole": 1400,
+      "playoffs": 88,
+      "round2": 25,
+      "per_game_changed": 1,
+      "round_freeze_changed": 25,
+      "round2_excluded": 25
+    },
+    "validation": "12 over outcomes derived from Round 3 cumulative count minus 615 and independently from the archived total minus 1,375 screened sample overs. Weighted block totals checked by explicit expansion of each block's binary outcomes, all 60 metrics within 5e-14. Verified archived full-season adaptive Brier and log loss within 1e-15."
+  },
+  "findings": [
+    "In Round 2, the reconstructed adaptive gap vs fixed is +0.001185423 log loss. It stays positive under both corrected variants, +0.001157941 and +0.001154762.",
+    "Across 88 playoffs, the adaptive minus fixed log-loss delta stays between -0.008507706 and -0.008516417 for the original and both corrected versions. The whole-season adaptive deficit in log loss relative to its own counterfactual is under 5.5e-7 per game. The 986 late regular-season results are exactly invariant.",
+    "#80's predeclared timing screen still excludes all 25 Round 2 games. Its separate screened 1,375-game adaptive gap is -0.001450124. Count the same observations once and retain this exclusion. Neither counterfactual is evidence of original issuance.",
+    "Both workflows passed on the prior #99 receipt. The local executor disconnected during this run. Reproduced the calculation from the pinned block ledger and expanded binary counts instead. No change to historical labels or promotion evidence."
+  ],
+  "coverage": {
+    "schedule": 11,
+    "verified_native": 0,
+    "verified_earlier": 5,
+    "previous_opportunities": 41,
+    "earlier_exact65": 4,
+    "last_check_utc": "2026-12-29T13:12:51.763987+00:00",
+    "earliest_start_utc": "2026-12-30T00:00:00Z",
+    "unchanged_ids_teams_clock_and_state": 11
+  },
+  "plan": {
+    "A3_checklist": [
+      {
+        "item": "Forecast comparison for the frozen releases",
+        "status": "Retrospective synthesis complete for available matches. Prospective validation open.",
+        "readout": "Day-0 ML/PL/OU V1 versus Week 8 Structural as the regular-season Week 8+ lead. V15 Conditional Count V6 for totals only. Exact-line push and conditional splits in the prior 23 CT references and supplement. Keep 35 games matched over five dates, overlapping 65-game ordered sample and 88 descriptive history separate. Require timestamped, release-specific original matches to extend.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+        "completion_gate": "Original immutable pregame vectors, exact release, timing, contract and final for independent comparisons. December 15–16 Week 8 and December 21 native feature hashes outstanding."
+      },
+      {
+        "item": "Seasonal weights, recency and calibration",
+        "status": "Two reproducible day-50+ sensitivity studies complete",
+        "readout": "Same 2,937 games from 2023–24 through 2025–26. Home-win Brier improvement from prior-season strength 0.000780 pooled, with a reversal in 2025–26. Home margin by two improvement 0.000596, same sign all three folds. No clear totals shift. Generalization uncertain. Original Week 8 and archive labels preserved.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-seasonal-anchor-selected-market.json",
+        "completion_gate": "Verified retrospective day-50+ research and quote-clock diagnostics done. Cross-season score reversal remains part of the evidence. Any release change requires independent data."
+      },
+      {
+        "item": "External benchmarks",
+        "status": "Dec 26–28 ML closed 25 of 25. Dec 29 enrollment open.",
+        "readout": "Earlier 22-game native/external comparison restricted to matched ML data. External total-goal projection comparison available as point MAE. Matched publisher PL and exact-total probability vectors unavailable for this panel. The 26 November benchmark rows are a separate unverified-issuance archive.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+        "completion_gate": "Verify December 29 actual starts and official finals against frozen publisher snapshots. Earlier 25 games complete."
+      },
+      {
+        "item": "Prospective native, ordered totals and 6.5",
+        "status": "Open and sealed",
+        "readout": "Dec 21–28 native coverage 5/41, four at 6.5. January 17 ordered Day-0/V15 window and February 14 exact-6.5 window. Later closure and original versioned evidence required. Apply protocol sparse-window rules. No new scoring.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-closure-coverage.json",
+        "completion_gate": "Close on fixed endpoint dates and apply the original coverage and sparse-study rules. Distinct from proving a model advantage."
+      },
+      {
+        "item": "Research disposition",
+        "status": "Retain existing comparison lead. A3 evidence gates open.",
+        "readout": "Independent holdout, original exact-line forecast timestamps and actual market cutoffs remain needed for a new release decision. The #80 source audit reinforces blocking worksheet-derived puck-line quotes for pricing evaluation.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-ordered-score-sensitivity.json",
+        "completion_gate": "Current lead applies. Independent endpoint results and reproducibility gates govern any future decision."
+      }
+    ],
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed.",
+    "A3_update": "Two 2024 chronology sensitivities quantified. No change to admissibility, no new prospective evidence. Week 8 Structural lead for regular-season Week 8+ comparisons, Day-0 comparator, V15 totals only. Already resolved 2026020588 and 2026020589. December 29 external results require official actual starts and finals."
+  },
+  "unavailable": "Independent native validation, original feature and release clocks, pricing metrics, prospective calibration, returns, actual cash and modeldata synchronization. Both native endpoints remain sealed through January 17 and February 14.",
+  "next": "Resume new-evidence review: Day-0 OU V1 and V15 Conditional Count V6 original same-run exact-line pairs, before each scheduled and actual start; first December 29 start 18:00 CT. Original Dec 15–16 Week 8 or Dec 21 feature receipts remain open. Verify Dec 29 publisher starts and finals when available."
+}

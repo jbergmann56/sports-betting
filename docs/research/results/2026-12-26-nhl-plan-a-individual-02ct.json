@@ -1,0 +1,280 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-25|PR99|02-CT",
+  "observed_utc": "2026-12-26 08:06:23 UTC",
+  "scope": "Individual NHL games A3–A5 only",
+  "starting_head": "94154e1a59a025a2aa984b21c0ffb8429e3df76d",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_after_anchor": 12,
+  "read_only_heads": {
+    "pr80": "62fc1788c9acc932d91ab997c851b818080eb578",
+    "pr94": "c76a7f2f757724a6ad109eb75694c7855d4369a8"
+  },
+  "prior": {
+    "key": "nhl-plan-a-individual|2026-12-25|PR99|01-CT",
+    "path": "docs/research/results/2026-12-26-nhl-plan-a-individual-01ct.json",
+    "sha256": "7d03152e545458f69b7ec6b0b57cc3f945326157f80c7bcdfcedb42704bcaca7",
+    "ci": "Both passed"
+  },
+  "delta": {
+    "pr80": {
+      "status": "identical",
+      "count": 0,
+      "changes": []
+    },
+    "pr94": "Read-only status checked. Zero work credited.",
+    "pr99": "Two verified 00 and 01 receipts. 22 receipt absent. 23 plan only. No backfill.",
+    "drive": {
+      "since": "2026-12-26T07:00:00Z",
+      "terms": [
+        "NHL",
+        "V15",
+        "PuckCast",
+        "Adjusted Kelly",
+        "SEGMENT_ROUTER",
+        "20261226"
+      ],
+      "n": 0,
+      "more": false
+    }
+  },
+  "evidence": {
+    "rules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 99,
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "road": {
+      "path": "ROADMAP.md",
+      "pr": 99,
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": null
+    },
+    "handoff": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "policy": {
+      "path": "docs/engineering-policy.md",
+      "pr": 99,
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "night": {
+      "path": "docs/research/plans/2026-12-25-nhl-plan-a-individual-night.md",
+      "pr": 99,
+      "blob": "a4666f3c3baa76417f681631b390a761ee26c96c",
+      "sha256": "1ba9131e1774b6d7a280274ba16026b6ec254702f6c387b849255be6ea462cda"
+    },
+    "w7": {
+      "path": "docs/research/decisions/2026-12-26-nhl-puckcast-pregame-enrollment.md",
+      "pr": 80,
+      "blob": "67894d27fcf500d1e4f5e96d4005c77c3e85ade5",
+      "sha256": "47886c6e5814a3ea620d1712a6234f130dde2376e678c25a5ac6fadf337cd699"
+    },
+    "w9": {
+      "path": "docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md",
+      "pr": 80,
+      "blob": "9ffec3f8df71911e0078e4df91809115051630a9",
+      "sha256": "508a402de541d4bc57eef0a324b33e72d678583ab36b0a844970f149740be461"
+    },
+    "w12": {
+      "path": "docs/research/decisions/2026-12-26-nhl-v11-retrospective-totals.md",
+      "pr": 80,
+      "blob": "704e78d748305facb99eb3b50271378ffcc0f790",
+      "sha256": "8b0d2d60b36f58bd552f85e01b34cdd16a740f031fcc9ddac0888108072035cf"
+    },
+    "w14": {
+      "path": "docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md",
+      "pr": 80,
+      "blob": "c10d6425b8fe4ac96a56c84c51921ba64ff3792c",
+      "sha256": "815126bffe83c41291a3e580a19823955919e6bf356bffe9860347d97c12acce"
+    },
+    "w16": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec26_pregame_ml.csv",
+      "pr": 80,
+      "blob": "00d2418f4c8fc523e429bf19834659d38936e5c7",
+      "sha256": "71f9ead98323fe7f6f71cc7a060f2f2fcb893bfba22c02d3a43c53516c08b9a9"
+    },
+    "w17": {
+      "path": "docs/research/results/2026-12-26-nhl-native-push-calibration.csv",
+      "pr": 80,
+      "blob": "8869ab679be1fab1b8d3a538ac11f4bfdaa6cc92",
+      "sha256": "6cd143a3bf6954eaef666f9ce95ea72418cb55ec3879db6e0609a8d4cc08615e"
+    },
+    "w20": {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "pr": 80,
+      "blob": "893d386e0e6db11f4407c89bb079121296288d83",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    },
+    "w22": {
+      "path": "docs/research/results/2026-12-26-nhl-week8-three-market-loss.csv",
+      "pr": 80,
+      "blob": "41dafad4d215aab62228db22a036f4062f62ad2a",
+      "sha256": "2372d5b4baeafcf992700608d0faa5e193533aa7aac473def5942cbdef8f6bd6"
+    },
+    "sched": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_enrollment_check_20261226T055952Z.csv",
+      "pr": 80,
+      "blob": "a418414f6a36900772036a62e554ed8fe6b53222",
+      "sha256": "7090f77cebbb3e1f2835c0858730a57c6e8f529651ac98cd858eac7b4eed0066"
+    }
+  },
+  "A3_12": {
+    "hypothesis": "Week 8 relative loss is lower at 6.5 than at other lines even after comparing within the same date.",
+    "releases": {
+      "W": "Week 8 Structural, frozen V11 Legacy SegmentChampion (research)",
+      "D": "NHL-OU-DAY0-V1-2026-10-25",
+      "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    "chronology": "Week 8 has an exclusive league-date feature cutoff per PR 80. Exact earlier feature availability, original quote times and independent forecast issuance are unverified. All selected native runs carry SAVED_INPUT_UNVERIFIED. Final totals from pinned PR 80 NHL schedule reconciliation, reported schedule SHA-256 f4e7ac8311a12cb28a08e97df3d50a096da5c20914ce3d2bcbcfe07133d390df. Private bytes not re-certified.",
+    "population": "Same 35 regular season games Dec 14–18 as 01 CT. Eighteen game totals at 6.5. Seventeen across 5.5, 6.0 and 7.0. Both groups present on all five dates. No new historical games. Original saved edition rules and exclusion set unchanged.",
+    "join": "Exact game ID, league date, market and line. Use same pinned non-superseded edition as 01 CT with Week 8 source digest and Day-0/V15 run ID. Day-0 losses matched row by row. Push flag matches official final goals and exact line.",
+    "method": "For each comparator compute mean Week 8 minus comparator normalized ranked probability score separately for 6.5 and other lines within each date. Subtract the other-lines mean from the 6.5 mean. Average the five date contrasts equally. Enumerate 3125 date-block bootstrap resamples, using inclusive 2.5th and 97.5th percentiles. Omit one date at a time.",
+    "result": {
+      "D": {
+        "dates": {
+          "2026-12-14": {
+            "n_6_5": 2,
+            "n_other": 3,
+            "delta_6_5": 0.0052761213192547285,
+            "delta_other": -0.003998375169418107,
+            "interaction": 0.009274496488672835
+          },
+          "2026-12-15": {
+            "n_6_5": 4,
+            "n_other": 7,
+            "delta_6_5": 0.0019231087577500638,
+            "delta_other": 0.005799996475312823,
+            "interaction": -0.003876887717562759
+          },
+          "2026-12-16": {
+            "n_6_5": 2,
+            "n_other": 2,
+            "delta_6_5": -0.048442279771486144,
+            "delta_other": 0.013761648639882829,
+            "interaction": -0.06220392841136897
+          },
+          "2026-12-17": {
+            "n_6_5": 5,
+            "n_other": 3,
+            "delta_6_5": -0.008459860923723967,
+            "delta_other": 0.0055295480034259215,
+            "interaction": -0.013989408927149888
+          },
+          "2026-12-18": {
+            "n_6_5": 5,
+            "n_other": 2,
+            "delta_6_5": -0.006956553173836949,
+            "delta_other": 0.004201894199069925,
+            "interaction": -0.011158447372906874
+          }
+        },
+        "mean_interaction": -0.01639083518806313,
+        "descriptive_95": [
+          -0.04089561637576391,
+          0.0011013189440409513
+        ],
+        "leave_one_range": [
+          -0.022807168107247124,
+          -0.004937561882236672
+        ],
+        "one_line_favors_Week8": 3,
+        "interactions_favor_6_5": 4
+      },
+      "V": {
+        "dates": {
+          "2026-12-14": {
+            "n_6_5": 2,
+            "n_other": 3,
+            "delta_6_5": 0.01095334878672341,
+            "delta_other": 0.0039639873207488185,
+            "interaction": 0.006989361465974592
+          },
+          "2026-12-15": {
+            "n_6_5": 4,
+            "n_other": 7,
+            "delta_6_5": -0.005596751366562805,
+            "delta_other": 0.012367545703510325,
+            "interaction": -0.017964297070073132
+          },
+          "2026-12-16": {
+            "n_6_5": 2,
+            "n_other": 2,
+            "delta_6_5": -0.12394045150556135,
+            "delta_other": 0.06302016917684565,
+            "interaction": -0.18696062068240699
+          },
+          "2026-12-17": {
+            "n_6_5": 5,
+            "n_other": 3,
+            "delta_6_5": -0.014360667044995534,
+            "delta_other": 0.030850016833000437,
+            "interaction": -0.04521068387799597
+          },
+          "2026-12-18": {
+            "n_6_5": 5,
+            "n_other": 2,
+            "delta_6_5": -0.038555808317667674,
+            "delta_other": 0.012275413045059802,
+            "interaction": -0.050831221362727476
+          }
+        },
+        "mean_interaction": -0.05879549230544579,
+        "descriptive_95": [
+          -0.1259354760960043,
+          -0.012973565362863588
+        ],
+        "leave_one_range": [
+          -0.07524170574830089,
+          -0.026754210211205498
+        ],
+        "one_line_favors_Week8": 4,
+        "interactions_favor_6_5": 4
+      }
+    },
+    "interpretation": "Within-date effect is negative 4/5 dates and survives each single-date omission for both comparators. Day-0 interval crosses zero. V15 interval excludes zero in this descriptive resampling only. Line assignment is observational, same sample supplied hypothesis, only five adjacent dates with small cells, no multiplicity adjustment. Preserve all models and labels.",
+    "components": "Use only the two 6.5 directions on legal two-outcome support. No observed pushes at 6.5 and zero push mass in the Day-0/V15 fixture. Other-line contrast uses full ranked probability score, combines distinct lines for sensitivity only and cannot isolate direction from push. Exact-line push and conditional direction remain in 01 CT. Whole-number Week 8 vectors unavailable."
+  },
+  "A3_11": {
+    "dec21": "Five resolved including 2026020588 and 2026020589. No rescoring.",
+    "dec22": "11 already scored at midnight. No pooling.",
+    "dec26": {
+      "eligibility": "11 matched PuckCast ML forecasts at 06:17:44.252917 UTC, feature cutoff and build unavailable. All pregame by official schedule, first start at 23 UTC. Zero newly verified native pairs, external outcomes or price records.",
+      "momentum": "still December 25; no dated December 26 forecasts verified"
+    }
+  },
+  "prospective": "5/16 through December 25. Orders through Jan 17 and exact 6.5 through Feb 14 remain sealed. No interim estimate.",
+  "A4": {
+    "status": "unchanged",
+    "blockers": [
+      "original production approval",
+      "original exposure state",
+      "market timing",
+      "independent validation"
+    ],
+    "production_adjusted_kelly": null
+  },
+  "A5": {
+    "status": "unchanged from verified 02 CT receipt",
+    "eligible_holdout_rows": 0,
+    "evidence_funnel": {
+      "price_complete_dates": 30,
+      "price_complete_games": 168,
+      "history_safe_complete_dates": 25,
+      "history_safe_games": 135,
+      "outcome_contract_matches": 270,
+      "exact_line_and_both_prices": 2,
+      "independently_verified_issuance": 0,
+      "timely_complete_slate_rows": 0
+    },
+    "decision": "Holdout remains sealed. Price equality does not establish bookmaker, timestamp, release or forecast issuance.",
+    "delta": "PR 80 now reports no original marker across 413 selected source identities. No independently dated v0.1 rule set. Alternate names remain possible. No holdout access."
+  },
+  "validation": "Python and JavaScript independently matched ten within-date contrasts and two summaries within 1e-12. Confirmed 35 unique IDs, equal shared Day-0 losses, official push agreement and no extra games. Prior receipts and authoritative reporting policy retained.",
+  "unavailable": "Independent validation of 6.5 effect, prospective calibration or returns, cash, original price issuance and Week 8 push breakdown on whole lines.",
+  "next": "Enroll independently verified December 26 same-contract native pregame exports and preserve first-eligible forecast snapshots. With official finals score external moneyline. Await fixed endpoints for prospective totals."
+}

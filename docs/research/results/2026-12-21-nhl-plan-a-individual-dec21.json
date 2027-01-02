@@ -1,0 +1,242 @@
+{
+  "source_commit": "21a5dd1e36f8e7c96a5e83d965ad638986827429",
+  "sha256": {
+    "2026-12-21-nhl-native-first-pairs.json": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733",
+    "dec21_native_totals_schedule.csv": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e",
+    "puckcast_dec21_gameday_ml.csv": "a5c303a2f9f59d6401dc2279528ecbee6cda27517e1d4871c9f5ebd50fbd4509",
+    "puckcast_dec21_early_ml.csv": "a5c303a2f9f59d6401dc2279528ecbee6cda27517e1d4871c9f5ebd50fbd4509",
+    "momentum_dec21_pregame.csv": "577f63cd060af6d6a9c26ffca6179a096cd0a2343c9f2ed08c4d44f4231982be"
+  },
+  "snapshot": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+  "pairs": [
+    {
+      "game_id": "2026020585",
+      "game": "WSH @ TOR",
+      "actual_start_minute": "2026-12-21T19:08:00Z",
+      "total": 6.5,
+      "push_possible": false,
+      "final_away_home": [
+        3,
+        0
+      ]
+    },
+    {
+      "game_id": "2026020586",
+      "game": "STL @ FLA",
+      "actual_start_minute": "2026-12-22T00:09:00Z",
+      "total": 6.5,
+      "push_possible": false,
+      "final_away_home": [
+        7,
+        5
+      ]
+    },
+    {
+      "game_id": "2026020587",
+      "game": "CBJ @ PHI",
+      "actual_start_minute": "2026-12-22T00:08:00Z",
+      "total": 6.0,
+      "push_possible": true,
+      "final_away_home": [
+        4,
+        3
+      ]
+    },
+    {
+      "game_id": "2026020588",
+      "game": "UTA @ VAN",
+      "actual_start_minute": "2026-12-22T02:12:00Z",
+      "total": 6.5,
+      "push_possible": false,
+      "final_away_home": null
+    },
+    {
+      "game_id": "2026020589",
+      "game": "CAR @ VGK",
+      "actual_start_minute": "2026-12-22T03:08:00Z",
+      "total": 6.5,
+      "push_possible": false,
+      "final_away_home": null
+    }
+  ],
+  "events": {
+    "ML": [
+      {
+        "game_id": "2026020585",
+        "event": true,
+        "selection": "WSH",
+        "forecasts": {
+          "week8": 0.6329388267639613,
+          "day0": 0.6065603758721618,
+          "PuckCast": 0.6198,
+          "MomentumNHL": 0.589
+        }
+      },
+      {
+        "game_id": "2026020586",
+        "event": true,
+        "selection": "STL",
+        "forecasts": {
+          "week8": 0.3264853843145471,
+          "day0": 0.34781653332174306,
+          "PuckCast": 0.3961,
+          "MomentumNHL": 0.483
+        }
+      },
+      {
+        "game_id": "2026020587",
+        "event": true,
+        "selection": "CBJ",
+        "forecasts": {
+          "week8": 0.4833196567312552,
+          "day0": 0.4990808211033772,
+          "PuckCast": 0.4484,
+          "MomentumNHL": 0.464
+        }
+      }
+    ],
+    "PL": [
+      {
+        "game_id": "2026020585",
+        "event": true,
+        "selection": "WSH -1.5",
+        "forecasts": {
+          "week8": 0.3489186228172031,
+          "day0": 0.37055569759194534
+        }
+      },
+      {
+        "game_id": "2026020586",
+        "event": true,
+        "selection": "STL +1.5",
+        "forecasts": {
+          "week8": 0.5792589929363487,
+          "day0": 0.5845964147389089
+        }
+      },
+      {
+        "game_id": "2026020587",
+        "event": true,
+        "selection": "CBJ +1.5",
+        "forecasts": {
+          "week8": 0.7057522081456684,
+          "day0": 0.7110896299482284
+        }
+      }
+    ]
+  },
+  "scores": {
+    "ML": {
+      "week8": {
+        "binary_brier": {
+          "value": 0.28510480651988285,
+          "delta_vs_week8": 0.0,
+          "omit_one": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "value": 0.7679428755821085,
+          "delta_vs_week8": 0.0,
+          "omit_one": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "day0": {
+        "binary_brier": {
+          "value": 0.27701934527626343,
+          "delta_vs_week8": -0.00808546124361939,
+          "omit_one": [
+            -0.022158608333647772,
+            0.0020111398012980647
+          ]
+        },
+        "log_loss": {
+          "value": 0.7503394596896855,
+          "delta_vs_week8": -0.01760341589242298,
+          "omit_one": [
+            -0.047689876760940775,
+            0.005239853498613445
+          ]
+        }
+      },
+      "PuckCast": {
+        "binary_brier": {
+          "value": 0.27116993666666667,
+          "delta_vs_week8": -0.01393486985321618,
+          "omit_one": [
+            -0.03955429621967027,
+            0.02356105899113739
+          ]
+        },
+        "log_loss": {
+          "value": 0.7355055319222958,
+          "delta_vs_week8": -0.03243734365981268,
+          "omit_one": [
+            -0.08615229485474982,
+            0.047984745333655515
+          ]
+        }
+      },
+      "MomentumNHL": {
+        "binary_brier": {
+          "value": 0.2411686666666667,
+          "delta_vs_week8": -0.04393613985321614,
+          "omit_one": [
+            -0.08299775733111561,
+            0.027262258991137447
+          ]
+        },
+        "log_loss": {
+          "value": 0.6749794824719988,
+          "delta_vs_week8": -0.09296339311010965,
+          "omit_one": [
+            -0.1754188864848198,
+            0.05637064567056091
+          ]
+        }
+      }
+    },
+    "PL": {
+      "week8": {
+        "binary_brier": {
+          "value": 0.2291705725834443,
+          "delta_vs_week8": 0.0,
+          "omit_one": [
+            0.0,
+            0.0
+          ]
+        },
+        "log_loss": {
+          "value": 0.6491377433748269,
+          "delta_vs_week8": 0.0,
+          "omit_one": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "day0": {
+        "binary_brier": {
+          "value": 0.21740982346839427,
+          "delta_vs_week8": -0.011760749115050045,
+          "omit_one": [
+            -0.016084843128725837,
+            -0.00378770873243265
+          ]
+        },
+        "log_loss": {
+          "value": 0.6235139563809682,
+          "delta_vs_week8": -0.025623786993858717,
+          "omit_one": [
+            -0.03466853661665986,
+            -0.00835315961575403
+          ]
+        }
+      }
+    }
+  }
+}

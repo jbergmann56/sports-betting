@@ -1,0 +1,115 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:19:38.962Z",
+  "type": "Closing-slot evidence recovery and blocker supplement. Count the scheduled receipt once.",
+  "verified_head_before": "491a5d7c50385e61d98bba7be2ce6cfa6a96584f",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 146,
+  "reference_heads": {
+    "PR80": "44c006fd1b351934f2d1933b9f0228c41c2446c8",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-plan-a-individual-06ct-a3-progress-0913ct.md",
+      "commit": "491a5d7c50385e61d98bba7be2ce6cfa6a96584f",
+      "sha256": "3e29659722f4970513970160243267b2495f1466a5a1bddf30dc5f8aee596deb"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "491a5d7c50385e61d98bba7be2ce6cfa6a96584f",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "491a5d7c50385e61d98bba7be2ce6cfa6a96584f",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "491a5d7c50385e61d98bba7be2ce6cfa6a96584f",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-dec16-edition-route-correction.json",
+      "commit": "491a5d7c50385e61d98bba7be2ce6cfa6a96584f",
+      "sha256": "21b532eabf97ee6ec5a4aaa223df9684c6f2c6e0d511db1e4cc710107544dd0f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T145958Z.csv",
+      "commit": "44c006fd1b351934f2d1933b9f0228c41c2446c8",
+      "sha256": "1db110d9c7196510ec5dbfff6d9181065dc0d77015752d6bfb145d40685e2c2f"
+    }
+  ],
+  "objective": "Check one additional source for the exact original forecast and feature objects needed to extend the matched A3 comparisons. The A3 tests retain Day-0 as comparator, Week 8 Structural for Week 8+ regular-season comparisons, and V15 only for totals.",
+  "additional_checks": {
+    "source": "Saved-file index, metadata only",
+    "method": "Search exact December 15 and 16 run suffixes, selected refresh16 route, original member SHA-256 values, and date/model and date/feature title queries. Review result counts and candidate titles only. Apply original-byte SHA-256 eligibility before any object can be used.",
+    "operational_or_unrelated_files_opened": 0,
+    "admissible_original_objects_located": 0,
+    "scope_limit": "Search covers indexed titles and extracted text. It does not inspect ZIP members or unindexed, unavailable or original external files. Broad title fallback produced nine metadata results with no identifiable original research object. Previously inspected archives and connected-drive search were not repeated.",
+    "digests_required": {
+      "dec15_week8": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+      "dec16_week8": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+      "dec21_original_features": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31"
+    }
+  },
+  "verified_population": {
+    "retrospective_week8_vs_v15": "December 14–18, 35 physical games on matched totals, Week 8 minus V15 ordered loss −0.00490, date-resampled 95% interval −0.02023 to +0.00542. Carryover only.",
+    "dec21_native_frozen": 5,
+    "dec21_native_actual_starts_verified": 5,
+    "dec29_native_frozen": 11,
+    "dec29_exact_65": 6,
+    "dec29_native_actual_starts_pending": 11,
+    "overall_native_frozen": 16,
+    "overall_exact_65": 10,
+    "new_unique_games": 0,
+    "new_native_grades": 0,
+    "dec26_28_external_graded": 25,
+    "dec29_external_frozen_per_publisher": 11,
+    "dec29_external_displayed_goals_sensitivity": 8
+  },
+  "chronology": {
+    "dec29_release_ids": [
+      "NHL-OU-DAY0-V1-2026-10-25",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    ],
+    "dec29_run": "NHL_V11_RESEARCH_2026-12-29_6796531045f2",
+    "feature_as_of_utc": "2026-12-29T13:13:14+00:00",
+    "first_remote_native_receipt_utc": "2026-12-29T13:27:28Z",
+    "freshest_verified_official_watch_projection_utc": "2026-12-29T15:00:05.655357+00:00",
+    "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00",
+    "ordered_outcomes_sealed_until": "2027-01-17",
+    "exact_65_outcomes_sealed_until": "2027-02-14",
+    "quote_cutoff": "No new original timed quotes or synchronized forecast receipts to admit. Relevant native candidate cutoff remains the first eligible receipt before both scheduled and actual start."
+  },
+  "remaining": {
+    "a3_replay": "Three original objects still absent. Need exact bytes and source provenance.",
+    "a3_external": "Verify Dec 29 actual starts and official settlements before grading matched publisher forecasts.",
+    "a3_prospective": "Verify actual Dec 29 starts, preserve both endpoint seals, and fill the remaining two ordered blocks with eligible pairs.",
+    "a4": "Original approval, exposure, market timing, independent validation.",
+    "a5": "Original dated v0.1 rules and dispatch, plus forecasts matched to eligible original pregame quotes."
+  },
+  "comparison_limit": "No new scoring, calibration, uncertainty interval, price-dependent analysis, return or cash result. Archive recovery adds no descriptive, retrospective, out-of-sample or prospective observations.",
+  "delivery": {
+    "previous_night_06_ct": "Unresolved",
+    "current_night_verified_scheduled_receipts": 9,
+    "this_supplement_counts_additional_scheduled_slots": 0,
+    "prior_receipt_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52549787163
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52549787217
+      ]
+    ]
+  },
+  "next": "Resume the 11-game actual-puck-drop check after the first starts at 18:00 CT, then separately verify official finals for the frozen outside publisher panel. For archival work, proceed on a new original object or an authorized path to its archive."
+}

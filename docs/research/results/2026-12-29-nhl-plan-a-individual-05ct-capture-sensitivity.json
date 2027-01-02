@@ -1,0 +1,2065 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|05-CT",
+  "slot_ct": "2026-12-29T05:00:00-06:00",
+  "scope": "Individual NHL Plan A A3.12 historical sensitivity. A3.11 and A4–A5 status.",
+  "pr99_initial_head": "7eb5792c5978aca5d52a212a1eaf8a6f7a083070",
+  "pr99_eligibility_freeze_head": "0ee07f2167909c1b91d1995a3ce07682932f8bbc",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "initial_commits_ahead": 104,
+  "reference_heads": {
+    "PR80": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "evidence": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-capture-sensitivity-freeze.json",
+      "commit": "0ee07f2167909c1b91d1995a3ce07682932f8bbc",
+      "sha256": "80786f4df2041a3cfc6656ad30851b8f024b1b84e058e5fe18c0fbbe1635db73"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+      "commit": "7eb5792c5978aca5d52a212a1eaf8a6f7a083070",
+      "sha256": "7d3440338924e9a79834bd18cc570498ea2dfd21a4942257c0b44bde25e95f38"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-capture-sensitivity-protocol.md",
+      "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+      "sha256": "6f245df79e517ddd8f356388fa625d3ddc22f1562546ddc3c0c25e1b3c54b686"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-anchor-market-results.md",
+      "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+      "sha256": "edca45f8d51e2f8afa962ca4414aef38273b6a7e744a3d59aebb08a5fac8dde1"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-champion-registry-lineage.md",
+      "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+      "sha256": "b24dac36e363da0fa949e6b7b5eebe8c1157e50771208bc8708d29cac9a399db"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+      "sha256": "d8ce1ede92a608dd2d8d4ba295ae455a744feedea7e685bb53aeca1282cd5cf8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/anchor_market_pairs.csv",
+      "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+      "sha256": "79b2cf2195be4d63db9059fd9b5711ac36a136b6863b4018a50c34f2ac8cb419"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_24h_reports.csv",
+      "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+      "sha256": "0d8ba62f905819f8004812e0103165b9b63f570c003a89eabf16a973c6b6cbd8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_blocks_receipts.csv",
+      "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+      "sha256": "950094f7bea951f62347f3d0ac6e14dfb4d32624f488cb65bd3a1aa6285ad550"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T104249Z.csv",
+      "commit": "c8d1cc2c242be4aaadf25fad2247b6385c2c4675",
+      "sha256": "45b4fb9a1ac16bb34dc86130f1d70fb32b4b2248243f5a97b99c49713cbe80f0"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_pairs.csv",
+      "commit": "c4dc24cceffe8a29d92f15ec3397ed9350e0df0d",
+      "sha256": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_24h_boards.csv",
+      "commit": "c4dc24cceffe8a29d92f15ec3397ed9350e0df0d",
+      "sha256": "ebc490c9f1ace248e5dedb006e215edcba49a9b60f42f3ac75e02cce79e77ad6"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "7eb5792c5978aca5d52a212a1eaf8a6f7a083070",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "7eb5792c5978aca5d52a212a1eaf8a6f7a083070",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "7eb5792c5978aca5d52a212a1eaf8a6f7a083070",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    }
+  ],
+  "research_objective": "Measure how a stricter earlier eligible market snapshot changes the no-vig benchmark for the same previously inspected individual NHL forecast. Test whether the existing model-versus-market comparison changes only through the price baseline.",
+  "population": {
+    "source_physical_games": 218,
+    "source_receipts": 39,
+    "selected_game_markets": 654,
+    "earlier_receipt_pairs": 138,
+    "source_pairs": 792,
+    "baseline_population": 326,
+    "paired_earlier_contracts": 45,
+    "unique_games_in_sensitivity": 25,
+    "additional_physical_games": 0,
+    "performance_seasons": [
+      "2023–24 forward validation",
+      "2024–25 inspected historical test"
+    ],
+    "rows_by_season_market": {
+      "contracts": 45,
+      "physical_games": 25,
+      "groupsOnlyDescriptive": true
+    },
+    "exclusions": {
+      "no_earlier": 277,
+      "original_feature_clock": 4
+    },
+    "inclusion": "Compare selected against earliest strictly earlier eligible quote with identical official game ID, bookmaker event, market, both selection IDs, full-game side and contract line. No alternate event replacements, changed contracts or selection on modeled edge. 2022–23 is inventory only. Original market- and feature-specific chronology including additional calibration inputs must pass at both quotes."
+  },
+  "model_and_cutoff": {
+    "models": [
+      "Original archived Anchor_probability",
+      "NHL-ANCHOR-PRIOR-v1",
+      "NHL-ANCHOR-UPDATE-v1"
+    ],
+    "targets": "Home ML, home −1.5 and Over 6.5, exactly as originally scored. No push fields in these fixed contracts. Historical releases are distinct from ongoing Week 8 Structural, Day-0 and native V15.",
+    "baseline": "Same-capture two-sided original normalized implied probability. Hold forecasts, results, cohort and weights fixed when replacing the selected quote benchmark with earlier quote benchmark.",
+    "chronology": "All original record cutoffs, book times, raw response hash and receipt request/retrieval identities retained. Use both team results, original league strength screen where applicable, and require at least 24 hours after the most recent scheduled calibration input; all qualifying cases exceed 24 hours under the verified clock. No historical model pre-quote issuance established."
+  },
+  "methods": [
+    "Review all 792 receipt pairs and count changes separately by season and market. A changed bookmaker event, line or market/side identity is not the same contract.",
+    "Freeze 45 eligible records with their response and price identities before using historical observed event outcomes. Read back the freeze before the join.",
+    "For each market and season report selected-minus-earlier movement in fair probability, earlier and selected binary log loss, counts of signed forecast-minus-market gaps reversing and equal gaps, and model-minus-market score deltas. Earlier-market minus selected-market loss is opposite the change in model-minus-market loss by construction.",
+    "Weight physical games equally within each market. Use fixed linked acquisition groups for leave-one-group-out only when at least two groups remain after removal. No significance tests or pooled seasons."
+  ],
+  "results": {
+    "2023-24|ML": {
+      "n": 2,
+      "dates": 1,
+      "groups": 1,
+      "median_hours": 11.66388888888889,
+      "mean_selected_minus_earlier_fair_p": -0.02488240861970667,
+      "mean_abs_fair_change": 0.02488240861970667,
+      "fair_probability_equal": 0,
+      "benchmark_delta": 0.04671291701364333,
+      "loo_range": null,
+      "previous_market_log": 0.7872939920131845,
+      "selected_market_log": 0.7405810749995412,
+      "models": {
+        "anchor": {
+          "selected_comparison": -0.025482902968414073,
+          "earlier_comparison": -0.0721958199820574,
+          "change_previous_minus_selected": -0.04671291701364333,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "prior": {
+          "selected_comparison": -0.06807269511195768,
+          "earlier_comparison": -0.11478561212560101,
+          "change_previous_minus_selected": -0.04671291701364333,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "update": {
+          "selected_comparison": -0.03894188093087239,
+          "earlier_comparison": -0.08565479794451572,
+          "change_previous_minus_selected": -0.04671291701364333,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        }
+      }
+    },
+    "2023-24|PL": {
+      "n": 1,
+      "dates": 1,
+      "groups": 1,
+      "median_hours": 11.66388888888889,
+      "mean_selected_minus_earlier_fair_p": -0.022840119165839112,
+      "mean_abs_fair_change": 0.022840119165839112,
+      "fair_probability_equal": 0,
+      "benchmark_delta": 0.037906213605091055,
+      "loo_range": null,
+      "previous_market_log": 0.5256094199502277,
+      "selected_market_log": 0.48770320634513664,
+      "models": {
+        "anchor": {
+          "selected_comparison": 0.05275474641709077,
+          "earlier_comparison": 0.014848532811999715,
+          "change_previous_minus_selected": -0.037906213605091055,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "prior": {
+          "selected_comparison": -0.05347075879683755,
+          "earlier_comparison": -0.0913769724019286,
+          "change_previous_minus_selected": -0.037906213605091055,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "update": {
+          "selected_comparison": -0.042631031426689725,
+          "earlier_comparison": -0.08053724503178078,
+          "change_previous_minus_selected": -0.037906213605091055,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        }
+      }
+    },
+    "2023-24|OU": {
+      "n": 2,
+      "dates": 1,
+      "groups": 1,
+      "median_hours": 24.155833333333334,
+      "mean_selected_minus_earlier_fair_p": -0.0000010160178028073563,
+      "mean_abs_fair_change": 0.010903878230630909,
+      "fair_probability_equal": 0,
+      "benchmark_delta": -0.0008114033959694678,
+      "loo_range": null,
+      "previous_market_log": 0.6978477013254337,
+      "selected_market_log": 0.6986591047214032,
+      "models": {
+        "anchor": {
+          "selected_comparison": 0.025362851653274565,
+          "earlier_comparison": 0.026174255049244033,
+          "change_previous_minus_selected": 0.0008114033959694678,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "prior": {
+          "selected_comparison": 0.020855711611023953,
+          "earlier_comparison": 0.02166711500699342,
+          "change_previous_minus_selected": 0.0008114033959694678,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "update": {
+          "selected_comparison": 0.02531989731508122,
+          "earlier_comparison": 0.026131300711050687,
+          "change_previous_minus_selected": 0.0008114033959694678,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        }
+      }
+    },
+    "2024-25|ML": {
+      "n": 21,
+      "dates": 7,
+      "groups": 3,
+      "median_hours": 4.515,
+      "mean_selected_minus_earlier_fair_p": -0.004040227417372356,
+      "mean_abs_fair_change": 0.0110921269500996,
+      "fair_probability_equal": 6,
+      "benchmark_delta": -0.00432814460750964,
+      "loo_range": [
+        -0.005346531573982496,
+        0.0018384583383153296
+      ],
+      "previous_market_log": 0.7322465344165189,
+      "selected_market_log": 0.7365746790240284,
+      "models": {
+        "anchor": {
+          "selected_comparison": -0.0021095006357677846,
+          "earlier_comparison": 0.002218643971741855,
+          "change_previous_minus_selected": 0.00432814460750964,
+          "gap_sign_reversals": 2,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "prior": {
+          "selected_comparison": 0.00774667688269345,
+          "earlier_comparison": 0.01207482149020309,
+          "change_previous_minus_selected": 0.00432814460750964,
+          "gap_sign_reversals": 2,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "update": {
+          "selected_comparison": 0.008958959000170661,
+          "earlier_comparison": 0.013287103607680302,
+          "change_previous_minus_selected": 0.004328144607509641,
+          "gap_sign_reversals": 2,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        }
+      }
+    },
+    "2024-25|OU": {
+      "n": 9,
+      "dates": 5,
+      "groups": 2,
+      "median_hours": 4.515,
+      "mean_selected_minus_earlier_fair_p": -0.005095875708856871,
+      "mean_abs_fair_change": 0.008921472018226092,
+      "fair_probability_equal": 2,
+      "benchmark_delta": 0.0001688827123434248,
+      "loo_range": null,
+      "previous_market_log": 0.6839485197970383,
+      "selected_market_log": 0.6837796370846949,
+      "models": {
+        "anchor": {
+          "selected_comparison": -0.02211241929059329,
+          "earlier_comparison": -0.022281302002936716,
+          "change_previous_minus_selected": -0.00016888271234342597,
+          "gap_sign_reversals": 2,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "prior": {
+          "selected_comparison": -0.05222981253336816,
+          "earlier_comparison": -0.052398695245711585,
+          "change_previous_minus_selected": -0.0001688827123434225,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "update": {
+          "selected_comparison": -0.05495542849355158,
+          "earlier_comparison": -0.055124311205895005,
+          "change_previous_minus_selected": -0.0001688827123434225,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        }
+      }
+    },
+    "2024-25|PL": {
+      "n": 10,
+      "dates": 5,
+      "groups": 2,
+      "median_hours": 26.255555555555556,
+      "mean_selected_minus_earlier_fair_p": 0.0003239503774067509,
+      "mean_abs_fair_change": 0.005736306785677686,
+      "fair_probability_equal": 4,
+      "benchmark_delta": 0.0027373551074139023,
+      "loo_range": null,
+      "previous_market_log": 0.606375844690705,
+      "selected_market_log": 0.6036384895832911,
+      "models": {
+        "anchor": {
+          "selected_comparison": -0.028612408033324654,
+          "earlier_comparison": -0.031349763140738555,
+          "change_previous_minus_selected": -0.002737355107413901,
+          "gap_sign_reversals": 0,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "prior": {
+          "selected_comparison": -0.052832638081478624,
+          "earlier_comparison": -0.05556999318889253,
+          "change_previous_minus_selected": -0.002737355107413908,
+          "gap_sign_reversals": 1,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        },
+        "update": {
+          "selected_comparison": -0.04666403820041878,
+          "earlier_comparison": -0.049401393307832685,
+          "change_previous_minus_selected": -0.002737355107413908,
+          "gap_sign_reversals": 1,
+          "earlier_gap_equal": 0,
+          "selected_gap_equal": 0
+        }
+      }
+    }
+  },
+  "case_rows": [
+    {
+      "game_id": "2023020358",
+      "date": "2023-12-02",
+      "season": "2023-24",
+      "market": "ML",
+      "block": "2023-11-27",
+      "y": 0,
+      "quote_hours": 11.66388888888889,
+      "pEarlier": 0.447405997144217,
+      "pSelected": 0.40504535583927553,
+      "marketLogLossPrevious": 0.5931317191471089,
+      "marketLogLossSelected": 0.5192701046433352,
+      "marketLossPreviousMinusSelected": 0.07386161450377371,
+      "models": {
+        "anchor": {
+          "p": 0.3929215961,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.09403438911057888,
+          "selectedModelMinusMarket": -0.020172774606805166
+        },
+        "prior": {
+          "p": 0.3723515876635487,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.1273565968895466,
+          "selectedModelMinusMarket": -0.05349498238577288
+        },
+        "update": {
+          "p": 0.3864702323054918,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.1046052242382704,
+          "selectedModelMinusMarket": -0.03074360973449669
+        }
+      }
+    },
+    {
+      "game_id": "2023020359",
+      "date": "2023-12-02",
+      "season": "2023-24",
+      "market": "ML",
+      "block": "2023-11-27",
+      "y": 0,
+      "quote_hours": 11.66388888888889,
+      "pEarlier": 0.6252350557512515,
+      "pSelected": 0.6178308798167796,
+      "marketLogLossPrevious": 0.98145626487926,
+      "marketLogLossSelected": 0.961892045355747,
+      "marketLossPreviousMinusSelected": 0.01956421952351295,
+      "models": {
+        "anchor": {
+          "p": 0.6058796715,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.05035725085353593,
+          "selectedModelMinusMarket": -0.03079303133002298
+        },
+        "prior": {
+          "p": 0.5849024132160459,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.10221462736165543,
+          "selectedModelMinusMarket": -0.08265040783814248
+        },
+        "update": {
+          "p": 0.5993839906938347,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.06670437165076104,
+          "selectedModelMinusMarket": -0.04714015212724809
+        }
+      }
+    },
+    {
+      "game_id": "2023020359",
+      "date": "2023-12-02",
+      "season": "2023-24",
+      "market": "PL",
+      "block": "2023-11-27",
+      "y": 0,
+      "quote_hours": 11.66388888888889,
+      "pEarlier": 0.4088050314465409,
+      "pSelected": 0.3859649122807018,
+      "marketLogLossPrevious": 0.5256094199502277,
+      "marketLogLossSelected": 0.48770320634513664,
+      "marketLossPreviousMinusSelected": 0.037906213605091055,
+      "models": {
+        "anchor": {
+          "p": 0.4175185577,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.014848532811999715,
+          "selectedModelMinusMarket": 0.05275474641709077
+        },
+        "prior": {
+          "p": 0.35223833262735305,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.0913769724019286,
+          "selectedModelMinusMarket": -0.05347075879683755
+        },
+        "update": {
+          "p": 0.3592219737384859,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.08053724503178078,
+          "selectedModelMinusMarket": -0.042631031426689725
+        }
+      }
+    },
+    {
+      "game_id": "2023020689",
+      "date": "2024-01-17",
+      "season": "2023-24",
+      "market": "OU",
+      "block": "2024-01-15",
+      "y": 0,
+      "quote_hours": 24.155833333333334,
+      "pEarlier": 0.5151837230488916,
+      "pSelected": 0.5260865852617197,
+      "marketLogLossPrevious": 0.7239852702215276,
+      "marketLogLossSelected": 0.746730643301657,
+      "marketLossPreviousMinusSelected": -0.02274537308012936,
+      "models": {
+        "anchor": {
+          "p": 0.5322438383,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.035822870630641046,
+          "selectedModelMinusMarket": 0.013077497550511685
+        },
+        "prior": {
+          "p": 0.5300592985286398,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.031163489098453234,
+          "selectedModelMinusMarket": 0.008418116018323873
+        },
+        "update": {
+          "p": 0.5322230685247487,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.035778468619838355,
+          "selectedModelMinusMarket": 0.013033095539708994
+        }
+      }
+    },
+    {
+      "game_id": "2023020690",
+      "date": "2024-01-17",
+      "season": "2023-24",
+      "market": "OU",
+      "block": "2024-01-15",
+      "y": 0,
+      "quote_hours": 24.155833333333334,
+      "pEarlier": 0.4891657638136511,
+      "pSelected": 0.4782608695652174,
+      "marketLogLossPrevious": 0.6717101324293399,
+      "marketLogLossSelected": 0.6505875661411494,
+      "marketLossPreviousMinusSelected": 0.021122566288190425,
+      "models": {
+        "anchor": {
+          "p": 0.4975382553,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.01652563946784702,
+          "selectedModelMinusMarket": 0.037648205756037445
+        },
+        "prior": {
+          "p": 0.4953453138223661,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.012170740915533607,
+          "selectedModelMinusMarket": 0.03329330720372403
+        },
+        "update": {
+          "p": 0.4975173993555667,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.01648413280226302,
+          "selectedModelMinusMarket": 0.037606699090453444
+        }
+      }
+    },
+    {
+      "game_id": "2024020001",
+      "date": "2024-10-04",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 789.8647222222222,
+      "pEarlier": 0.40504535583927553,
+      "pSelected": 0.4138602613000082,
+      "marketLogLossPrevious": 0.5192701046433352,
+      "marketLogLossSelected": 0.5341970558872765,
+      "marketLossPreviousMinusSelected": -0.014926951243941278,
+      "models": {
+        "anchor": {
+          "p": 0.5666255266,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.31688298544828386,
+          "selectedModelMinusMarket": 0.3019560342043426
+        },
+        "prior": {
+          "p": 0.5796399484907562,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.3473735648053877,
+          "selectedModelMinusMarket": 0.33244661356144645
+        },
+        "update": {
+          "p": 0.5796399484907562,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.3473735648053877,
+          "selectedModelMinusMarket": 0.33244661356144645
+        }
+      }
+    },
+    {
+      "game_id": "2024020001",
+      "date": "2024-10-04",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 789.8647222222222,
+      "pEarlier": 0.5,
+      "pSelected": 0.4891657638136511,
+      "marketLogLossPrevious": 0.6931471805599453,
+      "marketLogLossSelected": 0.6717101324293399,
+      "marketLossPreviousMinusSelected": 0.02143704813060543,
+      "models": {
+        "anchor": {
+          "p": 0.4690766603,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.06000954271759229,
+          "selectedModelMinusMarket": -0.03857249458698686
+        },
+        "prior": {
+          "p": 0.4373699857013772,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.11801414547933586,
+          "selectedModelMinusMarket": -0.09657709734873043
+        },
+        "update": {
+          "p": 0.4373699857013772,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.11801414547933586,
+          "selectedModelMinusMarket": -0.09657709734873043
+        }
+      }
+    },
+    {
+      "game_id": "2024020003",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 121.80027777777778,
+      "pEarlier": 0.5427435387673957,
+      "pSelected": 0.562043795620438,
+      "marketLogLossPrevious": 0.7825108611765439,
+      "marketLogLossSelected": 0.8256363636060244,
+      "marketLossPreviousMinusSelected": -0.043125502429480544,
+      "models": {
+        "anchor": {
+          "p": 0.5165612345,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.05568024067006594,
+          "selectedModelMinusMarket": -0.09880574309954648
+        },
+        "prior": {
+          "p": 0.529831590267325,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.02784653129789927,
+          "selectedModelMinusMarket": -0.07097203372737981
+        },
+        "update": {
+          "p": 0.529831590267325,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.02784653129789927,
+          "selectedModelMinusMarket": -0.07097203372737981
+        }
+      }
+    },
+    {
+      "game_id": "2024020003",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 121.80027777777778,
+      "pEarlier": 0.33099297893681046,
+      "pSelected": 0.3418803418803419,
+      "marketLogLossPrevious": 0.40196072404621463,
+      "marketLogLossSelected": 0.4183685129440723,
+      "marketLossPreviousMinusSelected": -0.016407788897857656,
+      "models": {
+        "anchor": {
+          "p": 0.3442060713,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.01994794842123271,
+          "selectedModelMinusMarket": 0.0035401595233750527
+        },
+        "prior": {
+          "p": 0.3167589551984914,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.02105316301945037,
+          "selectedModelMinusMarket": -0.03746095191730803
+        },
+        "update": {
+          "p": 0.3167589551984914,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.02105316301945037,
+          "selectedModelMinusMarket": -0.03746095191730803
+        }
+      }
+    },
+    {
+      "game_id": "2024020004",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 121.80027777777778,
+      "pEarlier": 0.5711159737417943,
+      "pSelected": 0.5861397386999919,
+      "marketLogLossPrevious": 0.5601629835715112,
+      "marketLogLossSelected": 0.5341970558872763,
+      "marketLossPreviousMinusSelected": 0.02596592768423489,
+      "models": {
+        "anchor": {
+          "p": 0.5700306682,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.001902132169756654,
+          "selectedModelMinusMarket": 0.027868059853991545
+        },
+        "prior": {
+          "p": 0.5830180841833777,
+          "olderGapSign": 1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.020625909641247775,
+          "selectedModelMinusMarket": 0.005340018042987116
+        },
+        "update": {
+          "p": 0.5830180841833777,
+          "olderGapSign": 1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.020625909641247775,
+          "selectedModelMinusMarket": 0.005340018042987116
+        }
+      }
+    },
+    {
+      "game_id": "2024020004",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 121.80027777777778,
+      "pEarlier": 0.35274388480888225,
+      "pSelected": 0.35962541031087086,
+      "marketLogLossPrevious": 1.0420130241645196,
+      "marketLogLossSelected": 1.0226923161701769,
+      "marketLossPreviousMinusSelected": 0.019320707994342712,
+      "models": {
+        "anchor": {
+          "p": 0.3939837302,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.11056735971906995,
+          "selectedModelMinusMarket": -0.09124665172472723
+        },
+        "prior": {
+          "p": 0.36477518065932907,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.0335389655947107,
+          "selectedModelMinusMarket": -0.01421825760036799
+        },
+        "update": {
+          "p": 0.36477518065932907,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.0335389655947107,
+          "selectedModelMinusMarket": -0.01421825760036799
+        }
+      }
+    },
+    {
+      "game_id": "2024020005",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 911.665,
+      "pEarlier": 0.6140350877192983,
+      "pSelected": 0.6067006554989074,
+      "marketLogLossPrevious": 0.4877032063451364,
+      "marketLogLossSelected": 0.4997197636011285,
+      "marketLossPreviousMinusSelected": -0.0120165572559921,
+      "models": {
+        "anchor": {
+          "p": 0.6710310671,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.08876336296482051,
+          "selectedModelMinusMarket": -0.10077992022081261
+        },
+        "prior": {
+          "p": 0.682666068727113,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.10595374896588644,
+          "selectedModelMinusMarket": -0.11797030622187854
+        },
+        "update": {
+          "p": 0.682666068727113,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.10595374896588644,
+          "selectedModelMinusMarket": -0.11797030622187854
+        }
+      }
+    },
+    {
+      "game_id": "2024020005",
+      "date": "2024-10-08",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 911.665,
+      "pEarlier": 0.3859649122807018,
+      "pSelected": 0.3859649122807018,
+      "marketLogLossPrevious": 0.9520088144762342,
+      "marketLogLossSelected": 0.9520088144762342,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.4967216695,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.2522833835935643,
+          "selectedModelMinusMarket": -0.2522833835935643
+        },
+        "prior": {
+          "p": 0.4657502069742791,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.187902989364916,
+          "selectedModelMinusMarket": -0.187902989364916
+        },
+        "update": {
+          "p": 0.4657502069742791,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.187902989364916,
+          "selectedModelMinusMarket": -0.187902989364916
+        }
+      }
+    },
+    {
+      "game_id": "2024020006",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.3859649122807018,
+      "pSelected": 0.35714285714285715,
+      "marketLogLossPrevious": 0.9520088144762342,
+      "marketLogLossSelected": 1.0296194171811581,
+      "marketLossPreviousMinusSelected": -0.07761060270492393,
+      "models": {
+        "anchor": {
+          "p": 0.3873066912,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.0034703983953879858,
+          "selectedModelMinusMarket": -0.08108100110031191
+        },
+        "prior": {
+          "p": 0.40000397086110834,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.0357280097055761,
+          "selectedModelMinusMarket": -0.11333861241050003
+        },
+        "update": {
+          "p": 0.40000397086110834,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.0357280097055761,
+          "selectedModelMinusMarket": -0.11333861241050003
+        }
+      }
+    },
+    {
+      "game_id": "2024020006",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.5,
+      "pSelected": 0.5108342361863488,
+      "marketLogLossPrevious": 0.6931471805599453,
+      "marketLogLossSelected": 0.715053861645812,
+      "marketLossPreviousMinusSelected": -0.021906681085866686,
+      "models": {
+        "anchor": {
+          "p": 0.4871501283,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.025375056160581888,
+          "selectedModelMinusMarket": -0.047281737246448574
+        },
+        "prior": {
+          "p": 0.45526937395452244,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.08568330991553152,
+          "selectedModelMinusMarket": -0.10758999100139821
+        },
+        "update": {
+          "p": 0.45526937395452244,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.08568330991553152,
+          "selectedModelMinusMarket": -0.10758999100139821
+        }
+      }
+    },
+    {
+      "game_id": "2024020007",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.48481627695110846,
+      "pSelected": 0.43795620437956206,
+      "marketLogLossPrevious": 0.6632316981520794,
+      "marketLogLossSelected": 0.5761755039744411,
+      "marketLossPreviousMinusSelected": 0.08705619417763832,
+      "models": {
+        "anchor": {
+          "p": 0.4561718608,
+          "olderGapSign": -1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.05410969552422784,
+          "selectedModelMinusMarket": 0.03294649865341048
+        },
+        "prior": {
+          "p": 0.4693971559954348,
+          "olderGapSign": -1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.02949022083766617,
+          "selectedModelMinusMarket": 0.057565973339972154
+        },
+        "update": {
+          "p": 0.4693971559954348,
+          "olderGapSign": -1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.02949022083766617,
+          "selectedModelMinusMarket": 0.057565973339972154
+        }
+      }
+    },
+    {
+      "game_id": "2024020008",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.5990922844175491,
+      "pSelected": 0.6067006554989074,
+      "marketLogLossPrevious": 0.914024013865464,
+      "marketLogLossSelected": 0.9331842662096507,
+      "marketLossPreviousMinusSelected": -0.019160252344186723,
+      "models": {
+        "anchor": {
+          "p": 0.5277406459,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.16379704858598432,
+          "selectedModelMinusMarket": -0.18295730093017104
+        },
+        "prior": {
+          "p": 0.5409768199881101,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.13536944478396218,
+          "selectedModelMinusMarket": -0.1545296971281489
+        },
+        "update": {
+          "p": 0.5409768199881101,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.13536944478396218,
+          "selectedModelMinusMarket": -0.1545296971281489
+        }
+      }
+    },
+    {
+      "game_id": "2024020008",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.39329934450109244,
+      "pSelected": 0.39033350553929164,
+      "marketLogLossPrevious": 0.4997197636011282,
+      "marketLogLossSelected": 0.49484320171861984,
+      "marketLossPreviousMinusSelected": 0.004876561882508346,
+      "models": {
+        "anchor": {
+          "p": 0.3544569887,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.06205632521875998,
+          "selectedModelMinusMarket": -0.05717976333625163
+        },
+        "prior": {
+          "p": 0.32659954951788916,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.10430466031234503,
+          "selectedModelMinusMarket": -0.09942809842983669
+        },
+        "update": {
+          "p": 0.32659954951788916,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.10430466031234503,
+          "selectedModelMinusMarket": -0.09942809842983669
+        }
+      }
+    },
+    {
+      "game_id": "2024020009",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.6428571428571429,
+      "pSelected": 0.6327719387109029,
+      "marketLogLossPrevious": 1.0296194171811583,
+      "marketLogLossSelected": 1.0017722035230157,
+      "marketLossPreviousMinusSelected": 0.02784721365814269,
+      "models": {
+        "anchor": {
+          "p": 0.6417634832,
+          "olderGapSign": -1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.0030575679115310006,
+          "selectedModelMinusMarket": 0.024789645746611688
+        },
+        "prior": {
+          "p": 0.6538997259305506,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.031407319280625234,
+          "selectedModelMinusMarket": 0.05925453293876792
+        },
+        "update": {
+          "p": 0.6538997259305506,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.031407319280625234,
+          "selectedModelMinusMarket": 0.05925453293876792
+        }
+      }
+    },
+    {
+      "game_id": "2024020009",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 4.515,
+      "pEarlier": 0.48481627695110846,
+      "pSelected": 0.4739134147382802,
+      "marketLogLossPrevious": 0.7239852702215275,
+      "marketLogLossSelected": 0.7467306433016572,
+      "marketLossPreviousMinusSelected": -0.022745373080129694,
+      "models": {
+        "anchor": {
+          "p": 0.4690710016,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.033015862433520615,
+          "selectedModelMinusMarket": 0.010270489353390921
+        },
+        "prior": {
+          "p": 0.4373643944040379,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.10300330665703405,
+          "selectedModelMinusMarket": 0.08025793357690436
+        },
+        "update": {
+          "p": 0.4373643944040379,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.10300330665703405,
+          "selectedModelMinusMarket": 0.08025793357690436
+        }
+      }
+    },
+    {
+      "game_id": "2024020009",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.43795620437956206,
+      "pSelected": 0.4138602613000082,
+      "marketLogLossPrevious": 0.5761755039744411,
+      "marketLogLossSelected": 0.5341970558872765,
+      "marketLossPreviousMinusSelected": 0.041978448087164555,
+      "models": {
+        "anchor": {
+          "p": 0.4655509054,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.05034328836720037,
+          "selectedModelMinusMarket": 0.09232173645436492
+        },
+        "prior": {
+          "p": 0.43484372245465663,
+          "olderGapSign": -1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.005522515318115873,
+          "selectedModelMinusMarket": 0.03645593276904868
+        },
+        "update": {
+          "p": 0.43484372245465663,
+          "olderGapSign": -1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": -0.005522515318115873,
+          "selectedModelMinusMarket": 0.03645593276904868
+        }
+      }
+    },
+    {
+      "game_id": "2024020010",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.5108342361863488,
+      "pSelected": 0.5,
+      "marketLogLossPrevious": 0.6717101324293401,
+      "marketLogLossSelected": 0.6931471805599453,
+      "marketLossPreviousMinusSelected": -0.021437048130605207,
+      "models": {
+        "anchor": {
+          "p": 0.4852182543,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.05144634797295766,
+          "selectedModelMinusMarket": 0.030009299842352455
+        },
+        "prior": {
+          "p": 0.4985137182645228,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.024414038443242525,
+          "selectedModelMinusMarket": 0.0029769903126373176
+        },
+        "update": {
+          "p": 0.4985137182645228,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.024414038443242525,
+          "selectedModelMinusMarket": 0.0029769903126373176
+        }
+      }
+    },
+    {
+      "game_id": "2024020010",
+      "date": "2024-10-09",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.4891657638136511,
+      "pSelected": 0.4782608695652174,
+      "marketLogLossPrevious": 0.7150538616458121,
+      "marketLogLossSelected": 0.7375989431307791,
+      "marketLossPreviousMinusSelected": -0.022545081484967033,
+      "models": {
+        "anchor": {
+          "p": 0.4858204722,
+          "olderGapSign": -1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.006862260445794077,
+          "selectedModelMinusMarket": -0.015682821039172956
+        },
+        "prior": {
+          "p": 0.4539497116698842,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.07471499267707271,
+          "selectedModelMinusMarket": 0.05216991119210568
+        },
+        "update": {
+          "p": 0.4539497116698842,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.07471499267707271,
+          "selectedModelMinusMarket": 0.05216991119210568
+        }
+      }
+    },
+    {
+      "game_id": "2024020012",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.4891657638136511,
+      "pSelected": 0.4891657638136511,
+      "marketLogLossPrevious": 0.6717101324293399,
+      "marketLogLossSelected": 0.6717101324293399,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.4750194472,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.027316073067029878,
+          "selectedModelMinusMarket": -0.027316073067029878
+        },
+        "prior": {
+          "p": 0.48830053541704027,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.0016923229081994284,
+          "selectedModelMinusMarket": -0.0016923229081994284
+        },
+        "update": {
+          "p": 0.48830053541704027,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.0016923229081994284,
+          "selectedModelMinusMarket": -0.0016923229081994284
+        }
+      }
+    },
+    {
+      "game_id": "2024020012",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 47.99611111111111,
+      "pEarlier": 0.4891657638136511,
+      "pSelected": 0.4739134147382802,
+      "marketLogLossPrevious": 0.6717101324293399,
+      "marketLogLossSelected": 0.6422894690275665,
+      "marketLossPreviousMinusSelected": 0.029420663401773406,
+      "models": {
+        "anchor": {
+          "p": 0.4547152866,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.06526292161015312,
+          "selectedModelMinusMarket": -0.03584225820837972
+        },
+        "prior": {
+          "p": 0.4232055631043328,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.12144079459970292,
+          "selectedModelMinusMarket": -0.09202013119792951
+        },
+        "update": {
+          "p": 0.4232055631043328,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.12144079459970292,
+          "selectedModelMinusMarket": -0.09202013119792951
+        }
+      }
+    },
+    {
+      "game_id": "2024020013",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 4.515,
+      "pEarlier": 0.4625121713729309,
+      "pSelected": 0.43428325317636923,
+      "marketLogLossPrevious": 0.771082405893917,
+      "marketLogLossSelected": 0.8340583006813378,
+      "marketLossPreviousMinusSelected": -0.06297589478742083,
+      "models": {
+        "anchor": {
+          "p": 0.3869854269,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.17828583735661274,
+          "selectedModelMinusMarket": 0.11530994256919191
+        },
+        "prior": {
+          "p": 0.39967904485317113,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.1460110359327581,
+          "selectedModelMinusMarket": 0.08303514114533728
+        },
+        "update": {
+          "p": 0.39967904485317113,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.1460110359327581,
+          "selectedModelMinusMarket": 0.08303514114533728
+        }
+      }
+    },
+    {
+      "game_id": "2024020013",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.5,
+      "pSelected": 0.48481627695110846,
+      "marketLogLossPrevious": 0.6931471805599453,
+      "marketLogLossSelected": 0.6632316981520794,
+      "marketLossPreviousMinusSelected": 0.0299154824078659,
+      "models": {
+        "anchor": {
+          "p": 0.4587570857,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.07926008944622842,
+          "selectedModelMinusMarket": -0.04934460703836252
+        },
+        "prior": {
+          "p": 0.42718670267726744,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.135951731554532,
+          "selectedModelMinusMarket": -0.1060362491466661
+        },
+        "update": {
+          "p": 0.42718670267726744,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.135951731554532,
+          "selectedModelMinusMarket": -0.1060362491466661
+        }
+      }
+    },
+    {
+      "game_id": "2024020016",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.5711159737417943,
+      "pSelected": 0.5861397386999919,
+      "marketLogLossPrevious": 0.8465687316636875,
+      "marketLogLossSelected": 0.8822268952257061,
+      "marketLossPreviousMinusSelected": -0.03565816356201856,
+      "models": {
+        "anchor": {
+          "p": 0.5354008596,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.07998842282243268,
+          "selectedModelMinusMarket": -0.11564658638445124
+        },
+        "prior": {
+          "p": 0.5486059743598098,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.05115408179837955,
+          "selectedModelMinusMarket": -0.08681224536039811
+        },
+        "update": {
+          "p": 0.5486059743598098,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.05115408179837955,
+          "selectedModelMinusMarket": -0.08681224536039811
+        }
+      }
+    },
+    {
+      "game_id": "2024020016",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.35714285714285715,
+      "pSelected": 0.35962541031087086,
+      "marketLogLossPrevious": 0.44183275227903934,
+      "marketLogLossSelected": 0.44570197745828094,
+      "marketLossPreviousMinusSelected": -0.0038692251792415977,
+      "models": {
+        "anchor": {
+          "p": 0.3616074468,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.006969145422500267,
+          "selectedModelMinusMarket": 0.0030999202432586692
+        },
+        "prior": {
+          "p": 0.33347834434479795,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.03615010399352936,
+          "selectedModelMinusMarket": -0.04001932917277096
+        },
+        "update": {
+          "p": 0.33347834434479795,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.03615010399352936,
+          "selectedModelMinusMarket": -0.04001932917277096
+        }
+      }
+    },
+    {
+      "game_id": "2024020017",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.5108342361863488,
+      "pSelected": 0.4891657638136511,
+      "marketLogLossPrevious": 0.715053861645812,
+      "marketLogLossSelected": 0.6717101324293399,
+      "marketLossPreviousMinusSelected": 0.043343729216472116,
+      "models": {
+        "anchor": {
+          "p": 0.463703682,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.09198542306866564,
+          "selectedModelMinusMarket": -0.048641693852193524
+        },
+        "prior": {
+          "p": 0.476955828261935,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.06696450155237033,
+          "selectedModelMinusMarket": -0.02362077233589821
+        },
+        "update": {
+          "p": 0.476955828261935,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.06696450155237033,
+          "selectedModelMinusMarket": -0.02362077233589821
+        }
+      }
+    },
+    {
+      "game_id": "2024020018",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 1,
+      "quote_hours": 4.515,
+      "pEarlier": 0.6690070210631895,
+      "pSelected": 0.6742037442256261,
+      "marketLogLossPrevious": 0.40196072404621463,
+      "marketLogLossSelected": 0.394222922614646,
+      "marketLossPreviousMinusSelected": 0.007737801431568658,
+      "models": {
+        "anchor": {
+          "p": 0.608753891,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.09438048877310262,
+          "selectedModelMinusMarket": 0.10211829020467128
+        },
+        "prior": {
+          "p": 0.6213486137073836,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.07390225578420512,
+          "selectedModelMinusMarket": 0.08164005721577378
+        },
+        "update": {
+          "p": 0.6213486137073836,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.07390225578420512,
+          "selectedModelMinusMarket": 0.08164005721577378
+        }
+      }
+    },
+    {
+      "game_id": "2024020018",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.4675324675324675,
+      "pSelected": 0.4739134147382802,
+      "marketLogLossPrevious": 0.630233355149376,
+      "marketLogLossSelected": 0.6422894690275665,
+      "marketLossPreviousMinusSelected": -0.0120561138781905,
+      "models": {
+        "anchor": {
+          "p": 0.469872947,
+          "olderGapSign": 1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.004405223373965428,
+          "selectedModelMinusMarket": -0.007650890504225072
+        },
+        "prior": {
+          "p": 0.4381568679047553,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.05370076271278268,
+          "selectedModelMinusMarket": -0.06575687659097318
+        },
+        "update": {
+          "p": 0.4381568679047553,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.05370076271278268,
+          "selectedModelMinusMarket": -0.06575687659097318
+        }
+      }
+    },
+    {
+      "game_id": "2024020018",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.45246232717104246,
+      "pSelected": 0.4625121713729309,
+      "marketLogLossPrevious": 0.6023240108386856,
+      "marketLogLossSelected": 0.6208491636514629,
+      "marketLossPreviousMinusSelected": -0.018525152812777335,
+      "models": {
+        "anchor": {
+          "p": 0.4318670187,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.03692424518246196,
+          "selectedModelMinusMarket": -0.05544939799523929
+        },
+        "prior": {
+          "p": 0.4017116363316747,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.08864158307179981,
+          "selectedModelMinusMarket": -0.10716673588457715
+        },
+        "update": {
+          "p": 0.4017116363316747,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.08864158307179981,
+          "selectedModelMinusMarket": -0.10716673588457715
+        }
+      }
+    },
+    {
+      "game_id": "2024020019",
+      "date": "2024-10-10",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.3978305569627798,
+      "pSelected": 0.40090771558245086,
+      "marketLogLossPrevious": 0.5072164064384392,
+      "marketLogLossSelected": 0.5123396285972058,
+      "marketLossPreviousMinusSelected": -0.005123222158766594,
+      "models": {
+        "anchor": {
+          "p": 0.3202141911,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.1212388890958927,
+          "selectedModelMinusMarket": -0.1263621112546593
+        },
+        "prior": {
+          "p": 0.33190345357622036,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.10389382112393103,
+          "selectedModelMinusMarket": -0.10901704328269762
+        },
+        "update": {
+          "p": 0.33190345357622036,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.10389382112393103,
+          "selectedModelMinusMarket": -0.10901704328269762
+        }
+      }
+    },
+    {
+      "game_id": "2024020020",
+      "date": "2024-10-11",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.552594002855783,
+      "pSelected": 0.552594002855783,
+      "marketLogLossPrevious": 0.8042888255809508,
+      "marketLogLossSelected": 0.8042888255809508,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.5917813142,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.09166342798298321,
+          "selectedModelMinusMarket": 0.09166342798298321
+        },
+        "prior": {
+          "p": 0.6045674973297607,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.12348634404448677,
+          "selectedModelMinusMarket": 0.12348634404448677
+        },
+        "update": {
+          "p": 0.5986937545628519,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.1087416132363399,
+          "selectedModelMinusMarket": 0.1087416132363399
+        }
+      }
+    },
+    {
+      "game_id": "2024020020",
+      "date": "2024-10-11",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.4782608695652174,
+      "pSelected": 0.4782608695652174,
+      "marketLogLossPrevious": 0.6505875661411494,
+      "marketLogLossSelected": 0.6505875661411494,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.4814615973,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.006153622918903645,
+          "selectedModelMinusMarket": 0.006153622918903645
+        },
+        "prior": {
+          "p": 0.4496267365067456,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.05342899609618823,
+          "selectedModelMinusMarket": -0.05342899609618823
+        },
+        "update": {
+          "p": 0.4452824663671866,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.061291322937899184,
+          "selectedModelMinusMarket": -0.061291322937899184
+        }
+      }
+    },
+    {
+      "game_id": "2024020020",
+      "date": "2024-10-11",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2024-09-30",
+      "y": 0,
+      "quote_hours": 4.515,
+      "pEarlier": 0.3418803418803419,
+      "pSelected": 0.3418803418803419,
+      "marketLogLossPrevious": 0.4183685129440723,
+      "marketLogLossSelected": 0.4183685129440723,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.4150305463,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.11782713606694162,
+          "selectedModelMinusMarket": 0.11782713606694162
+        },
+        "prior": {
+          "p": 0.38525358967301304,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.06817692419917404,
+          "selectedModelMinusMarket": 0.06817692419917404
+        },
+        "update": {
+          "p": 0.38121913040135524,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.06163556313920637,
+          "selectedModelMinusMarket": 0.06163556313920637
+        }
+      }
+    },
+    {
+      "game_id": "2024020564",
+      "date": "2024-12-27",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2024-12-23",
+      "y": 0,
+      "quote_hours": 0.34444444444444444,
+      "pEarlier": 0.45246232717104246,
+      "pSelected": 0.447405997144217,
+      "marketLogLossPrevious": 0.6023240108386856,
+      "marketLogLossSelected": 0.5931317191471089,
+      "marketLossPreviousMinusSelected": 0.009192291691576648,
+      "models": {
+        "anchor": {
+          "p": 0.5153047843,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.12191099598247035,
+          "selectedModelMinusMarket": 0.131103287674047
+        },
+        "prior": {
+          "p": 0.5285781539076049,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.14967793571056798,
+          "selectedModelMinusMarket": 0.15887022740214463
+        },
+        "update": {
+          "p": 0.5115130137674587,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.1141184372763907,
+          "selectedModelMinusMarket": 0.12331072896796735
+        }
+      }
+    },
+    {
+      "game_id": "2024020564",
+      "date": "2024-12-27",
+      "season": "2024-25",
+      "market": "OU",
+      "block": "2024-12-23",
+      "y": 0,
+      "quote_hours": 0.34444444444444444,
+      "pEarlier": 0.4956702459300312,
+      "pSelected": 0.4956702459300312,
+      "marketLogLossPrevious": 0.6845249509063038,
+      "marketLogLossSelected": 0.6845249509063038,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.4849358761,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.02106107726405848,
+          "selectedModelMinusMarket": -0.02106107726405848
+        },
+        "prior": {
+          "p": 0.45307201227220883,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.08108681618743785,
+          "selectedModelMinusMarket": -0.08108681618743785
+        },
+        "update": {
+          "p": 0.4438792977524264,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.09775503298737764,
+          "selectedModelMinusMarket": -0.09775503298737764
+        }
+      }
+    },
+    {
+      "game_id": "2024021285",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2025-04-14",
+      "y": 0,
+      "quote_hours": 1.061388888888889,
+      "pEarlier": 0.7044334975369458,
+      "pSelected": 0.7044334975369458,
+      "marketLogLossPrevious": 1.2188614168196867,
+      "marketLogLossSelected": 1.2188614168196867,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.6077531794,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.2829974238729086,
+          "selectedModelMinusMarket": -0.2829974238729086
+        },
+        "prior": {
+          "p": 0.6203600264230134,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.250329503499656,
+          "selectedModelMinusMarket": -0.250329503499656
+        },
+        "update": {
+          "p": 0.6361545813508044,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.20783524123406072,
+          "selectedModelMinusMarket": -0.20783524123406072
+        }
+      }
+    },
+    {
+      "game_id": "2024021285",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2025-04-14",
+      "y": 0,
+      "quote_hours": 1.061388888888889,
+      "pEarlier": 0.4891657638136511,
+      "pSelected": 0.4891657638136511,
+      "marketLogLossPrevious": 0.6717101324293399,
+      "marketLogLossSelected": 0.6717101324293399,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.4285606192,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.11211326071500438,
+          "selectedModelMinusMarket": -0.11211326071500438
+        },
+        "prior": {
+          "p": 0.3984741808382266,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.16342431256542822,
+          "selectedModelMinusMarket": -0.16342431256542822
+        },
+        "update": {
+          "p": 0.4191704199947496,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": -0.128412245422019,
+          "selectedModelMinusMarket": -0.128412245422019
+        }
+      }
+    },
+    {
+      "game_id": "2024021286",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2025-04-14",
+      "y": 1,
+      "quote_hours": 1.061388888888889,
+      "pEarlier": 0.4572564612326044,
+      "pSelected": 0.4572564612326044,
+      "marketLogLossPrevious": 0.7825108611765438,
+      "marketLogLossSelected": 0.7825108611765438,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.3914791116,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.15531225858742492,
+          "selectedModelMinusMarket": 0.15531225858742492
+        },
+        "prior": {
+          "p": 0.4042229332519695,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.1232778770582208,
+          "selectedModelMinusMarket": 0.1232778770582208
+        },
+        "update": {
+          "p": 0.42061137235025914,
+          "olderGapSign": -1,
+          "selectedGapSign": -1,
+          "olderModelMinusMarket": 0.08353511650438128,
+          "selectedModelMinusMarket": 0.08353511650438128
+        }
+      }
+    },
+    {
+      "game_id": "2024021287",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2025-04-14",
+      "y": 0,
+      "quote_hours": 1.061388888888889,
+      "pEarlier": 0.5861397386999919,
+      "pSelected": 0.5861397386999919,
+      "marketLogLossPrevious": 0.8822268952257061,
+      "marketLogLossSelected": 0.8822268952257061,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.5878414028,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.004120163818897571,
+          "selectedModelMinusMarket": 0.004120163818897571
+        },
+        "prior": {
+          "p": 0.6006677177611206,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.03573452587561654,
+          "selectedModelMinusMarket": 0.03573452587561654
+        },
+        "update": {
+          "p": 0.616775446047879,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.07690726363703726,
+          "selectedModelMinusMarket": 0.07690726363703726
+        }
+      }
+    },
+    {
+      "game_id": "2024021287",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "PL",
+      "block": "2025-04-14",
+      "y": 0,
+      "quote_hours": 1.061388888888889,
+      "pEarlier": 0.36722806128909713,
+      "pSelected": 0.36722806128909713,
+      "marketLogLossPrevious": 0.45764520815337595,
+      "marketLogLossSelected": 0.45764520815337595,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.4072630871,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.06535942474360001,
+          "selectedModelMinusMarket": 0.06535942474360001
+        },
+        "prior": {
+          "p": 0.3776836070943924,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.01666143715219609,
+          "selectedModelMinusMarket": 0.01666143715219609
+        },
+        "update": {
+          "p": 0.3980145106494809,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.04987672987935299,
+          "selectedModelMinusMarket": 0.04987672987935299
+        }
+      }
+    },
+    {
+      "game_id": "2024021288",
+      "date": "2025-04-14",
+      "season": "2024-25",
+      "market": "ML",
+      "block": "2025-04-14",
+      "y": 0,
+      "quote_hours": 1.061388888888889,
+      "pEarlier": 0.447405997144217,
+      "pSelected": 0.447405997144217,
+      "marketLogLossPrevious": 0.5931317191471089,
+      "marketLogLossSelected": 0.5931317191471089,
+      "marketLossPreviousMinusSelected": 0,
+      "models": {
+        "anchor": {
+          "p": 0.4491116657,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.003091431293036462,
+          "selectedModelMinusMarket": 0.003091431293036462
+        },
+        "prior": {
+          "p": 0.46230627731756,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.02733445047392835,
+          "selectedModelMinusMarket": 0.02733445047392835
+        },
+        "update": {
+          "p": 0.4791556758306581,
+          "olderGapSign": 1,
+          "selectedGapSign": 1,
+          "olderModelMinusMarket": 0.05917236471009746,
+          "selectedModelMinusMarket": 0.05917236471009746
+        }
+      }
+    }
+  ],
+  "checks": {
+    "independent_per_case_log_identities": 180,
+    "max_error": 1.97758476261356e-16,
+    "receipt_inventory": {
+      "selected": 654,
+      "earlier": 138,
+      "gameMarketsWithEarlier": 96,
+      "changedEvent": 12,
+      "changedContract": 8,
+      "changedInstrument": 0,
+      "unchangedPrices": 52,
+      "changedPrices": 66
+    },
+    "eligibility_freeze_read_back_before_scoring": true,
+    "projection_sha256": "b28851e56f960068140d442890afab38ea914cd33c23bbe7f5ee67f84c5ed919",
+    "raw_response_verification_scope": "Reconciled pinned metadata from all 39 physical archive responses against the full historical market ledger identity columns. PR #80 supplies original response-byte verification, not a new network scan in this run.",
+    "common_games_not_new": true
+  },
+  "interpretation": "In the inspected test the earlier market had lower ML log loss by 0.00433, with sign sensitive to omitting a linked group; earlier PL and OU baselines had slightly higher loss. Forecast values and eligible outcomes are identical. Some probability gaps reverse against changed market priors. Only one market in the inspected test had enough linked groups for the prescribed omission range. The small matched subset and unverified issuance limit generalization and do not support changes to the scheduled comparator or model decisions.",
+  "plan": {
+    "A3_11": "December 29 11 frozen moneyline and 11 original goal-count pairs, with the same physical games. Official actual starts and finals remain pending. December 21 requested IDs 2026020588 and 2026020589 were resolved earlier.",
+    "A3_12": "Historical benchmark capture comparison completed at 45 contracts. Native 0/11 at December 29 04:42:59 CT; cumulative ordered 5/41 and exact 6.5 four. Keep January 17 and February 14 endpoints sealed. Verify original December 15/16 Week 8 forecast files and December 21 feature file only when evidence arrives.",
+    "A4": "Original approval, exposure, market timing and independent validation are still required.",
+    "A5": "Original dated v0.1 rules, dispatch and issued forecast receipts still required."
+  },
+  "unavailable": "No prospective outcome, pricing-dependent return, cash metric or independent forecast issuance evidence.",
+  "next": "Verify Dec 29 original native same-line forecasts before each game's scheduled start. The first start remains 6 PM CT. Grade the frozen independent publisher comparisons only after exact official actual-start and final receipts."
+}

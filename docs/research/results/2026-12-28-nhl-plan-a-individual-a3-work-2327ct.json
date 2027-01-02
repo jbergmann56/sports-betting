@@ -1,0 +1,2942 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|23-CT",
+  "checkpoint": "11 PM CT A3 work-mode supplement. One scheduled slot. Uses the archived forecasts already counted in the prior A3 receipt.",
+  "checked_utc": "2026-12-29T05:27:41Z",
+  "scope": "A3 NHL individual games",
+  "starting_head": "7327b09575cc10a019537e0bedfff77ea1ecd6d8",
+  "heads": {
+    "80": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "8e07307059783113374f041cad390a6053a3d2d5",
+      "updated_at": "2026-12-29T05:21:45Z"
+    },
+    "94": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "e442d9cf36d3cc426bd085b2f262160d2547567a",
+      "updated_at": "2026-12-29T05:02:30Z"
+    },
+    "99": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "7327b09575cc10a019537e0bedfff77ea1ecd6d8",
+      "updated_at": "2026-12-29T05:22:00Z"
+    }
+  },
+  "previous": {
+    "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2322ct.json",
+    "commit": "7327b09575cc10a019537e0bedfff77ea1ecd6d8",
+    "blob": "1c204f891fc8bff68854169531b752e2fdc84290",
+    "sha256": "6773b45b6b7cbf4ac17cf9ffb605ef798e21649a3470cd5eacd11c1c5bc82430"
+  },
+  "sources": {
+    "ylast": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2322ct.json",
+      "commit": "7327b09575cc10a019537e0bedfff77ea1ecd6d8",
+      "blob": "1c204f891fc8bff68854169531b752e2fdc84290",
+      "sha256": "6773b45b6b7cbf4ac17cf9ffb605ef798e21649a3470cd5eacd11c1c5bc82430"
+    },
+    "yrules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "7327b09575cc10a019537e0bedfff77ea1ecd6d8",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "yplan": {
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "commit": "7327b09575cc10a019537e0bedfff77ea1ecd6d8",
+      "blob": "6be79ab025c3699dcd5577802e9a5a2cd2e721e0",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    "yshared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "7327b09575cc10a019537e0bedfff77ea1ecd6d8",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "ynews": {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "5882e54cbdb103668e53bf46d291998bb3cc64ca",
+      "sha256": "ab8c407b6a32290597f8576ec9fed5a3d84a95ea0acf8875b80111e0771ab870"
+    },
+    "yprice": {
+      "path": "docs/research/decisions/2026-12-29-nhl-october-market-checks.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "59cf6b155b9dfa9d06091a61202a1f5b31b6d918",
+      "sha256": "826188a47ca3e51fd9811db2d14d54296f5b2e5f13cebd378fa96ffa1953c7e0"
+    },
+    "y35": {
+      "path": "docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "c10d6425b8fe4ac96a56c84c51921ba64ff3792c",
+      "sha256": "815126bffe83c41291a3e580a19823955919e6bf356bffe9860347d97c12acce"
+    },
+    "yrows": {
+      "path": "docs/research/results/2026-12-26-nhl-week8-three-market-loss.csv",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "41dafad4d215aab62228db22a036f4062f62ad2a",
+      "sha256": "2372d5b4baeafcf992700608d0faa5e193533aa7aac473def5942cbdef8f6bd6"
+    },
+    "y35tot": {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "893d386e0e6db11f4407c89bb079121296288d83",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    },
+    "ysides": {
+      "path": "docs/research/decisions/2026-12-21-nhl-two-date-puck-line.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "d93598fb0efd7645f79a547909dc67b3a4c5af54",
+      "sha256": "ac78cf5df45f25e5ecbdaab73cb9b0e59f4796478e293f0cd21f334375e045a8"
+    },
+    "yext": {
+      "path": "docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "9ffec3f8df71911e0078e4df91809115051630a9",
+      "sha256": "508a402de541d4bc57eef0a324b33e72d678583ab36b0a844970f149740be461"
+    },
+    "ywatch": {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "085174611f9854632a50e83a07f9389c709882fe",
+      "sha256": "cc82e338a7a1902d7a72616c2b0957124db0738340d13cea6ab1e30556143ec5"
+    },
+    "yn29": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T051841Z.csv",
+      "commit": "8e07307059783113374f041cad390a6053a3d2d5",
+      "blob": "11a9741c9a04233e0847114a5433031871ee3450",
+      "sha256": "038d8b4c61c51f8e9603bb472acd93f33c39f68695f6a44783d1580c87fa9482"
+    },
+    "xp29": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "commit": "92b289f5818b4e951efd37b20f944164a0459b3b",
+      "blob": "7b8d6bbad9fbe9f41ba366284ec78e7cac51e966",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    },
+    "xlead": {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "commit": "83057f59ea21bf0c90c3d1b0760da2b0af83c8e9",
+      "blob": "25d5a0cffcb4dcc0e452f47dbfa897ff7fcdef73",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    "road": {
+      "path": "ROADMAP.md",
+      "commit": "7327b09575cc10a019537e0bedfff77ea1ecd6d8",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    "ordered_registration": {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "a71566b624fa54710b5b81d90f1e885557903673",
+      "blob": "45fb60bb07bbf39eec6479c13bf28c417273692b",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    "exact_6_5_registration": {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "a71566b624fa54710b5b81d90f1e885557903673",
+      "blob": "3f1de3e3eb5d2862726b975660eaa9f2f3dfbf8b",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    },
+    "script": {
+      "commit": "a36cad2f46fefcae4b7da9974636e58efcf0c1fd",
+      "path": "scripts/research/nhl-plan-a-individual-a3-native-market-review-20261228.py",
+      "sha256": "73db78e2a7e7f7aed0848ceafef0c336fd34d06ba5406b6bd40647b86a0f9674",
+      "blob": "0cc8db84c78d9a3ea7354020461a92d0c248919e",
+      "verified": true
+    }
+  },
+  "A3_12": {
+    "question": "How much of the Week 8 versus Day-0 retrospective error difference is due to average bias, and does the evidence support different conclusions when three market comparisons share the same five dates?",
+    "population": "Official regular-season December 14–18, 2026. 35 of 36 games covered, CHI at OTT on Dec 18 absent from preserved forecasts. 105 game-market rows, overlapping physical games counted once. No additional game or prospective outcome. Use prior edition map and independent #80 per-row Week 8 digest. Week 8 was selected for future regular-season Week 8+ comparisons starting December 20. Preserve these archival labels.",
+    "releases": {
+      "Week8": "Legacy SegmentChampion (research), exact archived V11 track",
+      "Day0": [
+        "NHL-ML-DAY0-V1-2026-10-25",
+        "NHL-PL-DAY0-V1-2026-10-25",
+        "NHL-OU-DAY0-V1-2026-10-25"
+      ],
+      "V15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22, totals only, retain separate edition sensitivity from prior supplement"
+    },
+    "chronology": "Week 8 feature cutoff is the exclusive league date. Raw feature posting, original capture, and forecast issuance timestamps are unavailable. The prior audit found eight successful offline receipts and seven distinct output pairs, zero verified deliveries. Official schedule data in this run preserve game ID, date, teams, schedule, official final and settlement goals. Never treat a later retrieval or the archival study as prospective.",
+    "identity": "Match game ID, league date, market, numerical line/handicap, official finals and exact archived output edition. ML is away win, PL is away signed handicap, OU is Over. Compare only archived non-superseded editions already in the published fixture. Use fresh official NHL scores including final OT/SO additions. Side outcomes are binary because ML has no tie and all puck lines are half goals.",
+    "methods": "Recover the binary event probability p from pinned Brier b and actual y using p = y + (1 - 2 y) sqrt(b). This identity applies only to the binary ML and PL rows. Recompute loss for all such rows to 1e-12. Bias is mean(p - y). Brier equals squared bias plus variance of residuals (population denominator). This is an algebraic decomposition, with ranking measured separately by all-pair AUC and half credit for ties within 1e-12. Natural log loss uses the exact observed outcome. For totals retain normalized ordered RPS. No inference of a conditional probability from ordinal loss. Preserve separate exact-line push attribution in the verified earlier receipt.",
+    "uncertainty": "Game-weighted paired deltas Week 8 minus Day-0. With exactly five dates, enumerate all 5^5 ordered date resamples. Preserve identical resampling across all three markets. Marginal 95% intervals are inclusive percentiles. Descriptive simultaneous bands are centered on each estimate. For each replicate calculate the maximum over the three markets of absolute centered delta divided by that market's bootstrap standard deviation, then multiply the 95th percentile of these maxima by each market's bootstrap standard deviation. Also omit each date. Five dates and shared game conditions limit generalization. This is a retrospective sensitivity without selection, fitting, or independent future confirmation.",
+    "results": {
+      "overall": {
+        "ML": {
+          "n": 35,
+          "means": [
+            0.2530381362008618,
+            0.2569781751173737
+          ],
+          "delta": 0.003940038916511856,
+          "week8_lower": 16,
+          "identical": 0,
+          "events": 15,
+          "observed": 0.42857142857142855,
+          "Day0": {
+            "auc": 0.5083333333333333,
+            "ll": 0.6996828796334822,
+            "bias": 0.0003761944152044132,
+            "bias_sq": 1.4152223803099045e-7,
+            "residual_variance": 0.2530379946786238
+          },
+          "Week8": {
+            "auc": 0.5116666666666667,
+            "ll": 0.7075721561835588,
+            "bias": 0.0006162960757470376,
+            "bias_sq": 3.7982085298119824e-7,
+            "residual_variance": 0.2569777952965207
+          }
+        },
+        "PL": {
+          "n": 35,
+          "means": [
+            0.20562425323253034,
+            0.20709109990007585
+          ],
+          "delta": 0.0014668466675455136,
+          "week8_lower": 14,
+          "identical": 0,
+          "events": 21,
+          "observed": 0.6,
+          "Day0": {
+            "auc": 0.6955782312925171,
+            "ll": 0.6029128123065292,
+            "bias": -0.05956978150005531,
+            "bias_sq": 0.003548558867964332,
+            "residual_variance": 0.202075694364566
+          },
+          "Week8": {
+            "auc": 0.685374149659864,
+            "ll": 0.6055668962752524,
+            "bias": -0.0635864854157806,
+            "bias_sq": 0.004043241127531279,
+            "residual_variance": 0.20304785877254455
+          }
+        },
+        "OU": {
+          "n": 35,
+          "means": [
+            0.247481519175758,
+            0.2453500513799252
+          ],
+          "delta": -0.0021314677958328126,
+          "week8_lower": 19,
+          "identical": 0,
+          "pushes": 1
+        }
+      },
+      "dates": {
+        "2026-12-14": {
+          "ML": {
+            "n": 5,
+            "means": [
+              0.271855093720509,
+              0.28285996600004215
+            ],
+            "delta": 0.011004872279533204,
+            "week8_lower": 2,
+            "identical": 0,
+            "events": 2,
+            "observed": 0.4,
+            "Day0": {
+              "auc": 0.3333333333333333,
+              "ll": 0.7356448196448797,
+              "bias": 0.033483802144708565,
+              "bias_sq": 0.0011211650060659899,
+              "residual_variance": 0.27073392871444296
+            },
+            "Week8": {
+              "auc": 0.3333333333333333,
+              "ll": 0.7580993393612219,
+              "bias": 0.023552554344601195,
+              "bias_sq": 0.0005547228161553926,
+              "residual_variance": 0.2823052431838868
+            }
+          },
+          "PL": {
+            "n": 5,
+            "means": [
+              0.23621767809996658,
+              0.22987816576089756
+            ],
+            "delta": -0.006339512339069006,
+            "week8_lower": 3,
+            "identical": 0,
+            "events": 2,
+            "observed": 0.4,
+            "Day0": {
+              "auc": 0.6666666666666666,
+              "ll": 0.6669508723510142,
+              "bias": 0.16429676888817948,
+              "bias_sq": 0.026993428267095863,
+              "residual_variance": 0.2092242498328707
+            },
+            "Week8": {
+              "auc": 0.6666666666666666,
+              "ll": 0.6532301363523227,
+              "bias": 0.1473913782869971,
+              "bias_sq": 0.021724218393340683,
+              "residual_variance": 0.20815394736755688
+            }
+          },
+          "OU": {
+            "n": 5,
+            "means": [
+              0.23943159388049073,
+              0.23914301730654178
+            ],
+            "delta": -0.00028857657394897317,
+            "week8_lower": 3,
+            "identical": 0,
+            "pushes": 0
+          }
+        },
+        "2026-12-15": {
+          "ML": {
+            "n": 11,
+            "means": [
+              0.28120373313633895,
+              0.28854132854134135
+            ],
+            "delta": 0.0073375954050023924,
+            "week8_lower": 4,
+            "identical": 0,
+            "events": 6,
+            "observed": 0.5454545454545454,
+            "Day0": {
+              "auc": 0.36666666666666664,
+              "ll": 0.7597155512911631,
+              "bias": -0.08051740099420006,
+              "bias_sq": 0.006483051862860809,
+              "residual_variance": 0.27472068127347815
+            },
+            "Week8": {
+              "auc": 0.36666666666666664,
+              "ll": 0.772613920480083,
+              "bias": -0.07021678215900894,
+              "bias_sq": 0.0049303964967657155,
+              "residual_variance": 0.2836109320445756
+            }
+          },
+          "PL": {
+            "n": 11,
+            "means": [
+              0.14761014644425907,
+              0.1472446823157894
+            ],
+            "delta": -0.0003654641284696412,
+            "week8_lower": 4,
+            "identical": 0,
+            "events": 8,
+            "observed": 0.7272727272727273,
+            "Day0": {
+              "auc": 1,
+              "ll": 0.48101959289821156,
+              "bias": -0.19897990233577925,
+              "bias_sq": 0.03959300153355625,
+              "residual_variance": 0.10801714491070281
+            },
+            "Week8": {
+              "auc": 1,
+              "ll": 0.47970984915010767,
+              "bias": -0.20104444829478013,
+              "bias_sq": 0.04041887019015252,
+              "residual_variance": 0.1068258121256369
+            }
+          },
+          "OU": {
+            "n": 11,
+            "means": [
+              0.2509570529879173,
+              0.25534727211138913
+            ],
+            "delta": 0.0043902191234718195,
+            "week8_lower": 5,
+            "identical": 0,
+            "pushes": 0
+          }
+        },
+        "2026-12-16": {
+          "ML": {
+            "n": 4,
+            "means": [
+              0.2042754508811249,
+              0.20932335847696223
+            ],
+            "delta": 0.005047907595837363,
+            "week8_lower": 1,
+            "identical": 0,
+            "events": 1,
+            "observed": 0.25,
+            "Day0": {
+              "auc": 0.6666666666666666,
+              "ll": 0.5984745191543688,
+              "bias": 0.06400370164381018,
+              "bias_sq": 0.00409647382410987,
+              "residual_variance": 0.200178977057015
+            },
+            "Week8": {
+              "auc": 0,
+              "ll": 0.61223062557366,
+              "bias": 0.06865849344193836,
+              "bias_sq": 0.004713988721716693,
+              "residual_variance": 0.20460936975524555
+            }
+          },
+          "PL": {
+            "n": 4,
+            "means": [
+              0.2917487497770821,
+              0.2994195825308702
+            ],
+            "delta": 0.007670832753788152,
+            "week8_lower": 2,
+            "identical": 0,
+            "events": 1,
+            "observed": 0.25,
+            "Day0": {
+              "auc": 0.6666666666666666,
+              "ll": 0.7792536873372458,
+              "bias": 0.3089216804272733,
+              "bias_sq": 0.09543260463801037,
+              "residual_variance": 0.19631614513907172
+            },
+            "Week8": {
+              "auc": 0.6666666666666666,
+              "ll": 0.794277242593218,
+              "bias": 0.3297833412689422,
+              "bias_sq": 0.1087570521785076,
+              "residual_variance": 0.19066253035236264
+            }
+          },
+          "OU": {
+            "n": 4,
+            "means": [
+              0.22894379416176341,
+              0.21160347859596174
+            ],
+            "delta": -0.017340315565801658,
+            "week8_lower": 3,
+            "identical": 0,
+            "pushes": 1
+          }
+        },
+        "2026-12-17": {
+          "ML": {
+            "n": 8,
+            "means": [
+              0.2539282830232256,
+              0.25737122605083324
+            ],
+            "delta": 0.003442943027607625,
+            "week8_lower": 4,
+            "identical": 0,
+            "events": 3,
+            "observed": 0.375,
+            "Day0": {
+              "auc": 0.5333333333333333,
+              "ll": 0.7006027828184391,
+              "bias": 0.05118390712701573,
+              "bias_sq": 0.0026197923487869717,
+              "residual_variance": 0.25130849067443867
+            },
+            "Week8": {
+              "auc": 0.5333333333333333,
+              "ll": 0.7082386284937319,
+              "bias": 0.04147138629647355,
+              "bias_sq": 0.0017198758813513344,
+              "residual_variance": 0.25565135016948193
+            }
+          },
+          "PL": {
+            "n": 8,
+            "means": [
+              0.20628945553671943,
+              0.21251957831012772
+            ],
+            "delta": 0.006230122773408293,
+            "week8_lower": 2,
+            "identical": 0,
+            "events": 6,
+            "observed": 0.75,
+            "Day0": {
+              "auc": 0.5,
+              "ll": 0.6069562382484953,
+              "bias": -0.16237513634388623,
+              "bias_sq": 0.02636568490269564,
+              "residual_variance": 0.1799237706340238
+            },
+            "Week8": {
+              "auc": 0.5,
+              "ll": 0.6195738581382226,
+              "bias": -0.1640343702399313,
+              "bias_sq": 0.026907274620010864,
+              "residual_variance": 0.18561230369011686
+            }
+          },
+          "OU": {
+            "n": 8,
+            "means": [
+              0.2567906282850177,
+              0.25357679570897496
+            ],
+            "delta": -0.0032138325760427584,
+            "week8_lower": 4,
+            "identical": 0,
+            "pushes": 0
+          }
+        },
+        "2026-12-18": {
+          "ML": {
+            "n": 7,
+            "means": [
+              0.2221843094596551,
+              0.21567406326265684
+            ],
+            "delta": -0.0065102461969982605,
+            "week8_lower": 5,
+            "identical": 0,
+            "events": 3,
+            "observed": 0.42857142857142855,
+            "Day0": {
+              "auc": 0.6666666666666666,
+              "ll": 0.6364407550828138,
+              "bias": 0.009421877307635107,
+              "bias_sq": 0.00008877177200012937,
+              "residual_variance": 0.22209553768765497
+            },
+            "Week8": {
+              "auc": 0.6666666666666666,
+              "ll": 0.6229920162990061,
+              "bias": 0.009969590076813814,
+              "bias_sq": 0.00009939272629970447,
+              "residual_variance": 0.21557467053635712
+            }
+          },
+          "PL": {
+            "n": 7,
+            "means": [
+              0.2249626026213993,
+              0.22589588651714004
+            ],
+            "delta": 0.0009332838957407287,
+            "week8_lower": 3,
+            "identical": 0,
+            "events": 4,
+            "observed": 0.5714285714285714,
+            "Day0": {
+              "auc": 0.5,
+              "ll": 0.643330555965168,
+              "bias": -0.09347612888675214,
+              "bias_sq": 0.008737786671652698,
+              "residual_variance": 0.2162248159497466
+            },
+            "Week8": {
+              "auc": 0.5,
+              "ll": 0.6454546445346263,
+              "bias": -0.1082647647001491,
+              "bias_sq": 0.011721259275578651,
+              "residual_variance": 0.2141746272415614
+            }
+          },
+          "OU": {
+            "n": 7,
+            "means": [
+              0.2477239165649701,
+              0.24395549121196367
+            ],
+            "delta": -0.0037684253530064138,
+            "week8_lower": 4,
+            "identical": 0,
+            "pushes": 0
+          }
+        }
+      },
+      "leave_date": {
+        "2026-12-14": {
+          "ML": 0.0027625666893416317,
+          "PL": 0.002767906501981267,
+          "OU": -0.002438616332813453
+        },
+        "2026-12-15": {
+          "ML": 0.0023828255259536937,
+          "PL": 0.0023066557823857928,
+          "OU": -0.0051205743005141025
+        },
+        "2026-12-16": {
+          "ML": 0.0037970881191795327,
+          "PL": 0.000666332333836786,
+          "OU": -0.00016903582551425211
+        },
+        "2026-12-17": {
+          "ML": 0.004087326587298295,
+          "PL": 0.000055505599141726904,
+          "OU": -0.001810767120215051
+        },
+        "2026-12-18": {
+          "ML": 0.006552610194889385,
+          "PL": 0.0016002373604967098,
+          "OU": -0.0017222284065394125
+        }
+      },
+      "marginal": {
+        "ML": [
+          -0.002049972611864933,
+          0.008101873669131503
+        ],
+        "PL": [
+          -0.002280981982801618,
+          0.005405858505645903
+        ],
+        "OU": [
+          -0.009409493210708273,
+          0.0024934100569498764
+        ]
+      },
+      "simultaneous": {
+        "ML": [
+          -0.0027122552875397405,
+          0.010592333120563452
+        ],
+        "PL": [
+          -0.0033672266996283865,
+          0.006300920034719414
+        ],
+        "OU": [
+          -0.009409493210708273,
+          0.005146557619042648
+        ]
+      },
+      "paired_bootstrap_draws": 3125,
+      "day_order": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "draw_sd": [
+        0.002619761020388391,
+        0.0019037217219446984,
+        0.0028661822075869954
+      ],
+      "q": 2.5392752057458146,
+      "source_records": {
+        "2026020531": {
+          "date": "2026-12-14",
+          "actual": [
+            4,
+            3
+          ],
+          "sides": [
+            "BUF",
+            "OTT"
+          ],
+          "scheduled_utc": "2026-12-14T19:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.3635532267410245,
+                0.38979418541947747
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 1,
+              "p": [
+                0.3970462482569459,
+                0.3756650054502171
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.15016263315521888,
+                0.16118251898587438
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 1,
+              "p": [
+                0.6124917637582152,
+                0.5985245723759991
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.21769212974856372,
+                0.20851986857210653
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "push": false,
+              "v15_rps": 0.2605738419831901
+            }
+          }
+        },
+        "2026020532": {
+          "date": "2026-12-14",
+          "actual": [
+            3,
+            4
+          ],
+          "sides": [
+            "FLA",
+            "PHI"
+          ],
+          "scheduled_utc": "2026-12-15T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.29364738987488764,
+                0.32323570589373474
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 0,
+              "p": [
+                0.5418924154063126,
+                0.5685382184987521
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.10188186641053526,
+                0.08853738003672175
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 0,
+              "p": [
+                0.31918938956446413,
+                0.2975523147897219
+              ]
+            },
+            "OU": {
+              "line": 5.5,
+              "loss": [
+                0.20503871291195755,
+                0.18225445311955327
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "push": false,
+              "v15_rps": 0.17221679652698876
+            }
+          }
+        },
+        "2026020533": {
+          "date": "2026-12-14",
+          "actual": [
+            1,
+            4
+          ],
+          "sides": [
+            "EDM",
+            "MTL"
+          ],
+          "scheduled_utc": "2026-12-15T00:30:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.24908166599322124,
+                0.23359789058281838
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 0,
+              "p": [
+                0.49908082110337726,
+                0.4833196567312552
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.48040585892593407,
+                0.4730354723647999
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 0,
+              "p": [
+                0.6931131645885353,
+                0.6877757427859752
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.29511166402692457,
+                0.3150730594875317
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "push": false,
+              "v15_rps": 0.2611647807067662
+            }
+          }
+        },
+        "2026020534": {
+          "date": "2026-12-14",
+          "actual": [
+            3,
+            2
+          ],
+          "sides": [
+            "UTA",
+            "COL"
+          ],
+          "scheduled_utc": "2026-12-15T02:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.34996588089975933,
+                0.3757346222376353
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 1,
+              "p": [
+                0.4084208582955622,
+                0.3870280412305671
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.13319266633479232,
+                0.1435825611148222
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 1,
+              "p": [
+                0.6350442953798471,
+                0.6210771039976309
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.2652542480250298,
+                0.32042272191874566
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "push": false,
+              "v15_rps": 0.18122997305283756
+            }
+          }
+        },
+        "2026020535": {
+          "date": "2026-12-14",
+          "actual": [
+            2,
+            5
+          ],
+          "sides": [
+            "VAN",
+            "SJS"
+          ],
+          "scheduled_utc": "2026-12-15T03:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.10302730509365207,
+                0.09193742586654492
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 0,
+              "p": [
+                0.32097866766134486,
+                0.3032118498122145
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.31544536567335235,
+                0.2830528963022696
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "event": 0,
+              "p": [
+                0.5616452311498357,
+                0.5320271574856584
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.21406121468997807,
+                0.16944498343477166
+              ],
+              "week8_sha256": "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31",
+              "push": false,
+              "v15_rps": 0.28673103472723294
+            }
+          }
+        },
+        "2026020536": {
+          "date": "2026-12-15",
+          "actual": [
+            3,
+            4
+          ],
+          "sides": [
+            "FLA",
+            "BOS"
+          ],
+          "scheduled_utc": "2026-12-16T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.26836884282408835,
+                0.3070546551375602
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 0,
+              "p": [
+                0.5180432827709364,
+                0.5541251258854449
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.10188186641053526,
+                0.08853738003672175
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 0,
+              "p": [
+                0.31918938956446413,
+                0.2975523147897219
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.20528323039411683,
+                0.1996383493088032
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.22227670435958125
+            }
+          }
+        },
+        "2026020537": {
+          "date": "2026-12-15",
+          "actual": [
+            3,
+            4
+          ],
+          "sides": [
+            "CGY",
+            "BUF"
+          ],
+          "scheduled_utc": "2026-12-16T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.17854885897348896,
+                0.1780271729312287
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 0,
+              "p": [
+                0.422550421811988,
+                0.4219326639775933
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.12865577651492854,
+                0.1325131834730294
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.6413138188960599,
+                0.6359763970934997
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.2545051977192685,
+                0.20562101854357678
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.3143340623161546
+            }
+          }
+        },
+        "2026020538": {
+          "date": "2026-12-15",
+          "actual": [
+            0,
+            3
+          ],
+          "sides": [
+            "LAK",
+            "DET"
+          ],
+          "scheduled_utc": "2026-12-16T00:30:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.2640075142151518,
+                0.30225325326304053
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 0,
+              "p": [
+                0.5138166153552761,
+                0.5497756390229023
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.09527787745529628,
+                0.08238855905061974
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 0,
+              "p": [
+                0.3086711477532299,
+                0.2870340729784876
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.29511166402692457,
+                0.3150396820528345
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.29000791922724944
+            }
+          }
+        },
+        "2026020539": {
+          "date": "2026-12-15",
+          "actual": [
+            3,
+            2
+          ],
+          "sides": [
+            "NYR",
+            "NJD"
+          ],
+          "scheduled_utc": "2026-12-16T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.5112097128813864,
+                0.4781501036699382
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.2850106903726557,
+                0.3085160134392567
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.23190262209735077,
+                0.26130577069598143
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.5184373123908469,
+                0.48881923872666977
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.2498446964357935,
+                0.3034635030596141
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.20187163749076756
+            }
+          }
+        },
+        "2026020540": {
+          "date": "2026-12-15",
+          "actual": [
+            2,
+            6
+          ],
+          "sides": [
+            "TBL",
+            "PIT"
+          ],
+          "scheduled_utc": "2026-12-16T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.34345765013199836,
+                0.37517564798805403
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 0,
+              "p": [
+                0.5860526001409757,
+                0.6125158348876003
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.12434326995053134,
+                0.1427567606836959
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 0,
+              "p": [
+                0.35262341095073557,
+                0.37783165653991446
+              ]
+            },
+            "OU": {
+              "line": 5.5,
+              "loss": [
+                0.20503871291195755,
+                0.18225445311955327
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.18019982912580446
+            }
+          }
+        },
+        "2026020541": {
+          "date": "2026-12-15",
+          "actual": [
+            8,
+            2
+          ],
+          "sides": [
+            "CAR",
+            "CBJ"
+          ],
+          "scheduled_utc": "2026-12-16T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.10700723756659833,
+                0.0693295519247271
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.6728803925677974,
+                0.7366949451212015
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.2787347162865348,
+                0.24726468861705453
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.4720466722459884,
+                0.5027428345241725
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.20528323039411683,
+                0.19741549563900804
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.2440114876245617
+            }
+          }
+        },
+        "2026020542": {
+          "date": "2026-12-15",
+          "actual": [
+            2,
+            1
+          ],
+          "sides": [
+            "WPG",
+            "STL"
+          ],
+          "scheduled_utc": "2026-12-16T01:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.261598141121674,
+                0.2782924505986196
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.48853334309881546,
+                0.47246568775233244
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.10074598304674748,
+                0.10416272067706929
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.682594922777301,
+                0.677257500974741
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.22858490917093657,
+                0.27998499652529407
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.19742701407593255
+            }
+          }
+        },
+        "2026020543": {
+          "date": "2026-12-15",
+          "actual": [
+            8,
+            2
+          ],
+          "sides": [
+            "SEA",
+            "NSH"
+          ],
+          "scheduled_utc": "2026-12-16T01:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.4610699697709624,
+                0.4855137262421159
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.32097866766134486,
+                0.3032118498122145
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.192154903373681,
+                0.21899858133095274
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.5616452311498357,
+                0.5320271574856584
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.25015535181758963,
+                0.20171307204610348
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.29953688175798493
+            }
+          }
+        },
+        "2026020544": {
+          "date": "2026-12-15",
+          "actual": [
+            2,
+            3
+          ],
+          "sides": [
+            "TOR",
+            "MIN"
+          ],
+          "scheduled_utc": "2026-12-16T01:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.1347632459052313,
+                0.11954331588362228
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 0,
+              "p": [
+                0.36710113852347465,
+                0.3457503664258684
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.16838577278574154,
+                0.1333000434219218
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.5896516445923762,
+                0.6348972152640824
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.2806712326176568,
+                0.3012191637541486
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.26288911910169055
+            }
+          }
+        },
+        "2026020545": {
+          "date": "2026-12-15",
+          "actual": [
+            3,
+            2
+          ],
+          "sides": [
+            "NYI",
+            "UTA"
+          ],
+          "scheduled_utc": "2026-12-16T02:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.261598141121674,
+                0.2782924505986196
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.48853334309881546,
+                0.47246568775233244
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.09775279577031287,
+                0.10111882103865415
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.6873455649278059,
+                0.6820081431252458
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.29511166402692457,
+                0.3150692711061347
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.2523785174926635
+            }
+          }
+        },
+        "2026020546": {
+          "date": "2026-12-15",
+          "actual": [
+            3,
+            1
+          ],
+          "sides": [
+            "WSH",
+            "DAL"
+          ],
+          "scheduled_utc": "2026-12-16T02:30:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.3016117499874746,
+                0.3023222857172286
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.4508080936617196,
+                0.4501615821741549
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.10387602719518979,
+                0.10734499644798288
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "event": 1,
+              "p": [
+                0.6777019590577849,
+                0.6723645372552249
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.29093769335180536,
+                0.30740098807021
+              ],
+              "week8_sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6",
+              "push": false,
+              "v15_rps": 0.2797010061945691
+            }
+          }
+        },
+        "2026020547": {
+          "date": "2026-12-16",
+          "actual": [
+            2,
+            4
+          ],
+          "sides": [
+            "NYR",
+            "PHI"
+          ],
+          "scheduled_utc": "2026-12-17T00:30:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.1668075974908837,
+                0.14979070469876957
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "event": 0,
+              "p": [
+                0.4084208582955622,
+                0.3870280412305671
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.4169450087580825,
+                0.41008061376937477
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "event": 0,
+              "p": [
+                0.6457127912300348,
+                0.6403753694274747
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.19874209049641345,
+                0.17331278909029624
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "push": true,
+              "v15_rps": 0.17630264773555182
+            }
+          }
+        },
+        "2026020548": {
+          "date": "2026-12-16",
+          "actual": [
+            3,
+            5
+          ],
+          "sides": [
+            "NYI",
+            "COL"
+          ],
+          "scheduled_utc": "2026-12-17T02:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.07795887580685947,
+                0.09165660204541434
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "event": 0,
+              "p": [
+                0.2792111670525724,
+                0.30274841377852724
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.2801492605340527,
+                0.31235352719403336
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "event": 0,
+              "p": [
+                0.5292912813697697,
+                0.5588859697595149
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.28368711116334705,
+                0.2319311597556496
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "push": false,
+              "v15_rps": 0.3615842188475335
+            }
+          }
+        },
+        "2026020549": {
+          "date": "2026-12-16",
+          "actual": [
+            2,
+            4
+          ],
+          "sides": [
+            "VAN",
+            "ANA"
+          ],
+          "scheduled_utc": "2026-12-17T02:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.07489806453843295,
+                0.08835329866299506
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "event": 0,
+              "p": [
+                0.27367510763391134,
+                0.2972428277738507
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.264306581522655,
+                0.2956121330781796
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "event": 0,
+              "p": [
+                0.5141075583208781,
+                0.5437022467106234
+              ]
+            },
+            "OU": {
+              "line": 7,
+              "loss": [
+                0.2146141011864005,
+                0.2675666998722834
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "push": false,
+              "v15_rps": 0.1385365028733365
+            }
+          }
+        },
+        "2026020550": {
+          "date": "2026-12-16",
+          "actual": [
+            4,
+            3
+          ],
+          "sides": [
+            "SJS",
+            "VGK"
+          ],
+          "scheduled_utc": "2026-12-17T03:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.4974372656883234,
+                0.50749282850067
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "event": 1,
+              "p": [
+                0.29470767359319483,
+                0.2876146909848084
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.2055941482935381,
+                0.1796320560818932
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "event": 1,
+              "p": [
+                0.5465750907884106,
+                0.5761697791781558
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.21873187380089262,
+                0.1736032656656178
+              ],
+              "week8_sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56",
+              "push": false,
+              "v15_rps": 0.2918311095848566
+            }
+          }
+        },
+        "2026020551": {
+          "date": "2026-12-17",
+          "actual": [
+            5,
+            3
+          ],
+          "sides": [
+            "STL",
+            "BOS"
+          ],
+          "scheduled_utc": "2026-12-18T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.32921532443190965,
+                0.3299289093118433
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.42622711424126214,
+                0.425605615180786
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.12308807311275481,
+                0.13308362921713363
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.6491609013910297,
+                0.6351937100088135
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.2611103343914589,
+                0.21156230070453072
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "push": false,
+              "v15_rps": 0.30744180346393496
+            }
+          }
+        },
+        "2026020552": {
+          "date": "2026-12-17",
+          "actual": [
+            3,
+            4
+          ],
+          "sides": [
+            "CGY",
+            "TBL"
+          ],
+          "scheduled_utc": "2026-12-18T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.09642737719662446,
+                0.0856476688279029
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 0,
+              "p": [
+                0.31052757880198734,
+                0.29265622977805017
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.2055941482935381,
+                0.1796320560818932
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.5465750907884106,
+                0.5761697791781558
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.2545051977192685,
+                0.20562101854357678
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "push": false,
+              "v15_rps": 0.30835472940981296
+            }
+          }
+        },
+        "2026020553": {
+          "date": "2026-12-17",
+          "actual": [
+            1,
+            2
+          ],
+          "sides": [
+            "TOR",
+            "NJD"
+          ],
+          "scheduled_utc": "2026-12-18T00:30:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.10302730509365207,
+                0.09193742586654492
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 0,
+              "p": [
+                0.32097866766134486,
+                0.3032118498122145
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.2010666970063612,
+                0.22850568901540302
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.5515953869479472,
+                0.52197731328377
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.3014592824066829,
+                0.3211211893730456
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "push": false,
+              "v15_rps": 0.27888351462713157
+            }
+          }
+        },
+        "2026020554": {
+          "date": "2026-12-17",
+          "actual": [
+            3,
+            2
+          ],
+          "sides": [
+            "LAK",
+            "PIT"
+          ],
+          "scheduled_utc": "2026-12-18T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.25729240693327476,
+                0.2737223615132635
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.4927600105144757,
+                0.4768151746148752
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.10074598304674748,
+                0.10416272067706929
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.682594922777301,
+                0.677257500974741
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.22444672504279506,
+                0.27540310643446064
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "push": false,
+              "v15_rps": 0.17610027852498022
+            }
+          }
+        },
+        "2026020555": {
+          "date": "2026-12-17",
+          "actual": [
+            4,
+            1
+          ],
+          "sides": [
+            "DET",
+            "WSH"
+          ],
+          "scheduled_utc": "2026-12-18T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.4335382846026256,
+                0.45697217229790227
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.341563758133997,
+                0.3240028311465334
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.18224306861536485,
+                0.19436332133972856
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.5731006340888232,
+                0.559133442706607
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.29511166402692457,
+                0.31504785299337335
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "push": false,
+              "v15_rps": 0.2726333307610345
+            }
+          }
+        },
+        "2026020556": {
+          "date": "2026-12-17",
+          "actual": [
+            3,
+            4
+          ],
+          "sides": [
+            "SEA",
+            "CBJ"
+          ],
+          "scheduled_utc": "2026-12-18T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.12979191833870338,
+                0.11486855399918375
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 0,
+              "p": [
+                0.3602664546397616,
+                0.3389226371890549
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.1725601386477686,
+                0.17702299502493543
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 1,
+              "p": [
+                0.5845964147389089,
+                0.5792589929363487
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.2545051977192685,
+                0.20562101854357678
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "push": false,
+              "v15_rps": 0.2944636079344435
+            }
+          }
+        },
+        "2026020557": {
+          "date": "2026-12-17",
+          "actual": [
+            1,
+            5
+          ],
+          "sides": [
+            "DAL",
+            "EDM"
+          ],
+          "scheduled_utc": "2026-12-18T01:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.24908166599322124,
+                0.23359789058281838
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 0,
+              "p": [
+                0.49908082110337726,
+                0.4833196567312552
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.4999135272774815,
+                0.492394413794017
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 0,
+              "p": [
+                0.7070456330941317,
+                0.7017082112915717
+              ]
+            },
+            "OU": {
+              "line": 5.5,
+              "loss": [
+                0.20899477275907805,
+                0.18598532083654432
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "push": false,
+              "v15_rps": 0.1780874673157959
+            }
+          }
+        },
+        "2026020558": {
+          "date": "2026-12-17",
+          "actual": [
+            0,
+            1
+          ],
+          "sides": [
+            "CAR",
+            "UTA"
+          ],
+          "scheduled_utc": "2026-12-18T02:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.4330519815957939,
+                0.472294826007207
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 0,
+              "p": [
+                0.65806685191992,
+                0.687237095919019
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.16510400829373884,
+                0.1909918013308416
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "event": 0,
+              "p": [
+                0.4063299254223578,
+                0.43702608770054174
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.2541918522146651,
+                0.3082525582426913
+              ],
+              "week8_sha256": "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d",
+              "push": false,
+              "v15_rps": 0.1919029183606423
+            }
+          }
+        },
+        "2026020559": {
+          "date": "2026-12-18",
+          "actual": [
+            3,
+            4
+          ],
+          "sides": [
+            "MTL",
+            "BUF"
+          ],
+          "scheduled_utc": "2026-12-19T00:30:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.29839771322297615,
+                0.32819799470182837
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 0,
+              "p": [
+                0.5462579182245106,
+                0.5728856733256893
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.1050293717100826,
+                0.09147314649253059
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 0,
+              "p": [
+                0.3240823532839803,
+                0.3024452785092381
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.2394351305912034,
+                0.1920986047351593
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "push": false,
+              "v15_rps": 0.3264108461874241
+            }
+          }
+        },
+        "2026020561": {
+          "date": "2026-12-18",
+          "actual": [
+            5,
+            1
+          ],
+          "sides": [
+            "NSH",
+            "NYR"
+          ],
+          "scheduled_utc": "2026-12-19T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.23637428350459955,
+                0.20270197521723599
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 1,
+              "p": [
+                0.5138166153552761,
+                0.5497756390229023
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.4699942310473411,
+                0.5001294742218891
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 1,
+              "p": [
+                0.3144387474139593,
+                0.2928016726392171
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.22858490917093657,
+                0.27998499652529407
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "push": false,
+              "v15_rps": 0.1975934120531162
+            }
+          }
+        },
+        "2026020562": {
+          "date": "2026-12-18",
+          "actual": [
+            2,
+            5
+          ],
+          "sides": [
+            "DET",
+            "PHI"
+          ],
+          "scheduled_utc": "2026-12-19T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.15143063092920916,
+                0.13525307350351798
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 0,
+              "p": [
+                0.3891408882772526,
+                0.36776768958612716
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.37981035150258835,
+                0.36278982145946637
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 0,
+              "p": [
+                0.6162875558556966,
+                0.6023203644734805
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.24542950964025803,
+                0.2337091388980026
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "push": false,
+              "v15_rps": 0.2582400723828949
+            }
+          }
+        },
+        "2026020563": {
+          "date": "2026-12-18",
+          "actual": [
+            4,
+            5
+          ],
+          "sides": [
+            "SEA",
+            "PIT"
+          ],
+          "scheduled_utc": "2026-12-19T00:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.1236277363337299,
+                0.1090798282544748
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 0,
+              "p": [
+                0.3516073610346204,
+                0.3302723546627462
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.1778404974576963,
+                0.18237068867662398
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 1,
+              "p": [
+                0.5782886088120262,
+                0.5729511870094661
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.21873187380089262,
+                0.1736032656656178
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "push": false,
+              "v15_rps": 0.2998237403967633
+            }
+          }
+        },
+        "2026020564": {
+          "date": "2026-12-18",
+          "actual": [
+            2,
+            3
+          ],
+          "sides": [
+            "ANA",
+            "MIN"
+          ],
+          "scheduled_utc": "2026-12-19T01:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.12979191833870338,
+                0.11486855399918375
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 0,
+              "p": [
+                0.3602664546397616,
+                0.3389226371890549
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.1778404974576963,
+                0.18981582731036975
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 1,
+              "p": [
+                0.5782886088120262,
+                0.5643214174298101
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.26079294758210503,
+                0.31551750812136786
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "push": false,
+              "v15_rps": 0.1946755921252198
+            }
+          }
+        },
+        "2026020565": {
+          "date": "2026-12-18",
+          "actual": [
+            4,
+            3
+          ],
+          "sides": [
+            "CAR",
+            "COL"
+          ],
+          "scheduled_utc": "2026-12-19T02:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.20986255906226245,
+                0.1861592688962306
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 1,
+              "p": [
+                0.5418924154063126,
+                0.5685382184987521
+              ]
+            },
+            "PL": {
+              "line": -1.5,
+              "loss": [
+                0.10832253633605897,
+                0.09454814281480861
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 0,
+              "p": [
+                0.32912389207722215,
+                0.30748681730247984
+              ]
+            },
+            "OU": {
+              "line": 6.5,
+              "loss": [
+                0.25015535181758963,
+                0.20171307204610348
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "push": false,
+              "v15_rps": 0.33719289791935747
+            }
+          }
+        },
+        "2026020566": {
+          "date": "2026-12-18",
+          "actual": [
+            3,
+            2
+          ],
+          "sides": [
+            "NYI",
+            "VGK"
+          ],
+          "scheduled_utc": "2026-12-19T03:00:00Z",
+          "rows": {
+            "ML": {
+              "line": 0,
+              "loss": [
+                0.40580532482610504,
+                0.4334577482661263
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 1,
+              "p": [
+                0.3629714882157118,
+                0.3416249182524248
+              ]
+            },
+            "PL": {
+              "line": 1.5,
+              "loss": [
+                0.15590073283833147,
+                0.1601441046442918
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "event": 1,
+              "p": [
+                0.6051573315378245,
+                0.5998199097352646
+              ]
+            },
+            "OU": {
+              "line": 6,
+              "loss": [
+                0.29093769335180536,
+                0.31106185249220064
+              ],
+              "week8_sha256": "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244",
+              "push": false,
+              "v15_rps": 0.2619800929171887
+            }
+          }
+        }
+      }
+    },
+    "normalized_results_sha256": "cc29e48bf4ac3b48c0968e7b962094aca8fbc31aa00a151c36dd5251c65878cb",
+    "official": [
+      {
+        "url": "https://api-web.nhle.com/v1/score/2026-12-14?check=20261229T052433Z",
+        "checked_utc": "2026-12-29T05:24:35.775871+00:00",
+        "sha256": "d93ae322c0a44692ceb76049b0bba697c7dabbcbc164e2bbef098cbb07d08926",
+        "rows": [
+          [
+            "2026020531",
+            "BUF",
+            "OTT",
+            "2026-12-14T19:00:00Z",
+            "OK",
+            "OFF",
+            4,
+            3,
+            "OT"
+          ],
+          [
+            "2026020532",
+            "FLA",
+            "PHI",
+            "2026-12-15T00:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            4,
+            "SO"
+          ],
+          [
+            "2026020533",
+            "EDM",
+            "MTL",
+            "2026-12-15T00:30:00Z",
+            "OK",
+            "OFF",
+            1,
+            4,
+            "REG"
+          ],
+          [
+            "2026020534",
+            "UTA",
+            "COL",
+            "2026-12-15T02:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            2,
+            "OT"
+          ],
+          [
+            "2026020535",
+            "VAN",
+            "SJS",
+            "2026-12-15T03:00:00Z",
+            "OK",
+            "OFF",
+            2,
+            5,
+            "REG"
+          ]
+        ]
+      },
+      {
+        "url": "https://api-web.nhle.com/v1/score/2026-12-15?check=20261229T052433Z",
+        "checked_utc": "2026-12-29T05:24:35.476483+00:00",
+        "sha256": "c7db3dfec68b19ed22b46050d22e6ad7204d39d88e7bbdbe796a6232d00ace54",
+        "rows": [
+          [
+            "2026020536",
+            "FLA",
+            "BOS",
+            "2026-12-16T00:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            4,
+            "OT"
+          ],
+          [
+            "2026020537",
+            "CGY",
+            "BUF",
+            "2026-12-16T00:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            4,
+            "OT"
+          ],
+          [
+            "2026020538",
+            "LAK",
+            "DET",
+            "2026-12-16T00:30:00Z",
+            "OK",
+            "OFF",
+            0,
+            3,
+            "REG"
+          ],
+          [
+            "2026020539",
+            "NYR",
+            "NJD",
+            "2026-12-16T00:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            2,
+            "REG"
+          ],
+          [
+            "2026020540",
+            "TBL",
+            "PIT",
+            "2026-12-16T00:00:00Z",
+            "OK",
+            "OFF",
+            2,
+            6,
+            "REG"
+          ],
+          [
+            "2026020541",
+            "CAR",
+            "CBJ",
+            "2026-12-16T00:00:00Z",
+            "OK",
+            "OFF",
+            8,
+            2,
+            "REG"
+          ],
+          [
+            "2026020542",
+            "WPG",
+            "STL",
+            "2026-12-16T01:00:00Z",
+            "OK",
+            "OFF",
+            2,
+            1,
+            "SO"
+          ],
+          [
+            "2026020543",
+            "SEA",
+            "NSH",
+            "2026-12-16T01:00:00Z",
+            "OK",
+            "OFF",
+            8,
+            2,
+            "REG"
+          ],
+          [
+            "2026020544",
+            "TOR",
+            "MIN",
+            "2026-12-16T01:00:00Z",
+            "OK",
+            "OFF",
+            2,
+            3,
+            "OT"
+          ],
+          [
+            "2026020545",
+            "NYI",
+            "UTA",
+            "2026-12-16T02:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            2,
+            "OT"
+          ],
+          [
+            "2026020546",
+            "WSH",
+            "DAL",
+            "2026-12-16T02:30:00Z",
+            "OK",
+            "OFF",
+            3,
+            1,
+            "REG"
+          ]
+        ]
+      },
+      {
+        "url": "https://api-web.nhle.com/v1/score/2026-12-16?check=20261229T052433Z",
+        "checked_utc": "2026-12-29T05:24:35.539915+00:00",
+        "sha256": "6078d35c66cb7f7e8e6a8b6c195371b49c5163fd9ca1d0713ac26830895617a0",
+        "rows": [
+          [
+            "2026020547",
+            "NYR",
+            "PHI",
+            "2026-12-17T00:30:00Z",
+            "OK",
+            "OFF",
+            2,
+            4,
+            "REG"
+          ],
+          [
+            "2026020548",
+            "NYI",
+            "COL",
+            "2026-12-17T02:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            5,
+            "REG"
+          ],
+          [
+            "2026020549",
+            "VAN",
+            "ANA",
+            "2026-12-17T02:00:00Z",
+            "OK",
+            "OFF",
+            2,
+            4,
+            "REG"
+          ],
+          [
+            "2026020550",
+            "SJS",
+            "VGK",
+            "2026-12-17T03:00:00Z",
+            "OK",
+            "OFF",
+            4,
+            3,
+            "SO"
+          ]
+        ]
+      },
+      {
+        "url": "https://api-web.nhle.com/v1/score/2026-12-17?check=20261229T052433Z",
+        "checked_utc": "2026-12-29T05:24:35.700682+00:00",
+        "sha256": "c9c2dca4fe22d7fcc0346bd9a32adcd67171fa62a99bcc89d7180373454c7b7f",
+        "rows": [
+          [
+            "2026020551",
+            "STL",
+            "BOS",
+            "2026-12-18T00:00:00Z",
+            "OK",
+            "OFF",
+            5,
+            3,
+            "REG"
+          ],
+          [
+            "2026020552",
+            "CGY",
+            "TBL",
+            "2026-12-18T00:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            4,
+            "OT"
+          ],
+          [
+            "2026020553",
+            "TOR",
+            "NJD",
+            "2026-12-18T00:30:00Z",
+            "OK",
+            "OFF",
+            1,
+            2,
+            "REG"
+          ],
+          [
+            "2026020554",
+            "LAK",
+            "PIT",
+            "2026-12-18T00:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            2,
+            "OT"
+          ],
+          [
+            "2026020555",
+            "DET",
+            "WSH",
+            "2026-12-18T00:00:00Z",
+            "OK",
+            "OFF",
+            4,
+            1,
+            "REG"
+          ],
+          [
+            "2026020556",
+            "SEA",
+            "CBJ",
+            "2026-12-18T00:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            4,
+            "OT"
+          ],
+          [
+            "2026020557",
+            "DAL",
+            "EDM",
+            "2026-12-18T01:00:00Z",
+            "OK",
+            "OFF",
+            1,
+            5,
+            "REG"
+          ],
+          [
+            "2026020558",
+            "CAR",
+            "UTA",
+            "2026-12-18T02:00:00Z",
+            "OK",
+            "OFF",
+            0,
+            1,
+            "REG"
+          ]
+        ]
+      },
+      {
+        "url": "https://api-web.nhle.com/v1/score/2026-12-18?check=20261229T052433Z",
+        "checked_utc": "2026-12-29T05:24:35.774826+00:00",
+        "sha256": "1c4ebed2bb4e13c21ab93ebb52a666492d820e2779309a4215bbbd335ea76a10",
+        "rows": [
+          [
+            "2026020559",
+            "MTL",
+            "BUF",
+            "2026-12-19T00:30:00Z",
+            "OK",
+            "OFF",
+            3,
+            4,
+            "OT"
+          ],
+          [
+            "2026020560",
+            "CHI",
+            "OTT",
+            "2026-12-18T18:00:00Z",
+            "OK",
+            "OFF",
+            5,
+            1,
+            "REG"
+          ],
+          [
+            "2026020561",
+            "NSH",
+            "NYR",
+            "2026-12-19T00:00:00Z",
+            "OK",
+            "OFF",
+            5,
+            1,
+            "REG"
+          ],
+          [
+            "2026020562",
+            "DET",
+            "PHI",
+            "2026-12-19T00:00:00Z",
+            "OK",
+            "OFF",
+            2,
+            5,
+            "REG"
+          ],
+          [
+            "2026020563",
+            "SEA",
+            "PIT",
+            "2026-12-19T00:00:00Z",
+            "OK",
+            "OFF",
+            4,
+            5,
+            "OT"
+          ],
+          [
+            "2026020564",
+            "ANA",
+            "MIN",
+            "2026-12-19T01:00:00Z",
+            "OK",
+            "OFF",
+            2,
+            3,
+            "REG"
+          ],
+          [
+            "2026020565",
+            "CAR",
+            "COL",
+            "2026-12-19T02:00:00Z",
+            "OK",
+            "OFF",
+            4,
+            3,
+            "OT"
+          ],
+          [
+            "2026020566",
+            "NYI",
+            "VGK",
+            "2026-12-19T03:00:00Z",
+            "OK",
+            "OFF",
+            3,
+            2,
+            "OT"
+          ]
+        ]
+      }
+    ],
+    "reproduction": "Call compare_december14_18(three_market_csv, totals_csv, scoreboard_by_date). The two CSVs are pinned above. Use source league dates and normalized row lists as pinned in official. Rerun and compare the reported score differences and intervals within 1e-12. Inputs in original order reproduce the normalized JSON result hash using compact serialization.",
+    "tests": "Pinned three-way table validated against 105 rows on 35 unique official IDs, signed spread and rule semantics, no duplicate market rows. The Day-0 OU RPS values match the independent totals fixture within 1e-12. Reproduced all original mean and marginal intervals. Duplicate fixture row rejected. Reversing the entire source order preserves simultaneous bands to 1e-12. Independent initial and final script implementations agree to 1e-12.",
+    "findings": "Week 8 minus Day-0 Brier is +.003940 ML and +.001467 PL, and ordered RPS is -.002131 OU. The signs remain when omitting any single date; every simultaneous band spans zero. ML squared-bias gap is +.000000238, with residual-variance gap +.003939801. Both ML AUCs near .51. PL underpredicted the recorded away covers on average by 5.96 and 6.36 percentage points (Day-0, Week 8). The squared-bias gap accounts for about one third of the PL Brier difference. The totals ordinal result contains one push. Keep the earlier V15 and exact-line findings as distinct sensitivities sharing the same games."
+  },
+  "A3_11": {
+    "completed_external": "December 26–28, 25 unique completed games from prior receipt. No new comparison games.",
+    "dec29_forecast_checks": {
+      "official": {
+        "url": "https://api-web.nhle.com/v1/score/2026-12-29?check=20261229T052433Z",
+        "checked_utc": "2026-12-29T05:24:35.640111+00:00",
+        "sha256": "5aea6cf03c4568f1610d974e5f39fe3800f56992baed0ae807927797762e8f2c",
+        "rows": [
+          [
+            "2026020626",
+            "CBJ",
+            "MTL",
+            "2026-12-30T00:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020627",
+            "DAL",
+            "OTT",
+            "2026-12-30T00:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020628",
+            "NSH",
+            "TBL",
+            "2026-12-30T00:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020629",
+            "DET",
+            "NYR",
+            "2026-12-30T00:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020630",
+            "CAR",
+            "PIT",
+            "2026-12-30T00:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020631",
+            "VGK",
+            "CHI",
+            "2026-12-30T01:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020632",
+            "SJS",
+            "CGY",
+            "2026-12-30T01:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020633",
+            "STL",
+            "COL",
+            "2026-12-30T02:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020634",
+            "NJD",
+            "UTA",
+            "2026-12-30T02:00:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020635",
+            "PHI",
+            "SEA",
+            "2026-12-30T02:40:00Z",
+            "OK",
+            "FUT"
+          ],
+          [
+            "2026020636",
+            "TOR",
+            "ANA",
+            "2026-12-30T03:00:00Z",
+            "OK",
+            "FUT"
+          ]
+        ]
+      },
+      "momentum": {
+        "url": "https://www.renenunez.dev/nhl/games",
+        "at": "2026-12-29T05:24:43.754247+00:00",
+        "sha256": "755a177408f2a47ab32e3d2bea367c8621cdddc104c974a57981ac4bc78e5eac",
+        "date_labels": [
+          "Dec 28, 2026"
+        ]
+      },
+      "puckcast_pregame_match": 11,
+      "momentum_match": 0,
+      "native_verified_pairs": 0,
+      "first_scheduled_start_ct": "2026-12-29 18:00 CST"
+    }
+  },
+  "cross_check": {
+    "pr80": "October independent publisher terms audit reconciled 12 workbook puck-line directions, zero exact two-sided prices and zero newly verified boards. None of these games or releases enters the December cohort. No new December 29 paired native receipts located in the latest pinned watch.",
+    "pr94": "Read-only PR status checked. No work counted.",
+    "pr99": "Verified prior 23 CT supplemental SHA-256 and retained original plan, scope, reporting and Week 8 release decision."
+  },
+  "state": "A3 remains active. Historical comparisons and weighting diagnostics complete for current fixtures. Original delivered snapshots and independent prospective native validation still open. A4/A5 use the existing 23 CT receipt.",
+  "next": "Check Dec 29 published forecast editions and capture any new immutable same-market main-line native pairs, with pre-start receipt, prior-date features and original release IDs. Keep January 17 and February 14 results sealed until closure. Revisit older delivery only with new original evidence.",
+  "unavailable": "No valid pricing-dependent returns, prospective native errors, claims of synchronization or actual cash evidence."
+}

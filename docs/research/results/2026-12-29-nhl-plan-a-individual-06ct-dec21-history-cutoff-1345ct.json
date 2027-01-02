@@ -1,0 +1,728 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T19:45:41.787Z",
+  "type": "A3 closing-slot supplement. December 21 first native pair history count and prior-date cutoff check using December 18–20 official finals.",
+  "verified_head_before": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 180,
+  "reference_heads": {
+    "PR80_start": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+    "PR80_latest": "e6422eaa26fad8360abd09f6b6b1b05e59f9d9ce",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "d2dd6e05d8be1bb63c63d8d21a24e76fa4dc2c9e1166f28b1df13e6f92d4ff16"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-oct27-stale-feature-confirmation-1338ct.json",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "09791015e2d40b5be36243f3123c1467107ef11c643cea828c74c3e44d753b24"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1331ct.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "5537d57c82233a1a1a2c5d50eaab657031850abe8da3c96fb9034a14d565929b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-official-start-and-settlement-1322ct.json",
+      "commit": "93fb84158c0332b67d1a702df06274a9268ed1a8",
+      "sha256": "613717875ee420003a61ffe3d98b69100b28f0438271d13879cacc3de32e0c58"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-dec21-native-start-readback.json",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "6114e90772f0e8374b4d75d3fd1d150a46d046244069fc0c3e73fff8f5cb83cb"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-history-and-quote-receipt-audit-1114ct.json",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "225d2950cc98742ac9f3d42eb805829dbee49605de3dc3920d177c04798f2ff9"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-05ct-phase2-feature-chronology.json",
+      "commit": "d01a05f9fe3e6da0f354e0d958ce1156bb5d0768",
+      "sha256": "aa91072217cb12df0d2ed3d14c92b14efdffa5595adfef43fbbfe8293f12207a"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-v11-features.md",
+      "commit": "db670e768d4b74a143c269126045dd2ae8273410",
+      "sha256": "e356e6400ff6c8993726196bbc6442f6626dacf1d48db59afa45fbf8075aedb2"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec20_official_finals.csv",
+      "commit": "608c2e8972de17a33f3322f332a6beeb422bf4be",
+      "sha256": "961d5f890d944c5d4a2c63fce221d9dcb5f69ebc780b6cdaf59035bf3687959c"
+    },
+    {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "commit": "eefe10b26ee04ac87fd235188aeb8e1ff2621e89",
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-oct27-influence-results.md",
+      "commit": "e6422eaa26fad8360abd09f6b6b1b05e59f9d9ce",
+      "sha256": "bee8477cde58a20a5dd4c72afdf024890e61d0349005f5b91328b65e78e3c372"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "e6422eaa26fad8360abd09f6b6b1b05e59f9d9ce",
+      "sha256": "1606879923761e5f80ad88eccb7338a8e802e744edebdc2a20b3307c3b78e9d9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T193224Z.csv",
+      "commit": "e6422eaa26fad8360abd09f6b6b1b05e59f9d9ce",
+      "sha256": "74be8affb592566e99c3c63f1869f5830d1f4915b3649b1b4a0e0d6f5a2d00bc"
+    }
+  ],
+  "objective": "Determine whether eligible official league-date results reconcile the history count reported by the December 21 prior-feature archive. Verify the age and cutoff classification without reconstructing the missing raw feature file or scoring the five sealed target games.",
+  "population": {
+    "archived_starting_history": 558,
+    "starting_history_window": "2026-09-29 to 2026-12-17 inclusive, verified in the prior V11 source report",
+    "independently_read_tail_games": 26,
+    "tail_window": "December 18–20, 2026 NHL league dates, official IDs 2026020559 through 2026020584",
+    "target_dates": "December 21 only for archive input cutoff and preserved game IDs",
+    "first_archive_target_games": 5,
+    "target_game_results_opened": 0,
+    "target_games_scored": 0,
+    "reused_official_reports": 16,
+    "newly_checked_reports": 10,
+    "models": "Same-run Day-0 OU V1 and V15 Conditional Count V6. Individual game totals only."
+  },
+  "archive": {
+    "expected_history_count": 584,
+    "official_cutoff": "2026-12-21",
+    "reported_history_sha256": "c50b39b5cf13cd30bd9f8a934bb7d783d73f44e99f5397900aaf92aee99b3f6d",
+    "missing_original_features_sha256": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31",
+    "scored_export_sha256": "90c858de79148190e878cc695bb3679001449281733b08b6a19c960da17c7ad6",
+    "scored_export_timestamp_utc": "2026-12-21T16:04:29.373357Z",
+    "original_forecast_issue": "Archive receipt timestamp is not a verified original model issue time.",
+    "price_quote_cutoff": "Original quote receipt or exact observed price time unavailable.",
+    "release_ids": [
+      "NHL-OU-DAY0-V1-2026-10-25",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    ]
+  },
+  "method": [
+    "Read official NHL Game Summary reports for exactly the 26 contiguous historical game IDs after the reference checkpoint through its new December 20 league date. Require official game number, Final status, league date, ordered teams, valid scoring-row totals, and final goals. Cross-check all nine December 20 totals against the earlier verified league CSV, and shared December 18–19 rows against the previously pinned 65-game timing and settlement record when applicable.",
+    "Use the official NHL league date as primary feature cutoff. Interpret reported 12-hour venue start and end with the saved scheduled time to resolve AM/PM when a scheduled row exists. Use standard December UTC offsets. ABT, MBT and PCT venue labels are assumed offsets; add an hour conservatively for those finish bounds and add one minute for report precision. For December 18 Chicago at Ottawa, the scheduled time is absent in the checked forecast ledger, so accept both plausible AM/PM readings to bound its completion. Require all upper bounds to precede the saved December 21 archive timestamp.",
+    "Check the independent 558-game prior-count assertion and identity, then add only the non-overlapping official 26-game tail. Compare league-date selection with a naive UTC start-date cutoff and a naive UTC end-date cutoff; report the affected IDs separately.",
+    "Compare recent qualifying matchups for ten involved teams in the five frozen targets, using only prior-game results. Verify that neither target result nor a guessed feature payload enters the evidence. Hash factual projections for reproducibility, leaving original byte identities exactly as asserted in the archive record."
+  ],
+  "findings": {
+    "counts": {
+      "2026-12-18": 8,
+      "2026-12-19": 9,
+      "2026-12-20": 9
+    },
+    "prior_finals": 584,
+    "old_count": 558,
+    "reported_end_crosses_dec21": [
+      "2026020578",
+      "2026020579",
+      "2026020580",
+      "2026020581",
+      "2026020582",
+      "2026020583",
+      "2026020584"
+    ],
+    "reported_start_crosses_dec21": [
+      "2026020581",
+      "2026020582",
+      "2026020583",
+      "2026020584"
+    ],
+    "last_reported": {
+      "id": "2026020583",
+      "league_date": "2026-12-20",
+      "away": "ANA",
+      "home": "EDM",
+      "away_goals": 2,
+      "home_goals": 3,
+      "period": "REG",
+      "raw_zone": "ABT",
+      "scheduled_utc": "2026-12-21T00:00:00Z",
+      "official_start_minute_utc": "2026-12-21T01:08:00.000Z",
+      "official_end_minute_utc": "2026-12-21T03:47:00.000Z",
+      "end_availability_upper_utc": "2026-12-21T04:48:00.000Z",
+      "direction_contract_snapshot": null,
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020583.HTM",
+      "report_projection_sha256": "2620c3318a6863364bf48ea23ec538d216f227919aeaa8e28875624530e92785"
+    },
+    "latest_conservative_end": {
+      "id": "2026020583",
+      "league_date": "2026-12-20",
+      "away": "ANA",
+      "home": "EDM",
+      "away_goals": 2,
+      "home_goals": 3,
+      "period": "REG",
+      "raw_zone": "ABT",
+      "scheduled_utc": "2026-12-21T00:00:00Z",
+      "official_start_minute_utc": "2026-12-21T01:08:00.000Z",
+      "official_end_minute_utc": "2026-12-21T03:47:00.000Z",
+      "end_availability_upper_utc": "2026-12-21T04:48:00.000Z",
+      "direction_contract_snapshot": null,
+      "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020583.HTM",
+      "report_projection_sha256": "2620c3318a6863364bf48ea23ec538d216f227919aeaa8e28875624530e92785"
+    },
+    "archive_received_utc": "2026-12-21T16:04:29.373357Z",
+    "conservative_run_lead_seconds": 40589.373,
+    "targets": [
+      {
+        "team": "CAR",
+        "last": "2026020565"
+      },
+      {
+        "team": "CBJ",
+        "last": "2026020572"
+      },
+      {
+        "team": "FLA",
+        "last": "2026020568"
+      },
+      {
+        "team": "PHI",
+        "last": "2026020576"
+      },
+      {
+        "team": "STL",
+        "last": "2026020571"
+      },
+      {
+        "team": "TOR",
+        "last": "2026020570"
+      },
+      {
+        "team": "UTA",
+        "last": "2026020569"
+      },
+      {
+        "team": "VAN",
+        "last": "2026020575"
+      },
+      {
+        "team": "VGK",
+        "last": "2026020566"
+      },
+      {
+        "team": "WSH",
+        "last": "2026020571"
+      }
+    ],
+    "periods": {
+      "OT": 8,
+      "REG": 17,
+      "SO": 1
+    },
+    "computed_history_count": 584,
+    "head_cutoff": "strictly earlier than 2026-12-21 league date",
+    "naive_utc_start_date_history_count_if_same_558_prefix": 580,
+    "naive_utc_end_date_history_count_if_same_558_prefix": 577,
+    "pregame_watch": {
+      "count": 11,
+      "future": 11,
+      "checked_utc": "2026-12-29T19:32:29.102587+00:00",
+      "first_scheduled_utc": "2026-12-30T00:00:00Z"
+    },
+    "reconciliation": "The 26 eligible historical results account for the number of rows after the 558-game checkpoint and before the December 21 league date. This corroborates the count and availability boundary. The original archive row membership and ordering, input ingest, or feature bytes are not authenticated by counts alone."
+  },
+  "verification": {
+    "official_final_reports": 26,
+    "native_dec21_target_results_opened": 0,
+    "original_archive_features_recovered": false,
+    "official_nearest_end_bound_utc": "2026-12-21T04:48:00.000Z",
+    "prior_record_byte_exact": true,
+    "dec20_previous_final_csv_matches": 9,
+    "distinct_tail_games": 26,
+    "official_report_projection_sha256": "aa543691db65de77c766e508b1204b2af3474943e014deaa6cdd4238b3b7c03d",
+    "reports": [
+      {
+        "id": "2026020559",
+        "league_date": "2026-12-18",
+        "away": "MTL",
+        "home": "BUF",
+        "away_goals": 3,
+        "home_goals": 4,
+        "period": "OT",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-19T00:30:00Z",
+        "official_start_minute_utc": "2026-12-19T00:38:00.000Z",
+        "official_end_minute_utc": "2026-12-19T03:15:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T03:16:00.000Z",
+        "direction_contract_snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020559.HTM",
+        "report_projection_sha256": "943632ebf377fceade31dd77efa54c179a8286ed72228992c4f9523f03af0925"
+      },
+      {
+        "id": "2026020560",
+        "league_date": "2026-12-18",
+        "away": "CHI",
+        "home": "OTT",
+        "away_goals": 5,
+        "home_goals": 1,
+        "period": "REG",
+        "raw_zone": "CET",
+        "scheduled_utc": null,
+        "official_start_minute_utc": null,
+        "official_end_minute_utc": null,
+        "end_availability_upper_utc": "2026-12-18T20:59:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020560.HTM",
+        "report_projection_sha256": "1e7c5d0a774aa964d0eb2287a4356adcf651e8eaa79100f54ea0d7781bf10587"
+      },
+      {
+        "id": "2026020561",
+        "league_date": "2026-12-18",
+        "away": "NSH",
+        "home": "NYR",
+        "away_goals": 5,
+        "home_goals": 1,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-19T00:00:00Z",
+        "official_start_minute_utc": "2026-12-19T00:08:00.000Z",
+        "official_end_minute_utc": "2026-12-19T02:42:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T02:43:00.000Z",
+        "direction_contract_snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020561.HTM",
+        "report_projection_sha256": "f6ac3d3b9f5171b8ce5988d420ae8d73a985fe6509c5d56e528666ce892d8769"
+      },
+      {
+        "id": "2026020562",
+        "league_date": "2026-12-18",
+        "away": "DET",
+        "home": "PHI",
+        "away_goals": 2,
+        "home_goals": 5,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-19T00:00:00Z",
+        "official_start_minute_utc": "2026-12-19T00:08:00.000Z",
+        "official_end_minute_utc": "2026-12-19T02:32:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T02:33:00.000Z",
+        "direction_contract_snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020562.HTM",
+        "report_projection_sha256": "51e787993d5397a3d99567a8d5beb31422e3ada64e20575e03ed3b425d44a5ef"
+      },
+      {
+        "id": "2026020563",
+        "league_date": "2026-12-18",
+        "away": "SEA",
+        "home": "PIT",
+        "away_goals": 4,
+        "home_goals": 5,
+        "period": "OT",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-19T00:00:00Z",
+        "official_start_minute_utc": "2026-12-19T00:08:00.000Z",
+        "official_end_minute_utc": "2026-12-19T02:42:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T02:43:00.000Z",
+        "direction_contract_snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020563.HTM",
+        "report_projection_sha256": "73db03ebd5b1bcef5bf1da67db5b4cdfee2955d44fed53781ef61e439f65a334"
+      },
+      {
+        "id": "2026020564",
+        "league_date": "2026-12-18",
+        "away": "ANA",
+        "home": "MIN",
+        "away_goals": 2,
+        "home_goals": 3,
+        "period": "REG",
+        "raw_zone": "CST",
+        "scheduled_utc": "2026-12-19T01:00:00Z",
+        "official_start_minute_utc": "2026-12-19T01:08:00.000Z",
+        "official_end_minute_utc": "2026-12-19T03:42:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T03:43:00.000Z",
+        "direction_contract_snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020564.HTM",
+        "report_projection_sha256": "982f7da35e44e96c72eda213227b29bae45f9c83414016ab09a8c18f9a5ee085"
+      },
+      {
+        "id": "2026020565",
+        "league_date": "2026-12-18",
+        "away": "CAR",
+        "home": "COL",
+        "away_goals": 4,
+        "home_goals": 3,
+        "period": "OT",
+        "raw_zone": "MST",
+        "scheduled_utc": "2026-12-19T02:00:00Z",
+        "official_start_minute_utc": "2026-12-19T02:12:00.000Z",
+        "official_end_minute_utc": "2026-12-19T05:00:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T05:01:00.000Z",
+        "direction_contract_snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020565.HTM",
+        "report_projection_sha256": "a2879e9a82d625c17debb1dde7ff7564c8f858a572a4342cd1aa20cead1b0ff6"
+      },
+      {
+        "id": "2026020566",
+        "league_date": "2026-12-18",
+        "away": "NYI",
+        "home": "VGK",
+        "away_goals": 3,
+        "home_goals": 2,
+        "period": "OT",
+        "raw_zone": "PST",
+        "scheduled_utc": "2026-12-19T03:00:00Z",
+        "official_start_minute_utc": "2026-12-19T03:08:00.000Z",
+        "official_end_minute_utc": "2026-12-19T05:46:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T05:47:00.000Z",
+        "direction_contract_snapshot": "NHL_V11_RESEARCH_2026-12-18_99900d4371c5",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020566.HTM",
+        "report_projection_sha256": "59709373bd4de61567c57f88eea0e54cbd3be09837b7d891eec32f37c18ecd50"
+      },
+      {
+        "id": "2026020567",
+        "league_date": "2026-12-19",
+        "away": "BOS",
+        "home": "NJD",
+        "away_goals": 2,
+        "home_goals": 5,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-19T17:00:00Z",
+        "official_start_minute_utc": "2026-12-19T17:08:00.000Z",
+        "official_end_minute_utc": "2026-12-19T19:41:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T19:42:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020567.HTM",
+        "report_projection_sha256": "b0504e1db83b4efec3bc9f8193f1e228b9a79a7df58e7ff758d126c23579524e"
+      },
+      {
+        "id": "2026020568",
+        "league_date": "2026-12-19",
+        "away": "CGY",
+        "home": "FLA",
+        "away_goals": 1,
+        "home_goals": 4,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-19T18:00:00Z",
+        "official_start_minute_utc": "2026-12-19T18:08:00.000Z",
+        "official_end_minute_utc": "2026-12-19T20:37:00.000Z",
+        "end_availability_upper_utc": "2026-12-19T20:38:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020568.HTM",
+        "report_projection_sha256": "42279793a8f2f4e7df950ab6bde2be4884a58f2b2e8092f1d4aee881315f7f43"
+      },
+      {
+        "id": "2026020569",
+        "league_date": "2026-12-19",
+        "away": "UTA",
+        "home": "EDM",
+        "away_goals": 2,
+        "home_goals": 3,
+        "period": "OT",
+        "raw_zone": "ABT",
+        "scheduled_utc": "2026-12-19T20:30:00Z",
+        "official_start_minute_utc": "2026-12-19T21:45:00.000Z",
+        "official_end_minute_utc": "2026-12-20T00:14:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T01:15:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020569.HTM",
+        "report_projection_sha256": "ebabf4937e4c45457b54534128d1631e73327f96be5c3a1d6214b26dae04e4dc"
+      },
+      {
+        "id": "2026020570",
+        "league_date": "2026-12-19",
+        "away": "TBL",
+        "home": "TOR",
+        "away_goals": 5,
+        "home_goals": 1,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-20T00:00:00Z",
+        "official_start_minute_utc": "2026-12-20T00:15:00.000Z",
+        "official_end_minute_utc": "2026-12-20T02:48:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T02:49:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020570.HTM",
+        "report_projection_sha256": "3e3becb69eb38dd6ab792cb9def3550463728eafe428b6ae07866a7bb132199a"
+      },
+      {
+        "id": "2026020571",
+        "league_date": "2026-12-19",
+        "away": "STL",
+        "home": "WSH",
+        "away_goals": 5,
+        "home_goals": 2,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-20T00:00:00Z",
+        "official_start_minute_utc": "2026-12-20T00:08:00.000Z",
+        "official_end_minute_utc": "2026-12-20T02:35:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T02:36:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020571.HTM",
+        "report_projection_sha256": "78b7fc3970e954da01ce072d3b0f3d60ebc1920cb43ef80f193aa16748d3f1f7"
+      },
+      {
+        "id": "2026020572",
+        "league_date": "2026-12-19",
+        "away": "LAK",
+        "home": "CBJ",
+        "away_goals": 5,
+        "home_goals": 6,
+        "period": "SO",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-20T00:00:00Z",
+        "official_start_minute_utc": "2026-12-20T00:09:00.000Z",
+        "official_end_minute_utc": "2026-12-20T03:04:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T03:05:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020572.HTM",
+        "report_projection_sha256": "80b13e77e0ef84301cb1cc4393625194f7c64f0c6acdd44456df266c0e1fda1d"
+      },
+      {
+        "id": "2026020573",
+        "league_date": "2026-12-19",
+        "away": "MTL",
+        "home": "MIN",
+        "away_goals": 4,
+        "home_goals": 3,
+        "period": "OT",
+        "raw_zone": "CST",
+        "scheduled_utc": "2026-12-20T00:00:00Z",
+        "official_start_minute_utc": "2026-12-20T00:15:00.000Z",
+        "official_end_minute_utc": "2026-12-20T02:45:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T02:46:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020573.HTM",
+        "report_projection_sha256": "c0e9db928ce1be7f051291d901664ad2778ae752bcb6149b84b2d8b4b1ba1e1a"
+      },
+      {
+        "id": "2026020574",
+        "league_date": "2026-12-19",
+        "away": "DAL",
+        "home": "WPG",
+        "away_goals": 2,
+        "home_goals": 4,
+        "period": "REG",
+        "raw_zone": "MBT",
+        "scheduled_utc": "2026-12-20T00:00:00Z",
+        "official_start_minute_utc": "2026-12-20T01:16:00.000Z",
+        "official_end_minute_utc": "2026-12-20T03:45:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T04:46:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020574.HTM",
+        "report_projection_sha256": "52dd51102f61fcef218019420fc1964c9118a2ea7ed942298bf28e71575879ab"
+      },
+      {
+        "id": "2026020575",
+        "league_date": "2026-12-19",
+        "away": "SJS",
+        "home": "VAN",
+        "away_goals": 2,
+        "home_goals": 1,
+        "period": "REG",
+        "raw_zone": "PCT",
+        "scheduled_utc": "2026-12-20T03:00:00Z",
+        "official_start_minute_utc": "2026-12-20T04:10:00.000Z",
+        "official_end_minute_utc": "2026-12-20T06:47:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T07:48:00.000Z",
+        "direction_contract_snapshot": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020575.HTM",
+        "report_projection_sha256": "e63c13ccf0602152fba0b1a0863be5337514bccaf579f233611a79ae946adfc3"
+      },
+      {
+        "id": "2026020576",
+        "league_date": "2026-12-20",
+        "away": "PHI",
+        "home": "BOS",
+        "away_goals": 4,
+        "home_goals": 1,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-20T18:00:00Z",
+        "official_start_minute_utc": "2026-12-20T18:08:00.000Z",
+        "official_end_minute_utc": "2026-12-20T20:37:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T20:38:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020576.HTM",
+        "report_projection_sha256": "2347154c0b101fbbeb408023135b86084bc04b75f2a366d54a8995db8a4ecc1f"
+      },
+      {
+        "id": "2026020577",
+        "league_date": "2026-12-20",
+        "away": "OTT",
+        "home": "CHI",
+        "away_goals": 5,
+        "home_goals": 2,
+        "period": "REG",
+        "raw_zone": "CET",
+        "scheduled_utc": "2026-12-20T13:00:00Z",
+        "official_start_minute_utc": "2026-12-20T13:19:00.000Z",
+        "official_end_minute_utc": "2026-12-20T15:52:00.000Z",
+        "end_availability_upper_utc": "2026-12-20T15:53:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020577.HTM",
+        "report_projection_sha256": "be073fadfed32f46927554b662e6020cd29392ae474187384f52c9bd95fe092f"
+      },
+      {
+        "id": "2026020578",
+        "league_date": "2026-12-20",
+        "away": "TBL",
+        "home": "DET",
+        "away_goals": 1,
+        "home_goals": 4,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-20T22:00:00Z",
+        "official_start_minute_utc": "2026-12-20T22:08:00.000Z",
+        "official_end_minute_utc": "2026-12-21T00:41:00.000Z",
+        "end_availability_upper_utc": "2026-12-21T00:42:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020578.HTM",
+        "report_projection_sha256": "ff75654e1dc89db5fb12d93333139cb2a9550ff6ccc1299f06e82950f554035d"
+      },
+      {
+        "id": "2026020579",
+        "league_date": "2026-12-20",
+        "away": "LAK",
+        "home": "BUF",
+        "away_goals": 2,
+        "home_goals": 5,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-20T23:00:00Z",
+        "official_start_minute_utc": "2026-12-20T23:08:00.000Z",
+        "official_end_minute_utc": "2026-12-21T01:42:00.000Z",
+        "end_availability_upper_utc": "2026-12-21T01:43:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020579.HTM",
+        "report_projection_sha256": "27c85a00ac479a9e76f9a5d5dc882edad8f65dd457f5134c76a3054bfeb7ac72"
+      },
+      {
+        "id": "2026020580",
+        "league_date": "2026-12-20",
+        "away": "DAL",
+        "home": "WPG",
+        "away_goals": 5,
+        "home_goals": 3,
+        "period": "REG",
+        "raw_zone": "MBT",
+        "scheduled_utc": "2026-12-20T22:00:00Z",
+        "official_start_minute_utc": "2026-12-20T23:11:00.000Z",
+        "official_end_minute_utc": "2026-12-21T01:39:00.000Z",
+        "end_availability_upper_utc": "2026-12-21T02:40:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020580.HTM",
+        "report_projection_sha256": "0369cf4b6df549994bf6ba572313e1f4e7dbb61274cad34e532e9967028ce2c5"
+      },
+      {
+        "id": "2026020581",
+        "league_date": "2026-12-20",
+        "away": "NSH",
+        "home": "NJD",
+        "away_goals": 3,
+        "home_goals": 2,
+        "period": "REG",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-21T00:00:00Z",
+        "official_start_minute_utc": "2026-12-21T00:08:00.000Z",
+        "official_end_minute_utc": "2026-12-21T02:39:00.000Z",
+        "end_availability_upper_utc": "2026-12-21T02:40:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020581.HTM",
+        "report_projection_sha256": "05d36b0b03c95c184c01c79a0a40b4da9b46a4d481af2e1b9bdc5ce42088cbc9"
+      },
+      {
+        "id": "2026020582",
+        "league_date": "2026-12-20",
+        "away": "NYR",
+        "home": "NYI",
+        "away_goals": 3,
+        "home_goals": 4,
+        "period": "OT",
+        "raw_zone": "EST",
+        "scheduled_utc": "2026-12-21T00:00:00Z",
+        "official_start_minute_utc": "2026-12-21T00:09:00.000Z",
+        "official_end_minute_utc": "2026-12-21T02:46:00.000Z",
+        "end_availability_upper_utc": "2026-12-21T02:47:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020582.HTM",
+        "report_projection_sha256": "bb4665691dddaadeb9c4e36e005c6141ed2286f094d5d96ef1510119a1ed9f12"
+      },
+      {
+        "id": "2026020583",
+        "league_date": "2026-12-20",
+        "away": "ANA",
+        "home": "EDM",
+        "away_goals": 2,
+        "home_goals": 3,
+        "period": "REG",
+        "raw_zone": "ABT",
+        "scheduled_utc": "2026-12-21T00:00:00Z",
+        "official_start_minute_utc": "2026-12-21T01:08:00.000Z",
+        "official_end_minute_utc": "2026-12-21T03:47:00.000Z",
+        "end_availability_upper_utc": "2026-12-21T04:48:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020583.HTM",
+        "report_projection_sha256": "2620c3318a6863364bf48ea23ec538d216f227919aeaa8e28875624530e92785"
+      },
+      {
+        "id": "2026020584",
+        "league_date": "2026-12-20",
+        "away": "SEA",
+        "home": "COL",
+        "away_goals": 4,
+        "home_goals": 5,
+        "period": "OT",
+        "raw_zone": "MST",
+        "scheduled_utc": "2026-12-21T01:00:00Z",
+        "official_start_minute_utc": "2026-12-21T01:08:00.000Z",
+        "official_end_minute_utc": "2026-12-21T03:42:00.000Z",
+        "end_availability_upper_utc": "2026-12-21T03:43:00.000Z",
+        "direction_contract_snapshot": null,
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020584.HTM",
+        "report_projection_sha256": "c3455d57be6037c688c54d700b59e945fe9f39c94b159d2fc10d2d5947ecdc12"
+      }
+    ]
+  },
+  "decision": "Using NHL league dates and final times corroborates the December 21 archive's 584-row historical count and the admissibility of its 26-game added tail. Seven prior-date games finished after UTC midnight; four also started after UTC midnight. This resolves a calendar-boundary audit for the existing native input history, while the original December 21 pregame feature member remains missing. No native score or model decision follows.",
+  "latest_reference_synthesis": "PR #80 now reports that dropping historical October 27 stale-input LAK at CHI changes none of its six date-pooled fitting-cohort rankings. This handoff adds no A3 independent game. This run does not re-estimate that already inspected comparison. The fixed December 29 schedule and original frozen pairs remain unchanged.",
+  "plan": {
+    "A3_history": "The December 21 saved archive count and prior-date scope are corroborated. Exact Dec 15 and Dec 16 original Week 8 raw files and the original Dec 21 feature member are still required.",
+    "A3_external": "December 26–28 remains 25/25 verified. The earlier December 21 external comparison covers games 2026020588 and 2026020589. The December 29 separate panel awaits 11 official actual starts and eligible finals.",
+    "A3_native": {
+      "candidates_29": 11,
+      "exact_65_29": 6,
+      "candidates_combined": 16,
+      "exact_65_combined": 10,
+      "feature_cutoff_29_utc": "2026-12-29T13:13:14Z",
+      "ordered_through": "2027-01-17",
+      "exact_65_through": "2027-02-14",
+      "outcome_access": "Sealed."
+    },
+    "A4": "Open for approval, exposure, original timing and independent validation.",
+    "A5": "Open for original dated rules, dispatch, and timely original forecast and quote evidence."
+  },
+  "limits": "Twenty-six historical input results, no added forecast games or prospective results, original archive byte identity still unavailable. Reported end minute is not independent proof of feed availability at that minute. The conservative bound only verifies completion before the recorded archive receipt. Model error, calibration, market-relative returns, cash and synchronization are unavailable for this input-count audit.",
+  "next": "Preserve the first 18:00 CT December 29 scheduled start. Verify separate actual-start evidence for each of 11 frozen IDs and grade the publisher panel after eligible finals. Keep native January 17 and February 14 evaluation seals. Reopen the original-file search only on changed evidence.",
+  "delivery": "Same-slot after December 28 night 06 CT. Nine scheduled slots already verified; preceding 06 CT gap remains. Verify exact bytes, SHA-256, live PR head, single permitted addition, and key. Report CI separately."
+}

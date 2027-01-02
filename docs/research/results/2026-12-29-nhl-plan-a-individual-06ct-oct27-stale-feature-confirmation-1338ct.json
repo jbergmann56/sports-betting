@@ -1,0 +1,628 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T19:38:21.955Z",
+  "type": "A3 same-slot independent validation of stale October 27 archived V15 features with official result and completed-game chronology.",
+  "verified_head_before": "7a2522cb95405208d4d55abb8291521fb05a1060",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 179,
+  "reference_heads": {
+    "PR80": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "d2dd6e05d8be1bb63c63d8d21a24e76fa4dc2c9e1166f28b1df13e6f92d4ff16"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1331ct.md",
+      "commit": "7a2522cb95405208d4d55abb8291521fb05a1060",
+      "sha256": "5537d57c82233a1a1a2c5d50eaab657031850abe8da3c96fb9034a14d565929b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-official-start-and-settlement-1322ct.json",
+      "commit": "93fb84158c0332b67d1a702df06274a9268ed1a8",
+      "sha256": "613717875ee420003a61ffe3d98b69100b28f0438271d13879cacc3de32e0c58"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-feature-vintage-results.md",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "e5bfb0a5284ee0932138136979cdd2ddb7e6a3f377579e9784a5ed2ec01fc7ed"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-oct27-influence-protocol.md",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "ec23018b2d4fa1b4e61bf64121282031357f80a12409453690757f6819559171"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/feature_vintage.py",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "c48f187458be7127519487262ed49cd3a1e4d2aaca58ff5ff6447e7b15a054b3"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/feature_vintage_checks.csv",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "ad52f9ceb4eae6df0ae04d511e3b5fcfb9e8d2dbdac74a861f3b606b0538c68f"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/feature_vintage_comparison.csv",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "9cce319e846cfbd40e929be0131382afeb20109a3f0fa05c5da78dc367a327a0"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/feature_vintage_games.csv",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "30965a2f39a4277c873f2b8179f5bf10561a7d0c0dc6bbffd146d3ab6fbf8285"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/feature_vintage_history.csv",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "3e717d0eb13924970a2f731cc429b7274dc2011dcbd054350f85221a222dea64"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/feature_vintage_identity.csv",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "b579f80bba2fe79f41b2898e3458866e8fa169cb0c70af2614287be3605a98d0"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/feature_vintage_sources.csv",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "f8cc5dd260b72eea9e3071758bbfe8187bd468b6516a7a0d401fdde9cb7fe01e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T191953Z.csv",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "a0753341ff65e21b56c4e186724cc69fbba587f0eb620eeebf07b08e5b25ab8d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-feature-vintage-protocol.md",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "153c7877c89f1e6450bf43bc28a5054e9397ed1ce979b7bb7e792e55d8749f91"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-october-kelly-cohort.md",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "300e7a89b22ff517be6352155e058116caa1f145eca23e89bc819835abb54e50"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/october_cohort_games.csv",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "103e35ef5a983284d88e315ff65f6bd1e0cd1e4dbfc9a02757c99e2cb348f087"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "1b491577abe280f248c0b1d11fdc85f64dcd0895",
+      "sha256": "13d1bfc93f3048cf0835ee7b5c923b393be0010719efae6cc9206072f6c48370"
+    }
+  ],
+  "objective": "Verify whether the archived October 27 V15 staleness was caused by omitting an already final game that should enter prior-date inputs. Reproduce the affected history, rest and scoring features from official results without rescoring the target or changing archived forecasts.",
+  "population": {
+    "originalHistoryLeagueGames": 184,
+    "originalHistoryThrough": "2026-10-25",
+    "completePriorDateLeagueGames": 187,
+    "completeHistoryThrough": "2026-10-26",
+    "targetDate": "2026-10-27",
+    "matchesInOriginalTenGameRun": 10,
+    "teamsInThatRun": 20,
+    "officialReports": 24,
+    "focusedPriorTeamGames": 21,
+    "otherLeagueGamesWithNoTargetTeams": 2,
+    "targetHeaderOnly": 1,
+    "affectedTargets": 1,
+    "originalFourteenGameFittingCohort": "October 27 and 28; game 2026020190 belongs to all three archived market records of the same physical game. This target remains prior training evidence. The later October 27 eleven-game communication and separate BetUS edition are excluded."
+  },
+  "release": {
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "v15_model_sha256": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff",
+    "baseline": "Original October 27 Conditional Count V6 feature vectors from the first ten-game run. Counterpart is the same feature definition with official October 26 completed history. Day-0 remains the established comparator for model scoring and no model scores were calculated here.",
+    "archived_v15_feature_digest_from_independent_source": "c857f5a597d66a9318acb0e5345d371c0599d64c0b28b2c9f1084d545883029d",
+    "reported_originalFeatureDigestStatus": "Exact recovered October 27 file corroborated by the #80 receipt and its identity ledger. This workspace independently verified the shared evidence and the feature differences, without rehashing the original private raw feature file.",
+    "chronology": {
+      "original_run_utc": "2026-10-27T14:53:15Z",
+      "omitted_official_end_minute_utc": "2026-10-27T01:49:00.000Z",
+      "omitted_end_to_run_seconds": 47055,
+      "target_reported_start_utc": "2026-10-28T00:08:00.000Z",
+      "run_to_target_reported_start_seconds": 33285
+    },
+    "quote_cutoff": "Original bookmaker response receipt and exact price capture time are unavailable. No timely quote or release availability inference from the completed-game clock."
+  },
+  "method": [
+    "Select all games before October 27 involving LAK or CHI from the pinned 358-match history ledger. Verify the 21 total original prior-team histories against NHL Game Summary physical IDs, dates, ordered teams, final goals and finishing periods. Verify the other two October 26 games and confirm none of their teams appears in the ten-game target cohort. Read the target report header to verify its reported actual start without extracting its result into the analysis.",
+    "Treat October 25 or October 26 as inclusive prior-history endpoints, using official league dates. Count completed team games; compute target-day minus last-played league-date rest. Compute means of the most recent five and ten available games. Sum the four GF10 and GA10 rates and divide by two for raw10_env. For scoring acceleration subtract the ten-game environment from the equivalent five-game environment. Average home GF10 with away GA10 for home_match_env and away GF10 with home GA10 for away_match_env. Home rest minus away rest supplies rest_diff. Sum teams with one day of rest for b2b_count.",
+    "Verify that the exact fields that change match the new #80 vintage table. Use the official reported minute and the stated archived model run time to verify the missing result was final before the scorer began. Keep the original run, alternate history and November rebuild separate. Recompute no odds, probabilities, target losses, or market performance."
+  ],
+  "findings": {
+    "team_input_summaries": {
+      "original": {
+        "away": {
+          "history": 9,
+          "last": "2026-10-24",
+          "rest": 3,
+          "b2b": 0,
+          "GF10": 2.3333333333333335,
+          "GA10": 3.5555555555555554,
+          "GF5": 2.2,
+          "GA5": 3
+        },
+        "home": {
+          "history": 11,
+          "last": "2026-10-25",
+          "rest": 2,
+          "b2b": 0,
+          "GF10": 2.2,
+          "GA10": 3.8,
+          "GF5": 2.4,
+          "GA5": 3.4
+        }
+      },
+      "complete": {
+        "away": {
+          "history": 10,
+          "last": "2026-10-26",
+          "rest": 1,
+          "b2b": 1,
+          "GF10": 2.7,
+          "GA10": 3.5,
+          "GF5": 3.2,
+          "GA5": 2.8
+        },
+        "home": {
+          "history": 11,
+          "last": "2026-10-25",
+          "rest": 2,
+          "b2b": 0,
+          "GF10": 2.2,
+          "GA10": 3.8,
+          "GF5": 2.4,
+          "GA5": 3.4
+        }
+      }
+    },
+    "ten_feature_changes": [
+      {
+        "field": "away_history",
+        "original": 9,
+        "complete": 10,
+        "delta": 1
+      },
+      {
+        "field": "away_rest",
+        "original": 3,
+        "complete": 1,
+        "delta": -2
+      },
+      {
+        "field": "away_GF10",
+        "original": 2.3333333333333335,
+        "complete": 2.7,
+        "delta": 0.3666666666666667
+      },
+      {
+        "field": "away_GA10",
+        "original": 3.5555555555555554,
+        "complete": 3.5,
+        "delta": -0.05555555555555536
+      },
+      {
+        "field": "raw10_env",
+        "original": 5.944444444444444,
+        "complete": 6.1,
+        "delta": 0.1555555555555559
+      },
+      {
+        "field": "scoring_accel",
+        "original": -0.44444444444444375,
+        "complete": -0.1999999999999993,
+        "delta": 0.24444444444444446
+      },
+      {
+        "field": "home_match_env",
+        "original": 2.8777777777777778,
+        "complete": 2.85,
+        "delta": -0.02777777777777768
+      },
+      {
+        "field": "away_match_env",
+        "original": 3.0666666666666664,
+        "complete": 3.25,
+        "delta": 0.18333333333333357
+      },
+      {
+        "field": "rest_diff",
+        "original": -1,
+        "complete": 1,
+        "delta": 2
+      },
+      {
+        "field": "b2b_count",
+        "original": 0,
+        "complete": 1,
+        "delta": 1
+      }
+    ],
+    "league_oct26": [
+      {
+        "id": "2026020187",
+        "date": "2026-10-26",
+        "teams": [
+          "DET",
+          "EDM"
+        ],
+        "overlap": []
+      },
+      {
+        "id": "2026020185",
+        "date": "2026-10-26",
+        "teams": [
+          "LAK",
+          "NYR"
+        ],
+        "overlap": [
+          "LAK"
+        ]
+      },
+      {
+        "id": "2026020186",
+        "date": "2026-10-26",
+        "teams": [
+          "TOR",
+          "CGY"
+        ],
+        "overlap": []
+      }
+    ],
+    "clock": {
+      "original_run_utc": "2026-10-27T14:53:15Z",
+      "omitted_official_end_minute_utc": "2026-10-27T01:49:00.000Z",
+      "omitted_end_to_run_seconds": 47055,
+      "target_reported_start_utc": "2026-10-28T00:08:00.000Z",
+      "run_to_target_reported_start_seconds": 33285
+    },
+    "archiveIdentity": {
+      "expected": "c857f5a597d66a9318acb0e5345d371c0599d64c0b28b2c9f1084d545883029d",
+      "reportedRecovered": "c857f5a597d66a9318acb0e5345d371c0599d64c0b28b2c9f1084d545883029d",
+      "bytes": 1912,
+      "reportedSmallNormalizationDifferences": 2
+    },
+    "training_membership": [
+      {
+        "id": "2026020190",
+        "date": "2026-10-27",
+        "market": "ML",
+        "baseline": "NHL-ML-DAY0-V1-2026-10-25",
+        "challenger": "V15_JOINT_SCORE_RESEARCH"
+      },
+      {
+        "id": "2026020190",
+        "date": "2026-10-27",
+        "market": "OU",
+        "baseline": "NHL-OU-DAY0-V1-2026-10-25",
+        "challenger": "NHL V15 Conditional Count"
+      },
+      {
+        "id": "2026020190",
+        "date": "2026-10-27",
+        "market": "PL",
+        "baseline": "NHL-PL-DAY0-V1-2026-10-25",
+        "challenger": "V15_JOINT_SCORE_RESEARCH"
+      }
+    ],
+    "newGames": 0,
+    "newNativeGrades": 0,
+    "pregame_watch": {
+      "n": 11,
+      "future": 11,
+      "checked_utc": "2026-12-29T19:19:56.034310+00:00",
+      "first_scheduled_utc": "2026-12-30T00:00:00Z"
+    }
+  },
+  "validation": {
+    "official_reports_verified": 24,
+    "complete_prior_team_game_reports": 21,
+    "official_team_order_and_league_date_matches": 24,
+    "recomputed_changed_fields": 10,
+    "matching_upstream_change_field_list": true,
+    "original_manifest_hash_equality_on_reference": true,
+    "all_historical_training_ids": 14,
+    "verified_training_rows_all_markets": 42,
+    "exact_prior_plan_readback": true,
+    "official_factual_projections": [
+      {
+        "date": "2026-09-29",
+        "id": "2026020005",
+        "away": "CHI",
+        "home": "VGK",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020005.HTM",
+        "away_final": 2,
+        "home_final": 5,
+        "finish": "REG",
+        "projection_sha256": "ab08e379180ae2a143c0aeca9532692958a1629c6ee0f9cc49bea0bb9386ac68"
+      },
+      {
+        "date": "2026-09-30",
+        "id": "2026020007",
+        "away": "LAK",
+        "home": "COL",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020007.HTM",
+        "away_final": 4,
+        "home_final": 8,
+        "finish": "REG",
+        "projection_sha256": "766734fc125835baa34af162656ab9e9b7a3be9116921b4d27ac67e750d11fa3"
+      },
+      {
+        "date": "2026-10-01",
+        "id": "2026020013",
+        "away": "CHI",
+        "home": "UTA",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020013.HTM",
+        "away_final": 0,
+        "home_final": 6,
+        "finish": "REG",
+        "projection_sha256": "abb3f673c5a3abecf33c35f53270bbbd86429362e84d4b32057b5647a0ddde13"
+      },
+      {
+        "date": "2026-10-03",
+        "id": "2026020022",
+        "away": "CHI",
+        "home": "BUF",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020022.HTM",
+        "away_final": 3,
+        "home_final": 4,
+        "finish": "REG",
+        "projection_sha256": "50cc09aea2ff2b7b6760246325d5209479f7750716caf1c817f9b28a010f719f"
+      },
+      {
+        "date": "2026-10-03",
+        "id": "2026020034",
+        "away": "LAK",
+        "home": "SJS",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020034.HTM",
+        "away_final": 4,
+        "home_final": 5,
+        "finish": "OT",
+        "projection_sha256": "6433a467dbef0824b5ea72e87866e22c82c1929f796c8a157f290ef1424f2355"
+      },
+      {
+        "date": "2026-10-06",
+        "id": "2026020050",
+        "away": "STL",
+        "home": "CHI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020050.HTM",
+        "away_final": 2,
+        "home_final": 4,
+        "finish": "REG",
+        "projection_sha256": "2d1c86e97290061f288844614debb86919edf6db77bc6bb3abde512777903ab7"
+      },
+      {
+        "date": "2026-10-06",
+        "id": "2026020052",
+        "away": "FLA",
+        "home": "LAK",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020052.HTM",
+        "away_final": 2,
+        "home_final": 1,
+        "finish": "REG",
+        "projection_sha256": "b93d121ab1a737ae8a5b6b346cd76b254051a394bf378548466216cb1d398708"
+      },
+      {
+        "date": "2026-10-08",
+        "id": "2026020062",
+        "away": "CHI",
+        "home": "NYI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020062.HTM",
+        "away_final": 1,
+        "home_final": 4,
+        "finish": "REG",
+        "projection_sha256": "3c992f41b7e61a146ba7f8a46b5a1244b779c8da573e3ed3b941f9def3c79fb6"
+      },
+      {
+        "date": "2026-10-10",
+        "id": "2026020078",
+        "away": "CAR",
+        "home": "CHI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020078.HTM",
+        "away_final": 5,
+        "home_final": 2,
+        "finish": "REG",
+        "projection_sha256": "7ab5271127d60416c035d64cbd8ac9cb554e9c69187d90ab868e02a4def3fed8"
+      },
+      {
+        "date": "2026-10-10",
+        "id": "2026020083",
+        "away": "LAK",
+        "home": "VGK",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020083.HTM",
+        "away_final": 1,
+        "home_final": 2,
+        "finish": "OT",
+        "projection_sha256": "58cb05788fcd23607c4909bbc30359c3daad31463d268ea5e54eaa89e2f1f656"
+      },
+      {
+        "date": "2026-10-13",
+        "id": "2026020098",
+        "away": "PIT",
+        "home": "CHI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020098.HTM",
+        "away_final": 3,
+        "home_final": 5,
+        "finish": "REG",
+        "projection_sha256": "1531943cb2f044b67a59581f274b7c7af692ab3328ef52c2121eecf33f611778"
+      },
+      {
+        "date": "2026-10-13",
+        "id": "2026020104",
+        "away": "EDM",
+        "home": "LAK",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020104.HTM",
+        "away_final": 4,
+        "home_final": 1,
+        "finish": "REG",
+        "projection_sha256": "0f84de294d1ef8969ffbd10ac5becca8faeae8ab6e35beffc4267ee93b6d5da2"
+      },
+      {
+        "date": "2026-10-15",
+        "id": "2026020114",
+        "away": "WPG",
+        "home": "CHI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020114.HTM",
+        "away_final": 3,
+        "home_final": 4,
+        "finish": "OT",
+        "projection_sha256": "58490e4093de3d5543e8a2543b231a035136801ba20f98596a8790de625bfb8c"
+      },
+      {
+        "date": "2026-10-17",
+        "id": "2026020130",
+        "away": "DAL",
+        "home": "CHI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020130.HTM",
+        "away_final": 4,
+        "home_final": 0,
+        "finish": "REG",
+        "projection_sha256": "d80a3ff2ca08adf5d90be0f3cde48d81349924bfd9a322e7b10a14c6b8111b96"
+      },
+      {
+        "date": "2026-10-17",
+        "id": "2026020132",
+        "away": "BOS",
+        "home": "LAK",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020132.HTM",
+        "away_final": 4,
+        "home_final": 1,
+        "finish": "REG",
+        "projection_sha256": "215e2ab03e4300b4578b12d74b75bd14542d1873d84271985a5b2d672b9eb06a"
+      },
+      {
+        "date": "2026-10-20",
+        "id": "2026020144",
+        "away": "LAK",
+        "home": "WSH",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020144.HTM",
+        "away_final": 5,
+        "home_final": 2,
+        "finish": "REG",
+        "projection_sha256": "9467cb92a47bfc2bcea647f809f582526a8b0681ff91658176667a78a3a897cd"
+      },
+      {
+        "date": "2026-10-22",
+        "id": "2026020159",
+        "away": "LAK",
+        "home": "NYI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020159.HTM",
+        "away_final": 3,
+        "home_final": 2,
+        "finish": "OT",
+        "projection_sha256": "84a1f60515130200ccd18a9a3b531c4a1d8b73093b7c9abca33f8a734ad01c50"
+      },
+      {
+        "date": "2026-10-23",
+        "id": "2026020166",
+        "away": "MTL",
+        "home": "CHI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020166.HTM",
+        "away_final": 4,
+        "home_final": 1,
+        "finish": "REG",
+        "projection_sha256": "63ddb01806c4cd7a3dd8ae54d89920c52178832d6ac0634cc63e63c98075430f"
+      },
+      {
+        "date": "2026-10-24",
+        "id": "2026020169",
+        "away": "LAK",
+        "home": "NJD",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020169.HTM",
+        "away_final": 1,
+        "home_final": 3,
+        "finish": "REG",
+        "projection_sha256": "d4a1b0276740095be60ac14466f9aa59154de351e1d05261c06cd4b346c3f325"
+      },
+      {
+        "date": "2026-10-25",
+        "id": "2026020180",
+        "away": "FLA",
+        "home": "CHI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020180.HTM",
+        "away_final": 3,
+        "home_final": 2,
+        "finish": "REG",
+        "projection_sha256": "ffc589497c3d25f35b97221ee06c98f38391b9e549f6827b74cbd4d96e785161"
+      },
+      {
+        "date": "2026-10-26",
+        "id": "2026020185",
+        "away": "LAK",
+        "home": "NYR",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020185.HTM",
+        "away_final": 6,
+        "home_final": 3,
+        "finish": "REG",
+        "end_utc": "2026-10-27T01:49:00.000Z",
+        "projection_sha256": "8aae1d620eb1951353001e518b66ced0f54e4a66c395976a5915015af479a899"
+      },
+      {
+        "date": "2026-10-26",
+        "id": "2026020186",
+        "away": "TOR",
+        "home": "CGY",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020186.HTM",
+        "away_final": 2,
+        "home_final": 5,
+        "finish": "REG",
+        "projection_sha256": "7f2df4230968d17b0198f977895fb1ea948d82af77b38847eed9bf9e50169147"
+      },
+      {
+        "date": "2026-10-26",
+        "id": "2026020187",
+        "away": "DET",
+        "home": "EDM",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020187.HTM",
+        "away_final": 4,
+        "home_final": 3,
+        "finish": "SO",
+        "projection_sha256": "a148f031888d38d9cb200b40198b2ed3e6a0ee0977954260602add241455dcbf"
+      },
+      {
+        "date": "2026-10-27",
+        "id": "2026020190",
+        "away": "LAK",
+        "home": "CHI",
+        "official_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020190.HTM",
+        "target_start_utc": "2026-10-28T00:08:00.000Z",
+        "projection_sha256": "0614c4a400413a8902a91d5caa243633f0f331e39d605a3e8b84e3cb37772061"
+      }
+    ]
+  },
+  "decision": "The Los Angeles Kings' October 26 final was available from official play chronology more than 13 hours before the archived run. Including it reproduces the ten originally flagged V15 feature changes for LAK at CHI. This separates observed source staleness from a game still being in progress. Preserve both histories and the exact issued inputs. Keep 2026020190 in the original historical fitting record, and exclude it from any independent validation of the fitted experiment. The other nine cases have no October 26 participating team in the original run; #80 verifies their original feature rows remained equal.",
+  "limits": "Small historical one-case feature audit. The exact original history and feature fingerprints are from the read-only reference provenance. Official end and start values have minute precision and do not establish when a receiving system refreshed or issued a forecast. No corrected forecasts or scores. No fresh prospective grades, pricing performance, returns, actual cash, or modeldata synchronization metrics. The required December 15, December 16, and December 21 original objects remain separate and unresolved.",
+  "plan": {
+    "A3_archive": "October 27 feature chronology corroborated; no new exact Week 8 or December 21 bytes. Do not add the earlier training cohort to independent evidence.",
+    "A3_external": "December 26–28 25/25 verified. The separate December 21 analysis already includes 2026020588 and 2026020589. December 29 has 11 frozen games awaiting official actual starts and eligible finals.",
+    "A3_native": "December 29 11 frozen, six exactly 6.5; two December dates contain 16 candidates, ten exactly 6.5. December 29 native features as of 13:13:14 UTC. January 17 ordered and February 14 exact 6.5 seals retained.",
+    "A4": "Original approval, exposure, timing, and independent validation remain missing.",
+    "A5": "Original dated v0.1 rules and dispatch together with independently timed original forecast and quote evidence remain missing."
+  },
+  "next": "Verify the December 29 actual-start clocks at or after the 18:00 CT first scheduled start, then grade the separate publisher panel following eligible finals. Keep the two native endpoints sealed. Avoid repeating October recovery or performing the registered October exclusion performance study until the independent reference reports it.",
+  "delivery": "Check byte-identical additive remote research receipt and key at the live PR head. Report CI separately. Closing-slot daytime continuation; nine Dec 28 night receipts verified, prior night's 06 CT gap remains."
+}

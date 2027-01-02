@@ -1,0 +1,821 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|04-CT",
+  "run_type": "04 CT work-mode addendum",
+  "slot_ct": "2026-12-29T04:00:00-06:00",
+  "calculated_utc": "2026-12-29T10:27:39Z",
+  "scope": "Individual NHL historical A3.12 descriptive and fixed inspected-test comparisons only.",
+  "head_before": "42c586592100b635375c3b1ed687c613df42d014",
+  "branch": "research/nhl-plan-a-20261219",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "anchor_ahead": 94,
+  "reference_heads": {
+    "PR80": "5f005b4461809c442af642293e833ff6368a8bc5",
+    "PR94_status_only": "4d48599ef2a11085a942d3f47f763bd88b6ff41a"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-structural-anchor-protocol.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "f13aa7541f9a559f0e0f045663a6d4c028cb4f42ae3321b07388bf4d788fe93b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-structural-calibration-results.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "59d759b62510a2088e2ed61508920c63e3a9d81f5c1963d9aed6f2295180f4ec"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "34021d1e2f1c9d3df9345be810e2771d235067dd7ef7d4aa7cce0ac5212289e9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T100952Z.csv",
+      "commit": "5f005b4461809c442af642293e833ff6368a8bc5",
+      "sha256": "987aac7e2d1f05a2fc1cb1623ec5b206f602078ebc51f8108134739001709a83"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-historical-structural-calibration.json",
+      "commit": "42c586592100b635375c3b1ed687c613df42d014",
+      "sha256": "6391ee3641a049d23b738e8be6b890fac67c5ab2b095e1d0efb9152577ab7b89"
+    },
+    {
+      "path": "scripts/research/nhl_plan_a_individual_historical_calibration_20261229.py",
+      "commit": "4caa9d1b152dcce733f5b67c067610d04d95edef",
+      "sha256": "90ef44ec5a607a128f78aa0052e04ff0724f925c9f3aa98431464e93666ad045"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "53f28a6a78ed5c3f8392a7810d35d987535c1277",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    }
+  ],
+  "archive": {
+    "original": "NHL_SEGMENT_CHAMPION_CHALLENGER_PACKAGE.zip",
+    "library_version": 4,
+    "sha256": "cf369649bcd18e23375f5903d1bcb89d38db06e0208b00d4a5539d344913ab96",
+    "members": {
+      "NHL_WALK_FORWARD_SEGMENT_PREDICTIONS_2023_2025.csv": "d79c2470637b94667948698c4dabd824ee230636d16ea4121b34d651aadcf902",
+      "NHL_BASE_OOS_PSEUDO_HISTORY_2021_2025.csv": "efbe22cf54d97d5c88ae32f216ab5df22988371716290c650eb4f64d9b22289b",
+      "NHL_CHAMPION_CHALLENGER_COMPARISONS.csv": "d4d5c47f78b5c9928e53ad8fdd001b8952ba668d4966496c6c5c893ba4aa7b95",
+      "nhl_validation/segment_nhl.py": "daff0ce38266d27d0567b1f452c1cda53743c6739acc18e4bf21470206e28657",
+      "nhl_validation/model_nhl.py": "e051d1665616c51e038a73cdc8a38f7c37c976bb4b73f3c8ab5d5aea71f90bfa"
+    },
+    "official_club_archive_sha256": "509b1af1f5b9b201a2729e81100fd51d4b51a8682b1b1cb7c54fcec17b0da9c4",
+    "official_club_receipts_sha256": "db8a42eca28e8302457b2dcd2aa72cb4427f78160dd719ce116d5d0c42b9929e"
+  },
+  "objective": "Test whether the original historical structural adjustment improved upon its own matching unpriced anchor and previous-season outcome rate. Keep the six fixed contrasts separate from the narrower same-capture market-price study.",
+  "population": {
+    "forward_2023_24": {
+      "games": 1400,
+      "from": "2023-10-10",
+      "through": "2024-06-24",
+      "markets": [
+        "home ML",
+        "home −1.5",
+        "Over 6.5"
+      ],
+      "weeks": 38
+    },
+    "inspected_test_2024_25": {
+      "games": 1398,
+      "from": "2024-10-04",
+      "through": "2025-06-17",
+      "same_markets": true,
+      "weeks": 37
+    },
+    "total_distinct_physical_games": 2798,
+    "own_historical_contract_rows": 8394,
+    "overlap_with_market_study_games": 174,
+    "native_enrollment_change": 0,
+    "clarification": "The 174 market-study games are inside the broader archive. Do not combine sample sizes or credit the other PR's overlapping analysis. No price, inferred issued forecast or quoted market used. Research markets include objective full-game finals, with the original regular/playoff phases preserved."
+  },
+  "method": {
+    "comparator": "Exact Anchor_probability and RateBenchmark_probability from original archive. ML anchor uses archived calibrated rating win probability. PL anchor is calibrated home win multiplied by conditional >=2 from the rounded Gaussian margin. OU anchor is rounded Gaussian goal count tail at 6.5. Rate is the prior-season observed outcome frequency for the same exact market, reproduced from official finals.",
+    "adjusted": "Original SegmentChampion_probability with selected schema 1 ML, schema 0 home −1.5 and schema 0 Over 6.5. Independently reconstructed prior-season residual shrinkage and original fallback against archived pregame inputs without executing archive code. Different release from current Week 8 Structural and Day-0 or V15.",
+    "chronology": "Replay the adjustment from stored base-calibrated forecasts. Verify earlier-season fit and base-calibration labels, exclusive game-date feature cutoff and strictly earlier team histories. Exclude 2022–23 from evaluation. Derive prior-season rates from both clubs' official finals. There is no independent original issuance receipt and no quote comparison.",
+    "scoring": "Mean probabilities, observed frequency, bias, equal-game binary Brier and natural log loss, and calibration intercept/slope. Six inferential comparisons on the inspected 2024–25 stage only: three markets times two archived baselines. Monday-start week clusters, G/(G−1) variance correction, t intervals, leave-one-week-out and Holm across six. No pooled cross-season inference."
+  },
+  "results": {
+    "official_previous_season_rates": {
+      "2023": {
+        "ML": 0.52,
+        "OU": 0.4828571428571429,
+        "PL": 0.3157142857142857
+      },
+      "2024": {
+        "ML": 0.5371428571428571,
+        "OU": 0.4521428571428571,
+        "PL": 0.3314285714285714
+      },
+      "2025": {
+        "ML": 0.5650929899856938,
+        "OU": 0.4284692417739628,
+        "PL": 0.35765379113018597
+      }
+    },
+    "results": {
+      "2024|ML": {
+        "contrasts": {
+          "anchor": {
+            "delta_brier": 0.0015334171022553522,
+            "delta_log": 0.0030622616153103965,
+            "test": null
+          },
+          "rate": {
+            "delta_brier": -0.01060232442614828,
+            "delta_log": -0.02161382103538779,
+            "test": null
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.2367785441858821,
+            "forecast_minus_observed": -0.012462246189499981,
+            "joint_intercept_slope": [
+              0.06277680572816376,
+              0.8909304890994528
+            ],
+            "log": 0.6662987237362884,
+            "mean": 0.5246806109533572,
+            "offset_intercept": 0.0531990730475906
+          },
+          "rate": {
+            "brier": 0.24891428571428573,
+            "forecast_minus_observed": -0.017142857142857126,
+            "joint_intercept_slope": null,
+            "log": 0.6909748063869866,
+            "mean": 0.52,
+            "offset_intercept": 0.0688029199240278
+          },
+          "structural": {
+            "brier": 0.23831196128813745,
+            "forecast_minus_observed": -0.021085171831571436,
+            "joint_intercept_slope": [
+              0.09706176812029035,
+              0.8655849448050142
+            ],
+            "log": 0.6693609853515988,
+            "mean": 0.5160576853112857,
+            "offset_intercept": 0.08975358843553942
+          }
+        },
+        "observed": 0.5371428571428571,
+        "replay_errors": {
+          "Anchor_probability": 0,
+          "RateBenchmark_probability": 0,
+          "SegmentChampion_probability": 1.0112288784114298e-10,
+          "SegmentSchema1_probability": 1.0112288784114298e-10,
+          "base_home_probability": 0,
+          "prior_home_rate": 0
+        },
+        "rows": 1400,
+        "training_games": 3753,
+        "unique_weeks": 38
+      },
+      "2024|OU": {
+        "contrasts": {
+          "anchor": {
+            "delta_brier": 0.0008112960719880713,
+            "delta_log": 0.0016438212109158843,
+            "test": null
+          },
+          "rate": {
+            "delta_brier": 0.0004840768983691013,
+            "delta_log": 0.0009744429961036292,
+            "test": null
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.24832584205350347,
+            "forecast_minus_observed": 0.03172088037450005,
+            "joint_intercept_slope": [
+              -0.14772113743355045,
+              0.6888589300215321
+            ],
+            "log": 0.6897829837544943,
+            "mean": 0.4838637375173572,
+            "offset_intercept": -0.12799132655562537
+          },
+          "rate": {
+            "brier": 0.24865306122712244,
+            "forecast_minus_observed": 0.030714285757142856,
+            "joint_intercept_slope": null,
+            "log": 0.6904523619693066,
+            "mean": 0.4828571429,
+            "offset_intercept": -0.12341806305195915
+          },
+          "structural": {
+            "brier": 0.24913713812549154,
+            "forecast_minus_observed": 0.03085921505457151,
+            "joint_intercept_slope": [
+              -0.1732564610110975,
+              0.27579172889642145
+            ],
+            "log": 0.6914268049654102,
+            "mean": 0.48300207219742863,
+            "offset_intercept": -0.12452570708969303
+          }
+        },
+        "observed": 0.4521428571428571,
+        "replay_errors": {
+          "Anchor_probability": 1.3095780015959235e-10,
+          "RateBenchmark_probability": 4.285710675233645e-11,
+          "SegmentChampion_probability": 1.3871909176899067e-10,
+          "SegmentSchema0_probability": 1.3871909176899067e-10,
+          "base_over6_5": 1.3095780015959235e-10,
+          "prior_over6_5_rate": 4.285710675233645e-11
+        },
+        "rows": 1400,
+        "training_games": 3753,
+        "unique_weeks": 38
+      },
+      "2024|PL": {
+        "contrasts": {
+          "anchor": {
+            "delta_brier": 0.00024291070992238373,
+            "delta_log": 0.0011100660494641535,
+            "test": null
+          },
+          "rate": {
+            "delta_brier": -0.006297300499703673,
+            "delta_log": -0.014442169932659864,
+            "test": null
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.21529040103572092,
+            "forecast_minus_observed": 0.026553685930921445,
+            "joint_intercept_slope": [
+              -0.23056519713785564,
+              0.8050982448004639
+            ],
+            "log": 0.6202000614331383,
+            "mean": 0.35798225735949285,
+            "offset_intercept": -0.12410054299956245
+          },
+          "rate": {
+            "brier": 0.22183061224534698,
+            "forecast_minus_observed": -0.01571428572857142,
+            "joint_intercept_slope": null,
+            "log": 0.6357522974152624,
+            "mean": 0.3157142857,
+            "offset_intercept": 0.07180697170795039
+          },
+          "structural": {
+            "brier": 0.2155333117456433,
+            "forecast_minus_observed": -0.01539650777442858,
+            "joint_intercept_slope": [
+              -0.09484090427561236,
+              0.7727287085484393
+            ],
+            "log": 0.6213101274826025,
+            "mean": 0.3160320636541428,
+            "offset_intercept": 0.07383219064053594
+          }
+        },
+        "observed": 0.3314285714285714,
+        "replay_errors": {
+          "Anchor_probability": 9.803136080677177e-11,
+          "RateBenchmark_probability": 1.428573925821297e-11,
+          "SegmentChampion_probability": 1.0144729500893845e-10,
+          "SegmentSchema0_probability": 1.0144729500893845e-10,
+          "base_home_minus1_5": 9.803136080677177e-11,
+          "prior_home_minus1_5_rate": 1.428573925821297e-11
+        },
+        "rows": 1400,
+        "training_games": 3753,
+        "unique_weeks": 38
+      },
+      "2025|ML": {
+        "contrasts": {
+          "anchor": {
+            "delta_brier": -0.00047408229828682646,
+            "delta_log": -0.0009547647041032408,
+            "test": {
+              "difference": -0.0009547647041032408,
+              "holm_p": 0.9579889090547913,
+              "interval": [
+                -0.003661547894155526,
+                0.0017520184859490442
+              ],
+              "loo_range": [
+                -0.0014844472754946692,
+                -0.00046873421208591464
+              ],
+              "p": 0.47899445452739564,
+              "week_counts": {
+                "2024-09-30": 2,
+                "2024-10-07": 38,
+                "2024-10-14": 49,
+                "2024-10-21": 49,
+                "2024-10-28": 52,
+                "2024-11-04": 47,
+                "2024-11-11": 49,
+                "2024-11-18": 46,
+                "2024-11-25": 59,
+                "2024-12-02": 50,
+                "2024-12-09": 51,
+                "2024-12-16": 51,
+                "2024-12-23": 41,
+                "2024-12-30": 51,
+                "2025-01-06": 52,
+                "2025-01-13": 51,
+                "2025-01-20": 54,
+                "2025-01-27": 50,
+                "2025-02-03": 48,
+                "2025-02-17": 24,
+                "2025-02-24": 51,
+                "2025-03-03": 54,
+                "2025-03-10": 52,
+                "2025-03-17": 52,
+                "2025-03-24": 53,
+                "2025-03-31": 52,
+                "2025-04-07": 55,
+                "2025-04-14": 34,
+                "2025-04-21": 26,
+                "2025-04-28": 16,
+                "2025-05-05": 13,
+                "2025-05-12": 10,
+                "2025-05-19": 6,
+                "2025-05-26": 4,
+                "2025-06-02": 2,
+                "2025-06-09": 3,
+                "2025-06-16": 1
+              },
+              "weeks": 37
+            }
+          },
+          "rate": {
+            "delta_brier": -0.008603277663610714,
+            "delta_log": -0.01779906179691843,
+            "test": {
+              "difference": -0.01779906179691843,
+              "holm_p": 0.027144831612041283,
+              "interval": [
+                -0.029718012119962972,
+                -0.005880111473873885
+              ],
+              "loo_range": [
+                -0.019740522923851665,
+                -0.01462496123345965
+              ],
+              "p": 0.004524138602006881,
+              "week_counts": {
+                "2024-09-30": 2,
+                "2024-10-07": 38,
+                "2024-10-14": 49,
+                "2024-10-21": 49,
+                "2024-10-28": 52,
+                "2024-11-04": 47,
+                "2024-11-11": 49,
+                "2024-11-18": 46,
+                "2024-11-25": 59,
+                "2024-12-02": 50,
+                "2024-12-09": 51,
+                "2024-12-16": 51,
+                "2024-12-23": 41,
+                "2024-12-30": 51,
+                "2025-01-06": 52,
+                "2025-01-13": 51,
+                "2025-01-20": 54,
+                "2025-01-27": 50,
+                "2025-02-03": 48,
+                "2025-02-17": 24,
+                "2025-02-24": 51,
+                "2025-03-03": 54,
+                "2025-03-10": 52,
+                "2025-03-17": 52,
+                "2025-03-24": 53,
+                "2025-03-31": 52,
+                "2025-04-07": 55,
+                "2025-04-14": 34,
+                "2025-04-21": 26,
+                "2025-04-28": 16,
+                "2025-05-05": 13,
+                "2025-05-12": 10,
+                "2025-05-19": 6,
+                "2025-05-26": 4,
+                "2025-06-02": 2,
+                "2025-06-09": 3,
+                "2025-06-16": 1
+              },
+              "weeks": 37
+            }
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.23841491721772642,
+            "forecast_minus_observed": -0.03301317394184544,
+            "joint_intercept_slope": [
+              0.1548788367179942,
+              0.8644536399638961
+            ],
+            "log": 0.6693809014176729,
+            "mean": 0.5320798160438484,
+            "offset_intercept": 0.13988204135139465
+          },
+          "rate": {
+            "brier": 0.2465441125830503,
+            "forecast_minus_observed": -0.027950132885693812,
+            "joint_intercept_slope": null,
+            "log": 0.6862251985104881,
+            "mean": 0.5371428571,
+            "offset_intercept": 0.11301243606973664
+          },
+          "structural": {
+            "brier": 0.2379408349194396,
+            "forecast_minus_observed": -0.03662696621244632,
+            "joint_intercept_slope": [
+              0.16167714061497446,
+              0.9273982948826428
+            ],
+            "log": 0.6684261367135697,
+            "mean": 0.5284660237732475,
+            "offset_intercept": 0.1546383067071516
+          }
+        },
+        "observed": 0.5650929899856938,
+        "replay_errors": {
+          "Anchor_probability": 0,
+          "RateBenchmark_probability": 4.285716226348768e-11,
+          "SegmentChampion_probability": 9.315981319701905e-11,
+          "SegmentSchema1_probability": 9.315981319701905e-11,
+          "base_home_probability": 0,
+          "prior_home_rate": 4.285716226348768e-11
+        },
+        "rows": 1398,
+        "training_games": 5153,
+        "unique_weeks": 37
+      },
+      "2025|OU": {
+        "contrasts": {
+          "anchor": {
+            "delta_brier": -0.0010234399105261138,
+            "delta_log": -0.0020620173084504763,
+            "test": {
+              "difference": -0.0020620173084504763,
+              "holm_p": 0.7461935759037107,
+              "interval": [
+                -0.0053428385156387825,
+                0.0012188038987378295
+              ],
+              "loo_range": [
+                -0.0025278380418333074,
+                -0.0014056559998910224
+              ],
+              "p": 0.21059225737201384,
+              "week_counts": {
+                "2024-09-30": 2,
+                "2024-10-07": 38,
+                "2024-10-14": 49,
+                "2024-10-21": 49,
+                "2024-10-28": 52,
+                "2024-11-04": 47,
+                "2024-11-11": 49,
+                "2024-11-18": 46,
+                "2024-11-25": 59,
+                "2024-12-02": 50,
+                "2024-12-09": 51,
+                "2024-12-16": 51,
+                "2024-12-23": 41,
+                "2024-12-30": 51,
+                "2025-01-06": 52,
+                "2025-01-13": 51,
+                "2025-01-20": 54,
+                "2025-01-27": 50,
+                "2025-02-03": 48,
+                "2025-02-17": 24,
+                "2025-02-24": 51,
+                "2025-03-03": 54,
+                "2025-03-10": 52,
+                "2025-03-17": 52,
+                "2025-03-24": 53,
+                "2025-03-31": 52,
+                "2025-04-07": 55,
+                "2025-04-14": 34,
+                "2025-04-21": 26,
+                "2025-04-28": 16,
+                "2025-05-05": 13,
+                "2025-05-12": 10,
+                "2025-05-19": 6,
+                "2025-05-26": 4,
+                "2025-06-02": 2,
+                "2025-06-09": 3,
+                "2025-06-16": 1
+              },
+              "weeks": 37
+            }
+          },
+          "rate": {
+            "delta_brier": 0.0009876799176023465,
+            "delta_log": 0.001986085355157314,
+            "test": {
+              "difference": 0.001986085355157314,
+              "holm_p": 0.7461935759037107,
+              "interval": [
+                -0.0009436638891502252,
+                0.004915834599464854
+              ],
+              "loo_range": [
+                0.0014121300775849159,
+                0.0024810640621945137
+              ],
+              "p": 0.17767505395399313,
+              "week_counts": {
+                "2024-09-30": 2,
+                "2024-10-07": 38,
+                "2024-10-14": 49,
+                "2024-10-21": 49,
+                "2024-10-28": 52,
+                "2024-11-04": 47,
+                "2024-11-11": 49,
+                "2024-11-18": 46,
+                "2024-11-25": 59,
+                "2024-12-02": 50,
+                "2024-12-09": 51,
+                "2024-12-16": 51,
+                "2024-12-23": 41,
+                "2024-12-30": 51,
+                "2025-01-06": 52,
+                "2025-01-13": 51,
+                "2025-01-20": 54,
+                "2025-01-27": 50,
+                "2025-02-03": 48,
+                "2025-02-17": 24,
+                "2025-02-24": 51,
+                "2025-03-03": 54,
+                "2025-03-10": 52,
+                "2025-03-17": 52,
+                "2025-03-24": 53,
+                "2025-03-31": 52,
+                "2025-04-07": 55,
+                "2025-04-14": 34,
+                "2025-04-21": 26,
+                "2025-04-28": 16,
+                "2025-05-05": 13,
+                "2025-05-12": 10,
+                "2025-05-19": 6,
+                "2025-05-26": 4,
+                "2025-06-02": 2,
+                "2025-06-09": 3,
+                "2025-06-16": 1
+              },
+              "weeks": 37
+            }
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.24745491051834184,
+            "forecast_minus_observed": 0.03500889410321889,
+            "joint_intercept_slope": [
+              -0.33272765836977336,
+              -0.30331868251672056
+            ],
+            "log": 0.6880619293095005,
+            "mean": 0.4634781358771817,
+            "offset_intercept": -0.1422309486568331
+          },
+          "rate": {
+            "brier": 0.24544379069021338,
+            "forecast_minus_observed": 0.02367361532603729,
+            "joint_intercept_slope": null,
+            "log": 0.6840138266458927,
+            "mean": 0.4521428571000001,
+            "offset_intercept": -0.09608296825473257
+          },
+          "structural": {
+            "brier": 0.24643147060781573,
+            "forecast_minus_observed": 0.02017816754220314,
+            "joint_intercept_slope": [
+              -0.33929841304712816,
+              -0.24739366156695422
+            ],
+            "log": 0.6859999120010501,
+            "mean": 0.4486474093161659,
+            "offset_intercept": -0.08221566159466977
+          }
+        },
+        "observed": 0.4284692417739628,
+        "replay_errors": {
+          "Anchor_probability": 1.3092410489079498e-10,
+          "RateBenchmark_probability": 4.285710675233645e-11,
+          "SegmentChampion_probability": 1.341948219213407e-10,
+          "SegmentSchema0_probability": 1.341948219213407e-10,
+          "base_over6_5": 1.3092410489079498e-10,
+          "prior_over6_5_rate": 4.285710675233645e-11
+        },
+        "rows": 1398,
+        "training_games": 5153,
+        "unique_weeks": 37
+      },
+      "2025|PL": {
+        "contrasts": {
+          "anchor": {
+            "delta_brier": 0.0004026132480313971,
+            "delta_log": 0.0012444153734850973,
+            "test": {
+              "difference": 0.0012444153734850973,
+              "holm_p": 0.9579889090547913,
+              "interval": [
+                -0.002987733716084755,
+                0.00547656446305495
+              ],
+              "loo_range": [
+                0.000556665281048782,
+                0.0021168709807460654
+              ],
+              "p": 0.5546810295731232,
+              "week_counts": {
+                "2024-09-30": 2,
+                "2024-10-07": 38,
+                "2024-10-14": 49,
+                "2024-10-21": 49,
+                "2024-10-28": 52,
+                "2024-11-04": 47,
+                "2024-11-11": 49,
+                "2024-11-18": 46,
+                "2024-11-25": 59,
+                "2024-12-02": 50,
+                "2024-12-09": 51,
+                "2024-12-16": 51,
+                "2024-12-23": 41,
+                "2024-12-30": 51,
+                "2025-01-06": 52,
+                "2025-01-13": 51,
+                "2025-01-20": 54,
+                "2025-01-27": 50,
+                "2025-02-03": 48,
+                "2025-02-17": 24,
+                "2025-02-24": 51,
+                "2025-03-03": 54,
+                "2025-03-10": 52,
+                "2025-03-17": 52,
+                "2025-03-24": 53,
+                "2025-03-31": 52,
+                "2025-04-07": 55,
+                "2025-04-14": 34,
+                "2025-04-21": 26,
+                "2025-04-28": 16,
+                "2025-05-05": 13,
+                "2025-05-12": 10,
+                "2025-05-19": 6,
+                "2025-05-26": 4,
+                "2025-06-02": 2,
+                "2025-06-09": 3,
+                "2025-06-16": 1
+              },
+              "weeks": 37
+            }
+          },
+          "rate": {
+            "delta_brier": -0.0040418575212158026,
+            "delta_log": -0.008753957456106803,
+            "test": {
+              "difference": -0.008753957456106803,
+              "holm_p": 0.7461935759037107,
+              "interval": [
+                -0.020800630823851626,
+                0.0032927159116380184
+              ],
+              "loo_range": [
+                -0.011603419754060757,
+                -0.0065815310716804696
+              ],
+              "p": 0.14923871518074214,
+              "week_counts": {
+                "2024-09-30": 2,
+                "2024-10-07": 38,
+                "2024-10-14": 49,
+                "2024-10-21": 49,
+                "2024-10-28": 52,
+                "2024-11-04": 47,
+                "2024-11-11": 49,
+                "2024-11-18": 46,
+                "2024-11-25": 59,
+                "2024-12-02": 50,
+                "2024-12-09": 51,
+                "2024-12-16": 51,
+                "2024-12-23": 41,
+                "2024-12-30": 51,
+                "2025-01-06": 52,
+                "2025-01-13": 51,
+                "2025-01-20": 54,
+                "2025-01-27": 50,
+                "2025-02-03": 48,
+                "2025-02-17": 24,
+                "2025-02-24": 51,
+                "2025-03-03": 54,
+                "2025-03-10": 52,
+                "2025-03-17": 52,
+                "2025-03-24": 53,
+                "2025-03-31": 52,
+                "2025-04-07": 55,
+                "2025-04-14": 34,
+                "2025-04-21": 26,
+                "2025-04-28": 16,
+                "2025-05-05": 13,
+                "2025-05-12": 10,
+                "2025-05-19": 6,
+                "2025-05-26": 4,
+                "2025-06-02": 2,
+                "2025-06-09": 3,
+                "2025-06-16": 1
+              },
+              "weeks": 37
+            }
+          }
+        },
+        "models": {
+          "anchor": {
+            "brier": 0.2259808482010406,
+            "forecast_minus_observed": 0.005246414982117309,
+            "joint_intercept_slope": [
+              -0.1907849024716232,
+              0.69299495040137
+            ],
+            "log": 0.6435903917113276,
+            "mean": 0.3629002061123033,
+            "offset_intercept": -0.023755296800128316
+          },
+          "rate": {
+            "brier": 0.2304253189702878,
+            "forecast_minus_observed": -0.02622521973018599,
+            "joint_intercept_slope": null,
+            "log": 0.6535887645409195,
+            "mean": 0.3314285714,
+            "offset_intercept": 0.1161689545002665
+          },
+          "structural": {
+            "brier": 0.226383461449072,
+            "forecast_minus_observed": -0.03068028047461374,
+            "joint_intercept_slope": [
+              -0.0368223441481929,
+              0.748686440391142
+            ],
+            "log": 0.6448348070848127,
+            "mean": 0.32697351065557223,
+            "offset_intercept": 0.14124057422214956
+          }
+        },
+        "observed": 0.35765379113018597,
+        "replay_errors": {
+          "Anchor_probability": 8.985423516350011e-11,
+          "RateBenchmark_probability": 2.857142300527471e-11,
+          "SegmentChampion_probability": 9.730699579435509e-11,
+          "SegmentSchema0_probability": 9.730699579435509e-11,
+          "base_home_minus1_5": 8.985423516350011e-11,
+          "prior_home_minus1_5_rate": 2.857142300527471e-11
+        },
+        "rows": 1398,
+        "training_games": 5153,
+        "unique_weeks": 37
+      }
+    },
+    "verified_unique_official_games": 4198
+  },
+  "finding": "No 2024–25 anchor contrast has an interval excluding zero. The only Holm 5% result is home ML vs the preceding-season rate: −0.017799 log loss, nominal interval [−0.029718, −0.005880], adjusted p≈0.027145. The model is already structured before the residual adjustment, so the rate result cannot establish a gain from the adjustment itself. The three forward-validation anchor deltas are positive. Preserve all release roles.",
+  "tests": {
+    "official_club_sources_validated": 96,
+    "official_game_check_count": 4198,
+    "postselection_physical_games": 2798,
+    "probability_values_replayed": "25,182 original structural and baseline probabilities across 8,394 post-selection contracts. Maximum absolute difference <1.39e-10.",
+    "independent_archived_aggregate_metrics": 54,
+    "maximum_archived_aggregate_error": 5.092798405215149e-11,
+    "independent_cluster_checks": "All six clustered intervals, raw p-values, leave-week-out ranges and correction reproduced within 1e-12.",
+    "deterministic_output_sha256": "514096545accf182babebc600862e08dd36591ebf7b6842a7ffaf01afce774da",
+    "script": {
+      "path": "scripts/research/nhl_plan_a_individual_anchor_replay_20261229.py",
+      "sha256": "a861cdf3c43f055cd791f7201691cf96ec2d631619979e6a03a596751e199b29",
+      "depends_on": "scripts/research/nhl_plan_a_individual_historical_calibration_20261229.py",
+      "function": "analyze(paths)",
+      "inputs": "predictions_zip, official_zip, official_receipts from the pinned sources. Python with NumPy and SciPy. Hash is UTF-8 sorted-key JSON, indent 2 and one final newline.",
+      "commit": "b3f471a4588d6ef7de9df79b2753910f51e7713b"
+    }
+  },
+  "plan": {
+    "A3_11": "The 11 December 29 external paired games still await verified actual starts and final outcomes. December 28 external scoring completed earlier.",
+    "A3_12": "Completed the frozen historical anchor and prior-rate comparison. Native December 29 at 0/11 as of #80's 4:10:03 AM CT check. Native December 28 cumulative 5/41 and four exact 6.5, with ordered January 17 and exact 6.5 February 14 endpoints sealed. Original Dec 15/16 refresh16 output digests and Dec 21 feature bytes remain unavailable.",
+    "A4": "Original approval, exposure and independent validation evidence needed.",
+    "A5": "Original dated release rules, market-time evidence and forecast dispatch remain blocked."
+  },
+  "next": "Verify original native December 29 pregame pairs before each scheduled start, first at 6 PM CT, then grade frozen external comparisons only after official actual-start and finals adjudication. Continue native exact-byte recovery where a source changes."
+}

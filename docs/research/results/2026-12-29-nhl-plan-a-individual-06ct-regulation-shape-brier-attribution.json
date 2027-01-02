@@ -1,0 +1,325 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T15:02:49.573Z",
+  "type": "A3.12 closing-slot supplemental Over 6.5 Brier attribution for regulation distribution shape.",
+  "verified_head_before": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 143,
+  "reference_heads": {
+    "PR80": "380e6b15763f2268e75891f42548a2326e5355c7",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Determine why the historical regulation-shape alternative worsens final Over 6.5 Brier even though it reduces the Over bias before overtime. Verify the outcome branches and avoid duplicating existing samples.",
+  "evidence": [
+    {
+      "commit": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-tie-offset-exact-line-attribution.json",
+      "sha256": "6781345779a3330eb95f94302456c14255c559e790310b2e92878f3b5fe9a8ae"
+    },
+    {
+      "commit": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+      "path": "docs/research/decisions/2026-12-29-nhl-plan-a-individual-a3-current-checkpoint.md",
+      "sha256": "112f1aef583b31bf7451fce13f1ee96e5b5df5da94b2cf80dc12fccc89c3b20c"
+    },
+    {
+      "commit": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-tie-offset-short-history-bounds.json",
+      "sha256": "95c60b752aba570f6a77270c58f8bb0319adde57861f3b25739086ce302d83b0"
+    },
+    {
+      "commit": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "f5e96f18af0a88e50047d30aeabe0ac594cf6aec",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/decisions/2026-12-29-nhl-october-rest.md",
+      "sha256": "1d73044d95d941f94cea7a0af8608b1d75c4a68f5d4e3844e0bec487c3a205f0"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "7d582ac2d9087d914b2a50cabb1a5123ab2dfaae81e113a0f3e09e25e6b6c88a"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/decisions/2026-12-29-nhl-regulation-shape-protocol.md",
+      "sha256": "c0012094af3efff773a3dda41f9d1f91090a13f3e0b8e351c269d1128ae69337"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/decisions/2026-12-29-nhl-regulation-shape-results.md",
+      "sha256": "c97c0d6490d83341fd57da1fdc2f464d716a70d0b9b4d9ba5c1c4bf4f95734c9"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T145146Z.csv",
+      "sha256": "d18adb7e32248ea6c71cfc1438ac108903d5552f080916aa813c6c6dea04c2ff"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/october_rest_clocks.csv",
+      "sha256": "2cd681d68ba3e2838bb329299b05bd46c13a7bf44bdc30bfe05055d5a2853a0e"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/october_rest_inputs.csv",
+      "sha256": "30789a469a9f1965c551f3cd276ed14b982272ffa7f58478a419eac5ed6a3313"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_forecasts.csv",
+      "sha256": "a09060900fe55b056f31c20903e0c99d2ef1cc311fa47890ba70504bcf0a67b9"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_histogram.csv",
+      "sha256": "0eda193f31c895e78c7f48845ca57f251a2dbe007197932c3697187c16456256"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_market.csv",
+      "sha256": "04307dc65a847763fd5a5df83fa79d298624c258c3dedd631d32571c2a0cc75f"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_quotes.csv",
+      "sha256": "7f64614764d00c7f56be6d18b739a83b41b41484d1775e5c4adcfa0d8ad05660"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_reliability.csv",
+      "sha256": "a18736cc5bd2666a5ccd35daaf99918b5533f19a5af6901ad68720a2c358068c"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_schedule.csv",
+      "sha256": "755a606adc6db7baef84652071dd27a35467610dd08254ae82cee68f0472876e"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/regulation_shape_tests.csv",
+      "sha256": "bce1f6ef62259e4e78fc8cd617b7b1c6eb57412f711b79f8c81ee90a636ea4d0"
+    },
+    {
+      "commit": "380e6b15763f2268e75891f42548a2326e5355c7",
+      "path": "docs/research/reproduction/nhl-2026-12-04/tie_offset_forecasts.csv",
+      "sha256": "0f2f6d0942a2b6d1ae6fd6e5abf664f4a1a8c740c1a58d5873b65126b41138e7"
+    }
+  ],
+  "releases": "NHL-COUNT-TIE-OFFSET-v1 frozen historical comparator and NHL-COUNT-REG-SHAPE-v1 diagnostic alternative. Existing Week 8 Structural regular-season Week 8+ lead with Day-0 comparator; V15 applies to game totals only.",
+  "population": "One outcome per physical game for 2,798 already examined regular and playoff games from 2023–24 and 2024–25, 1,400 and 1,398. Earlier season training windows end before each target season. The 163 matched historical boards are a subset and receive no new scores here. All 2,798 IDs/date pairs coincide with the earlier offset forecast ledger, which was verified in the later V15 fit. No current native prospective data used.",
+  "timing": "The upstream release preserves expected final goals while changing regulation-count shape, then applies the same conditional tie rule. Verify calendar chronology by #80 design. These are archived reconstructed probabilities with no original verified issue time, no new prices and no claim about a current release.",
+  "method": "For final Over 6.5, decompose p into disjoint events regulation goals >=7 and regulation tied 3–3. With y final Over, the Brier change is (p_shape-p_offset)*(p_shape+p_offset-2*y). Apply the common scoring multiplier separately to each branch probability difference. Sum the two terms exactly. Group by actual regulation Overs, 3–3 crossings, and final Unders. The components are arithmetic attribution, not independent model interventions.",
+  "results": {
+    "checks": 8399,
+    "grouped": {
+      "all": {
+        "games": 2798,
+        "actual_over": 1232,
+        "rate_over": 0.4403145103645461,
+        "mean_over": [
+          0.4680208851481446,
+          0.47041383181099466
+        ],
+        "mean_probability_change": {
+          "regulation": -0.007162614471108257,
+          "tie33": 0.009555561133957058,
+          "overall": 0.002392946662848779
+        },
+        "mean_brier_change": {
+          "regulation": -0.00042835888428282627,
+          "tie33": 0.000544154238094833,
+          "overall": 0.00011579535381200621
+        }
+      },
+      "season_2024": {
+        "games": 1400,
+        "actual_over": 633,
+        "rate_over": 0.4521428571428571,
+        "mean_over": [
+          0.4737217840175652,
+          0.4784580281344415
+        ],
+        "mean_probability_change": {
+          "regulation": -0.005622759920584726,
+          "tie33": 0.010359004037460588,
+          "overall": 0.004736244116875862
+        },
+        "mean_brier_change": {
+          "regulation": -0.0002809857388496407,
+          "tie33": 0.0004958741294853687,
+          "overall": 0.000214888390635727
+        }
+      },
+      "season_2025": {
+        "games": 1398,
+        "actual_over": 599,
+        "rate_over": 0.4284692417739628,
+        "mean_over": [
+          0.46231183048635055,
+          0.4623581273382997
+        ],
+        "mean_probability_change": {
+          "regulation": -0.008704671960902941,
+          "tie33": 0.008750968812851909,
+          "overall": 0.000046296851948982144
+        },
+        "mean_brier_change": {
+          "regulation": -0.0005759428639727105,
+          "tie33": 0.0005925034169598214,
+          "overall": 0.000016560552987106936
+        }
+      },
+      "regular": {
+        "games": 2624,
+        "actual_over": 1154,
+        "rate_over": 0.43978658536585363,
+        "mean_over": [
+          0.4686100793813098,
+          0.4710402244552641
+        ],
+        "mean_probability_change": {
+          "regulation": -0.0071249311616222,
+          "tie33": 0.009555076235575373,
+          "overall": 0.002430145073953158
+        },
+        "mean_brier_change": {
+          "regulation": -0.0004542520366068719,
+          "tie33": 0.0005579601936158974,
+          "overall": 0.000103708157009025
+        }
+      },
+      "playoffs": {
+        "games": 174,
+        "actual_over": 78,
+        "rate_over": 0.4482758620689655,
+        "mean_over": [
+          0.45913556521812116,
+          0.4609675427387976
+        ],
+        "mean_probability_change": {
+          "regulation": -0.007730896103817527,
+          "tie33": 0.009562873624494518,
+          "overall": 0.001831977520676995
+        },
+        "mean_brier_change": {
+          "regulation": -0.00003787824233859529,
+          "tie33": 0.00033595408127142374,
+          "overall": 0.00029807583893282785
+        }
+      }
+    },
+    "categories": {
+      "regulation_over": {
+        "games": 1050,
+        "actual_over": 1050,
+        "rate_over": 1,
+        "mean_over": [
+          0.4689330346983268,
+          0.47143795728876464
+        ],
+        "mean_probability_change": {
+          "regulation": -0.00706983934357438,
+          "tie33": 0.009574761934012443,
+          "overall": 0.002504922590438106
+        },
+        "mean_brier_change": {
+          "regulation": 0.007552211641464928,
+          "tie33": -0.01013416518498477,
+          "overall": -0.002581953543519852
+        },
+        "game_weighted_contribution_to_full": -0.0009689246678684219
+      },
+      "tie_crossing": {
+        "games": 182,
+        "actual_over": 182,
+        "rate_over": 1,
+        "mean_over": [
+          0.4677691610685438,
+          0.4702199531448277
+        ],
+        "mean_probability_change": {
+          "regulation": -0.007140445219758874,
+          "tie33": 0.009591237296042398,
+          "overall": 0.0024507920762835266
+        },
+        "mean_brier_change": {
+          "regulation": 0.007636252461623768,
+          "tie33": -0.010176575162635423,
+          "overall": -0.0025403227010116574
+        },
+        "game_weighted_contribution_to_full": -0.00016523900342534727
+      },
+      "final_under": {
+        "games": 1566,
+        "actual_over": 0,
+        "rate_over": 0,
+        "mean_over": [
+          0.4674385459111056,
+          0.4697496901542785
+        ],
+        "mean_probability_change": {
+          "regulation": -0.007227396519419995,
+          "tie33": 0.009538540762591953,
+          "overall": 0.0023111442431719533
+        },
+        "mean_brier_change": {
+          "regulation": -0.006716582586064524,
+          "tie33": 0.008949906565787374,
+          "overall": 0.0022333239797228364
+        },
+        "game_weighted_contribution_to_full": 0.001249959025105776
+      }
+    },
+    "baseline": {
+      "brier": 0.24685966519113905,
+      "over": 0.4680208851481451,
+      "nll": 2.191033944093958
+    },
+    "candidate": {
+      "brier": 0.2469754605449511,
+      "over": 0.47041383181099394,
+      "nll": 2.1926948632346774
+    }
+  },
+  "key_findings": [
+    "Regulation Over probability falls 0.71626 points and 3–3 crossing mass rises 0.95556 points. Final Over rises 0.23929 points although observed final Over is 44.03% and both forecasts were already high.",
+    "The regulation component improves full-sample Brier by 0.00042836. The 3–3 component worsens it by 0.00054415. Net change +0.00011580. Positive full record and both yearly Brier changes keep the prespecified lead unchanged.",
+    "There were 1,050 regulation Overs, 182 3–3 crossings and 1,566 final Unders. The 1,566 Unders contribute +0.00124996 to the mean full-sample change, outweighing -0.00113416 from the actual Overs.",
+    "The #80 contrast's pointwise interval for 6.5 Brier is above zero, but the Holm-adjusted p-value is 0.292 across the seven primary comparisons. This attribution adds no significance test or alternative model choice."
+  ],
+  "validation": "8,399 checks passed twice, including 2,798 regulation-to-final outcomes, probability branch additivity and Brier differences at 2e-12 precision. All 2,798 parent physical IDs, dates and season assignments agree with the frozen earlier ledger. All 163 matched quote IDs and dates are present in, not additional to, the full forecast population.",
+  "plan": {
+    "A3_historical": "Distribution shape attribution complete on the same retrospective sample. Keep original release authority and exact line separation. Original Dec 15–16 Week 8 forecasts and Dec 21 feature receipts outstanding.",
+    "A3_external": "December 26–28 external 25/25, December 21 requested IDs remain resolved in the separate panel. Dec 29 publisher panel awaits official starts and finals.",
+    "A3_native": "Dec 21 all five official starts verified. Dec 29 11/11 frozen, six exact 6.5. 16 frozen overall, ten exact 6.5. Jan 17 and Feb 14 seals preserved and no native outcomes graded.",
+    "A4": "Original approval, exposure, chronology and independent validation outstanding.",
+    "A5": "Dated original dispatch, boundary handling and pregame issue receipts missing; holdout stays sealed."
+  },
+  "latest_native_watch_utc": "2026-12-29T14:51:50.192778+00:00",
+  "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+  "unavailable": "Independent V15 result from this sample, new pricing eligibility, cash results, return, modeldata synchronization and prospective scores.",
+  "next": "Verify eligible December 29 actual starts and NHL finals for the separate outside publisher comparison. Retain the sealed native endpoints and resume original December byte recovery when a verifiable new source appears."
+}

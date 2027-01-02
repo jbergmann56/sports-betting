@@ -1,0 +1,560 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T22:12:11.870Z",
+  "checkpoint_ct": "2026-12-29 16:12 America/Chicago",
+  "verified_head_before": "915a6e8e59aee6e6972931d68dda291a340913b2",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "reference_heads": {
+    "PR80": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "scope": "A3 pregame start-clock validation for official individual NHL games. Synthetic clock tests only.",
+  "objective": "Check whether the tested analysis runtime's default city time-zone offsets match authoritative 2026 official NHL venue clock codes, and verify the separate registered native and external receipt timing criteria before the December 29 actual-start checks.",
+  "source_refs": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-nhl-official-clock-correction-1604ct.json",
+      "commit": "915a6e8e59aee6e6972931d68dda291a340913b2",
+      "sha256": "2eb5bb2a6d144b728f85b9e3f6627a14e6b23ded1e035a212d0dbad2bf0ca699"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "915a6e8e59aee6e6972931d68dda291a340913b2",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "915a6e8e59aee6e6972931d68dda291a340913b2",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "915a6e8e59aee6e6972931d68dda291a340913b2",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1500ct.md",
+      "commit": "915a6e8e59aee6e6972931d68dda291a340913b2",
+      "sha256": "1e42943d2486df6d28d8cb9e3c8fceab5c39ecb982f89e9ac469f78799db3663"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-workbook-conflict-results.md",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "e19244b4dcca7fa299c6ba1a341777d2ebdaa2139cdc254360c9d54b68b92f9f"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "d58f56f15d5e7c14b259c2b79cb90dd352a68e60998470b5038063ca26eb08c4"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T220207Z.csv",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "27863fe0d2f5d094633851a243f0634e5237b28f2e837bbb51d13d2d42d1e7a8"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "commit": "910178955e3a9d878e0cc12b734fa6a05e9f9162",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-20-nhl-prospective-ordered-totals.md",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "daf9749a88b7b3c172237216f2f2017d4f7d555c0f69eb4c94b86039f647ee66"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-19-nhl-prospective-totals-cohort.md",
+      "commit": "8814ecb49b2b880a117c36e356f1868bb010f62c",
+      "sha256": "108f7eae3c88a84de6306a923eea2e05b5adabb2d319f6fdcead2c945077e59e"
+    }
+  ],
+  "authorities": {
+    "federal_timezone_authority": "https://nrc.canada.ca/en/certifications-evaluations-standards/canadas-official-time/time-zones-daylight-saving-time",
+    "provincial_rule_projection_sha256": "41d9a291682f61c19010e037b401fcdd809b2713ca92fb3e3ee7005d52470f25",
+    "applicable_ABT": "https://www.alberta.ca/albertas-new-time-system-abt",
+    "official_Calgary_matchup": "https://www.nhl.com/sk/gamecenter/sjs-vs-cgy/2026/12/29/2026020632",
+    "old_clock_corrections": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-nhl-official-clock-correction-1604ct.json"
+  },
+  "population": {
+    "league_date": "2026-12-29",
+    "eligible_for_frozen_candidate_audit": 11,
+    "unique_ids": 11,
+    "exact_65_candidates": 6,
+    "real_actual_starts_recorded": 0,
+    "synthetic_clock_conversions": 8,
+    "synthetic_receipt_tests": 7,
+    "ground_truth_unknown": "No official actual-start minutes for the 11 games at this checkpoint."
+  },
+  "release": {
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "week8": "Retain the regular-season Week 8+ Structural lead under the documented decision. This preflight evaluates timing only."
+  },
+  "chronology": {
+    "frozen_feature_as_of_utc": "2026-12-29T13:13:14Z",
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "latest_schedule_observation_utc": "2026-12-29T22:02:08.355848Z",
+    "future": 11,
+    "original_schedule_identity_changes": 0,
+    "registered_native_clock_rule": "Use independently evidenced pregame capture before actual puck drop for the first complete immutable pair and preserve the original scheduled clock separately. League date governs registration and team feature cutoff.",
+    "external_clock_rule": "Use frozen publisher edition and recorded observation strictly earlier than the applicable scheduled and actual clocks. Retain any additional cutoff in the original publisher design. The synthetic single-game tests exercise the two-clock portion only."
+  },
+  "methods": [
+    "Verify original native pair ledger bytes and exact frozen membership against the latest official watch. Associate each expected home venue clock family with the applicable printed standard time code. Treat this as an expectation until the official Game Summary or Event Summary is available.",
+    "Compare dated official report-code offsets with the JavaScript Intl IANA city offsets in the analysis isolate. Retain the observed analysis-runtime defaults as evidence of a local timezone-data discrepancy, not a claim about other installations.",
+    "Exercise the actual-clock conversion on synthetic inputs around late evening, UTC midnight, unrecognized labels and the existing schedule crosswalk. Preserve official league date and original scheduled start. Apply strict pregame comparisons separately to prospective native and publisher receipt timing. Unresolved actual starts stay pending.",
+    "Reuse the 25 known publisher clocks and earlier four-time correction only as prior verification of the dated rules. Do not open new game outcomes, move endpoints or regenerate forecasts."
+  ],
+  "numerical_findings": {
+    "runtime_comparison": [
+      {
+        "city": "Calgary",
+        "reported_code": "ABT",
+        "expected_offset": -360,
+        "default_offset": -420,
+        "ambient_tz": "America/Edmonton"
+      },
+      {
+        "city": "Winnipeg",
+        "reported_code": "MBT",
+        "expected_offset": -300,
+        "default_offset": -360,
+        "ambient_tz": "America/Winnipeg"
+      },
+      {
+        "city": "Vancouver",
+        "reported_code": "PCT",
+        "expected_offset": -420,
+        "default_offset": -480,
+        "ambient_tz": "America/Vancouver"
+      }
+    ],
+    "venue_clock_expected_counts": {
+      "EST": 5,
+      "CST": 1,
+      "ABT": 1,
+      "MST": 2,
+      "PST": 2
+    },
+    "league_date_differs_scheduled_utc_date": 11,
+    "affected_expected_slate_games": [
+      "2026020632"
+    ],
+    "details_Calgary": {
+      "id": "2026020632",
+      "game": "SJS @ CGY",
+      "home": "CGY",
+      "scheduled_utc": "2026-12-30T01:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "ABT",
+      "official_offset_minutes": -360,
+      "ambient_iana_zone": "America/Edmonton",
+      "ambient_offset_minutes": -420,
+      "ambient_differs": true,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6.5
+    },
+    "validated_conversion_cases": 8,
+    "validated_receipt_boundary_cases": 7,
+    "schedule_identity_unchanged": true,
+    "synthetic_late_capture_window_from_legacy_offset_minutes": 60
+  },
+  "candidate_audit": [
+    {
+      "id": "2026020626",
+      "game": "CBJ @ MTL",
+      "home": "MTL",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "EST",
+      "official_offset_minutes": -300,
+      "ambient_iana_zone": "America/Toronto",
+      "ambient_offset_minutes": -300,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6
+    },
+    {
+      "id": "2026020627",
+      "game": "DAL @ OTT",
+      "home": "OTT",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "EST",
+      "official_offset_minutes": -300,
+      "ambient_iana_zone": "America/Toronto",
+      "ambient_offset_minutes": -300,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 5.5
+    },
+    {
+      "id": "2026020628",
+      "game": "NSH @ TBL",
+      "home": "TBL",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "EST",
+      "official_offset_minutes": -300,
+      "ambient_iana_zone": "America/New_York",
+      "ambient_offset_minutes": -300,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6
+    },
+    {
+      "id": "2026020629",
+      "game": "DET @ NYR",
+      "home": "NYR",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "EST",
+      "official_offset_minutes": -300,
+      "ambient_iana_zone": "America/New_York",
+      "ambient_offset_minutes": -300,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6
+    },
+    {
+      "id": "2026020630",
+      "game": "CAR @ PIT",
+      "home": "PIT",
+      "scheduled_utc": "2026-12-30T00:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "EST",
+      "official_offset_minutes": -300,
+      "ambient_iana_zone": "America/New_York",
+      "ambient_offset_minutes": -300,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6.5
+    },
+    {
+      "id": "2026020631",
+      "game": "VGK @ CHI",
+      "home": "CHI",
+      "scheduled_utc": "2026-12-30T01:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "CST",
+      "official_offset_minutes": -360,
+      "ambient_iana_zone": "America/Chicago",
+      "ambient_offset_minutes": -360,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6
+    },
+    {
+      "id": "2026020632",
+      "game": "SJS @ CGY",
+      "home": "CGY",
+      "scheduled_utc": "2026-12-30T01:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "ABT",
+      "official_offset_minutes": -360,
+      "ambient_iana_zone": "America/Edmonton",
+      "ambient_offset_minutes": -420,
+      "ambient_differs": true,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6.5
+    },
+    {
+      "id": "2026020633",
+      "game": "STL @ COL",
+      "home": "COL",
+      "scheduled_utc": "2026-12-30T02:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "MST",
+      "official_offset_minutes": -420,
+      "ambient_iana_zone": "America/Denver",
+      "ambient_offset_minutes": -420,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6.5
+    },
+    {
+      "id": "2026020634",
+      "game": "NJD @ UTA",
+      "home": "UTA",
+      "scheduled_utc": "2026-12-30T02:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "MST",
+      "official_offset_minutes": -420,
+      "ambient_iana_zone": "America/Denver",
+      "ambient_offset_minutes": -420,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6.5
+    },
+    {
+      "id": "2026020635",
+      "game": "PHI @ SEA",
+      "home": "SEA",
+      "scheduled_utc": "2026-12-30T02:40:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "PST",
+      "official_offset_minutes": -480,
+      "ambient_iana_zone": "America/Los_Angeles",
+      "ambient_offset_minutes": -480,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T18:40",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6.5
+    },
+    {
+      "id": "2026020636",
+      "game": "TOR @ ANA",
+      "home": "ANA",
+      "scheduled_utc": "2026-12-30T03:00:00Z",
+      "league_date": "2026-12-29",
+      "expected_venue_clock_label": "PST",
+      "official_offset_minutes": -480,
+      "ambient_iana_zone": "America/Los_Angeles",
+      "ambient_offset_minutes": -480,
+      "ambient_differs": false,
+      "expected_venue_scheduled_wall_clock": "2026-12-29T19:00",
+      "actual_status": "PENDING",
+      "release_day0": "NHL-OU-DAY0-V1-2026-10-25",
+      "release_v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+      "line": 6.5
+    }
+  ],
+  "synthetic_validation": {
+    "clock_cases": [
+      {
+        "check": "Calgary printed ABT",
+        "id": "2026020632",
+        "code": "ABT",
+        "written": "7:08",
+        "date": "2026-12-29",
+        "scheduled": "2026-12-30T01:00:00Z",
+        "expect": "2026-12-30T01:08:00.000Z",
+        "observed": "2026-12-30T01:08:00.000Z"
+      },
+      {
+        "check": "First-group Eastern venue and league date crossing UTC midnight",
+        "id": "2026020626",
+        "code": "EST",
+        "written": "7:08",
+        "date": "2026-12-29",
+        "scheduled": "2026-12-30T00:00:00Z",
+        "expect": "2026-12-30T00:08:00.000Z",
+        "observed": "2026-12-30T00:08:00.000Z"
+      },
+      {
+        "check": "Vancouver PCT limit separate from Seattle",
+        "code": "PCT",
+        "written": "7:12",
+        "date": "2026-12-29",
+        "scheduled": "2026-12-30T02:00:00Z",
+        "expect": "2026-12-30T02:12:00.000Z",
+        "observed": "2026-12-30T02:12:00.000Z"
+      },
+      {
+        "check": "Seattle printed PST",
+        "id": "2026020635",
+        "code": "PST",
+        "written": "6:48",
+        "date": "2026-12-29",
+        "scheduled": "2026-12-30T02:40:00Z",
+        "expect": "2026-12-30T02:48:00.000Z",
+        "observed": "2026-12-30T02:48:00.000Z"
+      },
+      {
+        "check": "Winnipeg MBT",
+        "code": "MBT",
+        "written": "7:12",
+        "date": "2026-12-29",
+        "scheduled": "2026-12-30T00:00:00Z",
+        "expect": "2026-12-30T00:12:00.000Z",
+        "observed": "2026-12-30T00:12:00.000Z"
+      },
+      {
+        "check": "Legacy North American IANA zone result is not authority for printed NHL ABT",
+        "code": "MST",
+        "written": "7:08",
+        "date": "2026-12-29",
+        "scheduled": "2026-12-30T01:00:00Z",
+        "expect": "2026-12-30T02:08:00.000Z",
+        "observed": "2026-12-30T02:08:00.000Z"
+      },
+      {
+        "check": "Unknown printed label is unresolved",
+        "code": "TZT",
+        "written": "7:08",
+        "date": "2026-12-29",
+        "scheduled": "2026-12-30T01:00:00Z",
+        "expect": null,
+        "observed": null
+      },
+      {
+        "check": "Drop ambiguous interpretation outside existing schedule tolerance",
+        "code": "ABT",
+        "written": "4:08",
+        "date": "2026-12-29",
+        "scheduled": "2026-12-30T01:00:00Z",
+        "expect": null,
+        "observed": null
+      }
+    ],
+    "receipt_cases": [
+      {
+        "name": "Official actual report still pending",
+        "actual": null,
+        "observed": "2026-12-29T13:27:28Z",
+        "expected": {
+          "native": "pending_clock",
+          "publisher": "pending_clock"
+        },
+        "got": {
+          "native": "pending_clock",
+          "publisher": "pending_clock"
+        }
+      },
+      {
+        "name": "Hypothetical observation strictly before both clocks",
+        "actual": "2026-12-30T01:08:00.000Z",
+        "observed": "2026-12-30T00:59:59Z",
+        "expected": {
+          "native": "clock_pass",
+          "publisher": "clock_pass"
+        },
+        "got": {
+          "native": "clock_pass",
+          "publisher": "clock_pass"
+        }
+      },
+      {
+        "name": "Hypothetical observation equal to scheduled start",
+        "actual": "2026-12-30T01:08:00.000Z",
+        "observed": "2026-12-30T01:00:00Z",
+        "expected": {
+          "native": "clock_pass",
+          "publisher": "late"
+        },
+        "got": {
+          "native": "clock_pass",
+          "publisher": "late"
+        }
+      },
+      {
+        "name": "Hypothetical observation between scheduled and actual start",
+        "actual": "2026-12-30T01:08:00.000Z",
+        "observed": "2026-12-30T01:05:00Z",
+        "expected": {
+          "native": "clock_pass",
+          "publisher": "late"
+        },
+        "got": {
+          "native": "clock_pass",
+          "publisher": "late"
+        }
+      },
+      {
+        "name": "Hypothetical observation equal to puck drop",
+        "actual": "2026-12-30T01:08:00.000Z",
+        "observed": "2026-12-30T01:08:00Z",
+        "expected": {
+          "native": "late",
+          "publisher": "late"
+        },
+        "got": {
+          "native": "late",
+          "publisher": "late"
+        }
+      },
+      {
+        "name": "Hypothetical observation in hour added by stale host offsets",
+        "actual": "2026-12-30T01:08:00.000Z",
+        "observed": "2026-12-30T01:30:00Z",
+        "expected": {
+          "native": "late",
+          "publisher": "late"
+        },
+        "got": {
+          "native": "late",
+          "publisher": "late"
+        }
+      },
+      {
+        "name": "Hypothetical actual earlier than scheduled start",
+        "actual": "2026-12-30T00:58:00Z",
+        "observed": "2026-12-30T00:59:00Z",
+        "expected": {
+          "native": "late",
+          "publisher": "late"
+        },
+        "got": {
+          "native": "late",
+          "publisher": "late"
+        }
+      }
+    ],
+    "actual_starts_used": 0,
+    "real_receipt_admissions_decided": 0
+  },
+  "implications": {
+    "descriptive": "The tested runtime is one hour behind the official report code in the Calgary, Winnipeg and Vancouver examples. Calgary at home is the one expected clock-family discrepancy on the live target slate. At the Calgary planned 19:00 ABT start, a synthetic report of 7:08 ABT maps to 01:08 UTC next day, while the legacy Calgary city offset maps the same time to 02:08 UTC.",
+    "retrospective": "The preceding audit corrected four actual times in the already graded 65-game historical panel. This readiness check leaves those previously verified outcomes and eligibility comparisons intact.",
+    "prospective": "Use printed official code when the actual report arrives. Until then keep all 11 start admissions pending. Preserve the fixed January and February outcome seals.",
+    "out_of_sample_accuracy": "Unavailable; clock tests do not measure model accuracy or calibration.",
+    "pricing_and_cash": "Unavailable and outside this diagnostic. No probable timestamp is a bookmaker observation or release issuance receipt."
+  },
+  "plan_update": {
+    "A3_archive": "Original Week 8 package and December 15–16 Week 8 forecasts, December 21 source feature CSV and native original market/issuance clocks remain open. The selected executor again returned offline.",
+    "A3_retrospective": "Keep the 65-game same-frame result and record both exact-line and club-omission limits. Do not add already seen physical IDs.",
+    "A3_external": "December 26–28 still has 25/25 existing external grades. Independent actual-start clock conversion reproduced all 25. December 29 finals remain pending.",
+    "A3_native": "The official clock preflight is ready and the Calgary ABT risk has an explicit dated conversion. The latest schedule readback retains all 11 FUT candidates. The 18:00 CT actual-start gate still has zero verified starts.",
+    "A4": "Original approval, exposure, market timing, and independent validation still required.",
+    "A5": "Dated rules, dispatch, and authentic timely original forecasts and quotes still required.",
+    "next": "After 18:00 CT, open official start evidence for the first scheduled game group. Apply dated offsets only to the printed official time-zone codes. Grade the separate publisher panel after all eligible finals pass. Read the original Structural package when authorized workspace access becomes available."
+  },
+  "validation": {
+    "frozen_pair_sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8",
+    "official_ids_clubs_starts_states_unchanged": 11,
+    "synthetic_tests_passing": 15,
+    "num_new_games": 0,
+    "archive_originals": "Still open; the Structural package is listed in the authorized Library and workspace byte access is still unavailable."
+  },
+  "cross_reference": "PR #80 workbook conflict report is independent historical moneyline source research. Its rows add zero games to this individual totals timing check. PR #94 status read only.",
+  "accounting": {
+    "night_20261228_verified_slots": 9,
+    "preceding_dec28_morning_06CT": "Missing remote receipt",
+    "additional_slots": 0,
+    "new_evaluation_games": 0
+  },
+  "delivery": "One additive research record on PR #99. Verify exact remote bytes, digest and report key. Record CI separately.",
+  "commits_ahead_before": 196
+}

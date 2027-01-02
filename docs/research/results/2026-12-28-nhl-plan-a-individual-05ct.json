@@ -1,0 +1,1941 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-27|PR99|05-CT",
+  "scheduled_ct": "2026-12-28T05:00:00-06:00",
+  "checked_utc": "2026-12-28 11:01:41 UTC",
+  "scope": "A3 to A5 individual games. Continue the December 27 opening plan.",
+  "starting_head": "05daf2b44b549a884880511d682d2f93e776d81c",
+  "heads": {
+    "80": {
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "state": "open",
+      "draft": true
+    },
+    "94": {
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "cc4102828ab7ab52929ecc4f7f3addab8d2fd99b",
+      "state": "open",
+      "draft": true
+    },
+    "99": {
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "05daf2b44b549a884880511d682d2f93e776d81c",
+      "state": "open",
+      "draft": true
+    }
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_after_anchor": 35,
+  "previous": {
+    "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-04ct.json",
+    "commit": "05daf2b44b549a884880511d682d2f93e776d81c",
+    "blob": "1d44ad43db5e85986d7794328d7602e2d8667f87",
+    "sha256": "e8a55432d2aa8d959460c0e002de3b90411510ff6989f3cf346c390370a4875d",
+    "key": "nhl-plan-a-individual|2026-12-27|PR99|04-CT",
+    "ci": [
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52270953636
+      ],
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52270953655
+      ]
+    ]
+  },
+  "sources": {
+    "puck99": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec26_pregame_ml.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "00d2418f4c8fc523e429bf19834659d38936e5c7",
+      "sha256": "71f9ead98323fe7f6f71cc7a060f2f2fcb893bfba22c02d3a43c53516c08b9a9",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "enroll99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-prospective-enrollment.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "e632f2ff60798b858989f3ce872681152281f69f",
+      "sha256": "18c4508aae75b7a02eaf9ae052422ef3b273b361c6a2f093b45149f3d8ff2961",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "pregame": {
+      "path": "docs/research/decisions/2026-12-26-nhl-puckcast-pregame-enrollment.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "67894d27fcf500d1e4f5e96d4005c77c3e85ade5",
+      "sha256": "47886c6e5814a3ea620d1712a6234f130dde2376e678c25a5ac6fadf337cd699",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "lead99": {
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "pr": 99,
+      "commit": "d56924da6bb4a0e414ccf063593d42a89a747a93",
+      "blob": "25d5a0cffcb4dcc0e452f47dbfa897ff7fcdef73",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "schedule": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "3437c82dd5368695c46ee81e9924157e257e9c20",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "res991": {
+      "path": "docs/research/results/2026-12-22-nhl-plan-a-individual-06ct.json",
+      "pr": 99,
+      "commit": "d56924da6bb4a0e414ccf063593d42a89a747a93",
+      "blob": "fbf32e4f134ead795d599af480beda893a061b53",
+      "sha256": "d872ec41c383a1b04808b5ee035e6f599d4769062fa6d681d821d19823fec59a",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "reg99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-live-catalog-registry-search.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "40aa9c2a8328e48f3290449365082314aacb733e",
+      "sha256": "f44a4678ce67d2d44768f7854995c2456a2d85447f87f64ed00764ef995c943b",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "policy99": {
+      "path": "docs/engineering-policy.md",
+      "pr": 99,
+      "commit": "d56924da6bb4a0e414ccf063593d42a89a747a93",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "early": {
+      "path": "docs/research/results/2026-12-27-nhl-plan-a-individual-04ct.json",
+      "commit": "995a3aa6eba21879da7c7f5a6328c152a36dfe02",
+      "pr": 99,
+      "sha256": "3b2c610eb4889164f0a0473f5c0b55485bbb56c06e40ef3b8b1d44386745b78a",
+      "blob": "85334cf885cda13c13bb7d888af2ded3c8fd9e5f",
+      "committed": "2026-12-27T10:05:31Z",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "latest1": {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "495e012a0f649d6ec1624dcd4f67f31476779094",
+      "sha256": "8cf9506abbe6d584f4216a153bc8c678ace1ecae9b1652b413b55966756b05f6",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "scope99": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 99,
+      "commit": "d56924da6bb4a0e414ccf063593d42a89a747a93",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "night": {
+      "path": "docs/research/plans/2026-12-27-nhl-plan-a-individual-night.md",
+      "pr": 99,
+      "commit": "d56924da6bb4a0e414ccf063593d42a89a747a93",
+      "blob": "4cd7c44611d680cbecda754e35ad5601421b5963",
+      "sha256": "ceb1080d2f30d061d6372f7458db2325bb51742d519982e9b06e5365afc04ed1",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "push99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-native-push-calibration.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "2642cd9e9e24861144dbb5b3deba2d709ca96d9c",
+      "sha256": "f1c74d7627fb03134b6f9f2fc85ce80427ccef72676c243361faf6d2742b48eb",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "ext99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-three-date-external-ml.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "9ffec3f8df71911e0078e4df91809115051630a9",
+      "sha256": "508a402de541d4bc57eef0a324b33e72d678583ab36b0a844970f149740be461",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "road99": {
+      "path": "ROADMAP.md",
+      "pr": 99,
+      "commit": "d56924da6bb4a0e414ccf063593d42a89a747a93",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48",
+      "basis": "Git blob matches prior digest.",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "latest0": {
+      "path": "docs/research/decisions/2026-12-26-nhl-complete-catalog-marker-scope.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "6531494b6ea4e7f1ebe92274d3ba3b78c5b3688e",
+      "sha256": "11f84ed99ba264c3fe85958eb5d13322a8243d71abbccf7784392dafb21453a8",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "shared99": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "commit": "d56924da6bb4a0e414ccf063593d42a89a747a93",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "paired": {
+      "path": "docs/research/results/2026-12-27-nhl-plan-a-individual-05ct.json",
+      "commit": "a96c7e34334d390f89b6a35b0d0d9880f4259dea",
+      "pr": 99,
+      "sha256": "1fafd396705ecf38dd64cb8b901936cca2094bbf2f1cac8374813300d4afb00d",
+      "blob": "03a0ca76df96f8eaff0354caba357714e898e638",
+      "committed": "2026-12-27T11:00:04Z",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "benchmark99": {
+      "path": "docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "c10d6425b8fe4ac96a56c84c51921ba64ff3792c",
+      "sha256": "815126bffe83c41291a3e580a19823955919e6bf356bffe9860347d97c12acce",
+      "checked_at_head": "62fc1788c9acc932d91ab997c851b818080eb578"
+    },
+    "midnight": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-00ct.json",
+      "commit": "ac506ad4d0cc2306fcd3e331fd4e3b056044eff0",
+      "blob": "cd9a359356fdbdedc282719d6a5798cc432f724b",
+      "key": "nhl-plan-a-individual|2026-12-27|PR99|00-CT",
+      "sha256": "8d5acf8007804f43dd6502f7bb85f2020768f47e22f20d7444b703f1c9ef41bf",
+      "ci": [
+        [
+          "Research path guard",
+          "completed",
+          "success",
+          52236330211
+        ],
+        [
+          "Verify repository contracts",
+          "completed",
+          "success",
+          52236330225
+        ]
+      ],
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "dec26_grading": {
+      "key": "nhl-plan-a-individual|2026-12-27|PR99|23-CT",
+      "path": "docs/research/results/2026-12-27-nhl-plan-a-individual-23ct.json",
+      "commit": "bda204cf055053398c341a23256ab7dd1d367e07",
+      "blob": "fe30673a42ad53f271a45ba36ed4aecce7e89461",
+      "sha256": "b3d1250f0fb04e51d4a3074289898f1f19731b4f71cdcf1de68ad85e80cfb420",
+      "ci": [
+        [
+          "Research path guard",
+          "completed",
+          "success",
+          52228114090
+        ],
+        [
+          "Verify repository contracts",
+          "completed",
+          "success",
+          52228114129
+        ]
+      ],
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "prior_attribution": {
+      "pr": 99,
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-01ct.json",
+      "commit": "d56924da6bb4a0e414ccf063593d42a89a747a93",
+      "blob": "590414552b89b27f6dc4557bff07d6323a6c3bde",
+      "sha256": "abe0f3ca3f39fb2c260651751832779206f341c28b401b5a9a882cce72e355dc",
+      "checked_at_head": "05daf2b44b549a884880511d682d2f93e776d81c"
+    },
+    "2026-12-19-nhl-plan-a-market-calibration": {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-market-calibration.json",
+      "commit": "66d9f2d40e5091ab741f5073bf648354b32c074e",
+      "blob": "415274d7308ce3cc4d17f450d7a283fa85c642ae",
+      "sha256": "85cf11e5a5684d6dd90e37e0ce556cf58bea087bf0cb397121f4e007d9adcd16"
+    },
+    "2026-12-19-nhl-plan-a-expansion": {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-expansion.json",
+      "commit": "66d9f2d40e5091ab741f5073bf648354b32c074e",
+      "blob": "dc1d0fd9c64477e342d6216360f6b76d77d66276",
+      "sha256": "0b52ebcd3cae73cf026cc5231f1a25fb072cba66fbd1205c6fd434418de97580"
+    },
+    "2026-12-20-nhl-plan-a-80": {
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-80.json",
+      "commit": "66d9f2d40e5091ab741f5073bf648354b32c074e",
+      "blob": "c8f4c6a001b00f0bad87e1f061e9fd48ebbf7131",
+      "sha256": "ae2fc84ea2a33f1994ca043c80b8702de2b970e4bf92c92f5bbceaf728db4c8c"
+    },
+    "expansion_input": {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-expansion-input.json",
+      "commit": "66d9f2d40e5091ab741f5073bf648354b32c074e",
+      "blob": "bf412d05d2d96ffdedacc172331920c5aedba774",
+      "sha256": "364e6f4af3cc93b5b4b0ad77307df0582df4308fa241f3c6820e02e10d06deb2"
+    },
+    "2026-12-26-nhl-native-push-calibration.md": {
+      "path": "docs/research/decisions/2026-12-26-nhl-native-push-calibration.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "2642cd9e9e24861144dbb5b3deba2d709ca96d9c",
+      "sha256": "f1c74d7627fb03134b6f9f2fc85ce80427ccef72676c243361faf6d2742b48eb"
+    },
+    "2026-12-26-nhl-nine-date-totals.md": {
+      "path": "docs/research/decisions/2026-12-26-nhl-nine-date-totals.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "f9d5794ebc722b0b53c2d80b0251a8f0ea91e8c6",
+      "sha256": "dc97749807821d95488c9438288b1465929feef63a3596301666fb2abe2c397f"
+    },
+    "2026-12-26-nhl-v11-retrospective-totals.md": {
+      "path": "docs/research/decisions/2026-12-26-nhl-v11-retrospective-totals.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "704e78d748305facb99eb3b50271378ffcc0f790",
+      "sha256": "8b0d2d60b36f58bd552f85e01b34cdd16a740f031fcc9ddac0888108072035cf"
+    },
+    "2026-12-26-nhl-native-push-calibration.csv": {
+      "path": "docs/research/results/2026-12-26-nhl-native-push-calibration.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "8869ab679be1fab1b8d3a538ac11f4bfdaa6cc92",
+      "sha256": "6cd143a3bf6954eaef666f9ce95ea72418cb55ec3879db6e0609a8d4cc08615e"
+    },
+    "2026-12-26-nhl-v11-retrospective-totals.csv": {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "893d386e0e6db11f4407c89bb079121296288d83",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    }
+  },
+  "cross_check": {
+    "changes": {
+      "80": {
+        "base": "62fc1788c9acc932d91ab997c851b818080eb578",
+        "status": "identical",
+        "ahead": 0,
+        "files": [],
+        "comments": 0
+      },
+      "94": {
+        "base": "dcabdc182145472b7fd264c91d2aa39f81b6d4e1",
+        "status": "ahead",
+        "ahead": 1,
+        "comments": 0
+      },
+      "99": {
+        "base": "522102af88540b0199f0e92adeef1377619b90bd",
+        "status": "ahead",
+        "ahead": 1,
+        "files": [
+          "docs/research/results/2026-12-28-nhl-plan-a-individual-04ct.json"
+        ],
+        "comments": 0
+      }
+    },
+    "metadata": {
+      "drive": 0,
+      "drive_error": false,
+      "library": 3,
+      "library_error": false,
+      "related": 0,
+      "more": false
+    },
+    "status": "Reviewed latest PR 80 individual evidence at its unchanged head. PR 94 metadata reviewed read-only. Shared December 21 handoff and reporting policy match prior bytes. December 22 close already resolved 2026020588 and 2026020589. No new original receipts."
+  },
+  "A3_11": {
+    "objective": "Check for a separate December 28 edition while retaining the frozen early seven-game cohort.",
+    "source": {
+      "momentum_url": "https://www.renenunez.dev/nhl/games",
+      "observed_from_utc": "2026-12-28 09:56:30 UTC",
+      "observed_by_utc": "2026-12-28 09:56:31 UTC",
+      "source_label": "Dec 28, 2026 page. Updated Dec 27, 12:00 PM EST. Decisions for today had not been published.",
+      "source_kind": "Rendered game card probabilities. Both sides visible at 0.1 percentage point precision. Source label may reflect a prior model run. The verified observation time controls the chronology. Exact publisher build, original issuance, internal feature cutoffs and quote cutoffs unavailable.",
+      "puckcast_url": "https://puckcast.ai/predictions/2026-12-28",
+      "puckcast_prior_sha256": "48fc695e89c2000137cdb8182e86fdaf686821f554eb2a9ae0c530169c800a3a",
+      "schedule_official_url": "https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-28",
+      "first_scheduled_start_utc": "2026-12-28T19:00:00Z"
+    },
+    "ledger_sha256": "fc36d66a9aea8f84f883990151e0ac3f22d8bdabad4bb0c545cefacd2a091413",
+    "rechecked": {
+      "from": "2026-12-28 11:01:03 UTC",
+      "until": "2026-12-28 11:01:03 UTC",
+      "rows": [
+        [
+          "VGK",
+          "MIN",
+          0.553
+        ],
+        [
+          "DET",
+          "BUF",
+          0.595
+        ],
+        [
+          "NSH",
+          "FLA",
+          0.536
+        ],
+        [
+          "EDM",
+          "WSH",
+          0.544
+        ],
+        [
+          "TBL",
+          "CAR",
+          0.706
+        ],
+        [
+          "SJS",
+          "WPG",
+          0.591
+        ],
+        [
+          "LAK",
+          "VAN",
+          0.366
+        ]
+      ],
+      "same": true
+    },
+    "observed": "Same Dec 28 early cards and pending decisions. No new version verified. Prior PuckCast 04:59 UTC and MomentumNHL 09:56 UTC snapshots remain the paired inputs. First start 19:00 UTC. Verify actual starts and official finals before grading.",
+    "coverage": {
+      "paired": 7,
+      "new_pairs": 0,
+      "scored": 0
+    },
+    "prior_context": {
+      "population": "18 already scored distinct Dec 26–27 games from 2 dates",
+      "brier_equal_game": [
+        0.2635393938888889,
+        0.2616771666666666,
+        0.25
+      ],
+      "log_loss_equal_game": [
+        0.7202140069561228,
+        0.7159120417872631,
+        0.6931471805599453
+      ],
+      "order": [
+        "PuckCast",
+        "MomentumNHL",
+        "neutral 50%"
+      ],
+      "overlap": "Zero additional grading observations. December 28 has seven fresh paired snapshots pending outcomes. No pooling with the #80 22-game reference or native holdouts."
+    }
+  },
+  "A3_12": {
+    "status": "Active. No new qualifying native pair verified.",
+    "enrollment": "Last verified December 21–25 native enrollment 5 of 16 games on one date. No additional eligible pair verified this slot. Keep December 14–18 retrospective study separate.",
+    "releases": {
+      "W": "Week 8 Structural, frozen V11 Legacy SegmentChampion (research)",
+      "D": "NHL-OU-DAY0-V1-2026-10-25",
+      "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    "cutoffs": "Week 8 exclusive league-date feature cutoff. Original feature availability, quote timestamps and independent issuance for archived tests unverified.",
+    "holdout": "January 17 ordered totals and February 14 exact 6.5 endpoints sealed.",
+    "evidence_check": "No newly authenticated matching native forecast/quote receipts. #80 remains at prior verified head. Prior December 14–18 retrospective work and December 21–25 enrollment stay separate. No interim evaluation of either sealed window.",
+    "decisions": "Retain existing research comparison identities. Use Day-0 comparator and V15 for totals only. Separate push and direction by exact total. No independent validation of prior 6.5 finding.",
+    "retrospective_reference": {
+      "n_games": 35,
+      "n_dates": 5,
+      "week8_brier_minus_day0": {
+        "moneyline": 0.00394,
+        "puck_line": 0.001467,
+        "totals": -0.002131
+      },
+      "all_prior_descriptive_date_block_intervals_include_zero": true,
+      "native_whole_total_push_games": 14,
+      "native_whole_total_pushes": 1,
+      "v15_minus_day0_push_brier": 0.00679
+    },
+    "side_releases": [
+      "NHL-ML-DAY0-V1-2026-10-25",
+      "NHL-PL-DAY0-V1-2026-10-25"
+    ],
+    "carried_exact_line": {
+      "5.5": {
+        "n": 3,
+        "dates": 3,
+        "pushes": 0,
+        "W": 0.18349807569188362,
+        "D": 0.20635739952766438,
+        "V": 0.17683469765619636,
+        "Dpush": 0,
+        "Vpush": 0,
+        "Dpb": 0,
+        "Vpb": 0,
+        "Ddir": 0.20635739952766438,
+        "Vdir": 0.17683469765619636,
+        "Wdir": 0.18349807569188362
+      },
+      "6.0": {
+        "n": 13,
+        "dates": 5,
+        "pushes": 1,
+        "W": 0.2702791308336689,
+        "D": 0.26283713450070134,
+        "V": 0.2554648488549287,
+        "Dpush": 0.10906298003072197,
+        "Vpush": 0.1598141821501385,
+        "Dpb": 0.07203889053153212,
+        "Vpb": 0.07781220329918402,
+        "Ddir": 0.26727846751714873,
+        "Vdir": 0.25683089457492625,
+        "Wdir": null
+      },
+      "6.5": {
+        "n": 18,
+        "dates": 5,
+        "pushes": 0,
+        "W": 0.2364201205839862,
+        "D": 0.24507134015961218,
+        "V": 0.2649169865682775,
+        "Dpush": 0,
+        "Vpush": 0,
+        "Dpb": 0,
+        "Vpb": 0,
+        "Ddir": 0.24507134015961218,
+        "Vdir": 0.2649169865682775,
+        "Wdir": 0.2364201205839862
+      },
+      "7.0": {
+        "n": 1,
+        "dates": 1,
+        "pushes": 0,
+        "W": 0.2675666998722834,
+        "D": 0.2146141011864005,
+        "V": 0.1385365028733365,
+        "Dpush": 0.020964360587002098,
+        "Vpush": 0.1430048939856645,
+        "Dpb": 0.0004395044148218469,
+        "Vpb": 0.020450399703851138,
+        "Ddir": 0.21377385089961176,
+        "Vdir": 0.11750543911772073,
+        "Wdir": null
+      }
+    },
+    "legend": "W, D and V are normalized ranked probability scores. pb means push Brier and dir means conditional direction Brier on decisions. Week 8 whole-line components unavailable.",
+    "analysis": {
+      "objective": "Test whether the archived V15 ordered-score advantage is broad across exact game totals or concentrated in a small line group. Separate push and conditional direction.",
+      "population": "65 unique regular-season games on nine league dates December 11–19. Match one Over contract per official ID, date, exact line, release and archived snapshot, with verified NHL finals. Use the 30 earlier and 35 intervening games already reconciled in PR 80. These cohorts contribute zero new games. No prospective holdout read.",
+      "feature_quote_timing": "Early forecasts preserve historic labels and recorded snapshot fields. Dec 14–18 use the verified non-superseded run IDs in the pinned CSV. Independent pregame delivery, original quote timing and original as-of feature availability remain unresolved.",
+      "model_order": [
+        "NHL-OU-DAY0-V1-2026-10-25",
+        "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+      ],
+      "methods": "Compute normalized ordered RPS, binary push Brier and conditional direction Brier by exact line. Direction excludes pushes. In the 35 intervening games derive wrong-side probability q from published RPS R and push p on decisions, via R = ((q+p)^2+q^2)/2 and q = (sqrt(4R-p^2)-p)/2. Use (q/(1-p))^2 for conditional direction. Half-line pushes have zero probability. Resample nine whole dates 20,000 times, game-weight within line, skip draws with zero games for that line, and use inclusive percentiles. Interpret ranges descriptively due to sparse and adjacent dates.",
+      "validation": "Reconciled all 65 unique official IDs, matched Dec 19 ordered teams and verified finals to the archived official input, and checked exact total, release, probability support and one pair per game. Recomputed the pinned pooled RPS and all four prior conditional direction results for Dec 14–18 to 1e-12. Independent Python verified the pooled gap and line contribution. No Week 8 recomputation and no use of V15 on side markets.",
+      "rows_columns": [
+        "league date",
+        "official ID",
+        "exact total",
+        "official final goals",
+        "push probabilities, Day-0 then V15",
+        "per-game conditional direction losses, Day-0 then V15",
+        "ordered RPS, Day-0 then V15"
+      ],
+      "rows_sha256": "3363e2827e6565cd98b8d0e51e1aa4dd37b4ff0243f5a1b99c74b3ddcef77b6a",
+      "hash_basis": "Compact UTF-8 JSON of rows, recorded order, no final newline.",
+      "results": {
+        "rows": [
+          [
+            "2026-12-11",
+            "2026020510",
+            6,
+            9,
+            [
+              0.10906298003072197,
+              0.15970058496410056
+            ],
+            [
+              0.22473105830238657,
+              0.2309631487680522
+            ],
+            [
+              0.23039525516462983,
+              0.2403288365410427
+            ]
+          ],
+          [
+            "2026-12-11",
+            "2026020511",
+            6,
+            4,
+            [
+              0.10906298003072197,
+              0.16000728527824595
+            ],
+            [
+              0.27661490866166555,
+              0.26028858102427116
+            ],
+            [
+              0.27662049818825774,
+              0.2650289739580691
+            ]
+          ],
+          [
+            "2026-12-11",
+            "2026020512",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.23489623573780827,
+              0.17001381550725958
+            ],
+            [
+              0.23489623573780827,
+              0.17001381550725958
+            ]
+          ],
+          [
+            "2026-12-11",
+            "2026020513",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.2545051977192685,
+              0.2811822199142396
+            ],
+            [
+              0.2545051977192685,
+              0.2811822199142396
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020514",
+            6.5,
+            8,
+            [
+              0,
+              0
+            ],
+            [
+              0.27693055094803043,
+              0.2867971020264778
+            ],
+            [
+              0.27693055094803043,
+              0.2867971020264778
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020515",
+            6,
+            7,
+            [
+              0.10906298003072197,
+              0.16035606021726725
+            ],
+            [
+              0.21659582586819198,
+              0.2538982238211723
+            ],
+            [
+              0.22309633247198468,
+              0.2596996062777251
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020516",
+            6,
+            3,
+            [
+              0.10906298003072197,
+              0.1602665937073633
+            ],
+            [
+              0.3047159340084169,
+              0.2503324836697665
+            ],
+            [
+              0.3014592824066829,
+              0.256700528041742
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020517",
+            6.5,
+            4,
+            [
+              0,
+              0
+            ],
+            [
+              0.22444672504279503,
+              0.19890836730601935
+            ],
+            [
+              0.22444672504279506,
+              0.19890836730601935
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020518",
+            7,
+            5,
+            [
+              0.020964360587002098,
+              0.14358844456626982
+            ],
+            [
+              0.21844139084648598,
+              0.12182144530691726
+            ],
+            [
+              0.21919102941330298,
+              0.14257804531671417
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020519",
+            6,
+            7,
+            [
+              0.10906298003072197,
+              0.15967100818877716
+            ],
+            [
+              0.19681798946740073,
+              0.2301927444598513
+            ],
+            [
+              0.20528323039411683,
+              0.23967426094897498
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020520",
+            5.5,
+            1,
+            [
+              0,
+              0
+            ],
+            [
+              0.28760174241702924,
+              0.32874699882710035
+            ],
+            [
+              0.28760174241702924,
+              0.32874699882710035
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020521",
+            6,
+            9,
+            [
+              0.10906298003072197,
+              0.1598018598630352
+            ],
+            [
+              0.230940371129578,
+              0.23370981356935033
+            ],
+            [
+              0.23595604291317154,
+              0.24266033389481556
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020522",
+            6.5,
+            8,
+            [
+              0,
+              0
+            ],
+            [
+              0.27237382542229777,
+              0.3276068084486024
+            ],
+            [
+              0.27237382542229777,
+              0.3276068084486024
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020523",
+            5.5,
+            12,
+            [
+              0,
+              0
+            ],
+            [
+              0.20503871291195755,
+              0.16783594619508943
+            ],
+            [
+              0.20503871291195755,
+              0.16783594619508943
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020524",
+            6.5,
+            2,
+            [
+              0,
+              0
+            ],
+            [
+              0.2833562833541617,
+              0.20151088289578228
+            ],
+            [
+              0.2833562833541617,
+              0.2015108828957823
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020525",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.22858490917093655,
+              0.19128705941426716
+            ],
+            [
+              0.22858490917093657,
+              0.19128705941426713
+            ]
+          ],
+          [
+            "2026-12-12",
+            "2026020526",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.24984469643579352,
+              0.21382970892707612
+            ],
+            [
+              0.2498446964357935,
+              0.21382970892707615
+            ]
+          ],
+          [
+            "2026-12-13",
+            "2026020527",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.23913120663696522,
+              0.18923544452900762
+            ],
+            [
+              0.23913120663696524,
+              0.18923544452900765
+            ]
+          ],
+          [
+            "2026-12-13",
+            "2026020528",
+            6,
+            3,
+            [
+              0.10906298003072197,
+              0.15885263863728244
+            ],
+            [
+              0.28118805381419953,
+              0.2903528567635341
+            ],
+            [
+              0.2806712326176568,
+              0.2900496280995947
+            ]
+          ],
+          [
+            "2026-12-13",
+            "2026020529",
+            7,
+            7,
+            [
+              0.020964360587002098,
+              0.1429707661881909
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0.24098591250818385,
+              0.2018597117971987
+            ]
+          ],
+          [
+            "2026-12-13",
+            "2026020530",
+            6,
+            9,
+            [
+              0.10906298003072197,
+              0.16020293554311402
+            ],
+            [
+              0.20069431463963505,
+              0.24699326002342295
+            ],
+            [
+              0.20878257083388196,
+              0.2538899700752685
+            ]
+          ],
+          [
+            "2026-12-14",
+            "2026020531",
+            6,
+            7,
+            [
+              0.10906298003072197,
+              0.1603759962355317
+            ],
+            [
+              0.2105837808478709,
+              0.25493909147470895
+            ],
+            [
+              0.21769212974856372,
+              0.2605738419831901
+            ]
+          ],
+          [
+            "2026-12-14",
+            "2026020532",
+            5.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.20503871291195755,
+              0.17221679652698876
+            ],
+            [
+              0.20503871291195755,
+              0.17221679652698876
+            ]
+          ],
+          [
+            "2026-12-14",
+            "2026020533",
+            6,
+            5,
+            [
+              0.10906298003072197,
+              0.16013580727126805
+            ],
+            [
+              0.2975215958966185,
+              0.2556654160477481
+            ],
+            [
+              0.29511166402692457,
+              0.2611647807067662
+            ]
+          ],
+          [
+            "2026-12-14",
+            "2026020534",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.2652542480250298,
+              0.18122997305283756
+            ],
+            [
+              0.2652542480250298,
+              0.18122997305283756
+            ]
+          ],
+          [
+            "2026-12-14",
+            "2026020535",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.21406121468997807,
+              0.28673103472723294
+            ],
+            [
+              0.21406121468997807,
+              0.28673103472723294
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020536",
+            6,
+            7,
+            [
+              0.10906298003072197,
+              0.15869348034165803
+            ],
+            [
+              0.19681798946740073,
+              0.2098426372120728
+            ],
+            [
+              0.20528323039411683,
+              0.22227670435958125
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020537",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.2545051977192685,
+              0.3143340623161546
+            ],
+            [
+              0.2545051977192685,
+              0.3143340623161546
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020538",
+            6,
+            3,
+            [
+              0.10906298003072197,
+              0.1588550036747117
+            ],
+            [
+              0.2975215958966185,
+              0.2903025886406863
+            ],
+            [
+              0.29511166402692457,
+              0.29000791922724944
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020539",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.24984469643579352,
+              0.20187163749076756
+            ],
+            [
+              0.2498446964357935,
+              0.20187163749076756
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020540",
+            5.5,
+            8,
+            [
+              0,
+              0
+            ],
+            [
+              0.20503871291195755,
+              0.18019982912580446
+            ],
+            [
+              0.20503871291195755,
+              0.18019982912580446
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020541",
+            6,
+            10,
+            [
+              0.10906298003072197,
+              0.15985766421535516
+            ],
+            [
+              0.19681798946740073,
+              0.23530339851509738
+            ],
+            [
+              0.20528323039411683,
+              0.2440114876245617
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020542",
+            6.5,
+            3,
+            [
+              0,
+              0
+            ],
+            [
+              0.2285849091709366,
+              0.19742701407593255
+            ],
+            [
+              0.22858490917093657,
+              0.19742701407593255
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020543",
+            6.5,
+            10,
+            [
+              0,
+              0
+            ],
+            [
+              0.25015535181758963,
+              0.29953688175798493
+            ],
+            [
+              0.25015535181758963,
+              0.29953688175798493
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020544",
+            6,
+            5,
+            [
+              0.10906298003072197,
+              0.16008019039917293
+            ],
+            [
+              0.2811880538141994,
+              0.2577276540131288
+            ],
+            [
+              0.2806712326176568,
+              0.26288911910169055
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020545",
+            6,
+            5,
+            [
+              0.10906298003072197,
+              0.1603746706032447
+            ],
+            [
+              0.2975215958966185,
+              0.24517840858788995
+            ],
+            [
+              0.29511166402692457,
+              0.2523785174926635
+            ]
+          ],
+          [
+            "2026-12-15",
+            "2026020546",
+            6,
+            4,
+            [
+              0.10906298003072197,
+              0.15939558895197456
+            ],
+            [
+              0.2927956117197853,
+              0.27789431403585835
+            ],
+            [
+              0.29093769335180536,
+              0.2797010061945691
+            ]
+          ],
+          [
+            "2026-12-16",
+            "2026020547",
+            6,
+            6,
+            [
+              0.10906298003072197,
+              0.16023631866714202
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0.19874209049641345,
+              0.17630264773555182
+            ]
+          ],
+          [
+            "2026-12-16",
+            "2026020548",
+            6.5,
+            8,
+            [
+              0,
+              0
+            ],
+            [
+              0.28368711116334705,
+              0.3615842188475335
+            ],
+            [
+              0.28368711116334705,
+              0.3615842188475335
+            ]
+          ],
+          [
+            "2026-12-16",
+            "2026020549",
+            7,
+            6,
+            [
+              0.020964360587002098,
+              0.1430048939856645
+            ],
+            [
+              0.21377385089961176,
+              0.11750543911772073
+            ],
+            [
+              0.2146141011864005,
+              0.1385365028733365
+            ]
+          ],
+          [
+            "2026-12-16",
+            "2026020550",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.21873187380089262,
+              0.2918311095848566
+            ],
+            [
+              0.21873187380089262,
+              0.2918311095848566
+            ]
+          ],
+          [
+            "2026-12-17",
+            "2026020551",
+            6.5,
+            8,
+            [
+              0,
+              0
+            ],
+            [
+              0.2611103343914589,
+              0.30744180346393496
+            ],
+            [
+              0.2611103343914589,
+              0.30744180346393496
+            ]
+          ],
+          [
+            "2026-12-17",
+            "2026020552",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.2545051977192685,
+              0.30835472940981296
+            ],
+            [
+              0.2545051977192685,
+              0.30835472940981296
+            ]
+          ],
+          [
+            "2026-12-17",
+            "2026020553",
+            6,
+            3,
+            [
+              0.10906298003072197,
+              0.1594346499937855
+            ],
+            [
+              0.3047159340084168,
+              0.27691143886459757
+            ],
+            [
+              0.3014592824066829,
+              0.27888351462713157
+            ]
+          ],
+          [
+            "2026-12-17",
+            "2026020554",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.2244467250427951,
+              0.17610027852498022
+            ],
+            [
+              0.22444672504279506,
+              0.17610027852498022
+            ]
+          ],
+          [
+            "2026-12-17",
+            "2026020555",
+            6,
+            5,
+            [
+              0.10906298003072197,
+              0.15971415659486485
+            ],
+            [
+              0.2975215958966185,
+              0.26940391738766434
+            ],
+            [
+              0.29511166402692457,
+              0.2726333307610345
+            ]
+          ],
+          [
+            "2026-12-17",
+            "2026020556",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.2545051977192685,
+              0.2944636079344435
+            ],
+            [
+              0.2545051977192685,
+              0.2944636079344435
+            ]
+          ],
+          [
+            "2026-12-17",
+            "2026020557",
+            5.5,
+            6,
+            [
+              0,
+              0
+            ],
+            [
+              0.20899477275907805,
+              0.1780874673157959
+            ],
+            [
+              0.20899477275907805,
+              0.1780874673157959
+            ]
+          ],
+          [
+            "2026-12-17",
+            "2026020558",
+            6.5,
+            1,
+            [
+              0,
+              0
+            ],
+            [
+              0.2541918522146651,
+              0.19190291836064233
+            ],
+            [
+              0.2541918522146651,
+              0.1919029183606423
+            ]
+          ],
+          [
+            "2026-12-18",
+            "2026020559",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.2394351305912034,
+              0.3264108461874241
+            ],
+            [
+              0.2394351305912034,
+              0.3264108461874241
+            ]
+          ],
+          [
+            "2026-12-18",
+            "2026020561",
+            6.5,
+            6,
+            [
+              0,
+              0
+            ],
+            [
+              0.2285849091709366,
+              0.19759341205311623
+            ],
+            [
+              0.22858490917093657,
+              0.1975934120531162
+            ]
+          ],
+          [
+            "2026-12-18",
+            "2026020562",
+            6,
+            7,
+            [
+              0.10906298003072197,
+              0.1603209803959167
+            ],
+            [
+              0.24154025557445166,
+              0.25216153365035754
+            ],
+            [
+              0.24542950964025803,
+              0.2582400723828949
+            ]
+          ],
+          [
+            "2026-12-18",
+            "2026020563",
+            6.5,
+            9,
+            [
+              0,
+              0
+            ],
+            [
+              0.21873187380089262,
+              0.2998237403967633
+            ],
+            [
+              0.21873187380089262,
+              0.2998237403967633
+            ]
+          ],
+          [
+            "2026-12-18",
+            "2026020564",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.26079294758210503,
+              0.1946755921252198
+            ],
+            [
+              0.26079294758210503,
+              0.1946755921252198
+            ]
+          ],
+          [
+            "2026-12-18",
+            "2026020565",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.25015535181758963,
+              0.33719289791935747
+            ],
+            [
+              0.25015535181758963,
+              0.33719289791935747
+            ]
+          ],
+          [
+            "2026-12-18",
+            "2026020566",
+            6,
+            5,
+            [
+              0.10906298003072197,
+              0.16010986060717483
+            ],
+            [
+              0.2927956117197853,
+              0.2566403364693049
+            ],
+            [
+              0.29093769335180536,
+              0.2619800929171887
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020567",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.22474117254838258,
+              0.3074397731346847
+            ],
+            [
+              0.22474117254838258,
+              0.3074397731346847
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020568",
+            6,
+            5,
+            [
+              0.10906298003072197,
+              0.15957220244739628
+            ],
+            [
+              0.2927956117197853,
+              0.2733293897003457
+            ],
+            [
+              0.29093769335180536,
+              0.275902718510674
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020569",
+            6.5,
+            5,
+            [
+              0,
+              0
+            ],
+            [
+              0.21844139084648598,
+              0.1592420938216429
+            ],
+            [
+              0.21844139084648598,
+              0.15924209382164292
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020570",
+            6,
+            6,
+            [
+              0.10906298003072197,
+              0.16019152656125407
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              0.19978342153482356,
+              0.17632808348009205
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020571",
+            6.5,
+            7,
+            [
+              0,
+              0
+            ],
+            [
+              0.2545051977192685,
+              0.3262070328693584
+            ],
+            [
+              0.2545051977192685,
+              0.3262070328693584
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020572",
+            6,
+            11,
+            [
+              0.10906298003072197,
+              0.1600191247099895
+            ],
+            [
+              0.25220067498927884,
+              0.24030897914633179
+            ],
+            [
+              0.25493387769709724,
+              0.24824838360989285
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020573",
+            6,
+            7,
+            [
+              0.10906298003072197,
+              0.16016714205774657
+            ],
+            [
+              0.23513969022159806,
+              0.24558395370005195
+            ],
+            [
+              0.23971196328984612,
+              0.25270199092358864
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020574",
+            5.5,
+            6,
+            [
+              0,
+              0
+            ],
+            [
+              0.21503147913908577,
+              0.1711443538503243
+            ],
+            [
+              0.21503147913908577,
+              0.1711443538503243
+            ]
+          ],
+          [
+            "2026-12-19",
+            "2026020575",
+            6.5,
+            3,
+            [
+              0,
+              0
+            ],
+            [
+              0.3051884898179333,
+              0.22497312890501936
+            ],
+            [
+              0.3051884898179333,
+              0.22497312890501933
+            ]
+          ]
+        ],
+        "by_line": {
+          "6": {
+            "n": 25,
+            "dates": 9,
+            "pushes": 2,
+            "over": 11,
+            "direction_n": 23,
+            "rps": [
+              0.2545805659749229,
+              0.2528902539790222
+            ],
+            "push_brier": [
+              0.07444465680826613,
+              0.07991985993312152
+            ],
+            "direction_brier": [
+              0.2573815670881705,
+              0.2538227899802289
+            ]
+          },
+          "7": {
+            "n": 3,
+            "dates": 3,
+            "pushes": 1,
+            "over": 0,
+            "direction_n": 2,
+            "rps": [
+              0.22493034770262912,
+              0.1609914199957498
+            ],
+            "push_brier": [
+              0.3197965973568205,
+              0.25852238290828944
+            ],
+            "direction_brier": [
+              0.21610762087304886,
+              0.11966344221231899
+            ]
+          },
+          "5.5": {
+            "n": 6,
+            "dates": 5,
+            "pushes": 0,
+            "over": 5,
+            "direction_n": 6,
+            "rps": [
+              0.2211240221751776,
+              0.1997052319735172
+            ],
+            "push_brier": [
+              0,
+              0
+            ],
+            "direction_brier": [
+              0.2211240221751776,
+              0.1997052319735172
+            ]
+          },
+          "6.5": {
+            "n": 31,
+            "dates": 9,
+            "pushes": 0,
+            "over": 16,
+            "direction_n": 31,
+            "rps": [
+              0.24768483884752082,
+              0.2531206192234978
+            ],
+            "push_brier": [
+              0,
+              0
+            ],
+            "direction_brier": [
+              0.24768483884752082,
+              0.2531206192234978
+            ]
+          }
+        },
+        "overall": {
+          "n": 65,
+          "dates": 9,
+          "pushes": 3,
+          "over": 32,
+          "direction_n": 62,
+          "rps": [
+            0.2468350666123873,
+            0.24384924918818973
+          ],
+          "push_brier": [
+            0.04339240326580176,
+            0.0426702099546601
+          ],
+          "direction_brier": [
+            0.24769299067900383,
+            0.2439068006732167
+          ]
+        },
+        "at_6_5_by_vintage": [
+          {
+            "n": 13,
+            "dates": 4,
+            "pushes": 0,
+            "over": 5,
+            "direction_n": 13,
+            "rps": [
+              0.25130352933847133,
+              0.2367871875153413
+            ],
+            "push_brier": [
+              0,
+              0
+            ],
+            "direction_brier": [
+              0.25130352933847133,
+              0.2367871875153413
+            ]
+          },
+          {
+            "n": 18,
+            "dates": 5,
+            "pushes": 0,
+            "over": 11,
+            "direction_n": 18,
+            "rps": [
+              0.24507134015961216,
+              0.26491698656827756
+            ],
+            "push_brier": [
+              0,
+              0
+            ],
+            "direction_brier": [
+              0.24507134015961216,
+              0.26491698656827756
+            ]
+          }
+        ],
+        "without_7": {
+          "n": 62,
+          "dates": 9,
+          "pushes": 2,
+          "over": 32,
+          "direction_n": 60,
+          "rps": [
+            0.24789497236608524,
+            0.24785849898782394
+          ],
+          "push_brier": [
+            0.030018006777526668,
+            0.032225749973032874
+          ],
+          "direction_brier": [
+            0.24874583633920233,
+            0.24804824595524663
+          ]
+        }
+      },
+      "descriptive_uncertainty": {
+        "rps_share_line7": 0.9883482522105033,
+        "rps_bootstrap_by_line": {
+          "6": [
+            -0.008864644172148042,
+            0.006295336122097724,
+            0
+          ],
+          "7": [
+            -0.07661298409658882,
+            -0.03912620071098516,
+            528
+          ],
+          "5.5": [
+            -0.03835452083686512,
+            -0.005489840018728286,
+            9
+          ],
+          "6.5": [
+            -0.010180077486859378,
+            0.022683229876269317,
+            0
+          ]
+        },
+        "draws": 20000,
+        "seed": 20261228
+      },
+      "decision": "The three 7.0 games contributed 98.83% of the net ordered-score improvement. Excluding them reduces the net V15 difference from -0.002986 to -0.000036. At 6.5 the direction contrast switches sign between the two archived subsets. No release change or independent evidence for a line-specific claim."
+    }
+  },
+  "A4": {
+    "status": "unchanged",
+    "blockers": [
+      "original production approval",
+      "original exposure state",
+      "market timing",
+      "independent validation"
+    ],
+    "production_adjusted_kelly": null
+  },
+  "A5": {
+    "status": "Unchanged. Missing independently dated v0.1 rules and timely issued forecasts with original eligible prices.",
+    "eligible_holdout_rows": 0,
+    "evidence_funnel": {
+      "price_complete_dates": 30,
+      "price_complete_games": 168,
+      "history_safe_complete_dates": 25,
+      "history_safe_games": 135,
+      "outcome_contract_matches": 270,
+      "exact_line_and_both_prices": 2,
+      "independently_verified_issuance": 0,
+      "timely_complete_slate_rows": 0
+    },
+    "decision": "Holdout remains sealed. Price equality does not establish bookmaker, timestamp, release or forecast issuance."
+  },
+  "unavailable": [
+    "December 28 Brier, log loss and calibration before verified starts and finals",
+    "New native prospective effects",
+    "Original pricing analysis and returns",
+    "Actual cash results",
+    "Authenticated synchronization"
+  ],
+  "next": "Check for a later explicitly issued December 28 publisher edition before 19:00Z and version it separately if found. Grade the frozen early pair after independent verification of each game's actual puck drop and official final. Continue searching changed evidence for original native, A4 and A5 provenance, with sealed windows left untouched."
+}

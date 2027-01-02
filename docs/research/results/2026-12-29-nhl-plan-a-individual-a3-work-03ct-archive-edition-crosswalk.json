@@ -1,0 +1,440 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|03-CT",
+  "scheduled_ct": "2026-12-29T03:00:00-06:00",
+  "checked_utc": "2026-12-29T09:24:58.827Z",
+  "scope": "A3.12 individual game totals, archived benchmark provenance and snapshot sensitivity only. Same-slot addendum.",
+  "heads": {
+    "PR99": "7b0219cc9197f23542889898605eb81428913c66",
+    "PR80": "507e66eaede42a85bce912dd20398ae5d982f37d",
+    "PR94_read_only": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3"
+  },
+  "previous_verified": {
+    "commit": "7b0219cc9197f23542889898605eb81428913c66",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-publisher-ranking-sensitivity.json",
+    "sha256": "2aae12e54d9a028f5c9e1d4288f1f0717d8fb8178bbebf716f43a87a3e07bf21"
+  },
+  "sources": [
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-count-recency-protocol.md",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "944a5a423d95c4288e948e63c9902463612973c5b3e938fbe05fa8306aa44299"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-edition-market-provenance.md",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "c6799d269094e60cc3c75b67ea0dca2171bcfc15a0e528af8535757d978abb9d"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "2dde6bf6586776c863ec64daa0e2c6e4b32b75e9a779c052fd4c7db9f27e4c24"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T091530Z.csv",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "2c33903adec13864f475c52fc69e934bf5049822a5028caf8b7055557774660c"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_games.csv",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "6d058aed91bc2bd5af9a417326a836b1dfa11667c00656d46a4c3b450b14ea2e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_markets.csv",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "16a1116c6751b4f1dc47406b6018431183211004aa6925e6006c2887e6b3a997"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/edition_market_pairs.csv",
+      "commit": "507e66eaede42a85bce912dd20398ae5d982f37d",
+      "sha256": "c01d044e0fd7a91fc0f2ea065faea65f1b85bf35bd840b3ddb80929848b227fb"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_tie_market_predictions.csv",
+      "commit": "393d01636d29aa1739c0ad0b229c999fd8ead9c7",
+      "sha256": "3fa98901c2170d6abf0780aab03d1aa43176da7ac05fd0a2ed0f7c04178b85ba"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/count_v6_fit_membership.csv",
+      "commit": "5b1ba6f36f24c4e5bcdaf0d4e0bbb97b425a66aa",
+      "sha256": "08954589653d7414a358795cf9f2d0552289aae981506017a08cd447aaac640b"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "7b0219cc9197f23542889898605eb81428913c66",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "7b0219cc9197f23542889898605eb81428913c66",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    }
+  ],
+  "objective": "Quantify whether newly documented earlier bookmaker responses supply additional independent A3 evidence or materially change the exact-total market comparator. Keep historical reconstructions as a separate sensitivity to forecast-issued native comparisons.",
+  "population": {
+    "archive_date_range": [
+      "2022-10-20",
+      "2025-06-04"
+    ],
+    "source_games": 218,
+    "total_all_market_pair_editions": 792,
+    "earlier_total_quote_pairs": 46,
+    "earlier_total_quote_games": 32,
+    "original_fitted_comparison": 175,
+    "original_primary": 163,
+    "overlap_primary_games": 25,
+    "overlap_primary_earlier_quotes": 39,
+    "overlap_primary_same_line_quotes": 32,
+    "overlap_primary_same_line_games": 22,
+    "new_games": 0,
+    "reconstruction_training_overlap_final_v15": "All 175 archived parent quote IDs are members of the final V15 Count V6 fit per the pinned membership ledger. No relabeling of the original holdout field."
+  },
+  "method": [
+    "Keep the #80 selected benchmark intact. Match records on official game ID, totals market, exact handicap, scheduled cutoff, original capture, response hash and both bookmaker-side identities. Treat an earlier line or response as an alternate even when terms or a subset of IDs match.",
+    "Recalculate selected proportional no-vig Over benchmarks from both original prices. On each primary game use the most recent earlier archived quote at the same selected line only for a separately labeled input comparison. Use one observation per physical game and report signed differences as earlier minus selected. Existing source line, team and common timing checks apply independently when comparing against historical structural targets.",
+    "Check original applicable scheduled game/slate cutoff and separate book start clock. Match 2024020008 by exact id, threshold and capture. The alternate structural contract is 6.5, while the selected same-game quote is 6.0. Its final V15 fit inclusion and missing original issued forecast prevent independent model validation."
+  ],
+  "results": {
+    "edition_overlap": {
+      "groups": {
+        "all": {
+          "observations": 46,
+          "games": 32,
+          "same_line": 39,
+          "changed_line": 7,
+          "identical_quote": 0,
+          "same_price_identity": 16,
+          "eligible_structural": 16,
+          "eligible_common": 14,
+          "old_holdout_label_unique": 28,
+          "captured_before_selected_seconds": [
+            1240,
+            16254,
+            3281994
+          ]
+        },
+        "with_parent": {
+          "observations": 39,
+          "games": 25,
+          "same_line": 32,
+          "changed_line": 7,
+          "identical_quote": 0,
+          "same_price_identity": 10,
+          "eligible_structural": 16,
+          "eligible_common": 14,
+          "old_holdout_label_unique": 21,
+          "captured_before_selected_seconds": [
+            1240,
+            86961,
+            3281994
+          ]
+        },
+        "with_primary": {
+          "observations": 39,
+          "games": 25,
+          "same_line": 32,
+          "changed_line": 7,
+          "identical_quote": 0,
+          "same_price_identity": 10,
+          "eligible_structural": 16,
+          "eligible_common": 14,
+          "old_holdout_label_unique": 21,
+          "captured_before_selected_seconds": [
+            1240,
+            86961,
+            3281994
+          ]
+        },
+        "no_parent": {
+          "observations": 7,
+          "games": 7,
+          "same_line": 7,
+          "changed_line": 0,
+          "identical_quote": 0,
+          "same_price_identity": 6,
+          "eligible_structural": 0,
+          "eligible_common": 0,
+          "old_holdout_label_unique": 7,
+          "captured_before_selected_seconds": [
+            16254,
+            16254,
+            16254
+          ]
+        },
+        "same_line_parent": {
+          "observations": 32,
+          "games": 22,
+          "same_line": 32,
+          "changed_line": 0,
+          "identical_quote": 0,
+          "same_price_identity": 10,
+          "eligible_structural": 15,
+          "eligible_common": 13,
+          "old_holdout_label_unique": 19,
+          "captured_before_selected_seconds": [
+            1240,
+            29122,
+            3281994
+          ]
+        },
+        "changed_line_parent": {
+          "observations": 7,
+          "games": 5,
+          "same_line": 0,
+          "changed_line": 7,
+          "identical_quote": 0,
+          "same_price_identity": 0,
+          "eligible_structural": 1,
+          "eligible_common": 1,
+          "old_holdout_label_unique": 4,
+          "captured_before_selected_seconds": [
+            16254,
+            172786,
+            3281994
+          ]
+        }
+      },
+      "summary_by_primary_selected_line": {
+        "6": {
+          "observations": 14,
+          "games": 10,
+          "same_line": 12,
+          "changed_line": 2,
+          "identical_quote": 0,
+          "same_price_identity": 6,
+          "eligible_structural": 1,
+          "eligible_common": 1,
+          "old_holdout_label_unique": 9,
+          "captured_before_selected_seconds": [
+            3821,
+            16254,
+            3281994
+          ]
+        },
+        "7": {
+          "observations": 0,
+          "games": 0,
+          "same_line": 0,
+          "changed_line": 0,
+          "identical_quote": 0,
+          "same_price_identity": 0,
+          "eligible_structural": 0,
+          "eligible_common": 0,
+          "old_holdout_label_unique": 0,
+          "captured_before_selected_seconds": [
+            null,
+            null,
+            null
+          ]
+        },
+        "5.5": {
+          "observations": 8,
+          "games": 4,
+          "same_line": 4,
+          "changed_line": 4,
+          "identical_quote": 0,
+          "same_price_identity": 1,
+          "eligible_structural": 0,
+          "eligible_common": 0,
+          "old_holdout_label_unique": 3,
+          "captured_before_selected_seconds": [
+            3821,
+            1516105,
+            3281994
+          ]
+        },
+        "6.5": {
+          "observations": 17,
+          "games": 11,
+          "same_line": 16,
+          "changed_line": 1,
+          "identical_quote": 0,
+          "same_price_identity": 3,
+          "eligible_structural": 15,
+          "eligible_common": 13,
+          "old_holdout_label_unique": 9,
+          "captured_before_selected_seconds": [
+            1240,
+            86961,
+            2843513
+          ]
+        }
+      },
+      "checked_parent_selected_exact": 175,
+      "structural_additions": [
+        [
+          "2024020008",
+          "OU",
+          "20241007181130",
+          "20241007181130"
+        ],
+        [
+          "2024020010",
+          "PL",
+          "20241007181130",
+          "20241009134022"
+        ],
+        [
+          "2024020017",
+          "PL",
+          "20241009134022",
+          "20241009134022"
+        ]
+      ],
+      "candidate_only_source": [
+        {
+          "id": "2024020008",
+          "date": "2024-10-09",
+          "season": "2024-25",
+          "line": 6.5,
+          "selected_line": 6,
+          "capture": "20241007181130",
+          "selected_capture": "20241009181116",
+          "original_cutoff": "2024-10-09T23:00:00Z",
+          "first_receipt_lead_seconds": 190110,
+          "capture_lead_seconds": 172786,
+          "in_parent": true,
+          "in_primary": true,
+          "same_line": false,
+          "eligible_structural": true,
+          "eligible_common": true,
+          "same_quote": false,
+          "same_price_identity": false,
+          "term_change": "LINE_CHANGED",
+          "fit_role": "holdout_2025"
+        },
+        {
+          "id": "2024020008",
+          "date": "2024-10-09",
+          "season": "2024-25",
+          "line": 6,
+          "selected_line": 6,
+          "capture": "20241009134022",
+          "selected_capture": "20241009181116",
+          "original_cutoff": "2024-10-09T23:00:00Z",
+          "first_receipt_lead_seconds": 33578,
+          "capture_lead_seconds": 16254,
+          "in_parent": true,
+          "in_primary": true,
+          "same_line": true,
+          "eligible_structural": false,
+          "eligible_common": false,
+          "same_quote": false,
+          "same_price_identity": false,
+          "term_change": "SAME_TERMS",
+          "fit_role": "holdout_2025"
+        }
+      ],
+      "selected_training_rows": 175,
+      "other_sources_counted": 0
+    },
+    "earlier_vs_selected_no_vig": {
+      "matched_selected_market_max_abs_error": 0,
+      "all": {
+        "games": 22,
+        "quotes": 32,
+        "mean_signed_pp": 0.1986009882023268,
+        "mean_abs_pp": 0.5928773034783311,
+        "max_abs_pp": 2.6086585261719697,
+        "over_favorite_flip": 1,
+        "latest_structural_eligible": 11,
+        "latest_common_clock_eligible": 9
+      },
+      "by_exact_total": {
+        "6": {
+          "games": 9,
+          "quotes": 12,
+          "mean_signed_pp": -0.14530655843599188,
+          "mean_abs_pp": 0.43439533626889026,
+          "max_abs_pp": 2.6086585261719697,
+          "over_favorite_flip": 1,
+          "latest_structural_eligible": 0,
+          "latest_common_clock_eligible": 0
+        },
+        "6.5": {
+          "games": 11,
+          "quotes": 16,
+          "mean_signed_pp": 0.456494547980547,
+          "mean_abs_pp": 0.7707456283194701,
+          "max_abs_pp": 1.525234907537093,
+          "over_favorite_flip": 0,
+          "latest_structural_eligible": 11,
+          "latest_common_clock_eligible": 9
+        },
+        "5.5": {
+          "games": 2,
+          "quotes": 4,
+          "mean_signed_pp": 0.32777036929454995,
+          "mean_abs_pp": 0.32777036929454995,
+          "max_abs_pp": 0.6555407385890999,
+          "over_favorite_flip": 0,
+          "latest_structural_eligible": 0,
+          "latest_common_clock_eligible": 0
+        }
+      },
+      "largest": [
+        {
+          "id": "2024020017",
+          "date": "2024-10-10",
+          "line": 6,
+          "n": 1,
+          "first_start": "2024-10-10T23:00:00Z",
+          "latest_alternative_capture": "20241009134022",
+          "selected_capture": "20241009181116",
+          "delta_pp": -2.6086585261719697,
+          "absolute_pp": 2.6086585261719697,
+          "before_even": false,
+          "structural_timing": false,
+          "common_timing": false
+        },
+        {
+          "id": "2024020012",
+          "date": "2024-10-10",
+          "line": 6.5,
+          "n": 2,
+          "first_start": "2024-10-10T23:00:00Z",
+          "latest_alternative_capture": "20241009134022",
+          "selected_capture": "20241009181116",
+          "delta_pp": 1.525234907537093,
+          "absolute_pp": 1.525234907537093,
+          "before_even": false,
+          "structural_timing": true,
+          "common_timing": true
+        },
+        {
+          "id": "2024020013",
+          "date": "2024-10-10",
+          "line": 6.5,
+          "n": 2,
+          "first_start": "2024-10-10T23:00:00Z",
+          "latest_alternative_capture": "20241009134022",
+          "selected_capture": "20241009181116",
+          "delta_pp": 1.518372304889154,
+          "absolute_pp": 1.518372304889154,
+          "before_even": false,
+          "structural_timing": true,
+          "common_timing": true
+        }
+      ],
+      "coverage_source_conditions": "Latest earlier same-line quote per unique physical game. Existing two-sided capture identity retained. No scores/outcomes; chronology different, separate sensitivity."
+    },
+    "validation": {
+      "pinned_ledger_hashes": 3,
+      "unordered_game_ids": 32,
+      "earlier_receipts": 46,
+      "outcomes_read": 0,
+      "unverified_issuance": 792,
+      "book_quote_pair_timing_checked": 46,
+      "same_line_primary_count": 32
+    }
+  },
+  "limits": "A structural candidate requires the original structural contract in addition to the applicable timing gates. A prior book price can be descriptive even when it cannot be paired to that structural contract or to a contemporaneously issued model forecast. Report no new game results, score tests, prospective calibration, release parity, actual cash or model change.",
+  "decision": "The 32 earlier same-line quotes collapse to 22 unique already-counted games. Mean absolute difference in no-vig Over probability is 0.59 percentage points, one moves across 50%. None is the same quote snapshot. Earlier 6.5 for 2024020008 belongs to a different threshold from the fixed 6.0 benchmark. The new source documents quote availability but verifies zero forecast issuance. Keep the frozen historical cohorts and native enrollment separate.",
+  "plan": {
+    "A3_11": "11/11 frozen December 29 external pairs. Original publisher grades due after verified finals against 50%.",
+    "A3_12": "0/11 native Dec 29 at 03:15:41 CT. Earliest scheduled starts 18:00 CT. Native still 5/41 through Dec 28, four exact 6.5. Reserved Jan 17 and Feb 14 native endpoints sealed. Missing the original Dec 16 6.0 push for game 2026020547, December 15 forecast outputs and exact December 21 feature bytes. 2026020588 and 2026020589 remain resolved.",
+    "A4": "Approval, exposure, market timing and independent evidence pending.",
+    "A5": "Archive-wide alternate captures still establish zero verified v0.1 replay rows. Dated rules, dispatch and timely issuance remain missing."
+  },
+  "next": "Seek original issued native receipts before first starts. If original historical sources become available, join the exact release, market, line, capture and input hash. Follow the newly predeclared #80 recency analysis as descriptive research when complete."
+}

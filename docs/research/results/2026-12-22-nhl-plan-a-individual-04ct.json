@@ -1,0 +1,298 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-21|PR99|04-CT",
+  "generated_at_utc": "2026-12-22T10:02:14Z",
+  "scope": "NHL Plan A individual games A3-A5 research only",
+  "assigned_pr": {
+    "number": 99,
+    "branch": "research/nhl-plan-a-20261219",
+    "starting_head": "83e5b918ba25144f8d7e188cd0bd5d8572047879",
+    "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f"
+  },
+  "read_only_heads": {
+    "pr80": "bf1e776a5178f8ef94205c76c76dc2e7c50686b5",
+    "pr94": "589caaa32c34a0490d97da5ea12b99bc510aa775"
+  },
+  "previous_verified_receipt": {
+    "report_key": "nhl-plan-a-individual|2026-12-21|PR99|02-CT",
+    "sha256": "d93376db4c4628afe4ca3ee3ef9e65578dfc234b8137c04cd9e9a2f8115c1729"
+  },
+  "cross_pr_check": {
+    "pr80": "unchanged from the 02 CT receipt; independent replay evidence remains the latest eligible read-only source",
+    "pr94": "two new Grand Salami-only files since the 02 CT receipt; read-only and not counted as individual-game progress",
+    "pr99": "four additive nightly files after be3b064 before this slot; no overlapping game was recounted"
+  },
+  "A3": {
+    "december_21": {
+      "status": "complete and unchanged; five games scored once",
+      "games": 5,
+      "resolved_fallback_ids": [
+        "2026020588",
+        "2026020589"
+      ],
+      "note": "Both requested fallback IDs remain final and already counted in the verified 00 CT result; no duplicate scoring."
+    },
+    "december_22": {
+      "objective": "Compare the frozen early PuckCast enrollment with the later public full-model-read edition while preserving both vintages.",
+      "population": {
+        "target_ids": [
+          "2026020590",
+          "2026020591",
+          "2026020592",
+          "2026020593",
+          "2026020594",
+          "2026020595",
+          "2026020596",
+          "2026020597",
+          "2026020598",
+          "2026020599",
+          "2026020600"
+        ],
+        "physical_games": 11,
+        "coverage": "11/11 game IDs, teams and starts matched",
+        "first_scheduled_start_utc": "2026-12-23T00:00:00Z"
+      },
+      "early_release": {
+        "identity": "PuckCast dated 2026-12-22 early schedule ledger",
+        "freeze_utc": "2026-12-22T06:08:10.7624697Z",
+        "source_path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec22_early_ml.csv",
+        "sha256": "e0ee11d82048e21877058415b0a5319380e811543847439e306a9f006dfd0c71"
+      },
+      "later_release": {
+        "identity": "PuckCast public schedule page full model read",
+        "retrieved_utc": "2026-12-22T10:00:00Z",
+        "url": "https://puckcast.ai/2026-27/games",
+        "raw_snapshot_sha256": null,
+        "limitation": "Connector exposed rendered text but not raw response bytes or a publisher-issued timestamp; retrieval time and extracted probabilities are recorded."
+      },
+      "edition_comparison": {
+        "method": "Matched by NHL game ID and away/home identity; later minus early home-win probability. Favorites use a 0.500 threshold.",
+        "rows": [
+          {
+            "game_id": "2026020590",
+            "matchup": "STL @ TBL",
+            "start_utc": "2026-12-23T00:00:00Z",
+            "early_p_home": 0.6259,
+            "later_p_home": 0.623,
+            "delta_home_probability": -0.0029,
+            "abs_delta": 0.0029,
+            "early_favorite": "TBL",
+            "later_favorite": "TBL",
+            "favorite_changed": false
+          },
+          {
+            "game_id": "2026020591",
+            "matchup": "BOS @ NYI",
+            "start_utc": "2026-12-23T00:00:00Z",
+            "early_p_home": 0.4957,
+            "later_p_home": 0.516,
+            "delta_home_probability": 0.0203,
+            "abs_delta": 0.0203,
+            "early_favorite": "BOS",
+            "later_favorite": "NYI",
+            "favorite_changed": true
+          },
+          {
+            "game_id": "2026020592",
+            "matchup": "NJD @ NYR",
+            "start_utc": "2026-12-23T00:00:00Z",
+            "early_p_home": 0.3726,
+            "later_p_home": 0.536,
+            "delta_home_probability": 0.1634,
+            "abs_delta": 0.1634,
+            "early_favorite": "NJD",
+            "later_favorite": "NYR",
+            "favorite_changed": true
+          },
+          {
+            "game_id": "2026020593",
+            "matchup": "BUF @ PIT",
+            "start_utc": "2026-12-23T00:00:00Z",
+            "early_p_home": 0.4353,
+            "later_p_home": 0.498,
+            "delta_home_probability": 0.0627,
+            "abs_delta": 0.0627,
+            "early_favorite": "BUF",
+            "later_favorite": "BUF",
+            "favorite_changed": false
+          },
+          {
+            "game_id": "2026020594",
+            "matchup": "MTL @ CBJ",
+            "start_utc": "2026-12-23T00:00:00Z",
+            "early_p_home": 0.4806,
+            "later_p_home": 0.506,
+            "delta_home_probability": 0.0254,
+            "abs_delta": 0.0254,
+            "early_favorite": "MTL",
+            "later_favorite": "CBJ",
+            "favorite_changed": true
+          },
+          {
+            "game_id": "2026020595",
+            "matchup": "TOR @ DET",
+            "start_utc": "2026-12-23T00:00:00Z",
+            "early_p_home": 0.5965,
+            "later_p_home": 0.602,
+            "delta_home_probability": 0.0055,
+            "abs_delta": 0.0055,
+            "early_favorite": "DET",
+            "later_favorite": "DET",
+            "favorite_changed": false
+          },
+          {
+            "game_id": "2026020596",
+            "matchup": "WPG @ NSH",
+            "start_utc": "2026-12-23T01:00:00Z",
+            "early_p_home": 0.5539,
+            "later_p_home": 0.579,
+            "delta_home_probability": 0.0251,
+            "abs_delta": 0.0251,
+            "early_favorite": "NSH",
+            "later_favorite": "NSH",
+            "favorite_changed": false
+          },
+          {
+            "game_id": "2026020597",
+            "matchup": "CGY @ DAL",
+            "start_utc": "2026-12-23T01:00:00Z",
+            "early_p_home": 0.6949,
+            "later_p_home": 0.65,
+            "delta_home_probability": -0.0449,
+            "abs_delta": 0.0449,
+            "early_favorite": "DAL",
+            "later_favorite": "DAL",
+            "favorite_changed": false
+          },
+          {
+            "game_id": "2026020598",
+            "matchup": "LAK @ MIN",
+            "start_utc": "2026-12-23T01:00:00Z",
+            "early_p_home": 0.5983,
+            "later_p_home": 0.625,
+            "delta_home_probability": 0.0267,
+            "abs_delta": 0.0267,
+            "early_favorite": "MIN",
+            "later_favorite": "MIN",
+            "favorite_changed": false
+          },
+          {
+            "game_id": "2026020599",
+            "matchup": "SJS @ SEA",
+            "start_utc": "2026-12-23T02:40:00Z",
+            "early_p_home": 0.5105,
+            "later_p_home": 0.531,
+            "delta_home_probability": 0.0205,
+            "abs_delta": 0.0205,
+            "early_favorite": "SEA",
+            "later_favorite": "SEA",
+            "favorite_changed": false
+          },
+          {
+            "game_id": "2026020600",
+            "matchup": "VGK @ ANA",
+            "start_utc": "2026-12-23T02:30:00Z",
+            "early_p_home": 0.4252,
+            "later_p_home": 0.536,
+            "delta_home_probability": 0.1108,
+            "abs_delta": 0.1108,
+            "early_favorite": "VGK",
+            "later_favorite": "ANA",
+            "favorite_changed": true
+          }
+        ],
+        "n": 11,
+        "mean_signed_home_probability_change": 0.037509,
+        "mean_absolute_change": 0.0462,
+        "maximum_absolute_change": 0.1634,
+        "maximum_change_game_id": "2026020592",
+        "favorite_changes": 4,
+        "favorite_change_rate": 0.363636
+      },
+      "native_pair_search": {
+        "github": "PR #80 and PR #99 heads contain no post-02-CT native Day-0 or V15 target export.",
+        "drive_queries": [
+          "20261222 NHL",
+          "2026-12-22 NHL",
+          "NHL V15",
+          "NHL Day-0"
+        ],
+        "drive_modified_after_utc": "2026-12-21T00:00:00Z",
+        "results": 0,
+        "native_day0_pairs": 0,
+        "native_v15_total_pairs": 0
+      },
+      "outcomes": {
+        "target_finals_available": 0,
+        "brier": null,
+        "log_loss": null,
+        "calibration": null
+      },
+      "evidence_class": "prospective external forecast-vintage comparison; no target outcomes"
+    }
+  },
+  "A4": {
+    "status": "unchanged",
+    "blockers": [
+      "original production approval",
+      "original exposure state",
+      "market timing",
+      "independent validation"
+    ],
+    "production_adjusted_kelly": null
+  },
+  "A5": {
+    "status": "unchanged from verified 02 CT receipt",
+    "eligible_holdout_rows": 0,
+    "evidence_funnel": {
+      "price_complete_dates": 30,
+      "price_complete_games": 168,
+      "history_safe_complete_dates": 25,
+      "history_safe_games": 135,
+      "outcome_contract_matches": 270,
+      "exact_line_and_both_prices": 2,
+      "independently_verified_issuance": 0,
+      "timely_complete_slate_rows": 0
+    },
+    "decision": "Holdout remains sealed. Price equality does not establish bookmaker, timestamp, release or forecast issuance."
+  },
+  "evidence_class": {
+    "A3_dec22": "prospective external forecast-vintage comparison; no target outcomes",
+    "A4": "provenance blocker only",
+    "A5": "retrospective provenance and coverage audit; no outcome scoring",
+    "actual_cash": "unavailable"
+  },
+  "evidence_sha256": {
+    "previous_result": "d93376db4c4628afe4ca3ee3ef9e65578dfc234b8137c04cd9e9a2f8115c1729",
+    "puckcast_early_csv": "e0ee11d82048e21877058415b0a5319380e811543847439e306a9f006dfd0c71",
+    "goal_baseline": "e7eff451f652de1f9040f45e531feb19d9b3ab83bb5384ac0cdd15ac452faa4a",
+    "later_puckcast_raw": null
+  },
+  "tests": {
+    "deterministic_checks": [
+      "11 unique target game IDs",
+      "11/11 away/home identities match the frozen ledger",
+      "11/11 later probabilities are finite and in [0,1]",
+      "favorite-change count reproduced from exact 0.500 threshold",
+      "no target final was scored",
+      "no duplicate December 21 game was added"
+    ],
+    "source_pr80_reported": "34 scoped NHL research tests and 10 registry audit tests passed at the unchanged PR #80 head",
+    "limitations": "No raw later-page bytes, native Day-0/V15 target export, target final or eligible price timestamp was available."
+  },
+  "unavailable_metrics": [
+    "December 22 Brier score",
+    "December 22 log loss",
+    "December 22 calibration",
+    "A5 price-based EV",
+    "A5 ROI",
+    "A5 cash P&L",
+    "production Adjusted Kelly"
+  ],
+  "plan_status": {
+    "A3": "December 21 complete; December 22 has frozen early and later external ML editions, with native pairs and finals still unavailable",
+    "A4": "blocked unchanged",
+    "A5": "coverage funnel unchanged; zero eligible holdout rows",
+    "next_task": "Before the first scheduled start, seek a publisher-timestamped or raw-hashed later PuckCast capture and any native Day-0/V15 exports. After verified finals, score each edition separately; never combine vintages."
+  },
+  "decision": "No model, role, tier, sizing, wagering, registry, frozen V11, application, database or betsheet change."
+}

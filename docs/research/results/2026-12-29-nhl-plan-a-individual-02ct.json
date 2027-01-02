@@ -1,0 +1,2916 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|02-CT",
+  "scheduled_ct": "2026-12-29T02:00:00-06:00",
+  "checked_utc": "2026-12-29T08:03:12.844Z",
+  "checkpoint": "A3.12 retrospective archive sensitivity. A3.11 external and A4/A5 evidence state refreshed.",
+  "scope": "Individual NHL games and markets only. Research on open draft PR #99.",
+  "pinned_heads": {
+    "80": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+    "94": "8f9f7d6316aa70df4f8c183c3343fb63e2d9e2d3",
+    "99": "a3a745309d2b7d3342bf92e62ac95f80920c2e6e"
+  },
+  "anchor": {
+    "sha": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+    "ahead_by": 65
+  },
+  "previous_verified": {
+    "report_key": "nhl-plan-a-individual|2026-12-28|PR99|01-CT",
+    "commit": "a3a745309d2b7d3342bf92e62ac95f80920c2e6e",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0152ct.json",
+    "sha256": "4b6bbbbe827e7f5d7cefb1ab910aec77e84d93ab3cb32a562ae9221b250e1cf7"
+  },
+  "source_digests": [
+    {
+      "commit": "a3a745309d2b7d3342bf92e62ac95f80920c2e6e",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "a3a745309d2b7d3342bf92e62ac95f80920c2e6e",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "a3a745309d2b7d3342bf92e62ac95f80920c2e6e",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "a3a745309d2b7d3342bf92e62ac95f80920c2e6e",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "a3a745309d2b7d3342bf92e62ac95f80920c2e6e",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0152ct.json",
+      "sha256": "4b6bbbbe827e7f5d7cefb1ab910aec77e84d93ab3cb32a562ae9221b250e1cf7"
+    },
+    {
+      "commit": "a3a745309d2b7d3342bf92e62ac95f80920c2e6e",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "7194be39d48724e2c2c07d3b259eb8cc55d67e0c865e144f5e6bd23cd0b162e8"
+    },
+    {
+      "commit": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "sha256": "d366bcc09e03614bbd8de1961a136729f82ea97d371783b7c08204cde30a92fc"
+    },
+    {
+      "commit": "d96e48d1f47b5a15930bea3de32251daf63aff02",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T073930Z.csv",
+      "sha256": "1b3edaf6726165fef10c4d1d0d8c7d88888c035186f3da54a83e0729294399b0"
+    }
+  ],
+  "source_crosscheck": "PR #99 latest is Dec 1 archive recovery. PR #80 latest individual watch has 11 dated PuckCast forecasts, no matched MomentumNHL and 0/11 native totals pairs at 01:39:36 CT. #80's Week 8 strength transition remains the reference. PR #94 checked for status only, and contributes zero to individual samples. Original December 21 game IDs 2026020588 and 2026020589 are already resolved in #99; carry forward their prior status once.",
+  "A3_12": {
+    "hypothesis": "For regular-season Week 8+ individual games, test whether lead Week 8 Structural retains its conditional over-probability uplift on the exact 6.5 line and whether its forecast losses improve over comparator Day-0. Evaluate V15 as totals-only additional comparison.",
+    "archive": [
+      {
+        "name": "NHL_BETSHEET_2026-11-29.csv",
+        "bytes": 15786,
+        "created_utc": "2026-11-29T16:09:25.804130Z",
+        "modified_utc": "2026-11-29T16:09:25.804130Z",
+        "sha256": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196",
+        "source_market_side_rows": 36,
+        "supported_side_rows": 28,
+        "game_ids": [
+          "2026020428",
+          "2026020429"
+        ],
+        "external_forecasts_verified": 0,
+        "excluded_model_markets": [
+          [
+            "2026020428",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020428",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020429",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020429",
+            "PL",
+            "V15 Conditional Count"
+          ]
+        ]
+      },
+      {
+        "name": "NHL_BETSHEET_2026-11-29_UPDATED.csv",
+        "bytes": 15971,
+        "created_utc": "2026-11-29T17:17:02.440195Z",
+        "modified_utc": "2026-11-29T17:17:02.440195Z",
+        "sha256": "ced5fa4b2d34acb9838e6ebcff7f2028f5d6723f207ee1b49ac8aa4f359289d4",
+        "source_market_side_rows": 36,
+        "supported_side_rows": 28,
+        "game_ids": [
+          "2026020428",
+          "2026020429"
+        ],
+        "external_forecasts_verified": 0,
+        "excluded_model_markets": [
+          [
+            "2026020428",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020428",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020429",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020429",
+            "PL",
+            "V15 Conditional Count"
+          ]
+        ]
+      },
+      {
+        "name": "NHL_BETSHEET_2026-11-29_PUCKCAST.csv",
+        "bytes": 16220,
+        "created_utc": "2026-11-29T18:26:14.572379Z",
+        "modified_utc": "2026-11-29T18:26:14.572379Z",
+        "sha256": "8de73a4f42f2a3c0828d4b39e8e8a10052180a449c1e13075ed65d486a9184ef",
+        "source_market_side_rows": 36,
+        "supported_side_rows": 28,
+        "game_ids": [
+          "2026020428",
+          "2026020429"
+        ],
+        "external_forecasts_verified": 0,
+        "excluded_model_markets": [
+          [
+            "2026020428",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020428",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020429",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020429",
+            "PL",
+            "V15 Conditional Count"
+          ]
+        ]
+      },
+      {
+        "name": "NHL_BETSHEET_2026-11-30.csv",
+        "bytes": 47438,
+        "created_utc": "2026-11-30T05:47:31.915075Z",
+        "modified_utc": "2026-11-30T05:47:31.915075Z",
+        "sha256": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059",
+        "source_market_side_rows": 108,
+        "supported_side_rows": 84,
+        "game_ids": [
+          "2026020430",
+          "2026020431",
+          "2026020432",
+          "2026020433",
+          "2026020434",
+          "2026020435"
+        ],
+        "external_forecasts_verified": 0,
+        "excluded_model_markets": [
+          [
+            "2026020431",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020431",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020432",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020432",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020434",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020434",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020435",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020435",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020430",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020430",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020433",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020433",
+            "PL",
+            "V15 Conditional Count"
+          ]
+        ]
+      },
+      {
+        "name": "NHL_BETSHEET_2026-11-30_REFRESH.csv",
+        "bytes": 35765,
+        "created_utc": "2026-11-30T21:47:38.820377Z",
+        "modified_utc": "2026-11-30T21:47:38.820377Z",
+        "sha256": "517cda1eb8b39f38af6603e13aefe664d4c4312492cf3c21abf2f6eb74a0dd78",
+        "source_market_side_rows": 90,
+        "supported_side_rows": 70,
+        "game_ids": [
+          "2026020431",
+          "2026020432",
+          "2026020433",
+          "2026020434",
+          "2026020435"
+        ],
+        "external_forecasts_verified": 0,
+        "excluded_model_markets": [
+          [
+            "2026020431",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020431",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020432",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020432",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020434",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020434",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020435",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020435",
+            "PL",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020433",
+            "ML",
+            "V15 Conditional Count"
+          ],
+          [
+            "2026020433",
+            "PL",
+            "V15 Conditional Count"
+          ]
+        ]
+      }
+    ],
+    "chronology": {
+      "scheduled_source": [
+        "https://www.nhl.com/news/nhl-on-tap-news-and-notes-november-29-2026",
+        "https://www.nhl.com/news/nhl-on-tap-news-and-notes-november-30-2026"
+      ],
+      "archive_range": [
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "first_on_each_date": [
+        "2026-11-29T19:00:00Z",
+        "2026-11-30T18:00:00Z"
+      ],
+      "primary_earliest_copy_lead_minutes": [
+        170.56993333333332,
+        732.4680833333333
+      ],
+      "details": "Choose the first complete unchanged library copy per CT date by exact creation and modification metadata. Compare archive timestamps strictly against scheduled UTC and recorded actual starts. Two later Nov 29 exports display a 19:07 UTC start for 2026020428; official scheduled 19:00 and actual 19:08 control. The Nov 30 refresh arrives after the afternoon start, excludes that game and is analyzed only as a same-contract sensitivity for five later games. Archived bytes preserved before play establish archive availability. Underlying feature histories, exact quote times and dispatch remain unverified."
+    },
+    "official": [
+      {
+        "date": "2026-11-29",
+        "id": "2026020428",
+        "away": "MIN",
+        "home": "CHI",
+        "scheduled": "2026-11-29T19:00:00Z",
+        "actual": "2026-11-29T19:08:00Z",
+        "final": [
+          2,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020428.HTM"
+      },
+      {
+        "date": "2026-11-29",
+        "id": "2026020429",
+        "away": "VAN",
+        "home": "BOS",
+        "scheduled": "2026-11-29T22:00:00Z",
+        "actual": "2026-11-29T22:08:00Z",
+        "final": [
+          3,
+          4
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020429.HTM"
+      },
+      {
+        "date": "2026-11-30",
+        "id": "2026020430",
+        "away": "OTT",
+        "home": "NSH",
+        "scheduled": "2026-11-30T18:00:00Z",
+        "actual": "2026-11-30T18:10:00Z",
+        "final": [
+          3,
+          2
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020430.HTM"
+      },
+      {
+        "date": "2026-11-30",
+        "id": "2026020431",
+        "away": "CAR",
+        "home": "NYR",
+        "scheduled": "2026-12-01T00:00:00Z",
+        "actual": "2026-12-01T00:08:00Z",
+        "final": [
+          5,
+          0
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020431.HTM"
+      },
+      {
+        "date": "2026-11-30",
+        "id": "2026020432",
+        "away": "CBJ",
+        "home": "PIT",
+        "scheduled": "2026-12-01T00:00:00Z",
+        "actual": "2026-12-01T00:08:00Z",
+        "final": [
+          5,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020432.HTM"
+      },
+      {
+        "date": "2026-11-30",
+        "id": "2026020433",
+        "away": "PHI",
+        "home": "TOR",
+        "scheduled": "2026-12-01T00:30:00Z",
+        "actual": "2026-12-01T00:42:00Z",
+        "final": [
+          2,
+          3
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020433.HTM"
+      },
+      {
+        "date": "2026-11-30",
+        "id": "2026020434",
+        "away": "CHI",
+        "home": "WPG",
+        "scheduled": "2026-12-01T00:30:00Z",
+        "actual": "2026-12-01T00:48:00Z",
+        "final": [
+          3,
+          2
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020434.HTM"
+      },
+      {
+        "date": "2026-11-30",
+        "id": "2026020435",
+        "away": "MTL",
+        "home": "UTA",
+        "scheduled": "2026-12-01T02:30:00Z",
+        "actual": "2026-12-01T02:38:00Z",
+        "final": [
+          0,
+          1
+        ],
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020435.HTM"
+      }
+    ],
+    "coverage": {
+      "official_games": 8,
+      "primary_native_games": {
+        "ML": 8,
+        "PL": 8,
+        "OU": 8
+      },
+      "primary_individual_side_rows": 144,
+      "eligible_sides": 112,
+      "one_event_model_vectors": 56,
+      "unsupported_v15_ml_pl_sides_excluded": 32,
+      "exact_line_population": [
+        {
+          "id": "2026020428",
+          "date": "2026-11-29",
+          "line": 6,
+          "goals": 5,
+          "min_lead_minutes": 33.757133333333336
+        },
+        {
+          "id": "2026020429",
+          "date": "2026-11-29",
+          "line": 6.5,
+          "goals": 7,
+          "min_lead_minutes": 213.75713333333334
+        },
+        {
+          "id": "2026020430",
+          "date": "2026-11-30",
+          "line": 6,
+          "goals": 5,
+          "min_lead_minutes": 732.4680833333333
+        },
+        {
+          "id": "2026020431",
+          "date": "2026-11-30",
+          "line": 6,
+          "goals": 5,
+          "min_lead_minutes": 132.353
+        },
+        {
+          "id": "2026020432",
+          "date": "2026-11-30",
+          "line": 6.5,
+          "goals": 8,
+          "min_lead_minutes": 132.353
+        },
+        {
+          "id": "2026020433",
+          "date": "2026-11-30",
+          "line": 6,
+          "goals": 5,
+          "min_lead_minutes": 162.353
+        },
+        {
+          "id": "2026020434",
+          "date": "2026-11-30",
+          "line": 6,
+          "goals": 5,
+          "min_lead_minutes": 162.353
+        },
+        {
+          "id": "2026020435",
+          "date": "2026-11-30",
+          "line": 6.5,
+          "goals": 1,
+          "min_lead_minutes": 282.353
+        }
+      ],
+      "overlap": "IDs 2026020428–2026020435 precede the distinct December 1 archive 2026020436–2026020444 and the subsequent December 2–19 80-game panel. Later snapshots for the same eight games add no physical games. This standalone check does not expand prior cohorts. Unavailable markets, after-cutoff records and mismatched lines are ineligible."
+    },
+    "models": {
+      "model_order": [
+        "Day-0 Champion",
+        "Week 8 Structural",
+        "V15 Conditional Count"
+      ],
+      "day0_releases": [
+        "NHL-ML-DAY0-V1-2026-10-25",
+        "NHL-PL-DAY0-V1-2026-10-25",
+        "NHL-OU-DAY0-V1-2026-10-25"
+      ],
+      "week8_exact_archive_release": "Legacy SegmentChampion (research)",
+      "v15_totals_only": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    "method": "One canonical home-win ML, away signed ±1.5 PL or Over/Push/Under totals vector per game, market, exact release and snapshot SHA-256. Validate complements, mass sum and zero push at half lines. Aggregate with equal weights per game. ML/PL use binary Brier and natural log loss. OU columns are normalized ordered RPS, three-way natural log loss, push Brier, and conditional direction Brier and log loss on nonpush results only. Report exact lines separately and inspect single-game omission and per-date sensitivity. Improvement means lower loss in the paired eligible population. No formal inference on two historical dates.",
+    "results": {
+      "ML": {
+        "games": 8,
+        "score_counts": {
+          "win": 4,
+          "loss": 4
+        },
+        "means": [
+          [
+            0.260320555842528,
+            0.7184271555158954
+          ],
+          [
+            0.2617147807900346,
+            0.7232335818986513
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020428",
+            [
+              -0.011146555524947727,
+              -0.02491459324487877
+            ]
+          ],
+          [
+            "2026020429",
+            [
+              -0.00017679681894172683,
+              0.0009085168673999
+            ]
+          ],
+          [
+            "2026020431",
+            [
+              0.00432163473811964,
+              0.011689176671998536
+            ]
+          ],
+          [
+            "2026020432",
+            [
+              0.0014920271235936422,
+              0.005288694848989306
+            ]
+          ],
+          [
+            "2026020434",
+            [
+              0.0065346146653989245,
+              0.018065171180093764
+            ]
+          ],
+          [
+            "2026020435",
+            [
+              0.0038053678557793402,
+              0.009918719185110003
+            ]
+          ],
+          [
+            "2026020430",
+            [
+              0.004652771917786458,
+              0.01184504061897007
+            ]
+          ],
+          [
+            "2026020433",
+            [
+              0.0016707356232639747,
+              0.0056506849343637144
+            ]
+          ]
+        ]
+      },
+      "PL": {
+        "games": 8,
+        "score_counts": {
+          "loss": 2,
+          "win": 6
+        },
+        "means": [
+          [
+            0.18385047940709554,
+            0.5553401471803804
+          ],
+          [
+            0.17160634724167048,
+            0.5303958433796234
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020428",
+            [
+              -0.017983156702785275,
+              -0.03655500489063146
+            ]
+          ],
+          [
+            "2026020429",
+            [
+              -0.009826072359610222,
+              -0.020169253845108037
+            ]
+          ],
+          [
+            "2026020431",
+            [
+              -0.004723371330001669,
+              -0.009520781984843685
+            ]
+          ],
+          [
+            "2026020432",
+            [
+              -0.014488860939456227,
+              -0.0296373390990875
+            ]
+          ],
+          [
+            "2026020434",
+            [
+              -0.010009890299919194,
+              -0.020512167856947316
+            ]
+          ],
+          [
+            "2026020435",
+            [
+              -0.014456963299690317,
+              -0.02960338971409049
+            ]
+          ],
+          [
+            "2026020430",
+            [
+              -0.011960268331743462,
+              -0.02390175774333725
+            ]
+          ],
+          [
+            "2026020433",
+            [
+              -0.01450447406019409,
+              -0.029654735272010124
+            ]
+          ]
+        ]
+      },
+      "OU": {
+        "games": 8,
+        "score_counts": {
+          "loss": 6,
+          "win": 2
+        },
+        "means": [
+          [
+            0.27620980901478986,
+            0.819347321979262,
+            0.0074342085082385375,
+            0.2769537329988978,
+            0.7471713603116968
+          ],
+          [
+            0.2823239095075103,
+            0.877085238065666,
+            0.01768040182670169,
+            0.28424019432994774,
+            0.7619937297477686
+          ],
+          [
+            0.27402979961446705,
+            0.8454322499115794,
+            0.015965271840427307,
+            0.2716029564794238,
+            0.7365907651872123
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020428",
+            [
+              0.004543135921859509,
+              0.05147334591051389
+            ],
+            [
+              -0.001931312282700992,
+              0.02349189717293898
+            ]
+          ],
+          [
+            "2026020429",
+            [
+              0.013970997588207856,
+              0.07998905123036026
+            ],
+            [
+              -0.011054501071117051,
+              0.012591196127676119
+            ]
+          ],
+          [
+            "2026020431",
+            [
+              0.004111297372393963,
+              0.04926010012756865
+            ],
+            [
+              0.002358591395793308,
+              0.03341973536555476
+            ]
+          ],
+          [
+            "2026020432",
+            [
+              0.014224828997530359,
+              0.08047392430153688
+            ],
+            [
+              -0.012199512364925114,
+              0.010146619290454795
+            ]
+          ],
+          [
+            "2026020434",
+            [
+              0.0047226887102082005,
+              0.05089086187201741
+            ],
+            [
+              0.0025472972652178516,
+              0.03372642989194996
+            ]
+          ],
+          [
+            "2026020435",
+            [
+              -0.0007354145837518145,
+              0.05047038573808238
+            ],
+            [
+              0.006548185967191811,
+              0.047977951899384474
+            ]
+          ],
+          [
+            "2026020430",
+            [
+              0.003997492950985171,
+              0.049777032894226636
+            ],
+            [
+              -0.0021291072890598506,
+              0.023106847403717712
+            ]
+          ],
+          [
+            "2026020433",
+            [
+              0.004077776984330261,
+              0.04956862661692585
+            ],
+            [
+              -0.0015797168229824132,
+              0.02421874630686205
+            ]
+          ]
+        ]
+      }
+    },
+    "totals_by_exact_line": {
+      "6": {
+        "games": 5,
+        "score_counts": {
+          "loss": 5
+        },
+        "means": [
+          [
+            0.2857215193524175,
+            0.8826331810916139,
+            0.01189473361318166,
+            0.28691179772699016,
+            0.7671516424235095
+          ],
+          [
+            0.30460097457849317,
+            0.9931785553930922,
+            0.028288642922722707,
+            0.3076670302943931,
+            0.8090321420844566
+          ],
+          [
+            0.26930939097706014,
+            0.8981634859527199,
+            0.02554443494468369,
+            0.26542644196099086,
+            0.7240171103937328
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020428",
+            [
+              0.01932160591040777,
+              0.11278424104743945
+            ],
+            [
+              -0.01953493816327795,
+              0.008353845264391091
+            ]
+          ],
+          [
+            "2026020431",
+            [
+              0.018565888448843215,
+              0.10891106092728509
+            ],
+            [
+              -0.012027606725912798,
+              0.02572756210146876
+            ]
+          ],
+          [
+            "2026020434",
+            [
+              0.019635823290018062,
+              0.11176489398007072
+            ],
+            [
+              -0.011697371454419847,
+              0.026264277522660362
+            ]
+          ],
+          [
+            "2026020430",
+            [
+              0.018366730711377732,
+              0.10981569326893637
+            ],
+            [
+              -0.019881079424405923,
+              0.007680008168253427
+            ]
+          ],
+          [
+            "2026020433",
+            [
+              0.018507227769731682,
+              0.10945098228366024
+            ],
+            [
+              -0.018919646108770394,
+              0.009625831248756378
+            ]
+          ]
+        ]
+      },
+      "6.5": {
+        "games": 3,
+        "score_counts": {
+          "win": 2,
+          "loss": 1
+        },
+        "means": [
+          [
+            0.2603569584520771,
+            0.7138708901253422,
+            0,
+            0.2603569584520771,
+            0.7138708901253422
+          ],
+          [
+            0.24519546772253883,
+            0.6835963758532886,
+            0,
+            0.24519546772253883,
+            0.6835963758532886
+          ],
+          [
+            0.28189714734347865,
+            0.7575468565096782,
+            0,
+            0.28189714734347865,
+            0.7575468565096782
+          ]
+        ],
+        "omit_one": [
+          [
+            "2026020429",
+            [
+              0.0016998534935384058,
+              0.0035982435525643286
+            ],
+            [
+              0.002339567189483971,
+              0.005243424294100962
+            ]
+          ],
+          [
+            "2026020432",
+            [
+              0.0025882634261672477,
+              0.005295299301683265
+            ],
+            [
+              -0.001667972338844248,
+              -0.0033125946361729497
+            ]
+          ],
+          [
+            "2026020435",
+            [
+              -0.04977258910832055,
+              -0.09971708567040816
+            ],
+            [
+              0.06394897182356485,
+              0.12909706949507993
+            ]
+          ]
+        ]
+      }
+    },
+    "push_and_conditional_means": {
+      "6": [
+        {
+          "mean_push": 0.10906298003072197,
+          "mean_conditional_over": 0.5354889963019523,
+          "conditional_n": 5
+        },
+        {
+          "mean_push": 0.1681844015434073,
+          "mean_conditional_over": 0.554542732393067,
+          "conditional_n": 5
+        },
+        {
+          "mean_push": 0.15982605171544925,
+          "mean_conditional_over": 0.5151297158187363,
+          "conditional_n": 5
+        }
+      ],
+      "6.5": [
+        {
+          "mean_push": 0,
+          "mean_conditional_over": 0.4925982954975077,
+          "conditional_n": 3
+        },
+        {
+          "mean_push": 0,
+          "mean_conditional_over": 0.5436288386951612,
+          "conditional_n": 3
+        },
+        {
+          "mean_push": 0,
+          "mean_conditional_over": 0.4309346059751428,
+          "conditional_n": 3
+        }
+      ]
+    },
+    "day_split": {
+      "2026-11-29": {
+        "ML": {
+          "games": 2,
+          "score_counts": {
+            "win": 2
+          },
+          "means": [
+            [
+              0.25387082545895734,
+              0.6939994099296192
+            ],
+            [
+              0.3046563582426229,
+              0.8164720883128416
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020428",
+              [
+                0.012391377312644537,
+                0.0320917929902485
+              ]
+            ],
+            [
+              "2026020429",
+              [
+                0.08917968825468658,
+                0.21285356377619635
+              ]
+            ]
+          ]
+        },
+        "PL": {
+          "games": 2,
+          "score_counts": {
+            "loss": 1,
+            "win": 1
+          },
+          "means": [
+            [
+              0.22545981656760083,
+              0.6437976234832596
+            ],
+            [
+              0.22483906096258466,
+              0.6427780986522926
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020428",
+              [
+                -0.02917055080612896,
+                -0.05836965349029921
+              ]
+            ],
+            [
+              "2026020429",
+              [
+                0.027929039596096578,
+                0.05633060382836508
+              ]
+            ]
+          ]
+        },
+        "OU": {
+          "games": 2,
+          "score_counts": {
+            "loss": 1,
+            "win": 1
+          },
+          "means": [
+            [
+              0.26556284795376317,
+              0.7820324004810978,
+              0.00594736680659083,
+              0.26556005319046705,
+              0.7242916311470458
+            ],
+            [
+              0.24967618461029104,
+              0.7838173391792704,
+              0.013725827425848294,
+              0.2500563952398991,
+              0.6932449688482029
+            ],
+            [
+              0.2935731194895439,
+              0.8644209973874839,
+              0.012753861263323923,
+              0.29196504467199325,
+              0.7774160763504586
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020428",
+              [
+                -0.04888417917569171,
+                -0.09802002992128911
+              ],
+              [
+                0.059941432295236685,
+                0.12054105056480613
+              ]
+            ],
+            [
+              "2026020429",
+              [
+                0.01711085248874744,
+                0.1015899073176344
+              ],
+              [
+                -0.0039208892236751725,
+                0.04423614324796599
+              ]
+            ]
+          ]
+        }
+      },
+      "2026-11-30": {
+        "ML": {
+          "games": 6,
+          "score_counts": {
+            "loss": 4,
+            "win": 2
+          },
+          "means": [
+            [
+              0.2624704659703849,
+              0.7265697373779876
+            ],
+            [
+              0.2474009216391718,
+              0.6921540797605877
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020431",
+              [
+                -0.014263924480098722,
+                -0.0326242240124911
+              ]
+            ],
+            [
+              "2026020432",
+              [
+                -0.018225375140435207,
+                -0.041584898564704154
+              ]
+            ],
+            [
+              "2026020434",
+              [
+                -0.011165752581907773,
+                -0.023697831701157912
+              ]
+            ],
+            [
+              "2026020435",
+              [
+                -0.014986698115375174,
+                -0.03510286449413513
+              ]
+            ],
+            [
+              "2026020430",
+              [
+                -0.01380033242856521,
+                -0.03240601448673108
+              ]
+            ],
+            [
+              "2026020433",
+              [
+                -0.017975183240896697,
+                -0.041078112445180004
+              ]
+            ]
+          ]
+        },
+        "PL": {
+          "games": 6,
+          "score_counts": {
+            "win": 5,
+            "loss": 1
+          },
+          "means": [
+            [
+              0.1699807003535938,
+              0.5258543217460874
+            ],
+            [
+              0.1538621093346991,
+              0.4929350916220671
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020431",
+              [
+                -0.0063644176199958435,
+                -0.01292128484639432
+              ]
+            ],
+            [
+              "2026020432",
+              [
+                -0.020036103073232225,
+                -0.04108446480633554
+              ]
+            ],
+            [
+              "2026020434",
+              [
+                -0.013765544177880368,
+                -0.02830922506733935
+              ]
+            ],
+            [
+              "2026020435",
+              [
+                -0.01999144637755995,
+                -0.04103693566733968
+              ]
+            ],
+            [
+              "2026020430",
+              [
+                -0.016496073422434393,
+                -0.03305465090828519
+              ]
+            ],
+            [
+              "2026020433",
+              [
+                -0.020057961442265293,
+                -0.04110881944842737
+              ]
+            ]
+          ]
+        },
+        "OU": {
+          "games": 6,
+          "score_counts": {
+            "loss": 5,
+            "win": 1
+          },
+          "means": [
+            [
+              0.27975879603513204,
+              0.8317856291453167,
+              0.007929822408787772,
+              0.2807516262683747,
+              0.7547979366999139
+            ],
+            [
+              0.2932064844732501,
+              0.9081745376944644,
+              0.018998593293652825,
+              0.2956347940266307,
+              0.7849099833809571
+            ],
+            [
+              0.2675153596561081,
+              0.8391026674196111,
+              0.017035742032795103,
+              0.2648155937485673,
+              0.722982328132797
+            ]
+          ],
+          "omit_one": [
+            [
+              "2026020431",
+              [
+                0.012110481658740457,
+                0.06825016469932699
+              ],
+              [
+                -0.007902080660201594,
+                0.01383219074922215
+              ]
+            ],
+            [
+              "2026020432",
+              [
+                0.026269425933931445,
+                0.11194951854288282
+              ],
+              [
+                -0.028283425925207384,
+                -0.018750171755917533
+              ]
+            ],
+            [
+              "2026020434",
+              [
+                0.012966429531680257,
+                0.07053323114155552
+              ],
+              [
+                -0.0076378924430073325,
+                0.014261563086175544
+              ]
+            ],
+            [
+              "2026020435",
+              [
+                0.0053250849201363915,
+                0.06994456455404607
+              ],
+              [
+                -0.0020366482602436897,
+                0.034213693896583464
+              ]
+            ],
+            [
+              "2026020430",
+              [
+                0.011951155468768071,
+                0.06897387057264814
+              ],
+              [
+                -0.014184858818996116,
+                -0.000605852397349893
+              ]
+            ],
+            [
+              "2026020433",
+              [
+                0.012063553115451264,
+                0.06868210178442702
+              ],
+              [
+                -0.013415712166487737,
+                0.0009508060670523344
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "forecast_vectors": [
+      {
+        "id": "2026020428",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.3325734567530688,
+          0,
+          0.6674265432469312
+        ],
+        "selection": "CHI",
+        "archive_displayed": "2026-11-29T19:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020428",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.2688106408834752,
+          0,
+          0.7311893591165248
+        ],
+        "selection": "CHI",
+        "archive_displayed": "2026-11-29T19:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020428",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": -1.5,
+        "p": [
+          0.439579139778456,
+          0,
+          0.560420860221544
+        ],
+        "selection": "MIN -1.5",
+        "archive_displayed": "2026-11-29T19:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020428",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": -1.5,
+        "p": [
+          0.4702753020566399,
+          0,
+          0.5297246979433601
+        ],
+        "selection": "MIN -1.5",
+        "archive_displayed": "2026-11-29T19:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020428",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6,
+        "p": [
+          0.46858113149645303,
+          0.10906298003072197,
+          0.42235588847282496
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-29T19:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020428",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6,
+        "p": [
+          0.4527583007348599,
+          0.16568540929030712,
+          0.38155628997483304
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-29T19:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020428",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6,
+        "p": [
+          0.43620892046052917,
+          0.15971137256516157,
+          0.4040797069743093
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-29T19:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020429",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.7504334551920732,
+          0,
+          0.24956654480792687
+        ],
+        "selection": "BOS",
+        "archive_displayed": "2026-11-29T22:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020429",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.7267330287063373,
+          0,
+          0.27326697129366273
+        ],
+        "selection": "BOS",
+        "archive_displayed": "2026-11-29T22:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020429",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.4923684278860954,
+          0,
+          0.5076315721139046
+        ],
+        "selection": "VAN +1.5",
+        "archive_displayed": "2026-11-29T22:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020429",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.5219631162758407,
+          0,
+          0.47803688372415926
+        ],
+        "selection": "VAN +1.5",
+        "archive_displayed": "2026-11-29T22:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020429",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6.5,
+        "p": [
+          0.49551491823913313,
+          0,
+          0.5044850817608668
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-29T22:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020429",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6.5,
+        "p": [
+          0.5465454614367866,
+          0,
+          0.4534545385632134
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-29T22:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020429",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6.5,
+        "p": [
+          0.4392445898482074,
+          0,
+          0.5607554101517926
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-29T22:00:00Z",
+        "snapshot": "b70dfaa8e8d984bc8d4e1e9f879a8b032d10e82266d1f740c8613971b268c196"
+      },
+      {
+        "id": "2026020431",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.34193314808008,
+          0,
+          0.65806685191992
+        ],
+        "selection": "NYR",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020431",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.3127629040809809,
+          0,
+          0.687237095919019
+        ],
+        "selection": "NYR",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020431",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": -1.5,
+        "p": [
+          0.39740271419608225,
+          0,
+          0.6025972858039177
+        ],
+        "selection": "CAR -1.5",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020431",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": -1.5,
+        "p": [
+          0.45389192384212107,
+          0,
+          0.5461080761578789
+        ],
+        "selection": "CAR -1.5",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020431",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6,
+        "p": [
+          0.48209129178625987,
+          0.10906298003072197,
+          0.4088457281830181
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020431",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6,
+        "p": [
+          0.46608030516869514,
+          0.1702466394969211,
+          0.36367305533438377
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020431",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6,
+        "p": [
+          0.4204370560027327,
+          0.16025876686591406,
+          0.4193041771313535
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020432",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.5441664965625019,
+          0,
+          0.45583350343749807
+        ],
+        "selection": "PIT",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020432",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.5448181216663085,
+          0,
+          0.4551818783336915
+        ],
+        "selection": "PIT",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020432",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.6777019590577849,
+          0,
+          0.32229804094221515
+        ],
+        "selection": "CBJ +1.5",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020432",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.6723645372552249,
+          0,
+          0.3276354627447751
+        ],
+        "selection": "CBJ +1.5",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020432",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6.5,
+        "p": [
+          0.47810554187431936,
+          0,
+          0.5218944581256806
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020432",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6.5,
+        "p": [
+          0.5291360850719729,
+          0,
+          0.47086391492802715
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020432",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6.5,
+        "p": [
+          0.41662161783779567,
+          0,
+          0.5833783821622043
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020434",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.7428234018202223,
+          0,
+          0.25717659817977767
+        ],
+        "selection": "WPG",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020434",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.7191648651137148,
+          0,
+          0.2808351348862852
+        ],
+        "selection": "WPG",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020434",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.5141075583208781,
+          0,
+          0.48589244167912193
+        ],
+        "selection": "CHI +1.5",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020434",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.5437022467106234,
+          0,
+          0.45629775328937666
+        ],
+        "selection": "CHI +1.5",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020434",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6,
+        "p": [
+          0.49568017421900196,
+          0.10906298003072197,
+          0.39525684575027603
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020434",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6,
+        "p": [
+          0.4773867792569642,
+          0.16699117401034028,
+          0.35562204673269554
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020434",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6,
+        "p": [
+          0.4339568504183787,
+          0.15980426112601287,
+          0.40623888845560846
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020435",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.5009191788966227,
+          0,
+          0.4990808211033772
+        ],
+        "selection": "UTA",
+        "archive_displayed": "2026-12-01T02:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020435",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.5166803432687448,
+          0,
+          0.4833196567312552
+        ],
+        "selection": "UTA",
+        "archive_displayed": "2026-12-01T02:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020435",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.698618750593212,
+          0,
+          0.301381249406788
+        ],
+        "selection": "MTL +1.5",
+        "archive_displayed": "2026-12-01T02:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020435",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.693281328790652,
+          0,
+          0.30671867120934804
+        ],
+        "selection": "MTL +1.5",
+        "archive_displayed": "2026-12-01T02:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020435",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6.5,
+        "p": [
+          0.5041744263790708,
+          0,
+          0.49582557362092916
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T02:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020435",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6.5,
+        "p": [
+          0.5552049695767243,
+          0,
+          0.44479503042327573
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T02:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020435",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6.5,
+        "p": [
+          0.4369376102394253,
+          0,
+          0.5630623897605747
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T02:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020430",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.4176355989242089,
+          0,
+          0.5823644010757911
+        ],
+        "selection": "NSH",
+        "archive_displayed": "2026-11-30T18:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020430",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.3911571163155926,
+          0,
+          0.6088428836844074
+        ],
+        "selection": "NSH",
+        "archive_displayed": "2026-11-30T18:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020430",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": -1.5,
+        "p": [
+          0.33967951211138636,
+          0,
+          0.6603204878886136
+        ],
+        "selection": "OTT -1.5",
+        "archive_displayed": "2026-11-30T18:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020430",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": -1.5,
+        "p": [
+          0.31804243733664417,
+          0,
+          0.6819575626633558
+        ],
+        "selection": "OTT -1.5",
+        "archive_displayed": "2026-11-30T18:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020430",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6,
+        "p": [
+          0.4627860475832419,
+          0.10906298003072197,
+          0.4281509723860361
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-30T18:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020430",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6,
+        "p": [
+          0.44877399020739606,
+          0.16900011778339832,
+          0.38222589200920565
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-30T18:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020430",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6,
+        "p": [
+          0.4315816178610549,
+          0.1598969489415491,
+          0.40852143319739603
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-11-30T18:00:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020433",
+        "m": "ML",
+        "model": "Day-0 Champion",
+        "version": "NHL-ML-DAY0-V1-2026-10-25",
+        "line": null,
+        "p": [
+          0.5681440329097249,
+          0,
+          0.43185596709027513
+        ],
+        "selection": "TOR",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020433",
+        "m": "ML",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": null,
+        "p": [
+          0.5687712596212058,
+          0,
+          0.4312287403787942
+        ],
+        "selection": "TOR",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020433",
+        "m": "PL",
+        "model": "Day-0 Champion",
+        "version": "NHL-PL-DAY0-V1-2026-10-25",
+        "line": 1.5,
+        "p": [
+          0.6674636971021065,
+          0,
+          0.3325363028978935
+        ],
+        "selection": "PHI +1.5",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020433",
+        "m": "PL",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 1.5,
+        "p": [
+          0.6621262752995465,
+          0,
+          0.3378737247004535
+        ],
+        "selection": "PHI +1.5",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020433",
+        "m": "OU",
+        "model": "Day-0 Champion",
+        "version": "NHL-OU-DAY0-V1-2026-10-25",
+        "line": 6,
+        "p": [
+          0.47629620787304877,
+          0.10906298003072197,
+          0.4146408120962292
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020433",
+        "m": "OU",
+        "model": "Week 8 Structural",
+        "version": "Legacy SegmentChampion (research)",
+        "line": 6,
+        "p": [
+          0.46137606973093576,
+          0.1689986671360697,
+          0.36962526313299454
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      },
+      {
+        "id": "2026020433",
+        "m": "OU",
+        "model": "V15 Conditional Count",
+        "version": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+        "line": 6,
+        "p": [
+          0.44181909055114466,
+          0.15945890907860857,
+          0.39872200037024697
+        ],
+        "selection": "Over",
+        "archive_displayed": "2026-12-01T00:30:00Z",
+        "snapshot": "ab863e7f0cf9cf0effd1b1830d46d18aa1f67da31f7c5fbce1a74bd438c50059"
+      }
+    ],
+    "snapshot_sensitivity": [
+      {
+        "from": "NHL_BETSHEET_2026-11-29.csv",
+        "to": "NHL_BETSHEET_2026-11-29_UPDATED.csv",
+        "same": 14,
+        "identical": 3,
+        "different": [],
+        "rows": [
+          {
+            "id": "2026020428",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.010419400570652826,
+              0,
+              -0.010419400570652826
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.01051824181123423,
+              0,
+              -0.010518241811234286
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Day-0 Champion",
+            "market": "PL",
+            "line": -1.5,
+            "pd": [
+              -0.005020296159536641,
+              0,
+              0.005020296159536586
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Week 8 Structural",
+            "market": "PL",
+            "line": -1.5,
+            "pd": [
+              -0.005020296159536586,
+              0,
+              0.005020296159536586
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Day-0 Champion",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Week 8 Structural",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "V15 Conditional Count",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.004453281965086098,
+              0,
+              -0.0044532819650861255
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.00442876873380571,
+              0,
+              -0.00442876873380571
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Day-0 Champion",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              -0.004347454826937103,
+              0,
+              0.004347454826937103
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Week 8 Structural",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              -0.004347454826937103,
+              0,
+              0.004347454826937103
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Day-0 Champion",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0.0043297540699688275,
+              0,
+              -0.0043297540699687165
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Week 8 Structural",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0.0043297540699687165,
+              0,
+              -0.0043297540699687165
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "V15 Conditional Count",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0.0012871247091711946,
+              0,
+              -0.00128712470917125
+            ]
+          }
+        ]
+      },
+      {
+        "from": "NHL_BETSHEET_2026-11-29.csv",
+        "to": "NHL_BETSHEET_2026-11-29_PUCKCAST.csv",
+        "same": 14,
+        "identical": 3,
+        "different": [],
+        "rows": [
+          {
+            "id": "2026020428",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.010419400570652826,
+              0,
+              -0.010419400570652826
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.01051824181123423,
+              0,
+              -0.010518241811234286
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Day-0 Champion",
+            "market": "PL",
+            "line": -1.5,
+            "pd": [
+              -0.005020296159536641,
+              0,
+              0.005020296159536586
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Week 8 Structural",
+            "market": "PL",
+            "line": -1.5,
+            "pd": [
+              -0.005020296159536586,
+              0,
+              0.005020296159536586
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Day-0 Champion",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "Week 8 Structural",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020428",
+            "model": "V15 Conditional Count",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.004453281965086098,
+              0,
+              -0.0044532819650861255
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.00442876873380571,
+              0,
+              -0.00442876873380571
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Day-0 Champion",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              -0.004347454826937103,
+              0,
+              0.004347454826937103
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Week 8 Structural",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              -0.004347454826937103,
+              0,
+              0.004347454826937103
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Day-0 Champion",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0.0043297540699688275,
+              0,
+              -0.0043297540699687165
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "Week 8 Structural",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0.0043297540699687165,
+              0,
+              -0.0043297540699687165
+            ]
+          },
+          {
+            "id": "2026020429",
+            "model": "V15 Conditional Count",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0.0012871247091711946,
+              0,
+              -0.00128712470917125
+            ]
+          }
+        ]
+      },
+      {
+        "from": "NHL_BETSHEET_2026-11-30.csv",
+        "to": "NHL_BETSHEET_2026-11-30_REFRESH.csv",
+        "same": 30,
+        "identical": 8,
+        "different": [
+          [
+            "2026020432",
+            "OU",
+            "Day-0 Champion",
+            6.5,
+            6
+          ],
+          [
+            "2026020432",
+            "OU",
+            "Week 8 Structural",
+            6.5,
+            6
+          ],
+          [
+            "2026020432",
+            "OU",
+            "V15 Conditional Count",
+            6.5,
+            6
+          ],
+          [
+            "2026020435",
+            "PL",
+            "Day-0 Champion",
+            1.5,
+            -1.5
+          ],
+          [
+            "2026020435",
+            "PL",
+            "Week 8 Structural",
+            1.5,
+            -1.5
+          ]
+        ],
+        "rows": [
+          {
+            "id": "2026020431",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.0008491664546673716,
+              0,
+              -0.0008491664546673716
+            ]
+          },
+          {
+            "id": "2026020431",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0.014116606011182586,
+              0,
+              -0.014116606011182586
+            ]
+          },
+          {
+            "id": "2026020431",
+            "model": "Day-0 Champion",
+            "market": "PL",
+            "line": -1.5,
+            "pd": [
+              0.026092989333656724,
+              0,
+              -0.02609298933365667
+            ]
+          },
+          {
+            "id": "2026020431",
+            "model": "Week 8 Structural",
+            "market": "PL",
+            "line": -1.5,
+            "pd": [
+              -0.005187974723203093,
+              0,
+              0.005187974723203093
+            ]
+          },
+          {
+            "id": "2026020431",
+            "model": "Day-0 Champion",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0.00971557398477968,
+              0,
+              -0.00971557398477968
+            ]
+          },
+          {
+            "id": "2026020431",
+            "model": "Week 8 Structural",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0.009048372648568614,
+              0,
+              -0.009048372648568614
+            ]
+          },
+          {
+            "id": "2026020431",
+            "model": "V15 Conditional Count",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0.003197456054361336,
+              -0.00009140820697400853,
+              -0.003106047847387605
+            ]
+          },
+          {
+            "id": "2026020432",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              -0.006387446765646176,
+              0,
+              0.006387446765646232
+            ]
+          },
+          {
+            "id": "2026020432",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              -0.006380947205812837,
+              0,
+              0.006380947205812837
+            ]
+          },
+          {
+            "id": "2026020432",
+            "model": "Day-0 Champion",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              0.009643605870021,
+              0,
+              -0.009643605870021
+            ]
+          },
+          {
+            "id": "2026020432",
+            "model": "Week 8 Structural",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              0.009643605870020888,
+              0,
+              -0.009643605870021
+            ]
+          },
+          {
+            "id": "2026020434",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              -0.003958603792197035,
+              0,
+              0.003958603792197035
+            ]
+          },
+          {
+            "id": "2026020434",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              -0.003936813532548822,
+              0,
+              0.003936813532548822
+            ]
+          },
+          {
+            "id": "2026020434",
+            "model": "Day-0 Champion",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              -0.0043297540699688275,
+              0,
+              0.0043297540699688275
+            ]
+          },
+          {
+            "id": "2026020434",
+            "model": "Week 8 Structural",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              -0.0043297540699689385,
+              0,
+              0.0043297540699688275
+            ]
+          },
+          {
+            "id": "2026020434",
+            "model": "Day-0 Champion",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              -0.009713763569032696,
+              0,
+              0.009713763569032696
+            ]
+          },
+          {
+            "id": "2026020434",
+            "model": "Week 8 Structural",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              -0.009082180451834954,
+              0,
+              0.009082180451834954
+            ]
+          },
+          {
+            "id": "2026020434",
+            "model": "V15 Conditional Count",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              -0.003223212231088901,
+              0.00012446079328262694,
+              0.0030987514378059133
+            ]
+          },
+          {
+            "id": "2026020435",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              -0.04281159430293535,
+              0,
+              0.04281159430293541
+            ]
+          },
+          {
+            "id": "2026020435",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              -0.08521856176749687,
+              0,
+              0.08521856176749687
+            ]
+          },
+          {
+            "id": "2026020435",
+            "model": "Day-0 Champion",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020435",
+            "model": "Week 8 Structural",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020435",
+            "model": "V15 Conditional Count",
+            "market": "OU",
+            "line": 6.5,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020433",
+            "model": "Day-0 Champion",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020433",
+            "model": "Week 8 Structural",
+            "market": "ML",
+            "line": null,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020433",
+            "model": "Day-0 Champion",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              -0.005358896871727747,
+              0,
+              0.005358896871727747
+            ]
+          },
+          {
+            "id": "2026020433",
+            "model": "Week 8 Structural",
+            "market": "PL",
+            "line": 1.5,
+            "pd": [
+              -0.005358896871727747,
+              0,
+              0.005358896871727692
+            ]
+          },
+          {
+            "id": "2026020433",
+            "model": "Day-0 Champion",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020433",
+            "model": "Week 8 Structural",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2026020433",
+            "model": "V15 Conditional Count",
+            "market": "OU",
+            "line": 6,
+            "pd": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "observations": "The 6.5 Week 8 conditional Over uplift is 0.0510305432, repeating the Dec 1 archive on a disjoint three-game subset. At 6.0 there are zero pushes in five games and Week 8 assigns mean push 0.16818 vs Day-0 0.10906, with larger push Brier. V15 improves pooled RPS slightly but raises three-state log loss. Week 8 ML differences reverse between the two dates. Both later Nov 29 native editions share identical vectors, and no independently identified publisher probability was verified in the archive named PUCKCAST. Five Nov 30 model-market vectors change contract across refresh, including CBJ/PIT totals and MTL/UTA spread sign; exclude them from probability revision statistics.",
+    "data_class": "Retrospective archived pregame probability comparison against verified official finals. Fresh out-of-sample or prospective ranking, independently timed quotes/features, price-dependent return and actual cash unavailable. No fit, role, authority or operational claim."
+  },
+  "A3_11": {
+    "dec29_precheck": "At 01:39:36 CT 11/11 external PuckCast ML, zero matched MomentumNHL, 0/11 native. The first scheduled group starts at 18 CT. No requested December 21 ID has reopened.",
+    "retained": "December 26–28 external panel 25 game IDs, December 19–21 23-game archival cohort and Dec 28 matched final panel retained separately."
+  },
+  "A4": "Original approval and exposure state, quote timing and independent validation remain missing. No parity decision.",
+  "A5": "Original dated v0.1 rules, dispatch order and eligible pregame issue evidence still missing. Holdout remains sealed.",
+  "prospective": {
+    "covered": 5,
+    "eligible_schedule_through_Dec28": 41,
+    "at_exact_6_5": 4,
+    "occupied_weeks": 1,
+    "close_ordered": "2027-01-17",
+    "close_exact_6_5": "2027-02-14",
+    "state": "Sealed; no interim outcomes inspected."
+  },
+  "tests": [
+    "Checked all five preserved-file SHA-256 hashes and clock consistency, eight official game IDs and scheduled/actual chronology, 56 early forecast vectors with complementary sides and exact releases, and alternate contract and vector identity.",
+    "Independent Python implementation agreed with JavaScript on 149 pooled, line-specific and one-game omission checks, and 195 checks in total including date splits, tolerance 1e-12. The exact earlier release/forecast artifact requirements remain open."
+  ],
+  "next": "Check December 29 same-line native Day-0/V15 forecast and matched external publisher editions before their individual starts, beginning with the 18 CT group. Continue recovery of original December 15–16 Week 8 integer-total score outputs and December 21 feature bytes. Keep January 17 ordered and February 14 exact 6.5 endpoints sealed."
+}

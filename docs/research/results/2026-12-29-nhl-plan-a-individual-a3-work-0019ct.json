@@ -1,0 +1,1124 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|00-CT",
+  "checkpoint": "A3 research supplement to the verified midnight result. Count the scheduled slot once.",
+  "checked_utc": "2026-12-29T06:19:38.167Z",
+  "scope": "Individual NHL game totals, A3.12 historical evidence only.",
+  "heads": {
+    "80": "58a5c7e4f2a0600f4c4ef547d1e52903e99b2c65",
+    "94": "c8dfca91cf94bd38b955abc184315ba24e9c1168",
+    "99": "02eb9f52367182812896060b1c6d87364e8affdf"
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_after_anchor": 53,
+  "previous": {
+    "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+    "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-00ct.json",
+    "sha256": "ec22617c7ba65ddfea0aebb28ba36bf22d7acce7b98ed5a2265d89ced669dc61"
+  },
+  "source_pins": [
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-00ct.json",
+      "sha256": "ec22617c7ba65ddfea0aebb28ba36bf22d7acce7b98ed5a2265d89ced669dc61"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2257ct.json",
+      "sha256": "7bb108abc4945b0aba674ebb6fff4518cef16baacb43358c8653a97591d6e64a"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2322ct.json",
+      "sha256": "6773b45b6b7cbf4ac17cf9ffb605ef798e21649a3470cd5eacd11c1c5bc82430"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2327ct.json",
+      "sha256": "da272544caa9cb89a1eeac60fc7f48aaf996e9b57ba53b459a4ef785d84b4a5a"
+    },
+    {
+      "commit": "58a5c7e4f2a0600f4c4ef547d1e52903e99b2c65",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "fdcd4e0f2447e4a4ff3e6494bd14bbc6794109a4743ce7ed845f858c9d35b449"
+    },
+    {
+      "commit": "58a5c7e4f2a0600f4c4ef547d1e52903e99b2c65",
+      "path": "docs/research/decisions/2026-12-29-nhl-v3-phase-calibration.md",
+      "sha256": "ec3ec687771e2c8d217e69b7dbdf3464990f568f926e5a1b6fffa4cac5faae57"
+    },
+    {
+      "commit": "58a5c7e4f2a0600f4c4ef547d1e52903e99b2c65",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T061256Z.csv",
+      "sha256": "b9aa3d50fd991098af71e3092a376ae8b4fcb7547f0deca7174bf731c1c34d3e"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/decisions/2026-11-29-nhl-plan-a.md",
+      "sha256": "3e4ede7f0cbee50f765f2baea6fcd7f6c8f90cabdec25efb9a3dcfa6aaecb0c6"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/decisions/2026-12-19-nhl-week8-champion.md",
+      "sha256": "737e20f8e8fc613e22f65d5bb8d9ab534afdf666dad8865eb67dfcea09a7ce1d"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    {
+      "commit": "02eb9f52367182812896060b1c6d87364e8affdf",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    }
+  ],
+  "original_fixtures": {
+    "w": {
+      "path": "docs/research/results/2026-12-26-nhl-week8-three-market-loss.csv",
+      "commit": "92b289f5818b4e951efd37b20f944164a0459b3b",
+      "blob": "41dafad4d215aab62228db22a036f4062f62ad2a",
+      "sha256": "2372d5b4baeafcf992700608d0faa5e193533aa7aac473def5942cbdef8f6bd6"
+    },
+    "t": {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "commit": "92b289f5818b4e951efd37b20f944164a0459b3b",
+      "blob": "893d386e0e6db11f4407c89bb079121296288d83",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    },
+    "q": {
+      "path": "docs/research/results/2026-12-26-nhl-native-push-calibration.csv",
+      "commit": "b3584495c059524be5716e26e96789e990ef2b9c",
+      "blob": "8869ab679be1fab1b8d3a538ac11f4bfdaa6cc92",
+      "sha256": "6cd143a3bf6954eaef666f9ce95ea72418cb55ec3879db6e0609a8d4cc08615e"
+    }
+  },
+  "question": "Can the archived Week 8 ordered scores establish conditional direction and push comparisons against Day-0 and V15 without assuming missing integer-line probabilities?",
+  "population": "35 of 36 official NHL regular-season games on Dec 14–18, 2026. Chicago at Ottawa Dec 18 missing. One non-superseded forecast edition per date, duplicates collapsed. Same physical games as the 35-game three-market study, contained in the 65-game history. No new games. 21 half-line contracts, 14 integer contracts and one push (2026020547 at 6.0). 34 decided totals. Count each game once.",
+  "releases": {
+    "W": "Week 8 Structural, frozen V11 Legacy SegmentChampion (research)",
+    "D": "NHL-OU-DAY0-V1-2026-10-25",
+    "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+  },
+  "chronology": "Week 8 exclusive league-date feature cutoff. Original posting and quote cutoffs and independent delivery times unresolved. Eight successful offline receipts with seven distinct pairs. Retain archived labels before the Dec 20 effective comparison decision. No inference of original timing from scores. Original chat delivery search unavailable in this session. No new official outcomes fetched. Reused five frozen NHL scoreboard extracts with SHA-256 and retrieval times in source_pins[3].A3_12.official.",
+  "method": [
+    "Join three CSVs to the selected editions in source_pins[2].A3_12.matched by physical ID, league date, OU, numeric total, exact release, run ID and edition hashes. Require identical Day-0 loss, Week 8 source digest, final goals including OT/SO and push indicator. D and V push probabilities come from the corresponding selected-edition push fixture. Read official scores by ID/date with state OFF or FINAL.",
+    "Use the archived normalized ordered score r = half the sum of squared errors on Over and Under. For a decision let u be unconditional probability of the wrong direction, q push probability and t=u/(1-q). Then 2r = u^2+(u+q)^2. Given q, t=(sqrt(4r-q^2)-q)/(2(1-q)). For half-goal lines q=0. For integer decisions with 0<r<1/2, feasible q runs from zero to sqrt(2r), yielding minimum t=0. Maximum t occurs at q=max(0,2r-sqrt(2r-4r^2)), from differentiating t. Equivalently, t_max=sqrt(r) for r<=1/4 and sqrt(2r)/(sqrt(2r)+sqrt(1-2r)) otherwise. Conditional Brier t^2 and log loss -ln(1-t) increase with t.",
+    "For an observed push, 2r is the sum of squared Over and Under probabilities. Their sum lies between sqrt(2r) and min(1,2sqrt(r)), giving the push interval by complementation. Push Brier=(q-I_push)^2. Exclude this game from direction. No estimation of missing probabilities. Bounds are marginal under per-game probability constraints only. Endpoints for different metrics need not be jointly attainable or generated by one model.",
+    "Average per-game extrema using the eligible population of each metric. Count a strict correct direction when t<0.5. Whole-date sensitivity uses Week 8 upper loss minus fixed comparator, with paired rows and original counts retained on each draw. Enumerate all 3125 ordered five-date draws with replacement, game-weighted, linearly interpolated inclusive percentiles. Report descriptive variability of the upper limit. This is exploratory, with five adjacent dates and no model fitting."
+  ],
+  "columns": "Rows have Week 8 push probability min/max. Push Brier and conditional wrong probability arrays are W lower, W upper, D, V. Empty direction array on a push. Summary columns use that order for loss. For direction_correct the first two values are W best and worst counts respectively, followed by D and V. Date contrasts list W upper minus D Brier, log loss, then W upper minus V Brier, log loss. by_date prefixes the decided count.",
+  "results": {
+    "rows": [
+      {
+        "id": "2026020531",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.6457861388603916
+        ],
+        "push_brier": [
+          0,
+          0.417039737144213,
+          0.01189473361318166,
+          0.025720460168539277
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.4566397579844604,
+          0.45889408456404285,
+          0.5049149348897386
+        ]
+      },
+      {
+        "id": "2026020532",
+        "line": 5.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.42691269964660605,
+          0.42691269964660605,
+          0.45281200614820005,
+          0.41499011617987813
+        ]
+      },
+      {
+        "id": "2026020533",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.7938174342851532
+        ],
+        "push_brier": [
+          0,
+          0.6301461189750635,
+          0.01189473361318166,
+          0.025643476770420708
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5662142663112868,
+          0.5454554022985,
+          0.5056336777230608
+        ]
+      },
+      {
+        "id": "2026020534",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.5660589385556469,
+          0.5660589385556469,
+          0.5150283953579936,
+          0.42571113804179184
+        ]
+      },
+      {
+        "id": "2026020535",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.41163695586617544,
+          0.41163695586617544,
+          0.46266749906382887,
+          0.5354727208058623
+        ]
+      },
+      {
+        "id": "2026020541",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.6283557839934444
+        ],
+        "push_brier": [
+          0,
+          0.39483099127801613,
+          0.01189473361318166,
+          0.025554472808389243
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.44431463585955394,
+          0.4436417354886719,
+          0.4850808164781384
+        ]
+      },
+      {
+        "id": "2026020537",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.4534545385632134,
+          0.4534545385632134,
+          0.5044850817608668,
+          0.5606550296895183
+        ]
+      },
+      {
+        "id": "2026020536",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.6318834533500671
+        ],
+        "push_brier": [
+          0,
+          0.39927669861760645,
+          0.01189473361318166,
+          0.025183620702948203
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.44680907478340587,
+          0.4436417354886719,
+          0.458085840440493
+        ]
+      },
+      {
+        "id": "2026020539",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.5508752155067553,
+          0.5508752155067553,
+          0.49984467230910196,
+          0.4493012769743344
+        ]
+      },
+      {
+        "id": "2026020540",
+        "line": 5.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.42691269964660605,
+          0.42691269964660605,
+          0.45281200614820005,
+          0.4244995042703872
+        ]
+      },
+      {
+        "id": "2026020538",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.7937753864322508
+        ],
+        "push_brier": [
+          0,
+          0.630079364105669,
+          0.01189473361318166,
+          0.025234912192492666
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5661790920072884,
+          0.5454554022985,
+          0.5387973539659288
+        ]
+      },
+      {
+        "id": "2026020543",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.44912478449324467,
+          0.44912478449324467,
+          0.5001553276908981,
+          0.5472996270398738
+        ]
+      },
+      {
+        "id": "2026020544",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.776169007052135
+        ],
+        "push_brier": [
+          0,
+          0.6024383275082972,
+          0.01189473361318166,
+          0.025625667358235456
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5517682227169691,
+          0.5302716792496083,
+          0.5076688428622824
+        ]
+      },
+      {
+        "id": "2026020542",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.5291360850719729,
+          0.5291360850719729,
+          0.4781055418743194,
+          0.44432759769783886
+        ]
+      },
+      {
+        "id": "2026020545",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.793812661912286
+        ],
+        "push_brier": [
+          0,
+          0.6301385422122694,
+          0.01189473361318166,
+          0.02572003497109924
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5662102738845836,
+          0.5454554022985,
+          0.4951549339225955
+        ]
+      },
+      {
+        "id": "2026020546",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.7840930915015257
+        ],
+        "push_brier": [
+          0,
+          0.61480197614042,
+          0.01189473361318166,
+          0.025406953777346836
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5581781273038897,
+          0.5411059154359572,
+          0.5271568211034154
+        ]
+      },
+      {
+        "id": "2026020547",
+        "line": 6,
+        "push": true,
+        "week8_push_probability": [
+          0.167382947351434,
+          0.41125083594064227
+        ],
+        "push_brier": [
+          0.34662557818059253,
+          0.693251156361185,
+          0.7937687735517377,
+          0.7052030404857138
+        ],
+        "conditional_wrong_probability": []
+      },
+      {
+        "id": "2026020548",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.4815923169607771,
+          0.4815923169607771,
+          0.5326228601584305,
+          0.6013187331586581
+        ]
+      },
+      {
+        "id": "2026020549",
+        "line": 7,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.7315281264206912
+        ],
+        "push_brier": [
+          0,
+          0.5351333997445668,
+          0.0004395044148218469,
+          0.020450399703851138
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5175884371259754,
+          0.46235684368203284,
+          0.34279066369684097
+        ]
+      },
+      {
+        "id": "2026020550",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.41665725202571213,
+          0.41665725202571213,
+          0.46768779522336545,
+          0.5402139479732605
+        ]
+      },
+      {
+        "id": "2026020552",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.4534545385632134,
+          0.4534545385632134,
+          0.5044850817608668,
+          0.5552969740686626
+        ]
+      },
+      {
+        "id": "2026020555",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.7937856801345983
+        ],
+        "push_brier": [
+          0,
+          0.6300957059867468,
+          0.01189473361318166,
+          0.02550861181680901
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5661877026485318,
+          0.5454554022985,
+          0.5190413445840941
+        ]
+      },
+      {
+        "id": "2026020554",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.5247886302450355,
+          0.5247886302450355,
+          0.4737580870473823,
+          0.4196430370266856
+        ]
+      },
+      {
+        "id": "2026020556",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.4534545385632134,
+          0.4534545385632134,
+          0.5044850817608668,
+          0.5426450109735125
+        ]
+      },
+      {
+        "id": "2026020551",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.4599590206795935,
+          0.4599590206795935,
+          0.5109895638772468,
+          0.5544743487880526
+        ]
+      },
+      {
+        "id": "2026020553",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.801400261259061
+        ],
+        "push_brier": [
+          0,
+          0.6422423787460914,
+          0.01189473361318166,
+          0.02541940761864089
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5726215297173688,
+          0.5520108096843909,
+          0.5262237536111398
+        ]
+      },
+      {
+        "id": "2026020557",
+        "line": 5.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.43126015447354316,
+          0.43126015447354316,
+          0.45715946097513727,
+          0.4220041081740744
+        ]
+      },
+      {
+        "id": "2026020558",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.5552049695767243,
+          0.5552049695767243,
+          0.5041744263790708,
+          0.4380672532393198
+        ]
+      },
+      {
+        "id": "2026020562",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.683679952752752
+        ],
+        "push_brier": [
+          0,
+          0.46741827779600514,
+          0.01189473361318166,
+          0.025702816755107903
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.4834347307527694,
+          0.49146745118517426,
+          0.5021568815124986
+        ]
+      },
+      {
+        "id": "2026020561",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.5291360850719729,
+          0.5291360850719729,
+          0.4781055418743194,
+          0.4445148052125106
+        ]
+      },
+      {
+        "id": "2026020563",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.41665725202571213,
+          0.41665725202571213,
+          0.46768779522336545,
+          0.5475616315966297
+        ]
+      },
+      {
+        "id": "2026020559",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.43829054830689573,
+          0.43829054830689573,
+          0.48932109150454917,
+          0.571323766517221
+        ]
+      },
+      {
+        "id": "2026020564",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.5617094516931043,
+          0.5617094516931043,
+          0.5106789084954508,
+          0.44122057083189103
+        ]
+      },
+      {
+        "id": "2026020565",
+        "line": 6.5,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0
+        ],
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "conditional_wrong_probability": [
+          0.44912478449324467,
+          0.44912478449324467,
+          0.5001553276908981,
+          0.5806831303898516
+        ]
+      },
+      {
+        "id": "2026020566",
+        "line": 6,
+        "push": false,
+        "week8_push_probability": [
+          0,
+          0.7887481885775721
+        ],
+        "push_brier": [
+          0,
+          0.6221237049844013,
+          0.01189473361318166,
+          0.025635167463648956
+        ],
+        "conditional_wrong_probability": [
+          0,
+          0.5620007626339112,
+          0.5411059154359572,
+          0.5065968184555691
+        ]
+      }
+    ],
+    "by_line": {
+      "5.5": {
+        "n": 3,
+        "decisions": 3,
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "direction_brier": [
+          0.18349807569188362,
+          0.18349807569188362,
+          0.20635739952766438,
+          0.17683469765619636
+        ],
+        "direction_log_loss": [
+          0.5592555324551298,
+          0.5592555324551298,
+          0.6056217922490635,
+          0.5456100812692547
+        ],
+        "direction_correct": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "6.0": {
+        "n": 13,
+        "decisions": 12,
+        "push_brier": [
+          0.02666350601389173,
+          0.5672217676812296,
+          0.07203889053153212,
+          0.07781220329918402
+        ],
+        "direction_brier": [
+          0,
+          0.28177950564992515,
+          0.26727846751714873,
+          0.25683089457492625
+        ],
+        "direction_log_loss": [
+          0,
+          0.7571437476849232,
+          0.7277789672821727,
+          0.7068172331435932
+        ],
+        "direction_correct": [
+          12,
+          4,
+          4,
+          3
+        ]
+      },
+      "6.5": {
+        "n": 18,
+        "decisions": 18,
+        "push_brier": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "direction_brier": [
+          0.2364201205839862,
+          0.2364201205839862,
+          0.24507134015961218,
+          0.2649169865682775
+        ],
+        "direction_log_loss": [
+          0.6657687304038199,
+          0.6657687304038199,
+          0.6832736180517553,
+          0.723217356234632
+        ],
+        "direction_correct": [
+          11,
+          11,
+          8,
+          7
+        ]
+      },
+      "7.0": {
+        "n": 1,
+        "decisions": 1,
+        "push_brier": [
+          0,
+          0.5351333997445668,
+          0.0004395044148218469,
+          0.020450399703851138
+        ],
+        "direction_brier": [
+          0,
+          0.2678977902465097,
+          0.21377385089961176,
+          0.11750543911772073
+        ],
+        "direction_log_loss": [
+          0,
+          0.7289576643829075,
+          0.6205602171060582,
+          0.4197526867374004
+        ],
+        "direction_correct": [
+          1,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "all": {
+      "n": 35,
+      "decisions": 34,
+      "push_brier": [
+        0.009903587948016929,
+        0.22597189656001573,
+        0.026769859466421127,
+        0.029485972645521236
+      ],
+      "direction_brier": [
+        0.14135459992904126,
+        0.24868553693038276,
+        0.24857269948710026,
+        0.2499554713298359
+      ],
+      "direction_log_loss": [
+        0.4018118748421808,
+        0.6904790112128274,
+        0.69028524488738,
+        0.6928324158968135
+      ],
+      "direction_correct": [
+        27,
+        18,
+        16,
+        14
+      ]
+    },
+    "max_grid_residual": 1.007443017897458e-10,
+    "hashes": {
+      "w": "2372d5b4baeafcf992700608d0faa5e193533aa7aac473def5942cbdef8f6bd6",
+      "t": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c",
+      "q": "6cd143a3bf6954eaef666f9ce95ea72418cb55ec3879db6e0609a8d4cc08615e"
+    }
+  },
+  "integer_only_push_brier": [
+    0.024758969870042325,
+    0.5649297414000393,
+    0.06692464866605284,
+    0.07371493161380309
+  ],
+  "date_sensitivity": {
+    "dates": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ],
+    "obs": [
+      0.00011283744328250672,
+      0.00019376632544749743,
+      -0.001269934399453114,
+      -0.0023534046839860452
+    ],
+    "by_date": [
+      [
+        5,
+        0.0017562140096302303,
+        0.0033593439582867784,
+        0.010091662118017925,
+        0.02043474393541602
+      ],
+      [
+        11,
+        0.006951183254886985,
+        0.01401037138301719,
+        0.010694208577268004,
+        0.021536014499055425
+      ],
+      [
+        3,
+        -0.014253540065358108,
+        -0.028924251941543258,
+        -0.03249618396077789,
+        -0.06380278692714994
+      ],
+      [
+        8,
+        -0.002385294439988389,
+        -0.00468919799094468,
+        0.00478038662122382,
+        0.009908983403333183
+      ],
+      [
+        7,
+        -0.002794948152045903,
+        -0.005719487169602984,
+        -0.02171813080127149,
+        -0.043849877838204425
+      ]
+    ],
+    "omit_date": [
+      [
+        -0.00017050334401882492,
+        -0.0003520229215937584,
+        -0.003228830350741224,
+        -0.0062823958252622636
+      ],
+      [
+        -0.003157675770963113,
+        -0.006414175223824965,
+        -0.0069919158231023446,
+        -0.013778779075875446
+      ],
+      [
+        0.0015031320408928888,
+        0.003011639060962732,
+        0.001751960719384769,
+        0.0035933097266427198
+      ],
+      [
+        0.0008814934073658593,
+        0.001696216884337398,
+        -0.0031315716365844784,
+        -0.006126447172391961
+      ],
+      [
+        0.0008667077828120944,
+        0.0017268320463865114,
+        0.004031449852870168,
+        0.00840494020784835
+      ]
+    ],
+    "quantiles": [
+      [
+        -0.006299233911817224,
+        0.004766085299106032
+      ],
+      [
+        -0.012774324164091494,
+        0.009600551989205296
+      ],
+      [
+        -0.01794290497569514,
+        0.009360807571246646
+      ],
+      [
+        -0.03578165166482725,
+        0.018935290639001127
+      ]
+    ]
+  },
+  "validation": {
+    "checks": "35 unique common IDs with identical edition-level scores, matches to 36 unique frozen official finals and 3 source SHA-256 checks. Reproduced prior D and V conditional and push means per exact line within 1e-12. Probability feasibility and ordered score identities tested at extrema. Cross-check each integer decision over 20001 angles with (u,u+q)=sqrt(2r)*(sin(theta),cos(theta)), theta from 0 to pi/4. Independently verify closed-form maxima in JS. Stress by adding 1e-8 to each W decided loss.",
+    "grid_max_error": 1.007443017897458e-10,
+    "closed_form_max_error": 1.1102230246251565e-16,
+    "stressed_W_upper_brier": 0.24868554737487336
+  },
+  "finding": "For the 34 decisions, Week 8 conditional Brier <=0.248686 and log loss <=0.690480, below V15 0.249955 and 0.692832. Day-0 0.248573 and 0.690285 are inside the W bounds. At least 18 correct W directions, versus 16 D and 14 V. A single-date omission can remove the W guarantee vs V. Week 8 push ranking remains undetermined. Integer-line estimates require originals. No new independent out-of-sample observation, calibration or authority decision.",
+  "plan": "Historical seasonal, recency and native/external studies remain on file. A3.11 retains 13 verified native ML matches and a separate 25-game publisher panel. #80 advanced 13 paths, including a distinct V3 phase study and 06:12 UTC watch. PR #94 unchanged, status only. 11 dated Dec 29 PuckCast rows, 0 verified Momentum pairs or native totals pairs. No new evidence added from other PRs. A3.12 ordered 5/41 in 1/4 weeks, 4 at 6.5 in 1/8 weeks. Jan 17 and Feb 14 endpoints sealed. A4 and A5 remain gated as recorded at midnight. No eligible returns, cash, synchronization or application inference.",
+  "next": "Recover the original Week 8 integer-line vectors for 14 rows by the five week8_all.csv digests in the edition map and verify timestamps. Prioritize Dec 29 exact-line native pairs and dated external snapshots before starts beginning at 18 CT."
+}

@@ -1,0 +1,482 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:52:48.662Z",
+  "type": "A3.12 closing-slot supplement. Week 8 Structural versus V15 on the exact same historical totals fixture.",
+  "verified_head_before": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 130,
+  "reference_heads": {
+    "PR80": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Determine whether the lower mean archived Week 8 ordered loss relative to V15 is consistent across exact totals contracts, dates and decisive outcomes once both archives are joined to identical games and editions.",
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-elapsed-week-model-audit.json",
+      "commit": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+      "sha256": "1fa289100e54462e0cc3f8814f00e894b877b3ba738bb297f9915ed90a9f2cfd"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-03ct-dec16-edition-route-correction.json",
+      "commit": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+      "sha256": "21b532eabf97ee6ec5a4aaa223df9684c6f2c6e0d511db1e4cc710107544dd0f"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-a3-work-0236ct-joint-six-goal-bounds.json",
+      "commit": "f65dee90b7897c869f25e9dcaf5bce2f730a2b9a",
+      "sha256": "6a4fe104fa6c9347fc3e69dbae71a9cdf5dbc7878089d9c694e1eacdf6c48f06"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-week8-three-market-loss.csv",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "2372d5b4baeafcf992700608d0faa5e193533aa7aac473def5942cbdef8f6bd6"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-native-push-calibration.csv",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "6cd143a3bf6954eaef666f9ce95ea72418cb55ec3879db6e0609a8d4cc08615e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-26-nhl-v11-retrospective-totals.md",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "8b0d2d60b36f58bd552f85e01b34cdd16a740f031fcc9ddac0888108072035cf"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-output-identities.csv",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "a43f3ac1c71641fa1572912c52de525940c68e5e98758344d580c86d16205bd1"
+    },
+    {
+      "path": "docs/research/results/2026-12-26-nhl-v11-retrospective-totals.csv",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "e1718cc795d786af9e64917ca98cc549a93d0b60e59fbe40dc3006d31f7e250c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "815126bffe83c41291a3e580a19823955919e6bf356bffe9860347d97c12acce"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-26-nhl-native-push-calibration.md",
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "sha256": "f1c74d7627fb03134b6f9f2fc85ce80427ccef72676c243361faf6d2742b48eb"
+    }
+  ],
+  "releases": {
+    "historical_week8": "Legacy SegmentChampion (research) as archived and separately hashed per date",
+    "day0": "NHL-OU-DAY0-V1-2026-10-25",
+    "v15": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "lead": "Week 8 Structural regular-season Week 8+ research lead. Day-0 comparator, V15 totals only."
+  },
+  "eligible_population": "35 retrospective individual full-game totals, one per NHL ID and main exact line, December 14–18 2026. Same 35 from the two earlier comparisons. Never add them as 70. Exclude ML, PL, non-matches, alternate lines and superseded editions. The archived official finals were already verified upstream. No Dec 21 or Dec 29 outcomes, no prospective scoring.",
+  "chronology": "Original receipt run IDs and source hashes are held fixed. Direct join uses NHL ID, league date, total and same exact Day-0 archived score, with matching edition hashes. The known raw Week 8 files for Dec 15/16 remain missing locally and the Week 8 hashes in the archived loss ledger agree with their frozen evidence. Original pregame issue and bookmaker cutoff are unavailable. Archived loss comparisons only.",
+  "methodology": "Use the normalized ordered loss equal to half the sum of squared Over and Under indicator errors. Compute direct Week 8 minus V15 per-game differences, weight every game equally, enumerate all 3,125 ordered draws of five league-date blocks with replacement and report descriptive inclusive percentile bounds. Omit one date at a time. Report each contract separately. For each decisive game, if L is normalized ordered loss and p is archived push mass, recover the wrong-side probability as (sqrt(4L-p^2)-p)/2 and correct conditional direction as (1-p-wrong)/(1-p). At half lines p=0. The original Week 8 p at integer lines remains unavailable in these fixtures, so Week 8 whole-line conditional and push metrics are withheld. Report push error independently.",
+  "sample_checks": {
+    "checks": 144,
+    "maxDiff": 0,
+    "total": {
+      "n": 35,
+      "pushes": 1,
+      "losses": {
+        "d0": 0.24748151917575803,
+        "w8": 0.24535005137992522,
+        "v15": 0.25024541111957127
+      },
+      "w8_minus_v15": -0.0048953597396460624,
+      "w8_minus_d0": -0.0021314677958328143,
+      "v15_minus_d0": 0.0027638919438132403,
+      "w8_better": 16,
+      "v15_better": 19,
+      "ties": 0
+    },
+    "byDate": {
+      "2026-12-14": {
+        "n": 5,
+        "pushes": 0,
+        "losses": {
+          "d0": 0.23943159388049073,
+          "w8": 0.23914301730654178,
+          "v15": 0.2323832853994031
+        },
+        "w8_minus_v15": 0.006759731907138656,
+        "w8_minus_d0": -0.00028857657394895653,
+        "v15_minus_d0": -0.007048308481087645,
+        "w8_better": 2,
+        "v15_better": 3,
+        "ties": 0,
+        "runs": [
+          "NHL_V11_RESEARCH_2026-12-14_5634454602ec"
+        ],
+        "week8_sha256": [
+          "772f2e5aa93759693878bb28274e2f6dbc06f2c96d97b1c04e0f8ccfdcda8f31"
+        ]
+      },
+      "2026-12-15": {
+        "n": 11,
+        "pushes": 0,
+        "losses": {
+          "d0": 0.2509570529879173,
+          "w8": 0.2553472721113892,
+          "v15": 0.24951219806972363
+        },
+        "w8_minus_v15": 0.00583507404166555,
+        "w8_minus_d0": 0.004390219123471872,
+        "v15_minus_d0": -0.0014448549181936832,
+        "w8_better": 4,
+        "v15_better": 7,
+        "ties": 0,
+        "runs": [
+          "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542"
+        ],
+        "week8_sha256": [
+          "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6"
+        ]
+      },
+      "2026-12-16": {
+        "n": 4,
+        "pushes": 1,
+        "losses": {
+          "d0": 0.22894379416176341,
+          "w8": 0.21160347859596176,
+          "v15": 0.24206361976031962
+        },
+        "w8_minus_v15": -0.03046014116435785,
+        "w8_minus_d0": -0.01734031556580165,
+        "v15_minus_d0": 0.013119825598556206,
+        "w8_better": 3,
+        "v15_better": 1,
+        "ties": 0,
+        "runs": [
+          "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892"
+        ],
+        "week8_sha256": [
+          "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56"
+        ]
+      },
+      "2026-12-17": {
+        "n": 8,
+        "pushes": 0,
+        "losses": {
+          "d0": 0.25679062828501764,
+          "w8": 0.2535767957089749,
+          "v15": 0.250983456299722
+        },
+        "w8_minus_v15": 0.0025933394092529545,
+        "w8_minus_d0": -0.003213832576042741,
+        "v15_minus_d0": -0.005807171985295623,
+        "w8_better": 3,
+        "v15_better": 5,
+        "ties": 0,
+        "runs": [
+          "NHL_V11_RESEARCH_2026-12-17_0eeb234b939f"
+        ],
+        "week8_sha256": [
+          "3eb522eea2b4961b6a07587286e24f39c86451ccedc464377c878404ebf21c0d"
+        ]
+      },
+      "2026-12-18": {
+        "n": 7,
+        "pushes": 0,
+        "losses": {
+          "d0": 0.2477239165649701,
+          "w8": 0.2439554912119637,
+          "v15": 0.26798809342599494
+        },
+        "w8_minus_v15": -0.02403260221403125,
+        "w8_minus_d0": -0.003768425353006394,
+        "v15_minus_d0": 0.020264176861024857,
+        "w8_better": 4,
+        "v15_better": 3,
+        "ties": 0,
+        "runs": [
+          "NHL_V11_RESEARCH_2026-12-18_99900d4371c5"
+        ],
+        "week8_sha256": [
+          "a95667b849e4c93000c6e6c5f57645f18ef62f1631039ec901851ed995c9f244"
+        ]
+      }
+    },
+    "byLine": {
+      "6": {
+        "n": 13,
+        "pushes": 1,
+        "losses": {
+          "d0": 0.26283713450070134,
+          "w8": 0.27027913083366883,
+          "v15": 0.25546484885492876
+        },
+        "w8_minus_v15": 0.014814281978740178,
+        "w8_minus_d0": 0.007441996332967493,
+        "v15_minus_d0": -0.0073722856457725805,
+        "w8_better": 5,
+        "v15_better": 8,
+        "ties": 0
+      },
+      "7": {
+        "n": 1,
+        "pushes": 0,
+        "losses": {
+          "d0": 0.2146141011864005,
+          "w8": 0.2675666998722834,
+          "v15": 0.1385365028733365
+        },
+        "w8_minus_v15": 0.12903019699894688,
+        "w8_minus_d0": 0.05295259868588287,
+        "v15_minus_d0": -0.07607759831306402,
+        "w8_better": 0,
+        "v15_better": 1,
+        "ties": 0
+      },
+      "5.5": {
+        "n": 3,
+        "pushes": 0,
+        "losses": {
+          "d0": 0.20635739952766438,
+          "w8": 0.18349807569188362,
+          "v15": 0.1768346976561964
+        },
+        "w8_minus_v15": 0.006663378035687247,
+        "w8_minus_d0": -0.022859323835780765,
+        "v15_minus_d0": -0.029522701871467993,
+        "w8_better": 0,
+        "v15_better": 3,
+        "ties": 0
+      },
+      "6.5": {
+        "n": 18,
+        "pushes": 0,
+        "losses": {
+          "d0": 0.24507134015961216,
+          "w8": 0.2364201205839862,
+          "v15": 0.2649169865682775
+        },
+        "w8_minus_v15": -0.028496865984291284,
+        "w8_minus_d0": -0.008651219575625951,
+        "v15_minus_d0": 0.019845646408665346,
+        "w8_better": 11,
+        "v15_better": 7,
+        "ties": 0
+      }
+    },
+    "decisions_only": {
+      "n": 34,
+      "pushes": 0,
+      "losses": {
+        "d0": 0.248915031783974,
+        "w8": 0.2474687943884437,
+        "v15": 0.2524201982779248
+      },
+      "w8_minus_v15": -0.0049514038894810765,
+      "w8_minus_d0": -0.001446237395530292,
+      "v15_minus_d0": 0.003505166493950773,
+      "w8_better": 15,
+      "v15_better": 19,
+      "ties": 0
+    },
+    "push_only": {
+      "n": 1,
+      "pushes": 1,
+      "losses": {
+        "d0": 0.19874209049641345,
+        "w8": 0.17331278909029624,
+        "v15": 0.17630264773555182
+      },
+      "w8_minus_v15": -0.002989858645255583,
+      "w8_minus_d0": -0.02542930140611721,
+      "v15_minus_d0": -0.022439442760861628,
+      "w8_better": 1,
+      "v15_better": 0,
+      "ties": 0
+    },
+    "n_resamples": 3125,
+    "bootstrap95": {
+      "lower": -0.020234774102800262,
+      "upper": 0.005417891581551307
+    },
+    "omit": {
+      "2026-12-14": -0.006837875014110182,
+      "2026-12-15": -0.009813475222747217,
+      "2026-12-16": -0.001596678265489703,
+      "2026-12-17": -0.007114233561542067,
+      "2026-12-18": -0.00011104912104976541
+    },
+    "baseline_interval_checks": {
+      "w8": [
+        -0.009409493210708261,
+        0.0024934100569499146
+      ],
+      "v15": [
+        -0.00484570920745235,
+        0.013089464386568868
+      ]
+    }
+  },
+  "known_push_and_conditional_direction": {
+    "6": {
+      "n": 13,
+      "pushes": 1,
+      "summaries": {
+        "Day0": {
+          "n": 13,
+          "decisive_n": 12,
+          "avg_push": 0.10906298003072197,
+          "push_brier": 0.0720388905315321,
+          "conditional_direction_brier": 0.2672784675171487,
+          "conditional_direction_logloss": 0.7277789672821727
+        },
+        "V15": {
+          "n": 13,
+          "decisive_n": 12,
+          "avg_push": 0.15981418215013854,
+          "push_brier": 0.07781220329918401,
+          "conditional_direction_brier": 0.25683089457492625,
+          "conditional_direction_logloss": 0.7068172331435932
+        },
+        "Week8": null
+      }
+    },
+    "7": {
+      "n": 1,
+      "pushes": 0,
+      "summaries": {
+        "Day0": {
+          "n": 1,
+          "decisive_n": 1,
+          "avg_push": 0.020964360587002098,
+          "push_brier": 0.0004395044148218469,
+          "conditional_direction_brier": 0.2137738508996118,
+          "conditional_direction_logloss": 0.6205602171060582
+        },
+        "V15": {
+          "n": 1,
+          "decisive_n": 1,
+          "avg_push": 0.1430048939856645,
+          "push_brier": 0.020450399703851138,
+          "conditional_direction_brier": 0.11750543911772073,
+          "conditional_direction_logloss": 0.4197526867374004
+        },
+        "Week8": null
+      }
+    },
+    "5.5": {
+      "n": 3,
+      "pushes": 0,
+      "summaries": {
+        "Day0": {
+          "n": 3,
+          "decisive_n": 3,
+          "avg_push": 0,
+          "push_brier": 0,
+          "conditional_direction_brier": 0.20635739952766438,
+          "conditional_direction_logloss": 0.6056217922490635
+        },
+        "V15": {
+          "n": 3,
+          "decisive_n": 3,
+          "avg_push": 0,
+          "push_brier": 0,
+          "conditional_direction_brier": 0.1768346976561964,
+          "conditional_direction_logloss": 0.5456100812692547
+        },
+        "Week8": {
+          "n": 3,
+          "decisive_n": 3,
+          "avg_push": 0,
+          "push_brier": 0,
+          "conditional_direction_brier": 0.18349807569188362,
+          "conditional_direction_logloss": 0.5592555324551297
+        }
+      }
+    },
+    "6.5": {
+      "n": 18,
+      "pushes": 0,
+      "summaries": {
+        "Day0": {
+          "n": 18,
+          "decisive_n": 18,
+          "avg_push": 0,
+          "push_brier": 0,
+          "conditional_direction_brier": 0.24507134015961216,
+          "conditional_direction_logloss": 0.6832736180517552
+        },
+        "V15": {
+          "n": 18,
+          "decisive_n": 18,
+          "avg_push": 0,
+          "push_brier": 0,
+          "conditional_direction_brier": 0.2649169865682775,
+          "conditional_direction_logloss": 0.723217356234632
+        },
+        "Week8": {
+          "n": 18,
+          "decisive_n": 18,
+          "avg_push": 0,
+          "push_brier": 0,
+          "conditional_direction_brier": 0.2364201205839862,
+          "conditional_direction_logloss": 0.6657687304038198
+        }
+      }
+    }
+  },
+  "independent_contrast_sensitivity": {
+    "excluding_6_5": {
+      "n": 17,
+      "w8_minus_v15": 0.020094470401742996
+    },
+    "excluding_only_push": {
+      "n": 34,
+      "w8_minus_v15": -0.0049514038894810765
+    },
+    "interpretation": "The 6.5 slice carries the difference. The contrast changes sign when that slice is omitted. Leave-one-date contrasts stay negative and the complete date-block interval includes zero. This is a descriptive stability check in five already examined dates."
+  },
+  "validation": "144 checks passed twice. Every Day-0 normalized ordered loss is byte-numerically identical in the shared fixtures. All 35 dates, physical IDs, total lines, archived run fingerprints and push outcomes reconcile. Both original paired interval endpoints reproduced to the published precision. Deliberately leave Week 8 whole-line probability components unavailable.",
+  "limitations": "One push, one game at 7.0 and five adjacent date blocks. No independent validation, exact-push calibration inference, pricing-relative metrics, return, cash or synchronization evidence. Prior dates are not independent across models. Never count this as prospective progress or a model-change result.",
+  "prospective_status": {
+    "last_verified_watch_ct": "2026-12-29T07:32:24-06:00",
+    "early_remote_receipt_ct": "2026-12-29T07:27:28-06:00",
+    "dec29_frozen": 11,
+    "dec29_scheduled": 11,
+    "new_pairs_since_previous": 0,
+    "new_native_grades": 0,
+    "native_candidate_count": 16,
+    "exact65_candidate_count": 10,
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "actual_start": "pending",
+    "settlement": "pending"
+  },
+  "plan": {
+    "A3_forecast": "Retrospective Week 8 versus V15 direct ordered-score comparison complete on this 35-game historical fixture. Independent pregame verification still open. Original Dec 15 and 16 Week 8 forecast bytes and Dec 21 original feature bytes remain outstanding.",
+    "A3_external": "25/25 Dec 26–28 earlier moneylines graded. 2026020588 and 2026020589 already resolved in external ML. Dec 29 publisher data frozen, actual starts and verified finals pending.",
+    "A3_native": "11 Dec 29 pairs frozen, six at 6.5. 16 cumulative candidates, 10 exact 6.5, zero native grades. First scheduled start 18:00 CT. Jan 17 and Feb 14 remain sealed.",
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely original issuance pending. Holdout sealed."
+  },
+  "next": "Check official actual starts after Dec 29 scheduled play begins, then qualify the separate publisher comparisons against official finals. Continue evidence search only if a source changes. Retain recognized Week 8 lead and do not grade native outcomes ahead of fixed endpoints."
+}

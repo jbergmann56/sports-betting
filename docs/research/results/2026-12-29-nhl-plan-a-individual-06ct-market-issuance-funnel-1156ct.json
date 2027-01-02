@@ -1,0 +1,260 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T17:56:23.809Z",
+  "type": "Closing-slot A3 individual historical archive market evidence funnel. Recognize the scheduled slot once.",
+  "verified_head_before": "73173681c20c1deb05cabeb951655e61d0b093a0",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 167,
+  "reference_heads": {
+    "PR80": "eb37f7df1514b99aea15dc64f435b3b7dab1b834",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "73173681c20c1deb05cabeb951655e61d0b093a0",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "73173681c20c1deb05cabeb951655e61d0b093a0",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "73173681c20c1deb05cabeb951655e61d0b093a0",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-forecast-issuance-eligibility-1148ct.json",
+      "commit": "73173681c20c1deb05cabeb951655e61d0b093a0",
+      "sha256": "e22116a6ad3b324bcbb98d0a5c9a4da79eabbc2a4710167f0d3917b1342e9d20"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-market-coverage.md",
+      "commit": "eb37f7df1514b99aea15dc64f435b3b7dab1b834",
+      "sha256": "4f1bb98bec30b12db7f07e79447c354f86b6ddfe27bed6afc803b34f0d604c4a"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "eb37f7df1514b99aea15dc64f435b3b7dab1b834",
+      "sha256": "6b3a8b744cf3c1020ae32efadd6d217da2eb35fdacbfeab020bcc81279ef0a84"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/market_coverage_games.csv",
+      "commit": "eb37f7df1514b99aea15dc64f435b3b7dab1b834",
+      "sha256": "f4b0cf68bd78b04eb68a5cd3cf6182dd9aef4487470958b241ec200afba3fc96"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/market_coverage_summary.csv",
+      "commit": "eb37f7df1514b99aea15dc64f435b3b7dab1b834",
+      "sha256": "869079ead34df6c1780df66f80dc9f7f76b2680f5ace7972998e7288ac772735"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/market_coverage_editions.csv",
+      "commit": "eb37f7df1514b99aea15dc64f435b3b7dab1b834",
+      "sha256": "2aa1b68619ddc2e388079ead57aa7b0e0ceb7cdc8aa0e69b2186836b1671d2de"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T174552Z.csv",
+      "commit": "eb37f7df1514b99aea15dc64f435b3b7dab1b834",
+      "sha256": "cf27ceb4c7a4be56e9347606f439f717f93507abd5e352b6cd7831af8c1c3a09"
+    }
+  ],
+  "objective": "Determine whether any archived individual NHL moneyline, puck-line or exact-total price forecast qualifies for a new A3 comparison. Verify the latest staged eligibility ledger and its concentration by Monday week.",
+  "population": "4,198 distinct scheduled physical games from 2022–23 through 2024–25. Three individual game markets yield 12,594 rows. The 272 retained quote observations produce 816 edition-market records with one game, capture UTC, response digest, event ID and market per key. The 218 primary selected games are kept as previously designated; alternate observations are sensitivity only. The 2024–25 test season has previously been inspected.",
+  "model_and_chronology": "These rows are original historical segment price tracks and separate structural tracks. They are not later Day-0/V15 outcomes. The historical fits used preceding-season cutoffs under the archived definitions. Require original eligible quotation and independent forecast issuance before start for the matched market, line and both prices. Keep Week 8 Structural as regular-season Week 8+ comparison lead in native research, Day-0 comparator and V15 game totals only.",
+  "methods": "Independently count one row per game and market from the published first-failing-stage ledger. Repeat separately with original selected and any observed edition flags, never combining different captures to pass checks. Reproduce all 24 aggregate season, market and cohort rows from the lower-level ledger. Convert slate dates to Monday calendar weeks for the last-stage candidates. Verify the latest Dec 29 official watch against the frozen 11-game schedule.",
+  "findings": {
+    "all_game_market_rows": 12594,
+    "games": 4198,
+    "by_market": [
+      {
+        "market": "ML",
+        "cohort": "selected",
+        "n": 4198,
+        "physical": 4198,
+        "first_failures": {
+          "no_quote": 3980,
+          "no_track": 173,
+          "prices": 2,
+          "inputs": 43
+        }
+      },
+      {
+        "market": "ML",
+        "cohort": "any",
+        "n": 4198,
+        "physical": 4198,
+        "first_failures": {
+          "no_quote": 3980,
+          "no_track": 173,
+          "prices": 2,
+          "inputs": 43
+        }
+      },
+      {
+        "market": "PL",
+        "cohort": "selected",
+        "n": 4198,
+        "physical": 4198,
+        "first_failures": {
+          "no_quote": 3980,
+          "no_track": 173,
+          "prices": 1,
+          "line": 1,
+          "inputs": 43
+        }
+      },
+      {
+        "market": "PL",
+        "cohort": "any",
+        "n": 4198,
+        "physical": 4198,
+        "first_failures": {
+          "no_quote": 3980,
+          "no_track": 173,
+          "prices": 1,
+          "line": 1,
+          "inputs": 43
+        }
+      },
+      {
+        "market": "OU",
+        "cohort": "selected",
+        "n": 4198,
+        "physical": 4198,
+        "first_failures": {
+          "no_quote": 3980,
+          "no_track": 158,
+          "prices": 10,
+          "inputs": 43,
+          "issuance": 4,
+          "line": 3
+        }
+      },
+      {
+        "market": "OU",
+        "cohort": "any",
+        "n": 4198,
+        "physical": 4198,
+        "first_failures": {
+          "no_quote": 3980,
+          "no_track": 158,
+          "prices": 5,
+          "inputs": 43,
+          "issuance": 12
+        }
+      }
+    ],
+    "summary_rows_verified": 24,
+    "retained_paired_editions": 816,
+    "distinct_game_market_capture_response_event_keys": 816,
+    "all_editions_issue_labels": [
+      "UNVERIFIED"
+    ],
+    "final_gate_any": {
+      "n": 12,
+      "distinct_games": 12,
+      "markets": [
+        "OU"
+      ],
+      "monday_blocks": [
+        "2024-10-07"
+      ],
+      "dates": [
+        "2024-10-08",
+        "2024-10-09",
+        "2024-10-10",
+        "2024-10-11"
+      ],
+      "within_original_selection": 4,
+      "game_ids": [
+        "2024020005",
+        "2024020006",
+        "2024020007",
+        "2024020008",
+        "2024020009",
+        "2024020010",
+        "2024020012",
+        "2024020016",
+        "2024020017",
+        "2024020018",
+        "2024020019",
+        "2024020020"
+      ]
+    },
+    "structural_and_tracks": [
+      {
+        "market": "ML",
+        "cohort": "selected",
+        "structural_missing_only_issuance": 175,
+        "original_price_tracks": 338,
+        "observed_price_tracks": 2
+      },
+      {
+        "market": "ML",
+        "cohort": "any",
+        "structural_missing_only_issuance": 175,
+        "original_price_tracks": 338,
+        "observed_price_tracks": 2
+      },
+      {
+        "market": "OU",
+        "cohort": "selected",
+        "structural_missing_only_issuance": 64,
+        "original_price_tracks": 360,
+        "observed_price_tracks": 24
+      },
+      {
+        "market": "OU",
+        "cohort": "any",
+        "structural_missing_only_issuance": 65,
+        "original_price_tracks": 360,
+        "observed_price_tracks": 24
+      },
+      {
+        "market": "PL",
+        "cohort": "selected",
+        "structural_missing_only_issuance": 104,
+        "original_price_tracks": 312,
+        "observed_price_tracks": 2
+      },
+      {
+        "market": "PL",
+        "cohort": "any",
+        "structural_missing_only_issuance": 106,
+        "original_price_tracks": 312,
+        "observed_price_tracks": 2
+      }
+    ],
+    "new_fully_eligible_games": 0,
+    "watch": {
+      "rows": 11,
+      "unique": 11,
+      "future": 11,
+      "changes": 0,
+      "utc": "2026-12-29T17:45:54.909493+00:00",
+      "first_utc": "2026-12-30T00:00:00Z"
+    }
+  },
+  "interpretation": "For primary snapshots, 11,940 of 12,594 game-market rows lack paired quotes; 129 fail the checked prior-input criterion; 504 lack original price forecasts; four differ on line; 13 differ on price; four totals fail only the final issuance gate. Across all retained editions 12 totals reach that gate, all in the Monday week beginning 2024-10-07 and none verified. There are no qualifying market comparisons or new independent observations from this audit. A missing issuance receipt does not establish that a forecast was never issued.",
+  "a3_status": {
+    "archival": "The exact Dec 15 and 16 Week 8 files and the Dec 21 original pregame feature member are still missing.",
+    "external": "Dec 26–28 publisher panel graded 25/25. Separate Dec 21 close includes 2026020588 and 2026020589. Dec 29 11 frozen publisher matches await verified actual starts and eligible finals; original first edition stays frozen.",
+    "native": "Day-0/V15 inputs as of 13:13:14 UTC. Latest official watch 11:45:54 CT has all 11 Dec 29 games FUT and unchanged. Six at 6.5 today; combined frozen candidates 16, ten at exact 6.5. First scheduled start 18:00 CT. Jan 17 ordered and Feb 14 exact-6.5 endpoints remain sealed."
+  },
+  "other_plan": {
+    "a4": "Original approval, exposure, market timing and independent validation remain absent.",
+    "a5": "Dated original v0.1 rules and dispatch and independently matched forecast-issuance evidence remain absent."
+  },
+  "validation": "Rechecked 12,594 physical game-market rows, 24 summary rows, all 816 edition identities, all 12 last-gate unique physical game IDs and their single week. Prior #99 record read back byte-identically and both prior CI checks passed. No outcome scoring.",
+  "unavailable": "No new calibration, model error, market edge, return or cash metrics. No evidence of authorization changes, forecasts altered or data synchronization.",
+  "overnight": {
+    "current_night_verified_receipts": 9,
+    "prior_06_ct": "Missed receipt",
+    "next_scheduled_run_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Check official actual Dec 29 puck drops after the 18:00 CT first scheduled start. Score the separate frozen publisher panel only after official eligible finals. Preserve both native endpoint seals and wait for exact original archival evidence."
+}

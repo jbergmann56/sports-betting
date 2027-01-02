@@ -1,0 +1,1798 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|23-CT",
+  "scheduled_ct": "2026-12-28T23:00:00-06:00",
+  "scope": "Individual NHL games A3–A5. Continue Dec 28 opening. New secondary fixed-event checks under A3.12. No change to sealed windows.",
+  "heads": {
+    "80": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "updated_at": "2026-12-29T05:01:12Z"
+    },
+    "94": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "e442d9cf36d3cc426bd085b2f262160d2547567a",
+      "updated_at": "2026-12-29T05:02:30Z"
+    },
+    "99": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "updated_at": "2026-12-29T05:00:10Z"
+    }
+  },
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_after_anchor_before_run": 40,
+  "previous": {
+    "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2257ct.json",
+    "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+    "blob": "9e9108d8b1f7458475adbbddb00a21207a693c1c",
+    "sha256": "7bb108abc4945b0aba674ebb6fff4518cef16baacb43358c8653a97591d6e64a"
+  },
+  "sources": {
+    "nlatest": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-22ct.json",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "9cdca20dbe07521304f97a1f8c63e1080fe9c65e",
+      "sha256": "33562dca5fbf1842b4444f102c62a7f8d47e67fa610fd81de51fdde84b04439a"
+    },
+    "nsupp": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-a3-work-2257ct.json",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "9e9108d8b1f7458475adbbddb00a21207a693c1c",
+      "sha256": "7bb108abc4945b0aba674ebb6fff4518cef16baacb43358c8653a97591d6e64a"
+    },
+    "nrules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "nshared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "nnight": {
+      "path": "docs/research/plans/2026-12-28-nhl-plan-a-individual-night.md",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "b022ca787acbb48536935f6878adc7dae7b3a0d3",
+      "sha256": "132994a376eee07e3d797f359897f94e339842aa663756c30b1027761eecac75"
+    },
+    "npolicy": {
+      "path": "docs/engineering-policy.md",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "nnews": {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "933832f4bd6aedb58e67bc591f6f76f7d44863c1",
+      "sha256": "a1c738793a2b357e3e9b9306a79705ba6cd1209ab2160e7600c1d23570c8b467"
+    },
+    "nwatch": {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "5f116489034c7bd664442f7dbee9cfd02cb42859",
+      "sha256": "b1a44fe635c2554b704892305eaec3e71d477f5045e036bdc0ed82684e807862"
+    },
+    "nprice": {
+      "path": "docs/research/decisions/2026-12-29-nhl-price-totals-replay.md",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "30c26d6e14360aedf2605b62ddede7cb646b6a34",
+      "sha256": "64357810208c6749bbb30637402f6becb4f256044b26aba43e9d14f912692b76"
+    },
+    "nprices": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/price_totals_timing.csv",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "aba92d184a9af152d08a401db29457a6f24573ec",
+      "sha256": "36efba226fa848540b7a7e0362c7dce6c9ea1af0d904833d11b42de801efc7b3"
+    },
+    "nstruct": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/structural_totals_timing.csv",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "82c00f77a2995bf499390ee64c81da9a0b1fbb3e",
+      "sha256": "7b119e42e2cedfc742bcf4f1fdb3512749af8e7edcafc9385d55d3a9d73b7b17"
+    },
+    "ntrack": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/all_available_price_tracks.csv",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "39f83bebc730af0e534d928960f0ab56cbf0e645",
+      "sha256": "e045051d54964df5bf9250e8ca3f5cc877829ff78602274f1911b1d89b840612"
+    },
+    "nregistry": {
+      "path": "docs/research/decisions/2026-12-29-nhl-october-registry-delivery.md",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "10d1cd9f4c5f1a37a054b9ccf8b214c3e001128f",
+      "sha256": "ae3f206867f956c0728c5e97f283d40289b9385bd87e5fbd83eb8a2cadf995f0"
+    },
+    "nleads": {
+      "path": "docs/research/decisions/2026-12-29-nhl-four-workbook-delivery-leads.md",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "bd2a7c4d2e86127673f73b1ea674e41ea2a74350",
+      "sha256": "c33e482af4c2782928e343a3fdf8010b6a6c7d58db0fae738fddd1342876f783"
+    },
+    "nkelly": {
+      "path": "docs/research/decisions/2026-12-21-nhl-shadow-recovery.md",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "db2b156235a359fb20f1047781185b10c2a7c5ef",
+      "sha256": "1804bb88131ffde1f0f717efab9e4dd963744f7a2dc83e1bf532ac9b182a73e7"
+    },
+    "nreg": {
+      "path": "docs/research/decisions/2026-12-26-nhl-live-catalog-registry-search.md",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "40aa9c2a8328e48f3290449365082314aacb733e",
+      "sha256": "f44a4678ce67d2d44768f7854995c2456a2d85447f87f64ed00764ef995c943b"
+    },
+    "nids": {
+      "path": "docs/research/results/2026-12-22-nhl-plan-a-individual-06ct.json",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "fbf32e4f134ead795d599af480beda893a061b53",
+      "sha256": "d872ec41c383a1b04808b5ee035e6f599d4769062fa6d681d821d19823fec59a"
+    },
+    "nledger": {
+      "path": "docs/research/results/2026-12-28-nhl-plan-a-individual-04ct.json",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "1d44ad43db5e85986d7794328d7602e2d8667f87",
+      "sha256": "e8a55432d2aa8d959460c0e002de3b90411510ff6989f3cf346c390370a4875d"
+    },
+    "np28": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec28_pregame_ml.csv",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "30daa5f3a46fedd5d9462fc76bd353aba114fccc",
+      "sha256": "ad146cf60726ca78779a0582c2f763d649c07a7786ab84013bf0fa2cbd8ac1e8"
+    },
+    "nm28": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/momentum_dec28_pregame_ml.csv",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "3dc8b725595ccd672de89576778eb0bae7955ee9",
+      "sha256": "7d27ec975981f4e5040c9bef26b3e82c6a9a3a7c68c970893f27c10341d536e8"
+    },
+    "n29fresh": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T045420Z.csv",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "84568e0cf4aea038aa7c2a829a5dfeaafced323e",
+      "sha256": "8aff5e544105cb2a77183720dd1b990b5fe2b3c1296333fc1e889c6f19930cb1"
+    },
+    "p29fresh": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/puckcast_dec29_pregame_ml.csv",
+      "commit": "444520d91fd332358e0afae5222b7bd3fe47d1e2",
+      "blob": "7b8d6bbad9fbe9f41ba366284ec78e7cac51e966",
+      "sha256": "ba85aabb9246210764ef5865cc26c9329ac184e3a29d045d6adc05ae7cbdb2f8"
+    },
+    "road": {
+      "path": "ROADMAP.md",
+      "commit": "739a79321d867a140c1a8521a384156c8b27f5e4",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48",
+      "basis": "Identical Git blob to prior verified hash"
+    },
+    "script": {
+      "commit": "77963ab25150f994dc5d1221d1ef17a4d3fe9832",
+      "path": "scripts/research/nhl-plan-a-individual-a3-thresholds-20261228.py",
+      "sha256": "ee0080fffdaa4510dfa0ab5a00883ac60922bbc3fb7dab11039126066d48b78d",
+      "blob": "359c29283613b096596788a07ec2ed8061305b88",
+      "verified": true
+    },
+    "endnews": {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "a71566b624fa54710b5b81d90f1e885557903673",
+      "sha256": "fa1c920287d81332154fb3755e31fdb47d8b0c7037d7a2a2523e33f9bb53bdf3",
+      "blob": "dbdd52af5e44fac230f0a8d3a9f7eb1168c15ccf"
+    },
+    "mlpl": {
+      "path": "docs/research/decisions/2026-12-29-nhl-ml-pl-editions-replay.md",
+      "commit": "a71566b624fa54710b5b81d90f1e885557903673",
+      "sha256": "0a6ae63bd6e7f64d4b32218948ab5879125cf8163a0ee3d938b7cf889b9917f1",
+      "blob": "160c3f493c9afa1de69e0abe36e49d5ca851230b"
+    },
+    "mlplcsv": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/ml_pl_editions_replay.csv",
+      "commit": "a71566b624fa54710b5b81d90f1e885557903673",
+      "blob": "ead20c0012e53648ae6b91daba27f65f5b044057",
+      "sha256": "d76553cdaa3530bd4af45cf07118e7e43a403fbf9a8c357ff34c065bde241801"
+    }
+  },
+  "review": {
+    "pr80": {
+      "base": "182be042bb6214dadbcb2aa93610855778a125d0",
+      "ahead": 19,
+      "changed_paths": 54
+    },
+    "pr94": "Status only. One commit since the previous review. No sample or work credit.",
+    "pr99": "Both opening and supplementary 22 CT records read back. Each game counted once. See nids for 2026020588 and 2026020589, resolved. Previous night 06 CT missing.",
+    "reporting": "Existing engineering policy already covers the requested all-sports reporting standard.",
+    "followup80": {
+      "state": "open",
+      "draft": true,
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "a71566b624fa54710b5b81d90f1e885557903673",
+      "updated_at": "2026-12-29T05:07:56Z"
+    }
+  },
+  "A3_11": {
+    "hypothesis": "Does MomentumNHL lower equal-game Brier and natural log loss relative to PuckCast and fixed 50%? Dec 28 regular season ML, no handicap, home win including OT/SO. One outcome per game. #99 early comparison primary, later #80 paired displays sensitivity only.",
+    "snapshots": {
+      "order": [
+        "PuckCast early",
+        "MomentumNHL early",
+        "PuckCast later",
+        "MomentumNHL later",
+        "neutral"
+      ],
+      "utc": [
+        "2026-12-28T04:59:01Z",
+        "2026-12-28T09:56:31Z",
+        "2026-12-28T17:23:59.579113Z",
+        "2026-12-28T17:53:40.966813Z"
+      ],
+      "early": {
+        "momentum_url": "https://www.renenunez.dev/nhl/games",
+        "observed_from_utc": "2026-12-28 09:56:30 UTC",
+        "observed_by_utc": "2026-12-28 09:56:31 UTC",
+        "source_label": "Dec 28, 2026 page. Updated Dec 27, 12:00 PM EST. Decisions for today had not been published.",
+        "source_kind": "Rendered game card probabilities. Both sides visible at 0.1 percentage point precision. Source label may reflect a prior model run. The verified observation time controls the chronology. Exact publisher build, original issuance, internal feature cutoffs and quote cutoffs unavailable.",
+        "puckcast_url": "https://puckcast.ai/predictions/2026-12-28",
+        "puckcast_prior_sha256": "48fc695e89c2000137cdb8182e86fdaf686821f554eb2a9ae0c530169c800a3a",
+        "schedule_official_url": "https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-december-28",
+        "first_scheduled_start_utc": "2026-12-28T19:00:00Z"
+      },
+      "early_hash": "fc36d66a9aea8f84f883990151e0ac3f22d8bdabad4bb0c545cefacd2a091413",
+      "late": [
+        "https://puckcast.ai/predictions",
+        "https://www.renenunez.dev/nhl/games"
+      ],
+      "late_source_digests_as_documented_in_w28": [
+        "cca93a89325ae9d91fa5e5e4d26db54824d6f63b835d9ca0e16f7cf52fd23bd9",
+        "bf867269356bcfed545939fd71b84cdc8a5189600f26834cb95cfc7567fa8262"
+      ],
+      "limits": "Observed displays only. Version by publisher, exact source digest, market, game, line and timestamp. Internal builds, independent issuance, feature and price cutoffs unknown. Do not merge editions or infer the reasons for updates."
+    },
+    "rows": [
+      {
+        "id": "2026020619",
+        "away": "VGK",
+        "home": "MIN",
+        "when": "2026-12-28T19:00:00Z",
+        "actual": "2026-12-28T19:08:00.000Z",
+        "tz": "CST",
+        "venue_offset": "-06:00",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020619.HTM",
+        "sha256": "844f9685a1254dd105292d619238511b7991ca29f67fb39f6daf3af726e00257",
+        "at": "2026-12-29T04:03:31.629661+00:00",
+        "final": [
+          3,
+          4
+        ],
+        "y": 1,
+        "p": [
+          0.592,
+          0.553,
+          0.5915,
+          0.57,
+          0.5
+        ]
+      },
+      {
+        "id": "2026020620",
+        "away": "DET",
+        "home": "BUF",
+        "when": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:08:00.000Z",
+        "tz": "EST",
+        "venue_offset": "-05:00",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020620.HTM",
+        "sha256": "dd9b4aa5e186c6ae200c85726be6fe56eb77c4ab5a0567165f86fa588bb42331",
+        "at": "2026-12-29T04:03:31.584135+00:00",
+        "final": [
+          6,
+          2
+        ],
+        "y": 0,
+        "p": [
+          0.609,
+          0.595,
+          0.6085,
+          0.559,
+          0.5
+        ]
+      },
+      {
+        "id": "2026020621",
+        "away": "NSH",
+        "home": "FLA",
+        "when": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:08:00.000Z",
+        "tz": "EST",
+        "venue_offset": "-05:00",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020621.HTM",
+        "sha256": "1f231a861e73deed0c55b82f6d88571f6849c84cf15beb8e0640a339f468a4b9",
+        "at": "2026-12-29T04:03:31.737692+00:00",
+        "final": [
+          2,
+          3
+        ],
+        "y": 1,
+        "p": [
+          0.587,
+          0.536,
+          0.587,
+          0.606,
+          0.5
+        ]
+      },
+      {
+        "id": "2026020622",
+        "away": "EDM",
+        "home": "WSH",
+        "when": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:08:00.000Z",
+        "tz": "EST",
+        "venue_offset": "-05:00",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020622.HTM",
+        "sha256": "774bf98c8cd7d6d84cbe3d5b500c3fcb1c0128adf4b7dedd22793e03bca4af01",
+        "at": "2026-12-29T04:03:31.489910+00:00",
+        "final": [
+          2,
+          4
+        ],
+        "y": 1,
+        "p": [
+          0.557,
+          0.544,
+          0.5573,
+          0.638,
+          0.5
+        ]
+      },
+      {
+        "id": "2026020623",
+        "away": "TBL",
+        "home": "CAR",
+        "when": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:08:00.000Z",
+        "tz": "EST",
+        "venue_offset": "-05:00",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020623.HTM",
+        "sha256": "c40e0f1f937d7bc732495c2e106e46da4a393c19ed7cedecf9634acb527ae271",
+        "at": "2026-12-29T04:03:31.570649+00:00",
+        "final": [
+          2,
+          6
+        ],
+        "y": 1,
+        "p": [
+          0.716,
+          0.706,
+          0.7164,
+          0.662,
+          0.5
+        ]
+      },
+      {
+        "id": "2026020624",
+        "away": "SJS",
+        "home": "WPG",
+        "when": "2026-12-29T00:00:00Z",
+        "actual": "2026-12-29T00:12:00.000Z",
+        "tz": "MBT",
+        "venue_offset": "-05:00",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020624.HTM",
+        "sha256": "0c7aecb7240e04c623acff3826f24ebd94b26869fb94a9baa552e9c54f75b3e5",
+        "at": "2026-12-29T04:03:31.644475+00:00",
+        "final": [
+          5,
+          0
+        ],
+        "y": 0,
+        "p": [
+          0.609,
+          0.591,
+          0.609,
+          0.566,
+          0.5
+        ]
+      },
+      {
+        "id": "2026020625",
+        "away": "LAK",
+        "home": "VAN",
+        "when": "2026-12-29T02:30:00Z",
+        "actual": "2026-12-29T02:44:00.000Z",
+        "tz": "PCT",
+        "venue_offset": "-07:00",
+        "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM",
+        "sha256": "9b38f0600f5328ef1482eaeb29ede0f6570ed5e7531122132409c9755cba3262",
+        "at": "2026-12-29T04:03:31.596315+00:00",
+        "final": null,
+        "y": null,
+        "p": [
+          0.336,
+          0.366,
+          0.3358,
+          0.325,
+          0.5
+        ]
+      }
+    ],
+    "coverage": {
+      "paired": 7,
+      "actual_starts": 7,
+      "graded": 6,
+      "home_wins": 4,
+      "pending": [
+        "2026020625"
+      ],
+      "additional_games_from_other_editions": 0
+    },
+    "observed": [
+      [
+        0.22594999999999998,
+        0.6423899487203432,
+        4
+      ],
+      [
+        0.2354638333333333,
+        0.6618121339668599,
+        4
+      ],
+      [
+        0.22583445833333335,
+        0.6421349550780021,
+        4
+      ],
+      [
+        0.20304350000000002,
+        0.596387013027644,
+        4
+      ],
+      [
+        0.25,
+        0.6931471805599453,
+        null
+      ]
+    ],
+    "columns": "Brier, natural log loss, correct favorites per edition in snapshots.order. Each ID counts once, early primary, later paired sensitivity only.",
+    "sensitivity_M_minus_P_early": {
+      "difference": 0.009513833333333313,
+      "omit_range": [
+        0.0024711999999999902,
+        0.01573659999999998
+      ],
+      "games_M_lower": 2
+    },
+    "running_primary_dec26_28": {
+      "at_open_and_current": [
+        [
+          0.25414204541666674,
+          0.700757992397178
+        ],
+        [
+          0.2551238333333334,
+          0.7023870648321623
+        ]
+      ],
+      "unique": 24
+    },
+    "running_order": "PuckCast then MomentumNHL. Brier then log loss. Exact early editions by date, different horizons. Same 24 games as opening.",
+    "validation": "Rejoined all 7 early and 7 later home-win ML rows, no handicap, using NHL ID, teams, UTC start, edition timestamp, hashes and probability. Observations precede scheduled and official actual start. First six official finals unchanged. No unfinished outcome imputed. No native or other PR additions.",
+    "dec29": "11/11 PuckCast matched schedule IDs, teams, UTC starts and probability sums within 1e-7. No matched MomentumNHL edition as of check. First scheduled starts 18 CT December 29.",
+    "checks_utc": [
+      [
+        {
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM",
+          "sha256": "10b713ac27536e3e275e09ceb04bb2d0a72526ca4bfd09d171b926dc0cc56b8b",
+          "at": "2026-12-29T05:05:34.307099+00:00",
+          "summary": "3 LOS ANGELES KINGS Game 37 Away Game 20 Game Summary Monday, December 28, 2026 Rogers Arena Start 7:44 PCT Game 0625 Period 3 (05:00 Remaining) HOME 2 VANCOUVER CANUCKS Game 41 Home Game 19"
+        },
+        {
+          "url": "https://api-web.nhle.com/v1/score/2026-12-28",
+          "sha256": "524e32719158549998c0a030a25a380150d0cba7ccc7aeb55ad2f33bc2101523",
+          "at": "2026-12-29T05:05:37.002405+00:00",
+          "id": 2026020625,
+          "gameState": "CRIT",
+          "startTimeUTC": "2026-12-29T02:30:00Z",
+          "clock": {
+            "timeRemaining": "05:00",
+            "secondsRemaining": 300,
+            "running": false,
+            "inIntermission": false
+          },
+          "game": [
+            [
+              "LAK",
+              3
+            ],
+            [
+              "VAN",
+              2
+            ]
+          ]
+        },
+        {
+          "url": "https://www.renenunez.dev/nhl/games",
+          "sha256": "31c8ba349abfc6df3c65699de5ef65a46a1fdcfaa83a7b004ef70e9fc77edbe6",
+          "at": "2026-12-29T05:05:41.435308+00:00",
+          "dates": [
+            "Dec 28, 2026"
+          ]
+        }
+      ],
+      [
+        {
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM",
+          "sha256": "8f6371256da9102f7ac82c9e1f61786095e552693880069efa6d3c7714d9b767",
+          "at": "2026-12-29T05:07:46.562543+00:00",
+          "summary": "3 LOS ANGELES KINGS Game 37 Away Game 20 Game Summary Monday, December 28, 2026 Rogers Arena Start 7:44 PCT Game 0625 Period 3 (03:44 Remaining) HOME 2 VANCOUVER CANUCKS Game 41 Home Game 19"
+        },
+        {
+          "url": "https://api-web.nhle.com/v1/score/2026-12-28?check=20261229T050746Z",
+          "sha256": "fe11f56653944d7223c44fad84fcfbd86ff7b74c42cd4e071496077a221e9759",
+          "at": "2026-12-29T05:07:49.560812+00:00",
+          "id": 2026020625,
+          "gameState": "CRIT",
+          "startTimeUTC": "2026-12-29T02:30:00Z",
+          "clock": {
+            "timeRemaining": "03:08",
+            "secondsRemaining": 188,
+            "running": true,
+            "inIntermission": false
+          },
+          "game": [
+            [
+              "LAK",
+              3
+            ],
+            [
+              "VAN",
+              2
+            ]
+          ]
+        },
+        {
+          "url": "https://www.renenunez.dev/nhl/games",
+          "sha256": "dd293353f45eb956ab1b37e2c85396ea0ffbe6f4a80c985fd41c4b497228f27f",
+          "at": "2026-12-29T05:07:53.935286+00:00",
+          "dates": [
+            "Dec 28, 2026"
+          ]
+        }
+      ],
+      [
+        {
+          "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020625.HTM",
+          "sha256": "821a9ddf2307f181f0077ff095304017326a6e50d26d312366a3d601377e9f11",
+          "at": "2026-12-29T05:09:40.613629+00:00",
+          "summary": "3 LOS ANGELES KINGS Game 37 Away Game 20 Game Summary Monday, December 28, 2026 Rogers Arena Start 7:44 PCT Game 0625 Period 3 (02:18 Remaining) HOME 2 VANCOUVER CANUCKS Game 41 Home Game 19"
+        },
+        {
+          "url": "https://api-web.nhle.com/v1/score/2026-12-28?check=20261229T050940Z",
+          "sha256": "4c87175a19cf7d40d00027597b3ac73bbdbbf95d28b590f7bd3ca549975433bb",
+          "at": "2026-12-29T05:09:43.625767+00:00",
+          "id": 2026020625,
+          "gameState": "CRIT",
+          "startTimeUTC": "2026-12-29T02:30:00Z",
+          "clock": {
+            "timeRemaining": "02:06",
+            "secondsRemaining": 126,
+            "running": true,
+            "inIntermission": false
+          },
+          "game": [
+            [
+              "LAK",
+              3
+            ],
+            [
+              "VAN",
+              2
+            ]
+          ]
+        }
+      ]
+    ],
+    "reason": "Both NHL sources show a continuing game. Clocks differ across response timestamps. No grade while CRIT."
+  },
+  "A3_12": {
+    "status": "Active. No new qualifying native pair verified.",
+    "enrollment": "5 of 41 on Dec 21–28. All 5 on Dec 21, 4 at 6.5. No native holdout scores reviewed. 0/11 Dec 29 at latest pinned check.",
+    "releases": {
+      "W": "Week 8 Structural, frozen V11 Legacy SegmentChampion (research)",
+      "D": "NHL-OU-DAY0-V1-2026-10-25",
+      "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    "cutoffs": "Week 8 exclusive league-date feature cutoff. Original feature availability, quote timestamps and independent issuance for archived tests unverified.",
+    "holdout": "January 17 ordered totals and February 14 exact 6.5 endpoints sealed.",
+    "evidence_check": "#80 watch ledger states checked by scheduled ID and time. No new exact-line original pregame pair. Separate push and nonpush conditional direction by exact total. V15 totals only. No holdout scores.",
+    "side_releases": [
+      "NHL-ML-DAY0-V1-2026-10-25",
+      "NHL-PL-DAY0-V1-2026-10-25"
+    ],
+    "supplement": "The 22 CT work supplement pins the 160 club schedule hashes, 6,560-game input digest, ML season comparison, 35-game common totals comparison and enrollment. No addition of overlapping populations.",
+    "study": {
+      "id": "A3-thresholds-20261228-v1",
+      "design": "A3 secondary retrospective sensitivity. Same 2,937 games and fixed logistic candidates. Home wins by at least two, exactly six combined goals, over conditional on a decision at 6, and over 6.5. Use the margin design for PL. For totals center the goal level and estimate additive team contributions from both teams, shrink toward last season, +5 league-neutral or apply decay like ML. Form a coherent three-bin total from push and direction. Report season-wise scores and simultaneous paired week ranges for all 20 Brier contrasts versus prior5. No claims about quotes, any actual release or prospective season.",
+      "population": "Official regular-season finals on both clubs' schedules. 2021–22 prior seed. 2022–23 first calibration season. Fixed day 50+ by elapsed calendar time, proxy only. Folds 2023-11-28 to 2024-04-18, 2024-11-22 to 2025-04-17, 2025-11-25 to 2026-04-16. Exclude first seven weeks from fit targets and evaluation, keep as history. Preserve original labels. History already seen. No claim of untouched data, real-time feature posting or actual offered lines. Day-50+ games are 2937 of 3936 regular season games in the three evaluation years. All 2937 yielded predictions. 340 exact sixes excluded only from the direction conditional on a decision at 6.",
+      "methods": "Full-game final incl OT/SO. Signed regular-season margin OLS for home by two, centered additive team goal effects for totals. ARI maps to UTA. Prior season only, current only, penalty 5 toward last season (reference), 42-day game decay with same prior, 180-day calibration decay, penalty 5 toward league average. Strict earlier league dates for team inputs. Expanding annual logistic fits from earlier seasons only. Compute P(Over 6.5)=(1-P(exact 6))*P(Over 6 given decision). No price used. Independent research sensitivity, no frozen-model refit.",
+      "uncertainty": "0 = pooled. Calibration is forecast minus observed rate. Brier and natural log loss, lower better. 10,000 paired bootstrap samples of 60 nonempty season weeks stratified by season. Fixed predictions. Seed 20261228. Max absolute standardized deviations for 20 contrasts vs prior5. Descriptive, subject to temporal dependence, analyst choices and only three seasons.",
+      "tests": "Full schedule hash matched. Rank, training-year order, probabilities, vector sums, logistic convergence and unique IDs passed. Reversing rows reproduced forecast hash. Duplicate game rejected. Added 12 away goals in a disposable feature test for 2025020561 on 2025-12-20. Changed features for 0 same or earlier games and 751 later games.",
+      "results": {
+        "input_sha256": "8e321722bca77bbdc0ca76c011843391b50f4be508de051e0ed834b023eb507b",
+        "forecasts_sha256": "352394f21fec4fa89da0029b8e11463864bdb01a820b287580078eef4536e9a4",
+        "order": [
+          "prior",
+          "current",
+          "prior5",
+          "prior5_decay42",
+          "prior5_cal180",
+          "zero5"
+        ],
+        "results": {
+          "0": {
+            "home_by_2": {
+              "n": 2937,
+              "positives": 990,
+              "brier": [
+                0.21930120981139847,
+                0.21799829406345136,
+                0.21740181884063506,
+                0.2171769723434783,
+                0.21756519552256798,
+                0.217827030434201
+              ],
+              "log_loss": [
+                0.6293985766222937,
+                0.6266255251491287,
+                0.6251477079032187,
+                0.6245174175959752,
+                0.6254861834442064,
+                0.6262305454318613
+              ],
+              "calibration": [
+                -0.012578125294331256,
+                -0.012687439231390669,
+                -0.012776798128921114,
+                -0.01236578173768162,
+                -0.00009878999050942308,
+                -0.012655565520940108
+              ]
+            },
+            "push6": {
+              "n": 2937,
+              "positives": 340,
+              "brier": [
+                0.10249915405190449,
+                0.10245068990711252,
+                0.10245617791327534,
+                0.10252357332975519,
+                0.1024831100607584,
+                0.10244258354408893
+              ],
+              "log_loss": [
+                0.35911657894078775,
+                0.358847342189758,
+                0.3588792202369241,
+                0.35926832787625973,
+                0.3589806721838435,
+                0.3588033459612403
+              ],
+              "calibration": [
+                0.0001869234347313381,
+                0.00025410103572338325,
+                0.0002475084118747725,
+                0.0002199981422813064,
+                0.0000040994128052040365,
+                0.0002546319192903615
+              ]
+            },
+            "over6_decided": {
+              "n": 2597,
+              "positives": 1305,
+              "brier": [
+                0.25233394370705414,
+                0.2501776177595512,
+                0.250306317314972,
+                0.25006674682979385,
+                0.2503820517679982,
+                0.2502460107368582
+              ],
+              "log_loss": [
+                0.6979317343091562,
+                0.6936242163051369,
+                0.6938992151102411,
+                0.6934616817872132,
+                0.6940358655274267,
+                0.6937588220356412
+              ],
+              "calibration": [
+                0.027246399281087588,
+                0.02813207891129794,
+                0.028144958592061883,
+                0.02833558499517495,
+                0.015548989351232194,
+                0.028106588681397485
+              ]
+            },
+            "over6.5": {
+              "n": 2937,
+              "positives": 1305,
+              "brier": [
+                0.24851818408405074,
+                0.2468271176154248,
+                0.24692131508878368,
+                0.24668038671049186,
+                0.24706996904371195,
+                0.24688553340330538
+              ],
+              "log_loss": [
+                0.6901809362577883,
+                0.6867935715743131,
+                0.6869832275995765,
+                0.6865108701038287,
+                0.6872936056659563,
+                0.6869123806796431
+              ],
+              "calibration": [
+                0.023875094528486435,
+                0.0244201206401346,
+                0.024407665297450493,
+                0.024429231651546757,
+                0.01373315398256301,
+                0.024426585807626373
+              ]
+            }
+          },
+          "2023": {
+            "home_by_2": {
+              "n": 986,
+              "positives": 341,
+              "brier": [
+                0.2161615869338019,
+                0.21922873719892053,
+                0.21798688623345988,
+                0.21775250619991054,
+                0.21779690207616356,
+                0.2190576237164124
+              ],
+              "log_loss": [
+                0.6216247628402671,
+                0.6281892952468046,
+                0.6252689762944791,
+                0.6250532871365413,
+                0.6248079681086136,
+                0.6278623829471843
+              ],
+              "calibration": [
+                -0.03307639427799975,
+                -0.03306105407897891,
+                -0.03270994602415161,
+                -0.030892681005931445,
+                -0.028464335413776846,
+                -0.03291344197313454
+              ]
+            },
+            "push6": {
+              "n": 986,
+              "positives": 125,
+              "brier": [
+                0.11111819162575948,
+                0.11100995936276886,
+                0.11101780206153422,
+                0.1111903956975499,
+                0.11099280496696659,
+                0.11099236651035344
+              ],
+              "log_loss": [
+                0.3823741706386924,
+                0.38175575254473804,
+                0.38181113986180903,
+                0.38283766583516843,
+                0.3816405297785214,
+                0.3816563774449304
+              ],
+              "calibration": [
+                -0.014372225652795525,
+                -0.014218439940251315,
+                -0.014239685610796861,
+                -0.014319958759047081,
+                -0.015935883576213544,
+                -0.014213007042364357
+              ]
+            },
+            "over6_decided": {
+              "n": 861,
+              "positives": 439,
+              "brier": [
+                0.25523769336003627,
+                0.24917452547988156,
+                0.24964220683328295,
+                0.2500493499756407,
+                0.24987489056617693,
+                0.24919570012781808
+              ],
+              "log_loss": [
+                0.7039671467744005,
+                0.6917177858787004,
+                0.6927104992184572,
+                0.6936311071843102,
+                0.693197421079107,
+                0.6917472712000143
+              ],
+              "calibration": [
+                0.039182561495123565,
+                0.040823705546586264,
+                0.040772710962286685,
+                0.04139180631973037,
+                0.04367929615357285,
+                0.040839490273301096
+              ]
+            },
+            "over6.5": {
+              "n": 986,
+              "positives": 439,
+              "brier": [
+                0.25071557045116794,
+                0.24659769236818324,
+                0.24695734724007093,
+                0.2470376078288528,
+                0.24738060577280674,
+                0.24662607667398195
+              ],
+              "log_loss": [
+                0.6945819768262379,
+                0.6863361676073046,
+                0.6870587626348487,
+                0.6872576918147798,
+                0.6879266963938365,
+                0.6863886139374493
+              ],
+              "calibration": [
+                0.0414311786228087,
+                0.042590131969716546,
+                0.042510922551413026,
+                0.04264725395936267,
+                0.0463367592238335,
+                0.04265257911281727
+              ]
+            }
+          },
+          "2024": {
+            "home_by_2": {
+              "n": 998,
+              "positives": 354,
+              "brier": [
+                0.22773960940549268,
+                0.22575796740701104,
+                0.225501341413123,
+                0.22596332224038035,
+                0.22476420147793508,
+                0.22557349838420154
+              ],
+              "log_loss": [
+                0.6477815488409545,
+                0.6441371106527214,
+                0.6433465362290612,
+                0.643941117400243,
+                0.641375061360573,
+                0.6436432347345373
+              ],
+              "calibration": [
+                -0.03002363147798468,
+                -0.02966445965022987,
+                -0.030042593253356252,
+                -0.03139112605449278,
+                -0.014857050174358457,
+                -0.029655217311214618
+              ]
+            },
+            "push6": {
+              "n": 998,
+              "positives": 108,
+              "brier": [
+                0.09677196650328357,
+                0.09663739222682599,
+                0.09664413167636222,
+                0.09667233373736833,
+                0.09678643072249167,
+                0.09663638677553688
+              ],
+              "log_loss": [
+                0.3440711371877696,
+                0.34341326960291807,
+                0.3434442396846381,
+                0.3435770018112077,
+                0.3440943832015229,
+                0.3434086401357655
+              ],
+              "calibration": [
+                0.01138884405350288,
+                0.011421202785332821,
+                0.01142171638683897,
+                0.011416914266363841,
+                0.016930078754799092,
+                0.01142031857510806
+              ]
+            },
+            "over6_decided": {
+              "n": 890,
+              "positives": 419,
+              "brier": [
+                0.25249610649499654,
+                0.2536498580142673,
+                0.253635563584245,
+                0.2523563034762563,
+                0.2517755589005551,
+                0.2537718334480279
+              ],
+              "log_loss": [
+                0.6981474903830772,
+                0.7006189030098058,
+                0.7005910421656307,
+                0.698035016825019,
+                0.6967729318543453,
+                0.7008699204648408
+              ],
+              "calibration": [
+                0.05926577989446566,
+                0.05941544021294778,
+                0.059577894059789076,
+                0.059706252400735224,
+                0.045815984145753705,
+                0.0594057669255294
+              ]
+            },
+            "over6.5": {
+              "n": 998,
+              "positives": 419,
+              "brier": [
+                0.24561969752953916,
+                0.24640819029800046,
+                0.24628802376034234,
+                0.24516895309965356,
+                0.2449378620289892,
+                0.24648487291494672
+              ],
+              "log_loss": [
+                0.6843732700800992,
+                0.6859782245942193,
+                0.6857320500381887,
+                0.6834612148727108,
+                0.6830218659442528,
+                0.6861305785479489
+              ],
+              "calibration": [
+                0.04666001736873333,
+                0.04684533219648335,
+                0.04686410294443576,
+                0.046750828527209236,
+                0.032163936884606566,
+                0.04682449904016436
+              ]
+            }
+          },
+          "2025": {
+            "home_by_2": {
+              "n": 953,
+              "positives": 295,
+              "brier": [
+                0.2137126949765651,
+                0.2085991640231108,
+                0.20831451561223296,
+                0.20738027393891328,
+                0.20978652752120258,
+                0.20844157399101285
+              ],
+              "log_loss": [
+                0.6181905746441774,
+                0.606669135171275,
+                0.6059640758959025,
+                0.6036221187799622,
+                0.6095487439482516,
+                0.606307297043427
+              ],
+              "calibration": [
+                0.0268992182410132,
+                0.02617032636957845,
+                0.025927658700967207,
+                0.026726365488626735,
+                0.04470411814256842,
+                0.026106153963380795
+              ]
+            },
+            "push6": {
+              "n": 953,
+              "positives": 107,
+              "brier": [
+                0.09957928220059599,
+                0.09968283198649278,
+                0.09968457322728974,
+                0.09968417171229044,
+                0.0996444183525406,
+                0.09967710439432806
+              ],
+              "log_loss": [
+                0.3508095122622789,
+                0.3513085298410197,
+                0.3513170353901712,
+                0.35131510246748743,
+                0.351125369787204,
+                0.35128060448264936
+              ],
+              "calibration": [
+                0.0035193517902061245,
+                0.003533385249994971,
+                0.0035345112947079015,
+                0.003537810537743439,
+                -0.0012291683271081386,
+                0.0035303262883202556
+              ]
+            },
+            "over6_decided": {
+              "n": 846,
+              "positives": 447,
+              "brier": [
+                0.2492081123447781,
+                0.24754566578094098,
+                0.24747980424769145,
+                0.24767581689607485,
+                0.2494322225088879,
+                0.24760574504116617
+              ],
+              "log_loss": [
+                0.6915623335545913,
+                0.6882059721325678,
+                0.6880691421829719,
+                0.6884780606872798,
+                0.6920097563537236,
+                0.6883250958742746
+              ],
+              "calibration": [
+                -0.01858608820377238,
+                -0.01769496847812469,
+                -0.017774435446993784,
+                -0.01795436837526362,
+                -0.044921246492668016,
+                -0.017779105063172686
+              ]
+            },
+            "over6.5": {
+              "n": 953,
+              "positives": 447,
+              "brier": [
+                0.24928005882006965,
+                0.24750319605883433,
+                0.24754723014084778,
+                0.24789359837986585,
+                0.24898135937509344,
+                0.2475735538676236
+              ],
+              "log_loss": [
+                0.69170939884419,
+                0.6881206613934157,
+                0.6882153342747983,
+                0.6889318456690585,
+                0.6911120409068506,
+                0.6882730024374932
+              ],
+              "calibration": [
+                -0.018149723846716273,
+                -0.017863187129229335,
+                -0.017839277435076767,
+                -0.01779524230167243,
+                -0.03930050404905543,
+                -0.017886055121010696
+              ]
+            }
+          }
+        },
+        "fits": {
+          "2023": {
+            "home_by_2": {
+              "n": 995,
+              "beta": [
+                [
+                  -0.8198118098373556,
+                  0.3820142285738403
+                ],
+                [
+                  -0.83876303329397,
+                  0.535269359485569
+                ],
+                [
+                  -0.8408251453056819,
+                  0.5785960761448601
+                ],
+                [
+                  -0.8342279595199888,
+                  0.5514058270284337
+                ],
+                [
+                  -0.823125402390761,
+                  0.597095434862374
+                ],
+                [
+                  -0.8380540545321522,
+                  0.5981668007397939
+                ]
+              ]
+            },
+            "push6": {
+              "n": 995,
+              "beta": [
+                [
+                  -2.075317631654602,
+                  0.2727528078515024
+                ],
+                [
+                  -2.0665259118922013,
+                  0.10113670149316997
+                ],
+                [
+                  -2.067067383976952,
+                  0.1279274427175931
+                ],
+                [
+                  -2.071521607668569,
+                  0.21568381638189119
+                ],
+                [
+                  -2.08256126599556,
+                  0.05316962317034246
+                ],
+                [
+                  -2.0661192455273354,
+                  0.0993287625519009
+                ]
+              ]
+            },
+            "over6_decided": {
+              "n": 883,
+              "beta": [
+                [
+                  0.20111074482227762,
+                  0.3194976479535308
+                ],
+                [
+                  0.20487370382464984,
+                  0.4842964445189138
+                ],
+                [
+                  0.20575172568674868,
+                  0.567524504311682
+                ],
+                [
+                  0.2063957943924229,
+                  0.5354311894272898
+                ],
+                [
+                  0.2177529277290512,
+                  0.566021241219932
+                ],
+                [
+                  0.20483561088727215,
+                  0.5509775837038653
+                ]
+              ]
+            }
+          },
+          "2024": {
+            "home_by_2": {
+              "n": 1981,
+              "beta": [
+                [
+                  -0.7513314615009402,
+                  0.44811007977623335
+                ],
+                [
+                  -0.7547487393761845,
+                  0.5067538138324245
+                ],
+                [
+                  -0.7579201138858277,
+                  0.5533395134938804
+                ],
+                [
+                  -0.7560235260462586,
+                  0.5272191267288957
+                ],
+                [
+                  -0.6849241557304827,
+                  0.5365109482326921
+                ],
+                [
+                  -0.7545386980048167,
+                  0.5675173861961336
+                ]
+              ]
+            },
+            "push6": {
+              "n": 1981,
+              "beta": [
+                [
+                  -1.9982808033954846,
+                  0.13847359555767275
+                ],
+                [
+                  -1.9958948182468725,
+                  0.007707780479092724
+                ],
+                [
+                  -1.995960886627124,
+                  0.023285008987229197
+                ],
+                [
+                  -1.9962895908352147,
+                  0.051634518596158384
+                ],
+                [
+                  -1.944835686606534,
+                  -0.07027579325888633
+                ],
+                [
+                  -1.9958788374712342,
+                  0.0017182782001349778
+                ]
+              ]
+            },
+            "over6_decided": {
+              "n": 1744,
+              "beta": [
+                [
+                  0.12006002474858064,
+                  0.08957650566495827
+                ],
+                [
+                  0.12122849138334073,
+                  0.41878417107414806
+                ],
+                [
+                  0.1217012150095578,
+                  0.4745236716158189
+                ],
+                [
+                  0.12141812939404216,
+                  0.4442050452154348
+                ],
+                [
+                  0.06574891807786723,
+                  0.42104936483759536
+                ],
+                [
+                  0.12111785888767168,
+                  0.4756921212712579
+                ]
+              ]
+            }
+          },
+          "2025": {
+            "home_by_2": {
+              "n": 2979,
+              "beta": [
+                [
+                  -0.6978121289183203,
+                  0.39510932744662813
+                ],
+                [
+                  -0.701813406953431,
+                  0.4567740034433568
+                ],
+                [
+                  -0.7039525898136583,
+                  0.5006577801692631
+                ],
+                [
+                  -0.701175304839323,
+                  0.4824218170604322
+                ],
+                [
+                  -0.6145021254757848,
+                  0.43127488307327316
+                ],
+                [
+                  -0.7019606667639525,
+                  0.514914338577609
+                ]
+              ]
+            },
+            "push6": {
+              "n": 2979,
+              "beta": [
+                [
+                  -2.033319385441046,
+                  0.07102156066006389
+                ],
+                [
+                  -2.0327133949843246,
+                  -0.0006273244622038882
+                ],
+                [
+                  -2.032717831587857,
+                  0.0021693854830455326
+                ],
+                [
+                  -2.032740447394021,
+                  0.008862299726353155
+                ],
+                [
+                  -2.0804378212512225,
+                  -0.0893953401066067
+                ],
+                [
+                  -2.032708965881232,
+                  -0.00919147736355491
+                ]
+              ]
+            },
+            "over6_decided": {
+              "n": 2634,
+              "beta": [
+                [
+                  0.03977313993222322,
+                  0.09037275956704063
+                ],
+                [
+                  0.039391947239909623,
+                  0.33912986579775956
+                ],
+                [
+                  0.03955439129744782,
+                  0.38601931203583856
+                ],
+                [
+                  0.03934268246707049,
+                  0.3830265566757558
+                ],
+                [
+                  -0.06833114660371555,
+                  0.2273553015338978
+                ],
+                [
+                  0.03929503375483433,
+                  0.3836559030733926
+                ]
+              ]
+            }
+          }
+        },
+        "contrasts": [
+          "prior",
+          "current",
+          "prior5_decay42",
+          "prior5_cal180",
+          "zero5"
+        ],
+        "simultaneous": {
+          "home_by_2": [
+            [
+              -0.0017619332663665608,
+              0.005560715207892618
+            ],
+            [
+              0.00003775790664744345,
+              0.0011551925389850404
+            ],
+            [
+              -0.0015084188592824682,
+              0.0010587258649680802
+            ],
+            [
+              -0.0006332282534904066,
+              0.0009599816173558027
+            ],
+            [
+              0.000008661021553369092,
+              0.0008417621655791543
+            ]
+          ],
+          "push6": [
+            [
+              -0.0003051127959729852,
+              0.0003910650732315657
+            ],
+            [
+              -0.00003532482566485503,
+              0.000024348813339664002
+            ],
+            [
+              -0.000047757741030339233,
+              0.00018254857398992275
+            ],
+            [
+              -0.00018701502318497717,
+              0.00024087931815078875
+            ],
+            [
+              -0.000056241712815547926,
+              0.000029052974442679686
+            ]
+          ],
+          "over6_decided": [
+            [
+              -0.0013674836887972654,
+              0.005422736472963504
+            ],
+            [
+              -0.0005476263010154302,
+              0.0002902271901733547
+            ],
+            [
+              -0.0014924684981710682,
+              0.0010133275278156795
+            ],
+            [
+              -0.0009846829963047177,
+              0.001136151902358105
+            ],
+            [
+              -0.000458914703358776,
+              0.0003383015471334055
+            ]
+          ],
+          "over6.5": [
+            [
+              -0.0010668331423032563,
+              0.0042605711328370715
+            ],
+            [
+              -0.00041862764681766283,
+              0.00023023270009865882
+            ],
+            [
+              -0.0013519687914277927,
+              0.0008701120348436833
+            ],
+            [
+              -0.0007079041170179336,
+              0.00100521202687329
+            ],
+            [
+              -0.0003608650260167815,
+              0.0002893016550593411
+            ]
+          ]
+        }
+      },
+      "result_compact_json_sha256": "94d115fb58eb5e1c4cc894bd791fe63e41427f2c8a3cfe1a59544e04590c0737",
+      "extra_reference": {
+        "method": "Post hoc baseline. For each fold and event replace logits with the unweighted earlier calibration sample outcome rate, same conditional decision rule and product for 6.5. Repeat same draws with 24 contrasts vs that rate. All six original variants' Brier scores unchanged within 1e-13. Metrics ordered Brier, natural log loss and forecast minus actual. Intervals ordered as in results.order, model minus baseline.",
+        "metrics": {
+          "0": {
+            "home_by_2": [
+              0.22395616227832033,
+              0.6402183475157609,
+              -0.01134961423838783
+            ],
+            "push6": [
+              0.1024151652384571,
+              0.3586546845340763,
+              0.0002559692844508075
+            ],
+            "over6_decided": [
+              0.25123312154476196,
+              0.6956216556415243,
+              0.027263646247481038
+            ],
+            "over6.5": [
+              0.24794202054082742,
+              0.6890285137633027,
+              0.02408752749866045
+            ]
+          },
+          "2023": {
+            "home_by_2": [
+              0.22741063712970644,
+              0.6475233617838078,
+              -0.03428399604513408
+            ],
+            "push6": [
+              0.11090496772240376,
+              0.3811855803311135,
+              -0.014212033799830966
+            ],
+            "over6_decided": [
+              0.25145423948473977,
+              0.6960730410783079,
+              0.03939163158012361
+            ],
+            "over6.5": [
+              0.24878177569736576,
+              0.6907102522807997,
+              0.04220392020956699
+            ]
+          },
+          "2024": {
+            "home_by_2": [
+              0.22957120524058414,
+              0.6518359527057489,
+              -0.02608751071046699
+            ],
+            "push6": [
+              0.09663605553491697,
+              0.34340707353227856,
+              0.011420114332653032
+            ],
+            "over6_decided": [
+              0.2526311129373787,
+              0.6984167142672054,
+              0.059029996907534917
+            ],
+            "over6.5": [
+              0.24574508304400777,
+              0.6846262252188651,
+              0.04659141604764457
+            ]
+          },
+          "2025": {
+            "home_by_2": [
+              0.21450188622394006,
+              0.6204941984623206,
+              0.027812737430639705
+            ],
+            "push6": [
+              0.09968337744724504,
+              0.35131119295369834,
+              0.003533654786020538
+            ],
+            "over6_decided": [
+              0.2495373829091339,
+              0.692221838811862,
+              -0.018497875571495275
+            ],
+            "over6.5": [
+              0.2493738621331576,
+              0.6918987024192491,
+              -0.018222697039472022
+            ]
+          }
+        },
+        "differences": {
+          "home_by_2": [
+            [
+              -0.008299628524784945,
+              -0.0010102764090499472
+            ],
+            [
+              -0.010368919751634344,
+              -0.0015468166780941463
+            ],
+            [
+              -0.011022255588593164,
+              -0.0020864312867678383
+            ],
+            [
+              -0.011212788597834533,
+              -0.002345591271840854
+            ],
+            [
+              -0.01104376511861959,
+              -0.001738168392876013
+            ],
+            [
+              -0.010500653819679719,
+              -0.0017576098685487297
+            ]
+          ],
+          "push6": [
+            [
+              -0.00026120582904993035,
+              0.0004291834559355506
+            ],
+            [
+              -0.00006784698186136972,
+              0.0001388963191632182
+            ],
+            [
+              -0.00008140626078423593,
+              0.00016343161041127555
+            ],
+            [
+              -0.00009754414276941962,
+              0.00031436032535604307
+            ],
+            [
+              -0.0001168223999205152,
+              0.00025271204451336607
+            ],
+            [
+              -0.00006309011842081251,
+              0.00011792672967498395
+            ]
+          ],
+          "over6_decided": [
+            [
+              -0.00033054862775196213,
+              0.0025321929523319502
+            ],
+            [
+              -0.003826687549772178,
+              0.0017156799793438286
+            ],
+            [
+              -0.003801561694113785,
+              0.0019479532345275169
+            ],
+            [
+              -0.0037266227878791905,
+              0.0013938733579375298
+            ],
+            [
+              -0.0036058400680394277,
+              0.001903700514506544
+            ],
+            [
+              -0.003790766976996909,
+              0.00181654536118527
+            ]
+          ],
+          "over6.5": [
+            [
+              -0.0003301339967555759,
+              0.001482461083193392
+            ],
+            [
+              -0.003418447571181992,
+              0.001188641720366984
+            ],
+            [
+              -0.0034155632881758304,
+              0.0013741523840798302
+            ],
+            [
+              -0.0032716591640029095,
+              0.0007483915033227972
+            ],
+            [
+              -0.0031727117954563813,
+              0.0014286088012157355
+            ],
+            [
+              -0.0034018318945080303,
+              0.001288857619454586
+            ]
+          ]
+        },
+        "hash": "4b6ef7983342aa999ff0d70f60f119fce030b130821dd0b9c259f1cbde028d4b"
+      },
+      "interpretation": "Prior5 minus current for home by two was -0.000596 across 2937 games and negative each year. Descriptive simultaneous 95% range -0.001155 to -0.000038. Prior5 vs earlier-season rate -0.006554. No totals contrast excluded zero. The apparently better 42-day margin and total scores do not justify changing a frozen model.",
+      "margin_dependence_check": {
+        "blocks": [
+          [
+            1,
+            [
+              21,
+              20,
+              19
+            ],
+            [
+              [
+                0.00023318507645355064,
+                0.00014207786575969264,
+                -0.0010949952148240386
+              ],
+              [
+                0.000987342098700078,
+                0.0007057047833118221,
+                0.0006463441655932251
+              ]
+            ]
+          ],
+          [
+            2,
+            [
+              11,
+              11,
+              11
+            ],
+            [
+              [
+                0.0002164574379214841,
+                0.00015245907482422567,
+                -0.0010581363004376037
+              ],
+              [
+                0.0009984878644510235,
+                0.0007050653220237716,
+                0.0005432388266274788
+              ]
+            ]
+          ],
+          [
+            4,
+            [
+              6,
+              6,
+              6
+            ],
+            [
+              [
+                0.00018726354616170507,
+                0.00011037886397773669,
+                -0.0010010417956958712
+              ],
+              [
+                0.0009866452334762648,
+                0.0007344859822705362,
+                0.0004801354106513216
+              ]
+            ]
+          ]
+        ],
+        "leave": [
+          [
+            2023,
+            1951,
+            -0.00027031403253029466
+          ],
+          [
+            2024,
+            1939,
+            -0.0007713950425535337
+          ],
+          [
+            2025,
+            1984,
+            -0.0007462589686717244
+          ]
+        ],
+        "meaning": "Exploratory whole blocks from elapsed week 8, nonoverlapping widths 1, 2, 4 weeks. Reset NumPy default_rng(20261228) for each width. For each season in order, 10,000 draws of the occupied block count with replacement. Sum paired losses then divide by games drawn across all years. Each row lists width, occupied blocks by season, marginal 2.5 and 97.5 percentiles for current, zero5 and decay42 minus prior5. Leave rows show omitted season start, remaining n and prior5 minus current with fixed predictions, without refitting. No future-season uncertainty estimate."
+      },
+      "notes": "The ML reference and other model scores at 22 CT are separate. Same sample, not additional independent games. No use of any 2026–27 total outcome."
+    }
+  },
+  "A4": {
+    "status": "unchanged",
+    "blockers": [
+      "original production approval",
+      "original exposure state",
+      "market timing",
+      "independent validation"
+    ],
+    "production_adjusted_kelly": null,
+    "review": "Changed sources contain no independent approval, original exposure/timing record or validation. October 29 research replay based on 14 settled games across two dates. Simulations do not expand this population."
+  },
+  "A5": {
+    "status": "Unchanged. Missing independently dated v0.1 rules and timely issued forecasts with original eligible prices.",
+    "eligible_holdout_rows": 0,
+    "evidence_funnel": {
+      "price_complete_dates": 30,
+      "price_complete_games": 168,
+      "history_safe_complete_dates": 25,
+      "history_safe_games": 135,
+      "outcome_contract_matches": 270,
+      "exact_line_and_both_prices": 2,
+      "independently_verified_issuance": 0,
+      "timely_complete_slate_rows": 0
+    },
+    "decision": "Holdout remains sealed. Price equality does not establish bookmaker, timestamp, release or forecast issuance.",
+    "review": "Separate #80 OU_price schema 0 audit. 360 archived probabilities replayed there, without original issuance proof. Rejoined 10 of 24 exact quote matches by ID, OU price track, side, line, paired price status, original workbook row and board capture. Matched 6.5 events to structural timing by ID and capture. Different forecast tracks cannot be combined. All week 1, none Week 8+. No v0.1 dispatch proof. October 6 registry predates October 7 proposal. Exclude mixed-source repair for 2021020191.",
+    "by_line": {
+      "6.0": {
+        "matches": 7,
+        "safe": 3,
+        "overlap": 0,
+        "overlap_safe": 0,
+        "mean_push_pass": 0.1703153088
+      },
+      "6.5": {
+        "matches": 3,
+        "safe": 1,
+        "overlap": 3,
+        "overlap_safe": 1,
+        "mean_push_pass": 0
+      }
+    },
+    "definitions": "safe is team-history timing only. overlap is a common physical game/board at the same line. No issuance credit. Mean push is predicted probability on team-timely cases, not calibration.",
+    "eligible_issued_additions": 0,
+    "provenance": "Independent sum of #80 table for seasons ENDING 2023, 2024, 2025 only. 315/338 original ML terms change in V3 (93.20%), 0/312 PL. 3,857 ML additions, 1,398 in missing validation season. 317 ML changes over all five seasons includes two in 2021–22. Verified row identity 4198*2 + 338 + 312 = 9046 archived forecasts, not unique games. Both price paths have zero 2023–24 validation. No expansion of the comparison. Never substitute new master prices."
+  },
+  "unavailable": "Prospective native estimates, price-based returns, independent holdout claims, actual cash results, synchronization, and authorization changes unavailable.",
+  "next": "Check 2026020625 for official final and OFF state, then recompute the seven once. Preserve Dec 29 early pairs and hash any newly dated MomentumNHL edition and native same-line original pregame exports. Keep Jan 17 and Feb 14 endpoints sealed. Reassess A4/A5 only on new independent evidence.",
+  "checked_utc": "2026-12-29T05:09:49Z",
+  "frozen_at_utc": "2026-12-29T05:09:49Z"
+}

@@ -1,0 +1,565 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:17:18.175Z",
+  "type": "A3.12 supplemental historical totals source and chronology audit. Same closing slot.",
+  "verified_head_before": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 124,
+  "reference_heads": {
+    "PR80": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Test whether V1 independently confirms V2 archived totals probabilities and adaptive weights, and whether the reconstructed earlier-season scores respect information availability.",
+  "sources": [
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v2-baseline-reconstruction.json",
+      "commit": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+      "sha256": "1ad165d779cf71a574f63f8c0d890dba1ac32d3f05f11141304325a2f09c438d"
+    },
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "commit": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+      "commit": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+      "sha256": "3b6170eeb556793f782ad080663112eccacf08f102990cb69e09da5213640094"
+    },
+    {
+      "path": "docs/engineering-policy.md",
+      "commit": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-v2-week8-shadow-parity.json",
+      "commit": "46004db6a1fdec0d7bee05d1fcdf053dcb03b4e5",
+      "sha256": "ee2df2229b8db744ae1a80e736ad5443a54edcbfa917bf18436debd5b4018ae9"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-adaptive-earlier-protocol.md",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "9a37bc917d5391336a6b4865f14d4d2ae52dba3e793ecd90360642bed6ea1d2c"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-adaptive-v2-protocol.md",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "ce6b79ae2ba8b6774fe3115203e9ff8b3eeb1d0fe20c9925762f6d0eacfadf3e"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-adaptive-v2.md",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "7513ae2d5950a5eac849656813e51f577cb20f72b95714c1f71de622c575d280"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "f109b2e099bb1baba18767d1b53d542f8272936f1f319135a534f726680cf45c"
+    },
+    {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "06955aaa043f191b8461e12a0a773bd8d122b2bb8cc5b7e06506fda2978c24af"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_v2.py",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "c428c48f6aa277f6ab90c850aa9ed16ebdc0dafe5ab340d0bdfda18d04ae11b9"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_v2_boards.csv",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "a15a67a5fde4f31d7c43ab71d55fa87d15c10fae39fdfc776290f3e04f63b653"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_v2_clocks.csv",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "02d15f1ef2f4046430ccf864c7e0f2aeb3a570411d840193db3a154809966f32"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_v2_metrics.csv",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "f81d46df4f7f3c56a5f8cfcd41a8d0d18771008f7d4260e59f3364596d9bbc03"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/adaptive_v2_weeks.csv",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "2cf7e5413100d5ddece55c75143c3a40335800602bacc99f06585d5c2a0e0eb3"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T130506Z.csv",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "0b1e7161c2833203c821c81891e06c6b50722064732f19f03aef5310c678987e"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/test_adaptive_v2.py",
+      "commit": "51e54b5af8d5b0af93047f07bb50336f2e45135f",
+      "sha256": "849e02ba0027827c476ec37df5e13591675d00d27425918055a07f0e8cfcf2f2"
+    }
+  ],
+  "frozen_sources": [
+    {
+      "name": "NHL_TOTAL_MODEL_AUTHORITY_V1.xlsx",
+      "sha256": "4ab153cb00dcb57b35ecf9a94648f50fc1c95731e6edf782daadd914574ab987"
+    },
+    {
+      "name": "NHL_TOTAL_MODEL_AUTHORITY_V2_PACKAGE.zip",
+      "sha256": "2ee416d4e51e6d70ef0bcd49982484b01b7ebe4abb192e1bf1480d310148eecd"
+    },
+    {
+      "name": "NHL_TOTAL_2025_FROZEN_SCORES_V2.csv",
+      "sha256": "d6415cf64170b743df418ffffe9d313b58ca129043481eab8ca7889c196e8fe3"
+    },
+    {
+      "name": "NHL_DB_CLEAN_REBUILT_2025.csv",
+      "sha256": "9eeb84d9a7a201380aa6118c14bfa03b59330172ee6ddbc351041274c2cb341f"
+    }
+  ],
+  "public_evidence": [
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20232024/GS030221.HTM",
+      "normalized_facts": "2023030221 May 5 2024 CAR 3 NYR 4 Final. Actual start 16:08 EDT; end 18:44 EDT.",
+      "normalized_facts_sha256": "cc66d2c0318839a778404e1d228eff576fdbad49546ff96e79abf1267e952ed1"
+    },
+    {
+      "url": "https://www.nhl.com/stars/news/nhl-announces-start-time-for-dallas-stars-vegas-golden-knights-game-7-on-may-5",
+      "normalized_facts": "2023030157 May 5 2024 VGK at DAL. First Round Game 7 scheduled 18:30 CDT.",
+      "normalized_facts_sha256": "3e3a8c97090bf05b5b0d0241f0d74991e71482f59f41851d144d32badcba0711"
+    },
+    {
+      "url": "https://www.nhl.com/news/vegas-golden-knights-dallas-stars-game-7-recap-may-5",
+      "normalized_facts": "2023030157 May 5 2024 VGK 1 DAL 2 Final. First Round Game 7.",
+      "normalized_facts_sha256": "a13df674214e8a832e48294f947cf74d09bdda23ed74fa4639647a29c33599e0"
+    }
+  ],
+  "model_identity": "Original V1 workbook and NHL-OU-AUTH-V2-2026-10-07 archived scores. Preserve original PrevSeasonLeagueDistribution, AdaptiveLeagueDistribution and PoissonNBStructural labels. Current comparison lead is Week 8 Structural for regular-season Week 8+, with Day-0 as comparator and V15 only for totals.",
+  "method": "Select unique NHL regular and playoff game IDs. Target Over 6.5 if final total is at least 7. Exclude other game types and prices. Fixed prior is the prior season Over frequency. V1 Methods gives the fixed prior through Week 7 and weight 100 thereafter. For each later group, p = (earlier-group overs + 100 × prior frequency) / (earlier-group games + 100). Use master season_week in regular season and 90 plus NHL playoff round in postseason. Score every outcome once with squared probability error and natural log loss. Compare the round boundary against the same training pool with the unavailable row excluded. No outcome-based retuning.",
+  "sample_date_ranges": {
+    "2021": [
+      "2021-01-13",
+      "2021-07-07"
+    ],
+    "2022": [
+      "2021-10-12",
+      "2022-06-26"
+    ],
+    "2023": [
+      "2022-10-07",
+      "2023-06-13"
+    ],
+    "2024": [
+      "2023-10-10",
+      "2024-06-24"
+    ],
+    "2025": [
+      "2024-10-04",
+      "2025-06-17"
+    ]
+  },
+  "archive_parity": {
+    "rows": 1398,
+    "fields_max": {
+      "champion_p_over_6_5": 0,
+      "adaptive_shadow_p_over_6_5": 0,
+      "poisson_shadow_p_over_6_5": 0,
+      "poisson_expected_total": 0
+    },
+    "week8": "2024-11-22"
+  },
+  "archive_workbook_scores": {
+    "columns": [
+      "season_end",
+      "archived_role",
+      "model",
+      "n",
+      "observed_over",
+      "mean_probability",
+      "accuracy",
+      "brier",
+      "log_loss"
+    ],
+    "rows": [
+      [
+        2022,
+        "OOS discovery",
+        "PrevSeasonLeagueDistribution",
+        1401,
+        0.4725196288365453,
+        0.3918067226890756,
+        0.5274803711634547,
+        0.2557594024194891,
+        0.7050408058615656
+      ],
+      [
+        2022,
+        "OOS discovery",
+        "AdaptiveLeagueDistribution",
+        1401,
+        0.4725196288365453,
+        0.4243963600830173,
+        0.5274803711634547,
+        0.25005580319130044,
+        0.6932891550524656
+      ],
+      [
+        2022,
+        "OOS discovery",
+        "PoissonNBStructural",
+        1401,
+        0.4725196288365453,
+        0.3595448228661248,
+        0.5310492505353319,
+        0.26383622147362334,
+        0.7228433287683971
+      ],
+      [
+        2023,
+        "Schema selection",
+        "PrevSeasonLeagueDistribution",
+        1400,
+        0.4828571428571429,
+        0.4725196288365453,
+        0.5171428571428571,
+        0.2498129866451056,
+        0.6927735387799245
+      ],
+      [
+        2023,
+        "Schema selection",
+        "AdaptiveLeagueDistribution",
+        1400,
+        0.4828571428571429,
+        0.47675018473526537,
+        0.5171428571428571,
+        0.24990924268010595,
+        0.6929663663194141
+      ],
+      [
+        2023,
+        "Schema selection",
+        "PoissonNBStructural",
+        1400,
+        0.4828571428571429,
+        0.4274908341392747,
+        0.5228571428571429,
+        0.2529353406625196,
+        0.6993107791966408
+      ],
+      [
+        2024,
+        "Forward validation",
+        "PrevSeasonLeagueDistribution",
+        1400,
+        0.4521428571428571,
+        0.48285714285714304,
+        0.5478571428571428,
+        0.24865306122448982,
+        0.6904523619640351
+      ],
+      [
+        2024,
+        "Forward validation",
+        "AdaptiveLeagueDistribution",
+        1400,
+        0.4521428571428571,
+        0.47530250205153135,
+        0.5478571428571428,
+        0.24795372437922653,
+        0.6890493016735135
+      ],
+      [
+        2024,
+        "Forward validation",
+        "PoissonNBStructural",
+        1400,
+        0.4521428571428571,
+        0.43012348973269526,
+        0.5407142857142857,
+        0.24893316060056633,
+        0.691025904959305
+      ],
+      [
+        2025,
+        "Frozen final test",
+        "PrevSeasonLeagueDistribution",
+        1398,
+        0.4284692417739628,
+        0.4521428571428571,
+        0.5715307582260372,
+        0.24544379069224245,
+        0.6840138266499887
+      ],
+      [
+        2025,
+        "Frozen final test",
+        "AdaptiveLeagueDistribution",
+        1398,
+        0.4284692417739628,
+        0.431634181552379,
+        0.5715307582260372,
+        0.24528140362920958,
+        0.6836915950901152
+      ],
+      [
+        2025,
+        "Frozen final test",
+        "PoissonNBStructural",
+        1398,
+        0.4284692417739628,
+        0.42251580611940187,
+        0.5722460658082976,
+        0.24509902308662093,
+        0.6833408596948256
+      ]
+    ]
+  },
+  "reconstruction": {
+    "2025_label_exceptions": [
+      [
+        "2024020020",
+        2,
+        1
+      ],
+      [
+        "2024020021",
+        2,
+        1
+      ],
+      [
+        "2024020022",
+        2,
+        1
+      ],
+      [
+        "2024020023",
+        2,
+        1
+      ],
+      [
+        "2024020037",
+        2,
+        1
+      ],
+      [
+        "2024020072",
+        3,
+        2
+      ],
+      [
+        "2024020073",
+        3,
+        2
+      ],
+      [
+        "2024020074",
+        3,
+        2
+      ]
+    ],
+    "years": [
+      {
+        "year": 2022,
+        "prior_n": 952,
+        "date_overlaps": [],
+        "checks": [
+          {
+            "model": "PrevSeasonLeagueDistribution",
+            "brier": 0.2557594024194891,
+            "log": 0.7050408058615656,
+            "brier_delta": 0,
+            "log_delta": 0,
+            "n": 1401,
+            "historical_label": "OOS discovery"
+          },
+          {
+            "model": "AdaptiveLeagueDistribution",
+            "brier": 0.25016738348521866,
+            "log": 0.6935216333886279,
+            "brier_delta": 0.0001115802939182231,
+            "log_delta": 0.00023247833616235614,
+            "n": 1401,
+            "historical_label": "OOS discovery"
+          }
+        ]
+      },
+      {
+        "year": 2023,
+        "prior_n": 1401,
+        "date_overlaps": [],
+        "checks": [
+          {
+            "model": "PrevSeasonLeagueDistribution",
+            "brier": 0.24981298664510562,
+            "log": 0.6927735387799244,
+            "brier_delta": 2.7755575615628914e-17,
+            "log_delta": -1.1102230246251565e-16,
+            "n": 1400,
+            "historical_label": "Schema selection"
+          },
+          {
+            "model": "AdaptiveLeagueDistribution",
+            "brier": 0.2499451186208313,
+            "log": 0.6930382507813715,
+            "brier_delta": 0.0000358759407253495,
+            "log_delta": 0.0000718844619573833,
+            "n": 1400,
+            "historical_label": "Schema selection"
+          }
+        ]
+      },
+      {
+        "year": 2024,
+        "prior_n": 1400,
+        "date_overlaps": [
+          [
+            92,
+            "2024-05-05",
+            "2024-05-05"
+          ]
+        ],
+        "checks": [
+          {
+            "model": "PrevSeasonLeagueDistribution",
+            "brier": 0.2486530612244898,
+            "log": 0.6904523619640351,
+            "brier_delta": -2.7755575615628914e-17,
+            "log_delta": 0,
+            "n": 1400,
+            "historical_label": "Forward validation"
+          },
+          {
+            "model": "AdaptiveLeagueDistribution",
+            "brier": 0.24795372437922653,
+            "log": 0.6890493016735135,
+            "brier_delta": 0,
+            "log_delta": 0,
+            "n": 1400,
+            "historical_label": "Forward validation"
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "prior_n": 1400,
+        "date_overlaps": [],
+        "checks": [
+          {
+            "model": "PrevSeasonLeagueDistribution",
+            "brier": 0.24544379069224254,
+            "log": 0.6840138266499887,
+            "brier_delta": 8.326672684688674e-17,
+            "log_delta": 0,
+            "n": 1398,
+            "historical_label": "Frozen final test"
+          },
+          {
+            "model": "AdaptiveLeagueDistribution",
+            "brier": 0.24528140362920958,
+            "log": 0.6836915950901153,
+            "brier_delta": 0,
+            "log_delta": 1.1102230246251565e-16,
+            "n": 1398,
+            "historical_label": "Frozen final test"
+          }
+        ]
+      }
+    ]
+  },
+  "chronology_witness": {
+    "target_game_id": "2023030221",
+    "target_round": 2,
+    "actual_start_utc": "2024-05-05T20:08:00Z",
+    "actual_final_utc": "2024-05-05T22:44:00Z",
+    "target_final_goals": 7,
+    "ineligible_training_game_id": "2023030157",
+    "training_game_round": 1,
+    "training_game_scheduled_start_utc": "2024-05-05T23:30:00Z",
+    "training_game_final_goals": 3,
+    "minutes_from_target_end_to_later_scheduled_start": 46,
+    "prior_season_games": 1400,
+    "prior_season_overs": 676,
+    "round_batched_training_games": 1356,
+    "date_cut_training_games": 1355,
+    "training_overs_each": 615,
+    "p_over_round_batched": 0.45555337519623235,
+    "p_over_with_future_outcome_removed": 0.45586647029946004,
+    "delta_probability": 0.00031309510322768963
+  },
+  "findings": [
+    "V1 and V2 agree for all 1,398 2024–25 IDs and four numeric forecast fields exactly. V1 documents the 100-game prior weight.",
+    "The recovered 2024 adaptive aggregate matches V1. One prior-round result is included before it was available in the round-batched reconstruction. Treat this as retrospective evidence. Per-game original issue chronology is unresolved.",
+    "The eight fixed metrics and four adaptive metrics for 2024 and 2025 match within 1.12e-16. Adaptive 2022 and 2023 scores do not match. Eight legacy/master week labels differ in the 2025 season during Weeks 1–3, when both use the fixed prior.",
+    "Historical IDs overlap previously recorded samples. No new native enrollment, final or prospective score."
+  ],
+  "comparison_limits": "Original 2024 per-game adaptive predictions and issue/feature times are missing. Original structural-fit coefficients unavailable. Single-game timing sensitivity only. No confidence interval or market claim. Pricing performance, prospective calibration, returns, cash and modeldata sync unavailable.",
+  "progress": {
+    "A3_checklist": [
+      {
+        "item": "Forecast comparison for the frozen releases",
+        "status": "Retrospective synthesis complete for available matches. Prospective validation open.",
+        "readout": "Day-0 ML/PL/OU V1 versus Week 8 Structural as the regular-season Week 8+ lead. V15 Conditional Count V6 for totals only. Exact-line push and conditional splits in the prior 23 CT references and supplement. Keep 35 games matched over five dates, overlapping 65-game ordered sample and 88 descriptive history separate. Require timestamped, release-specific original matches to extend.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct.json",
+        "completion_gate": "Original immutable pregame vectors, exact release, timing, contract and final for independent comparisons. December 15–16 Week 8 and December 21 native feature hashes outstanding."
+      },
+      {
+        "item": "Seasonal weights, recency and calibration",
+        "status": "Two reproducible day-50+ sensitivity studies complete",
+        "readout": "Same 2,937 games from 2023–24 through 2025–26. Home-win Brier improvement from prior-season strength 0.000780 pooled, with a reversal in 2025–26. Home margin by two improvement 0.000596, same sign all three folds. No clear totals shift. Generalization uncertain. Original Week 8 and archive labels preserved.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-seasonal-anchor-selected-market.json",
+        "completion_gate": "Verified retrospective day-50+ research and quote-clock diagnostics done. Cross-season score reversal remains part of the evidence. Any release change requires independent data."
+      },
+      {
+        "item": "External benchmarks",
+        "status": "Dec 26–28 ML closed 25 of 25. Dec 29 enrollment open.",
+        "readout": "Earlier 22-game native/external comparison restricted to matched ML data. External total-goal projection comparison available as point MAE. Matched publisher PL and exact-total probability vectors unavailable for this panel. The 26 November benchmark rows are a separate unverified-issuance archive.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-publisher-goal-pair-freeze.json",
+        "completion_gate": "Verify December 29 actual starts and official finals against frozen publisher snapshots. Earlier 25 games complete."
+      },
+      {
+        "item": "Prospective native, ordered totals and 6.5",
+        "status": "Open and sealed",
+        "readout": "Dec 21–28 native coverage 5/41, four at 6.5. January 17 ordered Day-0/V15 window and February 14 exact-6.5 window. Later closure and original versioned evidence required. Apply protocol sparse-window rules. No new scoring.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-04ct-native-closure-coverage.json",
+        "completion_gate": "Close on fixed endpoint dates and apply the original coverage and sparse-study rules. Distinct from proving a model advantage."
+      },
+      {
+        "item": "Research disposition",
+        "status": "Retain existing comparison lead. A3 evidence gates open.",
+        "readout": "Independent holdout, original exact-line forecast timestamps and actual market cutoffs remain needed for a new release decision. The #80 source audit reinforces blocking worksheet-derived puck-line quotes for pricing evaluation.",
+        "evidence": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-ordered-score-sensitivity.json",
+        "completion_gate": "Current lead applies. Independent endpoint results and reproducibility gates govern any future decision."
+      }
+    ],
+    "A4": "Original approval, exposure, timing and independent validation pending.",
+    "A5": "Dated v0.1 dispatch and timely issuance evidence pending. Holdout sealed.",
+    "A3_update": "V1 corroborates V2 empirical and archived probability reconstruction. 2024 adaptive round-batched score is chronology-excluded as pregame evidence. A3 remains open. Prior #99 close already resolves 2026020588 and 2026020589 within the 25/25 Dec 26–28 publisher ML comparisons."
+  },
+  "coverage": {
+    "latest_pinned_pr80_check_ct": "2026-12-29T07:05:10-06:00",
+    "Dec29_scheduled": 11,
+    "Dec29_pregame": 11,
+    "Dec29_native_verified": 0,
+    "earlier_native_verified": 5,
+    "earlier_opportunities": 41,
+    "earlier_exact_65": 4,
+    "first_scheduled_start_ct": "2026-12-29T18:00:00-06:00"
+  },
+  "next": "Prioritize original matched native pregame receipts for Dec 29 before scheduled and actual starts. Continue Dec 15–16 Week 8 and Dec 21 feature recovery. Verify Dec 29 official starts and finals separately for the external benchmark. Keep January 17 ordered totals and February 14 exact 6.5 sealed through the original endpoints.",
+  "validation": "Recalculated full-precision archive metrics, checked V1 label and ID parity, verified historical master hash and immutable V2 identity, found exactly one removed prior-round game in the witnessed cutoff check and corroborated chronology and outcomes against official sources."
+}

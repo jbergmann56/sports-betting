@@ -1,0 +1,494 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-26|PR99|22-CT",
+  "checked_utc": "2026-12-27 04:00:15 UTC",
+  "scope": "A3–A5 individual NHL regular-season games. Opening checkpoint, night of Dec 26, 2026 CT.",
+  "starting_head": "d4d6f8da248acc81dc5ded07ebd23446870dcdfe",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_after_anchor_at_start": 17,
+  "read_only_heads": {
+    "pr80": "62fc1788c9acc932d91ab997c851b818080eb578",
+    "pr94": "b77473be9f00f8c459824f02bcfc1ccb9ee20c20"
+  },
+  "plan": {
+    "path": "docs/research/plans/2026-12-26-nhl-plan-a-individual-night.md",
+    "commit": "4a53646c1cb348e767dcbb35cb7aaea993c4e7ba",
+    "sha256": "fe3dac044c6e8697c6c73efc40133f189004e81958be822c04d18c9a72261a47"
+  },
+  "previous_verified": {
+    "path": "docs/research/results/2026-12-26-nhl-plan-a-individual-06ct.json",
+    "pr": 99,
+    "commit": "d4d6f8da248acc81dc5ded07ebd23446870dcdfe",
+    "blob": "9b4c5097e3d26b4c8fc8148b28127822d580f372",
+    "sha256": "c2524bd54c0092980abd1b7e3375d920e6c5a9e2fff6b0bc9557332a65eed4f6",
+    "key": "nhl-plan-a-individual|2026-12-25|PR99|06-CT"
+  },
+  "evidence": {
+    "rules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 99,
+      "commit": "d4d6f8da248acc81dc5ded07ebd23446870dcdfe",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "roadmap": {
+      "path": "ROADMAP.md",
+      "pr": 99,
+      "commit": "d4d6f8da248acc81dc5ded07ebd23446870dcdfe",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    "shared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "commit": "d4d6f8da248acc81dc5ded07ebd23446870dcdfe",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "policy": {
+      "path": "docs/engineering-policy.md",
+      "pr": 99,
+      "commit": "d4d6f8da248acc81dc5ded07ebd23446870dcdfe",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "latest80": {
+      "path": "docs/research/decisions/2026-12-26-nhl-week8-three-market-loss.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "c10d6425b8fe4ac96a56c84c51921ba64ff3792c",
+      "sha256": "815126bffe83c41291a3e580a19823955919e6bf356bffe9860347d97c12acce"
+    },
+    "enroll": {
+      "path": "docs/research/decisions/2026-12-26-nhl-prospective-enrollment.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "e632f2ff60798b858989f3ce872681152281f69f",
+      "sha256": "18c4508aae75b7a02eaf9ae052422ef3b273b361c6a2f093b45149f3d8ff2961"
+    },
+    "frozen": {
+      "path": "docs/research/results/2026-12-26-nhl-plan-a-individual-03ct.json",
+      "pr": 99,
+      "commit": "d4d6f8da248acc81dc5ded07ebd23446870dcdfe",
+      "blob": "f2a4a9f5ac02bf06d95509e2e0c37b04d9e63521",
+      "sha256": "3ceb1a95acf319692cab7258c4b4a1646267eb358c4d84345dd9a194f93407c4"
+    },
+    "prior_plan": {
+      "path": "docs/research/plans/2026-12-25-nhl-plan-a-individual-night.md",
+      "pr": 99,
+      "commit": "d4d6f8da248acc81dc5ded07ebd23446870dcdfe",
+      "blob": "a4666f3c3baa76417f681631b390a761ee26c96c",
+      "sha256": "1ba9131e1774b6d7a280274ba16026b6ec254702f6c387b849255be6ea462cda"
+    }
+  },
+  "delta": "PR 80 and PR 94 heads are unchanged since the prior verified close. PR 99 held the prior close as start head. No later PR 80 or PR 99 comments. #94 status only. The mandated reporting standard is already in the engineering policy. A3 adds six newly adjudicated games. December 21 games 2026020588 and 2026020589 were already resolved.",
+  "A3_11": {
+    "hypothesis": "Frozen external pregame probabilities differ in paired mean Brier and log loss, with 0.5 as reference.",
+    "date": "2026-12-26",
+    "market": "Home moneyline with OT/SO included",
+    "eligible": "11 overlapping frozen forecasts by official game ID, date, ordered teams, scheduled UTC start and exact editions. Score common games with official finals and verified actual starts. Six complete, five held. Deduplicate by game ID, market, line, exact release and snapshot. Dec 22 and earlier cohorts excluded.",
+    "chronology": {
+      "puckcast_frozen_at_utc": "2026-12-26T06:17:44.252917Z",
+      "momentum_observed_by_utc": "2026-12-26T08:59:41Z",
+      "momentum_display": "December 25 11:15 EST",
+      "first_scheduled_utc": "2026-12-26T23:00:00Z",
+      "first_verified_actual_utc": "2026-12-26T23:08:00Z",
+      "publisher_builds": null,
+      "publisher_feature_cutoffs": null,
+      "quote_cutoffs": null,
+      "puckcast_source": {
+        "url": "https://puckcast.ai/predictions/2026-12-26",
+        "captured_utc": "2026-12-26T06:17:44.252917Z",
+        "source": "PR 80 w16. Existing frozen forecast, zero additional games.",
+        "feature_cutoff": null,
+        "build": null
+      },
+      "momentum_source": {
+        "url": "https://www.renenunez.dev/nhl/games",
+        "snapshot": "Dec 26 early rendered game cards observed by 2026-12-26T08:59:41Z and reconfirmed by 09:00:02Z. Publisher label Dec 25, 11:15 AM EST. Decisions pending. Displayed probabilities and team goal estimates only. Same rendering on both reads may reflect caching.",
+        "display_precision": "0.1 percentage points and 0.01 goals",
+        "raw_html_sha256": null,
+        "feature_cutoff": null,
+        "build": null
+      }
+    },
+    "method": "Mean binary Brier and natural log loss using outcome y=1 for home win. Accuracy at p>0.5 for the publishers. Differences are PuckCast minus MomentumNHL. Recompute when omitting each game. Use official active reports only for puck drop time and ID. Obtain final from a complete NHL report or separate official recap with matching teams and date. Scores are descriptive until coverage is complete, with uncertainty from one observed date thereafter.",
+    "columns": [
+      "PuckCast",
+      "MomentumNHL",
+      "50 percent"
+    ],
+    "rows": [
+      {
+        "id": "2026020601",
+        "away": "TBL",
+        "home": "FLA",
+        "scheduled_start": "2026-12-26T23:00:00Z",
+        "actual_start": "2026-12-26T23:08:00Z",
+        "away_final": 1,
+        "home_final": 4,
+        "puckcast": 0.5042,
+        "momentum": 0.513,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020601.HTM"
+        ],
+        "cites": [
+          "turn164513383view2"
+        ],
+        "y": 1,
+        "result": [
+          {
+            "brier": 0.24581764000000003,
+            "log": 0.6847822642283177,
+            "correct": 1
+          },
+          {
+            "brier": 0.237169,
+            "log": 0.6674794338113675,
+            "correct": 1
+          },
+          {
+            "brier": 0.25,
+            "log": 0.6931471805599453,
+            "correct": null
+          }
+        ]
+      },
+      {
+        "id": "2026020603",
+        "away": "NJD",
+        "home": "BUF",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:08:00Z",
+        "away_final": 1,
+        "home_final": 5,
+        "puckcast": 0.4635,
+        "momentum": 0.449,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020603.HTM"
+        ],
+        "cites": [
+          "turn164513383view3"
+        ],
+        "y": 1,
+        "result": [
+          {
+            "brier": 0.28783224999999996,
+            "log": 0.7689488939762271,
+            "correct": 0
+          },
+          {
+            "brier": 0.30360099999999995,
+            "log": 0.8007323912398827,
+            "correct": 0
+          },
+          {
+            "brier": 0.25,
+            "log": 0.6931471805599453,
+            "correct": null
+          }
+        ]
+      },
+      {
+        "id": "2026020604",
+        "away": "TOR",
+        "home": "MTL",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:16:00Z",
+        "away_final": 2,
+        "home_final": 3,
+        "puckcast": 0.6464,
+        "momentum": 0.62,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/SS020604.HTM"
+        ],
+        "cites": [
+          "turn164513383view0"
+        ],
+        "y": 1,
+        "result": [
+          {
+            "brier": 0.12503296000000003,
+            "log": 0.4363367717752515,
+            "correct": 1
+          },
+          {
+            "brier": 0.1444,
+            "log": 0.4780358009429998,
+            "correct": 1
+          },
+          {
+            "brier": 0.25,
+            "log": 0.6931471805599453,
+            "correct": null
+          }
+        ]
+      },
+      {
+        "id": "2026020606",
+        "away": "PIT",
+        "home": "CAR",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:08:00Z",
+        "away_final": 2,
+        "home_final": 8,
+        "puckcast": 0.7435,
+        "momentum": 0.75,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/SS020606.HTM",
+          "https://www.nhl.com/news/pittsburgh-penguins-carolina-hurricanes-game-recap-december-26-2026"
+        ],
+        "cites": [
+          "turn164513383search1",
+          "turn576867661view1"
+        ],
+        "y": 1,
+        "result": [
+          {
+            "brier": 0.06579224999999997,
+            "log": 0.2963865130819272,
+            "correct": 1
+          },
+          {
+            "brier": 0.0625,
+            "log": 0.2876820724517809,
+            "correct": 1
+          },
+          {
+            "brier": 0.25,
+            "log": 0.6931471805599453,
+            "correct": null
+          }
+        ]
+      },
+      {
+        "id": "2026020607",
+        "away": "DET",
+        "home": "NSH",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:08:00Z",
+        "away_final": 1,
+        "home_final": 3,
+        "puckcast": 0.5596,
+        "momentum": 0.595,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/RO020607.HTM",
+          "https://www.nhl.com/news/detroit-red-wings-nashville-predators-game-recap-december-26-2026"
+        ],
+        "cites": [
+          "turn164513383search0",
+          "turn291603945view0"
+        ],
+        "y": 1,
+        "result": [
+          {
+            "brier": 0.19395216,
+            "log": 0.580533036190811,
+            "correct": 1
+          },
+          {
+            "brier": 0.16402500000000003,
+            "log": 0.5191938734365074,
+            "correct": 1
+          },
+          {
+            "brier": 0.25,
+            "log": 0.6931471805599453,
+            "correct": null
+          }
+        ]
+      },
+      {
+        "id": "2026020608",
+        "away": "WPG",
+        "home": "MIN",
+        "scheduled_start": "2026-12-27T00:00:00Z",
+        "actual_start": "2026-12-27T00:15:00Z",
+        "away_final": 3,
+        "home_final": 2,
+        "puckcast": 0.663,
+        "momentum": 0.654,
+        "sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020608.HTM",
+          "https://www.nhl.com/news/winnipeg-jets-minnesota-wild-game-recap-december-26-2026"
+        ],
+        "cites": [
+          "turn996901176search1",
+          "turn576867661view0"
+        ],
+        "y": 0,
+        "result": [
+          {
+            "brier": 0.43956900000000004,
+            "log": 1.0876723486297755,
+            "correct": 0
+          },
+          {
+            "brier": 0.42771600000000004,
+            "log": 1.0613165039244128,
+            "correct": 0
+          },
+          {
+            "brier": 0.25,
+            "log": 0.6931471805599453,
+            "correct": null
+          }
+        ]
+      }
+    ],
+    "ledger_sha256": "ddcc33260b565a3465775e95cdf61bc25a30ffc73bb4466ca4ea4da96c45bc36",
+    "metrics": {
+      "brier": [
+        0.22633271,
+        0.22323516666666665,
+        0.25
+      ],
+      "log": [
+        0.6424433046470517,
+        0.6357400126344919,
+        0.6931471805599453
+      ],
+      "correct": [
+        0.6666666666666666,
+        0.6666666666666666,
+        null
+      ]
+    },
+    "diffs": {
+      "brier": {
+        "delta": 0.0030975433333333365,
+        "puckcast_better": 2,
+        "omit_one": [
+          [
+            "2026020601",
+            0.001987323999999996
+          ],
+          [
+            "2026020603",
+            0.006870802000000004
+          ],
+          [
+            "2026020604",
+            0.0075904599999999985
+          ],
+          [
+            "2026020606",
+            0.00305860200000001
+          ],
+          [
+            "2026020607",
+            -0.002268379999999992
+          ],
+          [
+            "2026020608",
+            0.0013464520000000036
+          ]
+        ]
+      },
+      "log": {
+        "delta": 0.006703292012559804,
+        "puckcast_better": 2,
+        "omit_one": [
+          [
+            "2026020601",
+            0.004583384331681739
+          ],
+          [
+            "2026020603",
+            0.014400649867802883
+          ],
+          [
+            "2026020604",
+            0.01638375624862143
+          ],
+          [
+            "2026020606",
+            0.006303062289042505
+          ],
+          [
+            "2026020607",
+            -0.004223882135788959
+          ],
+          [
+            "2026020608",
+            0.0027727814739992307
+          ]
+        ]
+      }
+    },
+    "excluded": [
+      [
+        "2026020602",
+        "NHL recap verifies NYI 2–5 BOS. Actual puck drop unverified.",
+        "https://www.nhl.com/news/new-york-islanders-boston-bruins-game-recap-december-26-2026"
+      ],
+      [
+        "2026020605",
+        "Official play-by-play report shows actual start, but the retrieved version is in progress. Final unverified.",
+        "https://www.nhl.com/scores/htmlreports/20262027/PL020605.HTM"
+      ],
+      [
+        "2026020609",
+        "Scheduled 21 CT. No official final and actual-start pair retrieved.",
+        "https://www.nhl.com/scores/htmlreports/20262027/GS020609.HTM"
+      ],
+      [
+        "2026020610",
+        "Scheduled 21 CT. No official final and actual-start pair retrieved.",
+        "https://www.nhl.com/scores/htmlreports/20262027/GS020610.HTM"
+      ],
+      [
+        "2026020611",
+        "Scheduled 21 CT. No official final and actual-start pair retrieved.",
+        "https://www.nhl.com/scores/htmlreports/20262027/GS020611.HTM"
+      ]
+    ],
+    "interpretation": "Both publishers scored below the 0.5 loss reference in this partial cohort. MomentumNHL has lower mean loss on six rows. Removing 0607 flips both paired differences. Both publishers picked the same six favorites. Keep the full eligible cohort open and no comparative release decision.",
+    "validation": "Verified unique game IDs, visitor/home order, date, time-zone conversion, archive-before-puck-drop chronology and score integrity. Independent Python confirms both publisher mean losses within 1e-12. Ledger SHA-256 covers compact UTF-8 JSON of rows before scoring. NHL score API and multiple direct reports unavailable on first read. Used NHL summary headers, NHL indexed official reports and final recaps."
+  },
+  "A3_12": {
+    "status": "Active. No new qualifying native pair verified.",
+    "enrollment": "Last verified Dec 21–25 native enrollment 5 of 16 games, one date. Dec 26 has zero new verified pairs in accessible changes. December 14–18 retrospective 35-game study already counted.",
+    "releases": {
+      "W": "Week 8 Structural, frozen V11 Legacy SegmentChampion (research)",
+      "D": "NHL-OU-DAY0-V1-2026-10-25",
+      "V": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    },
+    "cutoffs": "Week 8 exclusive league-date feature cutoff. Original feature availability, quote timestamps and independent issuance for archived tests unverified.",
+    "holdout": "January 17 ordered totals and February 14 exact 6.5 endpoints sealed.",
+    "evidence_check": "Bounded Drive metadata checks for new native release and receipt filenames identified one opaque dated HTML candidate. Text check found no native run fields. No candidate authenticated by exact game, line, release and pregame receipt. No new in-scope PR 80 or PR 99 handoff.",
+    "decisions": "Retain existing research comparison identities. Use Day-0 comparator and V15 for totals only. Separate push and direction by exact total. No independent validation of prior 6.5 finding."
+  },
+  "A4": {
+    "status": "unchanged",
+    "blockers": [
+      "original production approval",
+      "original exposure state",
+      "market timing",
+      "independent validation"
+    ],
+    "production_adjusted_kelly": null
+  },
+  "A5": {
+    "status": "Unchanged. Missing independently dated v0.1 rules and timely issued forecasts with original eligible prices.",
+    "eligible_holdout_rows": 0,
+    "evidence_funnel": {
+      "price_complete_dates": 30,
+      "price_complete_games": 168,
+      "history_safe_complete_dates": 25,
+      "history_safe_games": 135,
+      "outcome_contract_matches": 270,
+      "exact_line_and_both_prices": 2,
+      "independently_verified_issuance": 0,
+      "timely_complete_slate_rows": 0
+    },
+    "decision": "Holdout remains sealed. Price equality does not establish bookmaker, timestamp, release or forecast issuance."
+  },
+  "unavailable": [
+    "Native December 26 model comparison",
+    "Calibration inference from one partial date",
+    "Eligible original prices and return measures",
+    "Actual cash evidence",
+    "Modeldata sync receipts"
+  ],
+  "next": "Resolve the five remaining external outcomes or chronology checks, then report the complete paired sample without re-counting the six. Seek authenticated native pregame release artifacts and reconciled exact-line evidence. Continue original A4 and A5 evidence recovery as new inputs arrive."
+}

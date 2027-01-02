@@ -1,0 +1,428 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T13:47:07.191Z",
+  "type": "A3.12 closing-slot supplement. Independently check #80 historical elapsed-phase diagnostics and attribute paired Brier differences.",
+  "verified_head_before": "96fada88f7570b40c0effb13a38383b467889fe3",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 129,
+  "reference_heads": {
+    "PR80": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "objective": "Verify whether the registered elapsed-week source intervention materially changes later outcome forecasts and clarify whether small Brier movements track changes in mean calibration bias.",
+  "sources": [
+    {
+      "commit": "96fada88f7570b40c0effb13a38383b467889fe3",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-structural-input-phase-sensitivity.json",
+      "sha256": "bc7ab84efa18e67e165dbcad1d444e41affc771cc3b330e2f6e34bcfd232089e"
+    },
+    {
+      "commit": "96fada88f7570b40c0effb13a38383b467889fe3",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "96fada88f7570b40c0effb13a38383b467889fe3",
+      "path": "ROADMAP.md",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "commit": "96fada88f7570b40c0effb13a38383b467889fe3",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "96fada88f7570b40c0effb13a38383b467889fe3",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "96fada88f7570b40c0effb13a38383b467889fe3",
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-a3-evidence-gates.json",
+      "sha256": "7408aab0e1e1258fdd7072b3cb4cfa7b8e556073bb598ebb91c21312d569ef86"
+    },
+    {
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "path": "docs/research/decisions/2026-12-29-nhl-elapsed-phase-results.md",
+      "sha256": "c80f44ae53819946663ba7e88653c8027f94633bd94eb9336c72aa903cffe515"
+    },
+    {
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "sha256": "2efc9f3bd4ccf24adcb6340d6d57ed3358242f3ed8ee08517f8a52e932b3b775"
+    },
+    {
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "path": "docs/research/reproduction/nhl-2026-12-04/elapsed_phase.py",
+      "sha256": "46dde6fbe7916119a33b65b24df1154820d46398561bac6efb4598e10dab25b2"
+    },
+    {
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "path": "docs/research/reproduction/nhl-2026-12-04/elapsed_phase_metrics.csv",
+      "sha256": "18d28bf8222fccfd8ec8a77fe4026e73f3b4eb4942e9e5b4d5f468b919b109a4"
+    },
+    {
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "path": "docs/research/reproduction/nhl-2026-12-04/elapsed_phase_tests.csv",
+      "sha256": "9b9fab4d40ce006661fd131165b0611718a4a4f47b1ee45aa67cc300f5f90629"
+    },
+    {
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "path": "docs/research/reproduction/nhl-2026-12-04/test_elapsed_phase.py",
+      "sha256": "db343c5bae443ea7f0e2a0d1d7fd7ccd6107e52d617f4b7cfb5b7399157b3b57"
+    },
+    {
+      "commit": "531e1d79d325908df9255be7ea5779c62a78d2cd",
+      "path": "docs/research/reproduction/nhl-2026-12-04/test_week_price_gaps.py",
+      "sha256": "3f9f66e7ddbaa6174dbf885b3512ec4e646e42ed64ebeaa8f5392ac0bfd4bb4b"
+    },
+    {
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "path": "docs/research/decisions/2026-12-29-nhl-elapsed-phase-protocol.md",
+      "sha256": "8734482070540d6d4acc72e9f21c97e50d6da4d635fb665946b0bfcaa9f97621"
+    },
+    {
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "9ff207611f092f682edf4dee0e6e7005aa68a8950f20181dce30edc848bb97bd"
+    },
+    {
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T133220Z.csv",
+      "sha256": "904227bb64c8ee3401c2501c56abcdc8bdecfb67a5b10803017dd8f1f1483db4"
+    },
+    {
+      "commit": "4343a265c9ad7c0d6f450b540032a1fbe7506324",
+      "path": "docs/research/reproduction/nhl-2026-12-04/week_inputs_sides.csv",
+      "sha256": "7f2d87badea07d0ec18e24bcbd96fd4075c043bfbd41234f88c0e9169576f0fb"
+    }
+  ],
+  "model_identity": "Historical October 6 archived base structural models compared to NHL-RESEARCH-ELAPSED-PHASE-20261229-V1, which switches week labels on 370 regular-season training games. This is separate from the live research comparison lead Week 8 Structural versus Day-0 (with V15 totals only).",
+  "eligible_population": "Same 1,400 unique games per market in season end 2024, 232 dates, 38 Monday-start weeks; same 1,398 per market in season end 2025, 224 dates, 37 weeks. Regular season and playoffs, original roles intact. Home win, home -1.5 and Over 6.5 are paired outcomes on overlapping physical games. No prices, no native holdout, no revised target features and no pooling across markets or evaluation seasons.",
+  "chronology": "Upstream fitted through earlier seasons for each fold, with 4,953 and 6,353 prior fit games and no changed feature on the 2,798 later targets. Retain date-based histories and original timing exclusions. Original historic forecast issue receipts and study prices are unavailable. Independent receipt for all Dec 29 native pairs is 07:27:28 CT, before 18:00 CT first scheduled start.",
+  "methods": "Use 12 archived score rows and six contrast rows. Recompute all probability-bias identities, all six Brier and natural log-loss differences, and Holm adjustment on the three 2025 tests. Recalculate two-sided t tail areas from interval-implied standard errors for 37 clusters, t critical 2.028094; numerical quadrature using Simpson's rule with df 36. This validates published summary arithmetic without repeating or claiming full fit reproduction. Decompose each Brier difference exactly as the change in squared mean prediction error plus the change in centered squared error E[((p-y)-mean(p-y))^2]. The centered term is descriptive rather than a separate discrimination or calibration estimator.",
+  "findings": {
+    "metrics": [
+      {
+        "season_end": 2024,
+        "market": "ML",
+        "n": 1400,
+        "dates": 232,
+        "weeks": 38,
+        "rate": 0.537142857143,
+        "mean_p": [
+          0.524680610955,
+          0.528040868303
+        ],
+        "brier": [
+          0.236778544186,
+          0.236736371196
+        ],
+        "loss": [
+          0.666298723736,
+          0.666233179274
+        ],
+        "delta": -0.000065544462,
+        "ci": [
+          -0.000502309097,
+          0.000371220172
+        ],
+        "omit": [
+          -0.000145999049,
+          0.000008418669
+        ],
+        "move_pp": 0.34401303910000003
+      },
+      {
+        "season_end": 2024,
+        "market": "PL",
+        "n": 1400,
+        "dates": 232,
+        "weeks": 38,
+        "rate": 0.331428571429,
+        "mean_p": [
+          0.35798225736,
+          0.361370510553
+        ],
+        "brier": [
+          0.215290401035,
+          0.215572355402
+        ],
+        "loss": [
+          0.620200061431,
+          0.620782291613
+        ],
+        "delta": 0.000582230182,
+        "ci": [
+          0.000136324647,
+          0.001028135717
+        ],
+        "omit": [
+          0.000489912341,
+          0.00067737277
+        ],
+        "move_pp": 0.34250817170000003
+      },
+      {
+        "season_end": 2024,
+        "market": "OU",
+        "n": 1400,
+        "dates": 232,
+        "weeks": 38,
+        "rate": 0.452142857143,
+        "mean_p": [
+          0.483863737515,
+          0.483713586244
+        ],
+        "brier": [
+          0.248325842052,
+          0.248137397633
+        ],
+        "loss": [
+          0.689782983752,
+          0.689404476113
+        ],
+        "delta": -0.000378507639,
+        "ci": [
+          -0.000734825812,
+          -0.000022189466
+        ],
+        "omit": [
+          -0.000446904984,
+          -0.000312688525
+        ],
+        "move_pp": 0.3414042033
+      },
+      {
+        "season_end": 2025,
+        "market": "ML",
+        "n": 1398,
+        "dates": 224,
+        "weeks": 37,
+        "rate": 0.565092989986,
+        "mean_p": [
+          0.532079816044,
+          0.534065736083
+        ],
+        "brier": [
+          0.238414917218,
+          0.238340977228
+        ],
+        "loss": [
+          0.669380901417,
+          0.669228398425
+        ],
+        "delta": -0.000152502993,
+        "ci": [
+          -0.000405205835,
+          0.000100199849
+        ],
+        "omit": [
+          -0.00020500097,
+          -0.000114081566
+        ],
+        "move_pp": 0.20952928310000002,
+        "se": 0.00012460114860447043,
+        "p": 0.22892906561897242,
+        "p_reported": 0.228929066916,
+        "holm_reported": 0.457858133833,
+        "holm_recomputed": 0.45785813123794483
+      },
+      {
+        "season_end": 2025,
+        "market": "PL",
+        "n": 1398,
+        "dates": 224,
+        "weeks": 37,
+        "rate": 0.35765379113,
+        "mean_p": [
+          0.362900206112,
+          0.36479323335
+        ],
+        "brier": [
+          0.225980848202,
+          0.226090758342
+        ],
+        "loss": [
+          0.643590391713,
+          0.643815841154
+        ],
+        "delta": 0.00022544944,
+        "ci": [
+          -0.000024941375,
+          0.000475840256
+        ],
+        "omit": [
+          0.000165812669,
+          0.000263912192
+        ],
+        "move_pp": 0.1992369406,
+        "se": 0.00012346114893045025,
+        "p": 0.07614200961910378,
+        "p_reported": 0.076142008992,
+        "holm_reported": 0.228426026976,
+        "holm_recomputed": 0.22842602885731134
+      },
+      {
+        "season_end": 2025,
+        "market": "OU",
+        "n": 1398,
+        "dates": 224,
+        "weeks": 37,
+        "rate": 0.428469241774,
+        "mean_p": [
+          0.463478135877,
+          0.464552915238
+        ],
+        "brier": [
+          0.247454910518,
+          0.247403637742
+        ],
+        "loss": [
+          0.688061929309,
+          0.687958184361
+        ],
+        "delta": -0.000103744948,
+        "ci": [
+          -0.000490404051,
+          0.000282914154
+        ],
+        "omit": [
+          -0.000225484478,
+          -0.000062229783
+        ],
+        "move_pp": 0.25651973720000004,
+        "se": 0.00019065146995803732,
+        "p": 0.5896859379247956,
+        "p_reported": 0.589685936411,
+        "holm_reported": 0.589685936411,
+        "holm_recomputed": 0.5896859379247956
+      }
+    ],
+    "unit_checks": 47,
+    "source_hashes": {
+      "metrics": "18d28bf8222fccfd8ec8a77fe4026e73f3b4eb4942e9e5b4d5f468b919b109a4",
+      "tests": "9b9fab4d40ce006661fd131165b0611718a4a4f47b1ee45aa67cc300f5f90629"
+    },
+    "paired_ordering": {
+      "all_replay_count": 88,
+      "all_games": 370,
+      "comparable_count": 86,
+      "comparable_n": 362,
+      "component_exceptions": [
+        {
+          "id": "2021020330",
+          "season": 2022,
+          "unavailable": "different components",
+          "prior": 0.359375,
+          "cur": -0.58561869,
+          "reversal": true
+        },
+        {
+          "id": "2021020336",
+          "season": 2022,
+          "unavailable": "different components",
+          "prior": -0.70388408,
+          "cur": 0.7622404599999999,
+          "reversal": true
+        }
+      ],
+      "missing_prior_flip_count": 0
+    },
+    "method": "Use 12 archived score rows and six contrast rows. Recompute all probability-bias identities, all six Brier and natural log-loss differences, and Holm adjustment on the three 2025 tests. Recalculate two-sided t tail areas from interval-implied standard errors for 37 clusters, t critical 2.028094; numerical quadrature using Simpson's rule with df 36. This validates published summary arithmetic without repeating or claiming full fit reproduction."
+  },
+  "brier_decomposition": [
+    {
+      "season_end": 2024,
+      "market": "ML",
+      "bias_points": [
+        -1.246224618800007,
+        -0.9101988840000019
+      ],
+      "brier_change": -0.00004217299000000563,
+      "squared_bias_contribution": -0.0000724613792068374,
+      "centered_error_contribution": 0.00003028838920685062
+    },
+    {
+      "season_end": 2024,
+      "market": "PL",
+      "bias_points": [
+        2.6553685930999995,
+        2.9941939124000005
+      ],
+      "brier_change": 0.00028195436700001464,
+      "squared_bias_contribution": 0.00019142148198313526,
+      "centered_error_contribution": 0.00009053288501686962
+    },
+    {
+      "season_end": 2024,
+      "market": "OU",
+      "bias_points": [
+        3.172088037199999,
+        3.1570729101000006
+      ],
+      "brier_change": -0.0001884444190000112,
+      "squared_bias_contribution": -0.000009503315606005855,
+      "centered_error_contribution": -0.0001789411033940036
+    },
+    {
+      "season_end": 2025,
+      "market": "ML",
+      "bias_points": [
+        -3.3013173941999985,
+        -3.1027253902999985
+      ],
+      "brier_change": -0.0000739399900000215,
+      "squared_bias_contribution": -0.00012717916896351912,
+      "centered_error_contribution": 0.000053239178963493394
+    },
+    {
+      "season_end": 2025,
+      "market": "PL",
+      "bias_points": [
+        0.5246414982000014,
+        0.7139442220000014
+      ],
+      "brier_change": 0.00010991013999997468,
+      "squared_bias_contribution": 0.000023446765049364526,
+      "centered_error_contribution": 0.00008646337495060719
+    },
+    {
+      "season_end": 2025,
+      "market": "OU",
+      "bias_points": [
+        3.500889410300001,
+        3.608367346400004
+      ],
+      "brier_change": -0.00005127277600000535,
+      "squared_bias_contribution": 0.00007640882434151197,
+      "centered_error_contribution": -0.0001276816003415171
+    }
+  ],
+  "decision": "Retain original week definitions. All three primary 2024–25 weekly log-loss intervals include zero and no Holm-adjusted p-value under 0.05. The 2024–25 totals mean Brier improvement of 0.00005127 combines +0.00007641 from stronger mean overprediction and -0.00012768 from centered error. Sensitivity is insufficient for a model, feature or authority change.",
+  "qualification": "The 2023–24 validation numbers remain secondary and descriptive, no primary p values. The outcomes were already examined, forecast changes are small, and summary checks do not establish original issuance or reproduce the archived fit anew. The 88 replay ordering flips include two across independently centered prior schedule components; 86 of 362 compares within a shared component.",
+  "validation": "Two identical independent summary calculations. 47 checks across exact artifact source hashes, Brier and log-loss differences, calibration bias, primary family membership, t tails, Holm adjustment and prior-component reconciliation. All three reported Holm p values re-derived within 5e-8. Both workflows passed on the previous #99 receipt.",
+  "native_status": {
+    "last_verified_watch_ct": "2026-12-29T07:32:24-06:00",
+    "early_remote_receipt_ct": "2026-12-29T07:27:28-06:00",
+    "dec29_frozen": 11,
+    "dec29_scheduled": 11,
+    "new_pairs_since_previous": 0,
+    "new_native_grades": 0,
+    "native_candidate_count": 16,
+    "exact65_candidate_count": 10,
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00",
+    "actual_start": "pending",
+    "settlement": "pending"
+  },
+  "plan": {
+    "A3_historical": "Audit of elapsed-phase result complete. Keep original labels and freeze both endpoints.",
+    "A3_external": "25/25 Dec 26–28 graded on outside ML, including 2026020588 and 2026020589. Dec 29 schedule and comparison frozen pending verified actual starts and finals.",
+    "A3_native": "Dec 29 11/11 with actual-start and settlement gates pending. Jan 17 ordered and Feb 14 exact 6.5 sealed. Original Dec 15–16 Week 8 forecast receipts and Dec 21 raw features remain needed.",
+    "A4": "Approval, exposure, timing and independent validation evidence remain outstanding.",
+    "A5": "Dated original registry dispatch and timely forecast evidence remain outstanding. Holdout sealed."
+  },
+  "next": "Observe Dec 29 scheduled and actual starts and wait for eligible actual finals on the separate publisher panel. Continue original source recovery only when verifiable source changes are available.",
+  "unavailable": "Official Dec 29 actual starts and final settlements, native validation scores, eligible pricing, returns, cash and modeldata synchronization results."
+}

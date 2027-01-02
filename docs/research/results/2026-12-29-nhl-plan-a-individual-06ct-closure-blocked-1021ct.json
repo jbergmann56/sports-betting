@@ -1,0 +1,131 @@
+{
+  "report_key": "nhl-plan-a-individual|2026-12-28|PR99|06-CT",
+  "scheduled_ct": "2026-12-29T06:00:00-06:00",
+  "checked_utc": "2026-12-29T16:21:54.189Z",
+  "type": "Closing-slot A3 blocker and fresh schedule verification. Count the scheduled receipt once.",
+  "status": "BLOCKED",
+  "verified_head_before": "fa104549093b35922f8222bab804e028317ed511",
+  "anchor": "be3b064c4c928f353aa5e68e3e071edb9c23ed8f",
+  "commits_ahead_before": 159,
+  "reference_heads": {
+    "PR80": "d2cdbaf5cb736dee0a7026c39a0e1660b24fd1d6",
+    "PR94_status_only": "c4466282bbf282f8948bbfb1caddbe78f5fbe345"
+  },
+  "sources": [
+    {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "fa104549093b35922f8222bab804e028317ed511",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "commit": "fa104549093b35922f8222bab804e028317ed511",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "fa104549093b35922f8222bab804e028317ed511",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "path": "docs/research/plans/2026-12-29-nhl-plan-a-individual-a3-closure-1001ct.md",
+      "commit": "fa104549093b35922f8222bab804e028317ed511",
+      "sha256": "c191aad62336ba4e3bbd000f1e87f6aa4501e0e8b709660e041154f1a7bf8d5f"
+    },
+    {
+      "path": "docs/research/results/2026-12-29-nhl-plan-a-individual-06ct-evidence-wait-1018ct.json",
+      "commit": "fa104549093b35922f8222bab804e028317ed511",
+      "sha256": "a9642119d3ca98ad30d93f264fd7389ac312a79c4f67919f0f72cd180cbe2588"
+    },
+    {
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "d2cdbaf5cb736dee0a7026c39a0e1660b24fd1d6",
+      "sha256": "603be5f455be5e5d0eee8dc89f48782f3f4cc633d4f674868cde2e2f89ffceb7"
+    },
+    {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_slate_enrollment_20261229T160733Z.csv",
+      "commit": "d2cdbaf5cb736dee0a7026c39a0e1660b24fd1d6",
+      "sha256": "0344427b8de6e1b0e639f22409f496dfe01d6724ba658fc535a6468f1af2e414"
+    }
+  ],
+  "objective": "Determine whether the latest independent NHL watch or research evidence clears an A3 timing or archival gate. Preserve the original cohort definitions and both native outcome seals.",
+  "method": "Compare changed paths of the independent research head and restrict review to the official individual-game schedule evidence. Reconcile every schedule row to the previous frozen pregame identity by NHL ID, ordered teams, game state and scheduled UTC start. Recheck the last two blocker receipts and governing research plan. Ignore other-job work. Do not reopen exhausted searches or grade games.",
+  "finding": {
+    "watch": {
+      "n": 11,
+      "unique": 11,
+      "pregame": 11,
+      "identity_or_start_changes": 0,
+      "watch_utc": "2026-12-29T16:07:37.860862+00:00",
+      "first_scheduled_utc": "2026-12-30T00:00:00Z"
+    },
+    "native_dec29_candidates": 11,
+    "native_dec29_exact65": 6,
+    "native_total_candidates": 16,
+    "native_total_exact65": 10,
+    "new_native_grades": 0,
+    "new_publisher_finals": 0,
+    "new_historical_matches": 0,
+    "new_original_artifacts": 0,
+    "ordered_comparison_blocks_provisionally_occupied": 2,
+    "first_scheduled_ct": "2026-12-29T18:00:00-06:00"
+  },
+  "historical_context": {
+    "baseline": "Week 8 Structural for regular season Week 8+ comparisons, Day-0 comparator, V15 game totals only.",
+    "matched_35_date_range": "2026-12-14 through 2026-12-18, NHL individual games, five dates",
+    "week8_minus_v15_ordered_loss": -0.0049,
+    "date_resampled_95_interval": [
+      -0.02023,
+      0.00542
+    ],
+    "description": "Carryover only. The previously verified sample is unchanged and the interval crosses zero.",
+    "native_identity": [
+      "NHL-OU-DAY0-V1-2026-10-25",
+      "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22"
+    ],
+    "native_feature_asof_utc": "2026-12-29T13:13:14Z",
+    "quote_timing": "No newly verified original timed price or forecast issuance. Earlier scheduled cutoff and first remote receipt still govern."
+  },
+  "remaining": {
+    "a3_archival": {
+      "why": "The three original files are still missing. An exact original file or authorized archive path is needed to proceed.",
+      "dec15_selected_week8": {
+        "run": "NHL_V11_RESEARCH_2026-12-15_e9e9defd4542",
+        "sha256": "ab785b08216ec114791142c97715660160f9a4d60924d7391cd28e53eba8cbc6"
+      },
+      "dec16_selected_week8": {
+        "run": "NHL_V11_RESEARCH_2026-12-16_bb08fff7b892",
+        "sha256": "cc32ca8b0e0b1e1ecd122bdb99a9804adcc2cee2e8e929c33a9c0452e4dc1c56"
+      },
+      "dec21_original_feature_member": {
+        "sha256": "30a6b50b851259d262892834217d98b2cce8f00ee6e6e7771eae0806e7efae31"
+      }
+    },
+    "a3_external": "December 26–28 publisher cohort graded 25/25. December 21 separate close includes 2026020588 and 2026020589. The 11 December 29 publisher pairs still require verified actual starts and official finals. Both frozen score baselines are retained.",
+    "a3_native": "Require official December 29 starts after the December 29 18:00 CT first scheduled game. Keep January 17 ordered and February 14 exact-6.5 endpoints sealed and gather distinct eligible evidence for remaining empty ordered blocks.",
+    "a4": "Original approval, exposure, market timing and independent validation open.",
+    "a5": "Original dated v0.1 rules and dispatch, and qualifying original forecast/quote chronology still open."
+  },
+  "unavailable": "No new model comparison scores, calibration, forecast errors, realized or paper returns, actual cash or modeldata synchronization. Pregame schedule confidence supplies chronology only.",
+  "delivery": {
+    "prior_receipt_exact_bytes": true,
+    "prior_commit_ci": [
+      [
+        "Research path guard",
+        "completed",
+        "success",
+        52562133781
+      ],
+      [
+        "Verify repository contracts",
+        "completed",
+        "success",
+        52562133734
+      ]
+    ],
+    "verified_overnight_receipts": 9,
+    "preceding_06_ct_receipt": "Missed despite recorded scheduler completion",
+    "next_scheduled_run_ct": "2026-12-29T22:00:00-06:00"
+  },
+  "next": "Resume on independent official actual-start evidence or the identified original archives. Once the 11 official finals and settlement qualify, complete the separate publisher evaluation. Preserve the existing 22:00 CT scheduled research run and the two native outcome seals."
+}
