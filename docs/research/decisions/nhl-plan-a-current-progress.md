@@ -1,14 +1,14 @@
 # NHL model research plan and progress
 
-**January 2, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80) · [8:50 a.m. Central check](2026-12-29-nhl-prospective-watch.md#january-2-morning-forecast-failure-and-team-sensitivity)**
+**January 2, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80) · [8:59 a.m. Central check](2026-12-29-nhl-prospective-watch.md#january-2-equal-team-weights)**
 
-**Montreal at Florida starts at noon Central.** The 7:08 a.m. betsheet run failed a certificate check before scoring. No verified Day-0 OU V1 and V15 V6 pairs for [today's 14 games](../reproduction/nhl-2026-12-04/jan02_slate_enrollment_20270102T144855Z.csv). Recheck for an issued rerun before each start. The watch had an 11 h 55 min gap. No puck drop fell inside it.
+**Montreal at Florida starts at noon Central.** No verified Day-0 OU V1 and V15 Conditional Count V6 pairs for [today's 14 games](../reproduction/nhl-2026-12-04/jan02_slate_enrollment_20270102T145840Z.csv). Chat access returned. The morning alert was waiting for prices. The 7:08 a.m. run failed certificate verification. No new run or missed cutoff. Recheck before each start.
 
-**Morning analysis.** [Compared 96 groups of 13 games](2027-01-02-nhl-ml-disjoint.md) with no team appearing twice. Day-0 beat Week 8 on both losses in every group. PuckCast and MomentumNHL each lost their full-sample lead in some groups. Only three historical dates. All 1,376 scoped tests passed.
+**This run.** [Equal team weights](2027-01-02-nhl-ml-team-weights.md) left Day-0 and PuckCast nearly tied on Brier and reduced MomentumNHL's advantage by 47%. Week 8 still trailed. All 22 games from the [earlier comparison](2027-01-02-nhl-ml-disjoint.md) were retained. Verified the original V3 master separately. All 1,380 scoped tests passed.
 
 **Coverage through January 17.** 34 sealed pairs. No early pair verified for 121 upcoming games across [68 start times](../reproduction/nhl-2026-12-04/jan02_17_start_times_1753.csv). No reschedules. [Five January 1 starts](../reproduction/nhl-2026-12-04/jan01_starts_1723.csv) verified. Retain the [December 31 follow-up gaps](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [December 30 Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch). Never backfill.
 
-**Current plan.** Monitor issuance through January 17, keep results sealed and verify starts. Next isolate the effect of equal team weights using all 22 historical games. Continue Grand Salami distribution and authority checks. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) lacks verified joint uncertainty and approval. No sizing, authority or daily app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Current plan.** Monitor issuance through January 17, keep results sealed and verify starts. Next repeat the weighting check without December 19 because its forecast completion time is unknown. Continue Grand Salami distribution and authority checks. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) lacks verified joint uncertainty and approval. No sizing, authority or daily app change. [Research package](nhl-plan-a-research-package-v3.md).
 
 **Previous night · January 1–2, 10 p.m. to 6 a.m. Central.**
 
