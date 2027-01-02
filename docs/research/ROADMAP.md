@@ -709,3 +709,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 5:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-remaining-puck-drop-times) verified 68 remaining start times across 121 games and identified the two dates where the lowest NHL ID starts later than the earliest game.
 
 [January 1, 6:23 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-evening-source-comparison) verified unchanged NHL forecast files and 68 scheduled start times after changes in the database and January 2 status feed.
+
+[January 1, 6:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-nhl-catalog-baseline) established a reproducible baseline for five NHL tables and reconfirmed 121 remaining games.
