@@ -711,3 +711,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 6:23 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-evening-source-comparison) verified unchanged NHL forecast files and 68 scheduled start times after changes in the database and January 2 status feed.
 
 [January 1, 6:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-nhl-catalog-baseline) established a reproducible baseline for five NHL tables and reconfirmed 121 remaining games.
+
+[January 1, 7:23 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-first-nhl-catalog-comparison) confirmed all five monitored NHL tables still matched the baseline after a database change and verified the January 2 schedule.
