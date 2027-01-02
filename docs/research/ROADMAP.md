@@ -719,3 +719,5 @@ The [November 14 pregame reconstructed margin forecast](decisions/2026-12-22-nhl
 [January 1, 8:23 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-official-status-check) verified official status for all five January 1 games and unchanged start times for the 14 January 2 games.
 
 [January 1, 8:53 p.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-1-pre-overnight-check) verified the January 2 forecast check and 68 remaining start times.
+
+[January 2, 8:50 a.m. Central](decisions/2026-12-29-nhl-prospective-watch.md#january-2-morning-forecast-failure-and-team-sensitivity) recorded the morning issuance failure and [96 comparisons without repeated teams](decisions/2027-01-02-nhl-ml-disjoint.md).

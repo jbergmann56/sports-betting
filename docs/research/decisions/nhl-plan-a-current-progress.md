@@ -1,12 +1,20 @@
 # NHL model research plan and progress
 
-**January 1, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80)**
+**January 2, 2027 · [Research PR #80](https://github.com/jbergmann56/sports-betting/pull/80) · [8:50 a.m. Central check](2026-12-29-nhl-prospective-watch.md#january-2-morning-forecast-failure-and-team-sensitivity)**
 
-**January 1, 8:53 p.m. Central · [January 2 forecast check](2026-12-29-nhl-prospective-watch.md#january-1-pre-overnight-check).** No new Day-0 and V15 pairs were found. The January 2 status response matched the previous one byte for byte. The [five monitored NHL tables](../reproduction/nhl-2026-12-04/jan01_nhl_catalog_1853.csv) matched the baseline. All 68 [scheduled start times](../reproduction/nhl-2026-12-04/jan02_17_start_times_1753.csv) remain unchanged.
+**Montreal at Florida starts at noon Central.** The 7:08 a.m. betsheet run failed a certificate check before scoring. No verified Day-0 OU V1 and V15 V6 pairs for [today's 14 games](../reproduction/nhl-2026-12-04/jan02_slate_enrollment_20270102T144855Z.csv). Recheck for an issued rerun before each start. The watch had an 11 h 55 min gap. No puck drop fell inside it.
 
-**Next deadline is Montreal at Florida at noon Central on January 2.** Both feeds matched [all 14 games](../reproduction/nhl-2026-12-04/jan02_slate_enrollment_20270102T025353Z.csv). [All five January 1 starts](../reproduction/nhl-2026-12-04/jan01_starts_1723.csv) remain verified. All 34 pairs remain sealed. All 1,372 scoped tests passed. No reschedules or new missed cutoffs. No early forecasts for the other 121 games through January 17. Retain the [three missed December 31 follow-ups and exclusions](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [December 30 Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch).
+**Morning analysis.** [Compared 96 groups of 13 games](2027-01-02-nhl-ml-disjoint.md) with no team appearing twice. Day-0 beat Week 8 on both losses in every group. PuckCast and MomentumNHL each lost their full-sample lead in some groups. Only three historical dates. All 1,376 scoped tests passed.
 
-**Current plan.** Tonight, [test the influence of individual games and teams](2027-01-01-nhl-side-audit.md#next-comparison) on the four-model comparison using 22 previously graded moneylines. Recheck before each start through January 17. Verify actual starts while keeping results sealed. Preserve unmatched and late editions separately. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) still lacks verified joint uncertainty and approval. No sizing, model or app change. [Research package](nhl-plan-a-research-package-v3.md).
+**Coverage through January 17.** 34 sealed pairs. No early pair verified for 121 upcoming games across [68 start times](../reproduction/nhl-2026-12-04/jan02_17_start_times_1753.csv). No reschedules. [Five January 1 starts](../reproduction/nhl-2026-12-04/jan01_starts_1723.csv) verified. Retain the [December 31 follow-up gaps](2026-12-29-nhl-prospective-watch.md#december-31-evening-coverage-gap) and [December 30 Washington gap](2026-12-29-nhl-prospective-watch.md#december-30-afternoon-watch). Never backfill.
+
+**Current plan.** Monitor issuance through January 17, keep results sealed and verify starts. Next isolate the effect of equal team weights using all 22 historical games. Continue Grand Salami distribution and authority checks. Original rules and issuance gaps block v0.1 and dependent discovery. [Adjusted Kelly](2026-12-30-nhl-kelly-inputs-results.md) lacks verified joint uncertainty and approval. No sizing, authority or daily app change. [Research package](nhl-plan-a-research-package-v3.md).
+
+**Previous night · January 1–2, 10 p.m. to 6 a.m. Central.**
+
+**No completed PR #80 checks verified.** The [last prior commit](https://github.com/jbergmann56/sports-betting/commit/d4d3333b156d63e1f5a4e73e184b0ce32146c3a2) was at 8:57 p.m. The morning catch-up is reported separately. No scheduled start fell in the gap.
+
+Other branches recorded [January 2 publisher forecasts at 4:06](https://github.com/jbergmann56/sports-betting/commit/8233c21c599b10ae103d805a011d4a22987b7f90), [14 publisher pairs and a confidence comparison at 5:01](https://github.com/jbergmann56/sports-betting/commit/fad00fc974ae9c4bdfaba06c90f5d8678e6350b4) and [Grand Salami slate-size sensitivity at 5:07](https://github.com/jbergmann56/sports-betting/commit/bf908f18b1106bd07521a20326cb65a04dcd63ca). These contributed zero native totals enrollments.
 
 **Previous night · December 31–January 1, 10 p.m. to 6 a.m. Central.**
 
