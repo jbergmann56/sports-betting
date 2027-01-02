@@ -1,0 +1,254 @@
+{
+  "archives": {
+    "NHL_POST_DEC05_RUN_EVIDENCE_2026-12-06_to_10.zip": "af27aaf8e37191e5322386473f5496abcf6cc5f9e30401864bd37bc4d7b68f5f",
+    "NHL_RUN_EVIDENCE_2026-12-11_12.zip": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1",
+    "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba",
+    "NHL_RUN_EVIDENCE_2026-12-13.zip": "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3"
+  },
+  "authority": {
+    "models/NHL_OU_CONDITIONAL_COUNT_V6.joblib": "88dde89dcd47d4264e455bbc313cc79571eaf4be3547faf9ef7ce6fd4f1166ff",
+    "models/PRIOR_SRS_FROZEN.csv": "717d8b0cd167a6ebfc0c3baa2e6541ee9ad8a70a5a142d0ee2245b02edc8acea",
+    "pipeline/grand_salami.py": "8565cc913c7a4fb5dc7894b30cf175ad1d7a874dd6dd75259a82ffea3afcf398",
+    "pipeline/score.py": "efe1f509b2a5f69f5baffffb8550348a67d5aaf571356993e9df7a3096ed8263"
+  },
+  "authority_sha256": "9a07e822a91341d8a4f48825e48bba278ca67a7af401f8a69953f88c35ef879a",
+  "release": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+  "revision": {
+    "added": 12.523855605406244,
+    "changed_means": 9,
+    "shared_change": 0.10344364412375295,
+    "shared_line_changes": 2
+  },
+  "runs": [
+    {
+      "GS": {
+        "line": 25.5,
+        "max_error": 3.3306690738754696e-16,
+        "over_current_srs": 0.45637720099698287,
+        "over_sum": 0.4470785799755852,
+        "over_v15": 0.4531479003044615
+      },
+      "current_srs_only": 25.116940664449317,
+      "date": "2026-12-11",
+      "file": "NHL_RUN_EVIDENCE_2026-12-11_12.zip",
+      "games": 4,
+      "history_games": 509,
+      "integer_lines": 2,
+      "lead_minutes": 269.19112383333334,
+      "market_sum": 25.0,
+      "max_errors": [
+        8.881784197001252e-16,
+        0.0,
+        2.7755575615628914e-16
+      ],
+      "members": {
+        "daily_receipt.json": "200077babfc153699c511e70dedbcf181a2620e0e7df12ac78843fd9349774ff",
+        "intake/board.json": "4383283407b0ec0127fd021d51e1aba00236da1ce7df9948be8d1093c075e986",
+        "intake/raw.json": "a696cfb5e2d88abe5dde458eec7395aa840b202135109055b6672aa966692787",
+        "intake/receipt.json": "202c66ada7e2c88d086c93c6f1fa3e56de81655fae8b265f8a7ae9728b5d52bc",
+        "run/asof/state_receipt.json": "0d176e7da49930d0b4d7a9688d52c7c64ef32add2f4e58305a217af6d2feda2f",
+        "run/scored/all_scored.csv": "4b9cd6ad6f95cafe1f9a536bfefef539c2abae7d9884f5787ef7547057602764",
+        "run/scored/audit.json": "2d69faa69ecba85965db0d3220c07f2395475cec8def4f7d00f0219f3fdac2bd",
+        "run/scored/gs_audit.json": "7daef842b3c2b00232ca29124f5c623048a5df3292cec8be4b71fb2800edc23e",
+        "run/scored/gs_spec.json": "b77aad6c050a21a8676df4e496d57b11b8e62e21a980562631e1afa235fab562",
+        "run/scored/pregame_features.csv": "cf2504f3ca9cb74da3feaee218c92a36ad5b5c6058120e94dddc314c288523dc",
+        "run/scored/v15_all.csv": "0f9619b296d8287e8369356bdce3bd8350d213fe500e3d2e8beb7cc42ad87f4b",
+        "run/scored/v15_features.csv": "c5d74690135b1eb04b43f4e0ef6a3de531830d7209680b703fc90ce4209b8c37"
+      },
+      "numeric_sides": {
+        "ML": {
+          "Day-0 Champion": 8,
+          "V15 Conditional Count": 0,
+          "Week 8 Structural": 8
+        },
+        "OU": {
+          "Day-0 Champion": 8,
+          "V15 Conditional Count": 8,
+          "Week 8 Structural": 8
+        },
+        "PL": {
+          "Day-0 Champion": 8,
+          "V15 Conditional Count": 0,
+          "Week 8 Structural": 8
+        }
+      },
+      "started_utc": "2026-12-11T19:30:48.532570+00:00",
+      "v15": 25.076324577601564
+    },
+    {
+      "current_srs_only": 68.84670060019518,
+      "date": "2026-12-12",
+      "file": "NHL_RUN_EVIDENCE_2026-12-11_12.zip",
+      "games": 11,
+      "history_games": 509,
+      "integer_lines": 4,
+      "lead_minutes": 1349.0410955333332,
+      "market_sum": 69.5,
+      "max_errors": [
+        1.7763568394002505e-15,
+        0.0,
+        3.885780586188048e-16
+      ],
+      "members": {
+        "daily_receipt.json": "6c67298277ca2e361827eb55a000637e93e008108417247bbaf17fc3025f9ad0",
+        "intake/board.json": "e90d042dca68c30efebf9ddeccb9532846e22a7a866460f76424fcee9ef7de89",
+        "intake/raw.json": "eb5ec32d41393cfd1452f9ca479a489e812bf546d5633e67721c1e1901b18ceb",
+        "intake/receipt.json": "ae6c2a4b669585fa4b27e4df631be56fe48d9bea09db189c049a884f53b68dcd",
+        "run/asof/state_receipt.json": "2d992ed40c1de9b803b48ab003d80f2065020ce85b309b19479bb05a4cfc452f",
+        "run/scored/all_scored.csv": "ef8faca563800b7b8cacdb7621ca2913b7961b431971e075184fc0d7a92a7a3c",
+        "run/scored/audit.json": "02cec8e586d4d11a9b6c5e624b2ea432ef114f8db33f1dc1a65f95db593070cc",
+        "run/scored/gs_audit.json": "fe7deeead008f5863a83be0324b3de7b5495d10885fdd1f609e43ceac241949f",
+        "run/scored/pregame_features.csv": "8a833e8471d93852e170603ada7a107b29a986e66c3d21921b231c215b182c98",
+        "run/scored/v15_all.csv": "4a8d8ed8d9c189caee3a4c259eab3411cba5f1379b888f7ad0e48c161564dfa6",
+        "run/scored/v15_features.csv": "f6a1889685a52ea7060dc79858863e692b28a830c165c8b2172060236b68df19"
+      },
+      "numeric_sides": {
+        "ML": {
+          "Day-0 Champion": 22,
+          "V15 Conditional Count": 0,
+          "Week 8 Structural": 22
+        },
+        "OU": {
+          "Day-0 Champion": 22,
+          "V15 Conditional Count": 22,
+          "Week 8 Structural": 22
+        },
+        "PL": {
+          "Day-0 Champion": 22,
+          "V15 Conditional Count": 0,
+          "Week 8 Structural": 22
+        }
+      },
+      "started_utc": "2026-12-11T19:30:57.534268+00:00",
+      "v15": 68.88362214316436
+    },
+    {
+      "GS": {
+        "line": 82.5,
+        "max_error": 5.551115123125783e-16,
+        "over_current_srs": 0.44820806645806,
+        "over_sum": 0.42675396199400495,
+        "over_v15": 0.4491608061908968
+      },
+      "current_srs_only": 81.48924050206875,
+      "date": "2026-12-12",
+      "file": "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip",
+      "games": 13,
+      "history_games": 513,
+      "integer_lines": 5,
+      "lead_minutes": 17.60703446666667,
+      "market_sum": 81.0,
+      "max_errors": [
+        1.7763568394002505e-15,
+        8.881784197001252e-16,
+        3.885780586188048e-16
+      ],
+      "members": {
+        "daily_receipt.json": "bd2e4adcad11ed2d5cfb5ca5d56d36a249b69257c55da6c5f3c7efde2367bfb5",
+        "intake/board.json": "40392dd11b8659520e62ec1a9b86a53b7b4007941d0d4eb46d2ec7392e51621f",
+        "intake/raw.json": "a7c8a2c9bea09fac034ab72e9cf9ab3db5520ceda713b1e2e9bd2de0d7f2e120",
+        "intake/receipt.json": "8cc66b0e975141d5727395e4cd609e8bc40c6663ca2d7012baa854f197fd95ac",
+        "run/asof/state_receipt.json": "aa1c3820422773622bad65ec8b9b4ec206966affd4dae529a1839a2aee5e391b",
+        "run/scored/all_scored.csv": "97356393a287d982e5c5b8bda543dbb7fbc06cf933b41cdc708fa340f55e3b06",
+        "run/scored/audit.json": "a872b1793e0648e8854bfb8ebfa7343197f7861cea0f1e895f241888e18cb075",
+        "run/scored/gs_audit.json": "22eab9160778d26b6e5fe4e3dda1a8a54480b03df641c66b45ddf11819040004",
+        "run/scored/gs_spec.json": "86c09b635d00bb3c34e1e73fd566708f1a0a66a6a20d50848728772a4e131d7e",
+        "run/scored/pregame_features.csv": "4db559cecbaa07b612767ace3cd37fa1960ba14c7394dc57f69afb4df725ad45",
+        "run/scored/v15_all.csv": "ae822eab75481b0918c811a1b7f4319758dac3f438a86e9d08ebd220800ed89d",
+        "run/scored/v15_features.csv": "918dacee55f69266ceb9855180ba6255a37ba2a49ba05980862544045d575077"
+      },
+      "numeric_sides": {
+        "ML": {
+          "Day-0 Champion": 26,
+          "V15 Conditional Count": 0,
+          "Week 8 Structural": 26
+        },
+        "OU": {
+          "Day-0 Champion": 26,
+          "V15 Conditional Count": 26,
+          "Week 8 Structural": 26
+        },
+        "PL": {
+          "Day-0 Champion": 26,
+          "V15 Conditional Count": 0,
+          "Week 8 Structural": 26
+        }
+      },
+      "started_utc": "2026-12-12T17:42:23.577932+00:00",
+      "v15": 81.51092139269434
+    },
+    {
+      "GS": {
+        "line": 25.5,
+        "max_error": 5.551115123125783e-17,
+        "over_current_srs": 0.45099609809122676,
+        "over_sum": 0.48677453854773745,
+        "over_v15": 0.4530846865137943
+      },
+      "current_srs_only": 25.049263531644158,
+      "date": "2026-12-13",
+      "file": "NHL_RUN_EVIDENCE_2026-12-13.zip",
+      "games": 4,
+      "history_games": 526,
+      "integer_lines": 3,
+      "lead_minutes": 24.586704333333333,
+      "market_sum": 25.5,
+      "max_errors": [
+        1.7763568394002505e-15,
+        0.0,
+        2.7755575615628914e-16
+      ],
+      "members": {
+        "daily_receipt.json": "0267772eca2786f59acaa83e9c45cfe63b51689c652b17e13db3b19a8cb121e6",
+        "intake/board.json": "2293c3db12a6e9fa6e6169fa901eecdeec32cb9415fb39a0837a1426bb4b4e1b",
+        "intake/raw.json": "910c1780ad22156e96e6afbee23eaeea19c9cf493345a078553eb77c0e4ca63e",
+        "intake/receipt.json": "15bad8f645ade414f4ada3a0cfcba98ca38da2ff05942c45422247a5caff5fc3",
+        "run/asof/state_receipt.json": "61a8970a65177fd33ebf2540b6f8bb85fa0bcd1892d64682343ec652a20a9886",
+        "run/scored/all_scored.csv": "cd1d36304b32fc2004bc986ee914decd554b8f276dbdc50ace73fa4da282daa8",
+        "run/scored/audit.json": "35e2cd946977d0de2c81cf2e1ac82530deafb3dc9597958857efd2c2cb1eebc7",
+        "run/scored/gs_audit.json": "8582b2c9ed8c76818a85d8794f2596ff8b9e7c1d5ffb1ed0a39ee6d3540963ae",
+        "run/scored/gs_spec.json": "a610c656bb400ffb83c5f9e072f0e4122203813c63f950a50b5897a10132fb2d",
+        "run/scored/pregame_features.csv": "d74ccb27a5a707328153fead6c52b01eb5b2d9ea0feb3bceda491dd8373643cb",
+        "run/scored/v15_all.csv": "c3860e2f2009450eae950e8cda2b8f918f2070c0e7524acfb65eb90862d114fb",
+        "run/scored/v15_features.csv": "aab77b7bbbf317e77f3182290b4fdf105948f02a160bc21cc024c6bbb2a13d43"
+      },
+      "numeric_sides": {
+        "ML": {
+          "Day-0 Champion": 8,
+          "V15 Conditional Count": 0,
+          "Week 8 Structural": 8
+        },
+        "OU": {
+          "Day-0 Champion": 8,
+          "V15 Conditional Count": 8,
+          "Week 8 Structural": 8
+        },
+        "PL": {
+          "Day-0 Champion": 8,
+          "V15 Conditional Count": 0,
+          "Week 8 Structural": 8
+        }
+      },
+      "started_utc": "2026-12-13T17:35:24.797740+00:00",
+      "v15": 25.075529573596917
+    }
+  ],
+  "shared_decomposition": {
+    "line": -0.08276577896182946,
+    "no_vig": 0.18620942308558242,
+    "ratings_rest_flags": 0.0,
+    "scoring": 0.0
+  },
+  "shared_input_changes": {
+    "line": 2,
+    "no_vig": 9,
+    "ratings_rest_flags": 0,
+    "scoring": 0
+  },
+  "srs_sensitivity_latest": {
+    "max_abs": 0.042718385979764406,
+    "mean_abs": 0.016832730010282616
+  },
+  "tolerance": 1e-10,
+  "unique_games": 21
+}

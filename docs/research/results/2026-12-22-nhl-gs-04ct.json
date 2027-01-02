@@ -1,0 +1,246 @@
+{
+  "report_key": "nhl-gs|2026-12-21|PR94|04-CT",
+  "generated_at_utc": "2026-12-22T10:04:36Z",
+  "scope": "NHL Grand Salami aggregate research A1/A2 only",
+  "assigned_pr": {
+    "number": 94,
+    "branch": "research/nhl-gs-recovery-20261218",
+    "starting_head": "589caaa32c34a0490d97da5ea12b99bc510aa775"
+  },
+  "read_only_heads": {
+    "pr80": "bf1e776a5178f8ef94205c76c76dc2e7c50686b5",
+    "pr99": "86557eb600946fc7dceee9d769b758b8410fd70c"
+  },
+  "previous_verified_receipt": {
+    "report_key": "nhl-gs|2026-12-21|PR94|03-CT",
+    "sha256": "e1a85088943c9aa2915e92abc27a032a78bac4e33e32a5d5c6097ade8a567537"
+  },
+  "delta_intake": {
+    "pr80_commits": 0,
+    "pr94_commits_before_this_result": 0,
+    "pr99_commits": 1,
+    "pr99_paths": [
+      "docs/research/results/2026-12-22-nhl-plan-a-individual-04ct.json"
+    ],
+    "pr99_scope": "individual-game only; no A1/A2 source and no credit here",
+    "drive_queries": [
+      "NHL Grand Salami",
+      "NHL V15",
+      "NHL October 25"
+    ],
+    "drive_modified_after_utc": "2026-12-22T09:00:00Z",
+    "drive_results": 0,
+    "a1_a2_new_sources": 0
+  },
+  "primary_cohort": {
+    "reviewed_dates": 5,
+    "reviewed_games": 35,
+    "eligible_dates": 0,
+    "new_dates": 0
+  },
+  "historical_market_agreement": {
+    "evidence_class": "retrospective descriptive market-agreement robustness; no outcomes",
+    "dates": 8,
+    "physical_games": 84,
+    "metric": "D=((p_over_model-p_over_market)^2+(p_under_model-p_under_market)^2)/2; response is model D minus market-sum Poisson D",
+    "registered_weighting": "equal weight per slate",
+    "exploratory_diagnostic": {
+      "objective": "Test whether the two influential eight-game dates identify a game-count effect after conditioning on direct-total minus constituent-line-sum displacement.",
+      "model": "OLS: delta_D = intercept + beta_games*game_count + beta_displacement*direct_minus_constituent_sum",
+      "validation": "Leave one slate date out, refit the other seven dates; compare full model with displacement-only model. No tuning and no outcome data.",
+      "integer_split": {
+        "full_sample": {
+          "beta_games": -0.00047444337212627246,
+          "beta_displacement": -0.006879049407994672
+        },
+        "loo_beta_games_range": [
+          -0.0034095837609849013,
+          0.0004235098825192158
+        ],
+        "loo_beta_games_signs": {
+          "negative": 6,
+          "positive": 2
+        },
+        "loo_full": {
+          "rmse": 0.012140673974960275,
+          "mae": 0.009392936118084057
+        },
+        "loo_displacement_only": {
+          "rmse": 0.008210521562745507,
+          "mae": 0.007081795447477805
+        },
+        "full_vs_displacement_only": {
+          "rmse_increase_pct": 47.86726862818895,
+          "mae_increase_pct": 32.63495377333116
+        },
+        "influential_date_errors": [
+          {
+            "date": "2024-01-16",
+            "full_loo_error": 0.015681166964670937
+          },
+          {
+            "date": "2024-12-27",
+            "full_loo_error": 0.007676315275472743
+          }
+        ],
+        "all_loo_rows": [
+          {
+            "date": "2023-11-28",
+            "error": -0.004327765649464356,
+            "beta_games": -0.00038727273700672835
+          },
+          {
+            "date": "2023-12-07",
+            "error": -0.009130994541214394,
+            "beta_games": 0.0004235098825192158
+          },
+          {
+            "date": "2024-01-11",
+            "error": -0.004469328586295063,
+            "beta_games": -0.0003314672206689662
+          },
+          {
+            "date": "2024-01-16",
+            "error": 0.015681166964670937,
+            "beta_games": 0.000027205334089503222
+          },
+          {
+            "date": "2024-10-09",
+            "error": -0.026637188045125694,
+            "beta_games": -0.0034095837609849013
+          },
+          {
+            "date": "2024-12-12",
+            "error": 0.0007246994080712761,
+            "beta_games": -0.0004924749924692796
+          },
+          {
+            "date": "2024-12-27",
+            "error": 0.007676315275472743,
+            "beta_games": -0.0004835385324052702
+          },
+          {
+            "date": "2025-01-16",
+            "error": 0.006496030474358001,
+            "beta_games": -0.0002512385335523594
+          }
+        ]
+      },
+      "parity": {
+        "full_sample": {
+          "beta_games": -0.0004905311150914297,
+          "beta_displacement": -0.005807913645953374
+        },
+        "loo_beta_games_range": [
+          -0.0028774116136880234,
+          0.0001736937826951443
+        ],
+        "loo_beta_games_signs": {
+          "negative": 6,
+          "positive": 2
+        },
+        "loo_full": {
+          "rmse": 0.01014279304556724,
+          "mae": 0.007770083717086351
+        },
+        "loo_displacement_only": {
+          "rmse": 0.00710659011581402,
+          "mae": 0.005988552511030964
+        },
+        "full_vs_displacement_only": {
+          "rmse_increase_pct": 42.72376597317573,
+          "mae_increase_pct": 29.748945221299984
+        },
+        "influential_date_errors": [
+          {
+            "date": "2024-01-16",
+            "full_loo_error": 0.015428976605665175
+          },
+          {
+            "date": "2024-12-27",
+            "full_loo_error": 0.004006987365914114
+          }
+        ]
+      },
+      "v14_reference": {
+        "full_sample": {
+          "beta_games": -0.0005119932805852483,
+          "beta_displacement": -0.006789721515310781
+        },
+        "loo_beta_games_range": [
+          -0.0034367500317751144,
+          0.00039397715626242466
+        ],
+        "loo_beta_games_signs": {
+          "negative": 7,
+          "positive": 1
+        },
+        "loo_full": {
+          "rmse": 0.012092361706924577,
+          "mae": 0.009346222324643052
+        },
+        "loo_displacement_only": {
+          "rmse": 0.008189554689160362,
+          "mae": 0.007067482179977872
+        },
+        "full_vs_displacement_only": {
+          "rmse_increase_pct": 47.65591251170156,
+          "mae_increase_pct": 32.24260191445314
+        },
+        "influential_date_errors": [
+          {
+            "date": "2024-01-16",
+            "full_loo_error": 0.015566359665207984
+          },
+          {
+            "date": "2024-12-27",
+            "full_loo_error": 0.0076906731539726925
+          }
+        ]
+      },
+      "interpretation": "Game count is not a stable unique explanation. Its leave-one-date coefficient crosses zero, and adding game count worsens leave-one-date prediction error for every method. Both influential dates retain positive residuals after conditioning.",
+      "warning": "n=8 post-hoc diagnostic with three fitted parameters. Coefficients are descriptive, not uncertainty intervals, discovery rules, segment definitions or eligibility criteria."
+    }
+  },
+  "gates": {
+    "P0": "blocked; authenticated operational receipt and independent readback missing",
+    "P1": "blocked; original October 25 coverage/timing/void rules or exact issued V15 ledger missing",
+    "P2": "zero eligible primary dates",
+    "P3_P4": "advanced descriptive leave-one-date robustness only",
+    "P5": "not eligible"
+  },
+  "unavailable_metrics": [
+    "primary-cohort Brier score",
+    "primary-cohort log loss",
+    "calibration",
+    "predictive uncertainty interval",
+    "EV",
+    "ROI",
+    "CLV",
+    "Kelly",
+    "actual cash P&L"
+  ],
+  "evidence_sha256": {
+    "latest_03ct": "e1a85088943c9aa2915e92abc27a032a78bac4e33e32a5d5c6097ade8a567537",
+    "shared99": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450",
+    "scope": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed",
+    "protocol": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812",
+    "panel": "507ef9e128b735900d7801c59fa0ce4b30b141de9bcd880d3ca68ed367a7a31b",
+    "members": "529145d7092f084a93a8b8fddbfc92d2b423e235ab721db1f227096f2ec81ae1",
+    "boards": "10889fe1b36602366353e5421456c27a21c04ee867491135f277b763413e1f03",
+    "market_sides": "9ec367bb0fcc78f9d0f0cb961e5859397bd03569b1d824928d04e65c959928a9"
+  },
+  "tests": {
+    "deterministic_checks": [
+      "8 unique regular-season slate dates",
+      "84 non-overlapping constituent game IDs",
+      "all leave-one-date fits use seven dates",
+      "full-model and displacement-only errors recomputed for all three methods",
+      "no outcome, pricing-return or cash metric computed"
+    ],
+    "source_pr80_reported": "six Grand Salami and 34 scoped NHL tests passed at the unchanged PR #80 head",
+    "limitations": "Private raw response bodies were not replayed; committed hashes remain the raw-byte verification boundary."
+  },
+  "decision": "Keep the registered equal-slate baseline, every date and all releases unchanged. Do not infer a slate-size rule, exclusion, weighting change or tier.",
+  "next_task": "Check new authenticated direct receipts, exact issued V15 ledger or original October 25 terms first. If absent at 06 CT, close the night with no further model fitting and carry the evidence gates forward."
+}

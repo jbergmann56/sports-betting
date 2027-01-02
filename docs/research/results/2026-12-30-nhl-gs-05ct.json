@@ -1,0 +1,638 @@
+{
+  "report_key": "nhl-gs|2026-12-29|PR94|05-CT",
+  "scheduled_ct": "2026-12-30T05:00:00-06:00",
+  "checked_utc": "2026-12-30 11:04:25 UTC",
+  "scope": "Grand Salami aggregate statistical research only. A1/A2.",
+  "verified_heads_at_start": {
+    "80": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+    "94": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+    "99": "8fe212e3ee926aafca34beed6f7423bec483c67f"
+  },
+  "previous_verified": {
+    "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+    "path": "docs/research/results/2026-12-30-nhl-gs-03ct.json",
+    "report_key": "nhl-gs|2026-12-29|PR94|03-CT",
+    "sha256": "33f90fc0cffecae72f3bf85e6a2a1797460ca6fafbdbf617f1347695590f0d18",
+    "ci": "Research path guard and repository contracts passed."
+  },
+  "source_refs": [
+    {
+      "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+      "path": "ROADMAP.md",
+      "sha256": "3558ec7488660c83c3a2617cd6c23dad0848e4e284fa83d1cf3008df14d38031"
+    },
+    {
+      "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    {
+      "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    {
+      "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+      "path": "docs/research/plans/2026-12-29-nhl-gs-night.md",
+      "sha256": "ce11f3bb628cb65050f0d810c8bffe4d3d29558079bf5374f679cb60c6e3fdf6"
+    },
+    {
+      "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+      "path": "docs/research/results/2026-12-28-nhl-gs-06ct.json",
+      "sha256": "cf5773d5fc3e85716bc16dcd8f83faaf49ca754e287c921cc2eac4e6e09ce4ee"
+    },
+    {
+      "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+      "path": "docs/research/results/2026-12-30-nhl-gs-03ct.json",
+      "sha256": "33f90fc0cffecae72f3bf85e6a2a1797460ca6fafbdbf617f1347695590f0d18"
+    },
+    {
+      "commit": "8fe212e3ee926aafca34beed6f7423bec483c67f",
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "commit": "7ec0340aa729e0ac624c99913bebd0f1a65baef0",
+      "path": "docs/engineering-policy.md",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "sha256": "e05c830ec3ef265db9e36cb7ba47598c3c1c0e469f24c062b39ead174547093d"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/decisions/2026-12-30-nhl-goal-slate-results.md",
+      "sha256": "33a3277c5733a21f475867e08b96dfe3644c8453ac46a4edc0580684ca5a7079"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/decisions/2026-12-30-nhl-goal-v15-results.md",
+      "sha256": "7dc346b5fe8d628a749c22fd92545e014e3b4477b26e9574735b0e5b09b147a6"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T091220Z.csv",
+      "sha256": "ec87f02ece7b5a9aba40b667a74868cd6a686094c5a77c4cc774a30139c29ce3"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T094222Z.csv",
+      "sha256": "0df2b0889a584753be838e5c1500a64a000b40bf93b76c2f84bc552a51cf7ef3"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T101216Z.csv",
+      "sha256": "6f459a5307548a59e0858cdc217414a81da186e430d8afca46c3906c1595183e"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T104217Z.csv",
+      "sha256": "53de2a4f36461817f0800000bce4c2d1ee024044421168f74010f7f736c40848"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/goal_slate_means.csv",
+      "sha256": "fd9e38c07de74fe87c3dc84190d701d2102e69272f6a16ff706caf24f9db0fba"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/goal_v15_coverage.csv",
+      "sha256": "5a7c185469637a98afc0df87e6a76264b366b8472d6626573befc16d685da9dd"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/goal_v15_games.csv",
+      "sha256": "aef06e980620e91599603e8e8e070d41eedcdaf23e86e5d0d731d0f82572869c"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_export_pairs.csv",
+      "sha256": "cb3e0fd8a4d3bc78d61cf995da3cbba9eac205ba6ecc25066e0b1bc63046f239"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_export_sources.csv",
+      "sha256": "4dd77db61aecddcc0db870b41bd94cf415341fbfaf3388a317d6835fb1594e7f"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/goal_display_games.csv",
+      "sha256": "354ba997323142321ec4808081268ff063a9941536e69028753c0b1619293744"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/goal_display_sources.csv",
+      "sha256": "66ff5bce9d0177bb89c16f114466992f9e07e722284f553d8c9186ffb17f2deb"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_pairs.csv",
+      "sha256": "83fcce803d16f8cdc3a53ed6b6bb30335bad11493a1dbfb9be60b662b7397eb8"
+    },
+    {
+      "commit": "da6ffac0e6077a252176a5d327174a7c1ada9639",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec29_native_sources.csv",
+      "sha256": "499ab2ded5f6097b281ed346bd8791ae2958b906af90181261c9ad9ded18d45d"
+    },
+    {
+      "commit": "272ccaa7c3216ebacc2d1c58bc1f18c456f692bd",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T084220Z.csv",
+      "sha256": "11321c30b339c668cffc97c2a052fa51e2ba3dc25545d3dd6288472480cbe019"
+    }
+  ],
+  "official_sources": [
+    {
+      "kind": "score",
+      "date": "2026-12-19",
+      "url": "https://api-web.nhle.com/v1/score/2026-12-19",
+      "checked": "2026-12-30T11:02:19.712521+00:00",
+      "sha256": "0b5d06df70b0b2bd219852b7bcebb0533460886e466ca3baa6657d0618c35e77"
+    },
+    {
+      "kind": "schedule",
+      "date": "2026-12-19",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-19",
+      "checked": "2026-12-30T11:02:19.748614+00:00",
+      "sha256": "ac623668b6901e14a6cb3ba5a56af97f47812af662609fdc24685fedfae4a455"
+    },
+    {
+      "kind": "score",
+      "date": "2026-12-20",
+      "url": "https://api-web.nhle.com/v1/score/2026-12-20",
+      "checked": "2026-12-30T11:02:19.753360+00:00",
+      "sha256": "272c95c3c94673dcad135874b30ee474a8d93ae00ef023928338112d80d0638f"
+    },
+    {
+      "kind": "schedule",
+      "date": "2026-12-20",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-20",
+      "checked": "2026-12-30T11:02:19.656235+00:00",
+      "sha256": "f9d18d80abe6b4f878dbb85908dd2274faf03ae6888fa94be19cedaf3fc55bb1"
+    },
+    {
+      "kind": "score",
+      "date": "2026-12-21",
+      "url": "https://api-web.nhle.com/v1/score/2026-12-21",
+      "checked": "2026-12-30T11:02:19.579043+00:00",
+      "sha256": "54af864fc443ffdb80092bdb7572e45ff3b359e38f4c2205336c692d5c6d6565"
+    },
+    {
+      "kind": "schedule",
+      "date": "2026-12-21",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-21",
+      "checked": "2026-12-30T11:02:19.706410+00:00",
+      "sha256": "d75762c5664bdd886bdf2006f05ddfbe42031c240181bcb4257c7989f20c242a"
+    },
+    {
+      "kind": "score",
+      "date": "2026-12-28",
+      "url": "https://api-web.nhle.com/v1/score/2026-12-28",
+      "checked": "2026-12-30T11:02:23.350423+00:00",
+      "sha256": "ab88b1a8a31885beb50d3b479617a192b43e06a697984386bee58896167f115b"
+    },
+    {
+      "kind": "schedule",
+      "date": "2026-12-28",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-28",
+      "checked": "2026-12-30T11:02:23.504257+00:00",
+      "sha256": "ffbbe58c8d5250dc9b4860b6e6c50c6e06c4d4f2b0c93e98152b39b20285d93c"
+    },
+    {
+      "kind": "score",
+      "date": "2026-12-29",
+      "url": "https://api-web.nhle.com/v1/score/2026-12-29",
+      "checked": "2026-12-30T11:02:23.471927+00:00",
+      "sha256": "71bf6348155c10e2263fef0df92512d259aca667903557d4528639854e65bcec"
+    },
+    {
+      "kind": "schedule",
+      "date": "2026-12-29",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-29",
+      "checked": "2026-12-30T11:02:23.409114+00:00",
+      "sha256": "b936e54ffac744bd18dba325402eb068e6a666f553d075aefd1efdbb1aa9b7a0"
+    },
+    {
+      "kind": "score",
+      "date": "2026-12-30",
+      "url": "https://api-web.nhle.com/v1/score/2026-12-30",
+      "checked": "2026-12-30T11:02:23.490142+00:00",
+      "sha256": "2fc40cf068ebc582587d50aaf5b1917d9f7191fed71298daeb1bd65d80d05426"
+    },
+    {
+      "kind": "schedule",
+      "date": "2026-12-30",
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-30",
+      "checked": "2026-12-30T11:02:23.419864+00:00",
+      "sha256": "203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0"
+    }
+  ],
+  "night": {
+    "plan": "docs/research/plans/2026-12-29-nhl-gs-night.md",
+    "verified_previous": [
+      [
+        "23",
+        "nhl-gs|2026-12-29|PR94|23-CT",
+        "19f1e7bfb5616fcf3cea0e66c47849f9e6dde2bf6e9b60d68301d54b69505ece"
+      ],
+      [
+        "01",
+        "nhl-gs|2026-12-29|PR94|01-CT",
+        "9f85ce1e4557ee15b0335e11c17befa1b519828d59cad2e71a20e6f2b54b9ddd"
+      ],
+      [
+        "02",
+        "nhl-gs|2026-12-29|PR94|02-CT",
+        "fec5d62d226a8cb1e92a4407aa5e1ef01731e04c0fe71f66e61b55b950eb8a35"
+      ],
+      [
+        "03",
+        "nhl-gs|2026-12-29|PR94|03-CT",
+        "33f90fc0cffecae72f3bf85e6a2a1797460ca6fafbdbf617f1347695590f0d18"
+      ]
+    ],
+    "missing": [
+      "22-CT",
+      "00-CT",
+      "04-CT"
+    ],
+    "note": "Opening reconstructed at 23 CT. Latest confirmed previous-night result was the 05 CT receipt. Keep that night's summary visible until the 06 CT close."
+  },
+  "objective": "Determine whether the new December 30 pregame evidence adds a distinct qualifying slate for the registered integer-split versus market-sum Poisson comparison on matched over, push and under outcomes.",
+  "criteria": "NHL regular-season Central dates since December 5, 2026, with exact complete official roster, authenticated active direct and constituent Over/Under pairs from one book, verified original quote-side times with a maximum 300-second spread before the exclusive scheduled first start, documented settlement and void terms, frozen pre-cutoff features and model release, and official outcomes for subsequent settlement validation. Paired three-state Brier differences, equally weighted by date. Date bootstrap with 10,000 draws and seed 20261204 when supported.",
+  "A1_P2": {
+    "dec29": {
+      "official_finals": 11,
+      "regulation": 81,
+      "official_final": 82,
+      "cutoff_ct": "December 29 18:00 CT, exclusive",
+      "new_finals": 0,
+      "eligible_direct": [
+        0,
+        1
+      ],
+      "eligible_constituents": [
+        0,
+        11
+      ],
+      "disposition": "Carry forward verified descriptive #94 totals. No book settlement labels."
+    },
+    "dec30": {
+      "official_members": "5/5, IDs 2026020637–2026020641, all FUT in score and schedule",
+      "cutoff": "15:00 CT / 21:00 UTC Dec 30, exclusive",
+      "reference_lines": {
+        "6.0": 1,
+        "6.5": 4
+      },
+      "new_watch_receipts": [
+        "2026-12-30T09:12:23.102147+00:00",
+        "2026-12-30T09:42:24.454534+00:00",
+        "2026-12-30T10:12:18.671353+00:00",
+        "2026-12-30T10:42:20.071226+00:00"
+      ],
+      "new_watch_extension_minutes": 119.94701415,
+      "export_dated_utc": "2026-12-30T06:43:26.176617Z",
+      "direct": "0/1",
+      "constituent": "0/5",
+      "original_side_clocks": "0/12",
+      "verified_book_terms": "None",
+      "aggregate_release_manifest": "Missing",
+      "slates_newly_admitted": 0
+    },
+    "library_new_title_matches": 0,
+    "cohort_size": 0
+  },
+  "A2_P1": {
+    "spread_release": "NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25",
+    "exact_v15_release": "V15-INDEPENDENT-POISSON",
+    "spread": "October 25 original scoring replay still 5/5 official and 0/5 book-verified. Original quote time, book membership and settlement/void terms remain open.",
+    "exact_v15": "Original issued forecast ledger, release digest, feature chronology and parity confirmation remain open.",
+    "handoff": "Unchanged December 21 #99 checkpoint SHA-256. The single new #99 file is out of scope. No original October 25 spread or exact issued V15 ledger evidence on changed #80 paths."
+  },
+  "P3_P4": {
+    "prospective": {
+      "dates": 0,
+      "brier": "UNAVAILABLE",
+      "log_loss": "UNAVAILABLE",
+      "calibration": "UNAVAILABLE",
+      "paired_interval": "UNAVAILABLE"
+    },
+    "historical": {
+      "classification": "Exploratory outcome-only historical aggregate research on #80, reusing previously inspected 2025 results. Neither prospectively issued nor legally settled sportsbook comparisons.",
+      "release": "NHL-GS-EMP-MEAN-v1",
+      "baseline": "Identical expanding pre-date mean with independent Poisson or tie-adjusted shape, plus unadjusted prior-season empirical as a separate comparator. Mean-matched empirical uses exponentially tilted prior completed season frequencies and independence.",
+      "population": {
+        "dates": 456,
+        "games": 2798,
+        "unique_games": 2798,
+        "weeks": 75,
+        "regular": 361,
+        "range": [
+          "2023-10-10",
+          "2025-06-17"
+        ],
+        "scores": {
+          "rps": 2.900588045824114,
+          "tie_rps": 2.9064853553625047,
+          "poisson_rps": 2.909922554309169,
+          "empirical_rps": 2.8847279582179626
+        },
+        "verified_issuances": 0
+      },
+      "comparisons": {
+        "vs_tie": {
+          "rps_delta": -0.0059,
+          "ci95": [
+            -0.01539,
+            0.0036
+          ],
+          "holm_p": 0.44
+        },
+        "vs_poisson": {
+          "rps_delta": -0.00933,
+          "ci95": [
+            -0.02071,
+            0.00204
+          ],
+          "holm_p": 0.319
+        },
+        "vs_prior_empirical": {
+          "rps_delta": 0.01586,
+          "ci95": [
+            -0.01281,
+            0.04453
+          ],
+          "holm_p": 0.44
+        }
+      },
+      "uncertainty": "75 Monday-start clusters, t intervals and Holm family as reported by #80. No interval excludes zero. No new historical performance observations added to #94."
+    },
+    "descriptive_publisher_aggregate": {
+      "hypothesis": "Forecasts that differ before puck drop can have different absolute errors on the same official slate totals. Compare MomentumNHL against PuckCast as the reference.",
+      "release_labels": {
+        "puckcast": "Game-day v2.0.0",
+        "momentum": "First pregame nhl-poisson-v2.2"
+      },
+      "population": "All six new #80 publisher aggregate inputs intersecting complete official regular-season schedules by Central date. Five dates with all 41 official finals qualify for retrospective descriptive scoring. Dec 30 is still FUT and is excluded from the scored set. Each date counts once. Publisher versions are labels carried by #80. Feature times are unavailable.",
+      "method": "Match game ID, ordered away and home teams, date, scheduled start, NHL type and schedule state. Require the pinned two publisher and two schedule receipts to precede first scheduled start. Recompute sums from embedded expected totals with full saved precision. Verify each NHL score and final state against the dated schedule and score responses. Score sums versus combined official goals including overtime and NHL shootout adjustment. Equal date-weighted absolute error and forecast-minus-actual mean. Omit one date at a time and report removal of the two shootout adjustments as a sensitivity. Both feeds are NHL sources. No legal market settlement or probability model inferred.",
+      "rows": [
+        {
+          "date": "2026-12-19",
+          "games": 9,
+          "first_start": "2026-12-19T17:00:00+00:00",
+          "publisher_receipts": {
+            "received": "2026-12-19T14:56:29.326629+00:00",
+            "m_received": "2026-12-19T15:52:46.801266+00:00",
+            "page_sha": "1a1da808846914b78a2094ebf8f6a324deba6ee842fdc056ff3f4291470a46a4",
+            "m_page": "6ee5875f89e9d4a62c1814c4166878cfd36af5f5ca785f1f0a6233c2433f3bf3"
+          },
+          "p": "53.37",
+          "m": "56.23461303556613",
+          "official_total": 57,
+          "shootout": 1,
+          "ids": [
+            "2026020567",
+            "2026020568",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ],
+          "p_abs_error": "3.63",
+          "m_abs_error": "0.76538696443387"
+        },
+        {
+          "date": "2026-12-20",
+          "games": 9,
+          "first_start": "2026-12-20T13:00:00+00:00",
+          "publisher_receipts": {
+            "received": "2026-12-20T08:16:58.820699+00:00",
+            "m_received": "2026-12-20T08:16:59.621783+00:00",
+            "page_sha": "3e383c5d50627b4def6c7e8bafd2d95dc885b3c41c80a1fa98cc4d583bb37c3c",
+            "m_page": "96a0145137fbd1eef4e2854a4f2dabf20d33f2b06b7f9b843bef08eaae1e982c"
+          },
+          "p": "53.82",
+          "m": "55.08439815292821",
+          "official_total": 58,
+          "shootout": 0,
+          "ids": [
+            "2026020577",
+            "2026020576",
+            "2026020578",
+            "2026020580",
+            "2026020579",
+            "2026020581",
+            "2026020582",
+            "2026020583",
+            "2026020584"
+          ],
+          "p_abs_error": "4.18",
+          "m_abs_error": "2.91560184707179"
+        },
+        {
+          "date": "2026-12-21",
+          "games": 5,
+          "first_start": "2026-12-21T19:00:00+00:00",
+          "publisher_receipts": {
+            "received": "2026-12-21T15:08:06.326314+00:00",
+            "m_received": "2026-12-21T08:00:13.312345+00:00",
+            "page_sha": "5c8a314450666bfc9bf2240965d4ea74fb795445b8aa342c313173c1370e104c",
+            "m_page": "a83ad55494df661b43136760846c8cb0bac426f24077f53be4aec91fb703482b"
+          },
+          "p": "30.43",
+          "m": "31.78286950243581",
+          "official_total": 33,
+          "shootout": 0,
+          "ids": [
+            "2026020585",
+            "2026020586",
+            "2026020587",
+            "2026020588",
+            "2026020589"
+          ],
+          "p_abs_error": "2.57",
+          "m_abs_error": "1.21713049756419"
+        },
+        {
+          "date": "2026-12-28",
+          "games": 7,
+          "first_start": "2026-12-28T19:00:00+00:00",
+          "publisher_receipts": {
+            "received": "2026-12-28T17:23:59.579113+00:00",
+            "m_received": "2026-12-28T17:53:40.966813+00:00",
+            "page_sha": "cca93a89325ae9d91fa5e5e4d26db54824d6f63b835d9ca0e16f7cf52fd23bd9",
+            "m_page": "bf867269356bcfed545939fd71b84cdc8a5189600f26834cb95cfc7567fa8262"
+          },
+          "p": "43.64",
+          "m": "44.76411021064313",
+          "official_total": 44,
+          "shootout": 0,
+          "ids": [
+            "2026020619",
+            "2026020620",
+            "2026020621",
+            "2026020622",
+            "2026020623",
+            "2026020624",
+            "2026020625"
+          ],
+          "p_abs_error": "0.36",
+          "m_abs_error": "0.76411021064313"
+        },
+        {
+          "date": "2026-12-29",
+          "games": 11,
+          "first_start": "2026-12-30T00:00:00+00:00",
+          "publisher_receipts": {
+            "received": "2026-12-29T08:20:18.312127+00:00",
+            "m_received": "2026-12-29T08:01:12.841408+00:00",
+            "page_sha": "b95d0739289f07f4f34c257e042d24a79a7db43343ecc6e81f42724dd571986d",
+            "m_page": "a0642042ed216f2c7931934a38e7ec4c4598f0631d10ffcde8d192c810024691"
+          },
+          "p": "66.13",
+          "m": "68.78620701551614",
+          "official_total": 82,
+          "shootout": 1,
+          "ids": [
+            "2026020626",
+            "2026020627",
+            "2026020628",
+            "2026020629",
+            "2026020630",
+            "2026020631",
+            "2026020632",
+            "2026020633",
+            "2026020634",
+            "2026020635",
+            "2026020636"
+          ],
+          "p_abs_error": "15.87",
+          "m_abs_error": "13.21379298448386"
+        },
+        {
+          "date": "2026-12-30",
+          "games": 5,
+          "first_start": "2026-12-30T21:00:00+00:00",
+          "publisher_receipts": {
+            "received": "2026-12-30T07:42:33.287735+00:00",
+            "m_received": "2026-12-30T08:12:28.149756+00:00",
+            "page_sha": "a8aebd2b3c9a5ce6dc6c058b8176f63bd8d54a1a4f668279740e8d4b7b68245c",
+            "m_page": "3e365e3e531656af58d4fd43dba4454d7ff71c9d8ef2afec99539e1ca26335b1"
+          },
+          "p": "29.63",
+          "m": "31.75235335092210",
+          "official_total": null,
+          "shootout": 0,
+          "ids": [
+            "2026020637",
+            "2026020638",
+            "2026020639",
+            "2026020640",
+            "2026020641"
+          ],
+          "p_abs_error": null,
+          "m_abs_error": null
+        }
+      ],
+      "summary": {
+        "puckcast_bias": "-5.322",
+        "momentum_bias": "-3.469560416582116",
+        "puckcast_mae": "5.322",
+        "momentum_mae": "3.775204500839368",
+        "momentum_minus_puckcast": "-1.546795499160632"
+      },
+      "omit_by_date": {
+        "2026-12-19": {
+          "puckcast_bias": "-5.745",
+          "momentum_bias": "-4.1456037796191775",
+          "puckcast_mae": "5.745",
+          "momentum_mae": "4.5276588849407425",
+          "momentum_minus_puckcast": "-1.2173411150592575"
+        },
+        "2026-12-20": {
+          "puckcast_bias": "-5.6075",
+          "momentum_bias": "-3.6080500589596975",
+          "puckcast_mae": "5.6075",
+          "momentum_mae": "3.9901051642812625",
+          "momentum_minus_puckcast": "-1.6173948357187375"
+        },
+        "2026-12-21": {
+          "puckcast_bias": "-6.01",
+          "momentum_bias": "-4.0326678963365975",
+          "puckcast_mae": "6.01",
+          "momentum_mae": "4.4147230016581625",
+          "momentum_minus_puckcast": "-1.5952769983418375"
+        },
+        "2026-12-28": {
+          "puckcast_bias": "-6.5625",
+          "momentum_bias": "-4.5279780733884275",
+          "puckcast_mae": "6.5625",
+          "momentum_mae": "4.5279780733884275",
+          "momentum_minus_puckcast": "-2.0345219266115725"
+        },
+        "2026-12-29": {
+          "puckcast_bias": "-2.685",
+          "momentum_bias": "-1.03350227460668",
+          "puckcast_mae": "2.685",
+          "momentum_mae": "1.415557379928245",
+          "momentum_minus_puckcast": "-1.269442620071755"
+        }
+      },
+      "sensitivity_excluding_shootout_adjustment": {
+        "puckcast_bias": "-4.922",
+        "momentum_bias": "-3.069560416582116",
+        "puckcast_mae": "4.922",
+        "momentum_mae": "3.46904971506582",
+        "momentum_minus_puckcast": "-1.45295028493418"
+      },
+      "limitation": "Five selected and already completed dates, captured at differing forecast vintages. The date of this descriptive evaluation follows the outcomes. December 28 MomentumNHL totals include market-linked inputs. December 29 accounts for approximately 60% of PuckCast and 70% of MomentumNHL absolute error. No inference, prospective score or calibration. No double counting of known official finals as new games."
+    }
+  },
+  "P0_P5": {
+    "status": "Open. Independent modeldata receipt and qualifying legally settled paired outcomes unavailable.",
+    "returns": "UNAVAILABLE",
+    "actual_cash": "UNAVAILABLE"
+  },
+  "crosscheck": {
+    "deltas": [
+      {
+        "pr": 80,
+        "ahead": 4,
+        "paths": 38
+      },
+      {
+        "pr": 94,
+        "ahead": 1,
+        "paths": 1
+      },
+      {
+        "pr": 99,
+        "ahead": 1,
+        "paths": 1
+      }
+    ],
+    "comparison": "The Dec 29–30 #80 V15 comparator has 16 existing physical games. Joined exact game-total market, line, native release and matching V15 file receipt and hash. No extra independent observations. Native V15 Conditional Count V6 is distinct from the requested aggregate ledger. Its native endpoint remains sealed. Other #80 individual-game results and the one new #99 individual record contribute zero aggregate observations. December 21 handoff byte-identical."
+  },
+  "validation": {
+    "assertions": 293,
+    "negative_controls_rejected": [
+      "late publisher",
+      "duplicate publisher game",
+      "different finals",
+      "wrong exact total",
+      "altered forecast snapshot",
+      "multiple dates"
+    ],
+    "reporting": "Existing engineering policy contains the standing detailed per-run requirement."
+  },
+  "next": "At the close, reconcile all #94 receipts from the December 29 night. Review new original A1/A2 material if it arrives. December 30 evidence must pass the complete same-book, settlement, quote chronology and pre-cutoff release gates strictly before the scheduled 15:00 CT first start."
+}

@@ -1,0 +1,282 @@
+{
+  "analysis_id": "nhl-gs-fallback-20261220-0300",
+  "baseline": "Poisson Grand Salami distribution with mean equal to the sum of saved constituent game-total lines.",
+  "classification": "retrospective descriptive diagnostic; not prospective validation",
+  "dates": [
+    {
+      "artifacts": {
+        "all_scored_sha256": "4b9cd6ad6f95cafe1f9a536bfefef539c2abae7d9884f5787ef7547057602764",
+        "archive": "NHL_RUN_EVIDENCE_2026-12-11_12.zip",
+        "archive_sha256": "edb3865a060a70d07014c72c202ee927b99c6367f91d133ff1b7104b71574de1",
+        "board_sha256": "4383283407b0ec0127fd021d51e1aba00236da1ce7df9948be8d1093c075e986",
+        "gs_audit_sha256": "7daef842b3c2b00232ca29124f5c623048a5df3292cec8be4b71fb2800edc23e",
+        "gs_spec_sha256": "b77aad6c050a21a8676df4e496d57b11b8e62e21a980562631e1afa235fab562",
+        "pregame_features_sha256": "cf2504f3ca9cb74da3feaee218c92a36ad5b5c6058120e94dddc314c288523dc",
+        "v15_all_sha256": "0f9619b296d8287e8369356bdce3bd8350d213fe500e3d2e8beb7cc42ad87f4b"
+      },
+      "date": "2026-12-11",
+      "direct_line": 25.5,
+      "feature_cutoff_exclusive": "2026-12-11",
+      "games": 4,
+      "market_sum": {
+        "brier": 0.39975851334597146,
+        "log_loss": 0.5925393851616599,
+        "mean": 25.0,
+        "p_over": 0.4470785799755852
+      },
+      "max_feature_history_through": "2026-12-10",
+      "official_goals": 25,
+      "outcome": "Under",
+      "v15": {
+        "brier": 0.41068603910068474,
+        "log_loss": 0.6035768975894782,
+        "mean": 25.076324577601564,
+        "p_over": 0.4531479003044617
+      }
+    },
+    {
+      "artifacts": {
+        "all_scored_sha256": "97356393a287d982e5c5b8bda543dbb7fbc06cf933b41cdc708fa340f55e3b06",
+        "archive": "NHL_RUN_EVIDENCE_2026-12-12_UPDATED.zip",
+        "archive_sha256": "0c453375630f7493179b942963522fc60e3ead68fe9b28a8c77dd635db23e5ba",
+        "board_sha256": "40392dd11b8659520e62ec1a9b86a53b7b4007941d0d4eb46d2ec7392e51621f",
+        "gs_audit_sha256": "22eab9160778d26b6e5fe4e3dda1a8a54480b03df641c66b45ddf11819040004",
+        "gs_spec_sha256": "86c09b635d00bb3c34e1e73fd566708f1a0a66a6a20d50848728772a4e131d7e",
+        "pregame_features_sha256": "4db559cecbaa07b612767ace3cd37fa1960ba14c7394dc57f69afb4df725ad45",
+        "v15_all_sha256": "ae822eab75481b0918c811a1b7f4319758dac3f438a86e9d08ebd220800ed89d"
+      },
+      "date": "2026-12-12",
+      "direct_line": 82.5,
+      "feature_cutoff_exclusive": "2026-12-12",
+      "games": 13,
+      "market_sum": {
+        "brier": 0.36423788815516145,
+        "log_loss": 0.5564402687272401,
+        "mean": 81.0,
+        "p_over": 0.42675396199400506
+      },
+      "max_feature_history_through": "2026-12-11",
+      "official_goals": 76,
+      "outcome": "Under",
+      "v15": {
+        "brier": 0.40349085963611175,
+        "log_loss": 0.5963123566906475,
+        "mean": 81.51092139269434,
+        "p_over": 0.44916080619089627
+      }
+    },
+    {
+      "artifacts": {
+        "all_scored_sha256": "cd1d36304b32fc2004bc986ee914decd554b8f276dbdc50ace73fa4da282daa8",
+        "archive": "NHL_RUN_EVIDENCE_2026-12-13.zip",
+        "archive_sha256": "31a4465b7202cde28f5ebd38f8bc65f524bd675aef575f6a10d2af627d912be3",
+        "board_sha256": "2293c3db12a6e9fa6e6169fa901eecdeec32cb9415fb39a0837a1426bb4b4e1b",
+        "gs_audit_sha256": "8582b2c9ed8c76818a85d8794f2596ff8b9e7c1d5ffb1ed0a39ee6d3540963ae",
+        "gs_spec_sha256": "a610c656bb400ffb83c5f9e072f0e4122203813c63f950a50b5897a10132fb2d",
+        "pregame_features_sha256": "d74ccb27a5a707328153fead6c52b01eb5b2d9ea0feb3bceda491dd8373643cb",
+        "v15_all_sha256": "c3860e2f2009450eae950e8cda2b8f918f2070c0e7524acfb65eb90862d114fb"
+      },
+      "date": "2026-12-13",
+      "direct_line": 25.5,
+      "feature_cutoff_exclusive": "2026-12-13",
+      "games": 4,
+      "market_sum": {
+        "brier": 0.47389890275672547,
+        "log_loss": 0.6670400343531412,
+        "mean": 25.5,
+        "p_over": 0.48677453854773745
+      },
+      "max_feature_history_through": "2026-12-12",
+      "official_goals": 24,
+      "outcome": "Under",
+      "v15": {
+        "brier": 0.4105714663066065,
+        "log_loss": 0.6034613084980937,
+        "mean": 25.075529573596917,
+        "p_over": 0.4530846865137943
+      }
+    },
+    {
+      "artifacts": {
+        "all_scored_sha256": "7352d04b5c78f46068518bad8ce183929e4de13cd4b98690bd3be9faaa1dcec7",
+        "archive": "NHL_Run_Evidence_2026-12-19.zip",
+        "archive_sha256": "c7f09b1c7a3645f9574e08ce1266ae2371556c23813838d3c2a9c56fe13d4c98",
+        "board_sha256": "dacf2301ead291f881c2d0698f26bc474cdb30f8660524c9da7ad7282bb92980",
+        "gs_audit_sha256": "40d9ed836d40b2ece08a639ccef0e181812b5ab54e0f711c62f5e7613cbff576",
+        "gs_spec_sha256": "1de7d224c69962dfb2e9cd6fa5aba4246a66f3bd25289d948e81807e906cd456",
+        "pregame_features_sha256": "05dd2a55e7a4b5d64aadd1b75c7b69ff8680c5b3589b7f5586b0350b6e9ca152",
+        "v15_all_sha256": "444d3dceefac08ba931b679c7fa8752559fab83b9c9550da7e22bca0a2d585e8"
+      },
+      "date": "2026-12-19",
+      "direct_line": 53.5,
+      "feature_cutoff_exclusive": "2026-12-19",
+      "games": 9,
+      "market_sum": {
+        "brier": 0.32360159026154667,
+        "log_loss": 0.5145737987233918,
+        "mean": 55.5,
+        "p_over": 0.5977553044094014
+      },
+      "max_feature_history_through": "2026-12-18",
+      "official_goals": 57,
+      "outcome": "Over",
+      "v15": {
+        "brier": 0.2724159566366725,
+        "log_loss": 0.4605502943786607,
+        "mean": 56.152407105488834,
+        "p_over": 0.6309363492318212
+      }
+    }
+  ],
+  "decision": "No stable V15 advantage is established: both primary and sensitivity intervals include zero and the primary leave-one-date-out sign reverses.",
+  "decision_criteria": "Directional support requires lower V15 loss on a reliable share of dates and a paired date-bootstrap upper bound below zero.",
+  "expanded_sensitivity": {
+    "coverage": {
+      "date_range": [
+        "2026-12-11",
+        "2026-12-19"
+      ],
+      "dates": 4,
+      "games": 30
+    },
+    "metrics": {
+      "brier": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261204,
+        "date_cluster_bootstrap_95": [
+          -0.05725653503749656,
+          0.025090248617831795
+        ],
+        "dates": 4,
+        "leave_one_date_out": {
+          "2026-12-11": -0.025086699531347605,
+          "2026-12-12": -0.03452851477342661,
+          "2026-12-13": -0.00033504546307019006,
+          "2026-12-19": -0.004382313071485122
+        },
+        "lower_v15_dates": 2,
+        "market_sum_mean": 0.39037422362985125,
+        "v15_mean": 0.3742910804200189,
+        "v15_minus_market_sum": -0.016083143209832382
+      },
+      "log_loss": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261204,
+        "date_cluster_bootstrap_95": [
+          -0.058801115099889334,
+          0.02545480019561286
+        ],
+        "dates": 4,
+        "leave_one_date_out": {
+          "2026-12-11": -0.025910047412123733,
+          "2026-12-12": -0.03552157259065347,
+          "2026-12-13": -0.0010379679845018048,
+          "2026-12-19": -0.004223041821273939
+        },
+        "lower_v15_dates": 2,
+        "market_sum_mean": 0.5826483717413582,
+        "v15_mean": 0.56597521428922,
+        "v15_minus_market_sum": -0.016673157452138238
+      }
+    }
+  },
+  "hypothesis": "V15 has lower date-level Brier and log loss than the market-sum control with a paired date-bootstrap upper limit below zero.",
+  "limitations": [
+    "Only three primary slate dates and 21 games; the expanded sensitivity has four dates and 30 games.",
+    "No date passes the registered paired direct-versus-constituent timing protocol.",
+    "Saved constituent lines are used as means for a Poisson control; this is a diagnostic approximation, not a market-implied distribution.",
+    "Historical prices and original per-quote timestamps are incomplete, so return and pricing-dependent metrics are unavailable."
+  ],
+  "next_action": "Capture the next complete eligible same-book slate; independently verify the original October 25 spread checkpoint before settlement; continue P0/P1 evidence recovery.",
+  "objective": "Test whether saved V15 independent-Poisson Grand Salami totals outperform a market-sum Poisson control when the paired pregame cohort is empty.",
+  "primary_fallback": {
+    "coverage": {
+      "date_range": [
+        "2026-12-11",
+        "2026-12-13"
+      ],
+      "dates": 3,
+      "games": 21
+    },
+    "metrics": {
+      "brier": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261204,
+        "date_cluster_bootstrap_95": [
+          -0.06332743645011896,
+          0.039252971480950305
+        ],
+        "dates": 3,
+        "leave_one_date_out": {
+          "2026-12-11": -0.012037232484584326,
+          "2026-12-12": -0.026199955347702836,
+          "2026-12-13": 0.025090248617831795
+        },
+        "lower_v15_dates": 1,
+        "market_sum_mean": 0.4126317680859528,
+        "v15_mean": 0.4082494550144677,
+        "v15_minus_market_sum": -0.004382313071485122
+      },
+      "log_loss": {
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261204,
+        "date_cluster_bootstrap_95": [
+          -0.06357872585504754,
+          0.039872087963407465
+        ],
+        "dates": 3,
+        "leave_one_date_out": {
+          "2026-12-11": -0.011853318945820035,
+          "2026-12-12": -0.02627060671361464,
+          "2026-12-13": 0.02545480019561286
+        },
+        "lower_v15_dates": 1,
+        "market_sum_mean": 0.6053398960806804,
+        "v15_mean": 0.6011168542594064,
+        "v15_minus_market_sum": -0.004223041821273939
+      }
+    }
+  },
+  "release_ids": {
+    "component": "NHL-OU-CONDITIONAL-COUNT-AUTH-V6-2026-10-22",
+    "grand_salami": "V15-INDEPENDENT-POISSON"
+  },
+  "source_records": {
+    "calibration": {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-market-calibration.json",
+      "sha256": "85cf11e5a5684d6dd90e37e0ce556cf58bea087bf0cb397121f4e007d9adcd16"
+    },
+    "dec19_final": {
+      "path": "docs/research/results/2026-12-20-nhl-plan-a-80.json",
+      "sha256": "ae2fc84ea2a33f1994ca043c80b8702de2b970e4bf92c92f5bbceaf728db4c8c"
+    },
+    "dec19_manifest": {
+      "path": "docs/research/results/2026-12-19-nhl-plan-a-expansion-input.json",
+      "sha256": "364e6f4af3cc93b5b4b0ad77307df0582df4308fa241f3c6820e02e10d06deb2"
+    }
+  },
+  "spread_checkpoint": {
+    "decision": "provenance recovered; settlement and exact pregame price timing remain unverified",
+    "games_expected": 5,
+    "immutable_source_sha256": "7aa985c4b3fdf9387978665529b6cc46469ac0452ad15c22e3aa680768898541",
+    "model_version": "GS_SPREAD_DAY0_V1_RESEARCH",
+    "p_loss_frozen": 0.4182456221428068,
+    "p_win_frozen": 0.5817543778571932,
+    "prospective_ledger_sha256": "d730eaff3aaf08778eee99843457aeb5461f68b87db1c54d63ee5824f3d7b53a",
+    "registered_side": "HOME_GOALS_+2.5",
+    "settlement_status": "PENDING",
+    "slate_date": "2026-10-25",
+    "snapshot_manifest_sha256": "faca13c57ef475e62fb3603ba955b4f187d49acecdea0166fc6749d1189f25f1",
+    "source_snapshot_origin": "Existing frozen research package created 2026-10-25; exact pregame price capture timestamps unverified",
+    "tracker_path": "private/Gambling/NHL_GS_SPREAD_DAY0_TRACKING_V2.zip",
+    "tracker_sha256": "f8ae7fe03d6afbf2c682dafe4762bfd4d81a06e631bbe8a3f0c1a6d383fc647e"
+  },
+  "unsupported": [
+    "model promotion",
+    "pricing or EV claims",
+    "Kelly or tier changes",
+    "prospective validation",
+    "actual cash P&L",
+    "operational modeldata synchronization"
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "report_key": "nhl-gs|2026-12-29|PR94|02-CT",
+  "scheduled_ct": "2026-12-30T02:00:00-06:00",
+  "checked_utc": "2026-12-30 08:00:05 UTC",
+  "scope": "NHL Grand Salami A1/A2 aggregate statistical research only.",
+  "verified_heads_at_start": {
+    "80": "2697422ce12e3a1231eaf35109d5e785f27fa33c",
+    "94": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+    "99": "f6299b7b306315a43a5da073c9201e0a4452636a"
+  },
+  "previous_verified": {
+    "pr": 94,
+    "path": "docs/research/results/2026-12-30-nhl-gs-01ct.json",
+    "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+    "sha256": "9f85ce1e4557ee15b0335e11c17befa1b519828d59cad2e71a20e6f2b54b9ddd",
+    "report_key": "nhl-gs|2026-12-29|PR94|01-CT"
+  },
+  "source_refs": [
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-30-nhl-gs-01ct.json",
+      "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+      "sha256": "9f85ce1e4557ee15b0335e11c17befa1b519828d59cad2e71a20e6f2b54b9ddd"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-29-nhl-gs-night.md",
+      "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+      "sha256": "ce11f3bb628cb65050f0d810c8bffe4d3d29558079bf5374f679cb60c6e3fdf6"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-28-nhl-gs-06ct.json",
+      "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+      "sha256": "cf5773d5fc3e85716bc16dcd8f83faaf49ca754e287c921cc2eac4e6e09ce4ee"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "pr": 94,
+      "path": "ROADMAP.md",
+      "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+      "sha256": "3558ec7488660c83c3a2617cd6c23dad0848e4e284fa83d1cf3008df14d38031"
+    },
+    {
+      "pr": 94,
+      "path": "docs/engineering-policy.md",
+      "commit": "36d4d57f6ff12ea27cac1c41a65ee10d6548da63",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "pr": 99,
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "commit": "f6299b7b306315a43a5da073c9201e0a4452636a",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-29-nhl-prospective-watch.md",
+      "commit": "2697422ce12e3a1231eaf35109d5e785f27fa33c",
+      "sha256": "59da0ae95ed914cf194feda05846a6b13f681086bc8b46a5d929227aebe49cd1"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-30-nhl-external-editions-results.md",
+      "commit": "2697422ce12e3a1231eaf35109d5e785f27fa33c",
+      "sha256": "ede9d3f6357cbef13d702c0068d5ab79657095f7dfb567f498fa64d28fe2ea6e"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T071227Z.csv",
+      "commit": "2697422ce12e3a1231eaf35109d5e785f27fa33c",
+      "sha256": "332cfc7a3f70ea1c335d92a0d92ed696097d4920fcfc4d59c24a414e65422aab"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T074222Z.csv",
+      "commit": "2697422ce12e3a1231eaf35109d5e785f27fa33c",
+      "sha256": "7a423f264dafa02aa12b382e47ae0aa9a5cb8d69918f8a4eb23f1f1ce9b9fc2a"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_export_pairs.csv",
+      "commit": "2697422ce12e3a1231eaf35109d5e785f27fa33c",
+      "sha256": "cb3e0fd8a4d3bc78d61cf995da3cbba9eac205ba6ecc25066e0b1bc63046f239"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_slate_enrollment_20261230T064326Z.csv",
+      "commit": "2697422ce12e3a1231eaf35109d5e785f27fa33c",
+      "sha256": "b9b0fd874628e2ac2c35747a0737e49874141bf19e187a6dbca6514c70cb0e63"
+    },
+    {
+      "pr": 80,
+      "commit": "2697422ce12e3a1231eaf35109d5e785f27fa33c",
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec30_editions_games.csv",
+      "sha256": "d06e330f59e26a807602a26d2653f1daa2bd90d6fe6ba1ee1cf590c7475c919b"
+    }
+  ],
+  "night": {
+    "plan": "docs/research/plans/2026-12-29-nhl-gs-night.md",
+    "verified_previous": [
+      "23-CT",
+      "01-CT"
+    ],
+    "missing": [
+      "22-CT",
+      "00-CT"
+    ],
+    "note": "The 10 PM plan was reconstructed at 11 PM. Midnight #94 receipt remains missing. Prior night December 28–29 is kept separately with four verified result slots."
+  },
+  "objective": "Determine whether the new December 30 pregame evidence adds a distinct qualifying slate for the registered integer-split versus market-sum Poisson comparison on matched over, push and under outcomes.",
+  "criteria": "NHL regular-season Central dates since December 5, 2026, with exact complete official roster, authenticated active direct and constituent Over/Under pairs from one book, verified original quote-side times with a maximum 300-second spread before the exclusive scheduled first start, documented settlement and void terms, frozen pre-cutoff features and model release, and official outcomes for subsequent settlement validation. Paired three-state Brier differences, equally weighted by date. Date bootstrap with 10,000 draws and seed 20261204 when supported.",
+  "official_sources": [
+    {
+      "url": "https://api-web.nhle.com/v1/score/2026-12-30",
+      "received_utc": "2026-12-30T07:58:46.695577+00:00",
+      "sha256": "2d52f4677ddfb539975063555f06d66e3ce761fb60306eb00d301f701ccd22ed"
+    },
+    {
+      "url": "https://api-web.nhle.com/v1/schedule/2026-12-30",
+      "received_utc": "2026-12-30T07:58:46.753762+00:00",
+      "sha256": "203723910adde7eb7d38860ac4d5450556d03eaef95ea17c6d50e94f8e5197f0"
+    }
+  ],
+  "A1_P2": {
+    "dec29": {
+      "official_finals": 11,
+      "regulation": 81,
+      "official_final": 82,
+      "cutoff_ct": "December 29 18:00 CT, exclusive",
+      "new_finals": 0,
+      "eligible_direct": [
+        0,
+        1
+      ],
+      "eligible_constituents": [
+        0,
+        11
+      ],
+      "disposition": "Carry forward verified descriptive #94 totals. No book settlement labels."
+    },
+    "dec30": {
+      "checks": 129,
+      "scheduled_cutoff_utc": "2026-12-30T21:00:00+00:00",
+      "ids": [
+        "2026020637",
+        "2026020638",
+        "2026020639",
+        "2026020640",
+        "2026020641"
+      ],
+      "watch_updates": [
+        "2026-12-30T07:12:30.359134+00:00",
+        "2026-12-30T07:42:24.650976+00:00"
+      ],
+      "watch_extension_s": 3538.474359,
+      "lead_s": 46873.304423,
+      "constituent_reference_lines": {
+        "6.0": 1,
+        "6.5": 4
+      },
+      "distinct_reference_model_contracts": 15,
+      "new_reference_contracts": 0,
+      "publisher_shared_ids": 5,
+      "eligible_quotes": 0,
+      "eligible_constituents": [
+        0,
+        5
+      ],
+      "eligible_slates": 0,
+      "cutoff_ct": "December 30 15:00 CT, exclusive",
+      "membership": [
+        5,
+        5
+      ],
+      "official_state": "FUT",
+      "eligible_direct": [
+        0,
+        1
+      ],
+      "original_side_times": [
+        0,
+        12
+      ],
+      "duplicate_reconciliation": "Two new watch files extend the status check by 58.97 minutes from the first frozen export observation. Pair CSV byte-identical to prior pinned export. Fifteen source contract keys are five physical game totals times three release/snapshot identities. No added game-total contract or source snapshot. New external editions cover the same five physical IDs in the moneyline market and are excluded.",
+      "feature_chronology": "Aggregate feature and release manifest absent. Earlier constituent-only export receipts and feature cutoff do not authenticate the book, original side clocks or aggregate settlement.",
+      "new_direct_evidence": "No new direct GS source in changed PR paths. A title-only Library search restricted to versions modified after the 01 CT receipt returned zero candidate items. This is bounded discovery. No historical archive checks repeated.",
+      "gate": "No qualifying pair. Require original time of each side, authenticated same book, open direct and constituent pairs, explicit settlement/void terms and frozen aggregate release/feature manifest."
+    },
+    "qualified_slates": 0
+  },
+  "A2_P1": {
+    "spread_release": "NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25",
+    "exact_v15_release": "V15-INDEPENDENT-POISSON",
+    "spread": "October 25 original scoring replay still 5/5 official and 0/5 book-verified. Original quote time, book membership and settlement/void terms remain open.",
+    "exact_v15": "Original issued forecast ledger, release digest, feature chronology and parity confirmation remain open.",
+    "handoff": "December 21 #99 shared evidence is identical to previous receipt. New #80 files yielded no aggregate spread or V15 handoff."
+  },
+  "P3_P4": {
+    "prospective": {
+      "dates": 0,
+      "brier": "UNAVAILABLE",
+      "log_loss": "UNAVAILABLE",
+      "calibration": "UNAVAILABLE",
+      "paired_interval": "UNAVAILABLE"
+    },
+    "historical": {
+      "classification": "Exploratory outcome-only historical aggregate research on #80, reusing previously inspected 2025 results. Neither prospectively issued nor legally settled sportsbook comparisons.",
+      "release": "NHL-GS-EMP-MEAN-v1",
+      "baseline": "Identical expanding pre-date mean with independent Poisson or tie-adjusted shape, plus unadjusted prior-season empirical as a separate comparator. Mean-matched empirical uses exponentially tilted prior completed season frequencies and independence.",
+      "population": {
+        "dates": 456,
+        "games": 2798,
+        "unique_games": 2798,
+        "weeks": 75,
+        "regular": 361,
+        "range": [
+          "2023-10-10",
+          "2025-06-17"
+        ],
+        "scores": {
+          "rps": 2.900588045824114,
+          "tie_rps": 2.9064853553625047,
+          "poisson_rps": 2.909922554309169,
+          "empirical_rps": 2.8847279582179626
+        },
+        "verified_issuances": 0
+      },
+      "comparisons": {
+        "vs_tie": {
+          "rps_delta": -0.0059,
+          "ci95": [
+            -0.01539,
+            0.0036
+          ],
+          "holm_p": 0.44
+        },
+        "vs_poisson": {
+          "rps_delta": -0.00933,
+          "ci95": [
+            -0.02071,
+            0.00204
+          ],
+          "holm_p": 0.319
+        },
+        "vs_prior_empirical": {
+          "rps_delta": 0.01586,
+          "ci95": [
+            -0.01281,
+            0.04453
+          ],
+          "holm_p": 0.44
+        }
+      },
+      "uncertainty": "75 Monday-start clusters, t intervals and Holm family as reported by #80. No interval excludes zero. No new historical performance observations added to #94."
+    },
+    "disposition": "No new retrospective, out-of-sample or prospective metric. Retain the prior exploratory 456-slate RPS separately."
+  },
+  "P0_P5": {
+    "status": "Open. Independent modeldata receipt and qualifying legally settled paired outcomes unavailable.",
+    "returns": "UNAVAILABLE",
+    "actual_cash": "UNAVAILABLE"
+  },
+  "crosscheck": "PR #80 advanced two commits (23 changed paths). PR #99 did not advance. PR #94 has one addition since the 01 CT recorded parent, the verified 01 CT receipt.",
+  "validation": {
+    "status": "PASS",
+    "assertions": 129,
+    "details": "Compared score and schedule feeds, all 15 watch rows across three observations, the byte-identical constituent export, exact duplicate keys and overlapping publisher identities. Verified lead to exclusive cutoff. Hashes match reported watch and export digests. No score evaluation performed.",
+    "reporting": "The standing detailed reporting standard remains in the authoritative engineering policy."
+  },
+  "next": "Before 15 CT on December 30, verify only new aggregate evidence for all active same-book pairs and original timestamps, terms and frozen manifest. Review original October 25 spread or exact issued V15 ledger when supplied."
+}

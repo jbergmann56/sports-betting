@@ -1,0 +1,159 @@
+{
+  "constituent_identity_keys": 15,
+  "decision": "Require external schedule equality and earliest scheduled cutoff. Preserve Dec 21 exclusion.",
+  "feature_history_through": "2026-12-20",
+  "heads": {
+    "80": "1ffee99ea41be6f223fbd86646c5934fc4232cc3",
+    "94": "e92c252156ac6f1ad700a0e6769a6176e31ff35f",
+    "99": "2e4eb6309e3e46e4b15250faefe0e5741acbaa5a"
+  },
+  "original_quote_times": 0,
+  "outcomes_scored": 0,
+  "primary_dates_added": 0,
+  "scheduled_cutoff_exclusive": "2026-12-21T19:00:00+00:00",
+  "slot": "2026-12-21T23:00:00-06:00",
+  "sources": {
+    "delta": {
+      "path": "docs/research/results/2026-12-21-nhl-gs-night-delta.json",
+      "pr": 94,
+      "sha256": "b0c9ed10067b296e0c4ffd6e3219cd1aebba34b21923338bee064e779fafbde6"
+    },
+    "handoff": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "native": {
+      "path": "docs/research/results/2026-12-21-nhl-native-first-pairs.json",
+      "pr": 80,
+      "sha256": "111b1042cb74951109b93f6b0607e4971dd5e28f230804c64cf48616b25b7733"
+    },
+    "new80": {
+      "path": "docs/research/decisions/2026-12-22-nhl-vegas-start-stl-final.md",
+      "pr": 80,
+      "sha256": "c8632e550153d102b776ded0737017b3dc4bd512ada7d3c37c3d26f653023a07"
+    },
+    "prot": {
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "pr": 94,
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    "sched": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/dec21_native_totals_schedule.csv",
+      "pr": 80,
+      "sha256": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e"
+    },
+    "slate": {
+      "path": "docs/research/results/2026-12-21-nhl-gs-slate-audit.json",
+      "pr": 94,
+      "sha256": "f6c78ea85d44ad2623bbea1cba78e75b3a4d9b8a8abe17fb023a9c5c964c7021"
+    },
+    "st0": {
+      "path": "docs/research/decisions/2026-12-21-nhl-wsh-tor-start.md",
+      "pr": 80,
+      "sha256": "cba9f4c88a23a4d205a43404ccb22210c703fe0794fce1dcc00c9eda833efbcf"
+    },
+    "st1": {
+      "path": "docs/research/decisions/2026-12-22-nhl-eastern-starts.md",
+      "pr": 80,
+      "sha256": "38f14027b14e490c6c64e93985e2b2ddd2efa14f98d917164081f10c989aa883"
+    },
+    "st2": {
+      "path": "docs/research/decisions/2026-12-22-nhl-utah-vancouver-start.md",
+      "pr": 80,
+      "sha256": "1229c117d3c77738d5f2440cd6a9c0c4f46fbdf01668c0b8dae464533e2f5e9d"
+    },
+    "val": {
+      "path": "scripts/research/nhl_gs_protocol_manifest_gate_20261221.py",
+      "pr": 94,
+      "sha256": "d618ba3c5ccdb271f5c86af219e453a9d98a3b14918488bfeab0675d84955f30"
+    }
+  },
+  "start_minus_schedule_minutes": {
+    "2026020585": 8.0,
+    "2026020586": 9.0,
+    "2026020587": 8.0,
+    "2026020588": 12.0,
+    "2026020589": 8.0
+  },
+  "starts_utc_to_minute": {
+    "2026020585": [
+      "st0",
+      "2026-12-21T19:08Z"
+    ],
+    "2026020586": [
+      "st1",
+      "2026-12-22T00:09Z"
+    ],
+    "2026020587": [
+      "st1",
+      "2026-12-22T00:08Z"
+    ],
+    "2026020588": [
+      "st2",
+      "2026-12-22T02:12Z"
+    ],
+    "2026020589": [
+      "new80",
+      "2026-12-22T03:08Z"
+    ]
+  },
+  "storage_lead_seconds": {
+    "constituents": 10530.626643,
+    "source": 9147.608163
+  },
+  "synthetic_only": {
+    "after_utc": "2026-12-21T19:01:00Z",
+    "before_utc": "2026-12-21T18:59:00Z",
+    "paired_subsets": [
+      {
+        "cases": 5,
+        "internal_pass_after": 4,
+        "internal_pass_before": 5,
+        "members": 1,
+        "schedule_pass_after": 0,
+        "schedule_pass_before": 0
+      },
+      {
+        "cases": 10,
+        "internal_pass_after": 6,
+        "internal_pass_before": 10,
+        "members": 2,
+        "schedule_pass_after": 0,
+        "schedule_pass_before": 0
+      },
+      {
+        "cases": 10,
+        "internal_pass_after": 4,
+        "internal_pass_before": 10,
+        "members": 3,
+        "schedule_pass_after": 0,
+        "schedule_pass_before": 0
+      },
+      {
+        "cases": 5,
+        "internal_pass_after": 1,
+        "internal_pass_before": 5,
+        "members": 4,
+        "schedule_pass_after": 0,
+        "schedule_pass_before": 0
+      },
+      {
+        "cases": 1,
+        "internal_pass_after": 0,
+        "internal_pass_before": 1,
+        "members": 5,
+        "schedule_pass_after": 0,
+        "schedule_pass_before": 1
+      }
+    ]
+  },
+  "task": "nhl-gs|2026-12-21|pr94|a1-a2",
+  "unverified": [
+    "authenticated_direct_gs_quote",
+    "original_direct_quote_times",
+    "original_constituent_quote_times",
+    "independently_verified_same_book",
+    "five_minute_prepuck_window"
+  ]
+}

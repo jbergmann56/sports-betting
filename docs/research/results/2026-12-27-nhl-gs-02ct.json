@@ -1,0 +1,535 @@
+{
+  "report_key": "nhl-gs|2026-12-26|PR94|02-CT",
+  "scheduled_ct": "2026-12-27T02:00:00-06:00",
+  "checked_utc": "2026-12-27 08:01:37 UTC",
+  "scope": "NHL Grand Salami A1/A2 only. December 26 night plan unchanged. Supplementary descriptive decomposition after priority intake.",
+  "starting_head": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+  "heads": [
+    {
+      "pr_number": 80,
+      "state": "open",
+      "head": "research/nhl-gradient-parity-20261213",
+      "head_sha": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "draft": true,
+      "base_sha": "56f331ba9cfe32a5d6b62df8930c87606850c64f"
+    },
+    {
+      "pr_number": 94,
+      "state": "open",
+      "head": "research/nhl-gs-recovery-20261218",
+      "head_sha": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "draft": true,
+      "base_sha": "8a35d1e74473fd8210cc200f069231e45b000f74"
+    },
+    {
+      "pr_number": 99,
+      "state": "open",
+      "head": "research/nhl-plan-a-20261219",
+      "head_sha": "5fa4e335c542eaa0e4036e7abc1060a5d51db21e",
+      "draft": true,
+      "base_sha": "d9e9e5f4c350534cd25379f5187977b720c9f615"
+    }
+  ],
+  "previous": {
+    "path": "docs/research/results/2026-12-27-nhl-gs-01ct.json",
+    "pr": 94,
+    "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+    "blob": "232e0a15ad54b52a394c2b833b87ecd906cab3cd",
+    "sha256": "61ab152eee4b5bedcfd34db976940bffad1fda3ac725ff96e7c14865486d677d",
+    "report_key": "nhl-gs|2026-12-26|PR94|01-CT",
+    "ci": "Research path guard and repository contracts successful."
+  },
+  "evidence": {
+    "prev": {
+      "path": "docs/research/results/2026-12-27-nhl-gs-01ct.json",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "232e0a15ad54b52a394c2b833b87ecd906cab3cd",
+      "sha256": "61ab152eee4b5bedcfd34db976940bffad1fda3ac725ff96e7c14865486d677d"
+    },
+    "last": {
+      "path": "docs/research/results/2026-12-27-nhl-gs-00ct.json",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "0bf80b98f8b5540b69c256e7551342da5d8f261a",
+      "sha256": "29a4fc3465c2cb22b3d88dce4045b6efd643550f00e044764df337432d662bf8"
+    },
+    "open": {
+      "path": "docs/research/results/2026-12-26-nhl-gs-22ct.json",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "8764dcf8e5c4364b6f55a885c47a27ed628740a9",
+      "sha256": "dab0a5dbf8f5b806ff1364d7366046a4eef9a788facfc145491b16d5e9253200"
+    },
+    "night": {
+      "path": "docs/research/plans/2026-12-26-nhl-gs-night.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "2eb7bb9fd81066f3490134af3055bcbb618e3f38",
+      "sha256": "eb2b8f1c776ad4e942c3cf3364a9261b5c6e525cc1b90e1bdecf50375eb5920e"
+    },
+    "plan": {
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "1f4ab0c84d13a9d3952faa7a0024dc84db3792a3",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b",
+      "basis": "Inherited digest, same Git blob confirmed at pinned head."
+    },
+    "protocol": {
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "6e68be2db32c110b6062ba226eb0dbaea2f9def9",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    "close": {
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-06ct.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "92adddbfbb6e96813d656eb64f5e5405c580838c",
+      "sha256": "6f84f201e2abcd2e14641bedfd97940e136e741aa005ad9b1cacbfccf504e944"
+    },
+    "rules": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "road": {
+      "path": "ROADMAP.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "dc35d5c9300b3ec40d11ee12c8b40c391442a3b1",
+      "sha256": "3558ec7488660c83c3a2617cd6c23dad0848e4e284fa83d1cf3008df14d38031",
+      "basis": "Inherited digest, same Git blob confirmed at pinned head."
+    },
+    "shared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "commit": "5fa4e335c542eaa0e4036e7abc1060a5d51db21e",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "policy": {
+      "path": "docs/engineering-policy.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    "check": {
+      "path": "scripts/research/nhl_gs_protocol_manifest_gate_20261221.py",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "7ec14448ee2648e1d992c81c818a219db4b8807b",
+      "sha256": "d618ba3c5ccdb271f5c86af219e453a9d98a3b14918488bfeab0675d84955f30"
+    },
+    "schedule": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_totals_dec22_jan17_schedule.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "3437c82dd5368695c46ee81e9924157e257e9c20",
+      "sha256": "5f1bb0af81bcecdbfa7eb1865751c83fcfd30771b81410bf8828721e99dfa082"
+    },
+    "identity": {
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-00ct-identity.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "f3bed33af3dd1a92c608cd2748bb71f224d3915a",
+      "sha256": "7cd6b2dec51b92cd720e5120e576ec6fba6ddf7d5295143b0ac37554dc02a1eb"
+    },
+    "timing": {
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-00ct.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "da4234be9168759256c9961bb59543554f789cc7",
+      "sha256": "cf529810e342dbb623028c96fe55737749d44fd68f82c8ac5165591f7f25b8e1"
+    },
+    "pr02": {
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-02ct.md",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "98a595d3df349135cf490b288ab9a1e888a3d70b",
+      "sha256": "36218c0713e732685a8e76aa207aa98d3994fdbd309131b348f2d89ed82ad744"
+    },
+    "hist03": {
+      "path": "docs/research/results/2026-12-22-nhl-gs-03ct.json",
+      "pr": 94,
+      "commit": "37ff303e047404b193d4c471ab1d0c315ec425ac",
+      "blob": "00bde102f7c35147e8660054da563be7ca8951ac",
+      "sha256": "e1a85088943c9aa2915e92abc27a032a78bac4e33e32a5d5c6097ade8a567537"
+    },
+    "panel": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/gs_direct_forecast_comparison.csv",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "d143a62a448eb50c11a3d65c1c2430828174f103",
+      "sha256": "507ef9e128b735900d7801c59fa0ce4b30b141de9bcd880d3ca68ed367a7a31b"
+    },
+    "dist": {
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-season-market-distance.md",
+      "pr": 80,
+      "commit": "62fc1788c9acc932d91ab997c851b818080eb578",
+      "blob": "a103fa2e14bee423215ba49c505714f167bb9d61",
+      "sha256": "48dad898642671b41b8445ddc192492ef2f4b899dce4a73162cdec67e6afe224"
+    },
+    "road99": {
+      "path": "ROADMAP.md",
+      "pr": 99,
+      "commit": "5fa4e335c542eaa0e4036e7abc1060a5d51db21e",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48",
+      "basis": "Inherited digest, same Git blob confirmed at pinned head."
+    },
+    "policy99": {
+      "path": "docs/engineering-policy.md",
+      "pr": 99,
+      "commit": "5fa4e335c542eaa0e4036e7abc1060a5d51db21e",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    }
+  },
+  "changes": {
+    "since": "2026-12-27 07:00:13 UTC",
+    "review": "Only 01 CT receipt on #94 since its parent. #80 unchanged. #99 added only a separate individual record. Dec 21 shared checkpoint hash unchanged. No newer PR comments identified on the three PRs. No eligible new inputs. No exhausted archive searches. Overlaps count once by stable game IDs, market, exact line, release and snapshot. Reconstructed and unverified releases excluded from prospective comparisons.",
+    "accessible_drive_metadata": {
+      "modified_after": "2026-12-27T07:00:13Z",
+      "name_terms": [
+        "Salami",
+        "nhl-gs",
+        "GS_SPREAD",
+        "V15",
+        "20261025",
+        "2026-10-25",
+        "NHL",
+        "20261227",
+        "2026-12-27",
+        "20261226",
+        "2026-12-26"
+      ],
+      "matching_files": 0,
+      "more_pages": false,
+      "limit": "Only visible named sources covered."
+    },
+    "reporting": "The standing reporting requirement is already in engineering policy and the plan. No policy edit needed."
+  },
+  "P0": "No authenticated operational receipt and independent readback for these records.",
+  "A1_P2": {
+    "question": "Can any new evidence qualify a complete direct same-book pregame slate?",
+    "population": "Prospective regular-season Chicago slates from Dec 5, 2026 after registration. Zero admitted. Prior five reviewed dates Dec 11–21, 35 games, zero eligible. No pooling.",
+    "coverage": {
+      "dec26": {
+        "games": 11,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      },
+      "dec27": {
+        "games": 7,
+        "verified_direct": 0,
+        "verified_constituents": 0,
+        "admitted": 0
+      },
+      "prospective_added": 0,
+      "prospective_total": 0
+    },
+    "cutoffs": "All original quotes and features strictly before scheduled Dec 26 17:00 CT or Dec 27 14:00 CT respectively. Minimum Dec 27 start PHI at CHI 20:00Z. No actual feature or quote timestamps verified for a paired row.",
+    "membership": [
+      [
+        "2026020612",
+        "2026-12-27T20:00:00Z"
+      ],
+      [
+        "2026020613",
+        "2026-12-27T23:00:00Z"
+      ],
+      [
+        "2026020614",
+        "2026-12-27T22:00:00Z"
+      ],
+      [
+        "2026020615",
+        "2026-12-28T00:00:00Z"
+      ],
+      [
+        "2026020616",
+        "2026-12-28T00:00:00Z"
+      ],
+      [
+        "2026020617",
+        "2026-12-28T00:00:00Z"
+      ],
+      [
+        "2026020618",
+        "2026-12-28T01:00:00Z"
+      ]
+    ],
+    "eligibility": "Require stable complete roster, original active two-sided direct and constituent pairs from one verified book, explicit settlement and void rules, span <=300 seconds, frozen pre-outcome release and scoring manifest, then legal official aggregate finals. No proxy or late substitution.",
+    "scoring": "Latest eligible quote or feature timestamp, retaining individual source times. Equal-slate negative Brier difference favors split. Paired date bootstrap 10000 draws, seed 20261204, when supported. No prospective metric at n=0.",
+    "registered_baseline": "Integer split minus market-sum Poisson three-category Over/Under/Push Brier with equal slate weights. V14 original audit only, parity matched secondary. Exact V15 only upon original verification. Threshold and half-goal zero legal push controlled by settlement.",
+    "tests": {
+      "description": "Grouped schedule by America/Chicago date. Dec 27 membership and starts agree exactly with 01 CT. Four members start on Dec 28 UTC. Synthetic complete manifest with 300s span ending 1s before scheduled start passed. Eight single faults rejected in order below. No real input provenance or legal terms inferred.",
+      "schedule": {
+        "26": [
+          11,
+          "2026-12-26T23:00:00Z"
+        ],
+        "27": [
+          7,
+          "2026-12-27T20:00:00Z"
+        ]
+      },
+      "rejections": [
+        [
+          "five_minute_capture_window_unverified"
+        ],
+        [
+          "quote_capture_not_strictly_prepuck"
+        ],
+        [
+          "same_book_identity_unverified_or_mismatched"
+        ],
+        [
+          "direct_gs_settlement_rule_missing"
+        ],
+        [
+          "constituent_total_pairs_incomplete"
+        ],
+        [
+          "feature_cutoff_not_strictly_prepuck"
+        ],
+        [
+          "official_slate_membership_incomplete_or_extra"
+        ],
+        [
+          "direct_gs_side_pair_incomplete"
+        ]
+      ],
+      "paired_rows": 40,
+      "prior_deltas_checked": 24,
+      "full_and_era_checks": 12,
+      "loo_range_checks": 6,
+      "tolerance": 1e-12
+    }
+  },
+  "A2_P1": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing",
+    "spread": "Original Oct 25 checkpoint already replayed. Original quote time, book coverage and void rules still missing. Recent V11 archived receipts label saved inputs unverified. They cannot establish direct original quote times or exact historical V15 issuance.",
+    "spread_release": "NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25",
+    "source_tag": "GS_SPREAD_DAY0_V1_RESEARCH",
+    "ledger_requirements": "Original per-game predictions with release digest, event joins, as-of features and golden parity verified before outcomes."
+  },
+  "P3_P4": {
+    "population": "Eight direct half-goal regular-season totals, 84 games, 2023-11-28 through 2025-01-16. Two playoff dates excluded. Four overlapping V13 spread dates add zero observations. Use hist03 per_date paired differences and reference event, market, line, response and game ID reconciliation. Each slate has one vote.",
+    "chronology": "Prior 489 regular dates through 2023-04-14 or 672 through 2024-04-18. Same-response historical snapshots 1009 to 17324 seconds before scheduled first start. Exact original issuance, feature availability and void terms unverified. Eight already studied half-line boards. V14 historical equality mass retained for audit only.",
+    "hypothesis": "The small pooled difference in historical market agreement may conceal offsetting mean and date-to-date residual components. This follows the 01 CT perturbation test using observed differences without perturbation or fitting.",
+    "method": "On the same 8 dates and 40 matched rows compute each signed gap as reconstructed probability minus direct no-vig probability. Means ordered Over, Under. D averages squared gaps over both sides and dates. Level averages the squared side means. Variation averages side-specific population variances with denominator n. D equals level plus variation. Smaller D indicates closer market agreement. Centered RMS in percentage points is 100 times the square root of variation. Differences subtract market_sum_Poisson. Early and late refer to the first and last four sorted dates. V14 preserves impossible half-line push for audit only.",
+    "dates": [
+      "2023-11-28",
+      "2023-12-07",
+      "2024-01-11",
+      "2024-01-16",
+      "2024-10-09",
+      "2024-12-12",
+      "2024-12-27",
+      "2025-01-16"
+    ],
+    "full": [
+      {
+        "model": "market_sum_Poisson",
+        "means": [
+          -0.06371605075,
+          0.06371605074999999
+        ],
+        "D": 0.004625912239933106,
+        "level": 0.004059735123176575,
+        "variation": 0.0005661771167565313,
+        "rms_centered_pp": 2.3794476601861434
+      },
+      {
+        "model": "split",
+        "means": [
+          0.04590204612499999,
+          -0.04590204612500004
+        ],
+        "D": 0.004903885398539937,
+        "level": 0.002106997838461629,
+        "variation": 0.0027968875600783085,
+        "rms_centered_pp": 5.288560825100065
+      },
+      {
+        "model": "parity",
+        "means": [
+          0.042545960125000004,
+          -0.04254596012500002
+        ],
+        "D": 0.004830397854559909,
+        "level": 0.001810158722958091,
+        "variation": 0.003020239131601818,
+        "rms_centered_pp": 5.495670233558249
+      },
+      {
+        "model": "V14_reference",
+        "means": [
+          0.029622302625000006,
+          -0.06218178962500002
+        ],
+        "D": 0.0051784348870225734,
+        "level": 0.0023720278868874212,
+        "variation": 0.0028064070001351522,
+        "rms_centered_pp": 5.2975532089212205
+      }
+    ],
+    "early": [
+      {
+        "model": "market_sum_Poisson",
+        "means": [
+          -0.058310422,
+          0.05831042199999997
+        ],
+        "D": 0.0038986749445893555,
+        "level": 0.0034001053138180823,
+        "variation": 0.000498569630771273,
+        "rms_centered_pp": 2.2328672839451813
+      },
+      {
+        "model": "split",
+        "means": [
+          0.06355417849999999,
+          -0.06355417850000002
+        ],
+        "D": 0.00594693352912719,
+        "level": 0.004039133604809862,
+        "variation": 0.001907799924317327,
+        "rms_centered_pp": 4.367836906659093
+      },
+      {
+        "model": "parity",
+        "means": [
+          0.06460577999999999,
+          -0.06460578000000002
+        ],
+        "D": 0.005825828913225571,
+        "level": 0.0041739068094084,
+        "variation": 0.0016519221038171703,
+        "rms_centered_pp": 4.064384459936302
+      },
+      {
+        "model": "V14_reference",
+        "means": [
+          0.04857128650000002,
+          -0.07853707025000001
+        ],
+        "D": 0.006180743734082159,
+        "level": 0.00426362063785926,
+        "variation": 0.0019171230962228979,
+        "rms_centered_pp": 4.3784964271115925
+      }
+    ],
+    "late": [
+      {
+        "model": "market_sum_Poisson",
+        "means": [
+          -0.0691216795,
+          0.0691216795
+        ],
+        "D": 0.005353149535276857,
+        "level": 0.004777806576900721,
+        "variation": 0.0005753429583761362,
+        "rms_centered_pp": 2.398630772703745
+      },
+      {
+        "model": "split",
+        "means": [
+          0.028249913749999994,
+          -0.028249913750000064
+        ],
+        "D": 0.0038608372679526846,
+        "level": 0.0007980576268824407,
+        "variation": 0.003062779641070243,
+        "rms_centered_pp": 5.534238557444233
+      },
+      {
+        "model": "parity",
+        "means": [
+          0.02048614025000002,
+          -0.02048614025000002
+        ],
+        "D": 0.0038349667958942468,
+        "level": 0.0004196819423426709,
+        "variation": 0.003415284853551576,
+        "rms_centered_pp": 5.844043851265642
+      },
+      {
+        "model": "V14_reference",
+        "means": [
+          0.010673318749999994,
+          -0.04582650900000003
+        ],
+        "D": 0.004176126039962989,
+        "level": 0.0011069943301330926,
+        "variation": 0.0030691317098298964,
+        "rms_centered_pp": 5.539974467296664
+      }
+    ],
+    "differences": [
+      {
+        "model": "split",
+        "delta": 0.0002779731586068316,
+        "delta_level": -0.001952737284714946,
+        "delta_variation": 0.002230710443321777,
+        "omit_variation_range": [
+          0.0014855926699722443,
+          0.002549881397777464
+        ],
+        "omit_level_range": [
+          -0.003638792959367394,
+          -0.0005087071327796078
+        ]
+      },
+      {
+        "model": "parity",
+        "delta": 0.00020448561462680336,
+        "delta_level": -0.002249576400218484,
+        "delta_variation": 0.002454062014845287,
+        "omit_variation_range": [
+          0.0015293960510236158,
+          0.0028473187456644986
+        ],
+        "omit_level_range": [
+          -0.0038547900273734103,
+          -0.0005233318342464438
+        ]
+      },
+      {
+        "model": "V14_reference",
+        "delta": 0.0005525226470894677,
+        "delta_level": -0.0016877072362891537,
+        "delta_variation": 0.002240229883378621,
+        "omit_variation_range": [
+          0.00149630400412439,
+          0.0025541805921180543
+        ],
+        "omit_level_range": [
+          -0.0033690234352660923,
+          -0.0002459187820601032
+        ]
+      }
+    ],
+    "validation": "Independent Python verification used pairwise squared differences summed over unordered date pairs divided by n squared for each side. Full, early, late, all leave-one ranges and 24 previous date deltas agree within 1e-12. Counts in tests. No outcome data used.",
+    "interpretation": "Split reduces pooled squared mean gap by 0.001952737 but increases variation by 0.002230710, leaving D 0.000277973 higher. Both component signs survive all eight one-date omissions. Split D minus Poisson is +0.002048259 in the first four and -0.001492312 in the last four. The later mean gap shrinks enough to offset higher variation. Small selected sample, repeated exploration and changing training vintages preclude a general ranking. No prospective change or outcome accuracy inference."
+  },
+  "P5": "Handoff awaits eligible paired evidence. Registered comparison is equal-slate integer split minus market-sum Poisson Over/Under/Push Brier, parity secondary and V14 audit only.",
+  "unavailable": [
+    "Prospective Brier, log loss, calibration, uncertainty interval and independent outcome performance",
+    "Price-dependent or actual cash results",
+    "Operational sync"
+  ],
+  "next": "Prioritize newly available original Dec 27 paired pregame evidence before 14:00 CT exclusive. Check only changed sources for Dec 26 originals, Oct 25 original terms and book scope and the exact V15 issue ledger. Require frozen inputs and independently verified official settlement before scoring. Keep A1/A2 active."
+}

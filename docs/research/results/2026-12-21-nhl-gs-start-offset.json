@@ -1,0 +1,119 @@
+{
+  "baseline_head_94": "b918feaa05e4fc71a0c62b4fbdb9216d6e0a342a",
+  "boundary_path": "docs/research/results/2026-12-21-nhl-gs-slate-boundary.json",
+  "cutoff_utc_exclusive": "2026-12-21T19:00:00+00:00",
+  "game_ids": [
+    "2026020585",
+    "2026020586",
+    "2026020587",
+    "2026020588",
+    "2026020589"
+  ],
+  "item": "P2/P5 same-slot addendum",
+  "latest_offsets_inclusive_seconds": [
+    -480,
+    480
+  ],
+  "negative_controls": {
+    "feature_at_schedule": {
+      "reason": "feature_cutoff_not_strictly_prepuck",
+      "rejected": 2
+    },
+    "span_301": {
+      "reason": "five_minute_capture_window_unverified",
+      "rejected": 2
+    }
+  },
+  "new_paired_dates": 0,
+  "outcomes_scored": 0,
+  "paths": {
+    "prot": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+    "sched": "docs/research/reproduction/nhl-2026-12-04/dec21_native_totals_schedule.csv",
+    "val": "scripts/research/nhl_gs_protocol_manifest_gate_20261221.py"
+  },
+  "schedule_head_80": "1ffee99ea41be6f223fbd86646c5934fc4232cc3",
+  "slot": "2026-12-21T23:00:00-06:00",
+  "source_sha256": {
+    "boundary": "03db0ff90838d5614db487b693d3ced856bd46fe9753f8df01a3d14094e99c5e",
+    "prot": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812",
+    "sched": "7e1ecff2f75fa9bf352850d1911ad80cc9d8c7e348b8f50b4c027a53a27e380e",
+    "val": "d618ba3c5ccdb271f5c86af219e453a9d98a3b14918488bfeab0675d84955f30"
+  },
+  "span_seconds": 300,
+  "synthetic_feature_utc": "2026-12-21T16:00:00+00:00",
+  "synthetic_only": [
+    {
+      "early_exclusions": 60,
+      "grid_seconds": 961,
+      "last_pass_second": -61,
+      "late_admissions": 0,
+      "latest_group": "direct",
+      "passed": 420,
+      "start_shift_seconds": -60
+    },
+    {
+      "early_exclusions": 0,
+      "grid_seconds": 961,
+      "last_pass_second": -1,
+      "late_admissions": 0,
+      "latest_group": "direct",
+      "passed": 480,
+      "start_shift_seconds": 0
+    },
+    {
+      "early_exclusions": 0,
+      "grid_seconds": 961,
+      "last_pass_second": 59,
+      "late_admissions": 60,
+      "latest_group": "direct",
+      "passed": 540,
+      "start_shift_seconds": 60
+    },
+    {
+      "early_exclusions": 0,
+      "grid_seconds": 961,
+      "last_pass_second": 479,
+      "late_admissions": 480,
+      "latest_group": "direct",
+      "passed": 960,
+      "start_shift_seconds": 480
+    },
+    {
+      "early_exclusions": 60,
+      "grid_seconds": 961,
+      "last_pass_second": -61,
+      "late_admissions": 0,
+      "latest_group": "constituents",
+      "passed": 420,
+      "start_shift_seconds": -60
+    },
+    {
+      "early_exclusions": 0,
+      "grid_seconds": 961,
+      "last_pass_second": -1,
+      "late_admissions": 0,
+      "latest_group": "constituents",
+      "passed": 480,
+      "start_shift_seconds": 0
+    },
+    {
+      "early_exclusions": 0,
+      "grid_seconds": 961,
+      "last_pass_second": 59,
+      "late_admissions": 60,
+      "latest_group": "constituents",
+      "passed": 540,
+      "start_shift_seconds": 60
+    },
+    {
+      "early_exclusions": 0,
+      "grid_seconds": 961,
+      "last_pass_second": 479,
+      "late_admissions": 480,
+      "latest_group": "constituents",
+      "passed": 960,
+      "start_shift_seconds": 480
+    }
+  ],
+  "task": "nhl-gs|2026-12-21|pr94|a1-a2"
+}

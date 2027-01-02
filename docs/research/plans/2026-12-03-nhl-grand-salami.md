@@ -1,6 +1,6 @@
 # NHL Grand Salami research plan
 
-**Updated:** 2026-12-05 (America/Chicago)  
+**Updated:** 2026-12-19 (America/Chicago)  
 **Status:** research only; no release or wager authorization.  
 **Source index:** [commit-pinned GitHub and private-source register](../nhl-grand-salami-source-index.json).  
 **Existing detailed evidence:** [recovery and matched comparison](https://github.com/jbergmann56/sports-betting/blob/9816cdf27a35eca1cf698670b591b5062580d738/docs/sports/nhl-grand-salami-recovery.md).
@@ -404,3 +404,84 @@ Filter `exports/market_quotes.csv` to `sport=NHL`, then count market labels and 
 | Exact declared Nov 6 source CSV members | 0 | Three indexed V15 values still lack source-byte readback |
 
 Of the 360 NHL quote rows, 354 have `OFFERED_PREGAME` and six `SPECIAL_NON_GAME` statuses. Those labels are archive metadata, not independent quote-timestamp certification. No new calibration, Brier/log loss, EV, ROI or uncertainty estimate follows from this inventory. Keep exact issued historical V15 ledger, qualifying paired GS slate and operational SQLite readback gates false. Next obtain the original November 6 score CSV and feature manifest from an approved private source, or a complete same-book prospective direct-GS/constituent slate. The Oct 25 original spread scoring checkpoint remains recovered within its prior quote-time limits. No model, V11 scoring, account data, tier, stake or wager changed.
+
+## December 18, 2026 CT | P2 workbook schedule audit
+
+[Opening plan and dated checkpoints](2026-12-18-nhl-gs-night.md). Reproduced 78 descriptive dates. Of 29 repeated dates, 23 have exactly one matching block but only seven of those agree across all stored totals. Keep duplicates excluded. No verified direct-price additions, operational readback or new V15 ledger. See the source index for hashes.
+
+## December 18, 23:00 CT | P2.4–P2.7
+
+[Workbook and chronology checkpoint](2026-12-18-nhl-gs-night.md). Seven dates covering 51 games survive stricter duplicate checks for sensitivity only. Keep the 78-date baseline and all pricing gates unchanged. Eighty-five dates yield a descriptive manual minus sum MAE difference of −0.018 with a nominal weekly interval spanning zero.
+
+## December 19, 00:00 CT | December 18 night
+
+[Midnight checkpoint](2026-12-18-nhl-gs-night.md). Thirty-two V15 game snapshots (21 distinct games) and six GS total sides reproduced. No new verified prospective pairs. On ten integer totals the mean Day-0 push probability was 9.14% vs 16.95% Week 8 and 15.65% V15. Audit the push calculation before interpreting calibration. October 29 posterior shadow source and outputs are linked to the frozen research ledger, but approval, optimizer identity and independent validation remain unresolved.
+
+## December 19, 01:00 CT | December 18 night, A3.7 / P3
+
+[Push mechanism and threshold audit](2026-12-18-nhl-gs-night.md). Day-0 fits mixed-line segment rates for 5 and 7 then applies them only to integers. Six of 144 season-forward integer forecasts differed, insufficient to authorize a replacement. All 198 archived totals-side refund arithmetic checks passed. The V15 aggregate uses summed means. Replacing the recorded aggregate threshold with a constituent sum changes whether a tie is possible on 30/78 dates. Preserve the primary cohort and all release gates. Next assess partial pooling for sparse integer lines on separate chronological evidence.
+
+## December 19, 03:00 CT | December 18 night, P3 and P4
+
+[Hourly evidence](2026-12-18-nhl-gs-night.md) and [paired scores](../reproduction/nhl-gs-2026-12-18/fixed_threshold.json). The 02:00 comparison found nine settlement changes on 78 dates when the proxy replaced the recorded line. At 03:00 we held the recorded line fixed after ten warmup dates. Applying the A2 adjustment to the Poisson mean raised Brier by 0.002519 and log loss by 0.002476 on 68 dates. Both week intervals cross zero. Keep the control and require verified direct quotes. All 1,205 subsequent V13 regular games fail observed-line eligibility. Audit extension workbook row provenance separately. P0 and P1 remain open. No prospective additions, price inference or release change.
+
+## December 19, 05:00 CST | December 18 night, P2–P5
+
+[Workbook and sensitivity checkpoint](2026-12-18-nhl-gs-night.md) and [results](../reproduction/nhl-gs-2026-12-18/extension_blocks.json). Three of 55 complete extension dates have conflicting schedule-valid sums. Using the alternate November 20 sum or excluding that date leaves both adjusted-minus-control loss differences positive with intervals spanning zero. No new eligible dates. Retain research only. P0/P1 remain blocked. Next assess season influence on locked predictions if original evidence remains absent.
+
+
+## Run status — December 19, 2026 at 23:00 CST
+
+**Priority 2 archived-capture audit: complete for December 11–13; primary cohort remains empty.** Four saved run versions were hash-verified. Latest per date covers 3 dates and 21 games with 6 direct GS-total sides and 42 constituent-total sides. All runs began pregame and use strictly prior history, but 0 direct and 0 constituent original quote timestamps are present, official coverage is uncertified, stable official IDs are absent, direct quotes are unauthenticated and the settlement rule is not recorded. Zero dates satisfy the same-book five-minute primary protocol. The inclusive 300-second boundary passed four unit tests and rejects missing, stale and at-puck captures. No outcome metric or model comparison was computed.
+
+The operational SQLite gate and exact original issued V15 ledger remain blocked. The original spread checkpoint retains its documented quote-timing limitation. Next use the registered descriptive fallback to reconcile the three archived GS lines against pinned official results, latest version per date only. Preserve zero prospective admissions and all frozen authorities.
+
+## Run status — December 20, 2026 at 03:00 CST
+
+**P2 corrected; P3/P4 descriptive fallback complete; no gate passed.** The five-minute readiness flag now controls eligibility and malformed, naive, missing, stale, or at-puck times fail closed. The archive inventory expands to four latest dates and 30 games but remains 0/4 eligible with zero prospective additions.
+
+On the registered Dec 11–13 fallback (3 dates, 21 games), V15-minus-market-sum is -0.004382 Brier and -0.004223 log loss; paired date-bootstrap intervals are [-0.063327,+0.039253] and [-0.063579,+0.039872]. V15 is lower on 1/3 dates and the Brier sign reverses when Dec 13 is omitted. Adding Dec 19 (4 dates, 30 games) changes the differences to -0.016083 and -0.016673, but both intervals still include zero. This is retrospective descriptive evidence only.
+
+The Oct 25 spread checkpoint's exact artifact/ledger provenance is recovered, but its pregame price timing and settlement coverage remain unverified and the ledger is still PENDING. P0 operational receipt/readback and the exact issued V15 ledger remain blocked. Preserve all releases, V11 scoring, accounts, tiers, sizing, wagering and operational behavior. Next priority: a complete eligible same-book capture; then independent Oct 25 verification and P0/P1 evidence recovery.
+
+## December 20, 05:00 CST | December 19 night | P1
+
+[October 25 spread chronology and official outcome reconciliation](2026-12-19-nhl-gs-night.md) matches all five frozen games (14 away, 17 home). Source and tracker saved before scheduled play. Zero of five book coverage flags verified. Keep settlement PENDING and quote timing open. No new prospective rows. P0 and exact V15 blocked. Next require original book receipt or test P2 manifest completeness independently.
+
+
+## Standing user-facing reporting standard
+
+Apply this standard across Sports-Betting modeling, evaluation, attribution, calibration, validation, segment, portfolio and sizing reports. For every blocked or failed step specify the attempt, precise failure, missing evidence, what would unblock it and what remains unchanged. Separate new results from prior work and report remote readback and CI independently. Preserve job-specific ownership and carry-forward.
+
+At every run, including blocked, failed and unchanged runs, present the substantive analysis in the run report. Include the objective and hypothesis; exact sources, hashes, date range, population, sample sizes, coverage and inclusion/exclusion; model/release identity, feature cutoff, quote timing and provenance; method, assumptions and baseline; quantitative findings and useful comparisons; uncertainty, calibration, limitations and missing evidence; evidence class and decision impact; changes, tests and commit/PR links; and the full current plan, blockers and next task. Mark unavailable metrics explicitly. Distinguish descriptive, retrospective, synthetic, out-of-sample, prospective and actual cash evidence. Never invent a result or expose private wagering/account data.
+
+
+## December 20, 22:00 CST | December 20 night | P2
+
+[Opening plan and checkpoint](2026-12-20-nhl-gs-night.md). The December 20 artifact was preserved 14,674 seconds before its first represented start and contains 8 games, 144 model-side rows and 112 supported probability rows. It fails the prospective paired protocol because the official schedule has 9 games, the export has 0 direct GS sides, 0 original quote timestamps, 0 stable numeric official IDs and no direct-GS settlement contract. Zero dates were admitted and no outcome metric was computed. Two synthetic audit tests pass. Account and row-level private fields were excluded. P0, P1, P3, P4 and every release boundary remain unchanged.
+
+## December 21, 04:00 CST | December 20 night | P1
+
+[October 25 sensitivity](2026-12-20-nhl-gs-night.md) found zero reversals in five single omissions at fixed Home +2.5. Three of 31 nonempty subsets reverse the full-slate classification. No book rules or eligible prices inferred. Settlement remains PENDING. [Result and input hashes](../results/2026-12-21-nhl-gs-coverage.json).
+
+## December 21, 05:00 CST | December 20 night | P2
+
+[Prospective manifest gate](../decisions/2026-12-21-nhl-gs-protocol-manifest-gate.md): one complete three-game synthetic control passed; 12/12 corrupted manifests failed closed and retained every expected identity, coverage, book, rule, chronology or feature-cutoff blocker. Zero real prices, outcomes or prospective dates were added. The real cohort remains empty, P0/P1 stay blocked, and no model, V11 scoring, tier, Kelly, wager, account or operational behavior changed. Next require an authenticated complete paired capture or new original P1 evidence.
+
+## December 21, 06:00 CST | December 20 night | P2/P5 close
+
+[Overnight close](../decisions/2026-12-21-nhl-gs-overnight-close.md): the latest archived run on each of four dates covers 30 games. Structural controls are present on 4/4 dates, but each of eight registered primary provenance/chronology gates passes 0/4 dates. The prospective cohort remains empty. Four tests pass; no scoring or price metric was computed. P0 blocked; P1 partial and blocked on exact ledger/original receipt; P2 controls advanced but real evidence absent; P3 descriptive only; P4 unstable; P5 ineligible. Preserve all frozen releases and operational behavior. Next require a complete authenticated paired capture or immutable new P1 evidence.
+
+## December 21 manual slate review
+
+[Five-game audit](../decisions/2026-12-21-nhl-gs-slate-audit.md) records complete membership and the supplied rule. Primary evaluation remains empty because the paired original quote evidence is missing. Keep this sample separate from game-level analysis. The next aggregate work belongs on PR #94.
+
+## December 21, 23:00 CST | A1/A2 • P2/P5
+
+[December 21 night](2026-12-21-nhl-gs-night.md) and [schedule sensitivity](../decisions/2026-12-21-nhl-gs-slate-boundary.md). Requiring the independent official schedule removed all incomplete synthetic passes. Preserve the scheduled cutoff and the December 21 exclusion. No new paired dates or P1 receipts.
+
+### 23:00 CST same-slot addendum • P2/P5
+
+[Start-time sensitivity](../decisions/2026-12-21-nhl-gs-start-offset.md) and [result](../results/2026-12-21-nhl-gs-start-offset.json). With all five IDs held fixed, substituting the reported start minute for the scheduled start admitted 480 late synthetic timestamps in each order. The scheduled cutoff remains exclusive. Zero new eligible dates. Review new authenticated slate receipts, original October 25 terms or the exact V15 issue ledger. If none arrive, test pair-level timestamps against distinct side times for stale and late quotes.
+
+The standing user-facing reporting standard above also applies to every overnight iteration, including segment and tier validation and portfolio and Kelly research. Give the analysis directly in the report, distinguish evidence classes and include the job key, verified head and exact next task on blocked runs.

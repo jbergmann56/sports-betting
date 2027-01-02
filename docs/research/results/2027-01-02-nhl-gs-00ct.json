@@ -1,0 +1,2593 @@
+{
+  "report_key": "nhl-gs|2027-01-01|PR94|00-CT",
+  "scheduled_ct": "2027-01-02T00:00:00-06:00",
+  "checked_utc": "2027-01-02T06:05:26Z",
+  "scope": "NHL Grand Salami aggregate A1/A2 research only",
+  "verified_heads": {
+    "80": {
+      "sha": "d4d3333b156d63e1f5a4e73e184b0ce32146c3a2",
+      "branch": "research/nhl-gradient-parity-20261213",
+      "state": "open",
+      "draft": true,
+      "repo": "jbergmann56/sports-betting"
+    },
+    "94": {
+      "sha": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+      "branch": "research/nhl-gs-recovery-20261218",
+      "state": "open",
+      "draft": true,
+      "repo": "jbergmann56/sports-betting"
+    },
+    "99": {
+      "sha": "c686a3ac038338e186d498d4523cdbb6668cc50f",
+      "branch": "research/nhl-plan-a-20261219",
+      "state": "open",
+      "draft": true,
+      "repo": "jbergmann56/sports-betting"
+    }
+  },
+  "opening": {
+    "path": "docs/research/results/2027-01-01-nhl-gs-22ct.json",
+    "pr": 94,
+    "commit": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+    "sha256": "09d30c354fbd7782b49dcf85b08eb605f35ee1159a0e4ed7416dc9d15e70e2ae",
+    "key": "nhl-gs|2027-01-01|PR94|22-CT",
+    "plan": {
+      "path": "docs/research/plans/2027-01-01-nhl-gs-night.md",
+      "commit": "537bb38cffc17db47222394c6d5a665265d2bfa4",
+      "sha256": "d786c39158e037630d149f939e19f21b306baec887c4513fac3c914bff512da7",
+      "pr": 94
+    }
+  },
+  "current_night_before_write": {
+    "verified": [
+      "22-CT"
+    ],
+    "missing": [
+      "23-CT"
+    ],
+    "detail": "Expected #94 receipt path returned 404 at pinned head and was absent from changed files. The #99 23 CT record is outside scope. Current result counts only on remote readback."
+  },
+  "previous_night": {
+    "period": "December 31, 2026 to January 1, 2027 CT",
+    "verified": [
+      {
+        "slot": "23",
+        "key": "nhl-gs|2026-12-31|PR94|23-CT",
+        "path": "docs/research/results/2026-12-31-nhl-gs-23ct.json",
+        "pr": 94,
+        "commit": "303bd0defa70939111372004f95f24639fefe362",
+        "sha256": "283b5b64122a00742a9258e19a4b42aa309326949ac21891db62a314a30537fc"
+      },
+      {
+        "slot": "00",
+        "key": "nhl-gs|2026-12-31|PR94|00-CT",
+        "path": "docs/research/results/2027-01-01-nhl-gs-00ct.json",
+        "pr": 94,
+        "commit": "303bd0defa70939111372004f95f24639fefe362",
+        "sha256": "3535d16dbee4323be30273ac88a25fc37d90f133a80f2d7ccdf49d6726b8d618"
+      },
+      {
+        "slot": "01",
+        "key": "nhl-gs|2026-12-31|PR94|01-CT",
+        "path": "docs/research/results/2027-01-01-nhl-gs-01ct.json",
+        "pr": 94,
+        "commit": "303bd0defa70939111372004f95f24639fefe362",
+        "sha256": "00326223211e4358f06558329dbc465e6d843763e5a67b1fde5d679d6f9406df"
+      },
+      {
+        "slot": "02",
+        "key": "nhl-gs|2026-12-31|PR94|02-CT",
+        "path": "docs/research/results/2027-01-01-nhl-gs-02ct.json",
+        "pr": 94,
+        "commit": "303bd0defa70939111372004f95f24639fefe362",
+        "sha256": "31c8b255211842de5a1cd6e55e6e7e2fd60c303b80d2402bc0a557d56db346fc"
+      },
+      {
+        "slot": "04",
+        "key": "nhl-gs|2026-12-31|PR94|04-CT",
+        "path": "docs/research/results/2027-01-01-nhl-gs-04ct.json",
+        "pr": 94,
+        "commit": "303bd0defa70939111372004f95f24639fefe362",
+        "sha256": "adfaf9299c228ec1854e5317ff9d4660b5dee362d68f3f15f050aef2a7e9332d"
+      },
+      {
+        "slot": "05",
+        "key": "nhl-gs|2026-12-31|PR94|05-CT",
+        "path": "docs/research/results/2027-01-01-nhl-gs-05ct.json",
+        "pr": 94,
+        "commit": "303bd0defa70939111372004f95f24639fefe362",
+        "sha256": "97f91fcdfe3040d9bb9c97c693986369a31e14bc957ef7d5a08bd5aeb881d840"
+      }
+    ],
+    "missing": [
+      "22",
+      "03",
+      "06"
+    ],
+    "opening_plan": {
+      "path": "docs/research/plans/2026-12-31-nhl-gs-night.md",
+      "pr": 94,
+      "commit": "303bd0defa70939111372004f95f24639fefe362",
+      "sha256": "b1bb308ac3f950726be6d820472d4514b3ec25ad8216416f92c99d8b1f3ca6a1"
+    },
+    "last_earlier_close": {
+      "path": "docs/research/results/2026-12-30-nhl-gs-06ct.json",
+      "pr": 94,
+      "commit": "303bd0defa70939111372004f95f24639fefe362",
+      "sha256": "236009df9f13517076f8c2ead66309718eab4615afa1ccb51c470ebf0205b6d8"
+    },
+    "reconstruction": "6/9 result receipts verified. 22 CT opening plan exists, but the result is absent. No prior-night 06 CT #94 receipt. Do not credit #99 close. A1 December 31 completed 8/8 official games (58 goals), still excluded by original quote and rule gaps. January 1 pregame publisher snapshot frozen at 31.41 and 32.15. P3–P4 descriptive count moved from six dates and 46 games to seven and 54. MomentumNHL MAE 4.473 versus PuckCast 5.413, with 90.1% of the MSE difference associated with lower squared mean error. A2 and P0/P5 evidence gates remained open."
+  },
+  "crosscheck": [
+    [
+      80,
+      0,
+      0,
+      []
+    ],
+    [
+      94,
+      2,
+      0,
+      [
+        "docs/research/plans/2027-01-01-nhl-gs-night.md",
+        "docs/research/results/2027-01-01-nhl-gs-22ct.json"
+      ]
+    ],
+    [
+      99,
+      2,
+      0,
+      [
+        "docs/research/plans/2027-01-01-nhl-plan-a-individual-night.md",
+        "docs/research/results/2027-01-01-nhl-plan-a-individual-23ct.json"
+      ]
+    ]
+  ],
+  "handoff": "Pinned #99 shared checkpoint is byte-identical to the prior read. December 21 reports five official members and an explicit rule, with zero eligible dates of five reviewed. No new aggregate handoff. The #99 changes are outside A1/A2.",
+  "sources": {
+    "scope": {
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "pr": 99,
+      "commit": "c686a3ac038338e186d498d4523cdbb6668cc50f",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    "road": {
+      "path": "ROADMAP.md",
+      "pr": 99,
+      "commit": "c686a3ac038338e186d498d4523cdbb6668cc50f",
+      "sha256": "2fa434f49c110f818592753b8423061fd52958576abb934ed71ace34b7bb8c48"
+    },
+    "shared": {
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "pr": 99,
+      "commit": "c686a3ac038338e186d498d4523cdbb6668cc50f",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    "watch": {
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "pr": 80,
+      "commit": "d4d3333b156d63e1f5a4e73e184b0ce32146c3a2",
+      "sha256": "3da73a37d18fa69c412b15099ddc9bbf24c24494a1e1e85804ba3709d2c073f2"
+    },
+    "enrol": {
+      "path": "docs/research/reproduction/nhl-2026-12-04/jan02_slate_enrollment_20270102T025353Z.csv",
+      "pr": 80,
+      "commit": "d4d3333b156d63e1f5a4e73e184b0ce32146c3a2",
+      "sha256": "9d21a72ea623b7af78113ed9e029ea64bcfe6bc970ca084e13759000d701d611"
+    },
+    "gprev": {
+      "path": "docs/research/results/2027-01-01-nhl-gs-22ct.json",
+      "pr": 94,
+      "commit": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+      "sha256": "09d30c354fbd7782b49dcf85b08eb605f35ee1159a0e4ed7416dc9d15e70e2ae"
+    },
+    "gplan": {
+      "path": "docs/research/plans/2027-01-01-nhl-gs-night.md",
+      "pr": 94,
+      "commit": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+      "sha256": "d786c39158e037630d149f939e19f21b306baec887c4513fac3c914bff512da7"
+    },
+    "gprotocol": {
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "pr": 94,
+      "commit": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    "gbase": {
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "pr": 94,
+      "commit": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    "gclose": {
+      "path": "docs/research/results/2026-12-30-nhl-gs-06ct.json",
+      "pr": 94,
+      "commit": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+      "sha256": "236009df9f13517076f8c2ead66309718eab4615afa1ccb51c470ebf0205b6d8"
+    },
+    "g05": {
+      "path": "docs/research/results/2027-01-01-nhl-gs-05ct.json",
+      "pr": 94,
+      "commit": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+      "sha256": "97f91fcdfe3040d9bb9c97c693986369a31e14bc957ef7d5a08bd5aeb881d840"
+    },
+    "gpolicy": {
+      "path": "docs/engineering-policy.md",
+      "pr": 94,
+      "commit": "7079bffa0da0062a98ed558f25275c3c7a0c091b",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    }
+  },
+  "incremental_search": {
+    "after": "2027-01-02T03:59:27Z",
+    "results": [
+      {
+        "g": [
+          "Grand Salami",
+          "V15",
+          "spread",
+          "20270102",
+          "nhl-gs"
+        ],
+        "ok": true,
+        "n": 0,
+        "more": false
+      },
+      {
+        "g": [
+          "salami",
+          "poisson",
+          "20261025",
+          "2027-01-02",
+          "aggregate"
+        ],
+        "ok": true,
+        "n": 0,
+        "more": false
+      }
+    ],
+    "scope": "Indexed titles and new PR files. No newly indexed direct or exact release originals."
+  },
+  "A1_P2": {
+    "jan01": {
+      "scheduled_exclusive_utc": "2027-01-01T19:00:00Z",
+      "actual_first_utc": "2027-01-01T19:09:00Z",
+      "official_finals": 5,
+      "official_total": 26,
+      "shootout_credits": 1,
+      "direct_pairs_verified": 0,
+      "constituent_pairs_with_linked_receipt": 5,
+      "shared_response_as_of_utc": "2027-01-01T13:06:02+00:00",
+      "response_received_utc": "2027-01-01T13:10:02.628469+00:00",
+      "response_sha256": "f0306fb72039d5029028075dfd4c5b45bdab182efbf283cdb618a670d345b085",
+      "latest_pregame_read_utc": "2027-01-01T13:24:42.546169+00:00",
+      "feature_dates": "Cutoff Jan 1 exclusive. Constituent team histories through December 28–31 depending on team.",
+      "constituent_lines": [
+        [
+          "2026020650",
+          "6.0"
+        ],
+        [
+          "2026020651",
+          "6.0"
+        ],
+        [
+          "2026020652",
+          "6.5"
+        ],
+        [
+          "2026020653",
+          "6.0"
+        ],
+        [
+          "2026020654",
+          "6.5"
+        ]
+      ],
+      "constituent_totals_sum": 31,
+      "side_time_verification": "Ten constituent sides linked to one saved Bovada response and its two time fields. Independent per-side clocks and direct-market identity are unverified. Full 12-side same-book timing within 300 seconds is untestable without the original direct pair. Common scheduled first start controls even though puck drop was later.",
+      "settlement": "Official NHL score convention includes one Florida–Nashville shootout goal. No authenticated direct aggregate settlement and void terms.",
+      "eligible": false
+    },
+    "jan02": {
+      "rows": [
+        [
+          "2026020655",
+          "EDM",
+          "DET",
+          "2027-01-02T20:30:00Z",
+          "FUT"
+        ],
+        [
+          "2026020656",
+          "MTL",
+          "FLA",
+          "2027-01-02T18:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020657",
+          "BUF",
+          "TBL",
+          "2027-01-03T00:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020658",
+          "OTT",
+          "WSH",
+          "2027-01-03T00:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020659",
+          "NSH",
+          "CAR",
+          "2027-01-03T00:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020660",
+          "BOS",
+          "CBJ",
+          "2027-01-03T00:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020661",
+          "STL",
+          "MIN",
+          "2027-01-03T00:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020662",
+          "CGY",
+          "WPG",
+          "2027-01-03T00:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020663",
+          "TOR",
+          "SJS",
+          "2027-01-03T00:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020664",
+          "CHI",
+          "DAL",
+          "2027-01-03T01:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020665",
+          "NJD",
+          "LAK",
+          "2027-01-03T02:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020666",
+          "VAN",
+          "UTA",
+          "2027-01-03T03:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020667",
+          "COL",
+          "VGK",
+          "2027-01-03T03:00:00Z",
+          "FUT"
+        ],
+        [
+          "2026020668",
+          "NYI",
+          "SEA",
+          "2027-01-03T03:00:00Z",
+          "FUT"
+        ]
+      ],
+      "first": [
+        "2026020656",
+        "MTL",
+        "FLA",
+        "2027-01-02T18:00:00Z",
+        "FUT"
+      ],
+      "required_sides": 30,
+      "scheduled_exclusive_utc": "2027-01-02T18:00:00Z",
+      "verified_direct_pairs": 0,
+      "verified_constituent_pairs": 0,
+      "finals": 0,
+      "status": "No new complete direct, constituent or paired aggregate forecast packet. Scheduled first start January 2 12:00 CT exclusive. All 14 constituent and one direct pair must be received before this cutoff. Official #80 status last observed at 02:54:56 UTC. Public NHL schedule API retrieval was unavailable in web search. PuckCast cross-check does not verify quote membership or pricing.",
+      "public_check": {
+        "url": "https://puckcast.ai/predictions/2027-01-02",
+        "edition": "preliminary Jan 1, 14:17 ET",
+        "count": 14,
+        "goal_total_verified": false,
+        "method": "Matched ordered teams and displayed ET times against pinned schedule. Win-probability display provides a separate membership cross-check only.",
+        "roster_sha256": "a4902dae5ee3c656e2b0da52d722b5ddfdfcd5ad722c92736aedc0b2fdde3cb1"
+      },
+      "publisher_other": {
+        "url": "https://www.renenunez.dev/nhl/games",
+        "display_date": "2027-01-01"
+      }
+    },
+    "overlap": "Preserve original unique NHL IDs. Join by ID, market, exact line, release and snapshot. Never pool alternate editions, overlaps, preliminary moneyline displays, constituent forecast artifacts or direct cohort counts."
+  },
+  "A2_P1": {
+    "spread_release": "NHL-GS-SPREAD-DAY0-V1-PRODUCTION-2026-10-25",
+    "spread": "October 25 original scoring replay still 5/5 official and 0/5 book-verified. Original quote time, book membership and settlement/void terms remain open.",
+    "exact_v15_release": "V15-INDEPENDENT-POISSON",
+    "exact_v15": "Original issued forecast ledger, release digest, feature chronology and parity confirmation remain open.",
+    "new_originals": 0
+  },
+  "P3_P4": {
+    "eligible_dates": 0,
+    "hypothesis": "Integer split improves equal-date three-category Over/Under/Push Brier relative to market-sum Poisson on common complete regular-season Central slates from Dec 5 2026 through season end. Lower is better. Exclude nonregular, postponed, ambiguous, incomplete, late or unverifiable slates. Half-line push zero. Parity secondary, original V14 audit only.",
+    "prospective_brier": null,
+    "log_loss": null,
+    "calibration": null,
+    "interval": null,
+    "historical": {
+      "dates": 728,
+      "period": "2022–25",
+      "brier_control": 0.54428,
+      "brier_integer_split": 0.544422,
+      "limit": "Prior retrospective constituent-line-sum evaluation. Kept separate.",
+      "log_loss_control": 0.824207,
+      "log_loss_integer_split": 0.825743
+    },
+    "publisher_sensitivity": {
+      "source_note": "Seven December #94 rows plus one January 1 #94 finalized row. Referenced original timestamps, source hashes, league finals and January 1 forecast rows remain in the source receipts. PuckCast Game-day site v2.0.0 and MomentumNHL first pregame nhl-poisson-v2.2, with an unverified exact January 1 build for both. No forecast values substituted.",
+      "question": "Does MomentumNHL retain lower error than PuckCast across slate sizes and two-date omissions?",
+      "baseline": "PuckCast and the fixed half-and-half midpoint. Also show previous seven dates without Jan 1. The enrolled direct cohort stays at 0.",
+      "method": "For each CT date, subtract official slate goals including shootout adjustment from the frozen publisher sum. In the per-game scale, divide this aggregate error by that date’s number of games before taking equal-date MAE and RMSE. It is a normalized slate total error. Each date has one weight. Exhaustively omit each of 28 pairs of dates without refitting. The same outcomes recur and comparisons do not provide inference. Positive M minus P favors PuckCast.",
+      "columns": [
+        "MAE",
+        "RMSE",
+        "mean signed error"
+      ],
+      "rows": [
+        {
+          "date": "2026-12-19",
+          "n": 9,
+          "p": 53.37,
+          "m": 56.23461303556613,
+          "y": 57,
+          "so": 1,
+          "ids": [
+            "2026020567",
+            "2026020568",
+            "2026020569",
+            "2026020570",
+            "2026020571",
+            "2026020572",
+            "2026020573",
+            "2026020574",
+            "2026020575"
+          ]
+        },
+        {
+          "date": "2026-12-20",
+          "n": 9,
+          "p": 53.82,
+          "m": 55.08439815292821,
+          "y": 58,
+          "so": 0,
+          "ids": [
+            "2026020577",
+            "2026020576",
+            "2026020578",
+            "2026020580",
+            "2026020579",
+            "2026020581",
+            "2026020582",
+            "2026020583",
+            "2026020584"
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "n": 5,
+          "p": 30.43,
+          "m": 31.78286950243581,
+          "y": 33,
+          "so": 0,
+          "ids": [
+            "2026020585",
+            "2026020586",
+            "2026020587",
+            "2026020588",
+            "2026020589"
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "n": 7,
+          "p": 43.64,
+          "m": 44.76411021064313,
+          "y": 44,
+          "so": 0,
+          "ids": [
+            "2026020619",
+            "2026020620",
+            "2026020621",
+            "2026020622",
+            "2026020623",
+            "2026020624",
+            "2026020625"
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "n": 11,
+          "p": 66.13,
+          "m": 68.78620701551614,
+          "y": 82,
+          "so": 1,
+          "ids": [
+            "2026020626",
+            "2026020627",
+            "2026020628",
+            "2026020629",
+            "2026020630",
+            "2026020631",
+            "2026020632",
+            "2026020633",
+            "2026020634",
+            "2026020635",
+            "2026020636"
+          ]
+        },
+        {
+          "date": "2026-12-30",
+          "n": 5,
+          "p": 29.63,
+          "m": 31.7523533509221,
+          "y": 27,
+          "so": 1,
+          "ids": [
+            "2026020637",
+            "2026020638",
+            "2026020639",
+            "2026020640",
+            "2026020641"
+          ]
+        },
+        {
+          "date": "2026-12-31",
+          "n": 8,
+          "p": 49.35,
+          "m": 50.31768636657341,
+          "y": 58,
+          "so": 0,
+          "ids": [
+            "2026020642",
+            "2026020643",
+            "2026020644",
+            "2026020645",
+            "2026020646",
+            "2026020647",
+            "2026020648",
+            "2026020649"
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "n": 5,
+          "p": 31.41,
+          "m": 32.15,
+          "y": 26,
+          "so": 1,
+          "ids": [
+            "2026020650",
+            "2026020651",
+            "2026020652",
+            "2026020653",
+            "2026020654"
+          ]
+        }
+      ],
+      "results": {
+        "perSlate": {
+          "full": {
+            "dates": 8,
+            "games": 59,
+            "p": [
+              5.4125,
+              7.073261270446612,
+              -3.402500000000001
+            ],
+            "m": [
+              4.682586186068192,
+              6.1763809444652855,
+              -1.7659702956768841
+            ],
+            "midpoint": [
+              5.002543093034096,
+              6.578651264198285,
+              -2.5842351478384424
+            ],
+            "delta": [
+              -0.729913813931808,
+              -0.8968803259813267,
+              1.636529704323117
+            ]
+          },
+          "prior": {
+            "dates": 7,
+            "games": 54,
+            "p": [
+              5.412857142857143,
+              7.279914638432045,
+              -4.661428571428573
+            ],
+            "m": [
+              4.472955641220791,
+              6.180140458057465,
+              -2.8968231950592958
+            ],
+            "midpoint": [
+              4.891477820610396,
+              6.684959874305279,
+              -3.7791258832439345
+            ],
+            "delta": [
+              -0.9399015016363519,
+              -1.0997741803745802,
+              1.764605376369277
+            ]
+          },
+          "dec28Absent": {
+            "dates": 7,
+            "games": 52,
+            "p": [
+              6.134285714285714,
+              7.560410041790063,
+              -3.8371428571428585
+            ],
+            "m": [
+              5.2423684682717715,
+              6.596509771464886,
+              -2.127410368008315
+            ],
+            "midpoint": [
+              5.688327091278744,
+              7.032459368446078,
+              -2.982276612575586
+            ],
+            "delta": [
+              -0.8919172460139428,
+              -0.9639002703251771,
+              1.7097324891345433
+            ]
+          },
+          "omit2": {
+            "n": 28,
+            "maeReversals": 0,
+            "rmseReversals": 0,
+            "range": [
+              [
+                -1.4502773103960953,
+                -0.05308174339536631
+              ],
+              [
+                -1.4024073798859131,
+                -0.048156744272064955
+              ]
+            ],
+            "relevant": [],
+            "all": [
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-20"
+                ],
+                "dates": 6,
+                "games": 41,
+                "p": [
+                  5.915,
+                  7.848555068715941,
+                  -3.2350000000000008
+                ],
+                "m": [
+                  5.629950112839978,
+                  7.024895031638757,
+                  -1.7411289256515683
+                ],
+                "midpoint": [
+                  5.71247505641999,
+                  7.402842602819098,
+                  -2.488064462825785
+                ],
+                "delta": [
+                  -0.2850498871600218,
+                  -0.8236600370771834,
+                  1.4938710743484325
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-21"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  6.183333333333334,
+                  7.963106596465144,
+                  -3.503333333333334
+                ],
+                "m": [
+                  5.9130286710912445,
+                  7.107674592952383,
+                  -2.024207483902835
+                ],
+                "midpoint": [
+                  5.98818100221229,
+                  7.503485563993217,
+                  -2.7637704086180848
+                ],
+                "delta": [
+                  -0.27030466224208904,
+                  -0.8554320035127612,
+                  1.479125849430499
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-28"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  6.551666666666667,
+                  8.03058424607658,
+                  -3.8716666666666675
+                ],
+                "m": [
+                  5.9885320522447545,
+                  7.118189972995203,
+                  -2.3544142686040552
+                ],
+                "midpoint": [
+                  6.270099359455712,
+                  7.542750788451742,
+                  -3.1130404676353614
+                ],
+                "delta": [
+                  -0.5631346144219123,
+                  -0.9123942730813779,
+                  1.5172523980626123
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 39,
+                "p": [
+                  3.9666666666666663,
+                  4.74718162000711,
+                  -1.2866666666666664
+                ],
+                "m": [
+                  3.9135849232713,
+                  4.654591108556349,
+                  -0.024763736082890137
+                ],
+                "midpoint": [
+                  3.880125794968984,
+                  4.6535400398450175,
+                  -0.6557152013747789
+                ],
+                "delta": [
+                  -0.05308174339536631,
+                  -0.09259051145076125,
+                  1.2619029305837763
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  6.173333333333335,
+                  7.959840869431165,
+                  -4.37
+                ],
+                "m": [
+                  5.3238248621982605,
+                  6.855785549347904,
+                  -3.01912145865055
+                ],
+                "midpoint": [
+                  5.688579097765797,
+                  7.391149862687753,
+                  -3.6945607293252762
+                ],
+                "delta": [
+                  -0.8495084711350742,
+                  -1.104055320083261,
+                  1.35087854134945
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 42,
+                "p": [
+                  5.170000000000001,
+                  7.213977173977382,
+                  -2.4900000000000007
+                ],
+                "m": [
+                  4.835498148447512,
+                  6.3976257653598045,
+                  -0.9466769612591021
+                ],
+                "midpoint": [
+                  4.942749074223756,
+                  6.766501383661645,
+                  -1.7183384806295514
+                ],
+                "delta": [
+                  -0.33450185155248846,
+                  -0.8163514086175772,
+                  1.5433230387408985
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  5.710000000000001,
+                  7.722296722262534,
+                  -4.833333333333334
+                ],
+                "m": [
+                  5.09088375401861,
+                  6.667997392569799,
+                  -3.2520625668301997
+                ],
+                "midpoint": [
+                  5.340441877009305,
+                  7.164623309541156,
+                  -4.0426979500817675
+                ],
+                "delta": [
+                  -0.6191162459813908,
+                  -1.0542993296927357,
+                  1.5812707665031343
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-21"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  6.091666666666668,
+                  7.918026900686813,
+                  -3.4116666666666675
+                ],
+                "m": [
+                  5.554659523984925,
+                  7.014262990394189,
+                  -1.665838336796515
+                ],
+                "midpoint": [
+                  5.763163095325797,
+                  7.416836015704004,
+                  -2.5387525017315915
+                ],
+                "delta": [
+                  -0.5370071426817429,
+                  -0.903763910292624,
+                  1.7458283298701525
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-28"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  6.460000000000001,
+                  7.985885465411251,
+                  -3.780000000000001
+                ],
+                "m": [
+                  5.630162905138435,
+                  7.0249181967309955,
+                  -1.9960451214977357
+                ],
+                "midpoint": [
+                  6.045081452569218,
+                  7.456557538937041,
+                  -2.8880225607488677
+                ],
+                "delta": [
+                  -0.8298370948615661,
+                  -0.960967268680256,
+                  1.7839548785022654
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 39,
+                "p": [
+                  3.875,
+                  4.671168661766203,
+                  -1.1950000000000003
+                ],
+                "m": [
+                  3.5552157761649803,
+                  4.510661322573956,
+                  0.3336054110234296
+                ],
+                "midpoint": [
+                  3.6551078880824903,
+                  4.512493299411115,
+                  -0.43069729448828536
+                ],
+                "delta": [
+                  -0.3197842238350197,
+                  -0.16050733919224758,
+                  1.52860541102343
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  6.081666666666668,
+                  7.91474257319845,
+                  -4.278333333333334
+                ],
+                "m": [
+                  4.965455715091941,
+                  6.758893598641745,
+                  -2.6607523115442304
+                ],
+                "midpoint": [
+                  5.463561190879304,
+                  7.303167611899553,
+                  -3.4695428224387825
+                ],
+                "delta": [
+                  -1.1162109515747272,
+                  -1.1558489745567053,
+                  1.6175810217891038
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 42,
+                "p": [
+                  5.078333333333334,
+                  7.164185229319523,
+                  -2.3983333333333348
+                ],
+                "m": [
+                  4.477129001341193,
+                  6.293684343268928,
+                  -0.5883078141527823
+                ],
+                "midpoint": [
+                  4.717731167337263,
+                  6.670284990154799,
+                  -1.493320573743058
+                ],
+                "delta": [
+                  -0.6012043319921414,
+                  -0.8705008860505954,
+                  1.8100255191805523
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  5.618333333333335,
+                  7.675802889600542,
+                  -4.741666666666668
+                ],
+                "m": [
+                  4.73251460691229,
+                  6.568335893240421,
+                  -2.89369341972388
+                ],
+                "midpoint": [
+                  5.115423970122812,
+                  7.073824145567227,
+                  -3.817680043195274
+                ],
+                "delta": [
+                  -0.8858187264210446,
+                  -1.1074669963601202,
+                  1.847973246942788
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-28"
+                ],
+                "dates": 6,
+                "games": 47,
+                "p": [
+                  6.728333333333334,
+                  8.098494716097967,
+                  -4.048333333333335
+                ],
+                "m": [
+                  5.913241463389702,
+                  7.107697488253154,
+                  -2.279123679749002
+                ],
+                "midpoint": [
+                  6.320787398361518,
+                  7.556485117991035,
+                  -3.1637285065411676
+                ],
+                "delta": [
+                  -0.8150918699436325,
+                  -0.9907972278448129,
+                  1.7692096535843325
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  4.1433333333333335,
+                  4.861179555073713,
+                  -1.4633333333333336
+                ],
+                "m": [
+                  3.838294334416247,
+                  4.638529236807995,
+                  0.05052685277216303
+                ],
+                "midpoint": [
+                  3.93081383387479,
+                  4.67576868377504,
+                  -0.7064032402805852
+                ],
+                "delta": [
+                  -0.3050389989170865,
+                  -0.22265031826571846,
+                  1.5138601861054966
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 49,
+                "p": [
+                  6.350000000000001,
+                  8.028349768165311,
+                  -4.546666666666668
+                ],
+                "m": [
+                  5.248534273343207,
+                  6.8448908385392295,
+                  -2.9438308697954967
+                ],
+                "midpoint": [
+                  5.739267136671604,
+                  7.405165371174353,
+                  -3.7452487682310824
+                ],
+                "delta": [
+                  -1.1014657266567944,
+                  -1.1834589296260818,
+                  1.602835796871171
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 46,
+                "p": [
+                  5.346666666666668,
+                  7.289499296933914,
+                  -2.666666666666668
+                ],
+                "m": [
+                  4.760207559592459,
+                  6.3859494616279555,
+                  -0.8713863724040488
+                ],
+                "midpoint": [
+                  4.993437113129563,
+                  6.781807934232992,
+                  -1.7690265195353578
+                ],
+                "delta": [
+                  -0.5864591070742087,
+                  -0.9035498353059586,
+                  1.7952802942626191
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 49,
+                "p": [
+                  5.886666666666668,
+                  7.792894199204813,
+                  -5.010000000000001
+                ],
+                "m": [
+                  5.0155931651635575,
+                  6.656795349129218,
+                  -3.1767719779751467
+                ],
+                "midpoint": [
+                  5.391129915915112,
+                  7.179081072766282,
+                  -4.093385988987574
+                ],
+                "delta": [
+                  -0.8710735015031101,
+                  -1.1360988500755953,
+                  1.833228022024854
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 41,
+                "p": [
+                  4.511666666666667,
+                  4.970943907683261,
+                  -1.831666666666667
+                ],
+                "m": [
+                  3.913797715569757,
+                  4.654626070166237,
+                  -0.27967993192905755
+                ],
+                "midpoint": [
+                  4.212732191118213,
+                  4.738523676400293,
+                  -1.0556732992978617
+                ],
+                "delta": [
+                  -0.5978689510969097,
+                  -0.31631783751702436,
+                  1.5519867347376095
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 47,
+                "p": [
+                  6.718333333333334,
+                  8.095283606314648,
+                  -4.915000000000001
+                ],
+                "m": [
+                  5.324037654496717,
+                  6.855809285844153,
+                  -3.2740376544967176
+                ],
+                "midpoint": [
+                  6.021185493915026,
+                  7.444949161819345,
+                  -4.094518827248359
+                ],
+                "delta": [
+                  -1.3942956788366168,
+                  -1.2394743204704959,
+                  1.6409623455032833
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 44,
+                "p": [
+                  5.715000000000001,
+                  7.3631526309500535,
+                  -3.0350000000000015
+                ],
+                "m": [
+                  4.835710940745969,
+                  6.397651201715751,
+                  -1.2015931571052694
+                ],
+                "midpoint": [
+                  5.275355470372985,
+                  6.825226201706456,
+                  -2.118296578552634
+                ],
+                "delta": [
+                  -0.8792890592540319,
+                  -0.965501429234302,
+                  1.833406842894732
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 47,
+                "p": [
+                  6.255,
+                  7.861832907577385,
+                  -5.378333333333335
+                ],
+                "m": [
+                  5.091096546317067,
+                  6.668021797545132,
+                  -3.506978762676367
+                ],
+                "midpoint": [
+                  5.6730482731585345,
+                  7.220110726089029,
+                  -4.44265604800485
+                ],
+                "delta": [
+                  -1.1639034536829325,
+                  -1.1938111100322537,
+                  1.8713545706569676
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-29",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  4.133333333333334,
+                  4.855828113377435,
+                  -2.33
+                ],
+                "m": [
+                  3.2490905255232625,
+                  4.242488757801166,
+                  -0.9443871219755522
+                ],
+                "midpoint": [
+                  3.631211929428298,
+                  4.493285375738553,
+                  -1.6371935609877764
+                ],
+                "delta": [
+                  -0.8842428078100713,
+                  -0.6133393555762696,
+                  1.3856128780244479
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-29",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 40,
+                "p": [
+                  3.1300000000000003,
+                  3.50163771208083,
+                  -0.45000000000000046
+                ],
+                "m": [
+                  2.7607638117725144,
+                  3.453480967808765,
+                  1.1280573754158958
+                ],
+                "midpoint": [
+                  2.885381905886257,
+                  3.3683910328540727,
+                  0.33902868770794825
+                ],
+                "delta": [
+                  -0.36923618822748594,
+                  -0.048156744272064955,
+                  1.5780573754158962
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-29",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  3.67,
+                  4.455767797660316,
+                  -2.7933333333333334
+                ],
+                "m": [
+                  3.0161494173436125,
+                  3.9318067842582716,
+                  -1.177328230155202
+                ],
+                "midpoint": [
+                  3.283074708671806,
+                  4.1100297252863305,
+                  -1.985330781744268
+                ],
+                "delta": [
+                  -0.6538505826563874,
+                  -0.5239610134020447,
+                  1.6160051031781315
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-30",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 46,
+                "p": [
+                  5.336666666666669,
+                  7.285931649418627,
+                  -3.5333333333333345
+                ],
+                "m": [
+                  4.171003750699474,
+                  6.10435155490025,
+                  -1.866300347151764
+                ],
+                "midpoint": [
+                  4.69383520868307,
+                  6.657305726829747,
+                  -2.699816840242549
+                ],
+                "delta": [
+                  -1.1656629159671947,
+                  -1.1815800945183774,
+                  1.6670329861815705
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-30",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 49,
+                "p": [
+                  5.876666666666668,
+                  7.789557111928767,
+                  -5.876666666666668
+                ],
+                "m": [
+                  4.4263893562705725,
+                  6.387149732042854,
+                  -4.171685952722862
+                ],
+                "midpoint": [
+                  5.091528011468619,
+                  7.061586630000771,
+                  -5.024176309694766
+                ],
+                "delta": [
+                  -1.4502773103960953,
+                  -1.4024073798859131,
+                  1.7049807139438062
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-31",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 46,
+                "p": [
+                  4.873333333333334,
+                  7.025638760995332,
+                  -3.996666666666668
+                ],
+                "m": [
+                  3.9380626425198244,
+                  5.892665070618148,
+                  -2.099241455331414
+                ],
+                "midpoint": [
+                  4.345697987926578,
+                  6.404877080427963,
+                  -3.0479540609990408
+                ],
+                "delta": [
+                  -0.9352706908135096,
+                  -1.1329736903771845,
+                  1.8974252113352539
+                ]
+              }
+            ]
+          }
+        },
+        "perGame": {
+          "full": {
+            "dates": 8,
+            "games": 59,
+            "p": [
+              0.6956479527417028,
+              0.8172507925725236,
+              -0.29364795274170286
+            ],
+            "m": [
+              0.6379496549887927,
+              0.7877826725684436,
+              -0.065542337062576
+            ],
+            "midpoint": [
+              0.6603702324366765,
+              0.7929561348950529,
+              -0.1795951449021394
+            ],
+            "delta": [
+              -0.05769829775291002,
+              -0.029468120004080056,
+              0.22810561567912685
+            ]
+          },
+          "prior": {
+            "dates": 7,
+            "games": 54,
+            "p": [
+              0.6404548031333747,
+              0.7720535569582633,
+              -0.49016908884766036
+            ],
+            "m": [
+              0.553371034272906,
+              0.7022323906750769,
+              -0.2506198137858011
+            ],
+            "midpoint": [
+              0.5895659799276302,
+              0.7264295713519072,
+              -0.37039445131673077
+            ],
+            "delta": [
+              -0.08708376886046865,
+              -0.06982116628318635,
+              0.23954927506185925
+            ]
+          },
+          "dec28Absent": {
+            "dates": 7,
+            "games": 52,
+            "p": [
+              0.787679292929293,
+              0.8734615835631206,
+              -0.3282507215007216
+            ],
+            "m": [
+              0.7134912340556993,
+              0.8411638801859801,
+              -0.09049961400300795
+            ],
+            "midpoint": [
+              0.7505852634924963,
+              0.8476355572876156,
+              -0.20937516775186468
+            ],
+            "delta": [
+              -0.0741880588735937,
+              -0.03229770337714055,
+              0.23775110749771367
+            ]
+          },
+          "omit2": {
+            "n": 28,
+            "maeReversals": 3,
+            "rmseReversals": 7,
+            "range": [
+              [
+                -0.17234284203461664,
+                0.021212975958167846
+              ],
+              [
+                -0.15405984200186273,
+                0.0676672180357627
+              ]
+            ],
+            "relevant": [
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-21"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  0.7746417147667147,
+                  0.9051995255104043,
+                  -0.23864171476671484
+                ],
+                "m": [
+                  0.7958546907248826,
+                  0.903541526115591,
+                  -0.032644933489926954
+                ],
+                "midpoint": [
+                  0.7766767741743702,
+                  0.8969563368331402,
+                  -0.13564332412832095
+                ],
+                "delta": [
+                  0.021212975958167846,
+                  -0.0016579993948132588,
+                  0.2059967812767879
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 39,
+                "p": [
+                  0.6198538359788359,
+                  0.718685269831249,
+                  -0.08385383597883596
+                ],
+                "m": [
+                  0.6362167226969638,
+                  0.7653505788959798,
+                  0.12699303453799177
+                ],
+                "midpoint": [
+                  0.6194638507664715,
+                  0.7329106897136398,
+                  0.02156959927957784
+                ],
+                "delta": [
+                  0.01636288671812791,
+                  0.046665309064730764,
+                  0.2108468705168277
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 42,
+                "p": [
+                  0.6801000481000482,
+                  0.817660435165027,
+                  -0.14410004810004817
+                ],
+                "m": [
+                  0.6763775066139684,
+                  0.8201041241568398,
+                  0.08683225062098725
+                ],
+                "midpoint": [
+                  0.6696673487855799,
+                  0.8091803481113153,
+                  -0.028633898739530445
+                ],
+                "delta": [
+                  -0.0037225414860797557,
+                  0.002443688991812798,
+                  0.23093229872103543
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 39,
+                "p": [
+                  0.6096686507936507,
+                  0.7125096769210648,
+                  -0.07366865079365081
+                ],
+                "m": [
+                  0.5963979285740395,
+                  0.7546361184846031,
+                  0.16681182866091618
+                ],
+                "midpoint": [
+                  0.5944618611124166,
+                  0.7219398189891398,
+                  0.04657158893363269
+                ],
+                "delta": [
+                  -0.01327072221961123,
+                  0.042126441563538286,
+                  0.240480479454567
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  0.6014093915343914,
+                  0.7068159685297947,
+                  -0.06540939153439156
+                ],
+                "m": [
+                  0.6098195387861921,
+                  0.7596649587100104,
+                  0.15339021844876347
+                ],
+                "midpoint": [
+                  0.5970430365888634,
+                  0.7233202103608031,
+                  0.04399041345718596
+                ],
+                "delta": [
+                  0.00841014725180067,
+                  0.052848990180215716,
+                  0.218799609983155
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 46,
+                "p": [
+                  0.6616556036556037,
+                  0.8072477212916476,
+                  -0.12565560365560377
+                ],
+                "m": [
+                  0.6499803227031967,
+                  0.8148006598760997,
+                  0.11322943453175893
+                ],
+                "midpoint": [
+                  0.6472465346079715,
+                  0.8005041432681174,
+                  -0.00621308456192234
+                ],
+                "delta": [
+                  -0.011675280952406997,
+                  0.007552938584452162,
+                  0.2388850381873627
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 41,
+                "p": [
+                  0.6785046296296295,
+                  0.737007912921461,
+                  -0.14250462962962965
+                ],
+                "m": [
+                  0.6321974551182573,
+                  0.7648404803823936,
+                  0.09462610160988254
+                ],
+                "midpoint": [
+                  0.6553510423739436,
+                  0.7395655419749922,
+                  -0.02393926400987349
+                ],
+                "delta": [
+                  -0.04630717451137223,
+                  0.027832567460932656,
+                  0.23713073123951217
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-29",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 40,
+                "p": [
+                  0.5068677248677248,
+                  0.5905685562394188,
+                  0.029132275132275082
+                ],
+                "m": [
+                  0.4903423546752779,
+                  0.6582357742751815,
+                  0.27286740255967773
+                ],
+                "midpoint": [
+                  0.4900336112000729,
+                  0.6110927035244489,
+                  0.15099983884597645
+                ],
+                "delta": [
+                  -0.016525370192446875,
+                  0.0676672180357627,
+                  0.24373512742740264
+                ]
+              }
+            ],
+            "all": [
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-20"
+                ],
+                "dates": 6,
+                "games": 41,
+                "p": [
+                  0.7829009740259739,
+                  0.9096523552004412,
+                  -0.24690097402597402
+                ],
+                "m": [
+                  0.78243308051273,
+                  0.8993175808605753,
+                  -0.019223323277774245
+                ],
+                "midpoint": [
+                  0.7740955986979235,
+                  0.8958435386331708,
+                  -0.13306214865187427
+                ],
+                "delta": [
+                  -0.00046789351324394435,
+                  -0.010334774339865849,
+                  0.2276776507481998
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-21"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  0.7746417147667147,
+                  0.9051995255104043,
+                  -0.23864171476671484
+                ],
+                "m": [
+                  0.7958546907248826,
+                  0.903541526115591,
+                  -0.032644933489926954
+                ],
+                "midpoint": [
+                  0.7766767741743702,
+                  0.8969563368331402,
+                  -0.13564332412832095
+                ],
+                "delta": [
+                  0.021212975958167846,
+                  -0.0016579993948132588,
+                  0.2059967812767879
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-28"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  0.8517369528619528,
+                  0.9289661088136624,
+                  -0.31573695286195297
+                ],
+                "m": [
+                  0.8182326070569478,
+                  0.9078972410768634,
+                  -0.09140905032880793
+                ],
+                "midpoint": [
+                  0.8349847799594506,
+                  0.9101075399893649,
+                  -0.20357300159538036
+                ],
+                "delta": [
+                  -0.033504345805005054,
+                  -0.021068867736798946,
+                  0.22432790253314505
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 39,
+                "p": [
+                  0.6198538359788359,
+                  0.718685269831249,
+                  -0.08385383597883596
+                ],
+                "m": [
+                  0.6362167226969638,
+                  0.7653505788959798,
+                  0.12699303453799177
+                ],
+                "midpoint": [
+                  0.6194638507664715,
+                  0.7329106897136398,
+                  0.02156959927957784
+                ],
+                "delta": [
+                  0.01636288671812791,
+                  0.046665309064730764,
+                  0.2108468705168277
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  0.7726417147667148,
+                  0.9040498774870008,
+                  -0.4119750481000481
+                ],
+                "m": [
+                  0.6780139289462858,
+                  0.8220082630905605,
+                  -0.23162772843947
+                ],
+                "midpoint": [
+                  0.7167563932850717,
+                  0.8588379925989006,
+                  -0.3218013882697592
+                ],
+                "delta": [
+                  -0.09462778582042908,
+                  -0.08204161439644031,
+                  0.1803473196605781
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 42,
+                "p": [
+                  0.6801000481000482,
+                  0.817660435165027,
+                  -0.14410004810004817
+                ],
+                "m": [
+                  0.6763775066139684,
+                  0.8201041241568398,
+                  0.08683225062098725
+                ],
+                "midpoint": [
+                  0.6696673487855799,
+                  0.8091803481113153,
+                  -0.028633898739530445
+                ],
+                "delta": [
+                  -0.0037225414860797557,
+                  0.002443688991812798,
+                  0.23093229872103543
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-19",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  0.6799750481000482,
+                  0.8174950648072813,
+                  -0.5046417147667148
+                ],
+                "m": [
+                  0.6314257073103557,
+                  0.7577026684234152,
+                  -0.27821595007539995
+                ],
+                "midpoint": [
+                  0.6471289491337734,
+                  0.7782749723123314,
+                  -0.39142883242105747
+                ],
+                "delta": [
+                  -0.04854934078969242,
+                  -0.05979239638386613,
+                  0.22642576469131487
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-21"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  0.7644565295815297,
+                  0.9003042283683922,
+                  -0.2284565295815297
+                ],
+                "m": [
+                  0.7560358966019582,
+                  0.8944839026614104,
+                  0.007173860632997446
+                ],
+                "midpoint": [
+                  0.7516747845203154,
+                  0.8880144668476266,
+                  -0.11064133447426612
+                ],
+                "delta": [
+                  -0.008420632979571407,
+                  -0.005820325706981766,
+                  0.23563039021452714
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-28"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  0.8415517676767678,
+                  0.9241967073941251,
+                  -0.3055517676767678
+                ],
+                "m": [
+                  0.7784138129340233,
+                  0.8988835091712811,
+                  -0.0515902562058835
+                ],
+                "midpoint": [
+                  0.8099827903053957,
+                  0.9012961541530299,
+                  -0.1785710119413256
+                ],
+                "delta": [
+                  -0.06313795474274442,
+                  -0.025313198222843947,
+                  0.2539615114708843
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 39,
+                "p": [
+                  0.6096686507936507,
+                  0.7125096769210648,
+                  -0.07366865079365081
+                ],
+                "m": [
+                  0.5963979285740395,
+                  0.7546361184846031,
+                  0.16681182866091618
+                ],
+                "midpoint": [
+                  0.5944618611124166,
+                  0.7219398189891398,
+                  0.04657158893363269
+                ],
+                "delta": [
+                  -0.01327072221961123,
+                  0.042126441563538286,
+                  0.240480479454567
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  0.7624565295815297,
+                  0.8991483212562909,
+                  -0.4017898629148629
+                ],
+                "m": [
+                  0.6381951348233613,
+                  0.8120417152426694,
+                  -0.19180893431654555
+                ],
+                "midpoint": [
+                  0.6917544036310169,
+                  0.8494949797831991,
+                  -0.2967993986157043
+                ],
+                "delta": [
+                  -0.12426139475816833,
+                  -0.08710660601362141,
+                  0.20998092859831735
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 42,
+                "p": [
+                  0.669914862914863,
+                  0.8122377175851945,
+                  -0.13391486291486301
+                ],
+                "m": [
+                  0.636558712491044,
+                  0.8101141506998589,
+                  0.12665104474391164
+                ],
+                "midpoint": [
+                  0.6446653591315249,
+                  0.7992570668533986,
+                  -0.0036319090854756153
+                ],
+                "delta": [
+                  -0.03335615042381901,
+                  -0.0021235668853355483,
+                  0.26056590765877463
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-20",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 45,
+                "p": [
+                  0.6697898629148629,
+                  0.8120712429448577,
+                  -0.4944565295815297
+                ],
+                "m": [
+                  0.5916069131874314,
+                  0.7468785017933371,
+                  -0.23839715595247557
+                ],
+                "midpoint": [
+                  0.6221269594797185,
+                  0.7679524436274091,
+                  -0.3664268427670027
+                ],
+                "delta": [
+                  -0.07818294972743145,
+                  -0.06519274115152052,
+                  0.2560593736290541
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-28"
+                ],
+                "dates": 6,
+                "games": 47,
+                "p": [
+                  0.8332925084175083,
+                  0.9198142897458669,
+                  -0.2972925084175085
+                ],
+                "m": [
+                  0.791835423146176,
+                  0.903109484630989,
+                  -0.0650118664180362
+                ],
+                "midpoint": [
+                  0.8125639657818423,
+                  0.9024022284798318,
+                  -0.1811521874177723
+                ],
+                "delta": [
+                  -0.041457085271332295,
+                  -0.01670480511487793,
+                  0.2322806419994723
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  0.6014093915343914,
+                  0.7068159685297947,
+                  -0.06540939153439156
+                ],
+                "m": [
+                  0.6098195387861921,
+                  0.7596649587100104,
+                  0.15339021844876347
+                ],
+                "midpoint": [
+                  0.5970430365888634,
+                  0.7233202103608031,
+                  0.04399041345718596
+                ],
+                "delta": [
+                  0.00841014725180067,
+                  0.052848990180215716,
+                  0.218799609983155
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 49,
+                "p": [
+                  0.7541972703222704,
+                  0.8946432122810509,
+                  -0.3935306036556037
+                ],
+                "m": [
+                  0.651616745035514,
+                  0.8167171636892606,
+                  -0.20523054452869835
+                ],
+                "midpoint": [
+                  0.6943355791074636,
+                  0.8506684108106886,
+                  -0.2993805740921511
+                ],
+                "delta": [
+                  -0.10258052528675632,
+                  -0.07792604859179031,
+                  0.18830005912690537
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 46,
+                "p": [
+                  0.6616556036556037,
+                  0.8072477212916476,
+                  -0.12565560365560377
+                ],
+                "m": [
+                  0.6499803227031967,
+                  0.8148006598760997,
+                  0.11322943453175893
+                ],
+                "midpoint": [
+                  0.6472465346079715,
+                  0.8005041432681174,
+                  -0.00621308456192234
+                ],
+                "delta": [
+                  -0.011675280952406997,
+                  0.007552938584452162,
+                  0.2388850381873627
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-21",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 49,
+                "p": [
+                  0.6615306036556037,
+                  0.8070802173765366,
+                  -0.4861972703222704
+                ],
+                "m": [
+                  0.605028523399584,
+                  0.7519592240350761,
+                  -0.2518187661646283
+                ],
+                "midpoint": [
+                  0.6247081349561653,
+                  0.7692502714641273,
+                  -0.3690080182434494
+                ],
+                "delta": [
+                  -0.05650208025601966,
+                  -0.05512099334146048,
+                  0.2343785041576421
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2026-12-29"
+                ],
+                "dates": 6,
+                "games": 41,
+                "p": [
+                  0.6785046296296295,
+                  0.737007912921461,
+                  -0.14250462962962965
+                ],
+                "m": [
+                  0.6321974551182573,
+                  0.7648404803823936,
+                  0.09462610160988254
+                ],
+                "midpoint": [
+                  0.6553510423739436,
+                  0.7395655419749922,
+                  -0.02393926400987349
+                ],
+                "delta": [
+                  -0.04630717451137223,
+                  0.027832567460932656,
+                  0.23713073123951217
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 47,
+                "p": [
+                  0.8312925084175085,
+                  0.9186829309509857,
+                  -0.4706258417508418
+                ],
+                "m": [
+                  0.6739946613675792,
+                  0.8215333446697823,
+                  -0.26399466136757926
+                ],
+                "midpoint": [
+                  0.7526435848925438,
+                  0.8645240362832891,
+                  -0.36731025155921054
+                ],
+                "delta": [
+                  -0.15729784704992922,
+                  -0.0971495862812034,
+                  0.20663118038326256
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 44,
+                "p": [
+                  0.7387508417508418,
+                  0.8338109701069504,
+                  -0.20275084175084188
+                ],
+                "m": [
+                  0.6723582390352618,
+                  0.8196281024185399,
+                  0.05446531769287799
+                ],
+                "midpoint": [
+                  0.705554540393052,
+                  0.8152128234699146,
+                  -0.0741427620289818
+                ],
+                "delta": [
+                  -0.06639260271558,
+                  -0.014182867688410483,
+                  0.2572161594437199
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-28",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 47,
+                "p": [
+                  0.7386258417508418,
+                  0.8336488035262172,
+                  -0.5632925084175086
+                ],
+                "m": [
+                  0.6274064397316491,
+                  0.7571874177184424,
+                  -0.3105828830035092
+                ],
+                "midpoint": [
+                  0.6830161407412456,
+                  0.7845451193577087,
+                  -0.43693769571050883
+                ],
+                "delta": [
+                  -0.11121940201919267,
+                  -0.07646138580777473,
+                  0.25270962541399933
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-29",
+                  "2026-12-30"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  0.5994093915343915,
+                  0.7053430465870573,
+                  -0.23874272486772485
+                ],
+                "m": [
+                  0.49197877700759535,
+                  0.6606066489717998,
+                  -0.045592576500779525
+                ],
+                "midpoint": [
+                  0.5371226556995649,
+                  0.6754732815312384,
+                  -0.14216765068425227
+                ],
+                "delta": [
+                  -0.1074306145267962,
+                  -0.044736397615257495,
+                  0.19315014836694533
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-29",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 40,
+                "p": [
+                  0.5068677248677248,
+                  0.5905685562394188,
+                  0.029132275132275082
+                ],
+                "m": [
+                  0.4903423546752779,
+                  0.6582357742751815,
+                  0.27286740255967773
+                ],
+                "midpoint": [
+                  0.4900336112000729,
+                  0.6110927035244489,
+                  0.15099983884597645
+                ],
+                "delta": [
+                  -0.016525370192446875,
+                  0.0676672180357627,
+                  0.24373512742740264
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-29",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 43,
+                "p": [
+                  0.5067427248677249,
+                  0.5903395746252419,
+                  -0.3314093915343916
+                ],
+                "m": [
+                  0.4453905553716653,
+                  0.5786336438650574,
+                  -0.09218079813670953
+                ],
+                "midpoint": [
+                  0.46749521154826645,
+                  0.569537873243765,
+                  -0.2117950948355506
+                ],
+                "delta": [
+                  -0.061352169496059594,
+                  -0.011705930760184446,
+                  0.23922859339768204
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-30",
+                  "2026-12-31"
+                ],
+                "dates": 6,
+                "games": 46,
+                "p": [
+                  0.6596556036556037,
+                  0.8059583633976122,
+                  -0.2989889369889371
+                ],
+                "m": [
+                  0.5321395609245999,
+                  0.7233328490455805,
+                  -0.08575336041778407
+                ],
+                "midpoint": [
+                  0.5873261537186731,
+                  0.7575479593633699,
+                  -0.19237114870336058
+                ],
+                "delta": [
+                  -0.1275160427310038,
+                  -0.08262551435203169,
+                  0.213235576571153
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-30",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 49,
+                "p": [
+                  0.6595306036556038,
+                  0.8057905914569601,
+                  -0.6595306036556038
+                ],
+                "m": [
+                  0.48718776162098715,
+                  0.6517307494550973,
+                  -0.4508015611141713
+                ],
+                "midpoint": [
+                  0.5647877540668668,
+                  0.724443239663272,
+                  -0.5551660823848876
+                ],
+                "delta": [
+                  -0.17234284203461664,
+                  -0.15405984200186273,
+                  0.20872904254143249
+                ]
+              },
+              {
+                "omit": [
+                  "2026-12-31",
+                  "2027-01-01"
+                ],
+                "dates": 6,
+                "games": 46,
+                "p": [
+                  0.566988936988937,
+                  0.7075032745723213,
+                  -0.3916556036556038
+                ],
+                "m": [
+                  0.48555133928866984,
+                  0.6493274671960212,
+                  -0.13234158205371405
+                ],
+                "midpoint": [
+                  0.5176987095673748,
+                  0.6648218902323066,
+                  -0.26199859285465893
+                ],
+                "delta": [
+                  -0.0814375977002672,
+                  -0.058175807376300126,
+                  0.25931402160188977
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "limits": "Eight previously examined dates, 59 distinct games, dates differ in slate size and forecast horizon. No calibration or independent validation. Date normalizing is a sensitivity analysis on aggregate goals and does not evaluate game forecasts.",
+      "finding": "MomentumNHL retains lower unscaled MAE and RMSE in all 28 subsets. Per-game normalized aggregate MAE reverses in 3 and RMSE in 7 of 28. Retain both scalings for description. No paired-market performance inference."
+    }
+  },
+  "P0_P5": {
+    "status": "Research only. Independent operational receipt missing. No application handoff.",
+    "ev": null,
+    "returns": null,
+    "cash": null,
+    "reporting": "Standing reporting setting is already in docs/engineering-policy.md.",
+    "decision": "Plan active. Application handoff has no supporting eligible cohort and independent operational receipt."
+  },
+  "validation": [
+    "522 score values reproduced within 1e-12; 56 omission sets verified",
+    "Nine previously published means matched to 1e-12, eight dates and 59 unique game IDs, 14 of 14 time and membership checks, scope and report key validated before writing. CI separate."
+  ],
+  "next": "Prioritize original January 2 direct and same-book constituent quotations, source clocks, rules, feature cutoff and model receipts before noon CT. Keep A2 original spread and exact issued V15 recovery open. Release-stable paired scores await eligible evidence."
+}

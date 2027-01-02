@@ -1,0 +1,101 @@
+{
+  "analysis_id": "nhl-gs-dec20-candidate-search-20261220-2300",
+  "objective": "Search distinct pre-outcome Dec. 20 exports for the missing direct Grand Salami receipt without exposing private rows.",
+  "classification": "capture-readiness provenance audit; no model grading",
+  "baseline": "0 eligible prospective paired Grand Salami dates",
+  "candidates": [
+    {
+      "source": {
+        "name": "NHL_Betsheet_2026-12-20.json",
+        "sha256": "484d92555199698b9c28766ab110bd9db158290904d23c8e8acc1cd85d3083cb",
+        "bytes": 59781,
+        "preserved_at_utc": "2026-12-20T00:32:49.280492Z"
+      },
+      "coverage": {
+        "document_games": 1,
+        "declared_contracts": 6,
+        "active_rows": 18,
+        "official_schedule_games": 9,
+        "direct_gs_active_rows": 0,
+        "explicit_grand_salami_object_present": false,
+        "historical_gs_segment_summaries_ignored": 4
+      },
+      "chronology": {
+        "first_represented_start_utc": "2026-12-20T13:00:00Z",
+        "preserved_lead_seconds": 44830.719508,
+        "original_quote_times_present": 0
+      },
+      "identity": {
+        "numeric_official_game_ids_present": 0
+      },
+      "protocol": {
+        "failures": [
+          "incomplete_official_schedule",
+          "missing_direct_grand_salami_quote",
+          "missing_original_quote_times",
+          "missing_stable_official_game_ids"
+        ],
+        "passed": false,
+        "eligible_dates_added": 0
+      },
+      "privacy": {
+        "row_level_quotes_emitted": false,
+        "account_cash_wager_fields_emitted": false
+      }
+    },
+    {
+      "source": {
+        "name": "NHL_Betsheet_2026-12-20_Updated.json",
+        "sha256": "1a769229851dd560602973bb02cf755a6e1b6d900c5e718a87625242b43fe927",
+        "bytes": 208470,
+        "preserved_at_utc": "2026-12-20T13:55:25.918674Z"
+      },
+      "coverage": {
+        "document_games": 8,
+        "declared_contracts": 48,
+        "active_rows": 144,
+        "official_schedule_games": 9,
+        "direct_gs_active_rows": 0,
+        "explicit_grand_salami_object_present": false,
+        "historical_gs_segment_summaries_ignored": 0
+      },
+      "chronology": {
+        "first_represented_start_utc": "2026-12-20T18:00:00Z",
+        "preserved_lead_seconds": 14674.081326,
+        "original_quote_times_present": 0
+      },
+      "identity": {
+        "numeric_official_game_ids_present": 0
+      },
+      "protocol": {
+        "failures": [
+          "incomplete_official_schedule",
+          "missing_direct_grand_salami_quote",
+          "missing_original_quote_times",
+          "missing_stable_official_game_ids"
+        ],
+        "passed": false,
+        "eligible_dates_added": 0
+      },
+      "privacy": {
+        "row_level_quotes_emitted": false,
+        "account_cash_wager_fields_emitted": false
+      }
+    }
+  ],
+  "result": {
+    "candidate_exports": 2,
+    "eligible_exports": 0,
+    "eligible_dates_added": 0,
+    "direct_gs_active_rows_total": 0,
+    "historical_segment_rows_excluded": 4
+  },
+  "decision": "NO_DIRECT_GS_RECEIPT_FOUND",
+  "limitations": [
+    "The two exports are distinct snapshots, not independent sportsbook observations.",
+    "Historical recent-segment summaries are not current direct quotes and were excluded.",
+    "Missing direct GS rows and original quote times prevent paired-cohort admission.",
+    "No probability, calibration, EV, ROI, Kelly, tier, cash-P&L, promotion, import, or operational-sync claim is supported."
+  ],
+  "next_action": "Resume P1 exact issued V15-ledger/original-receipt recovery; P0 remains blocked without an actual operational-store receipt and independent readback."
+}

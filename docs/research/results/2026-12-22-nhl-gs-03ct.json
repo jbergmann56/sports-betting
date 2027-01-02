@@ -1,0 +1,291 @@
+{
+  "report_key": "nhl-gs|2026-12-21|PR94|03-CT",
+  "generated_at_utc": "2026-12-22T09:04:24Z",
+  "scope": "NHL Grand Salami aggregate research A1/A2 only",
+  "assigned_pr": {
+    "number": 94,
+    "branch": "research/nhl-gs-recovery-20261218",
+    "starting_head": "11fb180c156017dc3cb6550335093af48223acc0"
+  },
+  "read_only_heads": {
+    "pr80": "bf1e776a5178f8ef94205c76c76dc2e7c50686b5",
+    "pr99": "83e5b918ba25144f8d7e188cd0bd5d8572047879"
+  },
+  "delta_intake": {
+    "pr80_commits": 0,
+    "pr94_commits_before_this_result": 0,
+    "pr99_commits": 2,
+    "pr99_paths": [
+      "docs/research/decisions/2026-12-22-nhl-plan-a-individual-02ct.md",
+      "docs/research/results/2026-12-22-nhl-plan-a-individual-02ct.json"
+    ],
+    "a1_a2_new_sources": 0
+  },
+  "primary_cohort": {
+    "reviewed_dates": 5,
+    "reviewed_games": 35,
+    "eligible_dates": 0,
+    "new_dates": 0
+  },
+  "historical_market_agreement": {
+    "evidence_class": "retrospective descriptive market agreement; no outcomes",
+    "dates": 8,
+    "physical_games": 84,
+    "metric": "D=((p_over-model - p_over-market)^2 + (p_under-model - p_under-market)^2)/2, equal weight per slate",
+    "equal_slate_mean_delta_vs_market_sum_poisson": {
+      "integer_split": 0.00027797315860683095,
+      "parity": 0.0002044856146268027,
+      "v14_reference": 0.0005525226470894675
+    },
+    "game_weighted_sensitivity_delta_vs_market_sum_poisson": {
+      "integer_split": -0.0012864970943606646,
+      "parity": -0.0011956345468031148,
+      "v14_reference": -0.001030139305025525,
+      "note": "Descriptive sensitivity only. The registered primary study weights each slate once."
+    },
+    "influential_dates": {
+      "dates": [
+        "2024-01-16",
+        "2024-12-27"
+      ],
+      "games_each": 8,
+      "mean_delta_vs_poisson": {
+        "integer_split": 0.015479993527375308,
+        "parity": 0.013272065582933219,
+        "v14_reference": 0.01574103258442415
+      },
+      "other_six_mean_delta_vs_poisson": {
+        "integer_split": -0.004789366964315994,
+        "parity": -0.004151374374808669,
+        "v14_reference": -0.0045103139986887595
+      }
+    },
+    "tested_common_features": {
+      "training_vintage": "different: 489 prior dates ending 2023-04-14 versus 672 ending 2024-04-18",
+      "training_age_days": [
+        277,
+        253
+      ],
+      "direct_minus_constituent_sum_goals": [
+        1,
+        0.5
+      ],
+      "totals_line_mix": [
+        {
+          "date": "2024-01-16",
+          "5.5": 1,
+          "6.0": 3,
+          "6.5": 2,
+          "7.0": 2
+        },
+        {
+          "date": "2024-12-27",
+          "5.5": 3,
+          "6.0": 2,
+          "6.5": 3,
+          "7.0": 0
+        }
+      ],
+      "only_shared_tested_field": "eight-game slate"
+    },
+    "correlations_post_hoc": {
+      "split_delta_vs_game_count": {
+        "pearson": -0.5798183703668978,
+        "spearman": -0.6015100547717894
+      },
+      "split_delta_vs_direct_minus_sum": {
+        "pearson": -0.7198055167119294,
+        "spearman": -0.8498050347983338
+      },
+      "split_delta_vs_training_age_days": {
+        "pearson": 0.2173974826575752,
+        "spearman": -0.023809523809523808
+      },
+      "warning": "n=8 exploratory diagnostics; not uncertainty intervals, discovery rules, or evidence for a slate-size tier"
+    },
+    "per_date": [
+      {
+        "date": "2023-11-28",
+        "games": 10,
+        "training_end": "2023-04-14",
+        "prior": 489,
+        "sum": 63.5,
+        "direct": 64.5,
+        "displacement": 1,
+        "market_over": 0.495670246,
+        "line_mix": {
+          "6.5": 7,
+          "6.0": 3
+        },
+        "split_delta": 0.00043200035295402027,
+        "parity_delta": 0.000051951442118389375,
+        "v14_delta": 0.0007198788244292408,
+        "training_age_days": 228
+      },
+      {
+        "date": "2023-12-07",
+        "games": 13,
+        "training_end": "2023-04-14",
+        "prior": 489,
+        "sum": 82.5,
+        "direct": 83.5,
+        "displacement": 1,
+        "market_over": 0.510834236,
+        "line_mix": {
+          "6.0": 5,
+          "6.5": 7,
+          "7.0": 1
+        },
+        "split_delta": -0.0016554528514200234,
+        "parity_delta": -0.0012149339699251537,
+        "v14_delta": -0.0015568233998514169,
+        "training_age_days": 237
+      },
+      {
+        "date": "2024-01-11",
+        "games": 13,
+        "training_end": "2023-04-14",
+        "prior": 489,
+        "sum": 81.5,
+        "direct": 83.5,
+        "displacement": 2,
+        "market_over": 0.495670246,
+        "line_mix": {
+          "7.0": 2,
+          "6.5": 5,
+          "6.0": 4,
+          "5.5": 2
+        },
+        "split_delta": -0.007879700458003352,
+        "parity_delta": -0.007656450728168436,
+        "v14_delta": -0.007563997461314263,
+        "training_age_days": 272
+      },
+      {
+        "date": "2024-01-16",
+        "games": 8,
+        "training_end": "2023-04-14",
+        "prior": 489,
+        "sum": 50.5,
+        "direct": 51.5,
+        "displacement": 1,
+        "market_over": 0.462512171,
+        "line_mix": {
+          "6.0": 3,
+          "7.0": 2,
+          "6.5": 2,
+          "5.5": 1
+        },
+        "split_delta": 0.017296187294620693,
+        "parity_delta": 0.016528049130520063,
+        "v14_delta": 0.017529217194707652,
+        "training_age_days": 277
+      },
+      {
+        "date": "2024-10-09",
+        "games": 5,
+        "training_end": "2024-04-18",
+        "prior": 672,
+        "sum": 31.5,
+        "direct": 32.5,
+        "displacement": 1,
+        "market_over": 0.47826087,
+        "line_mix": {
+          "6.5": 3,
+          "6.0": 2
+        },
+        "split_delta": -0.0033621829388691344,
+        "parity_delta": -0.002072908612932998,
+        "v14_delta": -0.0028914957306953645,
+        "training_age_days": 174
+      },
+      {
+        "date": "2024-12-12",
+        "games": 14,
+        "training_end": "2024-04-18",
+        "prior": 672,
+        "sum": 83,
+        "direct": 85.5,
+        "displacement": 2.5,
+        "market_over": 0.473913415,
+        "line_mix": {
+          "6.0": 6,
+          "6.5": 3,
+          "5.5": 5
+        },
+        "split_delta": -0.007776491599744168,
+        "parity_delta": -0.005406564600425786,
+        "v14_delta": -0.007556060447482391,
+        "training_age_days": 238
+      },
+      {
+        "date": "2024-12-27",
+        "games": 8,
+        "training_end": "2024-04-18",
+        "prior": 672,
+        "sum": 48,
+        "direct": 48.5,
+        "displacement": 0.5,
+        "market_over": 0.495670246,
+        "line_mix": {
+          "6.0": 2,
+          "5.5": 3,
+          "6.5": 3
+        },
+        "split_delta": 0.013663799760129922,
+        "parity_delta": 0.010016082035346372,
+        "v14_delta": 0.013952847974140646,
+        "training_age_days": 253
+      },
+      {
+        "date": "2025-01-16",
+        "games": 13,
+        "training_end": "2024-04-18",
+        "prior": 672,
+        "sum": 75.5,
+        "direct": 78.5,
+        "displacement": 3,
+        "market_over": 0.452462327,
+        "line_mix": {
+          "5.5": 7,
+          "6.5": 2,
+          "6.0": 4
+        },
+        "split_delta": -0.00849437429081331,
+        "parity_delta": -0.008609339779518029,
+        "v14_delta": -0.008213385777218364,
+        "training_age_days": 273
+      }
+    ]
+  },
+  "gates": {
+    "P0": "blocked; authenticated operational receipt and independent readback missing",
+    "P1": "blocked; original October 25 coverage/timing/void rules or exact issued V15 ledger missing",
+    "P2": "zero eligible primary dates",
+    "P3_P4": "advanced descriptive robustness only",
+    "P5": "not eligible"
+  },
+  "unavailable_metrics": [
+    "primary-cohort Brier score",
+    "primary-cohort log loss",
+    "calibration",
+    "predictive uncertainty interval",
+    "EV",
+    "ROI",
+    "CLV",
+    "Kelly",
+    "actual cash P&L"
+  ],
+  "evidence_sha256": {
+    "latest_02ct": "36218c0713e732685a8e76aa207aa98d3994fdbd309131b348f2d89ed82ad744",
+    "shared99": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450",
+    "scope": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed",
+    "protocol": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812",
+    "panel": "507ef9e128b735900d7801c59fa0ce4b30b141de9bcd880d3ca68ed367a7a31b",
+    "members": "529145d7092f084a93a8b8fddbfc92d2b423e235ab721db1f227096f2ec81ae1",
+    "boards": "10889fe1b36602366353e5421456c27a21c04ee867491135f277b763413e1f03",
+    "market_sides": "9ec367bb0fcc78f9d0f0cb961e5859397bd03569b1d824928d04e65c959928a9"
+  },
+  "decision": "Keep equal-slate registered baseline and all releases unchanged. Do not infer a slate-size rule from two dates.",
+  "next_task": "Check new direct receipts, exact V15 issuance, or original October 25 terms first. If absent, quantify whether influence is unique to game count after conditioning on direct-minus-sum displacement using leave-one-date diagnostics without tuning."
+}

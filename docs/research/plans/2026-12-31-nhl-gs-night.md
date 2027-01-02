@@ -1,0 +1,10 @@
+# Tonight’s analysis plan
+
+`nhl-gs|2026-12-31|PR94|22-CT` · December 31, 2026 through January 1, 2027 CT · Grand Salami aggregates only
+
+Resume from [03 CT](../results/2026-12-31-nhl-gs-03ct.json) at #94 `234d7d2db9f13825dcdf141af2fe014c639a9acb`. Four previous results verified (22, 00, 01, 03), five missing (23, 02, 04, 05, 06). The last verified [close](../results/2026-12-30-nhl-gs-06ct.json) predates that night. Carry forward zero eligible paired dates, six descriptive dates and eight December 31 pregame publisher pairs. Read-only references #80 `957cdb3968a116eb4357f014d368adc40eb41caa` and #99 `1d6d64e4cc030239e7118a11f5d200ec830246f0`.
+
+1. **A1/P2**. Test new evidence against December 31's eight official members. Require a direct pair and eight constituent pairs from one book, 18 original side times within 300 seconds, all quotes and frozen features strictly before 13 CT scheduled, verified rules and void coverage, frozen releases and lawful settlement. Check NHL finals and January 1 membership. Reconcile overlaps once by official ID, market, line, exact release and forecast snapshot.
+2. **A2/P1**. Review only new October 25 spread originals and exact issued V15-INDEPENDENT-POISSON ledger evidence. Require book membership, terms, original timing, release digest, feature times and parity.
+3. **P3–P4**. Under the [paired protocol](2026-12-04-nhl-grand-salami-paired-cohort.md) test for lower equal-date Over/Under/Push Brier from integer split versus market-sum Poisson across complete eligible NHL regular-season dates from December 5. Use 10,000 whole-date bootstrap draws with seed 20261204 when sufficient. Parity is secondary and V14 audit only. Score matched external goal sums separately only after all official finals.
+4. **P0/P5**. Deliver a hashed slot record, validate remote contents, check CI separately and repair the private previous-night display. Require sufficient prospective evidence and an independent operational receipt before recommending any application change.

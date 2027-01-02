@@ -1,0 +1,113 @@
+{
+  "analysis_id": "NHL_GS_20261218_CLOSE_SEASON_INFLUENCE",
+  "baseline": "Raw constituent game-line sum as independent-Poisson mean at the recorded manual threshold.",
+  "challenger": "Raw mean plus the earlier-date expanding manual-minus-sum premium, rounded half-up to 0.5.",
+  "classification": "retrospective influence diagnostic on previously inspected outcomes",
+  "decision": "No support. Preserve the raw market-sum research control and all frozen releases.",
+  "input": {
+    "docs/research/reproduction/nhl-gs-2026-12-18/fixed_threshold.json": "b013cb82530c13b7d89182ef21bd433a9591ba6e11e88a1bfe19b8ad7cc587f9"
+  },
+  "leave_one_season_out": {
+    "2021": {
+      "delta_brier": 0.008066687346721306,
+      "delta_log_loss": 0.008303475422728223,
+      "direction": "raw_better",
+      "omitted_dates": 3,
+      "remaining_dates": 65
+    },
+    "2022": {
+      "delta_brier": 0.02960307797774864,
+      "delta_log_loss": 0.030413058949586073,
+      "direction": "raw_better",
+      "omitted_dates": 55,
+      "remaining_dates": 13
+    },
+    "2023": {
+      "delta_brier": -0.0036360473139696605,
+      "delta_log_loss": -0.004055110407683801,
+      "direction": "adjusted_better",
+      "omitted_dates": 5,
+      "remaining_dates": 63
+    },
+    "2025": {
+      "delta_brier": -0.002638554995769989,
+      "delta_log_loss": -0.0027707734960003283,
+      "direction": "adjusted_better",
+      "omitted_dates": 5,
+      "remaining_dates": 63
+    }
+  },
+  "leave_one_season_out_range": {
+    "delta_brier": [
+      -0.0036360473139696605,
+      0.02960307797774864
+    ],
+    "delta_log_loss": [
+      -0.004055110407683801,
+      0.030413058949586073
+    ]
+  },
+  "limitations": [
+    "Only four season-end blocks; counts are 3, 55, 5 and 5 dates.",
+    "No new prospective, independently timed forecast, direct quote or price observation.",
+    "Per-date rows are private; no new leave-one-season-out interval is estimated."
+  ],
+  "method": "Remove each season-end block from already-fixed paired scores; no refit, retuning or forecast change.",
+  "night_ct": "2026-12-18",
+  "order": [
+    "challenger_minus_baseline Brier",
+    "challenger_minus_baseline log loss"
+  ],
+  "overall": [
+    0.002518993851637341,
+    0.002475808739656138
+  ],
+  "overall_nominal_week_interval": [
+    [
+      -0.032708336898418476,
+      0.03839525661932134
+    ],
+    [
+      -0.03339435296592294,
+      0.039202558314382484
+    ]
+  ],
+  "population": {
+    "coverage": [
+      "2021-05-07",
+      "2024-12-17"
+    ],
+    "dates": 68,
+    "games": 509,
+    "iso_weeks": 31,
+    "season_end_counts": {
+      "2021": 3,
+      "2022": 55,
+      "2023": 5,
+      "2025": 5
+    }
+  },
+  "season_end_delta": {
+    "2021": [
+      3,
+      -0.11768103187518171,
+      -0.1237903027269056
+    ],
+    "2022": [
+      55,
+      -0.003882698759988956,
+      -0.004127541309963657
+    ],
+    "2023": [
+      5,
+      0.08007251253828568,
+      0.08476538999613945
+    ],
+    "2025": [
+      5,
+      0.06750410932896982,
+      0.0685827449089277
+    ]
+  },
+  "stable_direction": false
+}

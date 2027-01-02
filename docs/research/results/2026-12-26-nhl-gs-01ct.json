@@ -1,0 +1,233 @@
+{
+  "report_key": "nhl-gs|2026-12-25|PR94|01-CT",
+  "observed_utc": "2026-12-26 07:00:15 UTC",
+  "scope": "A1/A2 Grand Salami aggregate research only. December 26 CT. No plan changes.",
+  "starting_head": "7b335a2dfa0add996b60d878dc83b0e50d4c7419",
+  "read_only_heads": {
+    "pr80": "62fc1788c9acc932d91ab997c851b818080eb578",
+    "pr99": "47d05cc7782687f1c78a0ebc940b72876432760d"
+  },
+  "recovery": {
+    "previous": "nhl-gs|2026-12-25|PR94|23-CT",
+    "prior_ci": "Both checks passed",
+    "opening": "nhl-gs|2026-12-25|PR94|22-CT",
+    "midnight": "Missed. No #94 receipt. No backfill.",
+    "prior_sha256": "69e15e67c635119a3716b9728c9a987f460b125a4475001a67c1e99b7c9284bc"
+  },
+  "evidence": [
+    {
+      "pr": 99,
+      "path": "docs/research/JOB_SCOPE_RULES.md",
+      "blob": "feb797e3c718748d017c3b89e6188bd6414912c1",
+      "sha256": "48bd86c2e8eb2ca1351c769603d4a1751f2a9f0e130202346f43f4ab42822bed"
+    },
+    {
+      "pr": 99,
+      "path": "ROADMAP.md",
+      "blob": "969c95f8f64e0531e20aa2c63c01d56857ff57fc",
+      "sha256": null
+    },
+    {
+      "pr": 99,
+      "path": "docs/research/decisions/2026-12-21-nhl-plan-a-consolidated.md",
+      "blob": "a653cdf62829ae3db1aa3af60b6164fd9b357387",
+      "sha256": "8312bd6dafa43bcba6a0e1d5d354b14f0f23ad52f3ee5c45afcdfd238b9f0450"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-03-nhl-grand-salami.md",
+      "blob": "1f4ab0c84d13a9d3952faa7a0024dc84db3792a3",
+      "sha256": "6a1314342a56b218377d0ecc98797aa67ee343498b9e201cbb93859c5142213b"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-04-nhl-grand-salami-paired-cohort.md",
+      "blob": "6e68be2db32c110b6062ba226eb0dbaea2f9def9",
+      "sha256": "9ec24c219d985c06536f4f8924664b4c9e3d43abc064efd576745274bf729812"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/decisions/2026-12-22-nhl-gs-06ct.md",
+      "blob": "92adddbfbb6e96813d656eb64f5e5405c580838c",
+      "sha256": "6f84f201e2abcd2e14641bedfd97940e136e741aa005ad9b1cacbfccf504e944"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/plans/2026-12-25-nhl-gs-night.md",
+      "blob": "bd7eaea2116c75e97cc4bb3d27fd8b6f424b924c",
+      "sha256": "6d18da37b2b9e0b40d569e1018a6e3b6dfaa713df1300b82d9f45057afb16732"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-25-nhl-gs-22ct.json",
+      "blob": "c55da790b7f9b1e412185dc7fffb23974231a17e",
+      "sha256": "d23d027467979757e40a286c3930ad111da9b2da266b0498e3a02e6bab40d595"
+    },
+    {
+      "pr": 94,
+      "path": "docs/research/results/2026-12-25-nhl-gs-23ct.json",
+      "blob": "3a5f87f9ecfb9ad3db943a8cb1c0b4eb5edd16e4",
+      "sha256": "69e15e67c635119a3716b9728c9a987f460b125a4475001a67c1e99b7c9284bc"
+    },
+    {
+      "pr": 94,
+      "path": "docs/engineering-policy.md",
+      "blob": "620c673e32e442dfaccbe430a0ff7c7091554f78",
+      "sha256": "58d8cc613b7c77a647cb77697fed69f2a30f9b16ea8faf511cceb5ec964ed88b"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-complete-catalog-marker-scope.md",
+      "blob": "6531494b6ea4e7f1ebe92274d3ba3b78c5b3688e",
+      "sha256": "11f84ed99ba264c3fe85958eb5d13322a8243d71abbccf7784392dafb21453a8"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-live-catalog-registry-search.md",
+      "blob": "40aa9c2a8328e48f3290449365082314aacb733e",
+      "sha256": "f44a4678ce67d2d44768f7854995c2456a2d85447f87f64ed00764ef995c943b"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-local-run-registrations.md",
+      "blob": "49998d6611c9eb257ab43846a7eb1e92716f399e",
+      "sha256": "f4d1a32fd1f6d751e5fe0fe94bd6b5a7162edf90f0dc857bc7858463b9a00480"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-morning-delivery-evidence.md",
+      "blob": "dc8047b440c233ee18c1bb19b2f4b0bc415f8a12",
+      "sha256": "1833bec9894acd6a2ec9a620ed61e33759d6a6fea1746b5529316b964a2d7e28"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-prospective-enrollment.md",
+      "blob": "e632f2ff60798b858989f3ce872681152281f69f",
+      "sha256": "18c4508aae75b7a02eaf9ae052422ef3b273b361c6a2f093b45149f3d8ff2961"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-shared-exchange-coverage.md",
+      "blob": "ed0c0863759f721010dcbfb05e2a2e45f398cf81",
+      "sha256": "025776e4a42c9e17845f86c6559f9c693872a888fcae29c6c82b8eb39fd604b7"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-v11-native-receipt-chronology.md",
+      "blob": "3d87498524a565f523ea6f66f9bfd00c776a0aa4",
+      "sha256": "d3930eb5c8baec3063251391a191b5b0ce74a102e222d953c16c262f5c372228"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/2026-12-26-nhl-v11-output-identities.md",
+      "blob": "a5db21303827f9d42c858cc617af8eb1cae439c7",
+      "sha256": "9f4426527be17a44442be6fa40b6cfe2a8ec56704efbc11420c8321522871a72"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/decisions/nhl-plan-a-current-progress.md",
+      "blob": "495e012a0f649d6ec1624dcd4f67f31476779094",
+      "sha256": "8cf9506abbe6d584f4216a153bc8c678ace1ecae9b1652b413b55966756b05f6"
+    },
+    {
+      "pr": 80,
+      "path": "docs/research/reproduction/nhl-2026-12-04/prospective_enrollment_check_20261226T055952Z.csv",
+      "blob": "a418414f6a36900772036a62e554ed8fe6b53222",
+      "sha256": "7090f77cebbb3e1f2835c0858730a57c6e8f529651ac98cd858eac7b4eed0066"
+    }
+  ],
+  "delta": {
+    "pr80": "16 new commits, 25 changed paths. Used the new schedule as a read-only reference. No qualifying direct quote, original spread scope or V15 ledger identified in the reviewed evidence.",
+    "pr94": "Last change is the 23 CT receipt.",
+    "pr99": "One individual-only file since the previous pin. December 21 handoff unchanged. No samples credited.",
+    "new_comments_after_previous": 0,
+    "drive_filename_check": {
+      "terms": [
+        "Grand Salami",
+        "nhl-gs",
+        "NHL",
+        "V15",
+        "20261025",
+        "20261226",
+        "2026-12-26",
+        "20261222"
+      ],
+      "since": "2026-12-26T05:00:00Z",
+      "n": 0,
+      "more": false
+    },
+    "limits": "Accessible new metadata and relevant changed records only. No repeat archive audit."
+  },
+  "A1_P2": {
+    "hypothesis": "The Dec 26 slate and first start should agree with the new schedule after joining by official ID even if row order and UTC date differ.",
+    "source": "PR 80 prospective_enrollment_check_20261226T055952Z.csv, schedule fields only. Compared to the PR 94 23 CT Gamecenter rows. NHL schedule raw hash reported by #80, not independently rehashed.",
+    "source_schedule_utc": "2026-12-26T05:59:52Z",
+    "reported_raw_sha256": "502a311dc001ee09ed060e13e5aa318074fa56d4a2a41b6838aea103491a1c28",
+    "test": {
+      "schedule_members": 11,
+      "matched": 11,
+      "changed": 0,
+      "cutoff": "2026-12-26T23:00:00+00:00",
+      "utc_filter_kept": 1,
+      "local_counts": {
+        "22": 11,
+        "23": 0,
+        "24": 0,
+        "25": 0,
+        "26": 11
+      },
+      "rows_matching_by_position": 7,
+      "misaligned_by_position": [
+        [
+          "2026020606",
+          "2026020605"
+        ],
+        [
+          "2026020607",
+          "2026020606"
+        ],
+        [
+          "2026020608",
+          "2026020607"
+        ],
+        [
+          "2026020605",
+          "2026020608"
+        ]
+      ]
+    },
+    "method": "Python zoneinfo America/Chicago conversion and 22 unique IDs. Compared exact (ID, ordered teams, UTC instant) sets for Dec 26. Counterfactual row order compares 23 CT order to CSV order. UTC date filter retains one of eleven. These are matching risks, not observed mispriced games.",
+    "coverage": "Dec 22 remains unresolved. The new morning-delivery report establishes no board in that one message only. Dec 23–25 have no games. Dec 26 pending. Five earlier reviewed dates Dec 11, 12, 13, 19 and 21 cover 35 games, 0 primary dates. Dec 20 incomplete. No sample pooling.",
+    "eligibility": "All 11 FUT. Require one open direct pair and 11 constituent pairs from one verified book, original times spanning at most 300 seconds, all quote and feature times strictly before the earliest scheduled start, explicit rules and a pre-outcome release and score manifest. Reconcile ID, market, exact line, release and forecast snapshot before scoring on legal official finals.",
+    "required": {
+      "direct_pairs": 1,
+      "constituent_pairs": 11,
+      "sides": 24
+    },
+    "verified": {
+      "direct_pairs": 0,
+      "constituent_pairs": 0,
+      "sides": 0,
+      "feature_and_release_manifest": 0,
+      "verified_finals": 0,
+      "admitted_dates": 0
+    },
+    "new_dates": 0
+  },
+  "A2_P1": {
+    "oct25_verified_book_members": 0,
+    "oct25_official_members": 5,
+    "oct25_settlement": "pending original terms",
+    "exact_issued_release": "V15-INDEPENDENT-POISSON",
+    "exact_issued_ledger": "missing",
+    "spread": "Original Oct 25 checkpoint already replayed. Original quote time, book coverage and void rules still missing. Recent V11 archived receipts label saved inputs unverified. They cannot establish direct original quote times or exact historical V15 issuance."
+  },
+  "P0": "No authenticated operational receipt and independent readback for these records.",
+  "P3_P4": "Registered equal-slate Over/Under/Push Brier. Hypothesis is lower loss for integer split than market-sum Poisson. Parity secondary, V14 audit only. No new fit, estimate or uncertainty interval. Keep retrospective samples separate.",
+  "P5": "No handoff or release change. Existing reporting standard confirmed.",
+  "unavailable": [
+    "Prospective Brier, log loss, calibration and uncertainty with zero admitted dates",
+    "Pricing, return and cash evidence"
+  ],
+  "next": "Review only new original same-book Dec 26 evidence, recheck exact membership and cutoff, verify both sides and timing then freeze eligible pregame evidence before outcomes. Reopen Oct 25 and exact V15 on new originals."
+}

@@ -37,3 +37,19 @@ At registration: **0** prospectively captured qualifying slates, **0** paired di
 ## 6. Next action
 
 Capture the next eligible full regular-season slate prospectively with original timestamps, direct and constituent same-book quotes, market rules, immutable raw-response digests and a pre-outcome score manifest. Audit the coverage ledger even if capture fails. After the first outcome, validate settlement and input cutoffs before computing the pre-specified paired metrics. Keep operational SQLite synchronization and exact V15/original spread recovery as separate blocked gates.
+
+
+## Archived-capture audit — December 19, 2026 at 23:00 CST
+
+The December 11–13 archives were audited without viewing them as qualifying prospective rows. Four run versions were retained; the latest per date covers 3 dates, 21 games, 6 direct-total sides and 42 constituent-total sides. All runs began before first puck and their model features use strictly prior team history. However, none has an original direct or constituent quote timestamp, certified official membership, stable official game IDs, independently authenticated same-book identity or an explicit settlement-rule field. The primary cohort therefore remains at 0 dates.
+
+The executable boundary contract treats exactly five minutes as eligible only when every original capture exists and is strictly before first puck. Tests accept spans of 4:59 and 5:00 and reject 5:01, missing time and a capture at puck time. This is a retrospective readiness audit, not outcome validation. See `scripts/research/nhl_gs_paired_cohort_audit_20261219.py` and `docs/research/reproduction/nhl-gs-2026-12-19/paired_cohort_audit.json`.
+
+## Synthetic complete-manifest gate — December 21, 2026 at 05:00 CST
+
+The registered protocol was encoded as a fail-closed manifest validator for official ID uniqueness, exact slate membership, direct and constituent Over/Under pairs, common book identity, explicit settlement rule, original capture times, strict pre-puck timing, the five-minute span and strict pre-puck feature cutoff. One complete three-game control passed. All 12 single/compound mutations failed, and all expected blockers were retained. The compound case retained official-membership, book and cutoff failures together. This is synthetic control validation only: zero real prices, outcomes or prospective dates were added, and the primary cohort remains empty. See `scripts/research/nhl_gs_protocol_manifest_gate_20261221.py` and `docs/research/results/2026-12-21-nhl-gs-protocol-manifest-gate.json`.
+
+## Real archived blocker coverage — December 21, 2026 at 06:00 CST
+
+The latest archived run on each of December 11, 12, 13 and 19 covers four dates and 30 games. All four have a direct pair, strictly prior features and a run start before puck, but each lacks all eight primary gates: complete official membership, stable IDs, authenticated direct quote, explicit settlement rule, original direct and constituent timestamps, independently verified same-book identity and the verified five-minute window. Every gate passes 0/4 dates; eligible and prospective dates remain zero. This is retrospective evidence-coverage reconciliation only. See `docs/research/results/2026-12-21-nhl-gs-blocker-coverage.json`.
+
