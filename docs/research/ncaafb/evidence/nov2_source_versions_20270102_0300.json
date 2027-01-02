@@ -1,0 +1,110 @@
+{
+  "night": "2027-01-01",
+  "slot_date": "2027-01-02",
+  "slot": "03:00",
+  "original_archive": {
+    "filename": "NCAAFB_CHAMPION_CHALLENGER_TIERS_20261102.zip",
+    "bytes": 414484,
+    "sha256": "4efdb983fa5f2cea1bcaceb6f5b44aa47aa876a8cf9b8df5763419027763b320",
+    "members": 24,
+    "manifest_matches": 23,
+    "manifest_entries": 23
+  },
+  "recovery_archive_sha256": "77d7637777806501e8bf47b62003e7d48864d85bf0a4cd63ee5e23287f2ac46a",
+  "byte_identical_members": 20,
+  "compared_outputs": {
+    "results/feature_parity.csv": {
+      "rows": 56,
+      "unique_keys": 56,
+      "schema_equal": true,
+      "key_sets_equal": true,
+      "changed_keys_excluding_ignored": 56,
+      "numeric_cell_differences": {
+        "SlopeDiff_reconstructed": 55,
+        "Z_reconstructed": 56,
+        "SlopeError": 55,
+        "ZError": 56
+      },
+      "maximum_absolute_numeric_difference": {
+        "SlopeDiff_reconstructed": "5.4E-14",
+        "Z_reconstructed": "1.4E-14",
+        "SlopeError": "5.4178883601707643E-14",
+        "ZError": "1.39888101102769723E-14"
+      },
+      "null_pattern_changes": 0,
+      "other_text_changes": 0,
+      "ignored_source_path_changes": 0,
+      "original_bytes": 7479,
+      "recovery_bytes": 7484,
+      "original_sha256": "b467608907b12aef17f0a77e30c22e4409cf88268b618d1ac3394aec35997eee",
+      "recovery_sha256": "30267e6274361329914e329837594d3746c67e1f3a4be98ae69d14be38b10d85",
+      "old_manifest_matches_original": true
+    },
+    "results/features_weeks8_10.csv": {
+      "rows": 174,
+      "unique_keys": 174,
+      "schema_equal": true,
+      "key_sets_equal": true,
+      "changed_keys_excluding_ignored": 174,
+      "numeric_cell_differences": {
+        "SlopeDiff": 173,
+        "Z": 173
+      },
+      "maximum_absolute_numeric_difference": {
+        "SlopeDiff": "5.8E-14",
+        "Z": "1.94E-14"
+      },
+      "null_pattern_changes": 0,
+      "other_text_changes": 0,
+      "ignored_source_path_changes": 0,
+      "original_bytes": 48217,
+      "recovery_bytes": 48207,
+      "original_sha256": "4ebc5d5f663cfc667561f47604e3e77179b87edca56826b13f3421ed8633f322",
+      "recovery_sha256": "e56d44fa2b226f0998170d0d97fb9cb27b65194364788564902133b79aa2cead",
+      "old_manifest_matches_original": true
+    },
+    "results/result_update_provenance.csv": {
+      "rows": 112,
+      "unique_keys": 112,
+      "schema_equal": true,
+      "key_sets_equal": true,
+      "changed_keys_excluding_ignored": 0,
+      "numeric_cell_differences": {},
+      "maximum_absolute_numeric_difference": {},
+      "null_pattern_changes": 0,
+      "other_text_changes": 0,
+      "ignored_source_path_changes": 110,
+      "original_bytes": 15349,
+      "recovery_bytes": 15349,
+      "original_sha256": "b6c12e0e4658a5b6d2f88912b72a63c7f508d621d3b5e55f23399ca161e97b69",
+      "recovery_sha256": "3d7da55fff4a5e92277ec9e3d61bfc94a0d9fe05df123ce4cabbc6b78cf14142",
+      "old_manifest_matches_original": true
+    },
+    "results/weekly_ratings.csv": {
+      "rows": 828,
+      "unique_keys": 828,
+      "schema_equal": true,
+      "key_sets_equal": true,
+      "changed_keys_excluding_ignored": 534,
+      "numeric_cell_differences": {
+        "SRS": 534
+      },
+      "maximum_absolute_numeric_difference": {
+        "SRS": "1.7E-13"
+      },
+      "null_pattern_changes": 0,
+      "other_text_changes": 0,
+      "ignored_source_path_changes": 0,
+      "original_bytes": 25975,
+      "recovery_bytes": 25930,
+      "original_sha256": "41b31b9ede8b22e1aba40bc0270e00e05b2b5ce710c617adb49a14b99164a62e",
+      "recovery_sha256": "7e02f1acfaeefcbacabaf98ec55787b36166030fc61d0330573061be6f69ada3",
+      "old_manifest_matches_original": true
+    }
+  },
+  "original_execution_or_independent_timing_certified": false,
+  "new_probabilities_scored": 0,
+  "fits": 0,
+  "bootstrap_replays": 0,
+  "authority_changed": false
+}
