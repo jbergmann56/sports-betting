@@ -1,0 +1,83 @@
+{
+  "night": "2027-01-01",
+  "slot_date": "2027-01-02",
+  "slot": "04:00",
+  "archive": {
+    "filename": "NCAAFB_CONTINUOUS_SCORING_SUPPORT.zip",
+    "bytes": 264233,
+    "sha256": "021852c4f025e4696f6b6161daae37347edee8d8e430a72201a7af45f0683b2e",
+    "members": 24
+  },
+  "input_hash_links": [
+    {
+      "path": "slope_calibration_oct23/frozen_primary_population.csv",
+      "sha256": "cb85b4d2119d18e9dbfcece2f8db5fc079a806541797c6660860cf2fd50041c2"
+    },
+    {
+      "path": "segmentation_scoring_oct23/scored_slate.csv",
+      "sha256": "c0c6d6640c572e59c65d1e327c95b7f71b232ee01a1e7dd30b967bf1cd6884c7"
+    },
+    {
+      "path": "slope_calibration_oct23/frozen_comparison.json",
+      "sha256": "2c9037e5d74c2cf16324d1026ad090eaa77b1c1978b29853b797c43bd45b8809"
+    }
+  ],
+  "immediate_dependencies_present": [
+    "slope_calibration_oct23/frozen_primary_population.csv",
+    "segmentation_scoring_oct23/scored_slate.csv",
+    "slope_calibration_oct23/frozen_comparison.json",
+    "slope_calibration_oct23/diagnostic_current_probabilities.csv"
+  ],
+  "immediate_dependencies_missing": [],
+  "archived_fit_call_nodes": [
+    120
+  ],
+  "archived_code_executed": false,
+  "posterior": {
+    "rows": 14400,
+    "intercept_nodes": 120,
+    "slope_nodes": 120,
+    "weight_sum": 0.999999999999998,
+    "complete_cartesian_grid": true,
+    "negative_or_nonfinite_weights": 0,
+    "sha256": "2779e0f259236df43ecd446ba139236006997bfa0cc8d0c24cf2c6faf79828c4"
+  },
+  "referenced_outer_analysis_members_missing": [
+    "slope_calibration_oct23/analyze.py",
+    "slope_calibration_oct23/outer_predictions.csv",
+    "slope_calibration_oct23/training_prequential_predictions.csv",
+    "slope_calibration_oct23/nested_choices.csv"
+  ],
+  "member_hashes": {
+    "continuous_scoring_oct23/ADOPTED_SPECIFICATION.json": "9d26714568460f68cb9805923afd801c4f85b3356a52a44c1144631af37d14f2",
+    "continuous_scoring_oct23/ADOPTION_AND_SCORING_REPORT.md": "8d6e014031a4e300633ad05f0ba12d2f4e0f9215d541a42bc5a44442111ed10f",
+    "continuous_scoring_oct23/betsheet.csv": "f81e068cb8aa66c47fcf9efb5328494ae0104a38efba1b1f7fcb6bd8a6545447",
+    "continuous_scoring_oct23/build_workbook.mjs": "3261fd485a9df7de9a73140b46bde6334d791f7a75499680a36ab614a80809ca",
+    "continuous_scoring_oct23/calibration_change_log.csv": "da4997efbed78bffe87f6aa5b0c1173a243806e2ee05782f36d116987322b583",
+    "continuous_scoring_oct23/joint_outcome_probabilities.csv": "433d629dd09c8263ab0d35d3747eee583c25c61069a7826453fafb6709d5e530",
+    "continuous_scoring_oct23/joint_predictive_correlation.csv": "b310e619c1cf96c8d7fa5e4e5d7f30552b2ff7662a173d402ab432ad0cef9a8a",
+    "continuous_scoring_oct23/joint_vs_independent.csv": "aca530844988d9b2ac9924bfc92ad372a7e7f42efd8f99a44e7d566524b2c364",
+    "continuous_scoring_oct23/posterior_quadrature.csv": "2779e0f259236df43ecd446ba139236006997bfa0cc8d0c24cf2c6faf79828c4",
+    "continuous_scoring_oct23/push_sensitivity.csv": "b49d96498dbcb8b7d7c5343fb3a3b2f814e6fcb3a3c831f828e1fe9d03fb56b1",
+    "continuous_scoring_oct23/score.py": "c574ed348453786d19ce788edac3ede02c29e6c14613b4f8edf74103d9f7e2b0",
+    "continuous_scoring_oct23/scored_slate.csv": "1ef63143614dfe9c553e89e435a6cd0d2d09615e196012237f7a777695412518",
+    "continuous_scoring_oct23/source_hashes.json": "d8eae543e323ce23679d4b871ab4fe5e79b20954661add0d065d7ad1356e18a1",
+    "continuous_scoring_oct23/summary.json": "844edf2f37bbc335110d1ddca37a0e6522ebd23498b7c8b0dad37030665efe81",
+    "continuous_scoring_oct23/verification.json": "44ad45c00f08404d8e3cdc1219210c93ae517d48fed4bb467cf1083538c18462",
+    "continuous_scoring_oct23/workbook_data.json": "8c6a61e91d7c44879946ae696c8c738edf07418b3330e36077093dc3ccf510da",
+    "continuous_scoring_oct23/workbook_verification.json": "288870e67e0c503ad7f57e5d25364262a8a0f8d9fad93204a8fc10a020f1fd07",
+    "slope_calibration_oct23/frozen_primary_population.csv": "cb85b4d2119d18e9dbfcece2f8db5fc079a806541797c6660860cf2fd50041c2",
+    "slope_calibration_oct23/frozen_comparison.json": "2c9037e5d74c2cf16324d1026ad090eaa77b1c1978b29853b797c43bd45b8809",
+    "slope_calibration_oct23/diagnostic_current_probabilities.csv": "ed874ae561b4b30811c80e9091d045e5f0709fd84e68fb3499218c56425b938a",
+    "slope_calibration_oct23/COMPARISON_REPORT.md": "bb42c3ae9dfdbbcf9213090af7863025963e380c68476035e7d2d6686c7346a9",
+    "segmentation_scoring_oct23/scored_slate.csv": "c0c6d6640c572e59c65d1e327c95b7f71b232ee01a1e7dd30b967bf1cd6884c7",
+    "segmentation_scoring_oct23/totals_for_workbook.json": "fc1917fd1848ca2ed6d8cbcd07034bd5e0acf97485c47ab4c89c2acadbeb338c",
+    "segmentation_scoring_oct23/date_corrections.csv": "b32633af0727e62466839d19d0c686a884eea01b4344a657089f4ed1fac6f775"
+  },
+  "original_august_producer_verified": false,
+  "independent_chronology_certified": false,
+  "new_probability_scores": 0,
+  "fits_executed": 0,
+  "bootstrap_replays": 0,
+  "authority_changed": false
+}
