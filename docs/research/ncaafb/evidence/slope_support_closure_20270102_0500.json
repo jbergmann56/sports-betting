@@ -1,0 +1,68 @@
+{
+  "night": "2027-01-01",
+  "slot_date": "2027-01-02",
+  "slot": "05:00",
+  "archive": {
+    "filename": "NCAAFB_SLOPE_CALIBRATION_SUPPORT.zip",
+    "bytes": 81890,
+    "sha256": "d26edebb597baa5aafa9a470380546fda084d5aba9f6041ad79c1dc16aab84c5",
+    "members": 22
+  },
+  "previously_missing_restored": [
+    "slope_calibration_oct23/analyze.py",
+    "slope_calibration_oct23/outer_predictions.csv",
+    "slope_calibration_oct23/training_prequential_predictions.csv",
+    "slope_calibration_oct23/nested_choices.csv"
+  ],
+  "shared_members_byte_identical": [
+    "slope_calibration_oct23/COMPARISON_REPORT.md",
+    "slope_calibration_oct23/diagnostic_current_probabilities.csv",
+    "slope_calibration_oct23/frozen_comparison.json",
+    "slope_calibration_oct23/frozen_primary_population.csv"
+  ],
+  "analysis_inputs_present": [
+    "segmentation_scoring_oct23/strict_close_universe.csv",
+    "segmentation_scoring_oct23/betsheet.csv"
+  ],
+  "upstream_source": {
+    "path": "segmentation_scoring_oct23/strict_close_universe.csv",
+    "sha256": "862d90ea72b338bc6c5f293e7460a67d28b458d6430dbf999481605e81cc8092"
+  },
+  "saved_row_counts_not_new_samples": {
+    "segmentation_scoring_oct23/strict_close_universe.csv": 1141,
+    "slope_calibration_oct23/outer_predictions.csv": 78,
+    "slope_calibration_oct23/training_prequential_predictions.csv": 138,
+    "slope_calibration_oct23/nested_choices.csv": 2
+  },
+  "member_hashes": {
+    "slope_calibration_oct23/COMPARISON_REPORT.md": "bb42c3ae9dfdbbcf9213090af7863025963e380c68476035e7d2d6686c7346a9",
+    "slope_calibration_oct23/analyze.py": "d02364019e711ef5564e83d03dccdb042f721f9b51e85f169744003628aabdac",
+    "slope_calibration_oct23/band_calibration.csv": "1eabab14ccf7e704895a9960a34240c8c1ceabc927aecc4a0ed8757469da1931",
+    "slope_calibration_oct23/build_workbook.mjs": "6279e144d514d588f8ae614cbc252d768eb6d7f53e53c94231e6d1c672acf625",
+    "slope_calibration_oct23/continuous_slope_uncertainty.json": "680d36c15df7bc829fe9c28827e1a31bb9d65c346c0205bd3342da6ef5df86f2",
+    "slope_calibration_oct23/diagnostic_current_probabilities.csv": "ed874ae561b4b30811c80e9091d045e5f0709fd84e68fb3499218c56425b938a",
+    "slope_calibration_oct23/diagnostic_probability_curve.csv": "fdc424821a4ecadc6a588039a907d75a112d99abf74327746b376f46c3241aca",
+    "slope_calibration_oct23/frozen_comparison.json": "2c9037e5d74c2cf16324d1026ad090eaa77b1c1978b29853b797c43bd45b8809",
+    "slope_calibration_oct23/frozen_primary_population.csv": "cb85b4d2119d18e9dbfcece2f8db5fc079a806541797c6660860cf2fd50041c2",
+    "slope_calibration_oct23/model_comparison.csv": "2f4ba265f5071534bf47a9b964b6a6064dc141cb0e8224352c7c55246167a845",
+    "slope_calibration_oct23/nested_choices.csv": "c7d971ce5e6c5ec33aff44c162addbaade6ad2cc1c624ba36df87df696b04ea6",
+    "slope_calibration_oct23/outer_predictions.csv": "974a7794f48253e9d24e50614b799ad69a4340a23e6f11f722743b72a3e5ab32",
+    "slope_calibration_oct23/paired_week_bootstrap.csv": "403af648606582e0576b7b2ea4eeade1d45ad1ac3e952ff541494aa3fffc2936",
+    "slope_calibration_oct23/posterior_intervals.csv": "962d1e4725c6de95e21c35fa725cd5fcf9cfd80669190a74930c9391974861f6",
+    "slope_calibration_oct23/prediction_rows.json": "f5c4c22ca1517554707359310f8e5b3fc4766e34f35427d855c0a7293fcb36df",
+    "slope_calibration_oct23/results.json": "c35ffbd3ebad3719f874939084127bb31133b5ef2b72045e5b2bed39562675e6",
+    "slope_calibration_oct23/source_hash.json": "3c80ac809f158d190906c2bcff5e68a4190daa4d385bc1ac14bc7bcaea0ec6b0",
+    "slope_calibration_oct23/training_prequential_predictions.csv": "23fa2213d948d59448f9e5f787df7f80b720f5e03e67f59763dfaa851b999865",
+    "slope_calibration_oct23/verification.json": "38fc3ffacf0a58e3712ba4fd9bb1dc9e8e718074fc6bd4d49f382e0c976deaea",
+    "slope_calibration_oct23/workbook_verification.json": "7d6de7b82cbc2d794a6bcca906fbe6bc5dd6f471496cc0d5b1d8c3e548109783",
+    "segmentation_scoring_oct23/strict_close_universe.csv": "862d90ea72b338bc6c5f293e7460a67d28b458d6430dbf999481605e81cc8092",
+    "segmentation_scoring_oct23/betsheet.csv": "d4fc987ecc4dd75dbf828176e0a724e6bf0bf714210ea9df4a41768bd1f78e3a"
+  },
+  "archived_analysis_executed": false,
+  "original_august_or_final_selected_producer_verified": false,
+  "independent_timing_certified": false,
+  "new_probability_scores": 0,
+  "new_fits": 0,
+  "bootstrap_replays": 0,
+  "authority_changed": false
+}
